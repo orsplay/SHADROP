@@ -64,7 +64,7 @@
 }
 
 
-/* Сетка на фоне */
+/* ===== СЕТКА НА ФОНЕ ===== */
 
 .sd-banner::before,
 .sd-game::before {
@@ -92,7 +92,7 @@
 }
 
 
-/* Изображение баннера */
+/* ===== ИЗОБРАЖЕНИЕ БАННЕРА ===== */
 
 .sd-banner-art {
   position: absolute;
@@ -110,7 +110,7 @@
 }
 
 
-/* Текст баннера */
+/* ===== ТЕКСТ БАННЕРА ===== */
 
 .sd-banner-copy {
   position: relative;
@@ -121,26 +121,31 @@
 }
 
 .sd-banner-copy small {
-  font: 700 clamp(10px, 2.8vw, 13px)
-    var(--heading);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(10px, 2.8vw, 13px);
+  font-weight: 700;
 
   color: var(--yellow);
 }
 
 .sd-banner-copy h1 {
-  font: 700 clamp(18px, 5.2vw, 25px)/1.2
-    var(--heading);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(18px, 5.2vw, 25px);
+  font-weight: 700;
+  line-height: 1.2;
 
   margin: 9px 0 12px;
 }
 
 
 /* ========================================
-   КНОПКИ ГЛАВНОЙ
+   КНОПКИ ГЛАВНОЙ СТРАНИЦЫ
 ======================================== */
 
 .sd-home button {
-  font: 700 12px var(--heading);
+  font-family: "Science Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
 
   border: 0;
   border-radius: 30px;
@@ -151,6 +156,14 @@
   padding: 11px 17px;
 
   cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sd-home button:active:not(:disabled) {
+  transform: scale(0.96);
 }
 
 .sd-home button:disabled {
@@ -162,7 +175,7 @@
 
 
 /* ========================================
-   ЗАГОЛОВКИ
+   ОБЩИЕ ЗАГОЛОВКИ
 ======================================== */
 
 .sd-heading {
@@ -173,15 +186,34 @@
 
   margin: 0;
 
-  color: var(--yellow);
+  color: #FFCD00;
 
-  font: 700 14px/1.5 var(--heading);
+  font-family: "Unbounded", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 
-/* Зелёная точка LIVE */
+/* ========================================
+   ЗАГОЛОВОК LIVE WINS
+======================================== */
+
+.sd-heading.sd-live-heading {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+
+  color: #FFCD00;
+}
+
+
+/* ===== ЗЕЛЁНАЯ ТОЧКА ===== */
 
 .sd-heading i {
+  display: block;
+
   flex-shrink: 0;
 
   width: 8px;
@@ -192,26 +224,20 @@
   background: #62d34d;
 }
 
-.sd-heading small {
-  font: 600 10px var(--body);
-
-  color: #9b9da5;
-
-  margin-left: auto;
-}
-
 
 /* ========================================
-   LIVE WINS
+   LIVE WINS — ОБЩАЯ ЛЕНТА
 ======================================== */
 
 .sd-live {
   display: flex;
+  align-items: center;
 
   gap: 8px;
 
   width: 100%;
   min-width: 0;
+  min-height: 43px;
 
   padding-right: 25px;
 
@@ -222,7 +248,7 @@
 
   -webkit-overflow-scrolling: touch;
 
-  /* Плавное затемнение справа */
+  font-family: "Science Gothic", sans-serif;
 
   -webkit-mask-image: linear-gradient(
     to right,
@@ -243,8 +269,15 @@
   display: none;
 }
 
+.sd-live,
+.sd-live * {
+  box-sizing: border-box;
+}
 
-/* Карточка подарка */
+
+/* ========================================
+   LIVE — КАРТОЧКА ПОДАРКА
+======================================== */
 
 .sd-live-card {
   display: flex;
@@ -254,6 +287,8 @@
 
   flex: 0 0 150px;
 
+  min-width: 0;
+
   padding: 5px;
 
   border: 1px solid #30343e;
@@ -261,24 +296,40 @@
 
   background: #1b1e27;
 
-  min-width: 0;
+  font-family: "Science Gothic", sans-serif;
 }
 
 
-/* Аватар */
+/* ===== АВАТАР ПОЛЬЗОВАТЕЛЯ ===== */
 
 .sd-avatar {
+  display: block;
+
   flex: 0 0 30px;
 
+  width: 30px;
   height: 30px;
 
   border-radius: 50%;
 
   background: #343740;
+
+  overflow: hidden;
+}
+
+.sd-avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  border-radius: 50%;
 }
 
 
-/* Информация */
+/* ===== ИНФОРМАЦИЯ О ПОДАРКЕ ===== */
 
 .sd-live-card div {
   flex: 1;
@@ -296,27 +347,77 @@
   white-space: nowrap;
 }
 
+
+/* ===== НАЗВАНИЕ ПОДАРКА ===== */
+
 .sd-live-card b {
+  color: #ffffff;
+
+  font-family: "Science Gothic", sans-serif;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 800;
+
+  letter-spacing: 0.1px;
 }
+
+
+/* ===== ВРЕМЯ ===== */
 
 .sd-live-card small {
-  font-size: 8px;
+  color: #92939A;
 
-  color: #a0a3ae;
+  font-family: "Science Gothic", sans-serif;
+  font-size: 8px;
+  font-weight: 500;
 }
 
 
-/* Изображение подарка */
+/* ===== ИЗОБРАЖЕНИЕ ПОДАРКА ===== */
 
-.sd-live-card img {
+.sd-live-card > img {
   flex-shrink: 0;
 
   width: 31px;
   height: 31px;
 
   object-fit: contain;
+}
+
+
+/* ========================================
+   LIVE — ПУСТАЯ ЛЕНТА
+======================================== */
+
+.sd-live-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 100%;
+
+  min-height: 43px;
+
+  padding: 10px 14px;
+
+  border: 1px solid #30343e;
+  border-radius: 24px;
+
+  background: #191C24;
+
+  color: #92939A;
+
+  font-family: "Science Gothic", sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+
+  text-align: center;
+}
+
+.sd-live:has(.sd-live-empty) {
+  padding-right: 0;
+
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 
@@ -334,7 +435,9 @@
 }
 
 
-/* Карточка игры */
+/* ========================================
+   КАРТОЧКА ИГРЫ
+======================================== */
 
 .sd-game {
   position: relative;
@@ -376,11 +479,13 @@
 }
 
 
-/* Название игры */
+/* ===== НАЗВАНИЕ ИГРЫ ===== */
 
 .sd-game h3 {
-  font: 800 clamp(12px, 4.05vw, 19px)/1.2
-    var(--heading);
+  font-family: "Unbounded", sans-serif;
+  font-size: clamp(12px, 4.05vw, 19px);
+  font-weight: 800;
+  line-height: 1.2;
 
   margin: 0;
 
@@ -388,23 +493,7 @@
 }
 
 
-/* Маленькая плашка */
-
-.sd-tag {
-  font: 700 9px var(--body);
-
-  color: #d5d7dd;
-
-  border: 1px solid #ffffff24;
-  border-radius: 12px;
-
-  padding: 2px 6px;
-
-  margin-top: 5px;
-}
-
-
-/* Изображение игры */
+/* ===== ИЗОБРАЖЕНИЕ ИГРЫ ===== */
 
 .sd-game img {
   position: absolute;
@@ -423,14 +512,16 @@
 }
 
 
-/* Кнопка карточки */
+/* ===== КНОПКА КАРТОЧКИ ===== */
 
 .sd-game button {
   margin-top: auto;
 
   padding: 9px 13px;
 
+  font-family: "Science Gothic", sans-serif;
   font-size: 10px;
+  font-weight: 700;
 
   z-index: 1;
 }
@@ -446,6 +537,17 @@
 .sd-percentage {
   font-family: "Unbounded", sans-serif;
   font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ===== ЧИСЛО НА БАЛАНСЕ ===== */
+
+.topbar .balance-chip__amount {
+  font-family: "Unbounded", sans-serif !important;
+  font-weight: 600;
+
   font-variant-numeric: tabular-nums;
 }
 
@@ -460,7 +562,8 @@
     gap: 12px;
   }
 
-  .sd-heading {
+  .sd-heading,
+  .sd-heading.sd-live-heading {
     font-size: 12px;
   }
 
@@ -488,88 +591,4 @@
     padding: 15px 11px;
   }
 
-}
-
-/* ===== ОБЩИЕ СТИЛИ LIVE WINS ===== */
-
-.sd-live {
-  font-family: "Onest", sans-serif;
-}
-
-.sd-live-card {
-  box-sizing: border-box;
-}
-
-.sd-live-card * {
-  box-sizing: border-box;
-}
-
-/* ===== ШРИФТ КНОПОК ===== */
-
-.sd-home button {
-  font-family: "Science Gothic", sans-serif;
-  font-weight: 700;
-}
-
-/* ===== LIVE WINS — ТИПОГРАФИКА ===== */
-
-.sd-live-card {
-  font-family: "Science Gothic", sans-serif;
-}
-
-.sd-live-card b {
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.1px;
-}
-
-.sd-live-card small {
-  font-size: 8px;
-  font-weight: 500;
-  color: #92939A;
-}
-
-.sd-heading {
-  font-weight: 800;
-}
-
-/* ===== LIVE WINS — SHADROP ===== */
-
-.sd-home,
-.cases-page {
-  --heading: "Unbounded", sans-serif;
-  --body: "Onest", sans-serif;
-  --yellow: #FFCD00;
-}
-
-/* Заголовок LIVE WINS */
-
-.sd-home .sd-heading:has(i),
-.cases-page .sd-heading {
-  font-family: "Science Gothic", sans-serif;
-  font-size: 14px;
-  font-weight: 800;
-}
-
-/* LIVE-карточки */
-
-.sd-live-card {
-  font-family: "Science Gothic", sans-serif;
-}
-
-/* Название подарка */
-
-.sd-live-card b {
-  font-family: "Science Gothic", sans-serif;
-  font-size: 9px;
-  font-weight: 800;
-}
-
-/* Время */
-
-.sd-live-card small {
-  font-family: "Science Gothic", sans-serif;
-  font-size: 8px;
-  font-weight: 500;
-  color: #92939A;
 }

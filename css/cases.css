@@ -20,6 +20,9 @@
   --yellow: #FFCD00;
   --panel: #151820;
 
+  --heading: "Unbounded", sans-serif;
+  --body: "Onest", sans-serif;
+
   display: flex;
   flex-direction: column;
 
@@ -32,18 +35,13 @@
 
   color: #ffffff;
 
-  font-family: "Onest", sans-serif;
+  font-family: var(--body);
 }
 
 
 /* ========================================
    LIVE WINS
 ======================================== */
-
-/*
-   Используем стили из games.css.
-   Размеры и затемнение полностью одинаковые.
-*/
 
 .cases-page .sd-live {
   margin: 0;
@@ -172,7 +170,7 @@
 }
 
 
-/* Кнопки категорий */
+/* ===== КНОПКИ КАТЕГОРИЙ ===== */
 
 .cases-filters .cases-filter {
   display: flex;
@@ -206,7 +204,7 @@
 }
 
 
-/* Активная категория */
+/* ===== АКТИВНАЯ КАТЕГОРИЯ ===== */
 
 .cases-filters .cases-filter.is-active {
   background: #FFCD00;
@@ -276,7 +274,7 @@
 }
 
 
-/* Общая квадратная сетка */
+/* ===== КВАДРАТНАЯ СЕТКА ===== */
 
 .cases-grid::before {
   content: "";
@@ -357,7 +355,7 @@
 }
 
 
-/* Убираем старые эффекты карточек */
+/* ===== ОТКЛЮЧЕНИЕ СТАРЫХ ЭФФЕКТОВ ===== */
 
 .cases-page .case-card::before,
 .cases-page .case-card::after {
@@ -443,7 +441,7 @@
 }
 
 
-/* Числовая стоимость */
+/* ===== ЧИСЛОВЫЕ ЗНАЧЕНИЯ ===== */
 
 .cases-page .case-card__price .price-number {
   font-family: "Unbounded", sans-serif;
