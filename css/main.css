@@ -1549,3 +1549,45 @@ input {
 .topbar {
   touch-action: pan-x pan-y;
 }
+
+/* ========================================
+   SHADROP — ЕДИНЫЕ ШРИФТЫ
+======================================== */
+
+/* Все кнопки приложения */
+
+button,
+input[type="button"],
+input[type="submit"],
+[role="button"] {
+  font-family: "Science Gothic", sans-serif !important;
+}
+
+
+/* Число на балансе */
+
+.topbar .balance-chip__amount {
+  font-family: "Unbounded", sans-serif !important;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* Числовые значения */
+
+.price-number,
+.sd-number,
+.sd-counter,
+.sd-online,
+.sd-percentage,
+.live-card__info span,
+.shadrop-reward-card__value,
+.shadrop-win-value,
+#caseOpenPrice {
+  font-family: "Unbounded", sans-serif !important;
+
+  font-variant-numeric: tabular-nums;
+}

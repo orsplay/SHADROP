@@ -1,175 +1,279 @@
-
-<!-- ===== SHADROP: КЕЙСЫ ===== -->
+<!-- ===== SHADROP — КЕЙСЫ ===== -->
 
 <section class="cases-page">
 
-  <!-- LIVE -->
-  <section class="live-row cases-live" aria-label="Последние выигрыши">
+  <!-- ===== LIVE WINS ===== -->
 
-    <div class="live-label">
-      <span class="live-label__dot"></span>
-      <span class="live-label__text">LIVE</span>
-    </div>
+  <h2 class="sd-heading">
+    <i></i>
+    LIVE WINS
+    <small>ДЕМО</small>
+  </h2>
 
-    <div class="live-list">
+  <div class="sd-live">
 
-      <article class="live-card live-card--purple">
-        <img class="live-card__item"
-             src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp"
-             alt="">
-        <div class="live-card__info">
-          <img src="assets/icons/telegram-star.png" alt="">
-          <span>1 500</span>
-        </div>
-      </article>
+    <article class="sd-live-card">
+      <span class="sd-avatar"></span>
 
-      <article class="live-card live-card--blue">
-        <img class="live-card__item"
-             src="assets/icons/NFT/Liberty_Figure/Deputy.webp"
-             alt="">
-        <div class="live-card__info">
-          <img src="assets/icons/telegram-star.png" alt="">
-          <span>3 000</span>
-        </div>
-      </article>
+      <div>
+        <b>Event Horizon</b>
+        <small>Пример подарка</small>
+      </div>
 
-      <article class="live-card live-card--pink">
-        <img class="live-card__item"
-             src="assets/icons/NFT/Lollipop/Tamagotchi.webp"
-             alt="">
-        <div class="live-card__info">
-          <img src="assets/icons/telegram-star.png" alt="">
-          <span>2 500</span>
-        </div>
-      </article>
+      <img
+        src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp"
+        alt=""
+      >
+    </article>
 
-      <article class="live-card live-card--green">
-        <img class="live-card__item"
-             src="assets/icons/NFT/Resistance_Dog/Raincoat.webp"
-             alt="">
-        <div class="live-card__info">
-          <img src="assets/icons/telegram-star.png" alt="">
-          <span>5 000</span>
-        </div>
-      </article>
+    <article class="sd-live-card">
+      <span class="sd-avatar"></span>
 
-      <article class="live-card live-card--red">
-        <img class="live-card__item"
-             src="assets/icons/NFT/Toy Bear/Deadpool.webp"
-             alt="">
-        <div class="live-card__info">
-          <img src="assets/icons/telegram-star.png" alt="">
-          <span>1 000</span>
-        </div>
-      </article>
+      <div>
+        <b>Deputy</b>
+        <small>Пример подарка</small>
+      </div>
 
-    </div>
-  </section>
+      <img
+        src="assets/icons/NFT/Liberty_Figure/Deputy.webp"
+        alt=""
+      >
+    </article>
 
-  <!-- Заголовок -->
-  <div class="cases-heading">
-    <h1>Кейсы</h1>
-  </div>
+    <article class="sd-live-card">
+      <span class="sd-avatar"></span>
 
-  <!-- Фильтры -->
-  <div class="cases-filters">
+      <div>
+        <b>Tamagotchi</b>
+        <small>Пример подарка</small>
+      </div>
 
-    <button class="cases-filter is-active"
-            type="button" data-filter="all">
-      Все кейсы
-    </button>
-
-    <button class="cases-filter"
-            type="button" data-filter="free">
-      Бесплатные
-    </button>
-
-    <button class="cases-filter"
-            type="button" data-filter="cheap">
-      Бюджетные
-    </button>
-
-    <button class="cases-filter"
-            type="button" data-filter="premium">
-      Премиум
-    </button>
+      <img
+        src="assets/icons/NFT/Lollipop/Tamagotchi.webp"
+        alt=""
+      >
+    </article>
 
   </div>
 
-  <!-- Каталог -->
+
+  <!-- ===== ЗАГОЛОВОК ===== -->
+
+  <h1 class="cases-title">
+    КЕЙСЫ
+  </h1>
+
+
+  <!-- ===== ПАНЕЛЬ КАТЕГОРИЙ ===== -->
+
+  <div class="cases-toolbar">
+
+    <!-- Все категории -->
+
+    <button
+      class="cases-tool cases-filter"
+      type="button"
+      data-filter="all"
+      aria-label="Все кейсы">
+
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M4 6H20M4 12H20M4 18H20"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+        />
+      </svg>
+
+    </button>
+
+
+    <!-- Сортировка -->
+
+    <button
+      class="cases-tool"
+      id="casesSort"
+      type="button"
+      aria-label="Изменить порядок кейсов">
+
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M8 4V20M5 17L8 20L11 17
+             M16 20V4M13 7L16 4L19 7"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+    </button>
+
+
+    <!-- Категории -->
+
+    <div class="cases-filters">
+
+      <button
+        class="cases-filter is-active"
+        type="button"
+        data-filter="free">
+
+        БЕСПЛАТНЫЕ
+
+      </button>
+
+      <button
+        class="cases-filter"
+        type="button"
+        data-filter="movies">
+
+        ФИЛЬМЫ
+
+      </button>
+
+      <button
+        class="cases-filter"
+        type="button"
+        data-filter="50-50">
+
+        50/50
+
+      </button>
+
+      <button
+        class="cases-filter"
+        type="button"
+        data-filter="telegram">
+
+        TELEGRAM
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===== НАЗВАНИЕ КАТЕГОРИИ ===== -->
+
+  <h2 class="cases-category-title" id="casesCategoryTitle">
+    БЕСПЛАТНЫЕ КЕЙСЫ
+  </h2>
+
+
+  <!-- ===== КАТАЛОГ ===== -->
+
   <div class="cases-grid">
 
-    <!-- Аниме -->
-    <button class="case-card case-card--purple"
-            type="button"
-            data-category="cheap"
-            data-case="anime">
 
-      <span class="case-card__name">Аниме</span>
+    <!-- ЛЕДЯНОЙ -->
 
-      <img class="case-card__image"
-           src="assets/icons/Cases/Anime.png"
-           alt="Аниме">
+    <button
+      class="case-card"
+      type="button"
+      data-category="free"
+      data-case="ice">
+
+      <img
+        class="case-card__image"
+        src="assets/icons/Cases/Ice.png"
+        alt="Ледяной"
+      >
+
+      <span class="case-card__name">
+        ЛЕДЯНОЙ
+      </span>
 
       <span class="case-card__price">
-        <img src="assets/icons/telegram-star.png" alt="">
-        <span>99</span>
+        БЕСПЛАТНО · ДЕМО
       </span>
+
     </button>
 
-    <!-- Комиксы -->
-    <button class="case-card case-card--red"
-            type="button"
-            data-category="premium"
-            data-case="comics">
 
-      <span class="case-card__name">Комиксы</span>
+    <!-- АНИМЕ -->
 
-      <img class="case-card__image"
-           src="assets/icons/Cases/Comics.png"
-           alt="Комиксы">
+    <button
+      class="case-card"
+      type="button"
+      data-category="free"
+      data-case="anime">
+
+      <img
+        class="case-card__image"
+        src="assets/icons/Cases/Anime.png"
+        alt="Аниме"
+      >
+
+      <span class="case-card__name">
+        АНИМЕ
+      </span>
 
       <span class="case-card__price">
-        <img src="assets/icons/telegram-star.png" alt="">
-        <span>199</span>
+        БЕСПЛАТНО · ДЕМО
       </span>
+
     </button>
 
-    <!-- Девушки -->
-    <button class="case-card case-card--pink"
-            type="button"
-            data-category="cheap"
-            data-case="girls">
 
-      <span class="case-card__name">Девушки</span>
+    <!-- КОМИКСЫ -->
 
-      <img class="case-card__image"
-           src="assets/icons/Cases/Girls.png"
-           alt="Девушки">
+    <button
+      class="case-card"
+      type="button"
+      data-category="movies"
+      data-case="comics"
+      hidden>
+
+      <img
+        class="case-card__image"
+        src="assets/icons/Cases/Comics.png"
+        alt="Комиксы"
+      >
+
+      <span class="case-card__name">
+        КОМИКСЫ
+      </span>
 
       <span class="case-card__price">
-        <img src="assets/icons/telegram-star.png" alt="">
-        <span>299</span>
+        ДЕМО
       </span>
+
     </button>
 
-    <!-- Ледяной -->
-    <button class="case-card case-card--blue"
-            type="button"
-            data-category="premium"
-            data-case="ice">
 
-      <span class="case-card__name">Ледяной</span>
+    <!-- ДЕВУШКИ -->
 
-      <img class="case-card__image"
-           src="assets/icons/Cases/Ice.png"
-           alt="Ледяной">
+    <button
+      class="case-card"
+      type="button"
+      data-category="telegram"
+      data-case="girls"
+      hidden>
+
+      <img
+        class="case-card__image"
+        src="assets/icons/Cases/Girls.png"
+        alt="Девушки"
+      >
+
+      <span class="case-card__name">
+        ДЕВУШКИ
+      </span>
 
       <span class="case-card__price">
-        <img src="assets/icons/telegram-star.png" alt="">
-        <span>499</span>
+        ДЕМО
       </span>
+
     </button>
+
+
+    <!-- ПУСТАЯ КАТЕГОРИЯ -->
+
+    <div class="cases-empty" hidden>
+      Скоро здесь появятся новые кейсы
+    </div>
 
   </div>
 

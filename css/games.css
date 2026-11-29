@@ -489,3 +489,24 @@
   }
 
 }
+
+/* ===== ОБЩИЕ СТИЛИ LIVE WINS ===== */
+
+.sd-live {
+  font-family: "Onest", sans-serif;
+}
+
+.sd-live-card {
+  box-sizing: border-box;
+}
+
+.sd-live-card * {
+  box-sizing: border-box;
+}
+
+/* ===== ШРИФТ КНОПОК ===== */
+
+.sd-home button {
+  font-family: "Science Gothic", sans-serif;
+  font-weight: 700;
+}

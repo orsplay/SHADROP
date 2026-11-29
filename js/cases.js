@@ -1,49 +1,185 @@
-
-/* ===== ФИЛЬТРЫ КЕЙСОВ SHADROP ===== */
+/* ========================================
+   SHADROP — КАТАЛОГ КЕЙСОВ
+======================================== */
 
 window.initShadropCases = function () {
-  const container = document.getElementById('casesPageContainer');
+
+  const container = document.getElementById(
+    "casesPageContainer"
+  );
+
   if (!container) return;
 
-  const filters = container.querySelectorAll('.cases-filter');
-  const cards = container.querySelectorAll('.case-card');
-  const counter = container.querySelector('.cases-visible-count');
+  const page = container.querySelector(".cases-page");
+
+  if (!page) return;
+
+  if (page.dataset.initialized === "true") return;
+
+  page.dataset.initialized = "true";
+
+
+  /* ===== ЭЛЕМЕНТЫ ===== */
+
+  const filters = page.querySelectorAll(
+    ".cases-filter"
+  );
+
+  const cards = Array.from(
+    page.querySelectorAll(".case-card")
+  );
+
+  const grid = page.querySelector(".cases-grid");
+
+  const title = page.querySelector(
+    "#casesCategoryTitle"
+  );
+
+  const sortButton = page.querySelector(
+    "#casesSort"
+  );
+
+  const empty = page.querySelector(".cases-empty");
+
+
+  /* ===== НАЗВАНИЯ КАТЕГОРИЙ ===== */
+
+  const titles = {
+    all: "ВСЕ КЕЙСЫ",
+    free: "БЕСПЛАТНЫЕ КЕЙСЫ",
+    movies: "ФИЛЬМЫ",
+    "50-50": "50/50",
+    telegram: "TELEGRAM"
+  };
+
+
+  /* ===== СОСТОЯНИЕ ===== */
+
+  let selectedCategory = "free";
+  let reversed = false;
+
+
+  /* ===== ФИЛЬТРАЦИЯ ===== */
+
+  function selectCategory(category) {
+
+    selectedCategory = category;
+
+    let visibleCount = 0;
+
+
+    /* Активная кнопка */
+
+    filters.forEach((button) => {
+
+      const active =
+        button.dataset.filter === category;
+
+      button.classList.toggle(
+        "is-active",
+        active
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(active)
+      );
+
+    });
+
+
+    /* Заголовок категории */
+
+    if (title) {
+
+      title.textContent =
+        titles[category] || "КЕЙСЫ";
+
+    }
+
+
+    /* Отображение карточек */
+
+    cards.forEach((card) => {
+
+      const visible =
+        category === "all" ||
+        card.dataset.category === category;
+
+      card.hidden = !visible;
+
+      if (visible) {
+        visibleCount++;
+      }
+
+    });
+
+
+    /* Пустая категория */
+
+    if (empty) {
+      empty.hidden = visibleCount !== 0;
+    }
+
+  }
+
+
+  /* ===== НАЖАТИЯ НА КАТЕГОРИИ ===== */
 
   filters.forEach((button) => {
-    if (button.dataset.initialized === 'true') return;
 
-    button.dataset.initialized = 'true';
+    button.addEventListener("click", () => {
 
-    button.addEventListener('click', () => {
-      const selected = button.dataset.filter;
-      let visibleCount = 0;
+      selectCategory(button.dataset.filter);
 
-      filters.forEach((filter) => {
-        filter.classList.toggle('is-active', filter === button);
-      });
-
-      cards.forEach((card) => {
-        const visible =
-          selected === 'all' ||
-          card.dataset.category === selected;
-
-        card.hidden = !visible;
-
-        if (visible) visibleCount++;
-      });
-
-if (counter) {
-  const word =
-    visibleCount % 10 === 1 && visibleCount % 100 !== 11
-      ? 'кейс'
-      : visibleCount % 10 >= 2 &&
-        visibleCount % 10 <= 4 &&
-        (visibleCount % 100 < 12 || visibleCount % 100 > 14)
-      ? 'кейса'
-      : 'кейсов';
-
-  counter.textContent = `${visibleCount} ${word}`;
-}
     });
+
   });
+
+
+  /* ===== СОРТИРОВКА ===== */
+
+  if (sortButton && grid) {
+
+    sortButton.addEventListener("click", () => {
+
+      reversed = !reversed;
+
+      const sortedCards = [...cards];
+
+      if (reversed) {
+        sortedCards.reverse();
+      }
+
+      sortedCards.forEach((card) => {
+
+        grid.appendChild(card);
+
+      });
+
+      if (empty) {
+        grid.appendChild(empty);
+      }
+
+      sortButton.classList.toggle(
+        "is-active",
+        reversed
+      );
+
+      sortButton.setAttribute(
+        "aria-pressed",
+        String(reversed)
+      );
+
+      selectCategory(selectedCategory);
+
+    });
+
+  }
+
+
+  /* ===== НАЧАЛЬНАЯ КАТЕГОРИЯ ===== */
+
+  selectCategory("free");
+
 };

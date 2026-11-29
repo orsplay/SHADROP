@@ -1,7 +1,6 @@
-
-/* ======================================
-   SHADROP — CASES
-====================================== */
+/* ========================================
+   SHADROP — КАТАЛОГ КЕЙСОВ
+======================================== */
 
 #casesPageContainer {
   display: block;
@@ -13,472 +12,316 @@
   display: none !important;
 }
 
-#casesPageContainer *,
-#casesPageContainer *::before,
-#casesPageContainer *::after {
+#casesPageContainer * {
   box-sizing: border-box;
 }
 
 .cases-page {
+  --yellow: #FFCD00;
+  --panel: #151820;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 15px;
+
   width: 100%;
   min-width: 0;
-  padding: 0 0 110px;
+
+  padding: 0 0 30px;
+
   color: #ffffff;
+
+  font-family: "Onest", sans-serif;
 }
 
-/* ======================================
-   LIVE
-====================================== */
 
-.cases-page .cases-live {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin-top: 0;
-  margin-bottom: 22px;
+/* ========================================
+   LIVE WINS
+======================================== */
+
+/*
+   Используем стили из games.css.
+   Размеры и затемнение полностью одинаковые.
+*/
+
+.cases-page .sd-live {
+  margin: 0;
 }
 
-.cases-page .cases-live .live-list {
-  min-width: 0;
+.cases-page .sd-heading {
+  margin: 0;
 }
 
-/* ======================================
-   ЗАГОЛОВОК
-====================================== */
 
-.cases-heading {
+/* ========================================
+   ЗАГОЛОВОК КЕЙСЫ
+======================================== */
+
+.cases-title {
+  margin: 0;
+
+  color: var(--yellow);
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   ПАНЕЛЬ КАТЕГОРИЙ
+======================================== */
+
+.cases-toolbar {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+
+  gap: 6px;
+
   width: 100%;
-  margin-bottom: 18px;
+  min-width: 0;
 }
 
-.cases-heading h1 {
-  margin: 0;
+
+/* ========================================
+   КНОПКИ МЕНЮ И СОРТИРОВКИ
+======================================== */
+
+.cases-page .cases-tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 33px;
+
+  width: 33px;
+  height: 33px;
+
+  padding: 0;
+
+  border: 1px solid #ffffff05;
+  border-radius: 50%;
+
+  background: #191C24;
   color: #ffffff;
-  font-family: "Russo One", sans-serif;
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 1.3;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
-/* ======================================
-   ФИЛЬТРЫ
-====================================== */
+.cases-tool svg {
+  width: 19px;
+  height: 19px;
+}
+
+.cases-tool:active {
+  transform: scale(0.94);
+}
+
+.cases-page .cases-tool.is-active {
+  background: #FFCD00;
+  color: #0D1017;
+}
+
+
+/* ========================================
+   ГОРИЗОНТАЛЬНЫЕ КАТЕГОРИИ
+======================================== */
 
 .cases-filters {
   display: flex;
   align-items: center;
-  gap: 9px;
 
-  width: 100%;
-  margin-bottom: 22px;
-  padding: 2px 0 6px;
+  flex: 1;
+
+  gap: 6px;
+
+  min-width: 0;
 
   overflow-x: auto;
+  overflow-y: hidden;
+
   scrollbar-width: none;
+
   -webkit-overflow-scrolling: touch;
+
+  padding-right: 15px;
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 90%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 90%,
+    transparent 100%
+  );
 }
 
 .cases-filters::-webkit-scrollbar {
   display: none;
 }
 
-.cases-filter {
-  flex: 0 0 auto;
+
+/* Кнопки категорий */
+
+.cases-filters .cases-filter {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  min-height: 41px;
-  padding: 0 17px;
+  flex: 0 0 auto;
 
-  border: 1px solid #303036;
-  border-radius: 22px;
+  height: 33px;
 
-  background: #1b1b20;
-  color: #aaaab2;
+  padding: 0 14px;
 
-  font-family: "Russo One", sans-serif;
-  font-size: 11px;
-  font-weight: 400;
+  border: 1px solid #ffffff05;
+  border-radius: 999px;
+
+  background: #191C24;
+  color: #ffffff;
+
+  font-family: "Science Gothic", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+
   white-space: nowrap;
 
   cursor: pointer;
 
   transition:
     background 0.2s ease,
-    border-color 0.2s ease,
     color 0.2s ease,
     transform 0.2s ease;
 }
 
-/* Выбранная категория — как кнопка + */
 
-.cases-filter.is-active {
-  background: #323239;
-  border-color: #505057;
-  color: #ffffff;
+/* Активная категория */
+
+.cases-filters .cases-filter.is-active {
+  background: #FFCD00;
+  border-color: #FFCD00;
+
+  color: #0D1017;
 }
 
 .cases-filter:active {
   transform: scale(0.96);
 }
 
-/* ======================================
-   СЕТКА КЕЙСОВ
-====================================== */
 
-.cases-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+/* ========================================
+   НАЗВАНИЕ КАТЕГОРИИ
+======================================== */
 
-  width: 100%;
-  min-width: 0;
-}
-
-/* ======================================
-   КАРТОЧКИ
-====================================== */
-
-.case-card {
-  --case-color: #ff9c39;
-
-  position: relative;
-  isolation: isolate;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  width: 100%;
-  min-width: 0;
-  aspect-ratio: 0.79;
-
-  padding: 13px 9px 10px;
-
-  border: 1px solid #303039;
-  border-radius: 20px;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 50%,
-      color-mix(
-        in srgb,
-        var(--case-color) 18%,
-        transparent
-      ),
-      transparent 72%
-    ),
-    #141419;
+.cases-category-title {
+  margin: 2px 0 0;
 
   color: #ffffff;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+
   text-align: center;
+}
+
+
+/* ========================================
+   ОБЩИЙ ФОН КАТАЛОГА
+======================================== */
+
+.cases-grid {
+  position: relative;
+
+  isolation: isolate;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+
+  width: calc(100% + 24px);
+
+  min-width: 0;
+  min-height: 260px;
+
+  margin-left: -12px;
+
+  padding: 20px 12px 36px;
+
+  border-radius: 22px 22px 0 0;
 
   overflow: hidden;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
 
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease;
+  background: linear-gradient(
+    to bottom,
+    #1B1F2A 0%,
+    #151820 55%,
+    #0D1017 100%
+  );
 }
 
-.case-card:active {
-  transform: scale(0.97);
-  border-color: var(--case-color);
-}
 
-/* Верхнее свечение */
+/* Общая квадратная сетка */
 
-.case-card::before {
+.cases-grid::before {
   content: "";
 
   position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 30%;
-
-  width: 40%;
-  height: 2px;
-
-  background: var(--case-color);
-  border-radius: 999px;
-
-  box-shadow:
-    0 0 10px var(--case-color),
-    0 0 18px var(--case-color);
-
-  pointer-events: none;
-}
-
-/* Квадратная сетка */
-
-.case-card::after {
-  content: "";
-
-  position: absolute;
-  z-index: 0;
   inset: 0;
+
+  z-index: -1;
 
   background-image:
     linear-gradient(
-      rgba(255,255,255,0.035) 1px,
+      #ffffff09 1px,
       transparent 1px
     ),
     linear-gradient(
       90deg,
-      rgba(255,255,255,0.035) 1px,
+      #ffffff09 1px,
       transparent 1px
     );
 
-  background-size: 21px 21px;
+  background-size: 20px 20px;
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 50%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 50%,
+    transparent 100%
+  );
+
   pointer-events: none;
 }
 
-/* ======================================
-   НАЗВАНИЕ
-====================================== */
 
-.case-card__name {
-  position: relative;
-  z-index: 2;
+/* ========================================
+   КАРТОЧКА КЕЙСА
+======================================== */
 
-  display: block;
-  width: 100%;
-
-  font-family: "Russo One", sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.3;
-
-  color: #ffffff;
-  text-align: center;
-}
-
-/* ======================================
-   ИЗОБРАЖЕНИЕ
-====================================== */
-
-.case-card__image {
-  position: relative;
-  z-index: 2;
-
-  display: block;
-  flex: 1 1 0;
-
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-
-  margin: 6px auto;
-
-  object-fit: contain;
-
-  filter:
-    drop-shadow(0 7px 12px rgba(0,0,0,0.35));
-}
-
-/* ======================================
-   ЦЕНА
-====================================== */
-
-.case-card__price {
-  position: relative;
-  z-index: 2;
-
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-
-  width: 100%;
-  min-height: 37px;
-  padding: 6px;
-
-  border: 1px solid #37373d;
-  border-radius: 12px;
-
-  background: #222228;
-  color: #ffffff;
-
-  font-family: "Russo One", sans-serif;
-  font-size: 15px;
-  font-weight: 400;
-}
-
-.case-card__price img {
-  display: block;
-  width: 19px;
-  height: 19px;
-  object-fit: contain;
-}
-
-/* ======================================
-   ЦВЕТА
-====================================== */
-
-.case-card--purple {
-  --case-color: #a46aff;
-}
-
-.case-card--red {
-  --case-color: #ff5252;
-}
-
-.case-card--pink {
-  --case-color: #ff48b8;
-}
-
-.case-card--blue {
-  --case-color: #35c8ff;
-}
-
-/* ======================================
-   СКРЫТИЕ
-====================================== */
-
-.case-card[hidden] {
-  display: none !important;
-}
-
-/* ======================================
-   МАЛЕНЬКИЕ ЭКРАНЫ
-====================================== */
-
-@media (max-width: 360px) {
-  .cases-grid {
-    gap: 9px;
-  }
-
-  .case-card {
-    padding: 11px 7px 8px;
-    border-radius: 17px;
-  }
-
-  .case-card__name {
-    font-size: 12px;
-  }
-
-  .cases-filter {
-    padding: 0 13px;
-    min-height: 38px;
-    font-size: 10px;
-  }
-
-  .case-card__price {
-    font-size: 14px;
-    min-height: 35px;
-  }
-}
-
-
-/* ======================================
-   SHADROP — CASE DESIGN UPDATE
-====================================== */
-
-/* ===== КНОПКА НАЗАД ===== */
-
-.shadrop-case-header {
-  margin-bottom: 18px;
-}
-
-.shadrop-case-back {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-
-  padding: 10px 15px;
-
-  border: 1px solid #363640;
-  border-radius: 14px;
-
-  background: #1b1b24;
-  color: #ffffff;
-
-  font-family: "Russo One", sans-serif;
-  font-size: 13px;
-  font-weight: 400;
-
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-  cursor: pointer;
-}
-
-.shadrop-case-back__arrow {
-  font-family: Arial, sans-serif;
-  font-size: 25px;
-  font-weight: 400;
-  line-height: 12px;
-}
-
-.shadrop-case-back:active {
-  transform: scale(0.96);
-}
-
-/* ===== КВАДРАТНЫЕ ЭЛЕМЕНТЫ РУЛЕТКИ ===== */
-
-.shadrop-roulette {
-  height: 160px;
-  margin-top: 0;
-  margin-bottom: 20px;
-}
-
-.shadrop-roulette__viewport {
-  inset: 10px 0;
-}
-
-.shadrop-roulette__track {
-  gap: 10px;
-  align-items: center;
-}
-
-.shadrop-roulette__item {
-  flex: 0 0 112px;
-
-  width: 112px;
-  height: 112px;
-  aspect-ratio: 1 / 1;
-
-  padding: 8px;
-
-  border-radius: 18px;
-}
-
-.shadrop-roulette__item img {
-  width: 92px;
-  height: 92px;
-  object-fit: contain;
-}
-
-/* ===== КНОПКА ДЕМО ===== */
-
-.shadrop-demo-button {
-  min-width: 80px;
-  padding: 0 14px;
-
-  font-family: "Russo One", sans-serif;
-  font-size: 13px;
-}
-
-/* ===== НАГРАДЫ: ТРИ В СТРОКЕ ===== */
-
-.shadrop-case-rewards {
-  margin-top: 34px;
-}
-
-.shadrop-case-rewards__grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 9px;
-}
-
-/* ===== КАРТОЧКА ПОДАРКА ===== */
-
-.shadrop-reward-card {
+.cases-page .case-card {
   position: relative;
 
   display: flex;
@@ -486,115 +329,213 @@
   align-items: center;
   justify-content: flex-start;
 
+  gap: 8px;
+
   width: 100%;
   min-width: 0;
-  height: auto;
-  aspect-ratio: auto;
 
-  padding: 9px 6px 12px;
+  padding: 0 4px;
 
-  border-radius: 16px;
-  overflow: hidden;
-}
+  border: none;
+  border-radius: 0;
 
-/* Изображение подарка */
+  background: transparent;
 
-.shadrop-reward-card__image {
-  display: block;
-
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-
-  margin: 0;
-
-  object-fit: contain;
-}
-
-/* Название */
-
-.shadrop-reward-card__name {
-  display: block;
-
-  width: 100%;
-  margin-top: 7px;
+  box-shadow: none;
 
   color: #ffffff;
 
-  font-family: "Russo One", sans-serif;
-  font-size: 10px;
-  font-weight: 400;
-  line-height: 1.3;
+  cursor: pointer;
 
-  text-align: center;
+  -webkit-tap-highlight-color: transparent;
 
-  overflow-wrap: anywhere;
+  transition: transform 0.2s ease;
 }
 
-/* Стоимость */
-
-.shadrop-reward-card__value {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-
-  margin-top: auto;
-  padding-top: 8px;
-
-  color: #ffffff;
-
-  font-family: "Russo One", sans-serif;
-  font-size: 11px;
+.cases-page .case-card:active {
+  transform: scale(0.96);
 }
 
-/* Иконка Telegram Stars */
 
-.shadrop-reward-card__value img {
-  display: block;
-  width: 15px;
-  height: 15px;
-  object-fit: contain;
-}
+/* Убираем старые эффекты карточек */
 
-/* Скрываем только редкость */
-
-.shadrop-reward-card__rarity {
+.cases-page .case-card::before,
+.cases-page .case-card::after {
   display: none;
 }
 
-/* ===== УЗКИЕ ЭКРАНЫ ===== */
 
-@media (max-width: 360px) {
-  .shadrop-roulette {
-    height: 148px;
+/* ========================================
+   ИЗОБРАЖЕНИЕ КЕЙСА
+======================================== */
+
+.cases-page .case-card__image {
+  display: block;
+
+  width: 100%;
+  max-width: 160px;
+
+  height: 145px;
+
+  margin: 0 auto;
+
+  object-fit: contain;
+
+  filter: drop-shadow(
+    0 5px 8px rgba(0, 0, 0, 0.18)
+  );
+
+  pointer-events: none;
+}
+
+
+/* ========================================
+   НАЗВАНИЕ КЕЙСА
+======================================== */
+
+.cases-page .case-card__name {
+  display: block;
+
+  width: 100%;
+
+  color: #ffffff;
+
+  font-family: "Unbounded", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+
+  text-align: center;
+}
+
+
+/* ========================================
+   КНОПКА КЕЙСА
+======================================== */
+
+.cases-page .case-card__price {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  width: max-content;
+  min-width: 108px;
+  min-height: 37px;
+
+  margin-top: 2px;
+
+  padding: 0 14px;
+
+  border: 1px solid #FFCD00;
+  border-radius: 999px;
+
+  background: #151820;
+
+  color: #ffffff;
+
+  font-family: "Science Gothic", sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+/* Числовая стоимость */
+
+.cases-page .case-card__price .price-number {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.case-card__price img {
+  width: 17px;
+  height: 17px;
+
+  object-fit: contain;
+}
+
+
+/* ========================================
+   ПУСТАЯ КАТЕГОРИЯ
+======================================== */
+
+.cases-empty {
+  grid-column: 1 / -1;
+
+  align-self: center;
+
+  padding: 30px 10px;
+
+  color: #92939A;
+
+  font-family: "Onest", sans-serif;
+  font-size: 13px;
+
+  text-align: center;
+}
+
+
+/* ========================================
+   СКРЫТИЕ ЭЛЕМЕНТОВ
+======================================== */
+
+.cases-page [hidden] {
+  display: none !important;
+}
+
+
+/* ========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+======================================== */
+
+@media (max-width: 340px) {
+
+  .cases-page {
+    gap: 12px;
   }
 
-  .shadrop-roulette__item {
-    flex-basis: 100px;
-    width: 100px;
-    height: 100px;
+  .cases-title {
+    font-size: 12px;
   }
 
-  .shadrop-roulette__item img {
-    width: 82px;
-    height: 82px;
+  .cases-category-title {
+    font-size: 14px;
   }
 
-  .shadrop-case-rewards__grid {
-    gap: 6px;
+  .cases-page .cases-tool {
+    flex-basis: 30px;
+
+    width: 30px;
+    height: 30px;
   }
 
-  .shadrop-reward-card {
-    padding: 7px 4px 10px;
-    border-radius: 13px;
-  }
+  .cases-filters .cases-filter {
+    height: 30px;
 
-  .shadrop-reward-card__name {
+    padding: 0 11px;
+
     font-size: 9px;
   }
 
-  .shadrop-reward-card__value {
+  .cases-page .case-card__image {
+    height: 125px;
+  }
+
+  .cases-page .case-card__name {
     font-size: 10px;
   }
+
+  .cases-page .case-card__price {
+    min-width: 95px;
+    min-height: 33px;
+
+    padding: 0 10px;
+
+    font-size: 8px;
+  }
+
 }
