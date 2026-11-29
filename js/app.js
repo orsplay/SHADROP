@@ -252,12 +252,12 @@ function getPageContainer(id) {
 async function loadPage(container, path, key) {
   if (!container) return false;
 
-  // Если запрос уже выполняется,
-  // используем существующий.
-
   if (!pageRequests[key]) {
     pageRequests[key] = (async () => {
-      const response = await fetch(path);
+
+      const response = await fetch(path, {
+        cache: 'no-store'
+      });
 
       if (!response.ok) {
         throw new Error('HTTP ' + response.status);
@@ -383,11 +383,11 @@ async function showSelectedPage(page) {
 
     if (!profileLoaded) {
 
-      const loaded = await loadPage(
-        profileContainer,
-        'pages/profile.html?v=6',
-        'profile'
-      );
+const loaded = await loadPage(
+  upgradeContainer,
+  `pages/upgrade.html?v=${Date.now()}&update=2`,
+  'upgrade'
+);
 
       if (!loaded) return;
 
