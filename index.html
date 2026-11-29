@@ -43,26 +43,47 @@
   <main class="screen" id="screen" aria-label="Игры">
 
     <header class="topbar">
-      <div class="topbar-actions">
 
-        <!-- Баланс -->
-        <button class="balance-chip" type="button" aria-label="Баланс">
-          <span class="balance-chip__amount">0</span>
-          <img class="balance-chip__coin" src="assets/icons/telegram-star.png" alt="">
-        </button>
+  <div class="topbar-logo">
+    <span>SHA</span><span>DROP</span>
+  </div>
 
-        <!-- Пополнение -->
-        <button class="deposit-button" type="button" aria-label="Пополнить">
-          <span class="plus-icon"></span>
-        </button>
+  <div class="topbar-actions">
 
-        <!-- Аватар пользователя -->
-        <button class="profile-button" type="button" aria-label="Профиль">
-          <img class="profile-button__icon telegram-user-photo" src="assets/icons/profile.png" alt="">
-        </button>
+    <div class="balance-panel">
 
-      </div>
-    </header>
+      <button class="balance-chip" type="button"
+        aria-label="Баланс">
+
+        <span class="balance-chip__amount">0</span>
+
+        <img class="balance-chip__coin"
+          src="assets/icons/telegram-star.png"
+          alt="">
+
+      </button>
+
+      <button class="deposit-button" type="button"
+        aria-label="Пополнить">
+
+        <span class="plus-icon"></span>
+
+      </button>
+
+    </div>
+
+    <button class="profile-button" type="button"
+      aria-label="Профиль">
+
+      <img class="profile-button__icon telegram-user-photo"
+        src="assets/icons/profile.png"
+        alt="">
+
+    </button>
+
+  </div>
+
+</header>
 
     <!-- LIVE: последние выигрыши -->
     <section class="live-row" aria-label="Последние выигрыши">
