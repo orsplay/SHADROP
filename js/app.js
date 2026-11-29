@@ -454,3 +454,11 @@ if (window.ResizeObserver) {
     new ResizeObserver(updateHeaderSpacing).observe(header);
   }
 }
+
+document.querySelectorAll(
+  '#bottomNav .nav-icon:not(.telegram-user-photo)'
+).forEach((img) => {
+  const url = new URL(img.src);
+  url.searchParams.set('v', Date.now());
+  img.src = url.href;
+});
