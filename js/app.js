@@ -379,28 +379,28 @@ async function showSelectedPage(page) {
      ПРОФИЛЬ
   ======================================== */
 
-  if (page === 'profile') {
+if (page === 'profile') {
 
-    if (!profileLoaded) {
+  if (!profileLoaded) {
 
-const loaded = await loadPage(
-  upgradeContainer,
-  `pages/upgrade.html?v=${Date.now()}&update=2`,
-  'upgrade'
-);
+    const loaded = await loadPage(
+      profileContainer,
+      'pages/profile.html?v=7',
+      'profile'
+    );
 
-      if (!loaded) return;
+    if (!loaded) return;
 
-      profileLoaded = true;
+    profileLoaded = true;
 
-    }
-
-    if (currentPage !== 'profile') return;
-
-    window.renderShadropProfile?.();
-
-    return;
   }
+
+  if (currentPage !== 'profile') return;
+
+  window.renderShadropProfile?.();
+
+  return;
+}
 
 
   /* ========================================
