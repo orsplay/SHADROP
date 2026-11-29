@@ -1,0 +1,432 @@
+/* ========================================
+   SHADROP — ГЛАВНАЯ СТРАНИЦА
+======================================== */
+
+.sd-home {
+  --yellow: #FFCD00;
+  --panel: #151820;
+
+  --heading: "Unbounded", sans-serif;
+  --body: "Onest", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+
+  padding: 0 0 24px;
+
+  color: #ffffff;
+
+  font-family: var(--body);
+}
+
+.sd-home[hidden] {
+  display: none !important;
+}
+
+.sd-home * {
+  box-sizing: border-box;
+}
+
+
+/* ========================================
+   БАННЕР
+======================================== */
+
+.sd-banner {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 132px;
+  aspect-ratio: 2.65;
+
+  border-radius: 20px;
+
+  background:
+    radial-gradient(
+      ellipse at 90% 85%,
+      #604300,
+      transparent 65%
+    ),
+    linear-gradient(
+      135deg,
+      #282005,
+      #101219 50%
+    );
+}
+
+
+/* Сетка на фоне */
+
+.sd-banner::before,
+.sd-game::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: -1;
+
+  background-image:
+    linear-gradient(
+      #ffffff08 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      #ffffff08 1px,
+      transparent 1px
+    );
+
+  background-size: 16px 16px;
+
+  pointer-events: none;
+}
+
+
+/* Изображение баннера */
+
+.sd-banner-art {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+
+  width: 48%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: right bottom;
+
+  z-index: -1;
+}
+
+
+/* Текст баннера */
+
+.sd-banner-copy {
+  position: relative;
+
+  padding: 15px 12px;
+
+  z-index: 1;
+}
+
+.sd-banner-copy small {
+  font: 700 clamp(8px, 2.5vw, 11px)
+    var(--heading);
+
+  color: var(--yellow);
+}
+
+.sd-banner-copy h1 {
+  font: 700 clamp(15px, 4.6vw, 21px)/1.2
+    var(--heading);
+
+  margin: 7px 0;
+}
+
+
+/* ========================================
+   КНОПКИ ГЛАВНОЙ
+======================================== */
+
+.sd-home button {
+  font: 700 10px var(--heading);
+
+  border: 0;
+  border-radius: 30px;
+
+  background: var(--yellow);
+  color: #101010;
+
+  padding: 9px 14px;
+
+  cursor: pointer;
+}
+
+.sd-home button:disabled {
+  background: #282b32;
+  color: #b8bbc4;
+
+  cursor: default;
+}
+
+
+/* ========================================
+   ЗАГОЛОВКИ
+======================================== */
+
+.sd-heading {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  margin: 0;
+
+  color: var(--yellow);
+
+  font: 700 12px/1.5 var(--heading);
+}
+
+
+/* Зелёная точка LIVE */
+
+.sd-heading i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #62d34d;
+}
+
+.sd-heading small {
+  font: 600 9px var(--body);
+
+  color: #9b9da5;
+
+  margin-left: auto;
+}
+
+
+/* ========================================
+   LIVE WINS
+======================================== */
+
+.sd-live {
+  display: flex;
+
+  gap: 8px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+
+  min-width: 0;
+}
+
+.sd-live::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* Карточка подарка */
+
+.sd-live-card {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  flex: 0 0 140px;
+
+  padding: 5px;
+
+  border: 1px solid #30343e;
+  border-radius: 24px;
+
+  background: #1b1e27;
+
+  min-width: 0;
+}
+
+
+/* Аватар */
+
+.sd-avatar {
+  flex: 0 0 28px;
+
+  height: 28px;
+
+  border-radius: 50%;
+
+  background: #343740;
+}
+
+
+/* Информация */
+
+.sd-live-card div {
+  flex: 1;
+
+  min-width: 0;
+}
+
+.sd-live-card b,
+.sd-live-card small {
+  display: block;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sd-live-card b {
+  font-size: 9px;
+}
+
+.sd-live-card small {
+  font-size: 8px;
+
+  color: #a0a3ae;
+}
+
+
+/* Изображение подарка */
+
+.sd-live-card img {
+  width: 29px;
+  height: 29px;
+
+  object-fit: contain;
+}
+
+
+/* ========================================
+   ПОПУЛЯРНЫЕ ИГРЫ
+======================================== */
+
+.sd-games {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 10px;
+}
+
+
+/* Карточка игры */
+
+.sd-game {
+  position: relative;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  min-width: 0;
+
+  aspect-ratio: 1.28;
+  min-height: 122px;
+
+  border: 1px solid
+    color-mix(
+      in srgb,
+      var(--game-color) 65%,
+      #151820
+    );
+
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      ellipse at 85% 90%,
+      color-mix(
+        in srgb,
+        var(--game-color) 23%,
+        transparent
+      ),
+      transparent 75%
+    ),
+    #101219;
+
+  padding: 12px 9px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* Название игры */
+
+.sd-game h3 {
+  font: 800 clamp(11px, 4vw, 18px)/1.2
+    var(--heading);
+
+  margin: 0;
+
+  z-index: 1;
+}
+
+
+/* Маленькая плашка */
+
+.sd-tag {
+  font: 700 9px var(--body);
+
+  color: #d5d7dd;
+
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+
+  padding: 2px 6px;
+
+  margin-top: 4px;
+}
+
+
+/* Изображение игры */
+
+.sd-game img {
+  position: absolute;
+
+  right: 0;
+  bottom: 5%;
+
+  width: 60%;
+  height: 72%;
+
+  object-fit: contain;
+
+  z-index: -1;
+}
+
+
+/* Кнопка карточки */
+
+.sd-game button {
+  margin-top: auto;
+
+  padding: 8px 12px;
+
+  font-size: 9px;
+}
+
+
+/* ========================================
+   МОБИЛЬНАЯ АДАПТАЦИЯ
+======================================== */
+
+@media (max-width: 340px) {
+
+  .sd-game {
+    padding: 9px 7px;
+
+    min-height: 110px;
+  }
+
+  .sd-games {
+    gap: 7px;
+  }
+
+  .sd-heading {
+    font-size: 10px;
+  }
+
+  .sd-banner-copy {
+    padding: 12px 9px;
+  }
+
+}

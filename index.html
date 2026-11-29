@@ -1,307 +1,431 @@
-
 <!doctype html>
 <html lang="ru">
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0D1017">
+
   <title>SHADROP</title>
   <link rel="icon" href="data:,">
 
+  <!-- Шрифты -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
 
   <!-- Telegram WebApp -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
-
   <!-- Автоматическая версия файлов -->
+  <script>
+    const version = Date.now();
 
-<script>
-  const version = Date.now();
+    document.write(`
+      <link rel="stylesheet" href="css/main.css?v=${version}">
+      <link rel="stylesheet" href="css/profile.css?v=${version}">
+      <link rel="stylesheet" href="css/cases.css?v=${version}">
+      <link rel="stylesheet" href="css/case.css?v=${version}">
+      <link rel="stylesheet" href="css/games.css?v=${version}">
 
-  document.write(`
-    <link rel="stylesheet" href="css/main.css?v=${version}">
-    <link rel="stylesheet" href="css/profile.css?v=${version}">
-    <link rel="stylesheet" href="css/cases.css?v=${version}">
-    <link rel="stylesheet" href="css/case.css?v=${version}">
+      <script defer src="js/case-config.js?v=${version}"><\/script>
+      <script defer src="js/app.js?v=${version}"><\/script>
+      <script defer src="js/profile.js?v=${version}"><\/script>
+      <script defer src="js/cases.js?v=${version}"><\/script>
+      <script defer src="js/case.js?v=${version}"><\/script>
+    `);
+  </script>
 
-    <script defer src="js/case-config.js?v=${version}"><\/script>
-    <script defer src="js/app.js?v=${version}"><\/script>
-    <script defer src="js/profile.js?v=${version}"><\/script>
-    <script defer src="js/cases.js?v=${version}"><\/script>
-    <script defer src="js/case.js?v=${version}"><\/script>
-  `);
-</script>
 </head>
 
-
 <body>
+
   <main class="screen" id="screen" aria-label="Игры">
+
+    <!-- ===== ВЕРХНЯЯ ПАНЕЛЬ ===== -->
 
     <header class="topbar">
 
-  <div class="topbar-logo">
-    <span>SHA</span><span>DROP</span>
-  </div>
-
-  <div class="topbar-actions">
-
-    <div class="balance-panel">
-
-      <button class="balance-chip" type="button"
-        aria-label="Баланс">
-
-        <span class="balance-chip__amount">0</span>
-
-        <img class="balance-chip__coin"
-          src="assets/icons/telegram-star.png"
-          alt="">
-
-      </button>
-
-      <button class="deposit-button" type="button"
-        aria-label="Пополнить">
-
-        <span class="plus-icon"></span>
-
-      </button>
-
-    </div>
-
-    <button class="profile-button" type="button"
-      aria-label="Профиль">
-
-      <img class="profile-button__icon telegram-user-photo"
-        src="assets/icons/profile.png"
-        alt="">
-
-    </button>
-
-  </div>
-
-</header>
-
-    <!-- LIVE: последние выигрыши -->
-    <section class="live-row" aria-label="Последние выигрыши">
-
-      <!-- Вертикальная плашка LIVE -->
-      <div class="live-label">
-        <span class="live-label__dot"></span>
-        <span class="live-label__text">LIVE</span>
+      <div class="topbar-logo">
+        <span>SHA</span><span>DROP</span>
       </div>
 
-      <!-- Горизонтальная лента -->
-      <div class="live-list">
+      <div class="topbar-actions">
 
-        <!-- Evil Eye: Event Horizon -->
-        <article class="live-card live-card--purple">
+        <div class="balance-panel">
+
+          <button class="balance-chip"
+            type="button"
+            aria-label="Баланс">
+
+            <span class="balance-chip__amount">0</span>
+
+            <img
+              class="balance-chip__coin"
+              src="assets/icons/telegram-star.png"
+              alt=""
+            >
+
+          </button>
+
+          <button
+            class="deposit-button"
+            type="button"
+            aria-label="Пополнить">
+
+            <span class="plus-icon"></span>
+
+          </button>
+
+        </div>
+
+        <button
+          class="profile-button"
+          type="button"
+          aria-label="Профиль">
+
           <img
-            class="live-card__item"
+            class="profile-button__icon telegram-user-photo"
+            src="assets/icons/profile.png"
+            alt=""
+          >
+
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <!-- ===== НОВАЯ ГЛАВНАЯ ===== -->
+
+    <section class="sd-home" aria-label="Игры">
+
+
+      <!-- ===== БАННЕР ===== -->
+
+      <div class="sd-banner">
+
+        <img
+          class="sd-banner-art"
+          src="assets/icons/banners/weekly.png"
+          alt=""
+          onerror="this.hidden=true"
+        >
+
+        <div class="sd-banner-copy">
+
+          <small>КОЛЛЕКЦИЯ НЕДЕЛИ</small>
+
+          <h1>
+            УНИКАЛЬНЫЙ<br>
+            ДРОП!
+          </h1>
+
+          <button
+            type="button"
+            onclick="document.querySelector('.nav-item[data-page=cases]').click()">
+
+            ПЕРЕЙТИ
+
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- ===== LIVE WINS ===== -->
+
+      <h2 class="sd-heading">
+
+        <i></i>
+
+        LIVE WINS
+
+        <small>ДЕМО</small>
+
+      </h2>
+
+      <div class="sd-live">
+
+        <!-- Event Horizon -->
+
+        <article class="sd-live-card">
+
+          <span class="sd-avatar"></span>
+
+          <div>
+            <b>Event Horizon</b>
+            <small>Пример подарка</small>
+          </div>
+
+          <img
             src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp"
-            alt="Evil Eye — Event Horizon"
+            alt=""
           >
-          <div class="live-card__info">
-            <img src="assets/icons/telegram-star.png" alt="">
-            <span>1 500</span>
-          </div>
+
         </article>
 
-        <!-- Liberty Figure: Deputy -->
-        <article class="live-card live-card--blue">
+
+        <!-- Deputy -->
+
+        <article class="sd-live-card">
+
+          <span class="sd-avatar"></span>
+
+          <div>
+            <b>Deputy</b>
+            <small>Пример подарка</small>
+          </div>
+
           <img
-            class="live-card__item"
             src="assets/icons/NFT/Liberty_Figure/Deputy.webp"
-            alt="Liberty Figure — Deputy"
+            alt=""
           >
-          <div class="live-card__info">
-            <img src="assets/icons/telegram-star.png" alt="">
-            <span>3 000</span>
-          </div>
+
         </article>
 
-        <!-- Lollipop: Tamagotchi -->
-        <article class="live-card live-card--pink">
+
+        <!-- Tamagotchi -->
+
+        <article class="sd-live-card">
+
+          <span class="sd-avatar"></span>
+
+          <div>
+            <b>Tamagotchi</b>
+            <small>Пример подарка</small>
+          </div>
+
           <img
-            class="live-card__item"
             src="assets/icons/NFT/Lollipop/Tamagotchi.webp"
-            alt="Lollipop — Tamagotchi"
+            alt=""
           >
-          <div class="live-card__info">
-            <img src="assets/icons/telegram-star.png" alt="">
-            <span>2 500</span>
-          </div>
-        </article>
 
-        <!-- Resistance Dog: Raincoat -->
-        <article class="live-card live-card--green">
-          <img
-            class="live-card__item"
-            src="assets/icons/NFT/Resistance_Dog/Raincoat.webp"
-            alt="Resistance Dog — Raincoat"
-          >
-          <div class="live-card__info">
-            <img src="assets/icons/telegram-star.png" alt="">
-            <span>5 000</span>
-          </div>
-        </article>
-
-        <!-- Toy Bear: Deadpool -->
-        <article class="live-card live-card--red">
-          <img
-            class="live-card__item"
-            src="assets/icons/NFT/Toy Bear/Deadpool.webp"
-            alt="Toy Bear — Deadpool"
-          >
-          <div class="live-card__info">
-            <img src="assets/icons/telegram-star.png" alt="">
-            <span>1 000</span>
-          </div>
         </article>
 
       </div>
+
+
+      <!-- ===== ПОПУЛЯРНЫЕ ИГРЫ ===== -->
+
+      <h2 class="sd-heading">
+        ПОПУЛЯРНЫЕ ИГРЫ
+      </h2>
+
+      <div class="sd-games">
+
+
+        <!-- АПГРЕЙД -->
+
+        <article
+          class="sd-game"
+          style="--game-color: #65c92d">
+
+          <h3>АПГРЕЙД</h3>
+
+          <span class="sd-tag">ДЕМО</span>
+
+          <img
+            src="assets/icons/games/upgrade.png"
+            alt=""
+            onerror="this.hidden=true"
+          >
+
+          <button type="button" disabled>
+            СКОРО
+          </button>
+
+        </article>
+
+
+        <!-- КЕЙСЫ -->
+
+        <article
+          class="sd-game"
+          style="--game-color: #ffcd00">
+
+          <h3>КЕЙСЫ</h3>
+
+          <span class="sd-tag">ДЕМО</span>
+
+          <img
+            src="assets/icons/games/cases.png"
+            alt=""
+            onerror="this.hidden=true"
+          >
+
+          <button
+            type="button"
+            onclick="document.querySelector('.nav-item[data-page=cases]').click()">
+
+            ОБЗОР
+
+          </button>
+
+        </article>
+
+
+        <!-- РАКЕТА -->
+
+        <article
+          class="sd-game"
+          style="--game-color: #e6aa32">
+
+          <h3>РАКЕТА</h3>
+
+          <span class="sd-tag">ДЕМО</span>
+
+          <img
+            src="assets/icons/games/rocket.png"
+            alt=""
+            onerror="this.hidden=true"
+          >
+
+          <button type="button" disabled>
+            СКОРО
+          </button>
+
+        </article>
+
+
+        <!-- СЛОТЫ -->
+
+        <article
+          class="sd-game"
+          style="--game-color: #e54a52">
+
+          <h3>СЛОТЫ</h3>
+
+          <span class="sd-tag">ДЕМО</span>
+
+          <img
+            src="assets/icons/games/slots.png"
+            alt=""
+            onerror="this.hidden=true"
+          >
+
+          <button type="button" disabled>
+            СКОРО
+          </button>
+
+        </article>
+
+      </div>
+
     </section>
 
+  </main>
 
 
-<!-- Баннер -->
-<section class="promo-banner" aria-label="Подарок за пополнение">
+  <!-- ===== НИЖНЕЕ МЕНЮ ===== -->
 
-  <img
-    class="promo-banner__image"
-    src="assets/icons/banner1.png"
-    alt=""
-  >
+  <nav
+    class="bottom-nav"
+    id="bottomNav"
+    aria-label="Основное меню">
 
-  <div class="promo-banner__content">
-    <h2>Подарок</h2>
-    <p>за пополнение</p>
-
-    <button class="promo-banner__button" type="button">
-      Пополнить
-    </button>
-  </div>
-
-</section>
+    <div
+      class="nav-indicator"
+      id="navIndicator"
+      aria-hidden="true">
+    </div>
 
 
-<!-- ===== ИГРЫ SHADROP ===== -->
-<section class="games-section" aria-label="Игры">
+    <!-- Игры -->
 
-  <div class="games-section__header">
-    <div class="games-section__heading">
+    <button
+      class="nav-item is-active"
+      type="button"
+      data-page="games"
+      aria-current="page">
+
       <img
-        class="games-section__icon"
-        src="assets/icons/game.png"
+        class="nav-icon"
+        src="assets/icons/games.png"
         alt=""
       >
-      <h2>Игры</h2>
-    </div>
-  </div>
 
-  <div class="games-grid">
+      <span>ИГРЫ</span>
+
+    </button>
+
+
+    <!-- Кейсы -->
+
+    <button
+      class="nav-item"
+      type="button"
+      data-page="cases">
+
+      <img
+        class="nav-icon"
+        src="assets/icons/cases.png"
+        alt=""
+      >
+
+      <span>КЕЙСЫ</span>
+
+    </button>
+
 
     <!-- Апгрейд -->
+
     <button
-      class="game-tile game-tile--upgrade"
+      class="nav-item"
       type="button"
-      data-game="upgrade"
-      aria-label="Апгрейд"
-    >
+      data-page="upgrade">
+
       <img
-        class="game-tile__image"
+        class="nav-icon"
         src="assets/icons/upgrade.png"
         alt=""
       >
-      <span class="game-tile__name">Апгрейд</span>
+
+      <span>АПГРЕЙД</span>
+
     </button>
 
-    <!-- Кейсы -->
+
+    <!-- Бонусы -->
+
     <button
-      class="game-tile game-tile--cases"
+      class="nav-item"
       type="button"
-      data-game="cases"
-      aria-label="Кейсы"
-    >
+      data-page="bonuses">
+
       <img
-        class="game-tile__image"
-        src="assets/icons/case.png"
+        class="nav-icon"
+        src="assets/icons/bonuse.png"
         alt=""
       >
-      <span class="game-tile__name">Кейсы</span>
+
+      <span>БОНУСЫ</span>
+
     </button>
 
-    <!-- Ракетка -->
+
+    <!-- Профиль -->
+
     <button
-      class="game-tile game-tile--rocket"
+      class="nav-item"
       type="button"
-      data-game="rocket"
-      aria-label="Ракетка"
-    >
+      data-page="profile">
+
       <img
-        class="game-tile__image"
-        src="assets/icons/rocket.png"
+        class="nav-icon telegram-user-photo"
+        src="assets/icons/profile.png"
         alt=""
       >
-      <span class="game-tile__name">Ракетка</span>
+
+      <span>ПРОФИЛЬ</span>
+
     </button>
 
-    <!-- Мины -->
-    <button
-      class="game-tile game-tile--mines"
-      type="button"
-      data-game="mines"
-      aria-label="Мины"
-    >
-      <img
-        class="game-tile__image"
-        src="assets/icons/bumps.png"
-        alt=""
-      >
-      <span class="game-tile__name">Мины</span>
-    </button>
+  </nav>
 
-  </div>
+</body>
 
-</section>
-
-</main>
-
-  <!-- Нижнее меню -->
-<nav class="bottom-nav" id="bottomNav" aria-label="Основное меню">
-
-  <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
-
-  <button class="nav-item is-active" type="button"
-    data-page="games" aria-current="page">
-    <img class="nav-icon" src="assets/icons/games.png" alt="">
-    <span>ИГРЫ</span>
-  </button>
-
-  <button class="nav-item" type="button" data-page="cases">
-    <img class="nav-icon" src="assets/icons/cases.png" alt="">
-    <span>КЕЙСЫ</span>
-  </button>
-
-  <button class="nav-item" type="button" data-page="upgrade">
-    <img class="nav-icon" src="assets/icons/upgrade.png" alt="">
-    <span>АПГРЕЙД</span>
-  </button>
-
-  <button class="nav-item" type="button" data-page="bonuses">
-    <img class="nav-icon" src="assets/icons/bonuse.png" alt="">
-    <span>БОНУСЫ</span>
-  </button>
-
-  <button class="nav-item" type="button" data-page="profile">
-    <img class="nav-icon telegram-user-photo"
-      src="assets/icons/profile.png" alt="">
-    <span>ПРОФИЛЬ</span>
-  </button>
-
-</nav>
+</html>
