@@ -1,3 +1,4 @@
+/* ===== TELEGRAM WEBAPP ===== */
 
 const tg = window.Telegram?.WebApp;
 
@@ -32,7 +33,10 @@ const labels = {
   profile: 'Профиль'
 };
 
-/* ===== НИЖНЯЯ НАВИГАЦИЯ ===== */
+
+/* ========================================
+   НИЖНЯЯ НАВИГАЦИЯ
+======================================== */
 
 function moveIndicator(activeButton) {
   if (!nav || !navIndicator || !activeButton) return;
@@ -93,7 +97,10 @@ window.addEventListener('load', () => {
   }
 });
 
-/* ===== ВЕРХНИЕ КНОПКИ ===== */
+
+/* ========================================
+   ВЕРХНИЕ КНОПКИ
+======================================== */
 
 const balanceButton = document.querySelector('.balance-chip');
 const depositButton = document.querySelector('.deposit-button');
@@ -125,20 +132,28 @@ profileButton?.addEventListener('click', () => {
   }
 });
 
-/* ===== СОСТОЯНИЕ СТРАНИЦ ===== */
+
+/* ========================================
+   СОСТОЯНИЕ СТРАНИЦ
+======================================== */
 
 let profileLoaded = false;
 let casesLoaded = false;
 let caseLoaded = false;
+let upgradeLoaded = false;
 
 let currentPage = 'games';
 let selectedCaseId = null;
 
 // Храним запросы, чтобы не загружать
 // одну и ту же страницу несколько раз.
+
 const pageRequests = {};
 
-/* ===== ОТКРЫТИЕ КЕЙСА ===== */
+
+/* ========================================
+   ОТКРЫТИЕ КЕЙСА
+======================================== */
 
 window.openShadropCase = function (caseId) {
   if (!caseId) return;
@@ -147,6 +162,7 @@ window.openShadropCase = function (caseId) {
 
   // В нижнем меню оставляем активной
   // вкладку "Кейсы".
+
   const casesTab = document.querySelector(
     '.nav-item[data-page="cases"]'
   );
@@ -172,7 +188,10 @@ window.openShadropCase = function (caseId) {
   tg?.HapticFeedback?.selectionChanged?.();
 };
 
-/* ===== ВОЗВРАЩЕНИЕ В КАТАЛОГ ===== */
+
+/* ========================================
+   ВОЗВРАЩЕНИЕ В КАТАЛОГ
+======================================== */
 
 window.closeShadropCase = function () {
   const casesTab = document.querySelector(
@@ -186,7 +205,27 @@ window.closeShadropCase = function () {
   }
 };
 
-/* ===== СОЗДАНИЕ КОНТЕЙНЕРОВ ===== */
+
+/* ========================================
+   ОТКРЫТИЕ АПГРЕЙДА
+======================================== */
+
+window.openShadropUpgrade = function () {
+  const upgradeTab = document.querySelector(
+    '.nav-item[data-page="upgrade"]'
+  );
+
+  if (upgradeTab) {
+    setActive(upgradeTab);
+  } else {
+    showSelectedPage('upgrade');
+  }
+};
+
+
+/* ========================================
+   СОЗДАНИЕ КОНТЕЙНЕРОВ
+======================================== */
 
 function getPageContainer(id) {
   if (!screen) return null;
@@ -195,6 +234,7 @@ function getPageContainer(id) {
 
   if (!container) {
     container = document.createElement('div');
+
     container.id = id;
     container.hidden = true;
 
@@ -204,13 +244,17 @@ function getPageContainer(id) {
   return container;
 }
 
-/* ===== ЗАГРУЗКА HTML ===== */
+
+/* ========================================
+   ЗАГРУЗКА HTML
+======================================== */
 
 async function loadPage(container, path, key) {
   if (!container) return false;
 
   // Если запрос уже выполняется,
   // используем существующий.
+
   if (!pageRequests[key]) {
     pageRequests[key] = (async () => {
       const response = await fetch(path);
@@ -229,8 +273,11 @@ async function loadPage(container, path, key) {
 
   try {
     return await pageRequests[key];
+
   } catch (error) {
+
     // Разрешаем повторную загрузку после ошибки.
+
     delete pageRequests[key];
 
     console.error(
@@ -245,65 +292,97 @@ async function loadPage(container, path, key) {
   }
 }
 
-/* ===== ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ SHADROP ===== */
+
+/* ========================================
+   ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ SHADROP
+======================================== */
 
 async function showSelectedPage(page) {
   if (!screen) return;
 
   currentPage = page;
 
-  // Контейнер профиля
+
+  /* ===== КОНТЕЙНЕР ПРОФИЛЯ ===== */
+
   const profileContainer = getPageContainer(
     'profilePageContainer'
   );
 
-  // Контейнер каталога кейсов
+
+  /* ===== КОНТЕЙНЕР КАТАЛОГА КЕЙСОВ ===== */
+
   const casesContainer = getPageContainer(
     'casesPageContainer'
   );
 
-  // Контейнер универсального кейса
+
+  /* ===== КОНТЕЙНЕР УНИВЕРСАЛЬНОГО КЕЙСА ===== */
+
   const caseContainer = getPageContainer(
     'casePageContainer'
   );
 
+
+  /* ===== КОНТЕЙНЕР АПГРЕЙДА ===== */
+
+  const upgradeContainer = getPageContainer(
+    'upgradePageContainer'
+  );
+
+
   if (
     !profileContainer ||
     !casesContainer ||
-    !caseContainer
+    !caseContainer ||
+    !upgradeContainer
   ) {
     return;
   }
 
-  // Скрываем стандартное содержимое главной.
+
+  /* ===== СКРЫВАЕМ СОДЕРЖИМОЕ ГЛАВНОЙ ===== */
+
   // Верхнюю панель оставляем видимой.
+
   Array.from(screen.children).forEach((element) => {
+
     if (
       element.classList.contains('topbar') ||
       element.id === 'profilePageContainer' ||
       element.id === 'casesPageContainer' ||
-      element.id === 'casePageContainer'
+      element.id === 'casePageContainer' ||
+      element.id === 'upgradePageContainer'
     ) {
       return;
     }
 
     element.hidden = page !== 'games';
+
   });
 
-  // Показываем нужный контейнер
+
+  /* ===== ПОКАЗЫВАЕМ НУЖНЫЙ КОНТЕЙНЕР ===== */
+
   profileContainer.hidden = page !== 'profile';
   casesContainer.hidden = page !== 'cases';
   caseContainer.hidden = page !== 'case';
+  upgradeContainer.hidden = page !== 'upgrade';
 
   screen.setAttribute(
     'aria-label',
     labels[page] || ''
   );
 
-  /* ===== ПРОФИЛЬ ===== */
+
+  /* ========================================
+     ПРОФИЛЬ
+  ======================================== */
 
   if (page === 'profile') {
+
     if (!profileLoaded) {
+
       const loaded = await loadPage(
         profileContainer,
         'pages/profile.html?v=6',
@@ -313,6 +392,7 @@ async function showSelectedPage(page) {
       if (!loaded) return;
 
       profileLoaded = true;
+
     }
 
     if (currentPage !== 'profile') return;
@@ -322,19 +402,25 @@ async function showSelectedPage(page) {
     return;
   }
 
-  /* ===== КАТАЛОГ КЕЙСОВ ===== */
+
+  /* ========================================
+     КАТАЛОГ КЕЙСОВ
+  ======================================== */
 
   if (page === 'cases') {
+
     if (!casesLoaded) {
+
       const loaded = await loadPage(
         casesContainer,
-        'pages/cases.html?v=1',
+        `pages/cases.html?v=${Date.now()}`,
         'cases'
       );
 
       if (!loaded) return;
 
       casesLoaded = true;
+
     }
 
     if (currentPage !== 'cases') return;
@@ -344,69 +430,145 @@ async function showSelectedPage(page) {
     return;
   }
 
-  /* ===== УНИВЕРСАЛЬНАЯ СТРАНИЦА КЕЙСА ===== */
 
-if (page === 'case') {
-  if (!caseLoaded) {
-    const loaded = await loadPage(
-      caseContainer,
-      `pages/case.html?v=${Date.now()}`,
-      'case'
+  /* ========================================
+     УНИВЕРСАЛЬНАЯ СТРАНИЦА КЕЙСА
+  ======================================== */
+
+  if (page === 'case') {
+
+    if (!caseLoaded) {
+
+      const loaded = await loadPage(
+        caseContainer,
+        `pages/case.html?v=${Date.now()}`,
+        'case'
+      );
+
+      if (!loaded) return;
+
+      caseLoaded = true;
+
+    }
+
+    if (currentPage !== 'case') return;
+
+    caseContainer.hidden = false;
+
+    const casePage = caseContainer.querySelector(
+      '.shadrop-case-page'
     );
 
-    if (!loaded) return;
+    if (!casePage) {
 
-    caseLoaded = true;
-  }
+      console.error(
+        'SHADROP: содержимое case.html не найдено'
+      );
 
-  if (currentPage !== 'case') return;
+      caseContainer.textContent =
+        'Ошибка: не удалось найти содержимое страницы кейса.';
 
-  caseContainer.hidden = false;
+      return;
+    }
 
-  const casePage = caseContainer.querySelector(
-    '.shadrop-case-page'
-  );
+    if (typeof window.renderShadropCase !== 'function') {
 
-  if (!casePage) {
-    console.error(
-      'SHADROP: содержимое case.html не найдено'
+      console.error(
+        'SHADROP: скрипт js/case.js не загружен'
+      );
+
+      return;
+    }
+
+    console.log(
+      'SHADROP: открываем кейс',
+      selectedCaseId
     );
 
-    caseContainer.textContent =
-      'Ошибка: не удалось найти содержимое страницы кейса.';
+    window.renderShadropCase(selectedCaseId);
 
     return;
   }
 
-  if (typeof window.renderShadropCase !== 'function') {
-    console.error(
-      'SHADROP: скрипт js/case.js не загружен'
+
+  /* ========================================
+     АПГРЕЙД
+  ======================================== */
+
+  if (page === 'upgrade') {
+
+    if (!upgradeLoaded) {
+
+      const loaded = await loadPage(
+        upgradeContainer,
+        `pages/upgrade.html?v=${Date.now()}`,
+        'upgrade'
+      );
+
+      if (!loaded) return;
+
+      upgradeLoaded = true;
+
+    }
+
+    if (currentPage !== 'upgrade') return;
+
+    upgradeContainer.hidden = false;
+
+    const upgradePage = upgradeContainer.querySelector(
+      '.upgrade-page'
+    );
+
+    if (!upgradePage) {
+
+      console.error(
+        'SHADROP: содержимое upgrade.html не найдено'
+      );
+
+      upgradeContainer.textContent =
+        'Ошибка: не удалось загрузить раздел апгрейда.';
+
+      return;
+    }
+
+    if (typeof window.initUpgrade !== 'function') {
+
+      console.error(
+        'SHADROP: скрипт js/upgrade.js не загружен'
+      );
+
+      return;
+    }
+
+    window.initUpgrade();
+
+    console.log(
+      'SHADROP: страница апгрейда открыта'
     );
 
     return;
   }
 
-  console.log(
-    'SHADROP: открываем кейс',
-    selectedCaseId
-  );
 
-  window.renderShadropCase(selectedCaseId);
-
-  return;
-}
-
-  /* ===== ГЛАВНАЯ И ОСТАЛЬНЫЕ ВКЛАДКИ ===== */
+  /* ========================================
+     ГЛАВНАЯ И ОСТАЛЬНЫЕ ВКЛАДКИ
+  ======================================== */
 
   // Для games отображается исходная главная.
   // Вкладку bonuses подключим позднее.
+
 }
 
-/* ===== ОБРАБОТКА НАЖАТИЙ НА КЕЙСЫ ===== */
+
+/* ========================================
+   ОБРАБОТКА НАЖАТИЙ НА КЕЙСЫ
+======================================== */
 
 // Делегирование событий позволяет работать
 // с карточками, загруженными через fetch().
+
 document.addEventListener('click', (event) => {
+
   if (!(event.target instanceof Element)) return;
 
   const card = event.target.closest(
@@ -420,11 +582,16 @@ document.addEventListener('click', (event) => {
   if (!caseId) return;
 
   window.openShadropCase(caseId);
+
 });
 
-/* ===== ВЫСОТА ВЕРХНЕЙ ПАНЕЛИ ===== */
+
+/* ========================================
+   ВЫСОТА ВЕРХНЕЙ ПАНЕЛИ
+======================================== */
 
 function updateHeaderSpacing() {
+
   const header = document.querySelector('.topbar');
 
   if (!header) return;
@@ -435,6 +602,7 @@ function updateHeaderSpacing() {
     '--header-height',
     `${height}px`
   );
+
 }
 
 window.addEventListener(
@@ -448,37 +616,67 @@ window.addEventListener(
 );
 
 if (window.ResizeObserver) {
+
   const header = document.querySelector('.topbar');
 
   if (header) {
-    new ResizeObserver(updateHeaderSpacing).observe(header);
+
+    new ResizeObserver(
+      updateHeaderSpacing
+    ).observe(header);
+
   }
+
 }
+
+
+/* ========================================
+   ОБНОВЛЕНИЕ ИКОНОК НИЖНЕГО МЕНЮ
+======================================== */
 
 document.querySelectorAll(
   '#bottomNav .nav-icon:not(.telegram-user-photo)'
 ).forEach((img) => {
+
   const url = new URL(img.src);
+
   url.searchParams.set('v', Date.now());
+
   img.src = url.href;
+
 });
+
 
 /* ========================================
    ЗАПРЕТ МАСШТАБИРОВАНИЯ НА IOS
 ======================================== */
 
-["gesturestart", "gesturechange", "gestureend"].forEach((eventName) => {
+[
+  "gesturestart",
+  "gesturechange",
+  "gestureend"
+].forEach((eventName) => {
+
   document.addEventListener(eventName, (event) => {
+
     event.preventDefault();
+
   }, { passive: false });
+
 });
 
 document.addEventListener("touchmove", (event) => {
+
   if (event.touches.length > 1) {
+
     event.preventDefault();
+
   }
+
 }, { passive: false });
 
 document.addEventListener("dblclick", (event) => {
+
   event.preventDefault();
+
 }, { passive: false });
