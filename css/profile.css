@@ -1,963 +1,582 @@
+/* ========================================
+   SHADROP — ПРОФИЛЬ
+======================================== */
 
 .player-profile {
+  --yellow: #FFCD00;
+  --panel: #161922;
+  --muted: #858995;
+
+  --heading: "Unbounded", sans-serif;
+  --button: "Science Gothic", sans-serif;
+  --body: "Onest", sans-serif;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
   width: 100%;
+  min-width: 0;
+
   margin-top: 10px;
+
+  padding-bottom: calc(
+    100px + env(safe-area-inset-bottom, 0px)
+  );
+
+  font-family: var(--body);
+  color: #FFFFFF;
 }
 
-/* ===== ОСНОВНАЯ КАРТОЧКА ===== */
-
-.player-card {
-  width: 100%;
-  background: #111111;
-  border: none;
-  border-radius: 22px;
-  overflow: hidden;
+.player-profile * {
+  box-sizing: border-box;
 }
 
-/* Верхняя часть */
-
-.player-card__top {
-  padding: 24px 18px 18px;
-  background: #171717;
-  border: 1px solid #242424;
-  border-radius: 21px;
-  box-shadow:
-    inset 0 3px 8px rgba(0, 0, 0, 0.35),
-    inset 0 -2px 5px rgba(255, 255, 255, 0.015);
+.player-profile [hidden] {
+  display: none !important;
 }
 
-/* Пользователь */
+.player-profile button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: transform 0.15s ease;
+}
+
+.player-profile button:active {
+  transform: scale(0.97);
+}
+
+
+/* ========================================
+   ПОЛЬЗОВАТЕЛЬ
+======================================== */
 
 .player-card__user {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  min-width: 0;
+  justify-content: center;
+
+  gap: 10px;
+
+  padding: 8px 0 9px;
 }
 
-/* Аватар */
+
+/* ===== АВАТАР ===== */
 
 .player-avatar {
-  width: 64px;
-  height: 64px;
-  min-width: 64px;
-  border-radius: 50%;
-  background: #262626;
-  overflow: hidden;
   display: grid;
   place-items: center;
+
+  width: 100px;
+  height: 100px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #20232B;
+
+  overflow: hidden;
 }
 
 .player-avatar img {
+  display: block;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
   border-radius: 50%;
 }
 
-.player-avatar img[hidden],
-.player-avatar span[hidden] {
-  display: none;
-}
-
 .player-avatar span {
-  font-size: 25px;
-  font-weight: 700;
-  color: #ffffff;
+  font-family: var(--heading);
+  font-size: 32px;
+  font-weight: 600;
+
+  color: #FFFFFF;
 }
 
-/* Имя и ID */
+
+/* ===== ИМЯ И USERNAME ===== */
 
 .player-identity {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  flex: 1;
-  min-width: 0;
-}
-
-.player-identity__row {
-  display: flex;
   align-items: center;
-  gap: 8px;
+
+  gap: 2px;
+
+  width: 100%;
   min-width: 0;
 }
 
 .player-name {
-  font-size: 20px;
+  max-width: 100%;
+
+  color: #FFFFFF;
+
+  font-family: var(--heading);
+  font-size: 15px;
   font-weight: 700;
-  color: #ffffff;
+
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .player-id {
-  font-size: 13px;
+  font-family: var(--body);
+  font-size: 12px;
   font-weight: 500;
-  color: #565656;
+
+  color: var(--muted);
 }
 
-/* Бейдж уровня */
 
-.player-level__badge {
-  flex-shrink: 0;
-  background: #e99a00;
-  color: #ffffff;
-  padding: 4px 8px;
-  border-radius: 7px;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-/* Кнопки */
-
-.player-actions {
-  display: flex;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.player-actions button {
-  flex: 1;
-  min-width: 0;
-  height: 42px;
-  border-radius: 11px;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s ease;
-}
-
-.player-actions button:active {
-  transform: scale(0.97);
-}
-
-/* Пополнить */
-
-.player-actions__deposit {
-  border: 1px solid #d68b00;
-  border-radius: 10px;
-  background: #e99a00;
-  color: #ffffff;
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.25),
-    inset 0 -4px 7px rgba(120, 65, 0, 0.35);
-}
-
-/* Вывод */
-
-.player-actions__withdraw {
-  border: 1px solid #292929;
-  background: #171717;
-  color: #ffffff;
-  box-shadow:
-    inset 0 3px 7px rgba(0, 0, 0, 0.30),
-    inset 0 -1px 2px rgba(255, 255, 255, 0.02);
-}
-
-/* ===== УРОВЕНЬ XP ===== */
+/* ========================================
+   УРОВЕНЬ
+======================================== */
 
 .player-level {
-  padding: 18px 18px 20px;
-  background: #101010;
-  border: none;
-}
+  display: flex;
+  align-items: center;
 
-.player-level__track {
+  gap: 12px;
+
   width: 100%;
-  height: 16px;
-  border-radius: 7px;
-  background: #292929;
-  overflow: hidden;
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.35);
+  min-height: 70px;
+
+  padding: 14px 16px;
+
+  border-radius: 20px;
+
+  background: var(--panel);
 }
 
-.player-level__progress {
-  width: 0%;
-  height: 100%;
-  border-radius: inherit;
-  background: #e99a00;
-  box-shadow:
-    inset 0 3px 5px rgba(110, 57, 0, 0.25);
-  transition: width 0.3s ease;
+
+/* ===== КРУГ С УРОВНЕМ ===== */
+
+.player-level__badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  border: 1px solid var(--yellow);
+  border-radius: 50%;
+
+  background: #29291C;
+
+  font-family: var(--heading);
+  font-size: 16px;
+  font-weight: 600;
+
+  color: #FFFFFF;
+}
+
+
+/* ===== ПРОГРЕСС ===== */
+
+.player-level__content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+
+  min-width: 0;
 }
 
 .player-level__meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 8px;
+
+  gap: 8px;
 }
 
 .player-level__current {
-  color: #e99a00;
+  font-family: var(--heading);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
+
+  color: #FFFFFF;
 }
 
 .player-level__xp-total {
-  color: #5c5c5c;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-/* ===== ИНВЕНТАРЬ SHADROP ===== */
-
-.inventory-empty__animation {
-  width: 100px;
-  height: 100px;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto 6px;
-}
-
-.inventory-card {
-  width: 100%;
-  min-height: 0;
-  margin-top: 12px;
-  padding: 14px 16px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #111111;
-  border: none;
-  border-radius: 22px;
-
-  box-shadow:
-    inset 0 3px 8px rgba(0, 0, 0, 0.3),
-    inset 0 -1px 3px rgba(255, 255, 255, 0.015);
-}
-
-.inventory-empty {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.inventory-empty__title {
-  margin: 0;
-  color: #ffffff;
-  font-size: 19px;
-  font-weight: 700;
-}
-
-.inventory-empty__description {
-  margin: 3px 0 10px;
-  color: #88888e;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.inventory-empty__button {
-  width: 140px;
-  height: 38px;
-  padding: 0;
-
-  border: 1px solid #d68b00;
-  border-radius: 10px;
-
-  background: #e99a00;
-  color: #ffffff;
-
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.25),
-    inset 0 -4px 7px rgba(120, 65, 0, 0.35);
-
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.inventory-empty__button:active {
-  transform: scale(0.97);
-}
-
-
-
-/* ===== РЕФЕРАЛЬНАЯ ПРОГРАММА ===== */
-
-.referral-card {
-  width: 100%;
-  margin-top: 12px;
-  padding: 14px 12px 12px;
-  box-sizing: border-box;
-
-  background: #111111;
-  border: none;
-  border-radius: 22px;
-
-  box-shadow:
-    inset 0 3px 9px rgba(0, 0, 0, 0.38),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.22);
-}
-
-/* Заголовок */
-
-.referral-card__header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.referral-card__icon {
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #171717;
-  border: none;
-  border-radius: 17px;
-
-  box-shadow:
-    inset 0 2px 6px rgba(255, 255, 255, 0.025),
-    inset 0 -3px 7px rgba(0, 0, 0, 0.3);
-}
-
-.referral-card__icon img {
-  width: 29px;
-  height: 29px;
-  display: block;
-  object-fit: contain;
-}
-
-.referral-card__heading {
-  flex: 1;
-  min-width: 0;
-}
-
-.referral-card__heading h3 {
-  margin: 0 0 5px;
-  color: #ffffff;
-  font-size: 17px;
-  line-height: 1.15;
-  font-weight: 700;
-}
-
-.referral-card__heading p {
-  margin: 0;
-  color: #777777;
-  font-size: 11px;
-  line-height: 1.3;
+  font-family: var(--body);
+  font-size: 10px;
   font-weight: 500;
+
+  color: var(--muted);
 }
 
-/* ===== ДВЕ КАРТОЧКИ ===== */
-
-.referral-card__stats {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 7px;
-  margin-bottom: 8px;
-}
-
-.referral-stat {
-  position: relative;
-  height: 65px;
-  min-width: 0;
-  padding: 10px 12px;
-  box-sizing: border-box;
-
-  background: #171717;
-  border: none;
-  border-radius: 15px;
-  overflow: hidden;
-
-  box-shadow:
-    inset 0 2px 6px rgba(255, 255, 255, 0.025),
-    inset 0 -3px 8px rgba(0, 0, 0, 0.28);
-}
-
-.referral-stat strong {
-  display: block;
-  color: #ffffff;
-  font-size: 22px;
-  font-weight: 750;
-  line-height: 1.15;
-}
-
-.referral-stat span {
-  display: block;
-  margin-top: 4px;
-  color: #858585;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-/* Круглая кнопка с плюсом */
-
-.referral-stat__symbol {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 32px;
-  height: 32px;
-  box-sizing: border-box;
-
-  background: #e99a00;
-  border: none;
-  border-radius: 50%;
-
-  color: #ffffff;
-  font-size: 26px;
-  font-weight: 400;
-  line-height: 1;
-
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.3),
-    inset 0 -4px 7px rgba(120, 65, 0, 0.35);
-}
-
-/* Тёмная круглая кнопка */
-
-.referral-stat__symbol--dark {
-  background: #242424;
-  color: #ffffff;
-  box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.035),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.25);
-}
-
-.referral-stat__symbol--dark svg {
-  width: 19px;
-  height: 19px;
-  display: block;
-  opacity: 0.5;
-}
-
-/* Заработанные Stars */
-
-.referral-stat__amount {
-  display: flex !important;
-  align-items: center;
-  gap: 5px;
-}
-
-.referral-stat__star {
-  width: 21px;
-  height: 21px;
-  flex-shrink: 0;
-  object-fit: contain;
-}
-
-/* ===== РЕФЕРАЛЬНАЯ ССЫЛКА ===== */
-
-.referral-card__link {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+.player-level__track {
   width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
+  height: 5px;
 
-  padding: 7px 8px 7px 12px;
-
-  background: #171717;
-  border: none;
   border-radius: 999px;
 
-  box-shadow:
-    inset 0 2px 6px rgba(255, 255, 255, 0.025),
-    inset 0 -3px 8px rgba(0, 0, 0, 0.28);
-}
-
-.referral-card__url {
-  flex: 1;
-  min-width: 0;
-  padding-left: 4px;
-
-  color: #858585;
-  font-size: 12px;
-  font-weight: 500;
+  background: #44464D;
 
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
-/* Круглые кнопки */
+.player-level__progress {
+  width: 0%;
+  height: 100%;
 
-.referral-card__link-button {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
+  border-radius: inherit;
 
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--yellow);
 
-  padding: 7px;
-  box-sizing: border-box;
-
-  background: #242424;
-  border: none;
-  border-radius: 50%;
-
-  color: #ffffff;
-
-  box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.035),
-    inset 0 -3px 6px rgba(0, 0, 0, 0.25);
-
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition: transform 0.15s ease;
-}
-
-.referral-card__link-button svg {
-  width: 19px;
-  height: 19px;
-  display: block;
-}
-
-.referral-card__link-button:active:not(:disabled) {
-  transform: scale(0.95);
-}
-
-.referral-card__link-button:disabled {
-  opacity: 1;
-  cursor: default;
-}
-
-/* ===== МАЛЕНЬКИЕ ЭКРАНЫ ===== */
-
-@media (max-width: 360px) {
-  .referral-card {
-    padding: 12px 10px 10px;
-  }
-
-  .referral-card__header {
-    gap: 9px;
-  }
-
-  .referral-card__heading h3 {
-    font-size: 15px;
-  }
-
-  .referral-card__heading p {
-    font-size: 10px;
-  }
-
-  .referral-stat {
-    padding: 9px 10px;
-  }
-
-  .referral-stat strong {
-    font-size: 20px;
-  }
-
-  .referral-stat span {
-    font-size: 10px;
-  }
-
-  .referral-stat__symbol {
-    right: 7px;
-    bottom: 8px;
-    width: 29px;
-    height: 29px;
-  }
-}
-
-
-.referral-card__share-icon {
-  width: 25px;
-  height: 25px;
-  display: block;
-  object-fit: contain;
-  opacity: 1;
-  filter: brightness(0) invert(1);
-}
-
-
-.referral-card__copy-icon {
-  width: 25px;
-  height: 25px;
-  display: block;
-  object-fit: contain;
-  opacity: 1;
-  filter: brightness(0) invert(1);
-}
-
-/* ========================================
-   СТАТИСТИКА SHADROP
-======================================== */
-
-
-/* Заголовок статистики */
-
-.statistics-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  margin-top: 24px;
-  margin-bottom: 14px;
-  padding: 0 4px;
-}
-
-.statistics-title svg {
-  width: 25px;
-  height: 25px;
-  color: #e99a00;
-}
-
-.statistics-title h2 {
-  margin: 0;
-
-  font-size: 21px;
-  font-weight: 700;
-  color: #ffffff;
+  transition: width 0.3s ease;
 }
 
 
 /* ========================================
-   ЛУЧШИЙ ВЫИГРЫШ
+   СТАТИСТИКА
 ======================================== */
 
-
-.best-win-card {
-  position: relative;
-  width: 100%;
-  min-height: 205px;
-  padding: 14px 16px;
-  overflow: hidden;
-
-  background: #111111;
-  border: none;
-  border-radius: 22px;
-
-  box-shadow:
-    inset 0 3px 8px rgba(0, 0, 0, 0.3),
-    inset 0 -1px 3px rgba(255, 255, 255, 0.015);
-}
-
-
-
-/* Заголовок */
-
-.best-win-card__header {
-  position: relative;
-  z-index: 2;
-
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.best-win-card__header h3 {
-  margin: 0;
-
-  color: #ffffff;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-
-/* Иконка короны */
-
-.best-win-card__icon {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #171717;
-  border-radius: 14px;
-
-  color: #e99a00;
-}
-
-.best-win-card__icon img {
-  width: 40px;
-  height: 40px;
-  display: block;
-  object-fit: contain;
-}
-
-
-/* Содержимое */
-
-.best-win-card__content {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 135px;
-}
-
-
-/* Оранжевое свечение */
-
-.best-win-card__glow {
-  position: absolute;
-
-  width: 190px;
-  height: 190px;
-
-  top: 50%;
-  left: 50%;
-
-  transform: translate(-50%, -50%);
-
-  background: radial-gradient(
-    circle,
-    rgba(233, 154, 0, 0.20) 0%,
-    rgba(233, 154, 0, 0.08) 40%,
-    transparent 75%
-  );
-
-  filter: blur(22px);
-  pointer-events: none;
-}
-
-
-/* Заглушка выигрыша */
-
-.best-win-card__placeholder {
-  position: relative;
-  z-index: 1;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 90px;
-  height: 90px;
-  margin-top: 0;
-
-  background: #191919;
-  border-radius: 22px;
-  transform: rotate(-8deg);
-
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.3),
-    0 0 30px rgba(233, 154, 0, 0.08);
-}
-
-.best-win-card__placeholder span {
-  color: #e99a00;
-  font-size: 52px;
-  font-weight: 800;
-  transform: rotate(8deg);
-}
-
-
-/* Подпись */
-
-.best-win-card__content p {
-  position: relative;
-  z-index: 2;
-  margin: 10px 0 0;
-
-  color: #88888e;
-  font-size: 12px;
-  font-weight: 500;
-  text-align: center;
-}
-
-
-/* ========================================
-   ЧЕТЫРЕ ОТДЕЛЬНЫЕ КАРТОЧКИ
-======================================== */
-
-.statistics-grid {
+.player-statistics {
   display: grid;
 
   grid-template-columns:
-    minmax(0, 1fr)
-    minmax(0, 1fr);
+    repeat(3, minmax(0, 1fr));
 
-  gap: 12px;
+  gap: 6px;
 
-  margin-top: 12px;
+  width: 100%;
+  min-height: 60px;
+
+  padding: 12px 8px;
+
+  border-radius: 20px;
+
+  background: var(--panel);
 }
 
-
-/* Карточка */
-
-.statistics-card {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  grid-template-rows: auto auto;
-  column-gap: 12px;
-  row-gap: 3px;
-  align-content: center;
+.player-stat {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+
+  gap: 4px;
 
   min-width: 0;
-  min-height: 88px;
-  padding: 12px;
-
-  background: #111111;
-  border: none;
-  border-radius: 22px;
-
-  box-shadow:
-    inset 0 3px 8px rgba(0, 0, 0, 0.3),
-    inset 0 -1px 3px rgba(255, 255, 255, 0.015);
 }
 
-
-/* Иконка */
-
-.statistics-card__icon {
-  grid-column: 1;
-  grid-row: 1 / 3;
-
-  width: 40px;
-  height: 40px;
-
+.player-stat__value {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background: #171717;
-  border-radius: 13px;
-  color: #e99a00;
-}
-
-.statistics-card__icon img {
-  width: 36px;
-  height: 36px;
-  display: block;
-  object-fit: contain;
-}
-
-
-/* Значение */
-
-.statistics-card__value {
-  grid-column: 2;
-  grid-row: 1;
-
-  display: flex;
-  align-items: center;
   gap: 4px;
 
-  min-width: 0;
-  margin-top: 0;
+  font-family: var(--heading);
+  font-size: 13px;
+  font-weight: 600;
 
-  color: #ffffff;
-  font-size: 23px;
-  font-weight: 750;
-  line-height: 1.1;
+  color: #FFFFFF;
 }
 
-.statistics-card__value span {
-  overflow: hidden;
+.player-stat__value svg {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+}
+
+.player-stat__label {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 500;
+
+  color: var(--muted);
+
   white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 
-/* Telegram Stars */
+/* ========================================
+   БАЛАНС
+======================================== */
 
-.statistics-card__star {
+.player-balance {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 80px;
+
+  padding: 14px 16px;
+
+  border-radius: 20px;
+
+  background: var(--panel);
+}
+
+.player-balance__info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.player-balance__label {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 500;
+
+  color: var(--muted);
+}
+
+.player-balance__value {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  font-family: var(--heading);
+  font-size: 25px;
+  font-weight: 700;
+
+  color: #FFFFFF;
+}
+
+.player-balance__value img {
   width: 23px;
   height: 23px;
 
   object-fit: contain;
-  flex-shrink: 0;
 }
 
 
-/* Подпись */
+/* ===== КНОПКИ БАЛАНСА ===== */
 
-.statistics-card__label {
-  grid-column: 2;
-  grid-row: 2;
+.player-actions {
+  display: flex;
+  align-items: center;
 
-  margin-top: 0;
+  gap: 5px;
 
-  color: #88888e;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.3;
+  flex-shrink: 0;
+}
+
+.player-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 33px;
+
+  padding: 0 11px;
+
+  border: none;
+  border-radius: 999px;
+
+  font-family: var(--button);
+  font-size: 9px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.player-actions__deposit {
+  background: var(--yellow);
+  color: #0D1017;
+}
+
+.player-actions__withdraw {
+  background: #45464B;
+  color: #FFFFFF;
 }
 
 
 /* ========================================
-   АДАПТАЦИЯ ПОД МАЛЕНЬКИЕ ЭКРАНЫ
+   ЗАГОЛОВОК ИНВЕНТАРЯ
+======================================== */
+
+.inventory-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+
+  padding: 3px 2px 0;
+}
+
+.inventory-heading h2 {
+  margin: 0;
+
+  font-family: var(--heading);
+  font-size: 12px;
+  font-weight: 600;
+
+  color: var(--yellow);
+}
+
+.inventory-heading span {
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 500;
+
+  color: var(--muted);
+}
+
+
+/* ========================================
+   ИНВЕНТАРЬ
+======================================== */
+
+.inventory-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  padding: 15px 16px;
+
+  border: none;
+  border-radius: 22px;
+
+  background: var(--panel);
+}
+
+.inventory-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+
+  text-align: center;
+}
+
+
+/* ===== МАСКОТ REDO ===== */
+
+.inventory-empty__animation {
+  display: block;
+
+  width: 100px;
+  height: 100px;
+
+  margin: 0 auto 5px;
+
+  object-fit: contain;
+}
+
+
+/* ===== ТЕКСТ ===== */
+
+.inventory-empty__title {
+  margin: 0;
+
+  font-family: var(--heading);
+  font-size: 13px;
+  font-weight: 700;
+
+  color: #FFFFFF;
+}
+
+.inventory-empty__description {
+  margin: 4px 0 10px;
+
+  font-family: var(--body);
+  font-size: 11px;
+  font-weight: 500;
+
+  color: var(--muted);
+}
+
+
+/* ===== КНОПКА ДОБАВИТЬ ===== */
+
+.inventory-empty__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 130px;
+  height: 35px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 999px;
+
+  background: var(--yellow);
+  color: #0D1017;
+
+  font-family: var(--button);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* ========================================
+   АДАПТАЦИЯ
 ======================================== */
 
 @media (max-width: 360px) {
 
-  .statistics-grid {
-    gap: 9px;
+  .player-profile {
+    gap: 10px;
   }
 
-  .statistics-card {
-  grid-template-columns: 36px minmax(0, 1fr);
-  min-height: 82px;
-  padding: 10px;
-  column-gap: 8px;
+  .player-avatar {
+    width: 85px;
+    height: 85px;
   }
 
-  .statistics-card__value {
-  font-size: 21px;
+  .player-level {
+    padding: 12px;
   }
 
-  .statistics-card__icon {
-  width: 36px;
-  height: 36px;
-  } 
+  .player-balance {
+    padding: 12px;
+    gap: 6px;
+  }
 
-  .statistics-card__label {
+  .player-balance__value {
+    font-size: 22px;
+  }
+
+  .player-actions button {
+    padding: 0 8px;
+    font-size: 8px;
+  }
+
+  .player-stat__label {
+    font-size: 9px;
+  }
+
+  .inventory-heading h2 {
     font-size: 11px;
   }
 
-  .best-win-card {
-  min-height: 205px;
+  .inventory-empty__animation {
+    width: 85px;
+    height: 85px;
   }
 
-  .best-win-card__header h3 {
-    font-size: 15px;
-  }
-
-}
-
-
-/* ===== ИГРОВОЙ ШРИФТ В ПРОФИЛЕ ===== */
-
-/* Главные заголовки */
-.player-name,
-.inventory-empty__title,
-.referral-card__heading h3,
-.statistics-title h2,
-.best-win-card__header h3 {
-  font-family: "Russo One", sans-serif;
-  font-weight: 400;
-}
-
-/* Основные кнопки */
-.player-actions button,
-.inventory-empty__button {
-  font-family: "Russo One", sans-serif;
-  font-weight: 400;
 }

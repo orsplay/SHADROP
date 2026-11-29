@@ -1,55 +1,58 @@
-
 <section class="player-profile" aria-label="Профиль игрока">
 
-  <!-- ===== ПРОФИЛЬ ===== -->
-  <div class="player-card">
+  <!-- ===== ПОЛЬЗОВАТЕЛЬ ===== -->
 
-    <!-- Верхняя часть профиля -->
-    <div class="player-card__top">
+  <div class="player-card__user">
 
-      <div class="player-card__user">
+    <div class="player-avatar">
 
-        <div class="player-avatar">
-          <img id="playerAvatar" alt="Аватар игрока" hidden>
-          <span id="playerInitial">?</span>
-        </div>
+      <img id="playerAvatar" alt="Аватар игрока" hidden>
 
-        <div class="player-identity">
-          <div class="player-identity__row">
-            <span class="player-name" id="playerName">Игрок</span>
-            <span class="player-level__badge">1 LVL</span>
-          </div>
-
-          <span class="player-id" id="playerId">ID: —</span>
-        </div>
-
-      </div>
-
-      <!-- Кнопки пополнения и вывода -->
-      <div class="player-actions">
-
-        <button class="player-actions__deposit" type="button">
-          Пополнить
-        </button>
-
-        <button class="player-actions__withdraw" type="button">
-          Вывод
-        </button>
-
-      </div>
+      <span id="playerInitial">?</span>
 
     </div>
 
-    <!-- Нижняя часть с уровнем -->
-    <div class="player-level">
+    <div class="player-identity">
 
-      <div class="player-level__track">
-        <div class="player-level__progress"></div>
-      </div>
+      <span class="player-name" id="playerName">
+        Игрок
+      </span>
+
+      <span class="player-id" id="playerId">
+        @username
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===== УРОВЕНЬ ===== -->
+
+  <div class="player-level">
+
+    <div class="player-level__badge">
+      <span id="playerLevel">1</span>
+    </div>
+
+    <div class="player-level__content">
 
       <div class="player-level__meta">
-        <span class="player-level__current">1 LVL</span>
-        <span class="player-level__xp-total">0 / 100 XP</span>
+
+        <span class="player-level__current">
+          Уровень 1
+        </span>
+
+        <span class="player-level__xp-total">
+          0/100
+        </span>
+
+      </div>
+
+      <div class="player-level__track">
+
+        <div class="player-level__progress"></div>
+
       </div>
 
     </div>
@@ -57,7 +60,156 @@
   </div>
 
 
+  <!-- ===== СТАТИСТИКА ===== -->
+
+  <div class="player-statistics">
+
+    <!-- ПОДАРКИ -->
+
+    <div class="player-stat">
+
+      <div class="player-stat__value">
+
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round">
+
+          <rect x="3" y="8" width="18" height="4" rx="1"/>
+          <path d="M5 12v9h14v-9M12 8v13"/>
+          <path d="M12 8C3 8 5 0 9 3c2 1 3 5 3 5"/>
+          <path d="M12 8c9 0 7-8 3-5-2 1-3 5-3 5"/>
+
+        </svg>
+
+        <span id="playerGifts">0</span>
+
+      </div>
+
+      <span class="player-stat__label">
+        Подарков
+      </span>
+
+    </div>
+
+
+    <!-- ДОСТИЖЕНИЯ -->
+
+    <div class="player-stat">
+
+      <div class="player-stat__value">
+
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round">
+
+          <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4
+          1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6
+          l6.2-.9L12 3Z"/>
+
+        </svg>
+
+        <span id="playerAchievements">0</span>
+
+      </div>
+
+      <span class="player-stat__label">
+        Достижений
+      </span>
+
+    </div>
+
+
+    <!-- ИГРЫ -->
+
+    <div class="player-stat">
+
+      <div class="player-stat__value">
+
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.7"
+          stroke-linecap="round" stroke-linejoin="round">
+
+          <rect x="3" y="13" width="4" height="8" rx="1"/>
+          <rect x="10" y="3" width="4" height="18" rx="1"/>
+          <rect x="17" y="9" width="4" height="12" rx="1"/>
+
+        </svg>
+
+        <span id="playerGames">0</span>
+
+      </div>
+
+      <span class="player-stat__label">
+        Игр сыграно
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===== БАЛАНС ===== -->
+
+  <div class="player-balance">
+
+    <div class="player-balance__info">
+
+      <span class="player-balance__label">
+        Баланс
+      </span>
+
+      <div class="player-balance__value">
+
+        <span id="playerBalance">0</span>
+
+        <img
+          src="assets/icons/telegram-star.png"
+          alt="Stars"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div class="player-actions">
+
+      <button
+        class="player-actions__deposit"
+        type="button">
+
+        ПОПОЛНИТЬ
+
+      </button>
+
+      <button
+        class="player-actions__withdraw"
+        type="button">
+
+        ВЫВЕСТИ
+
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===== ЗАГОЛОВОК ИНВЕНТАРЯ ===== -->
+
+  <div class="inventory-heading">
+
+    <h2>МОЙ ИНВЕНТАРЬ</h2>
+
+    <span id="inventoryCount">
+      0 подарков
+    </span>
+
+  </div>
+
+
   <!-- ===== ИНВЕНТАРЬ ===== -->
+
   <section class="inventory-card" aria-label="Инвентарь">
 
     <div class="inventory-empty">
@@ -65,267 +217,28 @@
       <img
         class="inventory-empty__animation"
         src="assets/icons/Redo.png"
-        alt="Инвентарь пуст"
+        alt=""
+        decoding="async"
       >
 
       <h2 class="inventory-empty__title">
-        Инвентарь пуст
+        ИНВЕНТАРЬ ПУСТ
       </h2>
 
       <p class="inventory-empty__description">
-        Добавь NFT через бота и получи Stars!
+        Здесь будут твои подарки
       </p>
 
-      <button class="inventory-empty__button" type="button">
-        Добавить
-      </button>
-
-    </div>
-
-  </section>
-
-
-  <!-- ===== РЕФЕРАЛЬНАЯ ПРОГРАММА ===== -->
-  <section class="referral-card" aria-label="Реферальная программа">
-
-    <!-- Заголовок -->
-    <div class="referral-card__header">
-
-      <div class="referral-card__icon">
-        <img
-          src="assets/icons/referral-users.png"
-          alt=""
-        >
-      </div>
-
-      <div class="referral-card__heading">
-        <h3>Приглашай друзей</h3>
-        <p>Получай 10% с игры приглашённых друзей</p>
-      </div>
-
-    </div>
-
-
-    <!-- ===== СТАТИСТИКА РЕФЕРАЛОВ ===== -->
-    <div class="referral-card__stats">
-
-      <!-- Количество рефералов -->
-      <div class="referral-stat">
-
-        <strong>0</strong>
-        <span>Рефералов</span>
-
-        <div class="referral-stat__symbol">
-          +
-        </div>
-
-      </div>
-
-
-      <!-- Заработано Stars -->
-      <div class="referral-stat">
-
-        <strong class="referral-stat__amount">
-          0.00
-
-          <img
-            class="referral-stat__star"
-            src="assets/icons/telegram-star.png"
-            alt="Stars"
-          >
-        </strong>
-
-        <span>Заработано</span>
-
-        <!-- Стрелка вверх-вправо -->
-        <div class="referral-stat__symbol referral-stat__symbol--dark">
-
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.5"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M5 19L19 5"/>
-            <path d="M8 5h11v11"/>
-          </svg>
-
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <!-- ===== РЕФЕРАЛЬНАЯ ССЫЛКА ===== -->
-    <div class="referral-card__link">
-
-      <span class="referral-card__url">
-        Реферальная ссылка
-      </span>
-
-
-      <!-- Поделиться ссылкой -->
       <button
-        class="referral-card__link-button"
-        type="button"
-        aria-label="Поделиться ссылкой"
-        disabled
-      >
-        <img
-          class="referral-card__share-icon"
-          src="assets/icons/share.png"
-          alt=""
-        >
+        class="inventory-empty__button"
+        type="button">
+
+        ДОБАВИТЬ
+
       </button>
 
-
-      <!-- Копировать ссылку -->
-
-<!-- Копировать ссылку -->
-<button
-  class="referral-card__link-button"
-  type="button"
-  aria-label="Копировать ссылку"
-  disabled
->
-  <img
-    class="referral-card__copy-icon"
-    src="assets/icons/copy.png"
-    alt=""
-  >
-</button>
-
     </div>
 
   </section>
-
-  <!-- ===== СТАТИСТИКА ИГРОКА ===== -->
-
-<div class="statistics-title">
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <rect x="3" y="13" width="5" height="8" rx="1"/>
-    <rect x="10" y="8" width="5" height="13" rx="1"/>
-    <rect x="17" y="3" width="5" height="18" rx="1"/>
-  </svg>
-
-  <h2>Статистика</h2>
-</div>
-
-
-<!-- ===== ЛУЧШИЙ ВЫИГРЫШ ===== -->
-
-<section class="best-win-card">
-
-  <div class="best-win-card__header">
-
-<div class="best-win-card__icon">
-  <img src="assets/icons/crown.png" alt="">
-</div>
-
-    <h3>Лучший выигрыш</h3>
-
-  </div>
-
-  <div class="best-win-card__content">
-
-    <div class="best-win-card__glow"></div>
-
-    <div class="best-win-card__placeholder">
-      <span>?</span>
-    </div>
-
-    <p>Отобразится после первого выигрыша</p>
-
-  </div>
-
-</section>
-
-
-<!-- ===== ЧЕТЫРЕ КАРТОЧКИ СТАТИСТИКИ ===== -->
-
-<div class="statistics-grid">
-
-  <!-- Оборот -->
-  <section class="statistics-card">
-
-<div class="statistics-card__icon">
-  <img src="assets/icons/coin.png" alt="">
-</div>
-
-    <div class="statistics-card__value">
-      <span id="playerTurnover">0</span>
-
-      <img
-        src="assets/icons/telegram-star.png"
-        alt="Stars"
-        class="statistics-card__star"
-      >
-    </div>
-
-    <span class="statistics-card__label">
-      Оборот
-    </span>
-
-  </section>
-
-
-  <!-- Игр сыграно -->
-  <section class="statistics-card">
-
-<div class="statistics-card__icon">
-  <img src="assets/icons/game.png" alt="">
-</div>
-
-    <div class="statistics-card__value">
-      <span id="playerGames">0</span>
-    </div>
-
-    <span class="statistics-card__label">
-      Игр сыграно
-    </span>
-
-  </section>
-
-
-  <!-- Выигрышей -->
-  <section class="statistics-card">
-
-<div class="statistics-card__icon">
-  <img src="assets/icons/cup.png" alt="">
-</div>
-
-    <div class="statistics-card__value">
-      <span id="playerWins">0</span>
-    </div>
-
-    <span class="statistics-card__label">
-      Выигрышей
-    </span>
-
-  </section>
-
-
-  <!-- Любимая игра -->
-  <section class="statistics-card">
-
-<div class="statistics-card__icon">
-  <img src="assets/icons/heart.png" alt="">
-</div>
-
-    <div class="statistics-card__value">
-      <span id="playerFavoriteGame">—</span>
-    </div>
-
-    <span class="statistics-card__label">
-      Любимая игра
-    </span>
-
-  </section>
-
-</div>
 
 </section>
