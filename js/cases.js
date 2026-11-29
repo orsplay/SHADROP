@@ -55,7 +55,7 @@ window.initShadropCases = function () {
 
   /* ===== СОСТОЯНИЕ ===== */
 
-  let selectedCategory = "free";
+  let selectedCategory = "all";
   let reversed = false;
 
 
@@ -180,6 +180,6 @@ window.initShadropCases = function () {
 
   /* ===== НАЧАЛЬНАЯ КАТЕГОРИЯ ===== */
 
-  selectCategory("free");
+  selectCategory("all");
 
 };
