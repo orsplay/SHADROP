@@ -1487,3 +1487,21 @@ body {
 .topbar .balance-panel { min-width: 0; flex-shrink: 1; }
 .topbar .balance-chip__amount { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 350px) { .topbar-logo { font-size: 14px; } .topbar .topbar-actions { gap: 5px; } }
+
+:root {
+  --app-background: #0D1017;
+  --app-accent: #FFCD00;
+  --app-border: #4E4E4E;
+
+  --font-main: "Science Gothic", sans-serif;
+  --font-heading: "Unbounded", sans-serif;
+  --font-secondary: "Onest", sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+}
+
+button {
+  font-family: inherit;
+}
