@@ -1505,3 +1505,47 @@ body {
 button {
   font-family: inherit;
 }
+
+/* ===== SHADROP TYPOGRAPHY ===== */
+
+/* Числовые значения */
+
+.balance-chip__amount,
+.live-card__info,
+.case-card__price,
+.shadrop-reward-card__value,
+.shadrop-win-value,
+#caseOpenPrice {
+  font-family: "Unbounded", sans-serif;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Логотип SHADROP */
+
+.topbar-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+
+  font-family: "Science Gothic", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+
+  letter-spacing: -1.6px;
+  line-height: 1;
+}
+
+.topbar-logo span {
+  margin: 0;
+  padding: 0;
+  letter-spacing: inherit;
+}
+
+.topbar-logo span:first-child {
+  color: #ffffff;
+}
+
+.topbar-logo span:last-child {
+  color: #FFCD00;
+}
