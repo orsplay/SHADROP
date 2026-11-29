@@ -965,3 +965,225 @@ body {
 [hidden] {
   display: none !important;
 }
+
+
+/* ==========================================
+   SHADROP — NEW DESIGN SYSTEM
+========================================== */
+
+:root {
+  --app-background: #0D1017;
+  --app-accent: #FFCD00;
+  --app-border: #4E4E4E;
+  --app-font: "Science Gothic", sans-serif;
+}
+
+html,
+body,
+.screen {
+  background: var(--app-background);
+}
+
+body {
+  font-family: var(--app-font);
+}
+
+.topbar {
+  background: rgba(13, 16, 23, 0.92);
+}
+
+/* ===== НИЖНЕЕ МЕНЮ ===== */
+
+#bottomNav {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: stretch;
+
+  width: calc(100% - 20px);
+  max-width: 380px;
+  height: 66px;
+
+  padding: 4px;
+  gap: 0;
+
+  background: #151820;
+  border: 0.5px solid #4E4E4E;
+  border-radius: 999px;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  box-shadow: none;
+
+  overflow: hidden;
+  isolation: isolate;
+  z-index: 100;
+}
+
+/* ===== ЖЁЛТЫЙ ИНДИКАТОР ===== */
+
+#bottomNav .nav-indicator {
+  position: absolute;
+
+  top: 50%;
+  left: 4px;
+
+  width: calc((100% - 8px) / 5);
+  height: calc(100% - 8px);
+
+  transform: translateY(-50%);
+
+  background: #FFCD00;
+  border: none;
+  border-radius: 999px;
+
+  box-shadow: none;
+
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+
+  transition:
+    left 0.32s cubic-bezier(.22, 1, .36, 1),
+    width 0.25s ease;
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== КНОПКИ ===== */
+
+#bottomNav .nav-item {
+  position: relative;
+  z-index: 1;
+
+  flex: 1 1 0;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+  padding: 0;
+
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+
+  color: #92939A;
+
+  font-family: "Science Gothic", sans-serif;
+  font-size: clamp(8px, 2.3vw, 10px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.15px;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition: color 0.2s ease;
+}
+
+/* ===== ПОДПИСИ ===== */
+
+#bottomNav .nav-item span {
+  display: block;
+
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ===== ИКОНКИ ===== */
+
+#bottomNav .nav-icon {
+  display: block;
+
+  width: 26px;
+  height: 26px;
+
+  flex-shrink: 0;
+  object-fit: contain;
+
+  opacity: 1;
+
+  filter: brightness(0) invert(1);
+  transform: none;
+
+  transition: filter 0.2s ease;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ===== АКТИВНАЯ ВКЛАДКА ===== */
+
+#bottomNav .nav-item.is-active {
+  color: #0D1017;
+  background: transparent;
+}
+
+#bottomNav .nav-item.is-active .nav-icon {
+  filter: brightness(0);
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== АВАТАР ПРОФИЛЯ ===== */
+
+#bottomNav .nav-icon.telegram-user-photo,
+#bottomNav .nav-item.is-active .nav-icon.telegram-user-photo {
+  width: 26px;
+  height: 26px;
+
+  border-radius: 50%;
+  object-fit: cover;
+
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+#bottomNav .nav-item[data-page="profile"]:not(.is-active) {
+  color: #FFFFFF;
+}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+
+@media (max-width: 350px) {
+  #bottomNav {
+    width: calc(100% - 14px);
+    height: 60px;
+    padding: 3px;
+  }
+
+  #bottomNav .nav-indicator {
+    height: calc(100% - 6px);
+  }
+
+  #bottomNav .nav-item {
+    font-size: 8px;
+    gap: 5px;
+    letter-spacing: 0;
+  }
+
+  #bottomNav .nav-icon {
+    width: 23px;
+    height: 23px;
+  }
+
+  #bottomNav .nav-icon.telegram-user-photo {
+    width: 23px;
+    height: 23px;
+  }
+}

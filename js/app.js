@@ -14,8 +14,8 @@ if (tg) {
     }
   }
 
-  tg.setBackgroundColor?.('#000000');
-  tg.setHeaderColor?.('#000000');
+  tg.setBackgroundColor?.('#0D1017');
+  tg.setHeaderColor?.('#0D1017');
 }
 
 const screen = document.getElementById('screen');
@@ -27,6 +27,7 @@ const labels = {
   games: 'Игры',
   cases: 'Кейсы',
   case: 'Кейс',
+  upgrade: 'Апгрейд',
   bonuses: 'Бонусы',
   profile: 'Профиль'
 };
@@ -36,14 +37,8 @@ const labels = {
 function moveIndicator(activeButton) {
   if (!nav || !navIndicator || !activeButton) return;
 
-  const navRect = nav.getBoundingClientRect();
-  const buttonRect = activeButton.getBoundingClientRect();
-
-  const width = buttonRect.width - 2;
-  const left = buttonRect.left - navRect.left + 1;
-
-  navIndicator.style.width = `${width}px`;
-  navIndicator.style.left = `${left}px`;
+  navIndicator.style.width = `${activeButton.offsetWidth}px`;
+  navIndicator.style.left = `${activeButton.offsetLeft}px`;
 }
 
 function setActive(button) {
