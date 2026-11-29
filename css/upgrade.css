@@ -670,3 +670,168 @@
   }
 
 }
+
+/* ========================================
+   КОМПАКТНЫЙ АПГРЕЙД
+======================================== */
+
+.upgrade-page {
+  gap: 7px;
+
+  padding-bottom: calc(
+    100px + env(safe-area-inset-bottom, 0px)
+  );
+}
+
+/* ===== LIVE WINS ===== */
+
+.upgrade-page .sd-live {
+  margin-bottom: 0;
+}
+
+.upgrade-page .sd-live-empty {
+  min-height: 32px;
+  padding: 8px 12px;
+  font-family: "Onest", sans-serif;
+  font-size: 11px;
+}
+
+/* ===== ЛОГОТИП ===== */
+
+.upgrade-brand {
+  margin: 3px 0 0;
+}
+
+.upgrade-brand .topbar-logo {
+  font-size: 16px;
+}
+
+/* ===== КОЛЕСО ===== */
+
+.upgrade-wheel {
+  width: 170px;
+  height: 170px;
+
+  margin: 0 auto 5px;
+}
+
+.upgrade-percent {
+  font-size: 17px;
+}
+
+.upgrade-chance {
+  font-size: 9px;
+}
+
+.upgrade-pointer {
+  width: 23px;
+  height: 23px;
+}
+
+/* ===== КАРТОЧКИ ПОДАРКОВ ===== */
+
+.upgrade-selection {
+  gap: 12px;
+}
+
+.upgrade-select-card {
+  min-height: 100px;
+
+  padding: 9px 5px;
+  gap: 6px;
+
+  border-radius: 18px;
+}
+
+.upgrade-card-title {
+  font-size: 9px;
+}
+
+.upgrade-card-description {
+  font-size: 9px;
+}
+
+.upgrade-add {
+  width: 40px;
+  height: 40px;
+
+  font-size: 22px;
+}
+
+.upgrade-add img {
+  width: 36px;
+  height: 36px;
+}
+
+/* ===== СТРЕЛКА ===== */
+
+.upgrade-direction {
+  width: 32px;
+  height: 32px;
+}
+
+.upgrade-direction svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ===== ФИЛЬТРЫ ===== */
+
+.upgrade-filters {
+  margin: 2px 0;
+  gap: 6px;
+}
+
+.upgrade-dark-mode {
+  height: 25px;
+}
+
+.upgrade-multiplier {
+  flex-basis: 25px;
+
+  width: 25px;
+  height: 25px;
+}
+
+/* ===== КНОПКА УЛУЧШИТЬ ===== */
+
+.upgrade-submit {
+  flex-shrink: 0;
+
+  min-height: 40px;
+
+  padding: 8px;
+  margin: 0;
+
+  font-size: 13px;
+}
+
+/* ===== ВКЛАДКИ ===== */
+
+.upgrade-tabs {
+  padding: 4px;
+}
+
+.upgrade-tab {
+  min-height: 28px;
+  font-size: 9px;
+}
+
+/* ===== МАЛЕНЬКИЕ ЭКРАНЫ ===== */
+
+@media (max-width: 360px) {
+
+  .upgrade-wheel {
+    width: 150px;
+    height: 150px;
+  }
+
+  .upgrade-select-card {
+    min-height: 90px;
+  }
+
+  .upgrade-card-title {
+    font-size: 8px;
+  }
+
+}
