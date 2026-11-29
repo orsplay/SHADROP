@@ -532,3 +532,44 @@
 .sd-heading {
   font-weight: 800;
 }
+
+/* ===== LIVE WINS — SHADROP ===== */
+
+.sd-home,
+.cases-page {
+  --heading: "Unbounded", sans-serif;
+  --body: "Onest", sans-serif;
+  --yellow: #FFCD00;
+}
+
+/* Заголовок LIVE WINS */
+
+.sd-home .sd-heading:has(i),
+.cases-page .sd-heading {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+/* LIVE-карточки */
+
+.sd-live-card {
+  font-family: "Science Gothic", sans-serif;
+}
+
+/* Название подарка */
+
+.sd-live-card b {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Время */
+
+.sd-live-card small {
+  font-family: "Science Gothic", sans-serif;
+  font-size: 8px;
+  font-weight: 500;
+  color: #92939A;
+}
