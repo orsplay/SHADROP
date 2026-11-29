@@ -510,3 +510,25 @@
   font-family: "Science Gothic", sans-serif;
   font-weight: 700;
 }
+
+/* ===== LIVE WINS — ТИПОГРАФИКА ===== */
+
+.sd-live-card {
+  font-family: "Science Gothic", sans-serif;
+}
+
+.sd-live-card b {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1px;
+}
+
+.sd-live-card small {
+  font-size: 8px;
+  font-weight: 500;
+  color: #92939A;
+}
+
+.sd-heading {
+  font-weight: 800;
+}
