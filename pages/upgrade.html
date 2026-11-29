@@ -1,0 +1,309 @@
+<!-- ===== SHADROP — АПГРЕЙД ===== -->
+
+<section class="upgrade-page">
+
+  <!-- ===== LIVE WINS ===== -->
+
+  <h2 class="sd-heading sd-live-heading">
+    <i></i>
+    LIVE WINS
+  </h2>
+
+  <div class="sd-live" aria-live="polite">
+    <div class="sd-live-empty">
+      Пока нет событий
+    </div>
+  </div>
+
+
+  <!-- ===== ЛОГОТИП ===== -->
+
+  <div class="upgrade-brand">
+    <div class="topbar-logo">
+      <span>SHA</span><span>DROP</span>
+    </div>
+  </div>
+
+
+  <!-- ===== КОЛЕСО ===== -->
+
+  <div class="upgrade-wheel">
+
+    <svg
+      class="upgrade-wheel-svg"
+      viewBox="0 0 240 240">
+
+      <defs>
+        <linearGradient
+          id="upgradeGradient"
+          x1="0%" y1="0%"
+          x2="0%" y2="100%">
+
+          <stop offset="0%" stop-color="#FFCD00"/>
+          <stop offset="100%" stop-color="#FFA800"/>
+
+        </linearGradient>
+      </defs>
+
+      <circle
+        class="upgrade-wheel-ticks"
+        cx="120"
+        cy="120"
+        r="111"
+      />
+
+      <circle
+        class="upgrade-wheel-track"
+        cx="120"
+        cy="120"
+        r="100"
+      />
+
+      <circle
+        class="upgrade-wheel-progress"
+        cx="120"
+        cy="120"
+        r="100"
+        stroke="url(#upgradeGradient)"
+      />
+
+    </svg>
+
+    <div class="upgrade-wheel-center">
+
+      <span class="upgrade-percent">
+        100%
+      </span>
+
+      <span class="upgrade-chance">
+        ШАНС
+      </span>
+
+    </div>
+
+    <div class="upgrade-pointer">
+      <svg viewBox="0 0 30 30">
+        <path
+          d="M15 3 L28 25 Q29 28 25 28
+             H5 Q1 28 2 25 Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+    </div>
+
+  </div>
+
+
+  <!-- ===== ВЫБОР ПОДАРКОВ ===== -->
+
+  <div class="upgrade-selection">
+
+    <button
+      class="upgrade-select-card"
+      type="button"
+      data-upgrade-select="inventory">
+
+      <span class="upgrade-card-title">
+        МОЙ ПОДАРОК
+      </span>
+
+      <span class="upgrade-add">
+        +
+      </span>
+
+      <span class="upgrade-card-description">
+        Выберите подарок
+      </span>
+
+    </button>
+
+
+    <div class="upgrade-direction">
+
+      <svg viewBox="0 0 24 24" fill="none">
+        <path
+          d="M4 12H20M13 5L20 12L13 19"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+
+    </div>
+
+
+    <button
+      class="upgrade-select-card"
+      type="button"
+      data-upgrade-select="gifts">
+
+      <span class="upgrade-card-title">
+        ХОЧУ ПОЛУЧИТЬ
+      </span>
+
+      <span class="upgrade-add">
+        +
+      </span>
+
+      <span class="upgrade-card-description">
+        Выберите из всех подарков
+      </span>
+
+    </button>
+
+  </div>
+
+
+  <!-- ===== ФИЛЬТРЫ ===== -->
+
+  <div class="upgrade-filters">
+
+    <button
+      class="upgrade-dark-mode"
+      type="button"
+      aria-pressed="false">
+
+      DARK MODE
+
+    </button>
+
+    <button
+      class="upgrade-multiplier is-active"
+      type="button"
+      data-multiplier="2">
+
+      X2
+
+    </button>
+
+    <button
+      class="upgrade-multiplier"
+      type="button"
+      data-multiplier="4">
+
+      X4
+
+    </button>
+
+    <button
+      class="upgrade-multiplier"
+      type="button"
+      data-multiplier="8">
+
+      X8
+
+    </button>
+
+    <input
+      class="upgrade-range"
+      type="range"
+      min="0"
+      max="100"
+      value="25"
+      aria-label="Фильтр каталога"
+    >
+
+  </div>
+
+
+  <!-- ===== КНОПКА УЛУЧШЕНИЯ ===== -->
+
+  <button
+    class="upgrade-submit"
+    type="button">
+
+    УЛУЧШИТЬ
+
+  </button>
+
+  <div class="upgrade-status" aria-live="polite" hidden></div>
+
+
+  <!-- ===== ВКЛАДКИ ===== -->
+
+  <div class="upgrade-tabs">
+
+    <button
+      class="upgrade-tab is-active"
+      type="button"
+      data-upgrade-tab="inventory">
+
+      МОЙ ИНВЕНТАРЬ
+
+    </button>
+
+    <button
+      class="upgrade-tab"
+      type="button"
+      data-upgrade-tab="gifts">
+
+      ВСЕ ПОДАРКИ
+
+    </button>
+
+  </div>
+
+
+  <!-- ===== ИНВЕНТАРЬ ===== -->
+
+  <div
+    class="upgrade-items"
+    data-upgrade-panel="inventory">
+
+    <div class="upgrade-empty">
+
+      <span>Инвентарь пока пуст</span>
+
+      <small>
+        Здесь будут отображаться ваши подарки
+      </small>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===== КАТАЛОГ ПОДАРКОВ ===== -->
+
+  <div
+    class="upgrade-items"
+    data-upgrade-panel="gifts"
+    hidden>
+
+    <button class="upgrade-item" type="button">
+
+      <img
+        src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp"
+        alt=""
+      >
+
+      <span>Event Horizon</span>
+
+    </button>
+
+    <button class="upgrade-item" type="button">
+
+      <img
+        src="assets/icons/NFT/Liberty_Figure/Deputy.webp"
+        alt=""
+      >
+
+      <span>Deputy</span>
+
+    </button>
+
+    <button class="upgrade-item" type="button">
+
+      <img
+        src="assets/icons/NFT/Lollipop/Tamagotchi.webp"
+        alt=""
+      >
+
+      <span>Tamagotchi</span>
+
+    </button>
+
+  </div>
+
+</section>
