@@ -462,3 +462,23 @@ document.querySelectorAll(
   url.searchParams.set('v', Date.now());
   img.src = url.href;
 });
+
+/* ========================================
+   ЗАПРЕТ МАСШТАБИРОВАНИЯ НА IOS
+======================================== */
+
+["gesturestart", "gesturechange", "gestureend"].forEach((eventName) => {
+  document.addEventListener(eventName, (event) => {
+    event.preventDefault();
+  }, { passive: false });
+});
+
+document.addEventListener("touchmove", (event) => {
+  if (event.touches.length > 1) {
+    event.preventDefault();
+  }
+}, { passive: false });
+
+document.addEventListener("dblclick", (event) => {
+  event.preventDefault();
+}, { passive: false });

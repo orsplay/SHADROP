@@ -1524,3 +1524,28 @@ button {
 .topbar-logo span { margin: 0; padding: 0; letter-spacing: inherit; }
 .topbar-logo span:first-child { color: #fff; }
 .topbar-logo span:last-child { color: #FFCD00; }
+
+/* ========================================
+   ЗАПРЕТ МАСШТАБИРОВАНИЯ
+======================================== */
+
+html,
+body {
+  touch-action: pan-x pan-y;
+  overscroll-behavior: none;
+
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+
+.screen,
+.bottom-nav,
+.topbar {
+  touch-action: pan-x pan-y;
+}
