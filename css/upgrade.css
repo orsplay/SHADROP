@@ -12,16 +12,16 @@
 
   display: flex;
   flex-direction: column;
-
-  gap: 10px;
+  gap: 8px;
 
   width: 100%;
   min-width: 0;
 
-  padding: 0 0 30px;
+  padding: 0 0 calc(
+    100px + env(safe-area-inset-bottom, 0px)
+  );
 
   color: #FFFFFF;
-
   font-family: var(--body);
 }
 
@@ -35,12 +35,24 @@
 
 .upgrade-page button {
   cursor: pointer;
-
   -webkit-tap-highlight-color: transparent;
 }
 
 .upgrade-page button:active {
   transform: scale(0.97);
+}
+
+
+/* ========================================
+   LIVE WINS
+======================================== */
+
+.upgrade-page .sd-live {
+  margin-bottom: 0;
+}
+
+.upgrade-page .sd-live-card small {
+  font-family: var(--body);
 }
 
 
@@ -53,13 +65,14 @@
   align-items: center;
   justify-content: center;
 
-  margin: 7px 0 0;
+  margin: 3px 0 0;
 }
 
 .upgrade-brand .topbar-logo {
   position: static;
-
   margin: 0;
+
+  font-size: 19px;
 }
 
 
@@ -70,10 +83,10 @@
 .upgrade-wheel {
   position: relative;
 
-  width: 210px;
-  height: 210px;
+  width: 204px;
+  height: 204px;
 
-  margin: 0 auto 12px;
+  margin: 0 auto 6px;
 }
 
 .upgrade-wheel-svg {
@@ -119,7 +132,6 @@
 
 .upgrade-wheel-center {
   position: absolute;
-
   inset: 0;
 
   display: flex;
@@ -134,7 +146,7 @@
 
 .upgrade-percent {
   font-family: var(--heading);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
 
   color: #FFFFFF;
@@ -142,7 +154,7 @@
 
 .upgrade-chance {
   font-family: var(--body);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 
   color: #858995;
@@ -181,11 +193,10 @@
   position: relative;
 
   display: grid;
-
   grid-template-columns:
     repeat(2, minmax(0, 1fr));
 
-  gap: 14px;
+  gap: 12px;
 }
 
 .upgrade-select-card {
@@ -194,19 +205,18 @@
   align-items: center;
   justify-content: center;
 
-  gap: 9px;
+  gap: 7px;
 
   width: 100%;
   min-width: 0;
-  min-height: 125px;
+  min-height: 120px;
 
-  padding: 13px 6px;
+  padding: 10px 6px;
 
   border: 1px solid #FFFFFF05;
-  border-radius: 22px;
+  border-radius: 21px;
 
   background: var(--panel);
-
   color: #FFFFFF;
 
   transition:
@@ -223,7 +233,7 @@
 
 .upgrade-card-title {
   font-family: var(--heading);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
 
   white-space: nowrap;
@@ -237,24 +247,23 @@
   align-items: center;
   justify-content: center;
 
-  width: 51px;
-  height: 51px;
+  width: 48px;
+  height: 48px;
 
   border: 1px solid #FFFFFF05;
   border-radius: 50%;
 
   background: #1B1F28;
-
   color: #FFFFFF;
 
   font-family: var(--button);
-  font-size: 25px;
+  font-size: 26px;
   font-weight: 600;
 }
 
 .upgrade-add img {
-  width: 44px;
-  height: 44px;
+  width: 43px;
+  height: 43px;
 
   object-fit: contain;
 }
@@ -266,7 +275,7 @@
   color: #858995;
 
   font-family: var(--body);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
 
   text-align: center;
@@ -285,8 +294,8 @@
   align-items: center;
   justify-content: center;
 
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
 
   transform: translate(-50%, -50%);
 
@@ -302,8 +311,8 @@
 }
 
 .upgrade-direction svg {
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
 }
 
 
@@ -319,6 +328,8 @@
 
   width: 100%;
   min-width: 0;
+
+  margin: 2px 0;
 }
 
 
@@ -327,7 +338,7 @@
 .upgrade-dark-mode {
   flex-shrink: 0;
 
-  height: 27px;
+  height: 30px;
 
   padding: 0 7px;
 
@@ -338,7 +349,7 @@
   color: #65D900;
 
   font-family: var(--button);
-  font-size: 8px;
+  font-size: 9px;
   font-weight: 700;
 
   white-space: nowrap;
@@ -357,10 +368,10 @@
   align-items: center;
   justify-content: center;
 
-  flex: 0 0 27px;
+  flex: 0 0 30px;
 
-  width: 27px;
-  height: 27px;
+  width: 30px;
+  height: 30px;
 
   padding: 0;
 
@@ -371,7 +382,7 @@
   color: #FFFFFF;
 
   font-family: var(--button);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
 
   transition:
@@ -453,10 +464,13 @@
   align-items: center;
   justify-content: center;
 
-  width: 100%;
-  min-height: 43px;
+  flex-shrink: 0;
 
-  padding: 10px;
+  width: 100%;
+  min-height: 48px;
+
+  padding: 8px;
+  margin: 0;
 
   border: none;
   border-radius: 999px;
@@ -465,8 +479,8 @@
   color: #0D1017;
 
   font-family: var(--button);
-  font-size: 14px;
-  font-weight: 800;
+  font-size: 16px;
+  font-weight: 500;
 
   transition:
     background 0.2s ease,
@@ -495,7 +509,7 @@
 
   width: 100%;
 
-  padding: 5px;
+  padding: 4px;
 
   border-radius: 999px;
 
@@ -510,7 +524,7 @@
   flex: 1;
 
   min-width: 0;
-  min-height: 32px;
+  min-height: 34px;
 
   padding: 5px;
 
@@ -521,7 +535,7 @@
   color: #FFFFFF;
 
   font-family: var(--button);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 
   white-space: nowrap;
@@ -627,320 +641,6 @@
    АДАПТАЦИЯ
 ======================================== */
 
-@media (max-width: 340px) {
-
-  .upgrade-wheel {
-    width: 185px;
-    height: 185px;
-  }
-
-  .upgrade-selection {
-    gap: 10px;
-  }
-
-  .upgrade-select-card {
-    min-height: 115px;
-  }
-
-  .upgrade-card-title {
-    font-size: 8px;
-  }
-
-  .upgrade-card-description {
-    font-size: 8px;
-  }
-
-  .upgrade-filters {
-    gap: 4px;
-  }
-
-  .upgrade-dark-mode {
-    font-size: 7px;
-  }
-
-  .upgrade-multiplier {
-    flex-basis: 24px;
-
-    width: 24px;
-    height: 24px;
-  }
-
-  .upgrade-tab {
-    font-size: 9px;
-  }
-
-}
-
-/* ========================================
-   КОМПАКТНЫЙ АПГРЕЙД
-======================================== */
-
-.upgrade-page {
-  gap: 7px;
-
-  padding-bottom: calc(
-    100px + env(safe-area-inset-bottom, 0px)
-  );
-}
-
-/* ===== LIVE WINS ===== */
-
-.upgrade-page .sd-live {
-  margin-bottom: 0;
-}
-
-.upgrade-page .sd-live-empty {
-  min-height: 32px;
-  padding: 8px 12px;
-  font-family: "Onest", sans-serif;
-  font-size: 11px;
-}
-
-/* ===== ЛОГОТИП ===== */
-
-.upgrade-brand {
-  margin: 3px 0 0;
-}
-
-.upgrade-brand .topbar-logo {
-  font-size: 16px;
-}
-
-/* ===== КОЛЕСО ===== */
-
-.upgrade-wheel {
-  width: 170px;
-  height: 170px;
-
-  margin: 0 auto 5px;
-}
-
-.upgrade-percent {
-  font-size: 17px;
-}
-
-.upgrade-chance {
-  font-size: 9px;
-}
-
-.upgrade-pointer {
-  width: 23px;
-  height: 23px;
-}
-
-/* ===== КАРТОЧКИ ПОДАРКОВ ===== */
-
-.upgrade-selection {
-  gap: 12px;
-}
-
-.upgrade-select-card {
-  min-height: 100px;
-
-  padding: 9px 5px;
-  gap: 6px;
-
-  border-radius: 18px;
-}
-
-.upgrade-card-title {
-  font-size: 9px;
-}
-
-.upgrade-card-description {
-  font-size: 9px;
-}
-
-.upgrade-add {
-  width: 40px;
-  height: 40px;
-
-  font-size: 22px;
-}
-
-.upgrade-add img {
-  width: 36px;
-  height: 36px;
-}
-
-/* ===== СТРЕЛКА ===== */
-
-.upgrade-direction {
-  width: 32px;
-  height: 32px;
-}
-
-.upgrade-direction svg {
-  width: 17px;
-  height: 17px;
-}
-
-/* ===== ФИЛЬТРЫ ===== */
-
-.upgrade-filters {
-  margin: 2px 0;
-  gap: 6px;
-}
-
-.upgrade-dark-mode {
-  height: 25px;
-}
-
-.upgrade-multiplier {
-  flex-basis: 25px;
-
-  width: 25px;
-  height: 25px;
-}
-
-/* ===== КНОПКА УЛУЧШИТЬ ===== */
-
-.upgrade-submit {
-  flex-shrink: 0;
-
-  min-height: 40px;
-
-  padding: 8px;
-  margin: 0;
-
-  font-size: 13px;
-}
-
-/* ===== ВКЛАДКИ ===== */
-
-.upgrade-tabs {
-  padding: 4px;
-}
-
-.upgrade-tab {
-  min-height: 28px;
-  font-size: 9px;
-}
-
-/* ===== МАЛЕНЬКИЕ ЭКРАНЫ ===== */
-
-@media (max-width: 360px) {
-
-  .upgrade-wheel {
-    width: 150px;
-    height: 150px;
-  }
-
-  .upgrade-select-card {
-    min-height: 90px;
-  }
-
-  .upgrade-card-title {
-    font-size: 8px;
-  }
-
-}
-
-/* ========================================
-   УВЕЛИЧЕНИЕ АПГРЕЙДА ×1.2
-======================================== */
-
-.upgrade-page {
-  gap: 8px;
-}
-
-/* ===== ЛОГОТИП ===== */
-
-.upgrade-brand .topbar-logo {
-  font-size: 19px;
-}
-
-/* ===== КОЛЕСО ===== */
-
-.upgrade-wheel {
-  width: 204px;
-  height: 204px;
-  margin: 0 auto 6px;
-}
-
-.upgrade-percent {
-  font-size: 20px;
-}
-
-.upgrade-chance {
-  font-size: 11px;
-}
-
-.upgrade-pointer {
-  width: 27px;
-  height: 27px;
-}
-
-/* ===== КАРТОЧКИ ===== */
-
-.upgrade-select-card {
-  min-height: 120px;
-  padding: 10px 6px;
-  gap: 7px;
-  border-radius: 21px;
-}
-
-.upgrade-card-title {
-  font-size: 11px;
-}
-
-.upgrade-card-description {
-  font-size: 11px;
-}
-
-.upgrade-add {
-  width: 48px;
-  height: 48px;
-  font-size: 26px;
-}
-
-.upgrade-add img {
-  width: 43px;
-  height: 43px;
-}
-
-/* ===== СТРЕЛКА ===== */
-
-.upgrade-direction {
-  width: 38px;
-  height: 38px;
-}
-
-.upgrade-direction svg {
-  width: 20px;
-  height: 20px;
-}
-
-/* ===== ФИЛЬТРЫ ===== */
-
-.upgrade-dark-mode {
-  height: 30px;
-  font-size: 9px;
-}
-
-.upgrade-multiplier {
-  flex-basis: 30px;
-  width: 30px;
-  height: 30px;
-  font-size: 12px;
-}
-
-/* ===== КНОПКА УЛУЧШИТЬ ===== */
-
-.upgrade-submit {
-  min-height: 48px;
-  font-size: 16px;
-}
-
-/* ===== ВКЛАДКИ ===== */
-
-.upgrade-tab {
-  min-height: 34px;
-  font-size: 11px;
-}
-
-/* ===== МАЛЕНЬКИЕ ЭКРАНЫ ===== */
-
 @media (max-width: 360px) {
 
   .upgrade-wheel {
@@ -954,6 +654,14 @@
 
   .upgrade-card-title {
     font-size: 9px;
+  }
+
+}
+
+@media (max-width: 340px) {
+
+  .upgrade-card-description {
+    font-size: 8px;
   }
 
 }
