@@ -961,153 +961,121 @@
   width: 100%;
 }
 
-.upgrade-item {
+/* ===== SHADROP EXCLUSIVE / AURA ===== */
+.upgrade-page .upgrade-item {
   --rarity-color: #9299A8;
-
   position: relative;
-
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   align-items: center;
-
   min-width: 0;
-
-  padding: 9px 5px 8px;
   gap: 4px;
-
+  padding: 10px 6px 9px;
   overflow: hidden;
-
   border: 1px solid transparent;
-  border-radius: 15px;
-
+  border-radius: 16px;
   color: #FFFFFF;
-
-  background: #20232B;
-
-  background: radial-gradient(
-    ellipse at 50% 40%,
-    color-mix(
-      in srgb,
-      var(--rarity-color) 20%,
-      #20232B
-    ),
-    #20232B 75%
-  );
-
-  box-shadow: inset 0 1px 0 #FFFFFF0B;
+  background: #161922;
+  background:
+    radial-gradient(ellipse at 50% 32%, color-mix(in srgb, var(--rarity-color) 38%, transparent), transparent 66%),
+    radial-gradient(ellipse at 0% 0%, #FFFFFF16, transparent 48%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--rarity-color) 15%, transparent), transparent 55%),
+    linear-gradient(155deg, #292D37, #161922 55%, #10131A);
+  box-shadow: inset 0 1px 0 #FFFFFF20, inset 0 -4px 0 #00000055, 0 3px 6px #00000025;
 }
-
-/* ===== РЕДКОСТЬ ===== */
-
+.upgrade-page .upgrade-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #FFFFFF12, transparent 35%);
+  pointer-events: none;
+  z-index: -1;
+}
+.upgrade-page .upgrade-item::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: var(--rarity-color);
+  opacity: .45;
+  box-shadow: 0 0 8px var(--rarity-color);
+  pointer-events: none;
+}
 .upgrade-item-rarity {
   position: absolute;
-
   top: 0;
   left: 50%;
-
   transform: translateX(-50%);
-
-  width: 32px;
-  height: 3px;
-
-  border-radius: 0 0 5px 5px;
-
+  width: 36px;
+  height: 4px;
+  border-radius: 0 0 8px 8px;
   background: var(--rarity-color);
+  box-shadow: 0 0 12px var(--rarity-color);
 }
-
-/* ===== ВЫБРАННЫЙ ПОДАРОК ===== */
-
 .upgrade-page .upgrade-item.is-selected {
   border-color: #FFCD00;
+  box-shadow: inset 0 1px 0 #FFFFFF20, inset 0 -4px 0 #00000055, 0 0 10px #FFCD0020;
 }
-
 .upgrade-item-check {
   display: none;
-
   position: absolute;
-
-  top: 7px;
+  top: 6px;
   right: 6px;
-
-  width: 20px;
-  height: 20px;
-
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
-
-  background: #FFCD00;
+  background: linear-gradient(#FFE15A, #FFCD00);
   color: #09090B;
-
   font: 700 13px var(--body);
-
   place-items: center;
+  z-index: 3;
+  box-shadow: 0 2px 6px #00000055;
 }
-
-.upgrade-item.is-selected .upgrade-item-check {
-  display: grid;
-}
-
-/* ===== ИЗОБРАЖЕНИЕ ===== */
-
+.upgrade-item.is-selected .upgrade-item-check { display: grid; }
 .upgrade-item-image {
   display: block;
-
   width: 100%;
-  height: 88px;
-
+  height: 92px;
   object-fit: contain;
-
-  filter: drop-shadow(0 4px 7px #00000055);
+  filter: drop-shadow(0 6px 5px #00000070);
 }
-
 .upgrade-item-info {
   display: flex;
   flex-direction: column;
   align-items: center;
-
-  gap: 3px;
-
+  gap: 2px;
   width: 100%;
   min-width: 0;
 }
-
-.upgrade-item-info small,
-.upgrade-item-name {
+.upgrade-item-info small, .upgrade-item-name {
   display: block;
-
   width: 100%;
-
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-
   text-align: center;
 }
-
-.upgrade-item-info small {
-  color: #9296A1;
-  font: 500 9px var(--button);
-}
-
-.upgrade-item-name {
-  font: 600 11px var(--button);
-}
-
+.upgrade-item-info small { color: #A0A5B1; font: 500 9px/12px var(--button); }
+.upgrade-item-name { color: #FFFFFF; font: 600 11px/15px var(--button); }
 .upgrade-item-price {
   display: flex;
   align-items: center;
   justify-content: center;
-
   gap: 4px;
-
+  min-width: 65%;
+  max-width: 100%;
+  min-height: 25px;
+  margin-top: 2px;
+  padding: 3px 7px;
+  border-radius: 8px;
+  background: linear-gradient(#FFFFFF08, #00000030);
+  box-shadow: inset 0 1px 0 #FFFFFF0D;
   font: 600 13px var(--button);
 }
-
-.upgrade-item-price img {
-  width: 13px;
-  height: 13px;
-
-  object-fit: contain;
-}
+.upgrade-item-price img { width: 13px; height: 13px; object-fit: contain; }
 
 /* ========================================
    ПУСТОЙ ИНВЕНТАРЬ
@@ -1417,283 +1385,17 @@
 
 }
 
-/* ========================================
-   SHADROP — PREMIUM GIFT CARDS
-======================================== */
 
-.upgrade-page .upgrade-items {
-  gap: 8px;
-}
-
-/* ===== ОСНОВА КАРТОЧКИ ===== */
-
-.upgrade-page .upgrade-item {
-  position: relative;
-  isolation: isolate;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: 5px;
-  padding: 10px 6px 8px;
-
-  border: 1px solid transparent;
-  border-radius: 14px;
-
-  background: #1B1E27;
-
-  background:
-    radial-gradient(
-      ellipse at 50% 35%,
-      color-mix(
-        in srgb,
-        var(--rarity-color) 30%,
-        #1B1E27
-      ),
-      transparent 75%
-    ),
-    linear-gradient(
-      180deg,
-      #252933 0%,
-      #1B1E27 100%
-    );
-
-  box-shadow:
-    inset 0 1px 0 #FFFFFF12,
-    inset 0 -2px 0 #FFFFFF05;
-
-  overflow: hidden;
-
-  transition:
-    border-color .2s,
-    background .2s;
-}
-
-/* ===== ВЕРХНИЙ БЛИК ===== */
-
-.upgrade-page .upgrade-item::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  background: linear-gradient(
-    135deg,
-    #FFFFFF0D 0%,
-    transparent 45%
-  );
-
-  border-radius: inherit;
-
-  pointer-events: none;
-  z-index: -1;
-}
-
-/* ===== НИЖНЕЕ СВЕЧЕНИЕ ===== */
-
-.upgrade-page .upgrade-item::after {
-  content: "";
-
-  position: absolute;
-
-  bottom: 0;
-  left: 15%;
-  right: 15%;
-
-  height: 2px;
-
-  background: var(--rarity-color);
-
-  box-shadow:
-    0 0 12px var(--rarity-color);
-
-  opacity: .35;
-
-  border-radius: 99px;
-
-  pointer-events: none;
-}
-
-/* ===== ИНДИКАТОР РЕДКОСТИ ===== */
-
-.upgrade-page .upgrade-item-rarity {
-  width: 36px;
-  height: 4px;
-
-  top: 0;
-
-  border-radius: 0 0 8px 8px;
-
-  background: var(--rarity-color);
-
-  box-shadow:
-    0 0 10px var(--rarity-color);
-}
-
-/* ===== ИЗОБРАЖЕНИЕ ПОДАРКА ===== */
-
-.upgrade-page .upgrade-item-image {
-  display: block;
-
-  width: 100%;
-  height: 92px;
-
-  padding: 2px;
-
-  object-fit: contain;
-
-  filter:
-    drop-shadow(0 6px 6px #00000055)
-    drop-shadow(
-      0 0 12px
-      color-mix(
-        in srgb,
-        var(--rarity-color) 25%,
-        transparent
-      )
-    );
-}
-
-/* ===== ИНФОРМАЦИЯ ===== */
-
-.upgrade-page .upgrade-item-info {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  width: 100%;
-  min-width: 0;
-
-  gap: 3px;
-}
-
-/* ===== КОЛЛЕКЦИЯ ===== */
-
-.upgrade-page .upgrade-item-info small {
-  color: #9296A1;
-
-  font-family: "Science Gothic", sans-serif;
-  font-size: 9px;
-  font-weight: 500;
-
-  line-height: 12px;
-}
-
-/* ===== НАЗВАНИЕ ===== */
-
-.upgrade-page .upgrade-item-name {
-  color: #FFFFFF;
-
-  font-family: "Science Gothic", sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-
-  line-height: 15px;
-}
-
-/* ===== КАПСУЛА ЦЕНЫ ===== */
-
-.upgrade-page .upgrade-item-price {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 4px;
-
-  min-width: 65%;
-  max-width: 100%;
-  min-height: 25px;
-
-  margin-top: 3px;
-  padding: 3px 8px;
-
-  border-radius: 9px;
-
-  background: #0D101755;
-
-  font-family: "Science Gothic", sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-
-  color: #FFFFFF;
-}
-
-.upgrade-page .upgrade-item-price img {
-  width: 13px;
-  height: 13px;
-
-  object-fit: contain;
-
-  filter: drop-shadow(0 0 5px #FFCD0030);
-}
-
-/* ===== ВЫБРАННАЯ КАРТОЧКА ===== */
-
-.upgrade-page .upgrade-item.is-selected {
-  border-color: #FFCD00;
-
-  box-shadow:
-    inset 0 0 15px #FFCD0012,
-    0 0 10px #FFCD0015;
-}
-
-/* ===== ГАЛОЧКА ===== */
-
-.upgrade-page .upgrade-item-check {
-  top: 6px;
-  right: 6px;
-
-  width: 21px;
-  height: 21px;
-
-  border-radius: 50%;
-
-  background: linear-gradient(
-    180deg,
-    #FFE15A,
-    #FFCD00
-  );
-
-  color: #09090B;
-
-  box-shadow:
-    0 2px 8px #00000040;
-
-  z-index: 3;
-}
-
-/* ===== КНОПКА ЗАКРЫТИЯ ===== */
-
-.upgrade-page .upgrade-sheet-close:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-.upgrade-page .upgrade-sheet-close:focus-visible {
-  outline: none !important;
-  background: #30343E;
-}
-
-/* ===== АДАПТАЦИЯ ===== */
-
+/* Цвета редкости: специфичность выше базовой карточки */
+.upgrade-page .upgrade-item[data-rarity="common"] { --rarity-color: #9299A8; }
+.upgrade-page .upgrade-item[data-rarity="rare"] { --rarity-color: #429BFF; }
+.upgrade-page .upgrade-item[data-rarity="epic"] { --rarity-color: #A855F7; }
+.upgrade-page .upgrade-item[data-rarity="legendary"] { --rarity-color: #FFCD00; }
+.upgrade-page .upgrade-item[data-rarity="mythic"] { --rarity-color: #FF5268; }
+.upgrade-page .upgrade-sheet-close:focus { outline: none; box-shadow: none; }
+.upgrade-page .upgrade-sheet-close:focus-visible { outline: none; background: #30343E; }
 @media (max-width: 360px) {
-
-  .upgrade-page .upgrade-item {
-    padding: 8px 4px 6px;
-    gap: 3px;
-  }
-
-  .upgrade-page .upgrade-item-image {
-    height: 80px;
-  }
-
-  .upgrade-page .upgrade-item-name {
-    font-size: 10px;
-  }
-
-  .upgrade-page .upgrade-item-price {
-    font-size: 11px;
-  }
-
+  .upgrade-page .upgrade-item { padding: 8px 4px 7px; gap: 3px; }
+  .upgrade-item-image { height: 80px; }
+  .upgrade-item-price { font-size: 11px; }
 }
