@@ -2,66 +2,43 @@
 
 <section class="upgrade-page">
 
-<!-- ===== ЛЕНТА ПОДАРКОВ ===== -->
+  <!-- ===== ЛЕНТА ПОДАРКОВ ===== -->
 
-<h2 class="sd-heading sd-live-heading">
-  <i></i>
-  LIVE WINS
-</h2>
+  <h2 class="sd-heading sd-live-heading">
+    <i></i>
+    LIVE WINS
+  </h2>
 
-<div class="sd-live">
+  <div class="sd-live">
 
-  <article class="sd-live-card">
+    <article class="sd-live-card">
+      <span class="sd-avatar"></span>
+      <div>
+        <b>Event Horizon</b>
+        <small>EVIL EYE</small>
+      </div>
+      <img src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp" alt="">
+    </article>
 
-    <span class="sd-avatar"></span>
+    <article class="sd-live-card">
+      <span class="sd-avatar"></span>
+      <div>
+        <b>Deputy</b>
+        <small>LIBERTY FIGURE</small>
+      </div>
+      <img src="assets/icons/NFT/Liberty_Figure/Deputy.webp" alt="">
+    </article>
 
-    <div>
-      <b>Event Horizon</b>
-      <small>1 МИН НАЗАД</small>
-    </div>
+    <article class="sd-live-card">
+      <span class="sd-avatar"></span>
+      <div>
+        <b>Tamagotchi</b>
+        <small>LOLLIPOP</small>
+      </div>
+      <img src="assets/icons/NFT/Lollipop/Tamagotchi.webp" alt="">
+    </article>
 
-    <img
-      src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp"
-      alt=""
-    >
-
-  </article>
-
-
-  <article class="sd-live-card">
-
-    <span class="sd-avatar"></span>
-
-    <div>
-      <b>Deputy</b>
-      <small>10 МИН НАЗАД</small>
-    </div>
-
-    <img
-      src="assets/icons/NFT/Liberty_Figure/Deputy.webp"
-      alt=""
-    >
-
-  </article>
-
-
-  <article class="sd-live-card">
-
-    <span class="sd-avatar"></span>
-
-    <div>
-      <b>Tamagotchi</b>
-      <small>30 МИН НАЗАД</small>
-    </div>
-
-    <img
-      src="assets/icons/NFT/Lollipop/Tamagotchi.webp"
-      alt=""
-    >
-
-  </article>
-
-</div>
+  </div>
 
 
   <!-- ===== ЛОГОТИП ===== -->
@@ -82,15 +59,17 @@
       viewBox="0 0 240 240">
 
       <defs>
-<linearGradient
-  id="upgradeGradient"
-  x1="0%" y1="0%"
-  x2="0%" y2="100%">
 
-  <stop offset="0%" stop-color="#FFCD00"/>
-  <stop offset="100%" stop-color="#FFA600"/>
+        <linearGradient
+          id="upgradeGradient"
+          x1="0%" y1="0%"
+          x2="0%" y2="100%">
 
-</linearGradient>
+          <stop offset="0%" stop-color="#FFCD00"/>
+          <stop offset="100%" stop-color="#FFA600"/>
+
+        </linearGradient>
+
       </defs>
 
       <circle
@@ -119,17 +98,14 @@
 
     <div class="upgrade-wheel-center">
 
-      <span class="upgrade-percent">
-        100%
-      </span>
+      <span class="upgrade-percent">—</span>
 
-      <span class="upgrade-chance">
-        ШАНС
-      </span>
+      <span class="upgrade-chance">ШАНС</span>
 
     </div>
 
     <div class="upgrade-pointer">
+
       <svg viewBox="0 0 30 30">
         <path
           d="M15 3 L28 25 Q29 28 25 28
@@ -137,6 +113,7 @@
           fill="#FFFFFF"
         />
       </svg>
+
     </div>
 
   </div>
@@ -149,15 +126,14 @@
     <button
       class="upgrade-select-card"
       type="button"
-      data-upgrade-select="inventory">
+      data-upgrade-select="inventory"
+      aria-haspopup="dialog">
 
       <span class="upgrade-card-title">
         МОЙ ПОДАРОК
       </span>
 
-      <span class="upgrade-add">
-        +
-      </span>
+      <span class="upgrade-add">+</span>
 
       <span class="upgrade-card-description">
         Выберите подарок
@@ -184,18 +160,17 @@
     <button
       class="upgrade-select-card"
       type="button"
-      data-upgrade-select="gifts">
+      data-upgrade-select="gifts"
+      aria-haspopup="dialog">
 
       <span class="upgrade-card-title">
         ХОЧУ ПОЛУЧИТЬ
       </span>
 
-      <span class="upgrade-add">
-        +
-      </span>
+      <span class="upgrade-add">+</span>
 
       <span class="upgrade-card-description">
-        Выберите из всех подарков
+        Выберите подарок
       </span>
 
     </button>
@@ -219,7 +194,8 @@
     <button
       class="upgrade-multiplier is-active"
       type="button"
-      data-multiplier="2">
+      data-multiplier="2"
+      aria-pressed="true">
 
       X2
 
@@ -228,7 +204,8 @@
     <button
       class="upgrade-multiplier"
       type="button"
-      data-multiplier="4">
+      data-multiplier="4"
+      aria-pressed="false">
 
       X4
 
@@ -237,7 +214,8 @@
     <button
       class="upgrade-multiplier"
       type="button"
-      data-multiplier="8">
+      data-multiplier="8"
+      aria-pressed="false">
 
       X8
 
@@ -255,7 +233,7 @@
   </div>
 
 
-  <!-- ===== КНОПКА УЛУЧШЕНИЯ ===== -->
+  <!-- ===== КНОПКА ===== -->
 
   <button
     class="upgrade-submit"
@@ -265,93 +243,415 @@
 
   </button>
 
-  <div class="upgrade-status" aria-live="polite" hidden></div>
-
-
-  <!-- ===== ВКЛАДКИ ===== -->
-
-  <div class="upgrade-tabs">
-
-    <button
-      class="upgrade-tab is-active"
-      type="button"
-      data-upgrade-tab="inventory">
-
-      МОЙ ИНВЕНТАРЬ
-
-    </button>
-
-    <button
-      class="upgrade-tab"
-      type="button"
-      data-upgrade-tab="gifts">
-
-      ВСЕ ПОДАРКИ
-
-    </button>
-
+  <div
+    class="upgrade-status"
+    aria-live="polite"
+    hidden>
   </div>
 
 
-  <!-- ===== ИНВЕНТАРЬ ===== -->
+  <!-- ========================================
+       ОКНО МОЕГО ИНВЕНТАРЯ
+  ========================================= -->
 
-  <div
-    class="upgrade-items"
-    data-upgrade-panel="inventory">
+  <dialog
+    class="upgrade-sheet"
+    data-upgrade-sheet="inventory"
+    aria-labelledby="upgradeInventoryTitle">
 
-    <div class="upgrade-empty">
+    <div class="upgrade-sheet-handle"></div>
 
-      <span>Инвентарь пока пуст</span>
 
-      <small>
-        Здесь будут отображаться ваши подарки
-      </small>
+    <!-- ===== ШАПКА ===== -->
+
+    <div class="upgrade-sheet-header">
+
+      <h2 id="upgradeInventoryTitle">
+        Мои подарки
+      </h2>
+
+      <button
+        class="upgrade-sheet-close"
+        data-upgrade-close
+        type="button"
+        aria-label="Закрыть">
+
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M6 6L18 18M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+
+      </button>
 
     </div>
 
-  </div>
+
+    <!-- ===== СОДЕРЖИМОЕ ===== -->
+
+    <div class="upgrade-sheet-body">
+
+      <div
+        class="upgrade-items"
+        data-upgrade-panel="inventory">
+
+        <div class="upgrade-inventory-empty">
+
+          <div class="upgrade-empty-glow">
+
+            <img
+              src="assets/icons/Redo.png"
+              alt=""
+            >
+
+          </div>
+
+          <h3>ИНВЕНТАРЬ ПУСТ</h3>
+
+          <p>
+            Здесь будут отображаться твои подарки
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
 
 
-  <!-- ===== КАТАЛОГ ПОДАРКОВ ===== -->
+    <!-- ===== НИЖНЯЯ ПАНЕЛЬ ===== -->
 
-  <div
-    class="upgrade-items"
-    data-upgrade-panel="gifts"
-    hidden>
+    <div class="upgrade-sheet-footer">
 
-    <button class="upgrade-item" type="button">
+      <button
+        class="upgrade-sheet-done"
+        type="button"
+        data-upgrade-close>
 
-      <img
-        src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp"
-        alt=""
+        ГОТОВО
+
+      </button>
+
+    </div>
+
+  </dialog>
+
+
+  <!-- ========================================
+       КАТАЛОГ ВСЕХ ПОДАРКОВ
+  ========================================= -->
+
+  <dialog
+    class="upgrade-sheet"
+    data-upgrade-sheet="gifts"
+    aria-labelledby="upgradeGiftsTitle">
+
+    <div class="upgrade-sheet-handle"></div>
+
+
+    <!-- ===== ШАПКА ===== -->
+
+    <div class="upgrade-sheet-header">
+
+      <h2 id="upgradeGiftsTitle">
+        Хочу получить
+      </h2>
+
+      <button
+        class="upgrade-sheet-close"
+        data-upgrade-close
+        type="button"
+        aria-label="Закрыть">
+
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M6 6L18 18M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+
+      </button>
+
+    </div>
+
+
+    <!-- ===== ПОИСК ===== -->
+
+    <div class="upgrade-search">
+
+      <svg viewBox="0 0 24 24" fill="none">
+
+        <circle
+          cx="10.5"
+          cy="10.5"
+          r="6.5"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+
+        <path
+          d="M16 16L21 21"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+
+      </svg>
+
+      <input
+        type="search"
+        class="upgrade-search-input"
+        placeholder="Поиск подарков"
+        autocomplete="off"
+        aria-label="Поиск подарков"
       >
 
-      <span>Event Horizon</span>
+    </div>
 
-    </button>
 
-    <button class="upgrade-item" type="button">
+    <!-- ===== ФИЛЬТРЫ КАТАЛОГА ===== -->
 
-      <img
-        src="assets/icons/NFT/Liberty_Figure/Deputy.webp"
-        alt=""
-      >
+    <div class="upgrade-catalog-filters">
 
-      <span>Deputy</span>
+      <select
+        class="upgrade-collection-filter"
+        aria-label="Коллекция">
 
-    </button>
+        <option value="">Все коллекции</option>
+        <option value="Evil Eye">Evil Eye</option>
+        <option value="Liberty Figure">Liberty Figure</option>
+        <option value="Lollipop">Lollipop</option>
 
-    <button class="upgrade-item" type="button">
+      </select>
 
-      <img
-        src="assets/icons/NFT/Lollipop/Tamagotchi.webp"
-        alt=""
-      >
+      <select
+        class="upgrade-sort"
+        aria-label="Сортировка">
 
-      <span>Tamagotchi</span>
+        <option value="default">По умолчанию</option>
+        <option value="asc">Дешевле</option>
+        <option value="desc">Дороже</option>
 
-    </button>
+      </select>
 
-  </div>
+    </div>
+
+
+    <!-- ===== ДИАПАЗОН ЦЕН ===== -->
+
+    <div class="upgrade-price-filters">
+
+      <label class="upgrade-price-input">
+
+        <img src="assets/icons/telegram-star.png" alt="">
+
+        <input
+          type="number"
+          class="upgrade-price-min"
+          placeholder="От"
+          min="0"
+          aria-label="Минимальная цена"
+        >
+
+      </label>
+
+      <label class="upgrade-price-input">
+
+        <img src="assets/icons/telegram-star.png" alt="">
+
+        <input
+          type="number"
+          class="upgrade-price-max"
+          placeholder="До"
+          min="0"
+          aria-label="Максимальная цена"
+        >
+
+      </label>
+
+    </div>
+
+
+    <!-- ===== КАТАЛОГ ===== -->
+
+    <div class="upgrade-sheet-body">
+
+      <div
+        class="upgrade-items upgrade-catalog"
+        data-upgrade-panel="gifts">
+
+        <!-- ===== EVENT HORIZON ===== -->
+
+        <button
+          class="upgrade-item"
+          type="button"
+          data-name="Event Horizon"
+          data-collection="Evil Eye"
+          data-price=""
+          data-rarity="unknown"
+          aria-pressed="false">
+
+          <div class="upgrade-item-rarity"></div>
+
+          <div class="upgrade-item-check">✓</div>
+
+          <img
+            class="upgrade-item-image"
+            src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp"
+            alt=""
+          >
+
+          <div class="upgrade-item-info">
+
+            <small>Evil Eye</small>
+
+            <span class="upgrade-item-name">
+              Event Horizon
+            </span>
+
+            <div class="upgrade-item-price">
+
+              <b>—</b>
+
+              <img src="assets/icons/telegram-star.png" alt="⭐">
+
+            </div>
+
+          </div>
+
+        </button>
+
+
+        <!-- ===== DEPUTY ===== -->
+
+        <button
+          class="upgrade-item"
+          type="button"
+          data-name="Deputy"
+          data-collection="Liberty Figure"
+          data-price=""
+          data-rarity="unknown"
+          aria-pressed="false">
+
+          <div class="upgrade-item-rarity"></div>
+
+          <div class="upgrade-item-check">✓</div>
+
+          <img
+            class="upgrade-item-image"
+            src="assets/icons/NFT/Liberty_Figure/Deputy.webp"
+            alt=""
+          >
+
+          <div class="upgrade-item-info">
+
+            <small>Liberty Figure</small>
+
+            <span class="upgrade-item-name">
+              Deputy
+            </span>
+
+            <div class="upgrade-item-price">
+
+              <b>—</b>
+
+              <img src="assets/icons/telegram-star.png" alt="⭐">
+
+            </div>
+
+          </div>
+
+        </button>
+
+
+        <!-- ===== TAMAGOTCHI ===== -->
+
+        <button
+          class="upgrade-item"
+          type="button"
+          data-name="Tamagotchi"
+          data-collection="Lollipop"
+          data-price=""
+          data-rarity="unknown"
+          aria-pressed="false">
+
+          <div class="upgrade-item-rarity"></div>
+
+          <div class="upgrade-item-check">✓</div>
+
+          <img
+            class="upgrade-item-image"
+            src="assets/icons/NFT/Lollipop/Tamagotchi.webp"
+            alt=""
+          >
+
+          <div class="upgrade-item-info">
+
+            <small>Lollipop</small>
+
+            <span class="upgrade-item-name">
+              Tamagotchi
+            </span>
+
+            <div class="upgrade-item-price">
+
+              <b>—</b>
+
+              <img src="assets/icons/telegram-star.png" alt="⭐">
+
+            </div>
+
+          </div>
+
+        </button>
+
+      </div>
+
+
+      <!-- ===== НИЧЕГО НЕ НАЙДЕНО ===== -->
+
+      <div class="upgrade-catalog-empty" hidden>
+
+        <h3>Ничего не найдено</h3>
+
+        <p>Попробуйте изменить параметры поиска</p>
+
+      </div>
+
+    </div>
+
+
+    <!-- ===== НИЖНЯЯ ПАНЕЛЬ ===== -->
+
+    <div class="upgrade-sheet-footer">
+
+      <div class="upgrade-sheet-selected">
+
+        <small>Выбранный подарок</small>
+
+        <b data-upgrade-selected-name>
+          Не выбран
+        </b>
+
+      </div>
+
+      <button
+        class="upgrade-sheet-done"
+        type="button"
+        data-upgrade-confirm
+        disabled>
+
+        ГОТОВО
+
+      </button>
+
+    </div>
+
+  </dialog>
 
 </section>

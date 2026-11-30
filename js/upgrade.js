@@ -17,94 +17,271 @@
     page.dataset.initialized = "true";
 
 
-    /* ===== ЭЛЕМЕНТЫ ===== */
+    /* ========================================
+       ЭЛЕМЕНТЫ
+    ======================================== */
 
-    const tabs = page.querySelectorAll(".upgrade-tab");
+    const selectionCards = page.querySelectorAll(
+      "[data-upgrade-select]"
+    );
 
-    const panels = page.querySelectorAll(
-      "[data-upgrade-panel]"
+    const sheets = page.querySelectorAll(
+      "[data-upgrade-sheet]"
     );
 
     const multipliers = page.querySelectorAll(
       ".upgrade-multiplier"
     );
 
-    const selectionCards = page.querySelectorAll(
-      "[data-upgrade-select]"
+    const darkMode = page.querySelector(
+      ".upgrade-dark-mode"
     );
 
-    const gifts = page.querySelectorAll(".upgrade-item");
+    const range = page.querySelector(
+      ".upgrade-range"
+    );
 
-    const darkMode = page.querySelector(".upgrade-dark-mode");
+    const submit = page.querySelector(
+      ".upgrade-submit"
+    );
 
-    const range = page.querySelector(".upgrade-range");
+    const status = page.querySelector(
+      ".upgrade-status"
+    );
 
-    const submit = page.querySelector(".upgrade-submit");
+    const catalog = page.querySelector(
+      ".upgrade-catalog"
+    );
 
-    const status = page.querySelector(".upgrade-status");
+    const gifts = Array.from(
+      catalog?.querySelectorAll(".upgrade-item") || []
+    );
 
+    const search = page.querySelector(
+      ".upgrade-search-input"
+    );
 
-    /* ===== СОСТОЯНИЕ ===== */
+    const collectionFilter = page.querySelector(
+      ".upgrade-collection-filter"
+    );
 
-    let activeTab = "inventory";
-    let activeMultiplier = 2;
-    let darkModeEnabled = false;
-    let selectedGift = null;
+    const sort = page.querySelector(
+      ".upgrade-sort"
+    );
+
+    const priceMin = page.querySelector(
+      ".upgrade-price-min"
+    );
+
+    const priceMax = page.querySelector(
+      ".upgrade-price-max"
+    );
+
+    const catalogEmpty = page.querySelector(
+      ".upgrade-catalog-empty"
+    );
+
+    const confirmButton = page.querySelector(
+      "[data-upgrade-confirm]"
+    );
+
+    const selectedName = page.querySelector(
+      "[data-upgrade-selected-name]"
+    );
 
 
     /* ========================================
-       ЦВЕТА РЕДКОСТЕЙ
+       СОСТОЯНИЕ
+    ======================================== */
+
+    let activeMultiplier = 2;
+
+    let darkModeEnabled = false;
+
+    let selectedGift = null;
+
+    let pendingGift = null;
+
+    let activeSheet = null;
+
+
+    /* ========================================
+       РЕДКОСТИ
     ======================================== */
 
     const rarityColors = {
+
       common: "#9299A8",
+
       rare: "#429BFF",
+
       epic: "#A855F7",
+
       legendary: "#FFCD00",
-      mythic: "#FF5268"
+
+      mythic: "#FF5268",
+
+      unknown: "#9299A8"
+
     };
 
 
     /* ========================================
-       ПЕРЕКЛЮЧЕНИЕ ВКЛАДОК
+       ДАННЫЕ ПОДАРКА
     ======================================== */
 
-    function selectTab(tabName) {
+    function getGiftData(item) {
 
-      activeTab = tabName;
+      const image = item.querySelector(
+        ".upgrade-item-image"
+      );
 
-      tabs.forEach((tab) => {
+      const name = item.dataset.name ||
+        item.querySelector(".upgrade-item-name")
+          ?.textContent.trim();
 
-        const active =
-          tab.dataset.upgradeTab === activeTab;
+      const collection =
+        item.dataset.collection || "";
 
-        tab.classList.toggle("is-active", active);
+      const rawPrice =
+        item.dataset.price?.trim() || "";
 
-        tab.setAttribute(
-          "aria-pressed",
-          String(active)
-        );
+      const numericPrice = Number(rawPrice);
 
-      });
+      const price =
+        rawPrice !== "" &&
+        Number.isFinite(numericPrice) &&
+        numericPrice >= 0
+          ? numericPrice
+          : null;
 
-      panels.forEach((panel) => {
+      const rawRarity =
+        item.dataset.rarity?.trim().toLowerCase();
 
-        panel.hidden =
-          panel.dataset.upgradePanel !== activeTab;
+      const rarity =
+        Object.prototype.hasOwnProperty.call(
+          rarityColors,
+          rawRarity
+        )
+          ? rawRarity
+          : "unknown";
 
-      });
+      return {
+
+        element: item,
+
+        name: name || "Подарок",
+
+        collection,
+
+        image: image?.getAttribute("src") || "",
+
+        price,
+
+        rarity,
+
+        rarityColor: rarityColors[rarity]
+
+      };
 
     }
 
-    tabs.forEach((tab) => {
 
-      tab.addEventListener("click", () => {
+    /* ========================================
+       ФОРМАТИРОВАНИЕ ЦЕНЫ
+    ======================================== */
 
-        selectTab(tab.dataset.upgradeTab);
+    function formatPrice(price) {
 
-      });
+      if (price === null) return "—";
+
+      return new Intl.NumberFormat("ru-RU")
+        .format(price);
+
+    }
+
+
+    /* ========================================
+       ОФОРМЛЕНИЕ КАТАЛОГА
+    ======================================== */
+
+    gifts.forEach((item) => {
+
+      const gift = getGiftData(item);
+
+      item.dataset.rarity = gift.rarity;
+
+      item.style.setProperty(
+        "--rarity-color",
+        gift.rarityColor
+      );
+
+      const priceElement = item.querySelector(
+        ".upgrade-item-price b"
+      );
+
+      if (priceElement) {
+
+        priceElement.textContent =
+          formatPrice(gift.price);
+
+      }
 
     });
+
+
+    /* ========================================
+       ОТКРЫТИЕ ОКНА
+    ======================================== */
+
+    function openSheet(type) {
+
+      const sheet = page.querySelector(
+        `[data-upgrade-sheet="${type}"]`
+      );
+
+      if (!sheet || sheet.open) return;
+
+      if (activeSheet?.open) {
+
+        activeSheet.close();
+
+      }
+
+      if (type === "gifts") {
+
+        pendingGift = selectedGift;
+
+        updateSelection();
+
+        filterCatalog();
+
+      }
+
+      activeSheet = sheet;
+
+      sheet.showModal();
+
+    }
+
+
+    /* ========================================
+       ЗАКРЫТИЕ ОКНА
+    ======================================== */
+
+    function closeSheet(sheet = activeSheet) {
+
+      if (!sheet?.open) return;
+
+      sheet.close();
+
+      if (activeSheet === sheet) {
+
+        activeSheet = null;
+
+      }
+
+    }
 
 
     /* ========================================
@@ -115,9 +292,455 @@
 
       card.addEventListener("click", () => {
 
-        selectTab(card.dataset.upgradeSelect);
+        openSheet(card.dataset.upgradeSelect);
 
       });
+
+    });
+
+
+    /* ========================================
+       УПРАВЛЕНИЕ ОКНАМИ
+    ======================================== */
+
+    sheets.forEach((sheet) => {
+
+      const closeButtons = sheet.querySelectorAll(
+        "[data-upgrade-close]"
+      );
+
+      closeButtons.forEach((button) => {
+
+        button.addEventListener("click", () => {
+
+          closeSheet(sheet);
+
+        });
+
+      });
+
+
+      /* ===== НАЖАТИЕ НА ЗАДНИЙ ФОН ===== */
+
+      sheet.addEventListener("click", (event) => {
+
+        if (event.target !== sheet) return;
+
+        const rect = sheet.getBoundingClientRect();
+
+        const outside =
+
+          event.clientX < rect.left ||
+
+          event.clientX > rect.right ||
+
+          event.clientY < rect.top ||
+
+          event.clientY > rect.bottom;
+
+        if (outside) {
+
+          closeSheet(sheet);
+
+        }
+
+      });
+
+
+      /* ===== ЗАКРЫТИЕ ЧЕРЕЗ ESC ===== */
+
+      sheet.addEventListener("close", () => {
+
+        if (activeSheet === sheet) {
+
+          activeSheet = null;
+
+        }
+
+      });
+
+    });
+
+
+    /* ========================================
+       ПОИСК И ФИЛЬТРАЦИЯ
+    ======================================== */
+
+    function filterCatalog() {
+
+      if (!catalog) return;
+
+      const query =
+        search?.value.trim().toLowerCase() || "";
+
+      const collection =
+        collectionFilter?.value || "";
+
+      const sortType =
+        sort?.value || "default";
+
+      const minValue =
+        priceMin?.value.trim() || "";
+
+      const maxValue =
+        priceMax?.value.trim() || "";
+
+      const min = minValue !== ""
+        ? Number(minValue)
+        : null;
+
+      const max = maxValue !== ""
+        ? Number(maxValue)
+        : null;
+
+      let visibleCount = 0;
+
+
+      /* ===== ФИЛЬТРАЦИЯ ===== */
+
+      gifts.forEach((item) => {
+
+        const gift = getGiftData(item);
+
+        const matchesSearch =
+
+          gift.name.toLowerCase().includes(query) ||
+
+          gift.collection.toLowerCase().includes(query);
+
+        const matchesCollection =
+
+          collection === "" ||
+
+          gift.collection === collection;
+
+        const matchesMin =
+
+          min === null ||
+
+          (gift.price !== null && gift.price >= min);
+
+        const matchesMax =
+
+          max === null ||
+
+          (gift.price !== null && gift.price <= max);
+
+        const visible =
+
+          matchesSearch &&
+
+          matchesCollection &&
+
+          matchesMin &&
+
+          matchesMax;
+
+        item.hidden = !visible;
+
+        if (visible) {
+
+          visibleCount++;
+
+        }
+
+      });
+
+
+      /* ===== СОРТИРОВКА ===== */
+
+      const sorted = [...gifts];
+
+      if (sortType === "asc" || sortType === "desc") {
+
+        sorted.sort((a, b) => {
+
+          const priceA = getGiftData(a).price;
+
+          const priceB = getGiftData(b).price;
+
+          if (priceA === null && priceB === null) {
+
+            return 0;
+
+          }
+
+          if (priceA === null) return 1;
+
+          if (priceB === null) return -1;
+
+          return sortType === "asc"
+
+            ? priceA - priceB
+
+            : priceB - priceA;
+
+        });
+
+      }
+
+      sorted.forEach((item) => {
+
+        catalog.appendChild(item);
+
+      });
+
+
+      /* ===== ПУСТОЙ РЕЗУЛЬТАТ ===== */
+
+      if (catalogEmpty) {
+
+        catalogEmpty.hidden = visibleCount !== 0;
+
+      }
+
+    }
+
+
+    search?.addEventListener(
+      "input",
+      filterCatalog
+    );
+
+    collectionFilter?.addEventListener(
+      "change",
+      filterCatalog
+    );
+
+    sort?.addEventListener(
+      "change",
+      filterCatalog
+    );
+
+    priceMin?.addEventListener(
+      "input",
+      filterCatalog
+    );
+
+    priceMax?.addEventListener(
+      "input",
+      filterCatalog
+    );
+
+
+    /* ========================================
+       ВЫБОР ПОДАРКА
+    ======================================== */
+
+    function updateSelection() {
+
+      gifts.forEach((item) => {
+
+        const active =
+          pendingGift?.element === item;
+
+        item.classList.toggle(
+          "is-selected",
+          active
+        );
+
+        item.setAttribute(
+          "aria-pressed",
+          String(active)
+        );
+
+      });
+
+      if (selectedName) {
+
+        selectedName.textContent =
+          pendingGift?.name || "Не выбран";
+
+      }
+
+      if (confirmButton) {
+
+        confirmButton.disabled = !pendingGift;
+
+      }
+
+    }
+
+
+    gifts.forEach((item) => {
+
+      item.addEventListener("click", () => {
+
+        pendingGift = getGiftData(item);
+
+        updateSelection();
+
+      });
+
+    });
+
+
+    /* ========================================
+       ОТОБРАЖЕНИЕ ПОДАРКА В КАРТОЧКЕ
+    ======================================== */
+
+    function renderSelectedGift(target, gift) {
+
+      if (!target || !gift) return;
+
+      const targetImage = target.querySelector(
+        ".upgrade-add"
+      );
+
+      const description = target.querySelector(
+        ".upgrade-card-description"
+      );
+
+      if (!targetImage || !description) return;
+
+
+      /* ===== ИЗОБРАЖЕНИЕ ===== */
+
+      const img = document.createElement("img");
+
+      img.src = gift.image;
+
+      img.alt = gift.name;
+
+      img.draggable = false;
+
+      targetImage.replaceChildren(img);
+
+
+      /* ===== НАЗВАНИЕ И КОЛЛЕКЦИЯ ===== */
+
+      const giftName = document.createElement("span");
+
+      giftName.className = "upgrade-gift-name";
+
+      giftName.title = gift.collection
+        ? `${gift.collection} — ${gift.name}`
+        : gift.name;
+
+      giftName.style.display = "flex";
+
+      giftName.style.flexDirection = "column";
+
+      giftName.style.justifyContent = "center";
+
+      giftName.style.lineHeight = "1.1";
+
+
+      const collectionName =
+        document.createElement("small");
+
+      collectionName.textContent = gift.collection;
+
+      collectionName.style.color = "#858995";
+
+      collectionName.style.fontSize = "8px";
+
+      collectionName.style.fontWeight = "600";
+
+      collectionName.style.textTransform = "uppercase";
+
+      collectionName.style.overflow = "hidden";
+
+      collectionName.style.textOverflow = "ellipsis";
+
+      collectionName.style.whiteSpace = "nowrap";
+
+
+      const modelName =
+        document.createElement("span");
+
+      modelName.textContent = gift.name;
+
+      modelName.style.overflow = "hidden";
+
+      modelName.style.textOverflow = "ellipsis";
+
+      modelName.style.whiteSpace = "nowrap";
+
+      if (gift.collection) {
+
+        giftName.appendChild(collectionName);
+
+      }
+
+      giftName.appendChild(modelName);
+
+
+      /* ===== ЦЕНА ===== */
+
+      const giftPrice =
+        document.createElement("span");
+
+      giftPrice.className = "upgrade-gift-price";
+
+      const priceValue =
+        document.createElement("span");
+
+      priceValue.textContent =
+        formatPrice(gift.price);
+
+
+      /* ===== ЗВЕЗДА ===== */
+
+      const star = document.createElement("img");
+
+      star.src = "assets/icons/telegram-star.png";
+
+      star.alt = "⭐";
+
+      star.draggable = false;
+
+      giftPrice.append(priceValue, star);
+
+
+      /* ===== ОБНОВЛЕНИЕ КАРТОЧКИ ===== */
+
+      description.replaceChildren(
+        giftName,
+        giftPrice
+      );
+
+
+      /* ===== РЕДКОСТЬ И БЛИК ===== */
+
+      target.dataset.rarity = gift.rarity;
+
+      target.style.setProperty(
+        "--rarity-color",
+        gift.rarityColor
+      );
+
+      target.classList.add("is-selected");
+
+    }
+
+
+    /* ========================================
+       КНОПКА ГОТОВО
+    ======================================== */
+
+    confirmButton?.addEventListener("click", () => {
+
+      if (!pendingGift) return;
+
+      selectedGift = pendingGift;
+
+      const target = page.querySelector(
+        '[data-upgrade-select="gifts"]'
+      );
+
+      renderSelectedGift(
+        target,
+        selectedGift
+      );
+
+      if (status) {
+
+        status.hidden = true;
+
+      }
+
+      closeSheet();
 
     });
 
@@ -138,7 +761,10 @@
 
           const active = item === button;
 
-          item.classList.toggle("is-active", active);
+          item.classList.toggle(
+            "is-active",
+            active
+          );
 
           item.setAttribute(
             "aria-pressed",
@@ -198,179 +824,10 @@
 
     }
 
-    range?.addEventListener("input", updateRange);
-
-
-    /* ========================================
-       ОТОБРАЖЕНИЕ ВЫБРАННОГО ПОДАРКА
-    ======================================== */
-
-    function renderSelectedGift(target, gift) {
-
-      if (!target || !gift) return;
-
-      const targetImage = target.querySelector(
-        ".upgrade-add"
-      );
-
-      const description = target.querySelector(
-        ".upgrade-card-description"
-      );
-
-      if (!targetImage || !description) return;
-
-
-      /* ===== ИЗОБРАЖЕНИЕ ===== */
-
-      const img = document.createElement("img");
-
-      img.src = gift.image;
-      img.alt = gift.name;
-
-      img.draggable = false;
-
-      targetImage.replaceChildren(img);
-
-
-      /* ===== НАЗВАНИЕ ===== */
-
-      const giftName = document.createElement("span");
-
-      giftName.className = "upgrade-gift-name";
-      giftName.textContent = gift.name;
-      giftName.title = gift.name;
-
-
-      /* ===== ЦЕНА ===== */
-
-      const giftPrice = document.createElement("span");
-
-      giftPrice.className = "upgrade-gift-price";
-
-      const priceValue = document.createElement("span");
-
-      priceValue.textContent = gift.price;
-
-
-      /* ===== ЗВЕЗДА ===== */
-
-      const star = document.createElement("img");
-
-      star.src = "assets/icons/telegram-star.png";
-      star.alt = "⭐";
-      star.draggable = false;
-
-      giftPrice.append(priceValue, star);
-
-
-      /* ===== ОБНОВЛЕНИЕ ОПИСАНИЯ ===== */
-
-      description.replaceChildren(
-        giftName,
-        giftPrice
-      );
-
-
-      /* ===== РЕДКОСТЬ И СВЕЧЕНИЕ ===== */
-
-      target.dataset.rarity = gift.rarity;
-
-      target.style.setProperty(
-        "--rarity-color",
-        gift.rarityColor
-      );
-
-      target.classList.add("is-selected");
-
-    }
-
-
-    /* ========================================
-       ВЫБОР ПОДАРКА ИЗ КАТАЛОГА
-    ======================================== */
-
-    gifts.forEach((gift) => {
-
-      gift.addEventListener("click", () => {
-
-        const image = gift.querySelector("img");
-        const name = gift.querySelector("span");
-
-        if (!image || !name) return;
-
-
-        /* ===== АКТИВНАЯ КАРТОЧКА ===== */
-
-        gifts.forEach((item) => {
-
-          item.classList.remove("is-selected");
-
-          item.setAttribute(
-            "aria-pressed",
-            "false"
-          );
-
-        });
-
-        gift.classList.add("is-selected");
-
-        gift.setAttribute(
-          "aria-pressed",
-          "true"
-        );
-
-
-        /* ===== ДАННЫЕ ПОДАРКА ===== */
-
-        const rawRarity =
-          gift.dataset.rarity?.trim().toLowerCase();
-
-        const rarity =
-          Object.hasOwn(rarityColors, rawRarity)
-            ? rawRarity
-            : "unknown";
-
-        const rawPrice = gift.dataset.price?.trim();
-
-        selectedGift = {
-
-          name: name.textContent.trim(),
-
-          image: image.getAttribute("src"),
-
-          price: rawPrice || "—",
-
-          rarity: rarity,
-
-          rarityColor:
-            rarityColors[rarity] || "#9299A8"
-
-        };
-
-
-        /* ===== КАРТОЧКА ХОЧУ ПОЛУЧИТЬ ===== */
-
-        const target = page.querySelector(
-          '[data-upgrade-select="gifts"]'
-        );
-
-        renderSelectedGift(
-          target,
-          selectedGift
-        );
-
-
-        /* ===== СКРЫТИЕ УВЕДОМЛЕНИЯ ===== */
-
-        if (status) {
-
-          status.hidden = true;
-
-        }
-
-      });
-
-    });
+    range?.addEventListener(
+      "input",
+      updateRange
+    );
 
 
     /* ========================================
@@ -379,25 +836,24 @@
 
     submit?.addEventListener("click", () => {
 
-      if (!status) return;
-
-      status.hidden = false;
-
       if (!selectedGift) {
 
-        status.textContent =
-          "Выберите подарок из каталога";
-
-        selectTab("gifts");
+        openSheet("gifts");
 
         return;
 
       }
 
-      status.textContent =
-        "В инвентаре пока нет предметов";
+      openSheet("inventory");
 
-      selectTab("inventory");
+      if (status) {
+
+        status.textContent =
+          "Инвентарь пока пуст";
+
+        status.hidden = false;
+
+      }
 
     });
 
@@ -406,9 +862,11 @@
        ИНИЦИАЛИЗАЦИЯ
     ======================================== */
 
-    selectTab("inventory");
-
     updateRange();
+
+    updateSelection();
+
+    filterCatalog();
 
   }
 

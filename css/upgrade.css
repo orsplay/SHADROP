@@ -557,145 +557,6 @@
 
 
 /* ========================================
-   ВКЛАДКИ
-======================================== */
-
-.upgrade-tabs {
-  display: flex;
-  align-items: center;
-
-  gap: 4px;
-
-  width: 100%;
-
-  padding: 4px;
-
-  border-radius: 999px;
-
-  background: var(--panel);
-}
-
-.upgrade-tab {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 1;
-
-  min-width: 0;
-  min-height: 34px;
-
-  padding: 5px;
-
-  border: none;
-  border-radius: 999px;
-
-  background: transparent;
-  color: #FFFFFF;
-
-  font-family: var(--button);
-  font-size: 11px;
-  font-weight: 700;
-
-  white-space: nowrap;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.upgrade-tab.is-active {
-  background: var(--yellow);
-  color: #0D1017;
-}
-
-
-/* ========================================
-   КАТАЛОГ ПОДАРКОВ
-======================================== */
-
-.upgrade-items {
-  display: grid;
-
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-
-  gap: 8px;
-
-  width: 100%;
-}
-
-.upgrade-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: 7px;
-
-  min-width: 0;
-
-  padding: 10px 5px;
-
-  border: 1px solid #FFFFFF08;
-  border-radius: 16px;
-
-  background: var(--panel);
-  color: #FFFFFF;
-}
-
-.upgrade-item.is-selected {
-  border-color: var(--yellow);
-}
-
-.upgrade-item img {
-  width: 100%;
-  max-width: 85px;
-  height: 85px;
-
-  object-fit: contain;
-}
-
-.upgrade-item span {
-  font-family: var(--body);
-  font-size: 10px;
-  font-weight: 600;
-
-  text-align: center;
-}
-
-
-/* ========================================
-   ПУСТОЙ ИНВЕНТАРЬ
-======================================== */
-
-.upgrade-empty {
-  grid-column: 1 / -1;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: 7px;
-
-  padding: 25px 10px;
-
-  text-align: center;
-}
-
-.upgrade-empty span {
-  font-family: var(--heading);
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.upgrade-empty small {
-  font-family: var(--body);
-  font-size: 11px;
-
-  color: #858995;
-}
-
-
-/* ========================================
    МОБИЛЬНАЯ АДАПТАЦИЯ
 ======================================== */
 
@@ -708,3 +569,99 @@
 @media (max-width: 340px) {
   .upgrade-card-description { font-size: 8px; }
 }
+
+/* ========================================
+   ВЫДВИЖНЫЕ ОКНА
+======================================== */
+.upgrade-page .upgrade-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 470px);
+  max-width: 100%;
+  height: min(82vh, 680px);
+  height: min(82dvh, 680px);
+  max-height: 100%;
+  padding: 8px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  border: 1px solid #30343E;
+  border-radius: 26px 26px 0 0;
+  background: #161922;
+  color: #FFFFFF;
+  font-family: var(--body);
+  overflow: hidden;
+  box-shadow: 0 -12px 60px #00000055;
+}
+.upgrade-sheet:not([open]) { display: none; }
+.upgrade-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: upgrade-sheet-enter .25s ease-out both;
+}
+.upgrade-sheet::backdrop { background: #00000099; }
+@keyframes upgrade-sheet-enter {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.upgrade-sheet-handle {
+  width: 36px; height: 4px; flex-shrink: 0;
+  margin: 0 auto; border-radius: 99px; background: #454955;
+}
+.upgrade-sheet-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+.upgrade-sheet-header h2 { margin: 0; font: 700 15px var(--heading); }
+.upgrade-sheet-close { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 0; border-radius: 12px; background: #242832; color: #C4C7D0; }
+.upgrade-sheet-close svg { width: 19px; height: 19px; }
+.upgrade-search, .upgrade-price-input { display: flex; align-items: center; gap: 8px; min-width: 0; background: #222630; border: 1px solid #FFFFFF08; border-radius: 12px; padding: 0 11px; height: 40px; }
+.upgrade-search svg { width: 18px; height: 18px; flex-shrink: 0; color: #858995; }
+.upgrade-search input, .upgrade-price-input input { width: 100%; min-width: 0; border: 0; outline: none; background: transparent; color: white; font: 500 16px var(--body); }
+.upgrade-search input::placeholder, .upgrade-price-input input::placeholder { color: #858995; }
+.upgrade-catalog-filters, .upgrade-price-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; flex-shrink: 0; }
+.upgrade-catalog-filters select { width: 100%; min-width: 0; height: 38px; padding: 0 8px; border: 1px solid #FFFFFF08; border-radius: 12px; background: #222630; color: white; font: 600 12px var(--body); color-scheme: dark; }
+.upgrade-price-input img { width: 16px; height: 16px; object-fit: contain; flex-shrink: 0; }
+.upgrade-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #454955 transparent; padding: 2px 0; }
+.upgrade-items { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; width: 100%; }
+.upgrade-item {
+  --rarity-color: #9299A8;
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  min-width: 0; padding: 9px 5px 8px; gap: 4px; overflow: hidden;
+  border: 1px solid #FFFFFF10; border-radius: 15px; color: white;
+  background: #20232B;
+  background: radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--rarity-color) 20%,#20232B),#20232B 75%);
+  box-shadow: inset 0 1px 0 #FFFFFF0B;
+}
+.upgrade-item[data-rarity="common"] { --rarity-color: #9299A8; }
+.upgrade-item[data-rarity="rare"] { --rarity-color: #429BFF; }
+.upgrade-item[data-rarity="epic"] { --rarity-color: #A855F7; }
+.upgrade-item[data-rarity="legendary"] { --rarity-color: #FFCD00; }
+.upgrade-item[data-rarity="mythic"] { --rarity-color: #FF5268; }
+.upgrade-item-rarity { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 32px; height: 3px; border-radius: 0 0 5px 5px; background: var(--rarity-color); }
+.upgrade-item.is-selected { border-color: #FFCD00; }
+.upgrade-item-check { display: none; position: absolute; top: 7px; right: 6px; width: 20px; height: 20px; border-radius: 50%; background: #FFCD00; color: #09090B; font: 700 13px var(--body); place-items: center; }
+.upgrade-item.is-selected .upgrade-item-check { display: grid; }
+.upgrade-item-image { display: block; width: 100%; height: 88px; object-fit: contain; filter: drop-shadow(0 4px 7px #00000055); }
+.upgrade-item-info { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; min-width: 0; }
+.upgrade-item-info small, .upgrade-item-name { display: block; width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; }
+.upgrade-item-info small { color: #9296A1; font: 500 9px var(--body); }
+.upgrade-item-name { font: 600 11px var(--body); }
+.upgrade-item-price { display: flex; align-items: center; justify-content: center; gap: 4px; font: 700 13px var(--body); }
+.upgrade-item-price img { width: 13px; height: 13px; object-fit: contain; }
+.upgrade-inventory-empty, .upgrade-catalog-empty { grid-column: 1/-1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 24px 8px; }
+.upgrade-sheet[data-upgrade-sheet="inventory"] .upgrade-items { min-height: 100%; }
+.upgrade-empty-glow { display: grid; place-items: center; width: 150px; height: 150px; background: radial-gradient(ellipse,#FFCD0018,transparent 70%); }
+.upgrade-empty-glow img { width: 115px; height: 115px; object-fit: contain; }
+.upgrade-inventory-empty h3, .upgrade-catalog-empty h3 { margin: 0; font: 700 13px var(--heading); }
+.upgrade-inventory-empty p, .upgrade-catalog-empty p { margin: 0; color: #858995; font: 500 12px var(--body); }
+.upgrade-sheet-footer { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid #FFFFFF0D; flex-shrink: 0; }
+.upgrade-sheet-selected { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.upgrade-sheet-selected small { color: #858995; font-size: 10px; }
+.upgrade-sheet-selected b { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upgrade-sheet-done { min-height: 42px; padding: 0 22px; border: 1px solid #E8BA00; border-radius: 14px; background: #FFCD00; color: #09090B; box-shadow: 0 2px 0 #B59800; font: 600 13px var(--button); }
+.upgrade-sheet[data-upgrade-sheet="inventory"] .upgrade-sheet-done { width: 100%; }
+.upgrade-sheet-done:disabled { opacity: .45; box-shadow: none; cursor: default; }
+.upgrade-sheet :focus-visible { outline: 2px solid #FFCD00; outline-offset: -2px; }
+@media (max-width: 360px) {
+  .upgrade-page .upgrade-sheet { padding-inline: 10px; gap: 8px; }
+  .upgrade-item-image { height: 76px; }
+  .upgrade-item-name { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .upgrade-sheet[open] { animation: none; } }
