@@ -1642,3 +1642,105 @@
   }
 
 }
+
+/* ========================================
+   SHADROP — COMPACT FILTERS
+======================================== */
+
+.upgrade-page .upgrade-search {
+  height: 36px;
+  padding: 0 11px;
+  gap: 7px;
+
+  background: #1B1F28;
+  border-radius: 10px;
+}
+
+.upgrade-page .upgrade-search svg {
+  width: 16px;
+  height: 16px;
+}
+
+.upgrade-page .upgrade-search input {
+  font: 500 13px var(--body);
+}
+
+/* Коллекции и сортировка */
+
+.upgrade-page .upgrade-catalog-filters {
+  gap: 6px;
+}
+
+.upgrade-page .upgrade-catalog-filters select {
+  height: 32px;
+  padding: 0 10px;
+
+  border-radius: 10px;
+  background: #1B1F28;
+
+  font: 500 11px var(--button);
+}
+
+/* Единое поле стоимости */
+
+.upgrade-page .upgrade-price-filters {
+  position: relative;
+
+  gap: 0;
+  padding: 0 4px;
+
+  background: #1B1F28;
+  border-radius: 10px;
+}
+
+/* Разделитель */
+
+.upgrade-page .upgrade-price-filters::after {
+  content: "";
+
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 50%;
+
+  width: 1px;
+
+  background: #FFFFFF12;
+
+  pointer-events: none;
+}
+
+/* Поля цены */
+
+.upgrade-page .upgrade-price-input {
+  height: 34px;
+
+  padding: 0 9px;
+  gap: 6px;
+
+  background: transparent;
+  border-radius: 0;
+}
+
+.upgrade-page .upgrade-price-input input {
+  font: 500 13px var(--button);
+}
+
+.upgrade-page .upgrade-price-input img {
+  width: 14px;
+  height: 14px;
+}
+
+/* Расстояние между элементами */
+
+.upgrade-page .upgrade-sheet[open] {
+  gap: 7px;
+}
+
+.upgrade-page .upgrade-sheet-header {
+  margin-bottom: 3px;
+}
+
+.upgrade-page .upgrade-sheet-body {
+  padding-top: 5px;
+}
