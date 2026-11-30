@@ -19,9 +19,7 @@
 
     /* ===== ЭЛЕМЕНТЫ ===== */
 
-    const tabs = page.querySelectorAll(
-      ".upgrade-tab"
-    );
+    const tabs = page.querySelectorAll(".upgrade-tab");
 
     const panels = page.querySelectorAll(
       "[data-upgrade-panel]"
@@ -35,36 +33,36 @@
       "[data-upgrade-select]"
     );
 
-    const gifts = page.querySelectorAll(
-      ".upgrade-item"
-    );
+    const gifts = page.querySelectorAll(".upgrade-item");
 
-    const darkMode = page.querySelector(
-      ".upgrade-dark-mode"
-    );
+    const darkMode = page.querySelector(".upgrade-dark-mode");
 
-    const range = page.querySelector(
-      ".upgrade-range"
-    );
+    const range = page.querySelector(".upgrade-range");
 
-    const submit = page.querySelector(
-      ".upgrade-submit"
-    );
+    const submit = page.querySelector(".upgrade-submit");
 
-    const status = page.querySelector(
-      ".upgrade-status"
-    );
+    const status = page.querySelector(".upgrade-status");
 
 
     /* ===== СОСТОЯНИЕ ===== */
 
     let activeTab = "inventory";
-
     let activeMultiplier = 2;
-
     let darkModeEnabled = false;
-
     let selectedGift = null;
+
+
+    /* ========================================
+       ЦВЕТА РЕДКОСТЕЙ
+    ======================================== */
+
+    const rarityColors = {
+      common: "#9299A8",
+      rare: "#429BFF",
+      epic: "#A855F7",
+      legendary: "#FFCD00",
+      mythic: "#FF5268"
+    };
 
 
     /* ========================================
@@ -80,10 +78,7 @@
         const active =
           tab.dataset.upgradeTab === activeTab;
 
-        tab.classList.toggle(
-          "is-active",
-          active
-        );
+        tab.classList.toggle("is-active", active);
 
         tab.setAttribute(
           "aria-pressed",
@@ -101,14 +96,11 @@
 
     }
 
-
     tabs.forEach((tab) => {
 
       tab.addEventListener("click", () => {
 
-        selectTab(
-          tab.dataset.upgradeTab
-        );
+        selectTab(tab.dataset.upgradeTab);
 
       });
 
@@ -123,9 +115,7 @@
 
       card.addEventListener("click", () => {
 
-        selectTab(
-          card.dataset.upgradeSelect
-        );
+        selectTab(card.dataset.upgradeSelect);
 
       });
 
@@ -148,10 +138,7 @@
 
           const active = item === button;
 
-          item.classList.toggle(
-            "is-active",
-            active
-          );
+          item.classList.toggle("is-active", active);
 
           item.setAttribute(
             "aria-pressed",
@@ -211,10 +198,91 @@
 
     }
 
-    range?.addEventListener(
-      "input",
-      updateRange
-    );
+    range?.addEventListener("input", updateRange);
+
+
+    /* ========================================
+       ОТОБРАЖЕНИЕ ВЫБРАННОГО ПОДАРКА
+    ======================================== */
+
+    function renderSelectedGift(target, gift) {
+
+      if (!target || !gift) return;
+
+      const targetImage = target.querySelector(
+        ".upgrade-add"
+      );
+
+      const description = target.querySelector(
+        ".upgrade-card-description"
+      );
+
+      if (!targetImage || !description) return;
+
+
+      /* ===== ИЗОБРАЖЕНИЕ ===== */
+
+      const img = document.createElement("img");
+
+      img.src = gift.image;
+      img.alt = gift.name;
+
+      img.draggable = false;
+
+      targetImage.replaceChildren(img);
+
+
+      /* ===== НАЗВАНИЕ ===== */
+
+      const giftName = document.createElement("span");
+
+      giftName.className = "upgrade-gift-name";
+      giftName.textContent = gift.name;
+      giftName.title = gift.name;
+
+
+      /* ===== ЦЕНА ===== */
+
+      const giftPrice = document.createElement("span");
+
+      giftPrice.className = "upgrade-gift-price";
+
+      const priceValue = document.createElement("span");
+
+      priceValue.textContent = gift.price;
+
+
+      /* ===== ЗВЕЗДА ===== */
+
+      const star = document.createElement("img");
+
+      star.src = "assets/icons/telegram-star.png";
+      star.alt = "⭐";
+      star.draggable = false;
+
+      giftPrice.append(priceValue, star);
+
+
+      /* ===== ОБНОВЛЕНИЕ ОПИСАНИЯ ===== */
+
+      description.replaceChildren(
+        giftName,
+        giftPrice
+      );
+
+
+      /* ===== РЕДКОСТЬ И СВЕЧЕНИЕ ===== */
+
+      target.dataset.rarity = gift.rarity;
+
+      target.style.setProperty(
+        "--rarity-color",
+        gift.rarityColor
+      );
+
+      target.classList.add("is-selected");
+
+    }
 
 
     /* ========================================
@@ -225,53 +293,74 @@
 
       gift.addEventListener("click", () => {
 
+        const image = gift.querySelector("img");
+        const name = gift.querySelector("span");
+
+        if (!image || !name) return;
+
+
+        /* ===== АКТИВНАЯ КАРТОЧКА ===== */
+
         gifts.forEach((item) => {
 
-          item.classList.remove(
-            "is-selected"
+          item.classList.remove("is-selected");
+
+          item.setAttribute(
+            "aria-pressed",
+            "false"
           );
 
         });
 
-        gift.classList.add(
-          "is-selected"
+        gift.classList.add("is-selected");
+
+        gift.setAttribute(
+          "aria-pressed",
+          "true"
         );
 
-        const image = gift.querySelector("img");
 
-        const name = gift.querySelector("span");
+        /* ===== ДАННЫЕ ПОДАРКА ===== */
+
+        const rawRarity =
+          gift.dataset.rarity?.trim().toLowerCase();
+
+        const rarity =
+          Object.hasOwn(rarityColors, rawRarity)
+            ? rawRarity
+            : "unknown";
+
+        const rawPrice = gift.dataset.price?.trim();
 
         selectedGift = {
+
           name: name.textContent.trim(),
-          image: image.getAttribute("src")
+
+          image: image.getAttribute("src"),
+
+          price: rawPrice || "—",
+
+          rarity: rarity,
+
+          rarityColor:
+            rarityColors[rarity] || "#9299A8"
+
         };
+
+
+        /* ===== КАРТОЧКА ХОЧУ ПОЛУЧИТЬ ===== */
 
         const target = page.querySelector(
           '[data-upgrade-select="gifts"]'
         );
 
-        const targetImage = target.querySelector(
-          ".upgrade-add"
+        renderSelectedGift(
+          target,
+          selectedGift
         );
 
-        const description = target.querySelector(
-          ".upgrade-card-description"
-        );
 
-        const img = document.createElement("img");
-
-        img.src = selectedGift.image;
-
-        img.alt = selectedGift.name;
-
-        targetImage.replaceChildren(img);
-
-        description.textContent =
-          selectedGift.name;
-
-        target.classList.add(
-          "is-selected"
-        );
+        /* ===== СКРЫТИЕ УВЕДОМЛЕНИЯ ===== */
 
         if (status) {
 
@@ -324,7 +413,9 @@
   }
 
 
-  /* ===== ПУБЛИЧНАЯ ФУНКЦИЯ ===== */
+  /* ========================================
+     ПУБЛИЧНАЯ ФУНКЦИЯ
+  ======================================== */
 
   window.initUpgrade = function () {
 
@@ -333,7 +424,9 @@
   };
 
 
-  /* ===== ДИНАМИЧЕСКАЯ ЗАГРУЗКА ===== */
+  /* ========================================
+     ДИНАМИЧЕСКАЯ ЗАГРУЗКА
+  ======================================== */
 
   function startUpgrade() {
 
