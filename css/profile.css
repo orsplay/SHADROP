@@ -580,3 +580,146 @@
   }
 
 }
+
+/* ===== ОБНОВЛЕНИЕ ПРОФИЛЯ ===== */
+
+.player-card__user {
+  order: 1;
+  padding-bottom: 0;
+}
+
+/* Статистика без фона */
+
+.player-statistics {
+  order: 2;
+
+  background: transparent;
+  border: none;
+  border-radius: 0;
+
+  min-height: 40px;
+  padding: 0 8px 4px;
+
+  gap: 8px;
+}
+
+.player-stat {
+  gap: 3px;
+}
+
+.player-stat__value {
+  font-family: "Onest", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+
+  gap: 5px;
+}
+
+.player-stat__value svg {
+  width: 16px;
+  height: 16px;
+}
+
+.player-stat__label {
+  font-family: "Onest", sans-serif;
+  font-size: 10px;
+  font-weight: 400;
+
+  color: #858995;
+}
+
+
+/* ===== УРОВЕНЬ ===== */
+
+.player-level {
+  order: 3;
+
+  min-height: 70px;
+  padding: 15px 16px;
+  gap: 11px;
+
+  border-radius: 20px;
+}
+
+.player-level__badge {
+  width: 40px;
+  height: 40px;
+
+  font-family: "Onest", sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.player-level__current {
+  font-family: "Unbounded", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.player-level__xp-total {
+  font-family: "Onest", sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.player-level__track {
+  height: 5px;
+  background: #505158;
+}
+
+
+/* ===== ПОРЯДОК ОСТАЛЬНЫХ БЛОКОВ ===== */
+
+.player-balance {
+  order: 4;
+}
+
+.inventory-heading {
+  order: 5;
+}
+
+.inventory-card {
+  order: 6;
+}
+
+
+/* ===== ШРИФТ БАЛАНСА ===== */
+
+.player-balance__value {
+  font-family: "Onest", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* ===== ОБЪЁМНАЯ КНОПКА ===== */
+
+.inventory-empty__button {
+  width: 120px;
+  height: 34px;
+
+  background: #FFCD00;
+
+  border: 1px solid #E8BA00;
+  border-radius: 999px;
+
+  box-shadow: 0 3px 0 #B59800;
+
+  font-family: "Science Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+
+  color: #000000;
+
+  margin-bottom: 4px;
+
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+/* Эффект физического нажатия */
+
+.inventory-empty__button:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 #B59800;
+}
