@@ -16,7 +16,6 @@
 
     page.dataset.initialized = "true";
 
-
     /* ===== ЭЛЕМЕНТЫ ===== */
 
     const selectionCards = page.querySelectorAll(
@@ -31,13 +30,21 @@
       ".upgrade-multiplier"
     );
 
-    const darkMode = page.querySelector(".upgrade-dark-mode");
+    const darkMode = page.querySelector(
+      ".upgrade-dark-mode"
+    );
 
-    const range = page.querySelector(".upgrade-range");
+    const range = page.querySelector(
+      ".upgrade-range"
+    );
 
-    const submit = page.querySelector(".upgrade-submit");
+    const submit = page.querySelector(
+      ".upgrade-submit"
+    );
 
-    const status = page.querySelector(".upgrade-status");
+    const status = page.querySelector(
+      ".upgrade-status"
+    );
 
     const inventorySheet = page.querySelector(
       '[data-upgrade-sheet="inventory"]'
@@ -45,6 +52,10 @@
 
     const giftsSheet = page.querySelector(
       '[data-upgrade-sheet="gifts"]'
+    );
+
+    const balanceInput = inventorySheet?.querySelector(
+      ".upgrade-balance-input"
     );
 
     const confirmButton = giftsSheet?.querySelector(
@@ -55,40 +66,29 @@
       "[data-upgrade-selected-name]"
     );
 
-
     /* ===== СОСТОЯНИЕ ===== */
 
     let activeMultiplier = 2;
-
     let darkModeEnabled = false;
 
     let selectedGift = null;
-
     let pendingGift = null;
-
     let activeSheet = null;
 
-
     /* ========================================
-       РЕДКОСТИ
+       ЦВЕТА РЕДКОСТЕЙ
     ======================================== */
 
     const rarityColors = {
 
       common: "#9299A8",
-
       rare: "#429BFF",
-
       epic: "#A855F7",
-
       legendary: "#FFCD00",
-
       mythic: "#FF5268",
-
       unknown: "#9299A8"
 
     };
-
 
     /* ========================================
        ДАННЫЕ ПОДАРКА
@@ -100,7 +100,8 @@
         ".upgrade-item-image"
       );
 
-      const name = item.dataset.name ||
+      const name =
+        item.dataset.name ||
         item.querySelector(".upgrade-item-name")
           ?.textContent.trim();
 
@@ -150,7 +151,6 @@
 
     }
 
-
     /* ========================================
        ФОРМАТИРОВАНИЕ ЦЕНЫ
     ======================================== */
@@ -163,7 +163,6 @@
         .format(price);
 
     }
-
 
     /* ========================================
        ОФОРМЛЕНИЕ ПОДАРКОВ
@@ -195,7 +194,6 @@
 
     page.querySelectorAll(".upgrade-item")
       .forEach(styleGift);
-
 
     /* ========================================
        ПОИСК И ФИЛЬТРАЦИЯ
@@ -243,12 +241,12 @@
         ".upgrade-inventory-empty"
       );
 
-
       /* ===== КОЛЛЕКЦИИ ===== */
 
       if (collectionFilter) {
 
-        const previousValue = collectionFilter.value;
+        const previousValue =
+          collectionFilter.value;
 
         const collections = [
           ...new Set(
@@ -274,7 +272,6 @@
             : "";
 
       }
-
 
       /* ===== ПАРАМЕТРЫ ===== */
 
@@ -303,14 +300,14 @@
 
       let visibleCount = 0;
 
-
       /* ===== ФИЛЬТРАЦИЯ ===== */
 
       items.forEach((item, index) => {
 
         if (item.dataset.originalOrder === undefined) {
 
-          item.dataset.originalOrder = String(index);
+          item.dataset.originalOrder =
+            String(index);
 
         }
 
@@ -356,7 +353,6 @@
 
       });
 
-
       /* ===== СОРТИРОВКА ===== */
 
       items.sort((a, b) => {
@@ -369,7 +365,6 @@
         }
 
         const priceA = getGiftData(a).price;
-
         const priceB = getGiftData(b).price;
 
         if (priceA === null && priceB === null) return 0;
@@ -379,21 +374,17 @@
         if (priceB === null) return -1;
 
         return order === "asc"
-
           ? priceA - priceB
-
           : priceB - priceA;
 
       });
 
       items.forEach(item => grid.appendChild(item));
 
-
-      /* ===== ПУСТОЙ ИНВЕНТАРЬ ===== */
-
       if (inventoryEmpty) {
 
-        inventoryEmpty.hidden = items.length > 0;
+        inventoryEmpty.hidden =
+          items.length > 0;
 
       }
 
@@ -409,19 +400,18 @@
 
     }
 
-
-    /* ========================================
-       ОБРАБОТЧИКИ ФИЛЬТРОВ
-    ======================================== */
+    /* ===== ОБРАБОТЧИКИ ФИЛЬТРОВ ===== */
 
     sheets.forEach((sheet) => {
 
       sheet.querySelectorAll(
+
         ".upgrade-search-input, " +
         ".upgrade-collection-filter, " +
         ".upgrade-sort, " +
         ".upgrade-price-min, " +
         ".upgrade-price-max"
+
       ).forEach((input) => {
 
         const eventName =
@@ -438,7 +428,6 @@
       });
 
     });
-
 
     /* ========================================
        ОТКРЫТИЕ ОКНА
@@ -472,8 +461,17 @@
 
       sheet.showModal();
 
-    }
+      /* Не открываем клавиатуру автоматически */
 
+      const closeButton = sheet.querySelector(
+        ".upgrade-sheet-close"
+      );
+
+      closeButton?.focus({
+        preventScroll: true
+      });
+
+    }
 
     /* ========================================
        ЗАКРЫТИЕ ОКНА
@@ -482,6 +480,14 @@
     function closeSheet(sheet = activeSheet) {
 
       if (!sheet?.open) return;
+
+      const focused = document.activeElement;
+
+      if (sheet.contains(focused)) {
+
+        focused.blur();
+
+      }
 
       sheet.close();
 
@@ -493,9 +499,6 @@
 
     }
 
-
-    /* ===== КАРТОЧКИ ВЫБОРА ===== */
-
     selectionCards.forEach((card) => {
 
       card.addEventListener("click", () => {
@@ -505,7 +508,6 @@
       });
 
     });
-
 
     /* ========================================
        УПРАВЛЕНИЕ ОКНАМИ
@@ -525,14 +527,12 @@
 
       });
 
-
-      /* ===== НАЖАТИЕ НА ФОН ===== */
-
       sheet.addEventListener("click", (event) => {
 
         if (event.target !== sheet) return;
 
-        const rect = sheet.getBoundingClientRect();
+        const rect =
+          sheet.getBoundingClientRect();
 
         const outside =
 
@@ -552,9 +552,6 @@
 
       });
 
-
-      /* ===== ESC ===== */
-
       sheet.addEventListener("close", () => {
 
         if (activeSheet === sheet) {
@@ -563,10 +560,31 @@
 
         }
 
+        requestAnimationFrame(fitUpgrade);
+
       });
 
     });
 
+    /* ========================================
+       ПРЕДВАРИТЕЛЬНАЯ СУММА
+    ======================================== */
+
+    balanceInput?.addEventListener("change", () => {
+
+      if (balanceInput.value === "") return;
+
+      const value = Number(balanceInput.value);
+
+      balanceInput.value =
+
+        Number.isFinite(value) && value >= 0
+
+          ? String(Math.floor(value))
+
+          : "0";
+
+    });
 
     /* ========================================
        ВЫБОР ПОДАРКА
@@ -608,7 +626,6 @@
 
     }
 
-
     giftsSheet?.addEventListener("click", (event) => {
 
       const item = event.target.closest(
@@ -623,9 +640,8 @@
 
     });
 
-
     /* ========================================
-       ОТОБРАЖЕНИЕ В ОСНОВНОЙ КАРТОЧКЕ
+       ОСНОВНАЯ КАРТОЧКА
     ======================================== */
 
     function renderSelectedGift(target, gift) {
@@ -642,19 +658,15 @@
 
       if (!targetImage || !description) return;
 
-
       /* ===== КАРТИНКА ===== */
 
       const img = document.createElement("img");
 
       img.src = gift.image;
-
       img.alt = gift.name;
-
       img.draggable = false;
 
       targetImage.replaceChildren(img);
-
 
       /* ===== НАЗВАНИЕ ===== */
 
@@ -665,24 +677,13 @@
       giftName.title =
         `${gift.collection} — ${gift.name}`;
 
-      giftName.style.fontFamily =
-        '"Science Gothic", sans-serif';
-
-
       /* ===== КАТЕГОРИЯ ===== */
 
       const collectionName =
         document.createElement("small");
 
-      collectionName.textContent = gift.collection;
-
-      collectionName.style.fontFamily =
-        '"Science Gothic", sans-serif';
-
-      collectionName.style.color = "#858995";
-
-      collectionName.style.textTransform = "uppercase";
-
+      collectionName.textContent =
+        gift.collection;
 
       /* ===== МОДЕЛЬ ===== */
 
@@ -690,9 +691,6 @@
         document.createElement("span");
 
       modelName.textContent = gift.name;
-
-      modelName.style.fontFamily =
-        '"Science Gothic", sans-serif';
 
       if (gift.collection) {
 
@@ -702,7 +700,6 @@
 
       giftName.appendChild(modelName);
 
-
       /* ===== ЦЕНА ===== */
 
       const giftPrice =
@@ -710,36 +707,25 @@
 
       giftPrice.className = "upgrade-gift-price";
 
-      giftPrice.style.fontFamily =
-        '"Science Gothic", sans-serif';
-
       const priceValue =
         document.createElement("span");
 
       priceValue.textContent =
         formatPrice(gift.price);
 
-
-      /* ===== ЗВЕЗДА ===== */
-
-      const star = document.createElement("img");
+      const star =
+        document.createElement("img");
 
       star.src = "assets/icons/telegram-star.png";
-
       star.alt = "⭐";
-
       star.draggable = false;
 
       giftPrice.append(priceValue, star);
-
-
-      /* ===== ОБНОВЛЕНИЕ ===== */
 
       description.replaceChildren(
         giftName,
         giftPrice
       );
-
 
       /* ===== РЕДКОСТЬ И БЛИК ===== */
 
@@ -753,7 +739,6 @@
       target.classList.add("is-selected");
 
     }
-
 
     /* ========================================
        КНОПКА ГОТОВО
@@ -783,7 +768,6 @@
       closeSheet();
 
     });
-
 
     /* ========================================
        X2 / X4 / X8
@@ -820,7 +804,6 @@
 
     });
 
-
     /* ========================================
        DARK MODE
     ======================================== */
@@ -843,7 +826,6 @@
         String(darkModeEnabled);
 
     });
-
 
     /* ========================================
        ПОЛЗУНОК
@@ -869,7 +851,6 @@
       updateRange
     );
 
-
     /* ========================================
        КНОПКА УЛУЧШИТЬ
     ======================================== */
@@ -888,9 +869,8 @@
 
     });
 
-
     /* ========================================
-       АДАПТИВНАЯ ВЫСОТА ЭКРАНА
+       АДАПТАЦИЯ ВЫСОТЫ
     ======================================== */
 
     function fitUpgrade() {
@@ -899,12 +879,20 @@
 
       if (!page.getClientRects().length) return;
 
+      if (activeSheet?.open) return;
+
       const nav = document.querySelector(
         ".bottom-nav"
       );
 
-      const top =
-        page.getBoundingClientRect().top;
+      const wheel = page.querySelector(
+        ".upgrade-wheel"
+      );
+
+      if (!wheel) return;
+
+      const pageRect =
+        page.getBoundingClientRect();
 
       const bottom = nav
         ? nav.getBoundingClientRect().top
@@ -912,18 +900,34 @@
 
       const available = Math.max(
         0,
-        bottom - top - 8
+        bottom - pageRect.top - 10
       );
 
-      const value = `${available}px`;
+      const currentWheelHeight =
+        wheel.getBoundingClientRect().height;
+
+      const otherContentHeight =
+        pageRect.height - currentWheelHeight;
+
+      const wheelSize = Math.max(
+        90,
+        Math.min(
+          190,
+          available - otherContentHeight
+        )
+      );
+
+      const value =
+        `${Math.floor(wheelSize)}px`;
 
       if (
-        page.style.getPropertyValue("--upgrade-space")
-        !== value
+        page.style.getPropertyValue(
+          "--upgrade-wheel-size"
+        ) !== value
       ) {
 
         page.style.setProperty(
-          "--upgrade-space",
+          "--upgrade-wheel-size",
           value
         );
 
@@ -950,9 +954,6 @@
 
     }
 
-    requestAnimationFrame(fitUpgrade);
-
-
     /* ========================================
        ИНИЦИАЛИЗАЦИЯ
     ======================================== */
@@ -965,8 +966,15 @@
 
     filterSheet(inventorySheet);
 
-  }
+    requestAnimationFrame(fitUpgrade);
 
+    document.fonts?.ready.then(() => {
+
+      fitUpgrade();
+
+    });
+
+  }
 
   /* ========================================
      ПУБЛИЧНАЯ ФУНКЦИЯ
@@ -977,7 +985,6 @@
     initUpgrade(document);
 
   };
-
 
   /* ========================================
      ДИНАМИЧЕСКАЯ ЗАГРУЗКА
