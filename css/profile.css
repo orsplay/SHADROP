@@ -13,14 +13,12 @@
 
   display: flex;
   flex-direction: column;
-
   gap: 12px;
 
   width: 100%;
   min-width: 0;
 
   margin-top: 10px;
-
   padding-bottom: calc(
     100px + env(safe-area-inset-bottom, 0px)
   );
@@ -40,12 +38,10 @@
 .player-profile button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-
-  transition: transform 0.15s ease;
 }
 
 .player-profile button:active {
-  transform: scale(0.97);
+  transform: none;
 }
 
 
@@ -54,14 +50,15 @@
 ======================================== */
 
 .player-card__user {
+  order: 1;
+
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
 
   gap: 10px;
-
-  padding: 8px 0 9px;
+  padding: 8px 0 0;
 }
 
 
@@ -77,7 +74,6 @@
   flex-shrink: 0;
 
   border-radius: 50%;
-
   background: #20232B;
 
   overflow: hidden;
@@ -118,11 +114,11 @@
 .player-name {
   max-width: 100%;
 
-  color: #FFFFFF;
-
   font-family: var(--heading);
   font-size: 15px;
   font-weight: 700;
+
+  color: #FFFFFF;
 
   white-space: nowrap;
   overflow: hidden;
@@ -139,22 +135,87 @@
 
 
 /* ========================================
+   СТАТИСТИКА
+======================================== */
+
+.player-statistics {
+  order: 2;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 8px;
+
+  width: 100%;
+  min-height: 40px;
+
+  padding: 0 8px 4px;
+
+  background: transparent;
+  border: none;
+}
+
+.player-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 3px;
+
+  min-width: 0;
+}
+
+.player-stat__value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+
+  color: #FFFFFF;
+}
+
+.player-stat__value svg {
+  width: 16px;
+  height: 16px;
+
+  flex-shrink: 0;
+}
+
+.player-stat__label {
+  font-family: var(--body);
+  font-size: 10px;
+  font-weight: 400;
+
+  color: var(--muted);
+
+  white-space: nowrap;
+}
+
+
+/* ========================================
    УРОВЕНЬ
 ======================================== */
 
 .player-level {
+  order: 3;
+
   display: flex;
   align-items: center;
 
-  gap: 12px;
+  gap: 11px;
 
   width: 100%;
   min-height: 70px;
 
-  padding: 14px 16px;
+  padding: 15px 16px;
 
   border-radius: 20px;
-
   background: var(--panel);
 }
 
@@ -176,15 +237,15 @@
 
   background: #29291C;
 
-  font-family: var(--heading);
-  font-size: 16px;
+  font-family: var(--body);
+  font-size: 18px;
   font-weight: 600;
 
   color: #FFFFFF;
 }
 
 
-/* ===== ПРОГРЕСС ===== */
+/* ===== ПРОГРЕСС УРОВНЯ ===== */
 
 .player-level__content {
   flex: 1;
@@ -208,17 +269,19 @@
 .player-level__current {
   font-family: var(--heading);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 
   color: #FFFFFF;
 }
 
 .player-level__xp-total {
   font-family: var(--body);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
 
   color: var(--muted);
+
+  white-space: nowrap;
 }
 
 .player-level__track {
@@ -226,8 +289,7 @@
   height: 5px;
 
   border-radius: 999px;
-
-  background: #44464D;
+  background: #505158;
 
   overflow: hidden;
 }
@@ -237,75 +299,9 @@
   height: 100%;
 
   border-radius: inherit;
-
   background: var(--yellow);
 
   transition: width 0.3s ease;
-}
-
-
-/* ========================================
-   СТАТИСТИКА
-======================================== */
-
-.player-statistics {
-  display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
-  gap: 6px;
-
-  width: 100%;
-  min-height: 60px;
-
-  padding: 12px 8px;
-
-  border-radius: 20px;
-
-  background: var(--panel);
-}
-
-.player-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  gap: 4px;
-
-  min-width: 0;
-}
-
-.player-stat__value {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 4px;
-
-  font-family: var(--heading);
-  font-size: 13px;
-  font-weight: 600;
-
-  color: #FFFFFF;
-}
-
-.player-stat__value svg {
-  width: 16px;
-  height: 16px;
-
-  flex-shrink: 0;
-}
-
-.player-stat__label {
-  font-family: var(--body);
-  font-size: 10px;
-  font-weight: 500;
-
-  color: var(--muted);
-
-  white-space: nowrap;
 }
 
 
@@ -314,6 +310,8 @@
 ======================================== */
 
 .player-balance {
+  order: 4;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -326,7 +324,6 @@
   padding: 14px 16px;
 
   border-radius: 20px;
-
   background: var(--panel);
 }
 
@@ -353,8 +350,8 @@
 
   gap: 5px;
 
-  font-family: var(--heading);
-  font-size: 25px;
+  font-family: var(--body);
+  font-size: 26px;
   font-weight: 700;
 
   color: #FFFFFF;
@@ -364,6 +361,7 @@
   width: 23px;
   height: 23px;
 
+  flex-shrink: 0;
   object-fit: contain;
 }
 
@@ -385,7 +383,6 @@
   justify-content: center;
 
   height: 33px;
-
   padding: 0 11px;
 
   border: none;
@@ -414,6 +411,8 @@
 ======================================== */
 
 .inventory-heading {
+  order: 5;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -447,6 +446,8 @@
 ======================================== */
 
 .inventory-card {
+  order: 6;
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -486,7 +487,7 @@
 }
 
 
-/* ===== ТЕКСТ ===== */
+/* ===== ТЕКСТ ИНВЕНТАРЯ ===== */
 
 .inventory-empty__title {
   margin: 0;
@@ -509,32 +510,44 @@
 }
 
 
-/* ===== КНОПКА ДОБАВИТЬ ===== */
+/* ========================================
+   КНОПКА ДОБАВИТЬ
+======================================== */
 
 .inventory-empty__button {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: 130px;
-  height: 35px;
+  width: 120px;
+  height: 34px;
 
   padding: 0;
+  margin-bottom: 4px;
 
-  border: none;
+  border: 1px solid #E8BA00;
   border-radius: 999px;
 
   background: var(--yellow);
-  color: #0D1017;
+  color: #000000;
 
   font-family: var(--button);
   font-size: 12px;
   font-weight: 600;
+
+  box-shadow: 0 1.5px 0 #B59800;
+
+  transition: none;
+}
+
+.player-profile .inventory-empty__button:active {
+  transform: none;
+  box-shadow: 0 1.5px 0 #B59800;
 }
 
 
 /* ========================================
-   АДАПТАЦИЯ
+   АДАПТАЦИЯ ПОД МАЛЕНЬКИЕ ЭКРАНЫ
 ======================================== */
 
 @media (max-width: 360px) {
@@ -550,6 +563,7 @@
 
   .player-level {
     padding: 12px;
+    gap: 10px;
   }
 
   .player-balance {
@@ -579,147 +593,4 @@
     height: 85px;
   }
 
-}
-
-/* ===== ОБНОВЛЕНИЕ ПРОФИЛЯ ===== */
-
-.player-card__user {
-  order: 1;
-  padding-bottom: 0;
-}
-
-/* Статистика без фона */
-
-.player-statistics {
-  order: 2;
-
-  background: transparent;
-  border: none;
-  border-radius: 0;
-
-  min-height: 40px;
-  padding: 0 8px 4px;
-
-  gap: 8px;
-}
-
-.player-stat {
-  gap: 3px;
-}
-
-.player-stat__value {
-  font-family: "Onest", sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-
-  gap: 5px;
-}
-
-.player-stat__value svg {
-  width: 16px;
-  height: 16px;
-}
-
-.player-stat__label {
-  font-family: "Onest", sans-serif;
-  font-size: 10px;
-  font-weight: 400;
-
-  color: #858995;
-}
-
-
-/* ===== УРОВЕНЬ ===== */
-
-.player-level {
-  order: 3;
-
-  min-height: 70px;
-  padding: 15px 16px;
-  gap: 11px;
-
-  border-radius: 20px;
-}
-
-.player-level__badge {
-  width: 40px;
-  height: 40px;
-
-  font-family: "Onest", sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-}
-
-.player-level__current {
-  font-family: "Unbounded", sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.player-level__xp-total {
-  font-family: "Onest", sans-serif;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.player-level__track {
-  height: 5px;
-  background: #505158;
-}
-
-
-/* ===== ПОРЯДОК ОСТАЛЬНЫХ БЛОКОВ ===== */
-
-.player-balance {
-  order: 4;
-}
-
-.inventory-heading {
-  order: 5;
-}
-
-.inventory-card {
-  order: 6;
-}
-
-
-/* ===== ШРИФТ БАЛАНСА ===== */
-
-.player-balance__value {
-  font-family: "Onest", sans-serif;
-  font-size: 26px;
-  font-weight: 700;
-}
-
-/* ===== ОБЪЁМНАЯ КНОПКА ===== */
-
-.inventory-empty__button {
-  width: 120px;
-  height: 34px;
-
-  background: #FFCD00;
-
-  border: 1px solid #E8BA00;
-  border-radius: 999px;
-
-  box-shadow: 0 3px 0 #B59800;
-
-  font-family: "Science Gothic", sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-
-  color: #000000;
-
-  margin-bottom: 4px;
-
-  transition:
-    transform 0.12s ease,
-    box-shadow 0.12s ease;
-}
-
-/* Эффект физического нажатия */
-
-.inventory-empty__button:active {
-  transform: translateY(3px);
-  box-shadow: 0 0 0 #B59800;
 }
