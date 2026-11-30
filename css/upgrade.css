@@ -933,3 +933,22 @@
   }
 
 }
+/* ===== Компактная адаптация SHADROP ===== */
+.upgrade-page { gap: 5px; padding-bottom: 8px; min-height: 0; }
+.upgrade-page .upgrade-brand { display: none; }
+.upgrade-page .upgrade-wheel { flex-shrink: 0; width: clamp(100px, calc(var(--upgrade-space, 470px) - 275px), 190px); height: auto; aspect-ratio: 1; margin: 0 auto; }
+.upgrade-page .upgrade-select-card { height: 132px; min-height: 132px; max-height: 132px; padding: 9px 9px 7px; }
+.upgrade-page .upgrade-submit { margin: 0 0 3px; min-height: 43px; }
+.upgrade-page .upgrade-gift-name small, .upgrade-page .upgrade-gift-name > span, .upgrade-page .upgrade-gift-price, .upgrade-page .upgrade-item-info small, .upgrade-page .upgrade-item-name, .upgrade-page .upgrade-item-price { font-family: var(--button); }
+.upgrade-page .upgrade-gift-name small { font-size: 9px !important; }
+.upgrade-page .upgrade-gift-name > span { font-size: 11px; }
+.upgrade-page .upgrade-sheet :focus-visible { outline: 2px solid #737986; outline-offset: -2px; }
+.upgrade-page .upgrade-sheet .upgrade-item.is-selected { border-color: #FFCD00; }
+.upgrade-page .upgrade-sheet-done { border: 0; }
+.upgrade-page .upgrade-sheet input, .upgrade-page .upgrade-sheet select { box-shadow: none; }
+.upgrade-page .upgrade-sheet input:focus, .upgrade-page .upgrade-sheet select:focus { border-color: #454955; }
+.upgrade-balance-field { display: flex; align-items: center; gap: 8px; flex-shrink: 0; min-height: 48px; padding: 5px 7px 5px 12px; border: 1px solid #30343E; border-radius: 15px; background: #1B1F28; }
+.upgrade-balance-field > span { flex: 1; font: 600 12px var(--button); }
+.upgrade-balance-field > img { width: 23px; height: 23px; object-fit: contain; filter: drop-shadow(0 0 7px #FFCD0040); }
+.upgrade-balance-field > input { width: 76px; min-width: 0; height: 36px; border: 0; border-radius: 10px; background: #292D37; color: white; text-align: right; padding: 0 10px; font: 600 16px var(--button); appearance: textfield; }
+.upgrade-balance-field input::-webkit-inner-spin-button { appearance: none; }

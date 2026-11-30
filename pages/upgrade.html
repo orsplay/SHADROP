@@ -1,8 +1,6 @@
-<!-- ===== SHADROP — АПГРЕЙД ===== -->
+<!-- SHADROP — UPGRADE -->
 
 <section class="upgrade-page">
-
-  <!-- ===== ЛЕНТА ПОДАРКОВ ===== -->
 
   <h2 class="sd-heading sd-live-heading">
     <i></i>
@@ -41,25 +39,13 @@
   </div>
 
 
-  <!-- ===== ЛОГОТИП ===== -->
-
-  <div class="upgrade-brand">
-    <div class="topbar-logo">
-      <span>SHA</span><span>DROP</span>
-    </div>
-  </div>
-
-
   <!-- ===== КОЛЕСО ===== -->
 
   <div class="upgrade-wheel">
 
-    <svg
-      class="upgrade-wheel-svg"
-      viewBox="0 0 240 240">
+    <svg class="upgrade-wheel-svg" viewBox="0 0 240 240">
 
       <defs>
-
         <linearGradient
           id="upgradeGradient"
           x1="0%" y1="0%"
@@ -69,51 +55,38 @@
           <stop offset="100%" stop-color="#FFA600"/>
 
         </linearGradient>
-
       </defs>
 
       <circle
         class="upgrade-wheel-ticks"
-        cx="120"
-        cy="120"
-        r="111"
+        cx="120" cy="120" r="111"
       />
 
       <circle
         class="upgrade-wheel-track"
-        cx="120"
-        cy="120"
-        r="100"
+        cx="120" cy="120" r="100"
       />
 
       <circle
         class="upgrade-wheel-progress"
-        cx="120"
-        cy="120"
-        r="100"
+        cx="120" cy="120" r="100"
         stroke="url(#upgradeGradient)"
       />
 
     </svg>
 
     <div class="upgrade-wheel-center">
-
       <span class="upgrade-percent">—</span>
-
       <span class="upgrade-chance">ШАНС</span>
-
     </div>
 
     <div class="upgrade-pointer">
-
       <svg viewBox="0 0 30 30">
         <path
-          d="M15 3 L28 25 Q29 28 25 28
-             H5 Q1 28 2 25 Z"
+          d="M15 3 L28 25 Q29 28 25 28 H5 Q1 28 2 25 Z"
           fill="#FFFFFF"
         />
       </svg>
-
     </div>
 
   </div>
@@ -141,7 +114,6 @@
 
     </button>
 
-
     <div class="upgrade-direction">
 
       <svg viewBox="0 0 24 24" fill="none">
@@ -155,7 +127,6 @@
       </svg>
 
     </div>
-
 
     <button
       class="upgrade-select-card"
@@ -186,9 +157,7 @@
       class="upgrade-dark-mode"
       type="button"
       aria-pressed="false">
-
       DARK MODE
-
     </button>
 
     <button
@@ -196,9 +165,7 @@
       type="button"
       data-multiplier="2"
       aria-pressed="true">
-
       X2
-
     </button>
 
     <button
@@ -206,9 +173,7 @@
       type="button"
       data-multiplier="4"
       aria-pressed="false">
-
       X4
-
     </button>
 
     <button
@@ -216,9 +181,7 @@
       type="button"
       data-multiplier="8"
       aria-pressed="false">
-
       X8
-
     </button>
 
     <input
@@ -235,12 +198,8 @@
 
   <!-- ===== КНОПКА ===== -->
 
-  <button
-    class="upgrade-submit"
-    type="button">
-
+  <button class="upgrade-submit" type="button">
     УЛУЧШИТЬ
-
   </button>
 
   <div
@@ -251,7 +210,7 @@
 
 
   <!-- ========================================
-       ОКНО МОЕГО ИНВЕНТАРЯ
+       МОИ ПОДАРКИ
   ========================================= -->
 
   <dialog
@@ -260,9 +219,6 @@
     aria-labelledby="upgradeInventoryTitle">
 
     <div class="upgrade-sheet-handle"></div>
-
-
-    <!-- ===== ШАПКА ===== -->
 
     <div class="upgrade-sheet-header">
 
@@ -290,7 +246,118 @@
     </div>
 
 
-    <!-- ===== СОДЕРЖИМОЕ ===== -->
+    <!-- ===== ПОИСК ===== -->
+
+    <div class="upgrade-search">
+
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle
+          cx="10.5" cy="10.5" r="6.5"
+          stroke="currentColor"
+          stroke-width="2"
+        />
+        <path
+          d="M16 16L21 21"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <input
+        type="search"
+        class="upgrade-search-input"
+        placeholder="Поиск подарков"
+        autocomplete="off"
+        aria-label="Поиск подарков"
+      >
+
+    </div>
+
+
+    <!-- ===== КОЛЛЕКЦИИ И СОРТИРОВКА ===== -->
+
+    <div class="upgrade-catalog-filters">
+
+      <select
+        class="upgrade-collection-filter"
+        aria-label="Коллекция">
+
+        <option value="">Все коллекции</option>
+
+      </select>
+
+      <select
+        class="upgrade-sort"
+        aria-label="Сортировка">
+
+        <option value="default">По умолчанию</option>
+        <option value="asc">Дешевле</option>
+        <option value="desc">Дороже</option>
+
+      </select>
+
+    </div>
+
+
+    <!-- ===== ФИЛЬТРЫ ЦЕНЫ ===== -->
+
+    <div class="upgrade-price-filters">
+
+      <label class="upgrade-price-input">
+
+        <img src="assets/icons/telegram-star.png" alt="">
+
+        <input
+          type="number"
+          class="upgrade-price-min"
+          placeholder="От"
+          min="0"
+          aria-label="Минимальная цена"
+        >
+
+      </label>
+
+      <label class="upgrade-price-input">
+
+        <img src="assets/icons/telegram-star.png" alt="">
+
+        <input
+          type="number"
+          class="upgrade-price-max"
+          placeholder="До"
+          min="0"
+          aria-label="Максимальная цена"
+        >
+
+      </label>
+
+    </div>
+
+
+    <!-- ===== БАЛАНС ===== -->
+
+    <label class="upgrade-balance-field">
+
+      <span>Сумма из баланса</span>
+
+      <img
+        src="assets/icons/telegram-star.png"
+        alt="Звёзды"
+      >
+
+      <input
+        type="number"
+        value="0"
+        readonly
+        aria-label="Сумма из баланса"
+        title="Баланс недоступен для списания"
+      >
+
+    </label>
+
+
+    <!-- ===== ИНВЕНТАРЬ ===== -->
 
     <div class="upgrade-sheet-body">
 
@@ -301,28 +368,23 @@
         <div class="upgrade-inventory-empty">
 
           <div class="upgrade-empty-glow">
-
-            <img
-              src="assets/icons/Redo.png"
-              alt=""
-            >
-
+            <img src="assets/icons/Redo.png" alt="">
           </div>
 
           <h3>ИНВЕНТАРЬ ПУСТ</h3>
 
-          <p>
-            Здесь будут отображаться твои подарки
-          </p>
+          <p>Здесь будут отображаться твои подарки</p>
 
         </div>
 
       </div>
 
+      <div class="upgrade-catalog-empty" hidden>
+        <h3>Ничего не найдено</h3>
+        <p>Попробуйте изменить параметры поиска</p>
+      </div>
+
     </div>
-
-
-    <!-- ===== НИЖНЯЯ ПАНЕЛЬ ===== -->
 
     <div class="upgrade-sheet-footer">
 
@@ -341,7 +403,7 @@
 
 
   <!-- ========================================
-       КАТАЛОГ ВСЕХ ПОДАРКОВ
+       ХОЧУ ПОЛУЧИТЬ
   ========================================= -->
 
   <dialog
@@ -350,9 +412,6 @@
     aria-labelledby="upgradeGiftsTitle">
 
     <div class="upgrade-sheet-handle"></div>
-
-
-    <!-- ===== ШАПКА ===== -->
 
     <div class="upgrade-sheet-header">
 
@@ -385,22 +444,17 @@
     <div class="upgrade-search">
 
       <svg viewBox="0 0 24 24" fill="none">
-
         <circle
-          cx="10.5"
-          cy="10.5"
-          r="6.5"
+          cx="10.5" cy="10.5" r="6.5"
           stroke="currentColor"
           stroke-width="2"
         />
-
         <path
           d="M16 16L21 21"
           stroke="currentColor"
           stroke-width="2"
           stroke-linecap="round"
         />
-
       </svg>
 
       <input
@@ -414,7 +468,7 @@
     </div>
 
 
-    <!-- ===== ФИЛЬТРЫ КАТАЛОГА ===== -->
+    <!-- ===== КОЛЛЕКЦИИ ===== -->
 
     <div class="upgrade-catalog-filters">
 
@@ -442,7 +496,7 @@
     </div>
 
 
-    <!-- ===== ДИАПАЗОН ЦЕН ===== -->
+    <!-- ===== ЦЕНА ===== -->
 
     <div class="upgrade-price-filters">
 
@@ -485,7 +539,8 @@
         class="upgrade-items upgrade-catalog"
         data-upgrade-panel="gifts">
 
-        <!-- ===== EVENT HORIZON ===== -->
+
+        <!-- EVENT HORIZON -->
 
         <button
           class="upgrade-item"
@@ -497,7 +552,6 @@
           aria-pressed="false">
 
           <div class="upgrade-item-rarity"></div>
-
           <div class="upgrade-item-check">✓</div>
 
           <img
@@ -515,11 +569,8 @@
             </span>
 
             <div class="upgrade-item-price">
-
               <b>—</b>
-
               <img src="assets/icons/telegram-star.png" alt="⭐">
-
             </div>
 
           </div>
@@ -527,7 +578,7 @@
         </button>
 
 
-        <!-- ===== DEPUTY ===== -->
+        <!-- DEPUTY -->
 
         <button
           class="upgrade-item"
@@ -539,7 +590,6 @@
           aria-pressed="false">
 
           <div class="upgrade-item-rarity"></div>
-
           <div class="upgrade-item-check">✓</div>
 
           <img
@@ -557,11 +607,8 @@
             </span>
 
             <div class="upgrade-item-price">
-
               <b>—</b>
-
               <img src="assets/icons/telegram-star.png" alt="⭐">
-
             </div>
 
           </div>
@@ -569,7 +616,7 @@
         </button>
 
 
-        <!-- ===== TAMAGOTCHI ===== -->
+        <!-- TAMAGOTCHI -->
 
         <button
           class="upgrade-item"
@@ -581,7 +628,6 @@
           aria-pressed="false">
 
           <div class="upgrade-item-rarity"></div>
-
           <div class="upgrade-item-check">✓</div>
 
           <img
@@ -599,11 +645,8 @@
             </span>
 
             <div class="upgrade-item-price">
-
               <b>—</b>
-
               <img src="assets/icons/telegram-star.png" alt="⭐">
-
             </div>
 
           </div>
@@ -613,7 +656,7 @@
       </div>
 
 
-      <!-- ===== НИЧЕГО НЕ НАЙДЕНО ===== -->
+      <!-- ===== ПУСТОЙ ПОИСК ===== -->
 
       <div class="upgrade-catalog-empty" hidden>
 

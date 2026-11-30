@@ -17,9 +17,7 @@
     page.dataset.initialized = "true";
 
 
-    /* ========================================
-       ЭЛЕМЕНТЫ
-    ======================================== */
+    /* ===== ЭЛЕМЕНТЫ ===== */
 
     const selectionCards = page.querySelectorAll(
       "[data-upgrade-select]"
@@ -33,66 +31,32 @@
       ".upgrade-multiplier"
     );
 
-    const darkMode = page.querySelector(
-      ".upgrade-dark-mode"
+    const darkMode = page.querySelector(".upgrade-dark-mode");
+
+    const range = page.querySelector(".upgrade-range");
+
+    const submit = page.querySelector(".upgrade-submit");
+
+    const status = page.querySelector(".upgrade-status");
+
+    const inventorySheet = page.querySelector(
+      '[data-upgrade-sheet="inventory"]'
     );
 
-    const range = page.querySelector(
-      ".upgrade-range"
+    const giftsSheet = page.querySelector(
+      '[data-upgrade-sheet="gifts"]'
     );
 
-    const submit = page.querySelector(
-      ".upgrade-submit"
-    );
-
-    const status = page.querySelector(
-      ".upgrade-status"
-    );
-
-    const catalog = page.querySelector(
-      ".upgrade-catalog"
-    );
-
-    const gifts = Array.from(
-      catalog?.querySelectorAll(".upgrade-item") || []
-    );
-
-    const search = page.querySelector(
-      ".upgrade-search-input"
-    );
-
-    const collectionFilter = page.querySelector(
-      ".upgrade-collection-filter"
-    );
-
-    const sort = page.querySelector(
-      ".upgrade-sort"
-    );
-
-    const priceMin = page.querySelector(
-      ".upgrade-price-min"
-    );
-
-    const priceMax = page.querySelector(
-      ".upgrade-price-max"
-    );
-
-    const catalogEmpty = page.querySelector(
-      ".upgrade-catalog-empty"
-    );
-
-    const confirmButton = page.querySelector(
+    const confirmButton = giftsSheet?.querySelector(
       "[data-upgrade-confirm]"
     );
 
-    const selectedName = page.querySelector(
+    const selectedName = giftsSheet?.querySelector(
       "[data-upgrade-selected-name]"
     );
 
 
-    /* ========================================
-       СОСТОЯНИЕ
-    ======================================== */
+    /* ===== СОСТОЯНИЕ ===== */
 
     let activeMultiplier = 2;
 
@@ -202,10 +166,10 @@
 
 
     /* ========================================
-       ОФОРМЛЕНИЕ КАТАЛОГА
+       ОФОРМЛЕНИЕ ПОДАРКОВ
     ======================================== */
 
-    gifts.forEach((item) => {
+    function styleGift(item) {
 
       const gift = getGiftData(item);
 
@@ -226,6 +190,252 @@
           formatPrice(gift.price);
 
       }
+
+    }
+
+    page.querySelectorAll(".upgrade-item")
+      .forEach(styleGift);
+
+
+    /* ========================================
+       ПОИСК И ФИЛЬТРАЦИЯ
+    ======================================== */
+
+    function filterSheet(sheet) {
+
+      if (!sheet) return;
+
+      const grid = sheet.querySelector(
+        ".upgrade-items"
+      );
+
+      if (!grid) return;
+
+      const items = Array.from(
+        grid.querySelectorAll(".upgrade-item")
+      );
+
+      const search = sheet.querySelector(
+        ".upgrade-search-input"
+      );
+
+      const collectionFilter = sheet.querySelector(
+        ".upgrade-collection-filter"
+      );
+
+      const sort = sheet.querySelector(
+        ".upgrade-sort"
+      );
+
+      const priceMin = sheet.querySelector(
+        ".upgrade-price-min"
+      );
+
+      const priceMax = sheet.querySelector(
+        ".upgrade-price-max"
+      );
+
+      const empty = sheet.querySelector(
+        ".upgrade-catalog-empty"
+      );
+
+      const inventoryEmpty = sheet.querySelector(
+        ".upgrade-inventory-empty"
+      );
+
+
+      /* ===== КОЛЛЕКЦИИ ===== */
+
+      if (collectionFilter) {
+
+        const previousValue = collectionFilter.value;
+
+        const collections = [
+          ...new Set(
+            items
+              .map(item => item.dataset.collection)
+              .filter(Boolean)
+          )
+        ];
+
+        collectionFilter.replaceChildren(
+
+          new Option("Все коллекции", ""),
+
+          ...collections.map(
+            name => new Option(name, name)
+          )
+
+        );
+
+        collectionFilter.value =
+          collections.includes(previousValue)
+            ? previousValue
+            : "";
+
+      }
+
+
+      /* ===== ПАРАМЕТРЫ ===== */
+
+      const query =
+        search?.value.trim().toLowerCase() || "";
+
+      const collection =
+        collectionFilter?.value || "";
+
+      const order =
+        sort?.value || "default";
+
+      const minValue =
+        priceMin?.value.trim() || "";
+
+      const maxValue =
+        priceMax?.value.trim() || "";
+
+      const min = minValue !== ""
+        ? Number(minValue)
+        : null;
+
+      const max = maxValue !== ""
+        ? Number(maxValue)
+        : null;
+
+      let visibleCount = 0;
+
+
+      /* ===== ФИЛЬТРАЦИЯ ===== */
+
+      items.forEach((item, index) => {
+
+        if (item.dataset.originalOrder === undefined) {
+
+          item.dataset.originalOrder = String(index);
+
+        }
+
+        const gift = getGiftData(item);
+
+        const matchesSearch =
+
+          gift.name.toLowerCase().includes(query) ||
+
+          gift.collection.toLowerCase().includes(query);
+
+        const matchesCollection =
+
+          !collection ||
+
+          gift.collection === collection;
+
+        const matchesMin =
+
+          min === null ||
+
+          (gift.price !== null && gift.price >= min);
+
+        const matchesMax =
+
+          max === null ||
+
+          (gift.price !== null && gift.price <= max);
+
+        const visible =
+
+          matchesSearch &&
+
+          matchesCollection &&
+
+          matchesMin &&
+
+          matchesMax;
+
+        item.hidden = !visible;
+
+        if (visible) visibleCount++;
+
+      });
+
+
+      /* ===== СОРТИРОВКА ===== */
+
+      items.sort((a, b) => {
+
+        if (order === "default") {
+
+          return Number(a.dataset.originalOrder) -
+            Number(b.dataset.originalOrder);
+
+        }
+
+        const priceA = getGiftData(a).price;
+
+        const priceB = getGiftData(b).price;
+
+        if (priceA === null && priceB === null) return 0;
+
+        if (priceA === null) return 1;
+
+        if (priceB === null) return -1;
+
+        return order === "asc"
+
+          ? priceA - priceB
+
+          : priceB - priceA;
+
+      });
+
+      items.forEach(item => grid.appendChild(item));
+
+
+      /* ===== ПУСТОЙ ИНВЕНТАРЬ ===== */
+
+      if (inventoryEmpty) {
+
+        inventoryEmpty.hidden = items.length > 0;
+
+      }
+
+      if (empty) {
+
+        empty.hidden =
+
+          visibleCount > 0 ||
+
+          (!!inventoryEmpty && items.length === 0);
+
+      }
+
+    }
+
+
+    /* ========================================
+       ОБРАБОТЧИКИ ФИЛЬТРОВ
+    ======================================== */
+
+    sheets.forEach((sheet) => {
+
+      sheet.querySelectorAll(
+        ".upgrade-search-input, " +
+        ".upgrade-collection-filter, " +
+        ".upgrade-sort, " +
+        ".upgrade-price-min, " +
+        ".upgrade-price-max"
+      ).forEach((input) => {
+
+        const eventName =
+          input.tagName === "SELECT"
+            ? "change"
+            : "input";
+
+        input.addEventListener(eventName, () => {
+
+          filterSheet(sheet);
+
+        });
+
+      });
 
     });
 
@@ -254,9 +464,9 @@
 
         updateSelection();
 
-        filterCatalog();
-
       }
+
+      filterSheet(sheet);
 
       activeSheet = sheet;
 
@@ -284,9 +494,7 @@
     }
 
 
-    /* ========================================
-       КАРТОЧКИ ВЫБОРА
-    ======================================== */
+    /* ===== КАРТОЧКИ ВЫБОРА ===== */
 
     selectionCards.forEach((card) => {
 
@@ -305,11 +513,9 @@
 
     sheets.forEach((sheet) => {
 
-      const closeButtons = sheet.querySelectorAll(
+      sheet.querySelectorAll(
         "[data-upgrade-close]"
-      );
-
-      closeButtons.forEach((button) => {
+      ).forEach((button) => {
 
         button.addEventListener("click", () => {
 
@@ -320,7 +526,7 @@
       });
 
 
-      /* ===== НАЖАТИЕ НА ЗАДНИЙ ФОН ===== */
+      /* ===== НАЖАТИЕ НА ФОН ===== */
 
       sheet.addEventListener("click", (event) => {
 
@@ -347,7 +553,7 @@
       });
 
 
-      /* ===== ЗАКРЫТИЕ ЧЕРЕЗ ESC ===== */
+      /* ===== ESC ===== */
 
       sheet.addEventListener("close", () => {
 
@@ -363,173 +569,14 @@
 
 
     /* ========================================
-       ПОИСК И ФИЛЬТРАЦИЯ
-    ======================================== */
-
-    function filterCatalog() {
-
-      if (!catalog) return;
-
-      const query =
-        search?.value.trim().toLowerCase() || "";
-
-      const collection =
-        collectionFilter?.value || "";
-
-      const sortType =
-        sort?.value || "default";
-
-      const minValue =
-        priceMin?.value.trim() || "";
-
-      const maxValue =
-        priceMax?.value.trim() || "";
-
-      const min = minValue !== ""
-        ? Number(minValue)
-        : null;
-
-      const max = maxValue !== ""
-        ? Number(maxValue)
-        : null;
-
-      let visibleCount = 0;
-
-
-      /* ===== ФИЛЬТРАЦИЯ ===== */
-
-      gifts.forEach((item) => {
-
-        const gift = getGiftData(item);
-
-        const matchesSearch =
-
-          gift.name.toLowerCase().includes(query) ||
-
-          gift.collection.toLowerCase().includes(query);
-
-        const matchesCollection =
-
-          collection === "" ||
-
-          gift.collection === collection;
-
-        const matchesMin =
-
-          min === null ||
-
-          (gift.price !== null && gift.price >= min);
-
-        const matchesMax =
-
-          max === null ||
-
-          (gift.price !== null && gift.price <= max);
-
-        const visible =
-
-          matchesSearch &&
-
-          matchesCollection &&
-
-          matchesMin &&
-
-          matchesMax;
-
-        item.hidden = !visible;
-
-        if (visible) {
-
-          visibleCount++;
-
-        }
-
-      });
-
-
-      /* ===== СОРТИРОВКА ===== */
-
-      const sorted = [...gifts];
-
-      if (sortType === "asc" || sortType === "desc") {
-
-        sorted.sort((a, b) => {
-
-          const priceA = getGiftData(a).price;
-
-          const priceB = getGiftData(b).price;
-
-          if (priceA === null && priceB === null) {
-
-            return 0;
-
-          }
-
-          if (priceA === null) return 1;
-
-          if (priceB === null) return -1;
-
-          return sortType === "asc"
-
-            ? priceA - priceB
-
-            : priceB - priceA;
-
-        });
-
-      }
-
-      sorted.forEach((item) => {
-
-        catalog.appendChild(item);
-
-      });
-
-
-      /* ===== ПУСТОЙ РЕЗУЛЬТАТ ===== */
-
-      if (catalogEmpty) {
-
-        catalogEmpty.hidden = visibleCount !== 0;
-
-      }
-
-    }
-
-
-    search?.addEventListener(
-      "input",
-      filterCatalog
-    );
-
-    collectionFilter?.addEventListener(
-      "change",
-      filterCatalog
-    );
-
-    sort?.addEventListener(
-      "change",
-      filterCatalog
-    );
-
-    priceMin?.addEventListener(
-      "input",
-      filterCatalog
-    );
-
-    priceMax?.addEventListener(
-      "input",
-      filterCatalog
-    );
-
-
-    /* ========================================
        ВЫБОР ПОДАРКА
     ======================================== */
 
     function updateSelection() {
 
-      gifts.forEach((item) => {
+      giftsSheet?.querySelectorAll(
+        ".upgrade-item"
+      ).forEach((item) => {
 
         const active =
           pendingGift?.element === item;
@@ -562,21 +609,23 @@
     }
 
 
-    gifts.forEach((item) => {
+    giftsSheet?.addEventListener("click", (event) => {
 
-      item.addEventListener("click", () => {
+      const item = event.target.closest(
+        ".upgrade-item"
+      );
 
-        pendingGift = getGiftData(item);
+      if (!item || !giftsSheet.contains(item)) return;
 
-        updateSelection();
+      pendingGift = getGiftData(item);
 
-      });
+      updateSelection();
 
     });
 
 
     /* ========================================
-       ОТОБРАЖЕНИЕ ПОДАРКА В КАРТОЧКЕ
+       ОТОБРАЖЕНИЕ В ОСНОВНОЙ КАРТОЧКЕ
     ======================================== */
 
     function renderSelectedGift(target, gift) {
@@ -594,7 +643,7 @@
       if (!targetImage || !description) return;
 
 
-      /* ===== ИЗОБРАЖЕНИЕ ===== */
+      /* ===== КАРТИНКА ===== */
 
       const img = document.createElement("img");
 
@@ -607,55 +656,43 @@
       targetImage.replaceChildren(img);
 
 
-      /* ===== НАЗВАНИЕ И КОЛЛЕКЦИЯ ===== */
+      /* ===== НАЗВАНИЕ ===== */
 
       const giftName = document.createElement("span");
 
       giftName.className = "upgrade-gift-name";
 
-      giftName.title = gift.collection
-        ? `${gift.collection} — ${gift.name}`
-        : gift.name;
+      giftName.title =
+        `${gift.collection} — ${gift.name}`;
 
-      giftName.style.display = "flex";
+      giftName.style.fontFamily =
+        '"Science Gothic", sans-serif';
 
-      giftName.style.flexDirection = "column";
 
-      giftName.style.justifyContent = "center";
-
-      giftName.style.lineHeight = "1.1";
-
+      /* ===== КАТЕГОРИЯ ===== */
 
       const collectionName =
         document.createElement("small");
 
       collectionName.textContent = gift.collection;
 
+      collectionName.style.fontFamily =
+        '"Science Gothic", sans-serif';
+
       collectionName.style.color = "#858995";
-
-      collectionName.style.fontSize = "8px";
-
-      collectionName.style.fontWeight = "600";
 
       collectionName.style.textTransform = "uppercase";
 
-      collectionName.style.overflow = "hidden";
 
-      collectionName.style.textOverflow = "ellipsis";
-
-      collectionName.style.whiteSpace = "nowrap";
-
+      /* ===== МОДЕЛЬ ===== */
 
       const modelName =
         document.createElement("span");
 
       modelName.textContent = gift.name;
 
-      modelName.style.overflow = "hidden";
-
-      modelName.style.textOverflow = "ellipsis";
-
-      modelName.style.whiteSpace = "nowrap";
+      modelName.style.fontFamily =
+        '"Science Gothic", sans-serif';
 
       if (gift.collection) {
 
@@ -672,6 +709,9 @@
         document.createElement("span");
 
       giftPrice.className = "upgrade-gift-price";
+
+      giftPrice.style.fontFamily =
+        '"Science Gothic", sans-serif';
 
       const priceValue =
         document.createElement("span");
@@ -693,7 +733,7 @@
       giftPrice.append(priceValue, star);
 
 
-      /* ===== ОБНОВЛЕНИЕ КАРТОЧКИ ===== */
+      /* ===== ОБНОВЛЕНИЕ ===== */
 
       description.replaceChildren(
         giftName,
@@ -746,7 +786,7 @@
 
 
     /* ========================================
-       ФИЛЬТРЫ X2 / X4 / X8
+       X2 / X4 / X8
     ======================================== */
 
     multipliers.forEach((button) => {
@@ -846,16 +886,71 @@
 
       openSheet("inventory");
 
-      if (status) {
+    });
 
-        status.textContent =
-          "Инвентарь пока пуст";
 
-        status.hidden = false;
+    /* ========================================
+       АДАПТИВНАЯ ВЫСОТА ЭКРАНА
+    ======================================== */
+
+    function fitUpgrade() {
+
+      if (!page.isConnected) return;
+
+      if (!page.getClientRects().length) return;
+
+      const nav = document.querySelector(
+        ".bottom-nav"
+      );
+
+      const top =
+        page.getBoundingClientRect().top;
+
+      const bottom = nav
+        ? nav.getBoundingClientRect().top
+        : window.innerHeight - 90;
+
+      const available = Math.max(
+        0,
+        bottom - top - 8
+      );
+
+      const value = `${available}px`;
+
+      if (
+        page.style.getPropertyValue("--upgrade-space")
+        !== value
+      ) {
+
+        page.style.setProperty(
+          "--upgrade-space",
+          value
+        );
 
       }
 
-    });
+    }
+
+    window.addEventListener(
+      "resize",
+      fitUpgrade
+    );
+
+    window.visualViewport?.addEventListener(
+      "resize",
+      fitUpgrade
+    );
+
+    if ("ResizeObserver" in window) {
+
+      const layoutObserver =
+        new ResizeObserver(fitUpgrade);
+
+      layoutObserver.observe(page);
+
+    }
+
+    requestAnimationFrame(fitUpgrade);
 
 
     /* ========================================
@@ -866,7 +961,9 @@
 
     updateSelection();
 
-    filterCatalog();
+    filterSheet(giftsSheet);
+
+    filterSheet(inventorySheet);
 
   }
 
