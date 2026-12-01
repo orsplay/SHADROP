@@ -120,7 +120,7 @@ image: gift.image
     ? new URL(
         gift.image.replace(/^\/+/, ""),
         document.baseURI
-    ).href
+    ).href + "?v=2"
     : null,
 
             image_fallback:
