@@ -277,7 +277,7 @@
         class="upgrade-collection-filter"
         aria-label="Коллекция">
 
-        <option value="">Все коллекции</option>
+        <option value="">Коллекции</option>
 
       </select>
 
@@ -285,17 +285,52 @@
         class="upgrade-sort"
         aria-label="Сортировка">
 
-        <option value="default">По умолчанию</option>
+        <option value="default">Цена</option>
         <option value="asc">Дешевле</option>
         <option value="desc">Дороже</option>
 
       </select>
 
+      <!-- Дополнительные фильтры -->
+
+      <button
+        class="upgrade-filter-toggle"
+        type="button"
+        aria-label="Фильтр цены"
+        aria-expanded="false">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round">
+
+          <path d="M4 7h16M4 17h16"/>
+
+          <circle
+            cx="9"
+            cy="7"
+            r="2.5"
+            fill="#222630"
+          />
+
+          <circle
+            cx="15"
+            cy="17"
+            r="2.5"
+            fill="#222630"
+          />
+
+        </svg>
+
+      </button>
+
     </div>
 
-    <!-- ===== ЦЕНА ===== -->
+    <!-- ===== ДИАПАЗОН ЦЕНЫ ===== -->
 
-    <div class="upgrade-price-filters">
+    <div class="upgrade-price-filters" hidden>
 
       <label class="upgrade-price-input">
 
@@ -326,6 +361,12 @@
         >
 
       </label>
+
+      <button
+        type="button"
+        class="upgrade-price-reset">
+        Сбросить
+      </button>
 
     </div>
 
@@ -372,11 +413,16 @@
       </div>
 
       <div class="upgrade-catalog-empty" hidden>
+
         <h3>Ничего не найдено</h3>
+
         <p>Попробуйте изменить параметры поиска</p>
+
       </div>
 
     </div>
+
+    <!-- ===== НИЖНЯЯ ПАНЕЛЬ ===== -->
 
     <div class="upgrade-sheet-footer">
 
@@ -454,7 +500,7 @@
 
     </div>
 
-    <!-- ===== ФИЛЬТРЫ ===== -->
+    <!-- ===== КОМПАКТНЫЕ ФИЛЬТРЫ ===== -->
 
     <div class="upgrade-catalog-filters">
 
@@ -462,7 +508,7 @@
         class="upgrade-collection-filter"
         aria-label="Коллекция">
 
-        <option value="">Все коллекции</option>
+        <option value="">Коллекции</option>
         <option value="Evil Eye">Evil Eye</option>
         <option value="Liberty Figure">Liberty Figure</option>
         <option value="Lollipop">Lollipop</option>
@@ -473,15 +519,52 @@
         class="upgrade-sort"
         aria-label="Сортировка">
 
-        <option value="default">По умолчанию</option>
+        <option value="default">Цена</option>
         <option value="asc">Дешевле</option>
         <option value="desc">Дороже</option>
 
       </select>
 
+      <!-- Дополнительные фильтры -->
+
+      <button
+        class="upgrade-filter-toggle"
+        type="button"
+        aria-label="Фильтр цены"
+        aria-expanded="false">
+
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round">
+
+          <path d="M4 7h16M4 17h16"/>
+
+          <circle
+            cx="9"
+            cy="7"
+            r="2.5"
+            fill="#222630"
+          />
+
+          <circle
+            cx="15"
+            cy="17"
+            r="2.5"
+            fill="#222630"
+          />
+
+        </svg>
+
+      </button>
+
     </div>
 
-    <div class="upgrade-price-filters">
+    <!-- ===== ДИАПАЗОН ЦЕНЫ ===== -->
+
+    <div class="upgrade-price-filters" hidden>
 
       <label class="upgrade-price-input">
 
@@ -513,6 +596,12 @@
 
       </label>
 
+      <button
+        type="button"
+        class="upgrade-price-reset">
+        Сбросить
+      </button>
+
     </div>
 
     <!-- ===== КАТАЛОГ ===== -->
@@ -522,6 +611,8 @@
       <div
         class="upgrade-items upgrade-catalog"
         data-upgrade-panel="gifts">
+
+        <!-- EVIL EYE -->
 
         <button
           class="upgrade-item"
@@ -533,6 +624,7 @@
           aria-pressed="false">
 
           <span class="upgrade-item-rarity"></span>
+
           <span class="upgrade-item-check">✓</span>
 
           <img
@@ -558,6 +650,8 @@
 
         </button>
 
+        <!-- LIBERTY FIGURE -->
+
         <button
           class="upgrade-item"
           type="button"
@@ -568,6 +662,7 @@
           aria-pressed="false">
 
           <span class="upgrade-item-rarity"></span>
+
           <span class="upgrade-item-check">✓</span>
 
           <img
@@ -593,6 +688,8 @@
 
         </button>
 
+        <!-- LOLLIPOP -->
+
         <button
           class="upgrade-item"
           type="button"
@@ -603,6 +700,7 @@
           aria-pressed="false">
 
           <span class="upgrade-item-rarity"></span>
+
           <span class="upgrade-item-check">✓</span>
 
           <img
@@ -630,9 +728,14 @@
 
       </div>
 
+      <!-- ===== НИЧЕГО НЕ НАЙДЕНО ===== -->
+
       <div class="upgrade-catalog-empty" hidden>
+
         <h3>Ничего не найдено</h3>
+
         <p>Попробуйте изменить параметры поиска</p>
+
       </div>
 
     </div>

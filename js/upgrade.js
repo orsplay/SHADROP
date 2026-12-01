@@ -1,5 +1,5 @@
 /* ========================================
-   SHADROP — UPGRADE
+   SHADROP — UPGRADE 1.0.22
 ======================================== */
 
 (function () {
@@ -16,7 +16,9 @@
 
     page.dataset.initialized = "true";
 
-    /* ===== ЭЛЕМЕНТЫ ===== */
+    /* ========================================
+       ЭЛЕМЕНТЫ
+    ======================================== */
 
     const selectionCards = page.querySelectorAll(
       "[data-upgrade-select]"
@@ -66,7 +68,9 @@
       "[data-upgrade-selected-name]"
     );
 
-    /* ===== СОСТОЯНИЕ ===== */
+    /* ========================================
+       СОСТОЯНИЕ
+    ======================================== */
 
     let activeMultiplier = 2;
     let darkModeEnabled = false;
@@ -258,7 +262,7 @@
 
         collectionFilter.replaceChildren(
 
-          new Option("Все коллекции", ""),
+          new Option("Коллекции", ""),
 
           ...collections.map(
             name => new Option(name, name)
@@ -381,12 +385,16 @@
 
       items.forEach(item => grid.appendChild(item));
 
+      /* ===== ПУСТОЙ ИНВЕНТАРЬ ===== */
+
       if (inventoryEmpty) {
 
         inventoryEmpty.hidden =
           items.length > 0;
 
       }
+
+      /* ===== НИЧЕГО НЕ НАЙДЕНО ===== */
 
       if (empty) {
 
@@ -400,7 +408,107 @@
 
     }
 
-    /* ===== ОБРАБОТЧИКИ ФИЛЬТРОВ ===== */
+    /* ========================================
+       ДОПОЛНИТЕЛЬНЫЕ ФИЛЬТРЫ
+    ======================================== */
+
+    sheets.forEach((sheet) => {
+
+      const toggle = sheet.querySelector(
+        ".upgrade-filter-toggle"
+      );
+
+      const panel = sheet.querySelector(
+        ".upgrade-price-filters"
+      );
+
+      const min = sheet.querySelector(
+        ".upgrade-price-min"
+      );
+
+      const max = sheet.querySelector(
+        ".upgrade-price-max"
+      );
+
+      const reset = sheet.querySelector(
+        ".upgrade-price-reset"
+      );
+
+      if (!toggle || !panel || !min || !max) return;
+
+      /* ===== АКТИВНЫЙ ФИЛЬТР ===== */
+
+      function syncPriceFilter() {
+
+        const active =
+          min.value !== "" ||
+          max.value !== "";
+
+        toggle.classList.toggle(
+          "is-active",
+          active
+        );
+
+      }
+
+      /* ===== ОТКРЫТИЕ И ЗАКРЫТИЕ ===== */
+
+      toggle.addEventListener("click", () => {
+
+        panel.hidden = !panel.hidden;
+
+        toggle.setAttribute(
+          "aria-expanded",
+          String(!panel.hidden)
+        );
+
+      });
+
+      /* ===== ИЗМЕНЕНИЕ ЦЕНЫ ===== */
+
+      min.addEventListener(
+        "input",
+        syncPriceFilter
+      );
+
+      max.addEventListener(
+        "input",
+        syncPriceFilter
+      );
+
+      /* ===== СБРОС ===== */
+
+      reset?.addEventListener("click", () => {
+
+        min.value = "";
+        max.value = "";
+
+        syncPriceFilter();
+
+        filterSheet(sheet);
+
+      });
+
+      /* ===== ЗАКРЫТИЕ ОКНА ===== */
+
+      sheet.addEventListener("close", () => {
+
+        panel.hidden = true;
+
+        toggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+
+      });
+
+      syncPriceFilter();
+
+    });
+
+    /* ========================================
+       ОБРАБОТЧИКИ ФИЛЬТРОВ
+    ======================================== */
 
     sheets.forEach((sheet) => {
 
@@ -468,7 +576,9 @@
       );
 
       closeButton?.focus({
+
         preventScroll: true
+
       });
 
     }
@@ -499,6 +609,8 @@
 
     }
 
+    /* ===== ОСНОВНЫЕ КАРТОЧКИ ===== */
+
     selectionCards.forEach((card) => {
 
       card.addEventListener("click", () => {
@@ -527,6 +639,8 @@
 
       });
 
+      /* ===== ЗАКРЫТИЕ ПО ФОНУ ===== */
+
       sheet.addEventListener("click", (event) => {
 
         if (event.target !== sheet) return;
@@ -551,6 +665,8 @@
         }
 
       });
+
+      /* ===== СОБЫТИЕ ЗАКРЫТИЯ ===== */
 
       sheet.addEventListener("close", () => {
 
@@ -611,12 +727,16 @@
 
       });
 
+      /* ===== НАЗВАНИЕ ===== */
+
       if (selectedName) {
 
         selectedName.textContent =
           pendingGift?.name || "Не выбран";
 
       }
+
+      /* ===== КНОПКА ГОТОВО ===== */
 
       if (confirmButton) {
 
@@ -625,6 +745,8 @@
       }
 
     }
+
+    /* ===== НАЖАТИЕ НА ПОДАРОК ===== */
 
     giftsSheet?.addEventListener("click", (event) => {
 
@@ -658,7 +780,7 @@
 
       if (!targetImage || !description) return;
 
-      /* ===== КАРТИНКА ===== */
+      /* ===== ИЗОБРАЖЕНИЕ ===== */
 
       const img = document.createElement("img");
 
@@ -713,6 +835,8 @@
       priceValue.textContent =
         formatPrice(gift.price);
 
+      /* ===== ИКОНКА ЗВЕЗДЫ ===== */
+
       const star =
         document.createElement("img");
 
@@ -720,7 +844,10 @@
       star.alt = "⭐";
       star.draggable = false;
 
-      giftPrice.append(priceValue, star);
+      giftPrice.append(
+        priceValue,
+        star
+      );
 
       description.replaceChildren(
         giftName,
@@ -935,6 +1062,8 @@
 
     }
 
+    /* ===== ИЗМЕНЕНИЕ РАЗМЕРА ЭКРАНА ===== */
+
     window.addEventListener(
       "resize",
       fitUpgrade
@@ -944,6 +1073,8 @@
       "resize",
       fitUpgrade
     );
+
+    /* ===== НАБЛЮДЕНИЕ ЗА РАЗМЕРАМИ ===== */
 
     if ("ResizeObserver" in window) {
 
@@ -1009,6 +1140,10 @@
     });
 
   }
+
+  /* ========================================
+     ЗАПУСК
+  ======================================== */
 
   if (document.readyState === "loading") {
 
