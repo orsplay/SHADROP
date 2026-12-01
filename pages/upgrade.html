@@ -125,7 +125,7 @@
       <span class="upgrade-add">+</span>
 
       <span class="upgrade-card-description">
-        Выберите подарок
+        Мои подарки
       </span>
 
     </button>
@@ -149,7 +149,7 @@
     <button
       class="upgrade-select-card"
       type="button"
-      data-upgrade-select="gifts"
+      data-gift-browser-open
       aria-haspopup="dialog">
 
       <span class="upgrade-card-title">
@@ -159,7 +159,7 @@
       <span class="upgrade-add">+</span>
 
       <span class="upgrade-card-description">
-        Выберите подарок
+        Посмотреть подарки
       </span>
 
     </button>
@@ -181,7 +181,8 @@
       class="upgrade-multiplier is-active"
       type="button"
       data-multiplier="2"
-      aria-pressed="true">
+      aria-pressed="true"
+      disabled>
       X2
     </button>
 
@@ -189,7 +190,8 @@
       class="upgrade-multiplier"
       type="button"
       data-multiplier="4"
-      aria-pressed="false">
+      aria-pressed="false"
+      disabled>
       X4
     </button>
 
@@ -197,7 +199,8 @@
       class="upgrade-multiplier"
       type="button"
       data-multiplier="8"
-      aria-pressed="false">
+      aria-pressed="false"
+      disabled>
       X8
     </button>
 
@@ -208,13 +211,15 @@
       max="100"
       value="25"
       aria-label="Фильтр каталога"
+      disabled
     >
 
   </div>
 
   <button
     class="upgrade-submit"
-    type="button">
+    type="button"
+    disabled>
     УЛУЧШИТЬ
   </button>
 
@@ -300,8 +305,6 @@
 
     <div class="upgrade-filter-row">
 
-      <!-- Коллекции -->
-
       <button
         class="upgrade-collection-button"
         type="button"
@@ -323,8 +326,6 @@
         </svg>
 
       </button>
-
-      <!-- Сортировка -->
 
       <button
         class="upgrade-sort-button"
@@ -353,8 +354,6 @@
       </button>
 
       <span class="upgrade-filter-spacer"></span>
-
-      <!-- Дополнительные фильтры -->
 
       <button
         class="upgrade-filter-toggle"
@@ -392,9 +391,7 @@
       <option value="rarity">Сначала редкие</option>
     </select>
 
-    <!-- ========================================
-         МЕНЮ СОРТИРОВКИ
-    ======================================== -->
+    <!-- ===== МЕНЮ СОРТИРОВКИ ===== -->
 
     <div
       class="upgrade-sort-menu"
@@ -485,9 +482,7 @@
 
     </div>
 
-    <!-- ========================================
-         МЕНЮ КОЛЛЕКЦИЙ
-    ======================================== -->
+    <!-- ===== МЕНЮ КОЛЛЕКЦИЙ ===== -->
 
     <div
       class="upgrade-collection-menu"
@@ -533,9 +528,7 @@
 
     </div>
 
-    <!-- ========================================
-         МЕНЮ СТОИМОСТИ
-    ======================================== -->
+    <!-- ===== МЕНЮ СТОИМОСТИ ===== -->
 
     <div
       class="upgrade-price-menu"
@@ -619,29 +612,6 @@
       </button>
 
     </div>
-
-    <!-- ===== ПРЕДВАРИТЕЛЬНАЯ СУММА ===== -->
-
-    <label class="upgrade-balance-field">
-
-      <span>Использовать баланс</span>
-
-      <img
-        src="assets/icons/telegram-star.png"
-        alt="Звёзды"
-      >
-
-      <input
-        class="upgrade-balance-input"
-        type="number"
-        inputmode="numeric"
-        min="0"
-        step="1"
-        placeholder="0"
-        aria-label="Использовать баланс"
-      >
-
-    </label>
 
     <!-- ===== ИНВЕНТАРЬ ===== -->
 
@@ -693,13 +663,13 @@
   </dialog>
 
   <!-- ========================================
-       ХОЧУ ПОЛУЧИТЬ
+       ХОЧУ ПОЛУЧИТЬ — КАТАЛОГ
   ======================================== -->
 
   <dialog
     class="upgrade-sheet"
-    data-upgrade-sheet="gifts"
-    aria-labelledby="upgradeGiftsTitle">
+    data-gift-browser
+    aria-labelledby="giftBrowserTitle">
 
     <div class="upgrade-sheet-handle"></div>
 
@@ -707,16 +677,15 @@
 
     <div class="upgrade-sheet-header">
 
-      <h2 id="upgradeGiftsTitle">
+      <h2 id="giftBrowserTitle">
         Хочу получить
       </h2>
 
       <button
         class="upgrade-sheet-close"
-        data-upgrade-close
         type="button"
-        aria-label="Закрыть"
-        autofocus>
+        data-gift-browser-close
+        aria-label="Закрыть">
 
         <svg viewBox="0 0 24 24" fill="none">
           <path
@@ -756,6 +725,7 @@
 
       <input
         class="upgrade-search-input"
+        data-gift-search
         type="search"
         placeholder="Поиск подарков"
         autocomplete="off"
@@ -764,634 +734,89 @@
 
     </div>
 
-    <!-- ===== КОМПАКТНЫЕ ФИЛЬТРЫ ===== -->
+    <!-- ===== ФИЛЬТРЫ ===== -->
 
-    <div class="upgrade-filter-row">
+    <div class="sd-gifts-filters">
 
-      <!-- Коллекции -->
+      <select
+        data-gift-collection
+        aria-label="Коллекция">
 
-      <button
-        class="upgrade-collection-button"
-        type="button"
-        data-upgrade-menu="collections"
-        aria-expanded="false">
+        <option value="all">
+          Все коллекции
+        </option>
 
-        <span class="upgrade-collection-label">
-          LIVE WINS
-        </span>
+      </select>
 
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M7 10L12 15L17 10"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-
-      </button>
-
-      <!-- Сортировка -->
-
-      <button
-        class="upgrade-sort-button"
-        type="button"
-        data-upgrade-menu="sort"
-        aria-expanded="false"
+      <select
+        data-gift-sort
         aria-label="Сортировка">
 
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round">
+        <option value="default">
+          По умолчанию
+        </option>
 
-          <path d="M7 4V20M3 16L7 20L11 16"/>
-          <path d="M17 20V4M13 8L17 4L21 8"/>
+        <option value="price_asc">
+          Сначала дешёвые
+        </option>
 
-        </svg>
+        <option value="price_desc">
+          Сначала дорогие
+        </option>
 
-        <span class="upgrade-sort-label">
-          Цена
-        </span>
+        <option value="name">
+          По названию
+        </option>
 
-      </button>
+        <option value="rarity">
+          По категории цены
+        </option>
 
-      <span class="upgrade-filter-spacer"></span>
+      </select>
 
-      <!-- Дополнительные фильтры -->
+      <select
+        data-gift-type
+        aria-label="Тип подарка">
 
-      <button
-        class="upgrade-filter-toggle"
-        type="button"
-        data-upgrade-menu="price"
-        aria-label="Фильтр стоимости"
-        aria-expanded="false">
+        <option value="all">Все подарки</option>
+        <option value="regular">Обычные</option>
+        <option value="base">Базовые</option>
+        <option value="nft">NFT</option>
 
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round">
-
-          <path d="M4 6H20M4 12H20M4 18H20"/>
-          <path d="M9 3V9M15 9V15M8 15V21"/>
-
-        </svg>
-
-      </button>
+      </select>
 
     </div>
 
-    <!-- ===== СКРЫТЫЕ ЗНАЧЕНИЯ ===== -->
-
-    <select class="upgrade-collection-filter" hidden>
-      <option value="">LIVE WINS</option>
-      <option value="Evil Eye">Evil Eye</option>
-      <option value="Liberty Figure">Liberty Figure</option>
-      <option value="Lollipop">Lollipop</option>
-    </select>
-
-    <select class="upgrade-sort" hidden>
-      <option value="default">По умолчанию</option>
-      <option value="asc">Сначала дешёвые</option>
-      <option value="desc">Сначала дорогие</option>
-      <option value="rarity">Сначала редкие</option>
-    </select>
-
-    <!-- ========================================
-         МЕНЮ СОРТИРОВКИ
-    ======================================== -->
+    <!-- ===== СКРЫТЫЙ СЧЁТЧИК ===== -->
 
     <div
-      class="upgrade-sort-menu"
-      data-upgrade-dropdown="sort"
+      class="sd-gifts-count"
+      data-gift-count
+      aria-live="polite"
       hidden>
-
-      <button
-        class="upgrade-sort-option is-active"
-        type="button"
-        data-sort-value="default">
-
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M4 6H20M4 12H20M4 18H20"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-          />
-        </svg>
-
-        <span>По умолчанию</span>
-
-        <i class="upgrade-option-check">✓</i>
-
-      </button>
-
-      <button
-        class="upgrade-sort-option"
-        type="button"
-        data-sort-value="asc">
-
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M4 6H12M4 11H10M4 16H8M17 19V5M13 9L17 5L21 9"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-
-        <span>Сначала дешёвые</span>
-
-        <i class="upgrade-option-check">✓</i>
-
-      </button>
-
-      <button
-        class="upgrade-sort-option"
-        type="button"
-        data-sort-value="desc">
-
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M4 6H12M4 11H10M4 16H8M17 5V19M13 15L17 19L21 15"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-
-        <span>Сначала дорогие</span>
-
-        <i class="upgrade-option-check">✓</i>
-
-      </button>
-
-      <button
-        class="upgrade-sort-option"
-        type="button"
-        data-sort-value="rarity">
-
-        <svg viewBox="0 0 24 24" fill="none">
-          <path
-            d="M3 9L7 4H17L21 9L12 21L3 9ZM3 9H21M7 4L12 21L17 4"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linejoin="round"
-          />
-        </svg>
-
-        <span>Сначала редкие</span>
-
-        <i class="upgrade-option-check">✓</i>
-
-      </button>
-
     </div>
 
-    <!-- ========================================
-         МЕНЮ КОЛЛЕКЦИЙ
-    ======================================== -->
-
-    <div
-      class="upgrade-collection-menu"
-      data-upgrade-dropdown="collections"
-      hidden>
-
-      <div class="upgrade-collection-search">
-
-        <svg viewBox="0 0 24 24" fill="none">
-
-          <circle
-            cx="10.5"
-            cy="10.5"
-            r="6.5"
-            stroke="currentColor"
-            stroke-width="2"
-          />
-
-          <path
-            d="M16 16L21 21"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-
-        </svg>
-
-        <input
-          class="upgrade-collection-search-input"
-          type="search"
-          placeholder="Найти коллекцию"
-          autocomplete="off"
-          aria-label="Поиск коллекции"
-        >
-
-      </div>
-
-      <div class="upgrade-collection-list"></div>
-
-      <div class="upgrade-collection-empty" hidden>
-        Коллекции не найдены
-      </div>
-
-    </div>
-
-    <!-- ========================================
-         МЕНЮ СТОИМОСТИ
-    ======================================== -->
-
-    <div
-      class="upgrade-price-menu"
-      data-upgrade-dropdown="price"
-      hidden>
-
-      <div class="upgrade-price-menu-header">
-
-        <h3>Стоимость</h3>
-
-        <button
-          class="upgrade-price-reset"
-          type="button">
-          Сбросить
-        </button>
-
-      </div>
-
-      <div class="upgrade-price-filters">
-
-        <div class="upgrade-price-field">
-
-          <span class="upgrade-price-caption">От</span>
-
-          <label class="upgrade-price-input">
-
-            <img
-              src="assets/icons/telegram-star.png"
-              alt=""
-            >
-
-            <input
-              class="upgrade-price-min"
-              type="number"
-              placeholder="0"
-              inputmode="numeric"
-              min="0"
-              aria-label="Минимальная стоимость"
-            >
-
-          </label>
-
-        </div>
-
-        <span class="upgrade-price-divider"></span>
-
-        <div class="upgrade-price-field">
-
-          <span class="upgrade-price-caption">До</span>
-
-          <label class="upgrade-price-input">
-
-            <img
-              src="assets/icons/telegram-star.png"
-              alt=""
-            >
-
-            <input
-              class="upgrade-price-max"
-              type="number"
-              placeholder="Любая"
-              inputmode="numeric"
-              min="0"
-              aria-label="Максимальная стоимость"
-            >
-
-          </label>
-
-        </div>
-
-      </div>
-
-      <p class="upgrade-price-error" hidden>
-        Проверьте диапазон стоимости
-      </p>
-
-      <button
-        class="upgrade-price-apply"
-        type="button">
-        Применить
-      </button>
-
-    </div>
-
-    <!-- ========================================
-         КАТАЛОГ ПОДАРКОВ
-    ======================================== -->
+    <!-- ===== КАРТОЧКИ ПОДАРКОВ ===== -->
 
     <div class="upgrade-sheet-body">
 
       <div
-        class="upgrade-items upgrade-catalog"
-        data-upgrade-panel="gifts">
-
-        <!-- EVIL EYE -->
-
-        <button
-          class="upgrade-item"
-          type="button"
-          data-name="Event Horizon"
-          data-collection="Evil Eye"
-          data-price=""
-          data-rarity="unknown"
-          aria-pressed="false">
-
-          <span class="upgrade-item-rarity"></span>
-
-          <span class="upgrade-item-check">✓</span>
-
-          <img
-            class="upgrade-item-image"
-            src="assets/icons/NFT/Evil_Eye/Event_Horizon.webp"
-            alt=""
-            loading="lazy"
-            draggable="false"
-          >
-
-          <span class="upgrade-item-info">
-
-            <small>Evil Eye</small>
-
-            <span class="upgrade-item-name">
-              Event Horizon
-            </span>
-
-            <span class="upgrade-item-price">
-
-              <b>—</b>
-
-              <img
-                src="assets/icons/telegram-star.png"
-                alt="⭐"
-              >
-
-            </span>
-
-          </span>
-
-        </button>
-
-        <!-- LIBERTY FIGURE -->
-
-        <button
-          class="upgrade-item"
-          type="button"
-          data-name="Deputy"
-          data-collection="Liberty Figure"
-          data-price=""
-          data-rarity="unknown"
-          aria-pressed="false">
-
-          <span class="upgrade-item-rarity"></span>
-
-          <span class="upgrade-item-check">✓</span>
-
-          <img
-            class="upgrade-item-image"
-            src="assets/icons/NFT/Liberty_Figure/Deputy.webp"
-            alt=""
-            loading="lazy"
-            draggable="false"
-          >
-
-          <span class="upgrade-item-info">
-
-            <small>Liberty Figure</small>
-
-            <span class="upgrade-item-name">
-              Deputy
-            </span>
-
-            <span class="upgrade-item-price">
-
-              <b>—</b>
-
-              <img
-                src="assets/icons/telegram-star.png"
-                alt="⭐"
-              >
-
-            </span>
-
-          </span>
-
-        </button>
-
-        <!-- LOLLIPOP -->
-
-        <button
-          class="upgrade-item"
-          type="button"
-          data-name="Tamagotchi"
-          data-collection="Lollipop"
-          data-price=""
-          data-rarity="unknown"
-          aria-pressed="false">
-
-          <span class="upgrade-item-rarity"></span>
-
-          <span class="upgrade-item-check">✓</span>
-
-          <img
-            class="upgrade-item-image"
-            src="assets/icons/NFT/Lollipop/Tamagotchi.webp"
-            alt=""
-            loading="lazy"
-            draggable="false"
-          >
-
-          <span class="upgrade-item-info">
-
-            <small>Lollipop</small>
-
-            <span class="upgrade-item-name">
-              Tamagotchi
-            </span>
-
-            <span class="upgrade-item-price">
-
-              <b>—</b>
-
-              <img
-                src="assets/icons/telegram-star.png"
-                alt="⭐"
-              >
-
-            </span>
-
-          </span>
-
-        </button>
-
-      </div>
-
-      <!-- ===== НИЧЕГО НЕ НАЙДЕНО ===== -->
-
-      <div class="upgrade-catalog-empty" hidden>
-
-        <h3>Ничего не найдено</h3>
-
-        <p>
-          Попробуйте изменить параметры поиска
-        </p>
-
-      </div>
-
-    </div>
-
-    <!-- ===== НИЖНЯЯ ПАНЕЛЬ ===== -->
-
-    <div class="upgrade-sheet-footer">
-
-      <div class="upgrade-sheet-selected">
-
-        <small>Выбранный подарок</small>
-
-        <b data-upgrade-selected-name>
-          Не выбран
-        </b>
-
+        class="sd-gifts-grid"
+        data-gift-grid>
       </div>
 
       <button
-        class="upgrade-sheet-done"
+        class="sd-gifts-more"
         type="button"
-        data-upgrade-confirm
-        disabled>
+        data-gift-more
+        hidden>
 
-        ГОТОВО
+        ЗАГРУЗИТЬ ЕЩЁ
 
       </button>
 
     </div>
 
   </dialog>
-
-<!-- ===== ОБЩИЙ КАТАЛОГ ПОДАРКОВ ===== -->
-
-<button
-    class="sd-gifts-more"
-    type="button"
-    data-gift-browser-open>
-
-    КАТАЛОГ ПОДАРКОВ
-
-</button>
-
-<dialog
-    class="upgrade-sheet"
-    data-gift-browser
-    aria-labelledby="giftBrowserTitle">
-
-    <div class="upgrade-sheet-handle"></div>
-
-    <div class="upgrade-sheet-header">
-
-        <h2 id="giftBrowserTitle">
-            Каталог подарков
-        </h2>
-
-        <button
-            class="upgrade-sheet-close"
-            type="button"
-            data-gift-browser-close
-            aria-label="Закрыть">
-
-            ✕
-
-        </button>
-
-    </div>
-
-    <!-- ===== ПОИСК ===== -->
-
-    <div class="upgrade-search">
-
-        <input
-            class="upgrade-search-input"
-            data-gift-search
-            type="search"
-            placeholder="Поиск подарков"
-            autocomplete="off"
-        >
-
-    </div>
-
-    <!-- ===== ФИЛЬТРЫ ===== -->
-
-    <div class="sd-gifts-filters">
-
-        <select data-gift-collection>
-            <option value="all">
-                Все коллекции
-            </option>
-        </select>
-
-        <select data-gift-sort>
-            <option value="default">По умолчанию</option>
-            <option value="price_asc">Сначала дешёвые</option>
-            <option value="price_desc">Сначала дорогие</option>
-            <option value="name">По названию</option>
-            <option value="rarity">По категории цены</option>
-        </select>
-
-        <select data-gift-type>
-            <option value="all">Все подарки</option>
-            <option value="regular">Обычные</option>
-            <option value="base">Базовые</option>
-            <option value="nft">NFT</option>
-        </select>
-
-    </div>
-
-    <!-- ===== КОЛИЧЕСТВО ===== -->
-
-    <div
-        class="sd-gifts-count"
-        data-gift-count
-        aria-live="polite">
-
-        Загрузка каталога...
-
-    </div>
-
-    <!-- ===== КАРТОЧКИ ===== -->
-
-    <div class="upgrade-sheet-body">
-
-        <div
-            class="sd-gifts-grid"
-            data-gift-grid>
-        </div>
-
-        <button
-            class="sd-gifts-more"
-            type="button"
-            data-gift-more
-            hidden>
-
-            ЗАГРУЗИТЬ ЕЩЁ
-
-        </button>
-
-    </div>
-
-</dialog>
 
 </section>

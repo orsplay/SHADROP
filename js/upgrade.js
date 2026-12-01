@@ -1,9 +1,8 @@
 /* ========================================
-   SHADROP — UPGRADE 1.0.24
+   SHADROP — UPGRADE 1.0.35
 ======================================== */
 
 (function () {
-
   "use strict";
 
   const STAR_ICON = "assets/icons/telegram-star.png";
@@ -12,8 +11,9 @@
     common: "#9299A8",
     rare: "#429BFF",
     epic: "#A855F7",
-    legendary: "#FFCD00",
-    mythic: "#FF5268",
+    mythic: "#FF4FC3",
+    legendary: "#FF4141",
+    exotic: "#FFCD00",
     unknown: "#9299A8"
   };
 
@@ -22,8 +22,9 @@
     common: 1,
     rare: 2,
     epic: 3,
-    legendary: 4,
-    mythic: 5
+    mythic: 4,
+    legendary: 5,
+    exotic: 6
   };
 
   const sortLabels = {
@@ -33,8 +34,8 @@
     rarity: "Редкие"
   };
 
-  let currentCleanup = null;
   let currentPage = null;
+  let currentCleanup = null;
 
   /* ========================================
      ИНИЦИАЛИЗАЦИЯ
@@ -47,85 +48,39 @@
       : root.querySelector(".upgrade-page");
 
     if (!page) {
-
       currentCleanup?.();
-
       currentCleanup = null;
       currentPage = null;
-
       return;
     }
 
     if (currentPage === page) return;
 
     currentCleanup?.();
-
     currentPage = page;
 
     const controller = new AbortController();
     const signal = controller.signal;
 
-    function on(element, event, callback) {
-
-      element?.addEventListener(
-        event,
-        callback,
-        { signal }
-      );
-
-    }
+    const formatter = new Intl.NumberFormat("ru-RU");
 
     const sheets = Array.from(
       page.querySelectorAll("[data-upgrade-sheet]")
     );
 
-    const giftsSheet = page.querySelector(
-      '[data-upgrade-sheet="gifts"]'
-    );
-
-    const inventorySheet = page.querySelector(
-      '[data-upgrade-sheet="inventory"]'
-    );
-
-    const confirmButton = giftsSheet?.querySelector(
-      "[data-upgrade-confirm]"
-    );
-
-    const selectedName = giftsSheet?.querySelector(
-      "[data-upgrade-selected-name]"
-    );
-
-    const balanceInput = inventorySheet?.querySelector(
-      ".upgrade-balance-input"
-    );
-
-    const range = page.querySelector(
-      ".upgrade-range"
-    );
-
-    const submit = page.querySelector(
-      ".upgrade-submit"
-    );
-
-    const status = page.querySelector(
-      ".upgrade-status"
-    );
-
-    let selectedGift = null;
-    let pendingGift = null;
-
-    let activeSheet = null;
-
     const sheetStates = new WeakMap();
 
-    const formatter = new Intl.NumberFormat("ru-RU");
+    const range = page.querySelector(".upgrade-range");
+    const darkMode = page.querySelector(".upgrade-dark-mode");
 
-    /* ========================================
-       СОСТОЯНИЕ ФИЛЬТРОВ
-    ======================================== */
+    let activeSheet = null;
+    let layoutObserver = null;
+
+    function on(element, event, callback) {
+      element?.addEventListener(event, callback, { signal });
+    }
 
     sheets.forEach(sheet => {
-
       sheetStates.set(sheet, {
         collection: "",
         sort: "default",
@@ -133,7 +88,6 @@
         max: null,
         menu: null
       });
-
     });
 
     /* ========================================
@@ -141,7 +95,6 @@
     ======================================== */
 
     function createElement(tag, className, text) {
-
       const element = document.createElement(tag);
 
       if (className) {
@@ -153,11 +106,9 @@
       }
 
       return element;
-
     }
 
     function createStar() {
-
       const image = document.createElement("img");
 
       image.src = STAR_ICON;
@@ -165,19 +116,15 @@
       image.draggable = false;
 
       return image;
-
     }
 
     function formatPrice(price) {
-
       return price === null
         ? "—"
         : formatter.format(price);
-
     }
 
     function readPrice(value) {
-
       const raw = String(value ?? "").trim();
 
       if (!raw) return null;
@@ -187,26 +134,19 @@
       return Number.isFinite(number) && number >= 0
         ? number
         : null;
-
     }
 
     function getItems(sheet) {
-
       return Array.from(
         sheet.querySelectorAll(".upgrade-item")
       );
-
     }
 
     /* ========================================
-       ДАННЫЕ ПОДАРКОВ
+       ДАННЫЕ ИНВЕНТАРЯ
     ======================================== */
 
     function getGiftData(item) {
-
-      const image = item.querySelector(
-        ".upgrade-item-image"
-      );
 
       const rawRarity =
         item.dataset.rarity?.toLowerCase() || "unknown";
@@ -214,12 +154,9 @@
       const rarity = Object.prototype.hasOwnProperty.call(
         rarityColors,
         rawRarity
-      )
-        ? rawRarity
-        : "unknown";
+      ) ? rawRarity : "unknown";
 
       return {
-
         element: item,
 
         name:
@@ -232,7 +169,8 @@
           item.dataset.collection || "",
 
         image:
-          image?.getAttribute("src") || "",
+          item.querySelector(".upgrade-item-image")
+            ?.getAttribute("src") || "",
 
         price:
           readPrice(item.dataset.price),
@@ -241,37 +179,7 @@
 
         rarityColor:
           rarityColors[rarity]
-
       };
-
-    }
-
-    /* ========================================
-       ОФОРМЛЕНИЕ ПОДАРКОВ
-    ======================================== */
-
-    function styleGift(item) {
-
-      const gift = getGiftData(item);
-
-      item.dataset.rarity = gift.rarity;
-
-      item.style.setProperty(
-        "--rarity-color",
-        gift.rarityColor
-      );
-
-      const price = item.querySelector(
-        ".upgrade-item-price b"
-      );
-
-      if (price) {
-
-        price.textContent =
-          formatPrice(gift.price);
-
-      }
-
     }
 
     function prepareItems(sheet) {
@@ -279,20 +187,30 @@
       getItems(sheet).forEach((item, index) => {
 
         if (item.dataset.originalOrder === undefined) {
-
-          item.dataset.originalOrder =
-            String(index);
-
+          item.dataset.originalOrder = String(index);
         }
 
-        styleGift(item);
+        const gift = getGiftData(item);
 
+        item.dataset.rarity = gift.rarity;
+
+        item.style.setProperty(
+          "--rarity-color",
+          gift.rarityColor
+        );
+
+        const price = item.querySelector(
+          ".upgrade-item-price b"
+        );
+
+        if (price) {
+          price.textContent = formatPrice(gift.price);
+        }
       });
-
     }
 
     /* ========================================
-       СБОР КОЛЛЕКЦИЙ
+       КОЛЛЕКЦИИ ИНВЕНТАРЯ
     ======================================== */
 
     function getCollections(sheet) {
@@ -306,56 +224,36 @@
         if (!gift.collection) return;
 
         if (!collections.has(gift.collection)) {
-
           collections.set(gift.collection, {
-
             name: gift.collection,
-
             image: gift.image,
-
             models: new Set(),
-
             minPrice: null
-
           });
-
         }
 
-        const collection = collections.get(
-          gift.collection
-        );
+        const collection = collections.get(gift.collection);
 
         collection.models.add(gift.name);
 
         if (!collection.image && gift.image) {
-
           collection.image = gift.image;
-
         }
 
-        if (gift.price !== null) {
-
-          if (
+        if (
+          gift.price !== null &&
+          (
             collection.minPrice === null ||
             gift.price < collection.minPrice
-          ) {
-
-            collection.minPrice = gift.price;
-
-          }
-
+          )
+        ) {
+          collection.minPrice = gift.price;
         }
-
       });
 
       return Array.from(collections.values())
         .sort((a, b) => a.name.localeCompare(b.name));
-
     }
-
-    /* ========================================
-       КОЛИЧЕСТВО МОДЕЛЕЙ
-    ======================================== */
 
     function formatModels(count) {
 
@@ -365,29 +263,24 @@
       let word = "моделей";
 
       if (lastTwo < 11 || lastTwo > 14) {
-
         if (last === 1) {
           word = "модель";
         } else if (last >= 2 && last <= 4) {
           word = "модели";
         }
-
       }
 
       return `${formatter.format(count)} ${word}`;
-
     }
 
     /* ========================================
-       ИКОНКА ВСЕХ КОЛЛЕКЦИЙ
+       ИКОНКА КОЛЛЕКЦИЙ
     ======================================== */
 
     function createGridIcon() {
 
-      const svg = document.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "svg"
-      );
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
 
       svg.setAttribute("viewBox", "0 0 24 24");
       svg.setAttribute("fill", "none");
@@ -401,10 +294,7 @@
         [13, 13]
       ].forEach(([x, y]) => {
 
-        const rect = document.createElementNS(
-          "http://www.w3.org/2000/svg",
-          "rect"
-        );
+        const rect = document.createElementNS(ns, "rect");
 
         rect.setAttribute("x", x);
         rect.setAttribute("y", y);
@@ -413,21 +303,16 @@
         rect.setAttribute("rx", "2");
 
         svg.appendChild(rect);
-
       });
 
       return svg;
-
     }
 
     /* ========================================
-       СОЗДАНИЕ ПУНКТА КОЛЛЕКЦИИ
+       ПУНКТ КОЛЛЕКЦИИ
     ======================================== */
 
-    function createCollectionOption(
-      sheet,
-      collection
-    ) {
+    function createCollectionOption(sheet, collection) {
 
       const state = sheetStates.get(sheet);
 
@@ -437,24 +322,12 @@
       );
 
       button.type = "button";
+      button.dataset.collectionValue = collection.value;
 
-      button.dataset.collectionValue =
-        collection.value;
+      const active = state.collection === collection.value;
 
-      const active =
-        state.collection === collection.value;
-
-      button.classList.toggle(
-        "is-active",
-        active
-      );
-
-      button.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-
-      /* ===== ИКОНКА ===== */
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
 
       const icon = createElement(
         "span",
@@ -471,22 +344,14 @@
         image.draggable = false;
 
         image.addEventListener("error", () => {
-
-          icon.replaceChildren(
-            createGridIcon()
-          );
-
+          icon.replaceChildren(createGridIcon());
         }, { once: true });
 
         icon.appendChild(image);
 
       } else {
-
         icon.appendChild(createGridIcon());
-
       }
-
-      /* ===== ИНФОРМАЦИЯ ===== */
 
       const info = createElement(
         "span",
@@ -501,32 +366,18 @@
 
       const meta = createElement(
         "span",
-        "upgrade-collection-meta"
-      );
-
-      meta.appendChild(
-        document.createTextNode(
-          formatModels(collection.count)
-        )
+        "upgrade-collection-meta",
+        formatModels(collection.count)
       );
 
       if (collection.minPrice !== null) {
-
         meta.append(
-
           document.createTextNode(
             ` · от ${formatPrice(collection.minPrice)}`
           ),
-
           createStar()
-
         );
-
       }
-
-      info.append(name, meta);
-
-      /* ===== ГАЛОЧКА ===== */
 
       const check = createElement(
         "span",
@@ -534,15 +385,11 @@
         "✓"
       );
 
+      info.append(name, meta);
       button.append(icon, info, check);
 
       return button;
-
     }
-
-    /* ========================================
-       СПИСОК КОЛЛЕКЦИЙ
-    ======================================== */
 
     function renderCollections(sheet) {
 
@@ -566,13 +413,11 @@
         search?.value.trim().toLowerCase() || "";
 
       const total = collections.reduce(
-        (sum, collection) =>
-          sum + collection.models.size,
+        (sum, collection) => sum + collection.models.size,
         0
       );
 
       const options = [
-
         {
           value: "",
           name: "Все коллекции",
@@ -582,52 +427,35 @@
         },
 
         ...collections.map(collection => ({
-
           value: collection.name,
-
           name: collection.name,
-
           image: collection.image,
-
           count: collection.models.size,
-
           minPrice: collection.minPrice
-
         }))
-
       ];
 
-      const filtered = options.filter(
-        collection =>
-          collection.name.toLowerCase().includes(query)
+      const filtered = options.filter(collection =>
+        collection.name.toLowerCase().includes(query)
       );
 
-      const fragment =
-        document.createDocumentFragment();
+      const fragment = document.createDocumentFragment();
 
       filtered.forEach(collection => {
-
         fragment.appendChild(
-          createCollectionOption(
-            sheet,
-            collection
-          )
+          createCollectionOption(sheet, collection)
         );
-
       });
 
       list.replaceChildren(fragment);
 
       if (empty) {
-
         empty.hidden = filtered.length !== 0;
-
       }
-
     }
 
     /* ========================================
-       СИНХРОНИЗАЦИЯ КНОПОК
+       СИНХРОНИЗАЦИЯ ФИЛЬТРОВ
     ======================================== */
 
     function syncFilters(sheet) {
@@ -655,10 +483,8 @@
       );
 
       if (collectionLabel) {
-
         collectionLabel.textContent =
           state.collection || "Коллекции";
-
       }
 
       collectionButton?.classList.toggle(
@@ -667,10 +493,8 @@
       );
 
       if (sortLabel) {
-
         sortLabel.textContent =
           sortLabels[state.sort] || "Цена";
-
       }
 
       sortButton?.classList.toggle(
@@ -679,34 +503,23 @@
       );
 
       priceButton?.classList.toggle(
-
         "is-active",
-
-        state.min !== null ||
-        state.max !== null
-
+        state.min !== null || state.max !== null
       );
 
-      sheet.querySelectorAll(
-        "[data-sort-value]"
-      ).forEach(option => {
+      sheet.querySelectorAll("[data-sort-value]")
+        .forEach(option => {
 
-        const active =
-          option.dataset.sortValue === state.sort;
+          const active =
+            option.dataset.sortValue === state.sort;
 
-        option.classList.toggle(
-          "is-active",
-          active
-        );
+          option.classList.toggle("is-active", active);
 
-        option.setAttribute(
-          "aria-pressed",
-          String(active)
-        );
-
-      });
-
-      /* ===== СКРЫТЫЕ SELECT ===== */
+          option.setAttribute(
+            "aria-pressed",
+            String(active)
+          );
+        });
 
       const collectionSelect = sheet.querySelector(
         ".upgrade-collection-filter"
@@ -719,33 +532,23 @@
       if (collectionSelect) {
 
         collectionSelect.replaceChildren(
-
           new Option("Все коллекции", ""),
 
-          ...getCollections(sheet).map(
-            collection => new Option(
-              collection.name,
-              collection.name
-            )
+          ...getCollections(sheet).map(collection =>
+            new Option(collection.name, collection.name)
           )
-
         );
 
-        collectionSelect.value =
-          state.collection;
-
+        collectionSelect.value = state.collection;
       }
 
       if (sortSelect) {
-
         sortSelect.value = state.sort;
-
       }
-
     }
 
     /* ========================================
-       ПОИСК И ФИЛЬТРАЦИЯ
+       ПОИСК И СОРТИРОВКА ИНВЕНТАРЯ
     ======================================== */
 
     function filterSheet(sheet) {
@@ -753,64 +556,40 @@
       if (!sheet) return;
 
       const state = sheetStates.get(sheet);
-
-      const grid = sheet.querySelector(
-        ".upgrade-items"
-      );
+      const grid = sheet.querySelector(".upgrade-items");
 
       if (!grid || !state) return;
 
       prepareItems(sheet);
 
-      const search = sheet.querySelector(
-        ".upgrade-search-input"
-      );
-
       const query =
-        search?.value.trim().toLowerCase() || "";
+        sheet.querySelector(".upgrade-search-input")
+          ?.value.trim().toLowerCase() || "";
 
       const items = getItems(sheet);
-
       const gifts = items.map(getGiftData);
 
       let visibleCount = 0;
 
-      /* ===== ФИЛЬТРАЦИЯ ===== */
-
       gifts.forEach(gift => {
 
         const matchesSearch =
-
           gift.name.toLowerCase().includes(query) ||
-
           gift.collection.toLowerCase().includes(query);
 
         const matchesCollection =
-
           !state.collection ||
-
           gift.collection === state.collection;
 
         const matchesMin =
-
           state.min === null ||
-
-          (
-            gift.price !== null &&
-            gift.price >= state.min
-          );
+          (gift.price !== null && gift.price >= state.min);
 
         const matchesMax =
-
           state.max === null ||
-
-          (
-            gift.price !== null &&
-            gift.price <= state.max
-          );
+          (gift.price !== null && gift.price <= state.max);
 
         const visible =
-
           matchesSearch &&
           matchesCollection &&
           matchesMin &&
@@ -819,58 +598,36 @@
         gift.element.hidden = !visible;
 
         if (visible) visibleCount++;
-
       });
-
-      /* ===== СОРТИРОВКА ===== */
 
       gifts.sort((a, b) => {
 
         if (state.sort === "rarity") {
-
-          return rarityOrder[b.rarity] -
-            rarityOrder[a.rarity];
-
+          return rarityOrder[b.rarity] - rarityOrder[a.rarity];
         }
 
-        if (
-          state.sort === "asc" ||
-          state.sort === "desc"
-        ) {
+        if (state.sort === "asc" || state.sort === "desc") {
 
-          if (a.price === null && b.price === null) {
-            return 0;
-          }
-
+          if (a.price === null && b.price === null) return 0;
           if (a.price === null) return 1;
           if (b.price === null) return -1;
 
           return state.sort === "asc"
             ? a.price - b.price
             : b.price - a.price;
-
         }
 
-        return Number(
-          a.element.dataset.originalOrder
-        ) - Number(
-          b.element.dataset.originalOrder
-        );
-
+        return Number(a.element.dataset.originalOrder) -
+          Number(b.element.dataset.originalOrder);
       });
 
-      const fragment =
-        document.createDocumentFragment();
+      const fragment = document.createDocumentFragment();
 
       gifts.forEach(gift => {
-
         fragment.appendChild(gift.element);
-
       });
 
       grid.appendChild(fragment);
-
-      /* ===== ПУСТЫЕ СОСТОЯНИЯ ===== */
 
       const inventoryEmpty = sheet.querySelector(
         ".upgrade-inventory-empty"
@@ -881,31 +638,20 @@
       );
 
       if (inventoryEmpty) {
-
-        inventoryEmpty.hidden =
-          items.length > 0;
-
+        inventoryEmpty.hidden = items.length > 0;
       }
 
       if (catalogEmpty) {
-
         catalogEmpty.hidden =
-
           visibleCount > 0 ||
-
-          (
-            Boolean(inventoryEmpty) &&
-            items.length === 0
-          );
-
+          (Boolean(inventoryEmpty) && items.length === 0);
       }
 
       syncFilters(sheet);
-
     }
 
     /* ========================================
-       ЗАКРЫТИЕ ВЫПАДАЮЩИХ МЕНЮ
+       ВЫПАДАЮЩИЕ МЕНЮ
     ======================================== */
 
     function closeMenus(sheet) {
@@ -914,53 +660,33 @@
 
       if (!state) return;
 
-      sheet.querySelectorAll(
-        "[data-upgrade-dropdown]"
-      ).forEach(menu => {
+      sheet.querySelectorAll("[data-upgrade-dropdown]")
+        .forEach(menu => {
 
-        if (menu.contains(document.activeElement)) {
+          if (menu.contains(document.activeElement)) {
+            document.activeElement.blur();
+          }
 
-          document.activeElement.blur();
+          menu.hidden = true;
+        });
 
-        }
-
-        menu.hidden = true;
-
-      });
-
-      sheet.querySelectorAll(
-        "[data-upgrade-menu]"
-      ).forEach(button => {
-
-        button.setAttribute(
-          "aria-expanded",
-          "false"
-        );
-
-      });
+      sheet.querySelectorAll("[data-upgrade-menu]")
+        .forEach(button => {
+          button.setAttribute("aria-expanded", "false");
+        });
 
       state.menu = null;
-
     }
-
-    /* ========================================
-       ПОЗИЦИОНИРОВАНИЕ МЕНЮ
-    ======================================== */
 
     function positionMenu(sheet, menu, button) {
 
-      const sheetRect =
-        sheet.getBoundingClientRect();
+      const row = sheet.querySelector(".upgrade-filter-row");
 
-      const buttonRect =
-        button.getBoundingClientRect();
+      if (!row) return;
 
-      const row = sheet.querySelector(
-        ".upgrade-filter-row"
-      );
-
-      const rowRect =
-        row.getBoundingClientRect();
+      const sheetRect = sheet.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      const rowRect = row.getBoundingClientRect();
 
       const footer = sheet.querySelector(
         ".upgrade-sheet-footer"
@@ -974,18 +700,11 @@
         getComputedStyle(sheet).paddingLeft
       ) || 14;
 
-      const top =
-        rowRect.bottom - sheetRect.top + 7;
+      const top = rowRect.bottom - sheetRect.top + 7;
 
       const maxHeight = Math.max(
-
         60,
-
-        Math.min(
-          340,
-          footerTop - rowRect.bottom - 15
-        )
-
+        Math.min(340, footerTop - rowRect.bottom - 15)
       );
 
       menu.style.setProperty(
@@ -998,31 +717,18 @@
         `${maxHeight}px`
       );
 
-      menu.style.maxHeight =
-        `${maxHeight}px`;
+      menu.style.maxHeight = `${maxHeight}px`;
 
       if (menu.dataset.upgradeDropdown === "sort") {
 
-        const menuWidth =
-          menu.getBoundingClientRect().width;
-
-        const desiredLeft =
-          buttonRect.left - sheetRect.left;
+        const menuWidth = menu.getBoundingClientRect().width;
 
         const left = Math.max(
-
           padding,
-
           Math.min(
-
-            desiredLeft,
-
-            sheetRect.width -
-            menuWidth -
-            padding
-
+            buttonRect.left - sheetRect.left,
+            sheetRect.width - menuWidth - padding
           )
-
         );
 
         menu.style.setProperty(
@@ -1031,19 +737,12 @@
         );
 
         menu.style.overflowY = "auto";
-
       }
-
     }
-
-    /* ========================================
-       ОТКРЫТИЕ МЕНЮ
-    ======================================== */
 
     function openMenu(sheet, type) {
 
       const state = sheetStates.get(sheet);
-
       const wasOpen = state.menu === type;
 
       closeMenus(sheet);
@@ -1060,8 +759,6 @@
 
       if (!menu || !button) return;
 
-      /* ===== КОЛЛЕКЦИИ ===== */
-
       if (type === "collections") {
 
         const search = sheet.querySelector(
@@ -1071,60 +768,29 @@
         if (search) search.value = "";
 
         renderCollections(sheet);
-
       }
-
-      /* ===== СТОИМОСТЬ ===== */
 
       if (type === "price") {
 
-        const min = sheet.querySelector(
-          ".upgrade-price-min"
-        );
+        const min = sheet.querySelector(".upgrade-price-min");
+        const max = sheet.querySelector(".upgrade-price-max");
+        const error = sheet.querySelector(".upgrade-price-error");
 
-        const max = sheet.querySelector(
-          ".upgrade-price-max"
-        );
-
-        const error = sheet.querySelector(
-          ".upgrade-price-error"
-        );
-
-        if (min) {
-
-          min.value = state.min ?? "";
-
-        }
-
-        if (max) {
-
-          max.value = state.max ?? "";
-
-        }
-
+        if (min) min.value = state.min ?? "";
+        if (max) max.value = state.max ?? "";
         if (error) error.hidden = true;
-
       }
 
       menu.hidden = false;
-
       state.menu = type;
 
-      button.setAttribute(
-        "aria-expanded",
-        "true"
-      );
+      button.setAttribute("aria-expanded", "true");
 
-      positionMenu(
-        sheet,
-        menu,
-        button
-      );
-
+      positionMenu(sheet, menu, button);
     }
 
     /* ========================================
-       ПРИМЕНЕНИЕ СТОИМОСТИ
+       ФИЛЬТР СТОИМОСТИ
     ======================================== */
 
     function applyPrice(sheet) {
@@ -1147,37 +813,15 @@
       const max = readPrice(maxInput?.value);
 
       const invalid =
-
         Boolean(minInput?.validity.badInput) ||
-
         Boolean(maxInput?.validity.badInput) ||
-
-        (
-          minInput?.value !== "" &&
-          min === null
-        ) ||
-
-        (
-          maxInput?.value !== "" &&
-          max === null
-        ) ||
-
-        (
-          min !== null &&
-          max !== null &&
-          min > max
-        );
+        (Boolean(minInput?.value) && min === null) ||
+        (Boolean(maxInput?.value) && max === null) ||
+        (min !== null && max !== null && min > max);
 
       if (invalid) {
-
-        if (error) {
-
-          error.hidden = false;
-
-        }
-
+        if (error) error.hidden = false;
         return;
-
       }
 
       if (error) error.hidden = true;
@@ -1186,41 +830,25 @@
       state.max = max;
 
       closeMenus(sheet);
-
       filterSheet(sheet);
-
     }
-
-    /* ========================================
-       СБРОС СТОИМОСТИ
-    ======================================== */
 
     function resetPrice(sheet) {
 
       const state = sheetStates.get(sheet);
 
-      const min = sheet.querySelector(
-        ".upgrade-price-min"
-      );
-
-      const max = sheet.querySelector(
-        ".upgrade-price-max"
-      );
-
-      const error = sheet.querySelector(
-        ".upgrade-price-error"
-      );
+      const min = sheet.querySelector(".upgrade-price-min");
+      const max = sheet.querySelector(".upgrade-price-max");
+      const error = sheet.querySelector(".upgrade-price-error");
 
       if (min) min.value = "";
       if (max) max.value = "";
-
       if (error) error.hidden = true;
 
       state.min = null;
       state.max = null;
 
       filterSheet(sheet);
-
     }
 
     /* ========================================
@@ -1231,86 +859,48 @@
 
       const state = sheetStates.get(sheet);
 
-      /* ===== ПОИСК ПОДАРКОВ ===== */
-
       on(
-
         sheet.querySelector(".upgrade-search-input"),
-
         "input",
-
         () => filterSheet(sheet)
-
       );
-
-      /* ===== ПОИСК КОЛЛЕКЦИЙ ===== */
 
       on(
-
-        sheet.querySelector(
-          ".upgrade-collection-search-input"
-        ),
-
+        sheet.querySelector(".upgrade-collection-search-input"),
         "input",
-
         () => renderCollections(sheet)
-
       );
-
-      /* ===== НАЖАТИЯ ===== */
 
       on(sheet, "click", event => {
 
         const target = event.target;
 
-        /* Открытие меню */
+        if (!(target instanceof Element)) return;
 
-        const menuButton = target.closest(
-          "[data-upgrade-menu]"
-        );
+        const menuButton = target.closest("[data-upgrade-menu]");
 
         if (menuButton) {
-
-          openMenu(
-            sheet,
-            menuButton.dataset.upgradeMenu
-          );
-
+          openMenu(sheet, menuButton.dataset.upgradeMenu);
           return;
-
         }
 
-        /* Сортировка */
-
-        const sortOption = target.closest(
-          "[data-sort-value]"
-        );
+        const sortOption = target.closest("[data-sort-value]");
 
         if (sortOption) {
 
-          const value =
-            sortOption.dataset.sortValue;
+          const value = sortOption.dataset.sortValue;
 
-          if (
-            Object.prototype.hasOwnProperty.call(
-              sortLabels,
-              value
-            )
-          ) {
-
+          if (Object.prototype.hasOwnProperty.call(
+            sortLabels,
+            value
+          )) {
             state.sort = value;
-
           }
 
           closeMenus(sheet);
-
           filterSheet(sheet);
-
           return;
-
         }
-
-        /* Выбор коллекции */
 
         const collectionOption = target.closest(
           "[data-collection-value]"
@@ -1322,52 +912,30 @@
             collectionOption.dataset.collectionValue;
 
           closeMenus(sheet);
-
           filterSheet(sheet);
-
           return;
-
         }
-
-        /* Применить стоимость */
 
         if (target.closest(".upgrade-price-apply")) {
-
           applyPrice(sheet);
-
           return;
-
         }
-
-        /* Сбросить стоимость */
 
         if (target.closest(".upgrade-price-reset")) {
-
           resetPrice(sheet);
-
           return;
-
         }
-
-        /* Закрытие при нажатии вне меню */
 
         if (
           state.menu &&
           !target.closest("[data-upgrade-dropdown]")
         ) {
-
           closeMenus(sheet);
-
         }
-
       });
 
-      /* ===== ОШИБКИ ПРИ ВВОДЕ ===== */
-
       sheet.querySelectorAll(
-
         ".upgrade-price-min, .upgrade-price-max"
-
       ).forEach(input => {
 
         on(input, "input", () => {
@@ -1377,41 +945,28 @@
           );
 
           if (error) error.hidden = true;
-
         });
 
         on(input, "keydown", event => {
 
           if (event.key === "Enter") {
-
             event.preventDefault();
-
             applyPrice(sheet);
-
           }
-
         });
-
       });
-
-      /* ===== ESC ===== */
 
       on(sheet, "cancel", event => {
 
         if (state.menu) {
-
           event.preventDefault();
-
           closeMenus(sheet);
-
         }
-
       });
-
     });
 
     /* ========================================
-       ОТКРЫТИЕ ОСНОВНОГО ОКНА
+       ОТКРЫТИЕ И ЗАКРЫТИЕ ОКОН
     ======================================== */
 
     function openSheet(type) {
@@ -1423,40 +978,19 @@
       if (!sheet || sheet.open) return;
 
       if (activeSheet?.open) {
-
         closeSheet(activeSheet);
-
       }
 
       closeMenus(sheet);
-
-      if (type === "gifts") {
-
-        pendingGift = selectedGift;
-
-        updateSelection();
-
-      }
-
       filterSheet(sheet);
 
       activeSheet = sheet;
 
       sheet.showModal();
 
-      sheet.querySelector(
-        ".upgrade-sheet-close"
-      )?.focus({
-
-        preventScroll: true
-
-      });
-
+      sheet.querySelector(".upgrade-sheet-close")
+        ?.focus({ preventScroll: true });
     }
-
-    /* ========================================
-       ЗАКРЫТИЕ ОСНОВНОГО ОКНА
-    ======================================== */
 
     function closeSheet(sheet = activeSheet) {
 
@@ -1465,362 +999,84 @@
       closeMenus(sheet);
 
       if (sheet.contains(document.activeElement)) {
-
         document.activeElement.blur();
-
       }
 
       sheet.close();
 
       if (activeSheet === sheet) {
-
         activeSheet = null;
-
       }
 
       requestAnimationFrame(fitUpgrade);
-
     }
 
-    /* ========================================
-       ОСНОВНЫЕ КАРТОЧКИ
-    ======================================== */
+    page.querySelectorAll("[data-upgrade-select]")
+      .forEach(card => {
 
-    page.querySelectorAll(
-      "[data-upgrade-select]"
-    ).forEach(card => {
-
-      on(card, "click", () => {
-
-        openSheet(
-          card.dataset.upgradeSelect
-        );
-
+        on(card, "click", () => {
+          openSheet(card.dataset.upgradeSelect);
+        });
       });
-
-    });
-
-    /* ========================================
-       УПРАВЛЕНИЕ ОКНАМИ
-    ======================================== */
 
     sheets.forEach(sheet => {
 
-      sheet.querySelectorAll(
-        "[data-upgrade-close]"
-      ).forEach(button => {
+      sheet.querySelectorAll("[data-upgrade-close]")
+        .forEach(button => {
 
-        on(button, "click", () => {
-
-          closeSheet(sheet);
-
+          on(button, "click", () => {
+            closeSheet(sheet);
+          });
         });
-
-      });
-
-      /* ===== НАЖАТИЕ ПО ФОНУ ===== */
 
       on(sheet, "click", event => {
 
         if (event.target !== sheet) return;
 
-        const rect =
-          sheet.getBoundingClientRect();
+        const rect = sheet.getBoundingClientRect();
 
         const outside =
-
           event.clientX < rect.left ||
-
           event.clientX > rect.right ||
-
           event.clientY < rect.top ||
-
           event.clientY > rect.bottom;
 
         if (outside) {
-
           closeSheet(sheet);
-
         }
-
       });
-
-      /* ===== ЗАКРЫТИЕ ===== */
 
       on(sheet, "close", () => {
 
         closeMenus(sheet);
 
         if (activeSheet === sheet) {
-
           activeSheet = null;
-
         }
 
         requestAnimationFrame(fitUpgrade);
-
       });
-
     });
 
     /* ========================================
-       ВЫБОР ПОДАРКА
+       DARK MODE
     ======================================== */
-
-    function updateSelection() {
-
-      if (!giftsSheet) return;
-
-      getItems(giftsSheet).forEach(item => {
-
-        const active =
-          pendingGift?.element === item;
-
-        item.classList.toggle(
-          "is-selected",
-          active
-        );
-
-        item.setAttribute(
-          "aria-pressed",
-          String(active)
-        );
-
-      });
-
-      if (selectedName) {
-
-        selectedName.textContent =
-          pendingGift?.name || "Не выбран";
-
-      }
-
-      if (confirmButton) {
-
-        confirmButton.disabled = !pendingGift;
-
-      }
-
-    }
-
-    on(giftsSheet, "click", event => {
-
-      const item = event.target.closest(
-        ".upgrade-item"
-      );
-
-      if (!item || !giftsSheet.contains(item)) return;
-
-      pendingGift = getGiftData(item);
-
-      updateSelection();
-
-    });
-
-    /* ========================================
-       ОТОБРАЖЕНИЕ ВЫБРАННОГО ПОДАРКА
-    ======================================== */
-
-    function renderSelectedGift(target, gift) {
-
-      if (!target || !gift) return;
-
-      const imageContainer = target.querySelector(
-        ".upgrade-add"
-      );
-
-      const description = target.querySelector(
-        ".upgrade-card-description"
-      );
-
-      if (!imageContainer || !description) return;
-
-      /* ===== ИЗОБРАЖЕНИЕ ===== */
-
-      const image = document.createElement("img");
-
-      image.src = gift.image;
-      image.alt = gift.name;
-      image.draggable = false;
-
-      imageContainer.replaceChildren(image);
-
-      /* ===== НАЗВАНИЕ ===== */
-
-      const name = createElement(
-        "span",
-        "upgrade-gift-name"
-      );
-
-      const collection = createElement(
-        "small",
-        "",
-        gift.collection
-      );
-
-      const model = createElement(
-        "span",
-        "",
-        gift.name
-      );
-
-      if (gift.collection) {
-
-        name.appendChild(collection);
-
-      }
-
-      name.appendChild(model);
-
-      /* ===== ЦЕНА ===== */
-
-      const price = createElement(
-        "span",
-        "upgrade-gift-price"
-      );
-
-      const priceValue = createElement(
-        "span",
-        "",
-        formatPrice(gift.price)
-      );
-
-      price.append(
-        priceValue,
-        createStar()
-      );
-
-      description.replaceChildren(
-        name,
-        price
-      );
-
-      /* ===== РЕДКОСТЬ ===== */
-
-      target.dataset.rarity =
-        gift.rarity;
-
-      target.style.setProperty(
-
-        "--rarity-color",
-
-        gift.rarityColor
-
-      );
-
-      target.classList.add("is-selected");
-
-    }
-
-    /* ========================================
-       ПОДТВЕРЖДЕНИЕ ВЫБОРА
-    ======================================== */
-
-    on(confirmButton, "click", () => {
-
-      if (!pendingGift) return;
-
-      selectedGift = pendingGift;
-
-      const target = page.querySelector(
-        '[data-upgrade-select="gifts"]'
-      );
-
-      renderSelectedGift(
-        target,
-        selectedGift
-      );
-
-      if (status) {
-
-        status.hidden = true;
-
-      }
-
-      closeSheet(giftsSheet);
-
-    });
-
-    /* ========================================
-       ПРЕДВАРИТЕЛЬНАЯ СУММА
-    ======================================== */
-
-    on(balanceInput, "change", () => {
-
-      if (balanceInput.value === "") return;
-
-      const value = Number(
-        balanceInput.value
-      );
-
-      balanceInput.value =
-
-        Number.isFinite(value) && value >= 0
-
-          ? String(Math.floor(value))
-
-          : "0";
-
-    });
-
-    /* ========================================
-       ПЕРЕКЛЮЧАТЕЛИ
-    ======================================== */
-
-    const multipliers = page.querySelectorAll(
-      ".upgrade-multiplier"
-    );
-
-    multipliers.forEach(button => {
-
-      on(button, "click", () => {
-
-        multipliers.forEach(item => {
-
-          const active = item === button;
-
-          item.classList.toggle(
-            "is-active",
-            active
-          );
-
-          item.setAttribute(
-            "aria-pressed",
-            String(active)
-          );
-
-        });
-
-        page.dataset.multiplier =
-          button.dataset.multiplier;
-
-      });
-
-    });
-
-    /* ===== DARK MODE ===== */
-
-    const darkMode = page.querySelector(
-      ".upgrade-dark-mode"
-    );
 
     on(darkMode, "click", () => {
 
-      const active = darkMode.classList.toggle(
-        "is-active"
-      );
+      const active = darkMode.classList.toggle("is-active");
 
       darkMode.setAttribute(
         "aria-pressed",
         String(active)
       );
 
-      page.dataset.darkMode =
-        String(active);
-
+      page.dataset.darkMode = String(active);
     });
 
-    /* ===== ПОЛЗУНОК ===== */
+    /* ========================================
+       ОФОРМЛЕНИЕ ПОЛЗУНКА
+    ======================================== */
 
     function updateRange() {
 
@@ -1831,59 +1087,31 @@
       const value = Number(range.value);
 
       const progress = max > min
-
         ? (value - min) / (max - min) * 100
-
         : 0;
 
       range.style.setProperty(
-
         "--range-progress",
-
         `${progress}%`
-
       );
 
-      page.dataset.range =
-        String(value);
-
+      page.dataset.range = String(value);
     }
 
     on(range, "input", updateRange);
 
     /* ========================================
-       ОСНОВНАЯ КНОПКА
-    ======================================== */
-
-    on(submit, "click", () => {
-
-      if (!selectedGift) {
-
-        openSheet("gifts");
-
-        return;
-
-      }
-
-      openSheet("inventory");
-
-    });
-
-    /* ========================================
-       АДАПТАЦИЯ ВЫСОТЫ
+       АДАПТАЦИЯ КОЛЕСА
     ======================================== */
 
     function fitUpgrade() {
 
-      if (!page.isConnected) return;
-
+      if (!page.isConnected || signal.aborted) return;
       if (!page.getClientRects().length) return;
 
       if (activeSheet?.open) {
 
-        const state = sheetStates.get(
-          activeSheet
-        );
+        const state = sheetStates.get(activeSheet);
 
         if (state?.menu) {
 
@@ -1896,46 +1124,27 @@
           );
 
           if (menu && button) {
-
-            positionMenu(
-              activeSheet,
-              menu,
-              button
-            );
-
+            positionMenu(activeSheet, menu, button);
           }
-
         }
 
         return;
-
       }
 
-      const nav = document.querySelector(
-        ".bottom-nav"
-      );
-
-      const wheel = page.querySelector(
-        ".upgrade-wheel"
-      );
+      const nav = document.querySelector(".bottom-nav");
+      const wheel = page.querySelector(".upgrade-wheel");
 
       if (!wheel) return;
 
-      const pageRect =
-        page.getBoundingClientRect();
+      const pageRect = page.getBoundingClientRect();
 
       const bottom = nav
-
         ? nav.getBoundingClientRect().top
-
         : window.innerHeight - 90;
 
       const available = Math.max(
-
         0,
-
         bottom - pageRect.top - 10
-
       );
 
       const wheelHeight =
@@ -1945,42 +1154,26 @@
         pageRect.height - wheelHeight;
 
       const size = Math.max(
-
         90,
-
-        Math.min(
-
-          190,
-
-          available - otherHeight
-
-        )
-
+        Math.min(190, available - otherHeight)
       );
 
-      const value =
-        `${Math.floor(size)}px`;
+      const value = `${Math.floor(size)}px`;
 
       if (
         page.style.getPropertyValue(
           "--upgrade-wheel-size"
         ) !== value
       ) {
-
         page.style.setProperty(
-
           "--upgrade-wheel-size",
-
           value
-
         );
-
       }
-
     }
 
     /* ========================================
-       ОБНОВЛЕНИЕ КАТАЛОГА
+       ОБНОВЛЕНИЕ ИНВЕНТАРЯ
     ======================================== */
 
     function refreshCatalog() {
@@ -1988,88 +1181,23 @@
       sheets.forEach(sheet => {
 
         const state = sheetStates.get(sheet);
-
         const collections = getCollections(sheet);
 
         if (
-
           state.collection &&
-
           !collections.some(
-            collection =>
-              collection.name === state.collection
+            collection => collection.name === state.collection
           )
-
         ) {
-
           state.collection = "";
-
         }
 
         filterSheet(sheet);
 
         if (state.menu === "collections") {
-
           renderCollections(sheet);
-
         }
-
       });
-
-      if (
-        selectedGift &&
-        !selectedGift.element.isConnected
-      ) {
-
-        selectedGift = null;
-        pendingGift = null;
-
-        const target = page.querySelector(
-          '[data-upgrade-select="gifts"]'
-        );
-
-        if (target) {
-
-          target.classList.remove("is-selected");
-
-          delete target.dataset.rarity;
-
-          target.style.removeProperty(
-            "--rarity-color"
-          );
-
-          const add = target.querySelector(
-            ".upgrade-add"
-          );
-
-          const description = target.querySelector(
-            ".upgrade-card-description"
-          );
-
-          if (add) add.textContent = "+";
-
-          if (description) {
-
-            description.textContent =
-              "Выберите подарок";
-
-          }
-
-        }
-
-      }
-
-      if (
-        pendingGift &&
-        !pendingGift.element.isConnected
-      ) {
-
-        pendingGift = selectedGift;
-
-      }
-
-      updateSelection();
-
     }
 
     on(
@@ -2083,22 +1211,12 @@
     ======================================== */
 
     on(window, "resize", fitUpgrade);
-
-    on(
-      window.visualViewport,
-      "resize",
-      fitUpgrade
-    );
-
-    let layoutObserver = null;
+    on(window.visualViewport, "resize", fitUpgrade);
 
     if ("ResizeObserver" in window) {
 
-      layoutObserver =
-        new ResizeObserver(fitUpgrade);
-
+      layoutObserver = new ResizeObserver(fitUpgrade);
       layoutObserver.observe(page);
-
     }
 
     /* ========================================
@@ -2108,15 +1226,11 @@
     currentCleanup = () => {
 
       controller.abort();
-
       layoutObserver?.disconnect();
 
       if (activeSheet?.open) {
-
         activeSheet.close();
-
       }
-
     };
 
     /* ========================================
@@ -2124,29 +1238,20 @@
     ======================================== */
 
     sheets.forEach(sheet => {
-
       filterSheet(sheet);
-
       closeMenus(sheet);
-
     });
 
     updateRange();
-
-    updateSelection();
 
     requestAnimationFrame(fitUpgrade);
 
     document.fonts?.ready.then(() => {
 
       if (!signal.aborted) {
-
         fitUpgrade();
-
       }
-
     });
-
   }
 
   /* ========================================
@@ -2154,13 +1259,11 @@
   ======================================== */
 
   window.initUpgrade = function () {
-
     initUpgrade(document);
-
   };
 
   /* ========================================
-     ДИНАМИЧЕСКАЯ ЗАГРУЗКА СТРАНИЦЫ
+     ДИНАМИЧЕСКАЯ ЗАГРУЗКА
   ======================================== */
 
   function startUpgrade() {
@@ -2168,19 +1271,13 @@
     window.initUpgrade();
 
     const observer = new MutationObserver(() => {
-
       window.initUpgrade();
-
     });
 
     observer.observe(document.body, {
-
       childList: true,
-
       subtree: true
-
     });
-
   }
 
   /* ========================================
@@ -2190,19 +1287,14 @@
   if (document.readyState === "loading") {
 
     document.addEventListener(
-
       "DOMContentLoaded",
-
       startUpgrade,
-
       { once: true }
-
     );
 
   } else {
 
     startUpgrade();
-
   }
 
 })();
