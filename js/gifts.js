@@ -396,12 +396,45 @@
 
 })();
 
-window.ShadropGifts.load()
-    .then(() => {
+document.addEventListener("DOMContentLoaded", async () => {
+
+    const status = document.createElement("div");
+
+    status.style.cssText = `
+        position: fixed;
+        top: 100px;
+        left: 10px;
+        right: 10px;
+        z-index: 99999;
+        padding: 15px;
+        background: #161922;
+        color: #FFCD00;
+        border: 1px solid #FFCD00;
+        border-radius: 12px;
+        font-size: 13px;
+        text-align: center;
+    `;
+
+    status.textContent = "Загрузка подарков...";
+
+    document.body.append(status);
+
+    try {
+
+        await window.ShadropGifts.load();
+
         const stats = window.ShadropGifts.getStats();
 
-        alert("Загружено подарков: " + stats.total);
-    })
-    .catch(error => {
-        alert("Ошибка каталога: " + error.message);
-    });
+        status.textContent =
+            "Успешно загружено: " + stats.total;
+
+    } catch (error) {
+
+        status.textContent =
+            "Ошибка: " + error.message;
+
+        status.style.color = "#FF4141";
+
+    }
+
+});
