@@ -433,8 +433,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const stats = window.ShadropGifts.getStats();
 
-        status.textContent =
-            "Успешно загружено: " + stats.total;
+status.textContent =
+    "Загружено: " + stats.total +
+    " | Адрес: " + window.location.origin;
 
     } catch (error) {
 
