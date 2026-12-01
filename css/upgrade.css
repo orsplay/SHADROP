@@ -2109,3 +2109,293 @@
   }
 
 }
+
+/* ========================================
+   SHADROP — FIX 1.0.25
+======================================== */
+
+/* ===== СОРТИРОВКА ===== */
+
+.upgrade-page .upgrade-sort-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.upgrade-page .upgrade-sort-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 42px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #B8BAC2;
+
+  text-align: left;
+}
+
+.upgrade-sort-option svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.upgrade-sort-option > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.upgrade-page .upgrade-sort-option.is-active {
+  background: #292D37;
+  color: #FFFFFF;
+}
+
+.upgrade-option-check {
+  display: none;
+
+  color: #FFCD00;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.upgrade-sort-option.is-active .upgrade-option-check {
+  display: block;
+}
+
+/* ===== ОКНО КОЛЛЕКЦИЙ ===== */
+
+.upgrade-page .upgrade-collection-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===== ПОИСК КОЛЛЕКЦИИ ===== */
+
+.upgrade-page .upgrade-collection-search {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 8px;
+  padding: 0 11px;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.upgrade-collection-search svg {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  color: #858995;
+}
+
+.upgrade-page .upgrade-collection-search input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 0;
+
+  background: transparent;
+  color: #FFFFFF;
+
+  font: 500 16px var(--body);
+}
+
+.upgrade-collection-search input::placeholder {
+  color: #858995;
+  font-size: 13px;
+}
+
+/* ===== СПИСОК КОЛЛЕКЦИЙ ===== */
+
+.upgrade-collection-list {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+  min-height: 0;
+
+  gap: 3px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #454955 transparent;
+}
+
+/* ===== КАРТОЧКА КОЛЛЕКЦИИ ===== */
+
+.upgrade-page .upgrade-collection-option {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: 10px;
+
+  width: 100%;
+
+  background: transparent;
+  color: #FFFFFF;
+
+  text-align: left;
+}
+
+.upgrade-page .upgrade-collection-option.is-active {
+  background: #292D37;
+}
+
+/* ===== ИЗОБРАЖЕНИЕ ===== */
+
+.upgrade-collection-icon {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 40px;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 10px;
+
+  background: #161922;
+  color: #9299A8;
+
+  overflow: hidden;
+}
+
+.upgrade-collection-icon img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 3px;
+
+  object-fit: contain;
+}
+
+.upgrade-collection-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== ИНФОРМАЦИЯ ===== */
+
+.upgrade-collection-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  flex: 1;
+  min-width: 0;
+
+  gap: 4px;
+}
+
+.upgrade-collection-name {
+  color: #FFFFFF;
+
+  font: 600 13px var(--button);
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upgrade-collection-meta {
+  display: flex;
+  align-items: center;
+
+  gap: 4px;
+
+  color: #9299A8;
+
+  font: 500 11px var(--body);
+}
+
+.upgrade-collection-meta img {
+  width: 12px;
+  height: 12px;
+
+  object-fit: contain;
+}
+
+/* ===== ГАЛОЧКА ===== */
+
+.upgrade-collection-check {
+  display: none;
+
+  flex-shrink: 0;
+
+  color: #FFCD00;
+
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.upgrade-collection-option.is-active
+.upgrade-collection-check {
+  display: block;
+}
+
+/* ===== ПУСТОЙ СПИСОК ===== */
+
+.upgrade-collection-empty {
+  padding: 18px 8px;
+
+  color: #858995;
+
+  font: 500 12px var(--body);
+
+  text-align: center;
+}
+
+/* ===== СКРЫТЫЕ ЭЛЕМЕНТЫ ===== */
+
+.upgrade-page [hidden] {
+  display: none !important;
+}
+
+/* ===== АНИМАЦИЯ ===== */
+
+@keyframes upgrade-dropdown-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== АДАПТАЦИЯ ===== */
+
+@media (max-width: 360px) {
+  .upgrade-collection-name {
+    font-size: 12px;
+  }
+
+  .upgrade-collection-meta {
+    font-size: 10px;
+  }
+
+  .upgrade-collection-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+}
