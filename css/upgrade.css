@@ -2399,3 +2399,161 @@
     height: 36px;
   }
 }
+
+/* ========================================
+   SHADROP — UPGRADE 1.0.26
+   ПРОПОРЦИИ И ТИПОГРАФИКА
+======================================== */
+
+/* ===== ОКНО НА ПК ===== */
+
+@media (min-width: 768px) {
+
+  .upgrade-page .upgrade-sheet {
+    width: min(380px, calc(100% - 24px));
+
+    height: min(580px, 76dvh);
+    max-height: calc(100dvh - 48px);
+
+    bottom: 24px;
+
+    padding: 10px 12px 12px;
+
+    border-radius: 22px;
+  }
+
+  .upgrade-page .upgrade-sheet[open] {
+    gap: 9px;
+  }
+
+  .upgrade-page .upgrade-item-image {
+    height: 82px;
+  }
+
+  .upgrade-page .upgrade-items {
+    gap: 7px;
+  }
+
+  .upgrade-page .upgrade-item {
+    padding: 9px 6px;
+  }
+
+}
+
+/* ========================================
+   ПРЕДВАРИТЕЛЬНАЯ СУММА
+======================================== */
+
+.upgrade-page .upgrade-balance-field {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  min-height: 46px;
+
+  padding: 6px 8px 6px 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #1B1F28;
+}
+
+/* ===== НАЗВАНИЕ ===== */
+
+.upgrade-page .upgrade-balance-field > span {
+  flex: 1;
+  min-width: 0;
+
+  color: #B8BAC2;
+
+  font-family: "Onest", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ===== ЗВЕЗДА ===== */
+
+.upgrade-page .upgrade-balance-field > img {
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+
+  filter: none;
+}
+
+/* ===== ЧИСЛОВОЕ ПОЛЕ ===== */
+
+.upgrade-page .upgrade-balance-field > input {
+  width: 80px;
+  height: 34px;
+
+  padding: 0 10px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: #252934;
+  color: #FFFFFF;
+
+  font-family: "Onest", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+
+  text-align: right;
+}
+
+/* ========================================
+   ЧИСЛА — ONEST
+======================================== */
+
+.upgrade-page .upgrade-item-price,
+.upgrade-page .upgrade-item-price b,
+.upgrade-page .upgrade-gift-price,
+.upgrade-page .upgrade-gift-price > span,
+.upgrade-page .upgrade-price-input input,
+.upgrade-page .upgrade-balance-input {
+  font-family: "Onest", sans-serif;
+
+  font-variant-numeric: tabular-nums;
+
+  font-weight: 600;
+}
+
+/* ===== СТОИМОСТЬ В КАТАЛОГЕ ===== */
+
+.upgrade-page .upgrade-item-price {
+  font-size: 13px;
+  gap: 4px;
+}
+
+.upgrade-page .upgrade-item-price img {
+  width: 13px;
+  height: 13px;
+}
+
+/* ===== СТОИМОСТЬ В ОСНОВНЫХ КАРТОЧКАХ ===== */
+
+.upgrade-page .upgrade-gift-price {
+  font-size: 15px;
+}
+
+/* ===== МАЛЕНЬКИЕ ЭКРАНЫ ===== */
+
+@media (max-width: 360px) {
+
+  .upgrade-page .upgrade-balance-field > span {
+    font-size: 11px;
+  }
+
+  .upgrade-page .upgrade-balance-field > input {
+    width: 65px;
+  }
+
+}
