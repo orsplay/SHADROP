@@ -2,7 +2,10 @@
 (function () {
     "use strict";
 
-    const CATALOG_URL = "/catalog_export/gifts.json";
+const CATALOG_URL = new URL(
+    "catalog_export/gifts.json",
+    document.baseURI
+).href;
 
     const RARITIES = Object.freeze({
         common: {
