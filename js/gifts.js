@@ -116,9 +116,12 @@ const CATALOG_URL = new URL(
             rarity_name:
                 RARITIES[rarity].name,
 
-            image: gift.image
-                ? "/" + gift.image.replace(/^\/+/, "")
-                : null,
+image: gift.image
+    ? new URL(
+        gift.image.replace(/^\/+/, ""),
+        document.baseURI
+    ).href
+    : null,
 
             image_fallback:
                 Boolean(gift.image_fallback)
