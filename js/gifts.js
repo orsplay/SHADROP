@@ -140,12 +140,14 @@ const CATALOG_URL = new URL(
                 { cache: "no-cache" }
             );
 
-            if (!response.ok) {
-                throw new Error(
-                    "Ошибка загрузки каталога: " +
-                    response.status
-                );
-            }
+if (!response.ok) {
+    const url = new URL(response.url || CATALOG_URL);
+
+    throw new Error(
+        "HTTP " + response.status +
+        " | " + url.origin + url.pathname
+    );
+}
 
             const data = await response.json();
 
