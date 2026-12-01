@@ -1,0 +1,1064 @@
+{
+    "collection": "Jingle Bells",
+    "gift_id": 6001473264306619020,
+    "models_count": 151,
+    "models": [
+        {
+            "name": "Radar",
+            "rarity_permille": 3,
+            "document_id": 5231049388029140573,
+            "image": "catalog_export/Jingle_Bells/models/Radar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Prize",
+            "rarity_permille": 2,
+            "document_id": 5231187007371241664,
+            "image": "catalog_export/Jingle_Bells/models/Star_Prize.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yule Bells",
+            "rarity_permille": 2,
+            "document_id": 5237720640470935212,
+            "image": "catalog_export/Jingle_Bells/models/Yule_Bells.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ribbit",
+            "rarity_permille": 2,
+            "document_id": 5233472788966169997,
+            "image": "catalog_export/Jingle_Bells/models/Ribbit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glass Bloom",
+            "rarity_permille": 2,
+            "document_id": 5237716083510634458,
+            "image": "catalog_export/Jingle_Bells/models/Glass_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Launchpad",
+            "rarity_permille": 2,
+            "document_id": 5237948707529317055,
+            "image": "catalog_export/Jingle_Bells/models/Launchpad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fractal",
+            "rarity_permille": 3,
+            "document_id": 5238098769391672525,
+            "image": "catalog_export/Jingle_Bells/models/Fractal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Roots",
+            "rarity_permille": 4,
+            "document_id": 5228969356842528087,
+            "image": "catalog_export/Jingle_Bells/models/Deep_Roots.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Topsoil",
+            "rarity_permille": 3,
+            "document_id": 5231372339505029622,
+            "image": "catalog_export/Jingle_Bells/models/Topsoil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire and Ice",
+            "rarity_permille": 4,
+            "document_id": 5237889892247167836,
+            "image": "catalog_export/Jingle_Bells/models/Fire_and_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Confection",
+            "rarity_permille": 3,
+            "document_id": 5240484125508395074,
+            "image": "catalog_export/Jingle_Bells/models/Confection.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "LED Disco",
+            "rarity_permille": 3,
+            "document_id": 5233259122933126470,
+            "image": "catalog_export/Jingle_Bells/models/LED_Disco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 3,
+            "document_id": 5238005109039851508,
+            "image": "catalog_export/Jingle_Bells/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Puppet",
+            "rarity_permille": 3,
+            "document_id": 5231351676417367578,
+            "image": "catalog_export/Jingle_Bells/models/Puppet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "New Blooms",
+            "rarity_permille": 3,
+            "document_id": 5237891013233633885,
+            "image": "catalog_export/Jingle_Bells/models/New_Blooms.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glitch",
+            "rarity_permille": 4,
+            "document_id": 5228705297958200665,
+            "image": "catalog_export/Jingle_Bells/models/Glitch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spinner",
+            "rarity_permille": 3,
+            "document_id": 5238131544287111269,
+            "image": "catalog_export/Jingle_Bells/models/Spinner.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Conductive",
+            "rarity_permille": 5,
+            "document_id": 5231158243975261093,
+            "image": "catalog_export/Jingle_Bells/models/Conductive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fish Bowl",
+            "rarity_permille": 5,
+            "document_id": 5231130743299661924,
+            "image": "catalog_export/Jingle_Bells/models/Fish_Bowl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jam Jar",
+            "rarity_permille": 4,
+            "document_id": 5231094034214184461,
+            "image": "catalog_export/Jingle_Bells/models/Jam_Jar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melting",
+            "rarity_permille": 4,
+            "document_id": 5240198127931121678,
+            "image": "catalog_export/Jingle_Bells/models/Melting.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Secret",
+            "rarity_permille": 4,
+            "document_id": 5229037977535015338,
+            "image": "catalog_export/Jingle_Bells/models/Dark_Secret.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Chime",
+            "rarity_permille": 5,
+            "document_id": 5231075372581283393,
+            "image": "catalog_export/Jingle_Bells/models/Ice_Chime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Buffering",
+            "rarity_permille": 4,
+            "document_id": 5237721675558050486,
+            "image": "catalog_export/Jingle_Bells/models/Buffering.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lipstick",
+            "rarity_permille": 5,
+            "document_id": 5238034439371514970,
+            "image": "catalog_export/Jingle_Bells/models/Lipstick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Galaxy",
+            "rarity_permille": 6,
+            "document_id": 5228941881936732761,
+            "image": "catalog_export/Jingle_Bells/models/Galaxy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Light",
+            "rarity_permille": 5,
+            "document_id": 5228873823884960654,
+            "image": "catalog_export/Jingle_Bells/models/Neon_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Pop",
+            "rarity_permille": 5,
+            "document_id": 5228819836146052653,
+            "image": "catalog_export/Jingle_Bells/models/Bubble_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Motion Blur",
+            "rarity_permille": 4,
+            "document_id": 5231368147616949948,
+            "image": "catalog_export/Jingle_Bells/models/Motion_Blur.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumblebell",
+            "rarity_permille": 6,
+            "document_id": 5238088624678923673,
+            "image": "catalog_export/Jingle_Bells/models/Bumblebell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Sparkle",
+            "rarity_permille": 7,
+            "document_id": 5231349000652742406,
+            "image": "catalog_export/Jingle_Bells/models/Red_Sparkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gingerbread",
+            "rarity_permille": 6,
+            "document_id": 5231398744963964511,
+            "image": "catalog_export/Jingle_Bells/models/Gingerbread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Shift",
+            "rarity_permille": 6,
+            "document_id": 5228975335437003709,
+            "image": "catalog_export/Jingle_Bells/models/Color_Shift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bellrog",
+            "rarity_permille": 6,
+            "document_id": 5240264253247612500,
+            "image": "catalog_export/Jingle_Bells/models/Bellrog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Glass",
+            "rarity_permille": 6,
+            "document_id": 5231278047793014081,
+            "image": "catalog_export/Jingle_Bells/models/Liquid_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jeweler",
+            "rarity_permille": 8,
+            "document_id": 5237715091373188050,
+            "image": "catalog_export/Jingle_Bells/models/Jeweler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchid Ring",
+            "rarity_permille": 8,
+            "document_id": 5237911311249073065,
+            "image": "catalog_export/Jingle_Bells/models/Orchid_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polynesia",
+            "rarity_permille": 8,
+            "document_id": 5237792379309678671,
+            "image": "catalog_export/Jingle_Bells/models/Polynesia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tulip Time",
+            "rarity_permille": 9,
+            "document_id": 5237857662812579803,
+            "image": "catalog_export/Jingle_Bells/models/Tulip_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Waffle Cone",
+            "rarity_permille": 7,
+            "document_id": 5231022866606089105,
+            "image": "catalog_export/Jingle_Bells/models/Waffle_Cone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brick Wall",
+            "rarity_permille": 8,
+            "document_id": 5231365763910097935,
+            "image": "catalog_export/Jingle_Bells/models/Brick_Wall.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Test Image",
+            "rarity_permille": 8,
+            "document_id": 5231041519649054580,
+            "image": "catalog_export/Jingle_Bells/models/Test_Image.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bell Hive",
+            "rarity_permille": 7,
+            "document_id": 5231248816245596426,
+            "image": "catalog_export/Jingle_Bells/models/Bell_Hive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Bells",
+            "rarity_permille": 7,
+            "document_id": 5231034750780597540,
+            "image": "catalog_export/Jingle_Bells/models/Silver_Bells.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Bell",
+            "rarity_permille": 8,
+            "document_id": 5231115088143869056,
+            "image": "catalog_export/Jingle_Bells/models/Berry_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Hat",
+            "rarity_permille": 8,
+            "document_id": 5231093660552029248,
+            "image": "catalog_export/Jingle_Bells/models/Santa_Hat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solid Gold",
+            "rarity_permille": 10,
+            "document_id": 5228898631616064852,
+            "image": "catalog_export/Jingle_Bells/models/Solid_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harlequin",
+            "rarity_permille": 9,
+            "document_id": 5228871212544844461,
+            "image": "catalog_export/Jingle_Bells/models/Harlequin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Horns",
+            "rarity_permille": 8,
+            "document_id": 5237810701640163854,
+            "image": "catalog_export/Jingle_Bells/models/Purple_Horns.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic Cane",
+            "rarity_permille": 10,
+            "document_id": 5237942638740528673,
+            "image": "catalog_export/Jingle_Bells/models/Classic_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elsa Bell",
+            "rarity_permille": 11,
+            "document_id": 5238138214371322415,
+            "image": "catalog_export/Jingle_Bells/models/Elsa_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypno Swirl",
+            "rarity_permille": 10,
+            "document_id": 5229191011514740327,
+            "image": "catalog_export/Jingle_Bells/models/Hypno_Swirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peppermint",
+            "rarity_permille": 10,
+            "document_id": 5237705487826312580,
+            "image": "catalog_export/Jingle_Bells/models/Peppermint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magnet",
+            "rarity_permille": 11,
+            "document_id": 5237886142740716215,
+            "image": "catalog_export/Jingle_Bells/models/Magnet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry",
+            "rarity_permille": 11,
+            "document_id": 5237885562920131788,
+            "image": "catalog_export/Jingle_Bells/models/Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scarlet Leaf",
+            "rarity_permille": 11,
+            "document_id": 5238110099515399780,
+            "image": "catalog_export/Jingle_Bells/models/Scarlet_Leaf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lothlorien",
+            "rarity_permille": 11,
+            "document_id": 5237741239134084002,
+            "image": "catalog_export/Jingle_Bells/models/Lothlorien.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Ribbon",
+            "rarity_permille": 11,
+            "document_id": 5237817255760257107,
+            "image": "catalog_export/Jingle_Bells/models/Blue_Ribbon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Cane",
+            "rarity_permille": 12,
+            "document_id": 5237860630634981806,
+            "image": "catalog_export/Jingle_Bells/models/Golden_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Petals",
+            "rarity_permille": 11,
+            "document_id": 5237810516956571523,
+            "image": "catalog_export/Jingle_Bells/models/Red_Petals.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inner Glow",
+            "rarity_permille": 12,
+            "document_id": 5237789304113092271,
+            "image": "catalog_export/Jingle_Bells/models/Inner_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dusty Rose",
+            "rarity_permille": 13,
+            "document_id": 5237992786778679797,
+            "image": "catalog_export/Jingle_Bells/models/Dusty_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uranium",
+            "rarity_permille": 12,
+            "document_id": 5237928731636425619,
+            "image": "catalog_export/Jingle_Bells/models/Uranium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Pink",
+            "rarity_permille": 12,
+            "document_id": 5237766850024070329,
+            "image": "catalog_export/Jingle_Bells/models/Copper_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Glass",
+            "rarity_permille": 12,
+            "document_id": 5238102914035111848,
+            "image": "catalog_export/Jingle_Bells/models/Purple_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Gold",
+            "rarity_permille": 13,
+            "document_id": 5235908817107052789,
+            "image": "catalog_export/Jingle_Bells/models/Rose_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teal Rust",
+            "rarity_permille": 12,
+            "document_id": 5237807463234822741,
+            "image": "catalog_export/Jingle_Bells/models/Teal_Rust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Pearl",
+            "rarity_permille": 13,
+            "document_id": 5237732339961860164,
+            "image": "catalog_export/Jingle_Bells/models/Pink_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Crystal",
+            "rarity_permille": 13,
+            "document_id": 5237723019882813623,
+            "image": "catalog_export/Jingle_Bells/models/Pink_Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lilac Chime",
+            "rarity_permille": 13,
+            "document_id": 5237805247031697422,
+            "image": "catalog_export/Jingle_Bells/models/Lilac_Chime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Jingle",
+            "rarity_permille": 12,
+            "document_id": 5235602345420681319,
+            "image": "catalog_export/Jingle_Bells/models/Jade_Jingle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pale Moss",
+            "rarity_permille": 12,
+            "document_id": 5237731541097930263,
+            "image": "catalog_export/Jingle_Bells/models/Pale_Moss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightshade",
+            "rarity_permille": 13,
+            "document_id": 5237834568773427872,
+            "image": "catalog_export/Jingle_Bells/models/Nightshade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saltwater",
+            "rarity_permille": 12,
+            "document_id": 5238162025670006874,
+            "image": "catalog_export/Jingle_Bells/models/Saltwater.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Ring",
+            "rarity_permille": 12,
+            "document_id": 5237986825364070831,
+            "image": "catalog_export/Jingle_Bells/models/Purple_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbie",
+            "rarity_permille": 14,
+            "document_id": 5238047740885230029,
+            "image": "catalog_export/Jingle_Bells/models/Barbie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson Steel",
+            "rarity_permille": 13,
+            "document_id": 5235954665882937901,
+            "image": "catalog_export/Jingle_Bells/models/Crimson_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Chrome",
+            "rarity_permille": 12,
+            "document_id": 5237800969244270175,
+            "image": "catalog_export/Jingle_Bells/models/Blue_Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Woodland",
+            "rarity_permille": 12,
+            "document_id": 5237723234631180278,
+            "image": "catalog_export/Jingle_Bells/models/Woodland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lichen",
+            "rarity_permille": 12,
+            "document_id": 5237930745976087093,
+            "image": "catalog_export/Jingle_Bells/models/Lichen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Steel",
+            "rarity_permille": 12,
+            "document_id": 5235514036598107389,
+            "image": "catalog_export/Jingle_Bells/models/Old_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cast Bronze",
+            "rarity_permille": 13,
+            "document_id": 5237966548823466718,
+            "image": "catalog_export/Jingle_Bells/models/Cast_Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lithograph",
+            "rarity_permille": 15,
+            "document_id": 5235984404236499011,
+            "image": "catalog_export/Jingle_Bells/models/Lithograph.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Bell",
+            "rarity_permille": 13,
+            "document_id": 5237751212048146429,
+            "image": "catalog_export/Jingle_Bells/models/Citrus_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Season",
+            "rarity_permille": 14,
+            "document_id": 5237805066643073532,
+            "image": "catalog_export/Jingle_Bells/models/Pink_Season.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monochrome",
+            "rarity_permille": 15,
+            "document_id": 5237715477920242477,
+            "image": "catalog_export/Jingle_Bells/models/Monochrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glacier",
+            "rarity_permille": 14,
+            "document_id": 5237987340760144943,
+            "image": "catalog_export/Jingle_Bells/models/Glacier.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainforest",
+            "rarity_permille": 13,
+            "document_id": 5238041783765589637,
+            "image": "catalog_export/Jingle_Bells/models/Rainforest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Blush",
+            "rarity_permille": 13,
+            "document_id": 5237699990268175824,
+            "image": "catalog_export/Jingle_Bells/models/Soft_Blush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gamer Color",
+            "rarity_permille": 14,
+            "document_id": 5235607976122806189,
+            "image": "catalog_export/Jingle_Bells/models/Gamer_Color.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyber Glow",
+            "rarity_permille": 14,
+            "document_id": 5237796399399067495,
+            "image": "catalog_export/Jingle_Bells/models/Cyber_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shiny Opal",
+            "rarity_permille": 13,
+            "document_id": 5237951344639237728,
+            "image": "catalog_export/Jingle_Bells/models/Shiny_Opal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heatwave",
+            "rarity_permille": 13,
+            "document_id": 5238247989440440650,
+            "image": "catalog_export/Jingle_Bells/models/Heatwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sagebrush",
+            "rarity_permille": 13,
+            "document_id": 5237832777772063967,
+            "image": "catalog_export/Jingle_Bells/models/Sagebrush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Shadows",
+            "rarity_permille": 12,
+            "document_id": 5237904284682579207,
+            "image": "catalog_export/Jingle_Bells/models/Blue_Shadows.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Twilight",
+            "rarity_permille": 14,
+            "document_id": 5237919999967912723,
+            "image": "catalog_export/Jingle_Bells/models/Pink_Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadow",
+            "rarity_permille": 13,
+            "document_id": 5237784115792600582,
+            "image": "catalog_export/Jingle_Bells/models/Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Gold",
+            "rarity_permille": 13,
+            "document_id": 5237718686260814009,
+            "image": "catalog_export/Jingle_Bells/models/White_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Antique",
+            "rarity_permille": 13,
+            "document_id": 5237752741056504143,
+            "image": "catalog_export/Jingle_Bells/models/Antique.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Placeholder",
+            "rarity_permille": 14,
+            "document_id": 5238024608191373985,
+            "image": "catalog_export/Jingle_Bells/models/Placeholder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Cherry",
+            "rarity_permille": null,
+            "document_id": 5375576029676995656,
+            "image": "catalog_export/Jingle_Bells/models/Hot_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Lantern",
+            "rarity_permille": null,
+            "document_id": 5420590044308085141,
+            "image": "catalog_export/Jingle_Bells/models/Dragon_Lantern.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Dice",
+            "rarity_permille": null,
+            "document_id": 5418165213146943830,
+            "image": "catalog_export/Jingle_Bells/models/Golden_Dice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maneki Neko",
+            "rarity_permille": null,
+            "document_id": 5373051641173937364,
+            "image": "catalog_export/Jingle_Bells/models/Maneki_Neko.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duality",
+            "rarity_permille": null,
+            "document_id": 5372914648897065002,
+            "image": "catalog_export/Jingle_Bells/models/Duality.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Krampus",
+            "rarity_permille": null,
+            "document_id": 5375316544932843434,
+            "image": "catalog_export/Jingle_Bells/models/Krampus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cash Bags",
+            "rarity_permille": null,
+            "document_id": 5368692777649473923,
+            "image": "catalog_export/Jingle_Bells/models/Cash_Bags.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Gifts",
+            "rarity_permille": null,
+            "document_id": 5368712336930539537,
+            "image": "catalog_export/Jingle_Bells/models/Little_Gifts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Maces",
+            "rarity_permille": null,
+            "document_id": 5418158358379138830,
+            "image": "catalog_export/Jingle_Bells/models/Silver_Maces.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucky Bell",
+            "rarity_permille": null,
+            "document_id": 5364198626950155957,
+            "image": "catalog_export/Jingle_Bells/models/Lucky_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Owl",
+            "rarity_permille": null,
+            "document_id": 5418156378399216111,
+            "image": "catalog_export/Jingle_Bells/models/White_Owl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stranding",
+            "rarity_permille": null,
+            "document_id": 5354989478333155604,
+            "image": "catalog_export/Jingle_Bells/models/Stranding.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hedgehogs",
+            "rarity_permille": null,
+            "document_id": 5418034156514873345,
+            "image": "catalog_export/Jingle_Bells/models/Hedgehogs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mushrooms",
+            "rarity_permille": null,
+            "document_id": 5418220154368595088,
+            "image": "catalog_export/Jingle_Bells/models/Mushrooms.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Gold",
+            "rarity_permille": null,
+            "document_id": 5361617592123426898,
+            "image": "catalog_export/Jingle_Bells/models/Black_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tinker Bell",
+            "rarity_permille": null,
+            "document_id": 5375055870482744270,
+            "image": "catalog_export/Jingle_Bells/models/Tinker_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jungle Bloom",
+            "rarity_permille": null,
+            "document_id": 5420338316274863578,
+            "image": "catalog_export/Jingle_Bells/models/Jungle_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Circus",
+            "rarity_permille": null,
+            "document_id": 5418120691515953029,
+            "image": "catalog_export/Jingle_Bells/models/Circus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dolls",
+            "rarity_permille": null,
+            "document_id": 5418062176881511964,
+            "image": "catalog_export/Jingle_Bells/models/Dolls.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nutcracker",
+            "rarity_permille": null,
+            "document_id": 5363946662693738192,
+            "image": "catalog_export/Jingle_Bells/models/Nutcracker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cash Machine",
+            "rarity_permille": null,
+            "document_id": 5420316373286948613,
+            "image": "catalog_export/Jingle_Bells/models/Cash_Machine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bullfinch",
+            "rarity_permille": null,
+            "document_id": 5370776412313651793,
+            "image": "catalog_export/Jingle_Bells/models/Bullfinch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Song",
+            "rarity_permille": null,
+            "document_id": 5368398314691661479,
+            "image": "catalog_export/Jingle_Bells/models/Love_Song.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grinch",
+            "rarity_permille": null,
+            "document_id": 5362064681039070075,
+            "image": "catalog_export/Jingle_Bells/models/Grinch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Call",
+            "rarity_permille": null,
+            "document_id": 5420495147005676539,
+            "image": "catalog_export/Jingle_Bells/models/Royal_Call.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wind Chimes",
+            "rarity_permille": null,
+            "document_id": 5362020133638277400,
+            "image": "catalog_export/Jingle_Bells/models/Wind_Chimes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Houses",
+            "rarity_permille": null,
+            "document_id": 5373290338276381725,
+            "image": "catalog_export/Jingle_Bells/models/Candy_Houses.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noble Pearl",
+            "rarity_permille": null,
+            "document_id": 5364271559789809340,
+            "image": "catalog_export/Jingle_Bells/models/Noble_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Queen",
+            "rarity_permille": null,
+            "document_id": 5420214234669681316,
+            "image": "catalog_export/Jingle_Bells/models/Ice_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fabergé",
+            "rarity_permille": null,
+            "document_id": 5418277243073895008,
+            "image": "catalog_export/Jingle_Bells/models/Fabergé.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal",
+            "rarity_permille": null,
+            "document_id": 5357240535117498819,
+            "image": "catalog_export/Jingle_Bells/models/Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Sapphire",
+            "rarity_permille": null,
+            "document_id": 5361821744803909312,
+            "image": "catalog_export/Jingle_Bells/models/Blue_Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Claus",
+            "rarity_permille": null,
+            "document_id": 5373196927032660219,
+            "image": "catalog_export/Jingle_Bells/models/Santa_Claus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pharaoh",
+            "rarity_permille": null,
+            "document_id": 5402457023096852677,
+            "image": "catalog_export/Jingle_Bells/models/Pharaoh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sleigh Bells",
+            "rarity_permille": null,
+            "document_id": 5362004345338497503,
+            "image": "catalog_export/Jingle_Bells/models/Sleigh_Bells.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Lotus",
+            "rarity_permille": null,
+            "document_id": 5375303101685206106,
+            "image": "catalog_export/Jingle_Bells/models/Red_Lotus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sylvan Echo",
+            "rarity_permille": null,
+            "document_id": 5373198645019576974,
+            "image": "catalog_export/Jingle_Bells/models/Sylvan_Echo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sarcophagus",
+            "rarity_permille": null,
+            "document_id": 5375416093684828428,
+            "image": "catalog_export/Jingle_Bells/models/Sarcophagus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peonies",
+            "rarity_permille": null,
+            "document_id": 5379980737682380267,
+            "image": "catalog_export/Jingle_Bells/models/Peonies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Charm",
+            "rarity_permille": null,
+            "document_id": 5418125793937100564,
+            "image": "catalog_export/Jingle_Bells/models/Royal_Charm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festive Night",
+            "rarity_permille": null,
+            "document_id": 5381918704235743196,
+            "image": "catalog_export/Jingle_Bells/models/Festive_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Bow",
+            "rarity_permille": null,
+            "document_id": 5402568915584847599,
+            "image": "catalog_export/Jingle_Bells/models/Pink_Bow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring Knell",
+            "rarity_permille": null,
+            "document_id": 5404693236474221005,
+            "image": "catalog_export/Jingle_Bells/models/Spring_Knell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Hour",
+            "rarity_permille": null,
+            "document_id": 5377564260232631114,
+            "image": "catalog_export/Jingle_Bells/models/Royal_Hour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festive Duo",
+            "rarity_permille": null,
+            "document_id": 5372899234259439818,
+            "image": "catalog_export/Jingle_Bells/models/Festive_Duo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cozy Winter",
+            "rarity_permille": null,
+            "document_id": 5377632215205187428,
+            "image": "catalog_export/Jingle_Bells/models/Cozy_Winter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flashlights",
+            "rarity_permille": null,
+            "document_id": 5377374886534614013,
+            "image": "catalog_export/Jingle_Bells/models/Flashlights.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Jingle",
+            "rarity_permille": null,
+            "document_id": 5404342930351624747,
+            "image": "catalog_export/Jingle_Bells/models/Purple_Jingle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steampunk",
+            "rarity_permille": null,
+            "document_id": 5366365330576803014,
+            "image": "catalog_export/Jingle_Bells/models/Steampunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Reindeer",
+            "rarity_permille": null,
+            "document_id": 5379747847375719551,
+            "image": "catalog_export/Jingle_Bells/models/Reindeer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchestra",
+            "rarity_permille": null,
+            "document_id": 5379740120729557382,
+            "image": "catalog_export/Jingle_Bells/models/Orchestra.tgs",
+            "downloaded": true
+        }
+    ]
+}

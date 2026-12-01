@@ -1,0 +1,357 @@
+{
+    "collection": "Sharp Tongue",
+    "gift_id": 5841689550203650524,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Glitch",
+            "rarity_permille": 5,
+            "document_id": 5433896063444476955,
+            "image": "catalog_export/Sharp_Tongue/models/Glitch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teasing Look",
+            "rarity_permille": 5,
+            "document_id": 5431700652256420354,
+            "image": "catalog_export/Sharp_Tongue/models/Teasing_Look.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Look",
+            "rarity_permille": 5,
+            "document_id": 5429200367109827638,
+            "image": "catalog_export/Sharp_Tongue/models/Secret_Look.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zombie Bite",
+            "rarity_permille": 5,
+            "document_id": 5431632826132880256,
+            "image": "catalog_export/Sharp_Tongue/models/Zombie_Bite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweety",
+            "rarity_permille": 15,
+            "document_id": 5429092086689325575,
+            "image": "catalog_export/Sharp_Tongue/models/Sweety.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Art",
+            "rarity_permille": 15,
+            "document_id": 5431533217251350888,
+            "image": "catalog_export/Sharp_Tongue/models/Pop_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frostbite",
+            "rarity_permille": 15,
+            "document_id": 5429366917351631818,
+            "image": "catalog_export/Sharp_Tongue/models/Frostbite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Redlight",
+            "rarity_permille": 15,
+            "document_id": 5431398570026621670,
+            "image": "catalog_export/Sharp_Tongue/models/Redlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melony",
+            "rarity_permille": 15,
+            "document_id": 5429247551620542233,
+            "image": "catalog_export/Sharp_Tongue/models/Melony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comics",
+            "rarity_permille": 15,
+            "document_id": 5431792916743871350,
+            "image": "catalog_export/Sharp_Tongue/models/Comics.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Acid Witch",
+            "rarity_permille": 15,
+            "document_id": 5431432474498457760,
+            "image": "catalog_export/Sharp_Tongue/models/Acid_Witch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Karlach",
+            "rarity_permille": 15,
+            "document_id": 5431473302457575780,
+            "image": "catalog_export/Sharp_Tongue/models/Karlach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Punk Girl",
+            "rarity_permille": 15,
+            "document_id": 5431662302493434267,
+            "image": "catalog_export/Sharp_Tongue/models/Punk_Girl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Club",
+            "rarity_permille": 15,
+            "document_id": 5431544869497627696,
+            "image": "catalog_export/Sharp_Tongue/models/Neon_Club.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Padme",
+            "rarity_permille": 20,
+            "document_id": 5413748612377108986,
+            "image": "catalog_export/Sharp_Tongue/models/Padme.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Galaxy",
+            "rarity_permille": 20,
+            "document_id": 5429171801282342733,
+            "image": "catalog_export/Sharp_Tongue/models/Galaxy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Club",
+            "rarity_permille": 20,
+            "document_id": 5413588637730234733,
+            "image": "catalog_export/Sharp_Tongue/models/Night_Club.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ferrum Fatale",
+            "rarity_permille": 20,
+            "document_id": 5429176714724929110,
+            "image": "catalog_export/Sharp_Tongue/models/Ferrum_Fatale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Girl",
+            "rarity_permille": 20,
+            "document_id": 5431693720179203380,
+            "image": "catalog_export/Sharp_Tongue/models/Golden_Girl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 20,
+            "document_id": 5429583671466158981,
+            "image": "catalog_export/Sharp_Tongue/models/Leopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coral Reef",
+            "rarity_permille": 20,
+            "document_id": 5429524954968253627,
+            "image": "catalog_export/Sharp_Tongue/models/Coral_Reef.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Berry",
+            "rarity_permille": 20,
+            "document_id": 5429386519582369388,
+            "image": "catalog_export/Sharp_Tongue/models/Sweet_Berry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampire",
+            "rarity_permille": 20,
+            "document_id": 5431446506156613308,
+            "image": "catalog_export/Sharp_Tongue/models/Vampire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "High Voltage",
+            "rarity_permille": 20,
+            "document_id": 5431378830356930458,
+            "image": "catalog_export/Sharp_Tongue/models/High_Voltage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Devilfish",
+            "rarity_permille": 20,
+            "document_id": 5429394907653498973,
+            "image": "catalog_export/Sharp_Tongue/models/Devilfish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Succubus",
+            "rarity_permille": 20,
+            "document_id": 5431849283894665586,
+            "image": "catalog_export/Sharp_Tongue/models/Succubus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minimalipstick",
+            "rarity_permille": 20,
+            "document_id": 5409197355792623383,
+            "image": "catalog_export/Sharp_Tongue/models/Minimalipstick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lizard",
+            "rarity_permille": 20,
+            "document_id": 5429649320041278274,
+            "image": "catalog_export/Sharp_Tongue/models/Lizard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Manga Smile",
+            "rarity_permille": 25,
+            "document_id": 5413736930066064176,
+            "image": "catalog_export/Sharp_Tongue/models/Manga_Smile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glamour",
+            "rarity_permille": 25,
+            "document_id": 5408955145406933887,
+            "image": "catalog_export/Sharp_Tongue/models/Glamour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 25,
+            "document_id": 5408895754599161643,
+            "image": "catalog_export/Sharp_Tongue/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daring Kiss",
+            "rarity_permille": 25,
+            "document_id": 5411546677133729620,
+            "image": "catalog_export/Sharp_Tongue/models/Daring_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Femme Fatale",
+            "rarity_permille": 25,
+            "document_id": 5411205179989059735,
+            "image": "catalog_export/Sharp_Tongue/models/Femme_Fatale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Bite",
+            "rarity_permille": 25,
+            "document_id": 5409276589349298494,
+            "image": "catalog_export/Sharp_Tongue/models/Cold_Bite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepelicious",
+            "rarity_permille": 25,
+            "document_id": 5409106976795814306,
+            "image": "catalog_export/Sharp_Tongue/models/Pepelicious.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Morticia",
+            "rarity_permille": 25,
+            "document_id": 5409055514497671414,
+            "image": "catalog_export/Sharp_Tongue/models/Morticia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Mamba",
+            "rarity_permille": 25,
+            "document_id": 5406857324465775507,
+            "image": "catalog_export/Sharp_Tongue/models/Pink_Mamba.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystique",
+            "rarity_permille": 25,
+            "document_id": 5409284307405530890,
+            "image": "catalog_export/Sharp_Tongue/models/Mystique.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Bite",
+            "rarity_permille": 25,
+            "document_id": 5409310064324405428,
+            "image": "catalog_export/Sharp_Tongue/models/Sour_Bite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glossy Hot",
+            "rarity_permille": 25,
+            "document_id": 5411628569275165006,
+            "image": "catalog_export/Sharp_Tongue/models/Glossy_Hot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vegan Snake",
+            "rarity_permille": 25,
+            "document_id": 5411390434813438229,
+            "image": "catalog_export/Sharp_Tongue/models/Vegan_Snake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Avatar",
+            "rarity_permille": 25,
+            "document_id": 5413418161888320082,
+            "image": "catalog_export/Sharp_Tongue/models/Avatar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Summer",
+            "rarity_permille": 25,
+            "document_id": 5411533976915438273,
+            "image": "catalog_export/Sharp_Tongue/models/Hot_Summer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Queen",
+            "rarity_permille": 25,
+            "document_id": 5413645301233771348,
+            "image": "catalog_export/Sharp_Tongue/models/Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lady Night",
+            "rarity_permille": 25,
+            "document_id": 5413708750785632220,
+            "image": "catalog_export/Sharp_Tongue/models/Lady_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spicy Mint",
+            "rarity_permille": 25,
+            "document_id": 5411204857866512398,
+            "image": "catalog_export/Sharp_Tongue/models/Spicy_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvety",
+            "rarity_permille": 25,
+            "document_id": 5413730174082504354,
+            "image": "catalog_export/Sharp_Tongue/models/Velvety.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset",
+            "rarity_permille": 25,
+            "document_id": 5413361597169031482,
+            "image": "catalog_export/Sharp_Tongue/models/Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypnotic",
+            "rarity_permille": 25,
+            "document_id": 5411210522928374856,
+            "image": "catalog_export/Sharp_Tongue/models/Hypnotic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tangy Coil",
+            "rarity_permille": 25,
+            "document_id": 5406860021705235060,
+            "image": "catalog_export/Sharp_Tongue/models/Tangy_Coil.tgs",
+            "downloaded": true
+        }
+    ]
+}

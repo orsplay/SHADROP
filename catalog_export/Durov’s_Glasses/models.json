@@ -1,0 +1,357 @@
+{
+    "collection": "Durov’s Glasses",
+    "gift_id": 5834651202612102354,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Thug Life",
+            "rarity_permille": 5,
+            "document_id": 5463255970253677365,
+            "image": "catalog_export/Durov’s_Glasses/models/Thug_Life.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wipers",
+            "rarity_permille": 10,
+            "document_id": 5377402464519627182,
+            "image": "catalog_export/Durov’s_Glasses/models/Wipers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Splinter Cell",
+            "rarity_permille": 10,
+            "document_id": 5195082228085863937,
+            "image": "catalog_export/Durov’s_Glasses/models/Splinter_Cell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Dream",
+            "rarity_permille": 10,
+            "document_id": 5188447736269151540,
+            "image": "catalog_export/Durov’s_Glasses/models/Pepe_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Curious",
+            "rarity_permille": 10,
+            "document_id": 5206329527663367834,
+            "image": "catalog_export/Durov’s_Glasses/models/Curious.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Face Shield",
+            "rarity_permille": 10,
+            "document_id": 5440872404593191856,
+            "image": "catalog_export/Durov’s_Glasses/models/Face_Shield.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neo",
+            "rarity_permille": 10,
+            "document_id": 5221954734650332918,
+            "image": "catalog_export/Durov’s_Glasses/models/Neo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kamina",
+            "rarity_permille": 10,
+            "document_id": 5377722250604615285,
+            "image": "catalog_export/Durov’s_Glasses/models/Kamina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raphael",
+            "rarity_permille": 10,
+            "document_id": 5221994063665867303,
+            "image": "catalog_export/Durov’s_Glasses/models/Raphael.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Project Mayhem",
+            "rarity_permille": 15,
+            "document_id": 5418135509153127416,
+            "image": "catalog_export/Durov’s_Glasses/models/Project_Mayhem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Baron",
+            "rarity_permille": 15,
+            "document_id": 5472062706204843402,
+            "image": "catalog_export/Durov’s_Glasses/models/Candy_Baron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inuit",
+            "rarity_permille": 15,
+            "document_id": 5418352065699158215,
+            "image": "catalog_export/Durov’s_Glasses/models/Inuit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "TON Vision",
+            "rarity_permille": 15,
+            "document_id": 5194988713762921912,
+            "image": "catalog_export/Durov’s_Glasses/models/TON_Vision.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "New Dimension",
+            "rarity_permille": 15,
+            "document_id": 5220048224437443866,
+            "image": "catalog_export/Durov’s_Glasses/models/New_Dimension.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Six Seven",
+            "rarity_permille": 15,
+            "document_id": 5222199680930193940,
+            "image": "catalog_export/Durov’s_Glasses/models/Six_Seven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Seeker",
+            "rarity_permille": 15,
+            "document_id": 5408887619931118882,
+            "image": "catalog_export/Durov’s_Glasses/models/The_Seeker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Speedster",
+            "rarity_permille": 15,
+            "document_id": 5204455779461015004,
+            "image": "catalog_export/Durov’s_Glasses/models/Speedster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vegas Trip",
+            "rarity_permille": 15,
+            "document_id": 5436223209869450334,
+            "image": "catalog_export/Durov’s_Glasses/models/Vegas_Trip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spy Flex",
+            "rarity_permille": 15,
+            "document_id": 5377812401968161046,
+            "image": "catalog_export/Durov’s_Glasses/models/Spy_Flex.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angel Eyes",
+            "rarity_permille": 20,
+            "document_id": 5456442945236408411,
+            "image": "catalog_export/Durov’s_Glasses/models/Angel_Eyes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disguise",
+            "rarity_permille": 20,
+            "document_id": 5219763949142054842,
+            "image": "catalog_export/Durov’s_Glasses/models/Disguise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Virtual Reality",
+            "rarity_permille": 20,
+            "document_id": 5463412328538089346,
+            "image": "catalog_export/Durov’s_Glasses/models/Virtual_Reality.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beer Goggles",
+            "rarity_permille": 20,
+            "document_id": 5472029119560587703,
+            "image": "catalog_export/Durov’s_Glasses/models/Beer_Goggles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steampunk",
+            "rarity_permille": 20,
+            "document_id": 5377665591396047794,
+            "image": "catalog_export/Durov’s_Glasses/models/Steampunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinhole",
+            "rarity_permille": 20,
+            "document_id": 5213147487598060341,
+            "image": "catalog_export/Durov’s_Glasses/models/Pinhole.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Synthwave",
+            "rarity_permille": 20,
+            "document_id": 5217869404708054379,
+            "image": "catalog_export/Durov’s_Glasses/models/Synthwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard Glam",
+            "rarity_permille": 20,
+            "document_id": 5379868518776872683,
+            "image": "catalog_export/Durov’s_Glasses/models/Leopard_Glam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mecha Pilot",
+            "rarity_permille": 20,
+            "document_id": 5224314990978176222,
+            "image": "catalog_export/Durov’s_Glasses/models/Mecha_Pilot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dogfight",
+            "rarity_permille": 20,
+            "document_id": 5442604702342619653,
+            "image": "catalog_export/Durov’s_Glasses/models/Dogfight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Dynasty",
+            "rarity_permille": 20,
+            "document_id": 5224194388296506859,
+            "image": "catalog_export/Durov’s_Glasses/models/Ruby_Dynasty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome Punk",
+            "rarity_permille": 20,
+            "document_id": 5425010325864884964,
+            "image": "catalog_export/Durov’s_Glasses/models/Chrome_Punk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miami Sunset",
+            "rarity_permille": 20,
+            "document_id": 5222207905792564746,
+            "image": "catalog_export/Durov’s_Glasses/models/Miami_Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glam Hero",
+            "rarity_permille": 20,
+            "document_id": 5436176467740370199,
+            "image": "catalog_export/Durov’s_Glasses/models/Glam_Hero.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scuba",
+            "rarity_permille": 25,
+            "document_id": 5219884925485884279,
+            "image": "catalog_export/Durov’s_Glasses/models/Scuba.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Finish Line",
+            "rarity_permille": 25,
+            "document_id": 5397584309685097670,
+            "image": "catalog_export/Durov’s_Glasses/models/Finish_Line.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyberpunk",
+            "rarity_permille": 25,
+            "document_id": 5442745315276923597,
+            "image": "catalog_export/Durov’s_Glasses/models/Cyberpunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kaleidoscope",
+            "rarity_permille": 25,
+            "document_id": 5382031266738641792,
+            "image": "catalog_export/Durov’s_Glasses/models/Kaleidoscope.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Underwater",
+            "rarity_permille": 25,
+            "document_id": 5377755454996782374,
+            "image": "catalog_export/Durov’s_Glasses/models/Underwater.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Googly Eyes",
+            "rarity_permille": 30,
+            "document_id": 5377719407336266123,
+            "image": "catalog_export/Durov’s_Glasses/models/Googly_Eyes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyclops",
+            "rarity_permille": 30,
+            "document_id": 5377707338478167665,
+            "image": "catalog_export/Durov’s_Glasses/models/Cyclops.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Butterfly",
+            "rarity_permille": 30,
+            "document_id": 5469808621468556833,
+            "image": "catalog_export/Durov’s_Glasses/models/Butterfly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampire Gaze",
+            "rarity_permille": 30,
+            "document_id": 5447447058925524871,
+            "image": "catalog_export/Durov’s_Glasses/models/Vampire_Gaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Retro Disco",
+            "rarity_permille": 30,
+            "document_id": 5425136134046915323,
+            "image": "catalog_export/Durov’s_Glasses/models/Retro_Disco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovestruck",
+            "rarity_permille": 30,
+            "document_id": 5222082595826737115,
+            "image": "catalog_export/Durov’s_Glasses/models/Lovestruck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paintball",
+            "rarity_permille": 30,
+            "document_id": 5397772596756388233,
+            "image": "catalog_export/Durov’s_Glasses/models/Paintball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aliens",
+            "rarity_permille": 30,
+            "document_id": 5377729706667842096,
+            "image": "catalog_export/Durov’s_Glasses/models/Aliens.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Core",
+            "rarity_permille": 30,
+            "document_id": 5195198746253631494,
+            "image": "catalog_export/Durov’s_Glasses/models/Cat_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blast Visor",
+            "rarity_permille": 30,
+            "document_id": 5377571041985996862,
+            "image": "catalog_export/Durov’s_Glasses/models/Blast_Visor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Sight",
+            "rarity_permille": 30,
+            "document_id": 5379685733558691628,
+            "image": "catalog_export/Durov’s_Glasses/models/Crystal_Sight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stardust",
+            "rarity_permille": 30,
+            "document_id": 5208904850183594989,
+            "image": "catalog_export/Durov’s_Glasses/models/Stardust.tgs",
+            "downloaded": true
+        }
+    ]
+}

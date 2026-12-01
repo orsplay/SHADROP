@@ -1,0 +1,357 @@
+{
+    "collection": "Bonded Ring",
+    "gift_id": 5870661333703197240,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Ring of Roots",
+            "rarity_permille": 3,
+            "document_id": 5427393096411276795,
+            "image": "catalog_export/Bonded_Ring/models/Ring_of_Roots.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldsmith",
+            "rarity_permille": 4,
+            "document_id": 5424677749367270355,
+            "image": "catalog_export/Bonded_Ring/models/Goldsmith.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Asteroid",
+            "rarity_permille": 4,
+            "document_id": 5413800744690156377,
+            "image": "catalog_export/Bonded_Ring/models/Asteroid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neo Matrix",
+            "rarity_permille": 8,
+            "document_id": 5404873569266071132,
+            "image": "catalog_export/Bonded_Ring/models/Neo_Matrix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hourglass",
+            "rarity_permille": 8,
+            "document_id": 5345802307063804294,
+            "image": "catalog_export/Bonded_Ring/models/Hourglass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spatial Grid",
+            "rarity_permille": 8,
+            "document_id": 5382358156699528294,
+            "image": "catalog_export/Bonded_Ring/models/Spatial_Grid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stratosphere",
+            "rarity_permille": 12,
+            "document_id": 5413557327418652641,
+            "image": "catalog_export/Bonded_Ring/models/Stratosphere.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Highway",
+            "rarity_permille": 12,
+            "document_id": 5406925356747746714,
+            "image": "catalog_export/Bonded_Ring/models/Highway.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thunder Bolt",
+            "rarity_permille": 12,
+            "document_id": 5346018051861012950,
+            "image": "catalog_export/Bonded_Ring/models/Thunder_Bolt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireball",
+            "rarity_permille": 12,
+            "document_id": 5382308339373861320,
+            "image": "catalog_export/Bonded_Ring/models/Fireball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Dust",
+            "rarity_permille": 12,
+            "document_id": 5420434905794373147,
+            "image": "catalog_export/Bonded_Ring/models/Moon_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Metal Forever",
+            "rarity_permille": 12,
+            "document_id": 5345824086842959312,
+            "image": "catalog_export/Bonded_Ring/models/Metal_Forever.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hamster Wheel",
+            "rarity_permille": 18,
+            "document_id": 5415619513016151380,
+            "image": "catalog_export/Bonded_Ring/models/Hamster_Wheel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mouse Wheel",
+            "rarity_permille": 18,
+            "document_id": 5415634532516784905,
+            "image": "catalog_export/Bonded_Ring/models/Mouse_Wheel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixel Loot",
+            "rarity_permille": 18,
+            "document_id": 5420296650797117168,
+            "image": "catalog_export/Bonded_Ring/models/Pixel_Loot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Inside",
+            "rarity_permille": 18,
+            "document_id": 5413538305008495517,
+            "image": "catalog_export/Bonded_Ring/models/Space_Inside.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kraken’s Grip",
+            "rarity_permille": 18,
+            "document_id": 5427243678794016543,
+            "image": "catalog_export/Bonded_Ring/models/Kraken’s_Grip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Pulse",
+            "rarity_permille": 18,
+            "document_id": 5404346542419112431,
+            "image": "catalog_export/Bonded_Ring/models/Neon_Pulse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anaconda",
+            "rarity_permille": 18,
+            "document_id": 5429516927674379689,
+            "image": "catalog_export/Bonded_Ring/models/Anaconda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 18,
+            "document_id": 5379950574127059496,
+            "image": "catalog_export/Bonded_Ring/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Bed",
+            "rarity_permille": 18,
+            "document_id": 5415818258332807416,
+            "image": "catalog_export/Bonded_Ring/models/Cat_Bed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soap Bubbles",
+            "rarity_permille": 18,
+            "document_id": 5381878305773349444,
+            "image": "catalog_export/Bonded_Ring/models/Soap_Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Star",
+            "rarity_permille": 18,
+            "document_id": 5404398872300646973,
+            "image": "catalog_export/Bonded_Ring/models/Golden_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Wheel",
+            "rarity_permille": 18,
+            "document_id": 5345913237479123417,
+            "image": "catalog_export/Bonded_Ring/models/Hot_Wheel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheese",
+            "rarity_permille": 18,
+            "document_id": 5404713839432332384,
+            "image": "catalog_export/Bonded_Ring/models/Cheese.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Froge Ring",
+            "rarity_permille": 18,
+            "document_id": 5407128306837384646,
+            "image": "catalog_export/Bonded_Ring/models/Froge_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duckling",
+            "rarity_permille": 18,
+            "document_id": 5413364264343730951,
+            "image": "catalog_export/Bonded_Ring/models/Duckling.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eclipse",
+            "rarity_permille": 21,
+            "document_id": 5404375511973524460,
+            "image": "catalog_export/Bonded_Ring/models/Eclipse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neo Tribe",
+            "rarity_permille": 21,
+            "document_id": 5417919253254799577,
+            "image": "catalog_export/Bonded_Ring/models/Neo_Tribe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ironwood",
+            "rarity_permille": 21,
+            "document_id": 5415581193317941718,
+            "image": "catalog_export/Bonded_Ring/models/Ironwood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zebra",
+            "rarity_permille": 21,
+            "document_id": 5420083650484005187,
+            "image": "catalog_export/Bonded_Ring/models/Zebra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Runewood",
+            "rarity_permille": 21,
+            "document_id": 5404739042300423330,
+            "image": "catalog_export/Bonded_Ring/models/Runewood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiger Amulet",
+            "rarity_permille": 21,
+            "document_id": 5422452273408141644,
+            "image": "catalog_export/Bonded_Ring/models/Tiger_Amulet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Runes",
+            "rarity_permille": 21,
+            "document_id": 5413735864914178519,
+            "image": "catalog_export/Bonded_Ring/models/Magic_Runes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duo Vision",
+            "rarity_permille": 21,
+            "document_id": 5424730912472460522,
+            "image": "catalog_export/Bonded_Ring/models/Duo_Vision.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dalmatian",
+            "rarity_permille": 21,
+            "document_id": 5422348695976833005,
+            "image": "catalog_export/Bonded_Ring/models/Dalmatian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Atomic Core",
+            "rarity_permille": 21,
+            "document_id": 5422599187059470713,
+            "image": "catalog_export/Bonded_Ring/models/Atomic_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solid Magma",
+            "rarity_permille": 21,
+            "document_id": 5417908790714463509,
+            "image": "catalog_export/Bonded_Ring/models/Solid_Magma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astro Silver",
+            "rarity_permille": 21,
+            "document_id": 5425105648369036711,
+            "image": "catalog_export/Bonded_Ring/models/Astro_Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Halo",
+            "rarity_permille": 21,
+            "document_id": 5406978124715945598,
+            "image": "catalog_export/Bonded_Ring/models/Rainbow_Halo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miami Art",
+            "rarity_permille": 35,
+            "document_id": 5228750532553766977,
+            "image": "catalog_export/Bonded_Ring/models/Miami_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spectrum",
+            "rarity_permille": 35,
+            "document_id": 5230981634920055629,
+            "image": "catalog_export/Bonded_Ring/models/Spectrum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Line Art",
+            "rarity_permille": 35,
+            "document_id": 5228925286183107846,
+            "image": "catalog_export/Bonded_Ring/models/Line_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloody Mary",
+            "rarity_permille": 35,
+            "document_id": 5231231786700271271,
+            "image": "catalog_export/Bonded_Ring/models/Bloody_Mary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frostband",
+            "rarity_permille": 35,
+            "document_id": 5231207301091716271,
+            "image": "catalog_export/Bonded_Ring/models/Frostband.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 35,
+            "document_id": 5420150201002256771,
+            "image": "catalog_export/Bonded_Ring/models/Leopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Hole",
+            "rarity_permille": 35,
+            "document_id": 5228708811241453575,
+            "image": "catalog_export/Bonded_Ring/models/Black_Hole.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lime Factory",
+            "rarity_permille": 35,
+            "document_id": 5416140020102754678,
+            "image": "catalog_export/Bonded_Ring/models/Lime_Factory.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Whisper",
+            "rarity_permille": 35,
+            "document_id": 5413646207471878157,
+            "image": "catalog_export/Bonded_Ring/models/Love_Whisper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yin Yang",
+            "rarity_permille": 35,
+            "document_id": 5381878894183870813,
+            "image": "catalog_export/Bonded_Ring/models/Yin_Yang.tgs",
+            "downloaded": true
+        }
+    ]
+}

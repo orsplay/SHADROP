@@ -1,0 +1,392 @@
+{
+    "collection": "Durov’s Cap",
+    "gift_id": 5915521180483191380,
+    "models_count": 55,
+    "models": [
+        {
+            "name": "Asterix",
+            "rarity_permille": 5,
+            "document_id": 5427175586382504169,
+            "image": "catalog_export/Durov’s_Cap/models/Asterix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "RGB Glitch",
+            "rarity_permille": 10,
+            "document_id": 5431623755161953011,
+            "image": "catalog_export/Durov’s_Cap/models/RGB_Glitch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Artwork",
+            "rarity_permille": 10,
+            "document_id": 5411523767778176970,
+            "image": "catalog_export/Durov’s_Cap/models/Artwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cartoon",
+            "rarity_permille": 15,
+            "document_id": 5407126893793140889,
+            "image": "catalog_export/Durov’s_Cap/models/Cartoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fun Time",
+            "rarity_permille": 15,
+            "document_id": 5408830007239796138,
+            "image": "catalog_export/Durov’s_Cap/models/Fun_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 15,
+            "document_id": 5409088860623756129,
+            "image": "catalog_export/Durov’s_Cap/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jetspin",
+            "rarity_permille": 15,
+            "document_id": 5409065590490952167,
+            "image": "catalog_export/Durov’s_Cap/models/Jetspin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tron",
+            "rarity_permille": 15,
+            "document_id": 5404808062424868053,
+            "image": "catalog_export/Durov’s_Cap/models/Tron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon",
+            "rarity_permille": 15,
+            "document_id": 5399895998522745523,
+            "image": "catalog_export/Durov’s_Cap/models/Neon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowfall",
+            "rarity_permille": 15,
+            "document_id": 5398072527207570635,
+            "image": "catalog_export/Durov’s_Cap/models/Snowfall.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Guy",
+            "rarity_permille": 15,
+            "document_id": 5407073597543963659,
+            "image": "catalog_export/Durov’s_Cap/models/Toxic_Guy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Bee",
+            "rarity_permille": 15,
+            "document_id": 5416005450187433614,
+            "image": "catalog_export/Durov’s_Cap/models/Honey_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Falcon",
+            "rarity_permille": 15,
+            "document_id": 5431509882694034723,
+            "image": "catalog_export/Durov’s_Cap/models/Falcon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Captain",
+            "rarity_permille": 15,
+            "document_id": 5431719773450824283,
+            "image": "catalog_export/Durov’s_Cap/models/Captain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Voltage",
+            "rarity_permille": 15,
+            "document_id": 5433860200467557579,
+            "image": "catalog_export/Durov’s_Cap/models/Voltage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Redrum",
+            "rarity_permille": 15,
+            "document_id": 5447476616890443121,
+            "image": "catalog_export/Durov’s_Cap/models/Redrum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic",
+            "rarity_permille": 20,
+            "document_id": 5395771081866894023,
+            "image": "catalog_export/Durov’s_Cap/models/Classic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Autumn",
+            "rarity_permille": 20,
+            "document_id": 5440744178344554584,
+            "image": "catalog_export/Durov’s_Cap/models/Autumn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duskwave",
+            "rarity_permille": 20,
+            "document_id": 5407118600211293224,
+            "image": "catalog_export/Durov’s_Cap/models/Duskwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bluebird",
+            "rarity_permille": 20,
+            "document_id": 5404343445747690323,
+            "image": "catalog_export/Durov’s_Cap/models/Bluebird.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Sunset",
+            "rarity_permille": 20,
+            "document_id": 5404417585473154189,
+            "image": "catalog_export/Durov’s_Cap/models/Sea_Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shadow",
+            "rarity_permille": 20,
+            "document_id": 5431870019996767493,
+            "image": "catalog_export/Durov’s_Cap/models/Shadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duck Tales",
+            "rarity_permille": 20,
+            "document_id": 5406595318575817678,
+            "image": "catalog_export/Durov’s_Cap/models/Duck_Tales.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosthorn",
+            "rarity_permille": 20,
+            "document_id": 5422677617457259984,
+            "image": "catalog_export/Durov’s_Cap/models/Frosthorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Krueger",
+            "rarity_permille": 20,
+            "document_id": 5424967410551643638,
+            "image": "catalog_export/Durov’s_Cap/models/Krueger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pokemon",
+            "rarity_permille": 20,
+            "document_id": 5406992706129914642,
+            "image": "catalog_export/Durov’s_Cap/models/Pokemon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chicago Bulls",
+            "rarity_permille": 20,
+            "document_id": 5422723728226151342,
+            "image": "catalog_export/Durov’s_Cap/models/Chicago_Bulls.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sky High",
+            "rarity_permille": 20,
+            "document_id": 5415813160206622459,
+            "image": "catalog_export/Durov’s_Cap/models/Sky_High.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apple Slice",
+            "rarity_permille": 20,
+            "document_id": 5407059677554958100,
+            "image": "catalog_export/Durov’s_Cap/models/Apple_Slice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Corkwood",
+            "rarity_permille": 20,
+            "document_id": 5406784683683897372,
+            "image": "catalog_export/Durov’s_Cap/models/Corkwood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightshade",
+            "rarity_permille": 20,
+            "document_id": 5388924577579556827,
+            "image": "catalog_export/Durov’s_Cap/models/Nightshade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dipper",
+            "rarity_permille": 20,
+            "document_id": 5404658773656626802,
+            "image": "catalog_export/Durov’s_Cap/models/Dipper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosted Brew",
+            "rarity_permille": 20,
+            "document_id": 5404637672482299582,
+            "image": "catalog_export/Durov’s_Cap/models/Frosted_Brew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Shade",
+            "rarity_permille": 20,
+            "document_id": 5404696539304064776,
+            "image": "catalog_export/Durov’s_Cap/models/Candy_Shade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldrose",
+            "rarity_permille": 20,
+            "document_id": 5406792401740129857,
+            "image": "catalog_export/Durov’s_Cap/models/Goldrose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade",
+            "rarity_permille": 20,
+            "document_id": 5406719322871585129,
+            "image": "catalog_export/Durov’s_Cap/models/Jade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunrise",
+            "rarity_permille": 20,
+            "document_id": 5404613320017732742,
+            "image": "catalog_export/Durov’s_Cap/models/Sunrise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ashen",
+            "rarity_permille": 20,
+            "document_id": 5438332253560139437,
+            "image": "catalog_export/Durov’s_Cap/models/Ashen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shadeux",
+            "rarity_permille": 20,
+            "document_id": 5406780968537187482,
+            "image": "catalog_export/Durov’s_Cap/models/Shadeux.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mossy",
+            "rarity_permille": 20,
+            "document_id": 5404763850031522954,
+            "image": "catalog_export/Durov’s_Cap/models/Mossy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ivory",
+            "rarity_permille": 20,
+            "document_id": 5404647224489566984,
+            "image": "catalog_export/Durov’s_Cap/models/Ivory.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Freshwave",
+            "rarity_permille": 20,
+            "document_id": 5404685857720395439,
+            "image": "catalog_export/Durov’s_Cap/models/Freshwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bog Moss",
+            "rarity_permille": 20,
+            "document_id": 5404522034782821803,
+            "image": "catalog_export/Durov’s_Cap/models/Bog_Moss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora",
+            "rarity_permille": 20,
+            "document_id": 5406970483969120790,
+            "image": "catalog_export/Durov’s_Cap/models/Aurora.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Villager",
+            "rarity_permille": 20,
+            "document_id": 5406877953193697209,
+            "image": "catalog_export/Durov’s_Cap/models/Villager.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Creamsicle",
+            "rarity_permille": 20,
+            "document_id": 5407019579740284041,
+            "image": "catalog_export/Durov’s_Cap/models/Creamsicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bordeaux",
+            "rarity_permille": 20,
+            "document_id": 5404374545605881778,
+            "image": "catalog_export/Durov’s_Cap/models/Bordeaux.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Pop",
+            "rarity_permille": 20,
+            "document_id": 5404388701818088862,
+            "image": "catalog_export/Durov’s_Cap/models/Pink_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seabreeze",
+            "rarity_permille": 20,
+            "document_id": 5404402918159835745,
+            "image": "catalog_export/Durov’s_Cap/models/Seabreeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Negative",
+            "rarity_permille": 20,
+            "document_id": 5391256173590635426,
+            "image": "catalog_export/Durov’s_Cap/models/Negative.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patriot",
+            "rarity_permille": 20,
+            "document_id": 5407106436863909708,
+            "image": "catalog_export/Durov’s_Cap/models/Patriot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinkie Cap",
+            "rarity_permille": 20,
+            "document_id": 5404377865615599369,
+            "image": "catalog_export/Durov’s_Cap/models/Pinkie_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sepium",
+            "rarity_permille": 20,
+            "document_id": 5404531668394468511,
+            "image": "catalog_export/Durov’s_Cap/models/Sepium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Ivy",
+            "rarity_permille": 20,
+            "document_id": 5445123782266084462,
+            "image": "catalog_export/Durov’s_Cap/models/Night_Ivy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Macintosh",
+            "rarity_permille": 20,
+            "document_id": 5395413590264012092,
+            "image": "catalog_export/Durov’s_Cap/models/Macintosh.tgs",
+            "downloaded": true
+        }
+    ]
+}

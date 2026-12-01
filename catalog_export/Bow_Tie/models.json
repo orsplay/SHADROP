@@ -1,0 +1,357 @@
+{
+    "collection": "Bow Tie",
+    "gift_id": 5895544372761461960,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Cambridge",
+            "rarity_permille": 5,
+            "document_id": 5406947231016182216,
+            "image": "catalog_export/Bow_Tie/models/Cambridge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heritage",
+            "rarity_permille": 5,
+            "document_id": 5411252141161473512,
+            "image": "catalog_export/Bow_Tie/models/Heritage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tie Fighter",
+            "rarity_permille": 5,
+            "document_id": 5417885082494986973,
+            "image": "catalog_export/Bow_Tie/models/Tie_Fighter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prism",
+            "rarity_permille": 5,
+            "document_id": 5406977428931241496,
+            "image": "catalog_export/Bow_Tie/models/Prism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvet Gold",
+            "rarity_permille": 5,
+            "document_id": 5411635003136176061,
+            "image": "catalog_export/Bow_Tie/models/Velvet_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Singularity",
+            "rarity_permille": 5,
+            "document_id": 5406882733492300631,
+            "image": "catalog_export/Bow_Tie/models/Singularity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Farfalle",
+            "rarity_permille": 5,
+            "document_id": 5406996790643814594,
+            "image": "catalog_export/Bow_Tie/models/Farfalle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dracarys",
+            "rarity_permille": 5,
+            "document_id": 5393362133494821910,
+            "image": "catalog_export/Bow_Tie/models/Dracarys.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Batwing",
+            "rarity_permille": 5,
+            "document_id": 5411528865904355186,
+            "image": "catalog_export/Bow_Tie/models/Batwing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firefly",
+            "rarity_permille": 5,
+            "document_id": 5440801035121620705,
+            "image": "catalog_export/Bow_Tie/models/Firefly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Lord",
+            "rarity_permille": 5,
+            "document_id": 5413333581097363171,
+            "image": "catalog_export/Bow_Tie/models/Dark_Lord.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Durov’s Dog",
+            "rarity_permille": 10,
+            "document_id": 5379942645617422056,
+            "image": "catalog_export/Bow_Tie/models/Durov’s_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doge Gem",
+            "rarity_permille": 10,
+            "document_id": 5411244667918382477,
+            "image": "catalog_export/Bow_Tie/models/Doge_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chebu",
+            "rarity_permille": 10,
+            "document_id": 5420578035579512436,
+            "image": "catalog_export/Bow_Tie/models/Chebu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baby Yoda",
+            "rarity_permille": 10,
+            "document_id": 5420097686437127275,
+            "image": "catalog_export/Bow_Tie/models/Baby_Yoda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bus Guys",
+            "rarity_permille": 10,
+            "document_id": 5411379130459518004,
+            "image": "catalog_export/Bow_Tie/models/Bus_Guys.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Serpent",
+            "rarity_permille": 15,
+            "document_id": 5411561859843125084,
+            "image": "catalog_export/Bow_Tie/models/The_Serpent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Raven",
+            "rarity_permille": 15,
+            "document_id": 5413375598762421141,
+            "image": "catalog_export/Bow_Tie/models/The_Raven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tortuga",
+            "rarity_permille": 15,
+            "document_id": 5384362128310300406,
+            "image": "catalog_export/Bow_Tie/models/Tortuga.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Lion",
+            "rarity_permille": 15,
+            "document_id": 5400208268414969003,
+            "image": "catalog_export/Bow_Tie/models/The_Lion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampire",
+            "rarity_permille": 15,
+            "document_id": 5411527238111752695,
+            "image": "catalog_export/Bow_Tie/models/Vampire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Badger",
+            "rarity_permille": 15,
+            "document_id": 5307824058748922768,
+            "image": "catalog_export/Bow_Tie/models/The_Badger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Union Jack",
+            "rarity_permille": 15,
+            "document_id": 5386638834639332596,
+            "image": "catalog_export/Bow_Tie/models/Union_Jack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gamepad",
+            "rarity_permille": 20,
+            "document_id": 5413558792002496766,
+            "image": "catalog_export/Bow_Tie/models/Gamepad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sailor Moon",
+            "rarity_permille": 20,
+            "document_id": 5400235674601287599,
+            "image": "catalog_export/Bow_Tie/models/Sailor_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Utyan",
+            "rarity_permille": 20,
+            "document_id": 5418311181905457701,
+            "image": "catalog_export/Bow_Tie/models/Utyan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spider Sense",
+            "rarity_permille": 20,
+            "document_id": 5409190616988939559,
+            "image": "catalog_export/Bow_Tie/models/Spider_Sense.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Creator",
+            "rarity_permille": 20,
+            "document_id": 5413399740773590835,
+            "image": "catalog_export/Bow_Tie/models/Creator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Despicable",
+            "rarity_permille": 20,
+            "document_id": 5429434275323736073,
+            "image": "catalog_export/Bow_Tie/models/Despicable.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Modern Art",
+            "rarity_permille": 25,
+            "document_id": 5416063591159720222,
+            "image": "catalog_export/Bow_Tie/models/Modern_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Morpho",
+            "rarity_permille": 25,
+            "document_id": 5411434093156005615,
+            "image": "catalog_export/Bow_Tie/models/Blue_Morpho.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Squid Tie",
+            "rarity_permille": 25,
+            "document_id": 5406595241266407472,
+            "image": "catalog_export/Bow_Tie/models/Squid_Tie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mondrian",
+            "rarity_permille": 25,
+            "document_id": 5386358807066599734,
+            "image": "catalog_export/Bow_Tie/models/Mondrian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elephant",
+            "rarity_permille": 25,
+            "document_id": 5359648645970945235,
+            "image": "catalog_export/Bow_Tie/models/Elephant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mistletoe",
+            "rarity_permille": 25,
+            "document_id": 5386830901281842318,
+            "image": "catalog_export/Bow_Tie/models/Mistletoe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 30,
+            "document_id": 5411315423209613247,
+            "image": "catalog_export/Bow_Tie/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ladybug",
+            "rarity_permille": 30,
+            "document_id": 5411128424628517912,
+            "image": "catalog_export/Bow_Tie/models/Ladybug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumblebee",
+            "rarity_permille": 30,
+            "document_id": 5411400832929262407,
+            "image": "catalog_export/Bow_Tie/models/Bumblebee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dribble",
+            "rarity_permille": 30,
+            "document_id": 5420265482219447175,
+            "image": "catalog_export/Bow_Tie/models/Dribble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Football",
+            "rarity_permille": 30,
+            "document_id": 5397937231442766605,
+            "image": "catalog_export/Bow_Tie/models/Football.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Irish Knot",
+            "rarity_permille": 30,
+            "document_id": 5399899752324166120,
+            "image": "catalog_export/Bow_Tie/models/Irish_Knot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Canada",
+            "rarity_permille": 30,
+            "document_id": 5404730997826681051,
+            "image": "catalog_export/Bow_Tie/models/Canada.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Volleyball",
+            "rarity_permille": 30,
+            "document_id": 5418175830306087396,
+            "image": "catalog_export/Bow_Tie/models/Volleyball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Billiards",
+            "rarity_permille": 30,
+            "document_id": 5418255613618579680,
+            "image": "catalog_export/Bow_Tie/models/Billiards.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eggplants",
+            "rarity_permille": 35,
+            "document_id": 5409026673792279826,
+            "image": "catalog_export/Bow_Tie/models/Eggplants.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherries",
+            "rarity_permille": 35,
+            "document_id": 5411139587248517537,
+            "image": "catalog_export/Bow_Tie/models/Cherries.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Rose",
+            "rarity_permille": 40,
+            "document_id": 5420266332622975183,
+            "image": "catalog_export/Bow_Tie/models/Red_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid’s Bow",
+            "rarity_permille": 40,
+            "document_id": 5407076595431142392,
+            "image": "catalog_export/Bow_Tie/models/Cupid’s_Bow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bordeaux",
+            "rarity_permille": 50,
+            "document_id": 5406739388958798088,
+            "image": "catalog_export/Bow_Tie/models/Bordeaux.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic",
+            "rarity_permille": 50,
+            "document_id": 5404632041780179304,
+            "image": "catalog_export/Bow_Tie/models/Classic.tgs",
+            "downloaded": true
+        }
+    ]
+}

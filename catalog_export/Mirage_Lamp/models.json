@@ -1,0 +1,371 @@
+{
+    "collection": "Mirage Lamp",
+    "gift_id": 5913351908466098791,
+    "models_count": 52,
+    "models": [
+        {
+            "name": "Warm Pixel",
+            "rarity_permille": 5,
+            "document_id": 5215476038477328208,
+            "image": "catalog_export/Mirage_Lamp/models/Warm_Pixel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson Shrine",
+            "rarity_permille": 5,
+            "document_id": 5192831471949227260,
+            "image": "catalog_export/Mirage_Lamp/models/Crimson_Shrine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iron Hearth",
+            "rarity_permille": 10,
+            "document_id": 5409279007415903489,
+            "image": "catalog_export/Mirage_Lamp/models/Iron_Hearth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Split Aura",
+            "rarity_permille": 10,
+            "document_id": 5215405527999228061,
+            "image": "catalog_export/Mirage_Lamp/models/Split_Aura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dream Prism",
+            "rarity_permille": 10,
+            "document_id": 5370848511929656800,
+            "image": "catalog_export/Mirage_Lamp/models/Dream_Prism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson Dusk",
+            "rarity_permille": 10,
+            "document_id": 5371075539605954073,
+            "image": "catalog_export/Mirage_Lamp/models/Crimson_Dusk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Glow",
+            "rarity_permille": 10,
+            "document_id": 5371074165216421428,
+            "image": "catalog_export/Mirage_Lamp/models/Soft_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ancestral Flame",
+            "rarity_permille": 10,
+            "document_id": 5215471584596238049,
+            "image": "catalog_export/Mirage_Lamp/models/Ancestral_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amber Alcove",
+            "rarity_permille": 10,
+            "document_id": 5195107048701864846,
+            "image": "catalog_export/Mirage_Lamp/models/Amber_Alcove.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Qamara",
+            "rarity_permille": 10,
+            "document_id": 5370577804435956537,
+            "image": "catalog_export/Mirage_Lamp/models/Qamara.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Filament",
+            "rarity_permille": 15,
+            "document_id": 5190578903336395995,
+            "image": "catalog_export/Mirage_Lamp/models/Golden_Filament.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silent Bell",
+            "rarity_permille": 15,
+            "document_id": 5409247186003206205,
+            "image": "catalog_export/Mirage_Lamp/models/Silent_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Forest",
+            "rarity_permille": 15,
+            "document_id": 5461103517328515512,
+            "image": "catalog_export/Mirage_Lamp/models/Deep_Forest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kul Sharif",
+            "rarity_permille": 15,
+            "document_id": 5215359361395762744,
+            "image": "catalog_export/Mirage_Lamp/models/Kul_Sharif.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rising Flame",
+            "rarity_permille": 15,
+            "document_id": 5427049808265255967,
+            "image": "catalog_export/Mirage_Lamp/models/Rising_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sacred Love",
+            "rarity_permille": 15,
+            "document_id": 5190407611450695379,
+            "image": "catalog_export/Mirage_Lamp/models/Sacred_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rising Sun",
+            "rarity_permille": 15,
+            "document_id": 5215560005087961877,
+            "image": "catalog_export/Mirage_Lamp/models/Rising_Sun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mosaic",
+            "rarity_permille": 15,
+            "document_id": 5377839129549644244,
+            "image": "catalog_export/Mirage_Lamp/models/Mosaic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald Star",
+            "rarity_permille": 15,
+            "document_id": 5370954550377225105,
+            "image": "catalog_export/Mirage_Lamp/models/Emerald_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Moon",
+            "rarity_permille": 15,
+            "document_id": 5215546785178624198,
+            "image": "catalog_export/Mirage_Lamp/models/Ruby_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Viridian Fire",
+            "rarity_permille": 15,
+            "document_id": 5370615247960841531,
+            "image": "catalog_export/Mirage_Lamp/models/Viridian_Fire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Comet",
+            "rarity_permille": 15,
+            "document_id": 5215563930688070872,
+            "image": "catalog_export/Mirage_Lamp/models/Ruby_Comet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Canopy",
+            "rarity_permille": 15,
+            "document_id": 5208497618564457684,
+            "image": "catalog_export/Mirage_Lamp/models/Green_Canopy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Mosque",
+            "rarity_permille": 20,
+            "document_id": 5452070213262552732,
+            "image": "catalog_export/Mirage_Lamp/models/Blue_Mosque.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rock Shrine",
+            "rarity_permille": 20,
+            "document_id": 5451982205087688594,
+            "image": "catalog_export/Mirage_Lamp/models/Rock_Shrine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlight",
+            "rarity_permille": 20,
+            "document_id": 5215517776969507423,
+            "image": "catalog_export/Mirage_Lamp/models/Starlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Captured Night",
+            "rarity_permille": 20,
+            "document_id": 5215424825287288011,
+            "image": "catalog_export/Mirage_Lamp/models/Captured_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moroccan",
+            "rarity_permille": 20,
+            "document_id": 5438309799471128951,
+            "image": "catalog_export/Mirage_Lamp/models/Moroccan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Wish",
+            "rarity_permille": 20,
+            "document_id": 5474217529951953966,
+            "image": "catalog_export/Mirage_Lamp/models/Crystal_Wish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Halo",
+            "rarity_permille": 20,
+            "document_id": 5409048234528120975,
+            "image": "catalog_export/Mirage_Lamp/models/Copper_Halo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Verdant Gold",
+            "rarity_permille": 20,
+            "document_id": 5404441693124601984,
+            "image": "catalog_export/Mirage_Lamp/models/Verdant_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tulip Petals",
+            "rarity_permille": 20,
+            "document_id": 5190433948190158363,
+            "image": "catalog_export/Mirage_Lamp/models/Tulip_Petals.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frost Bloom",
+            "rarity_permille": 20,
+            "document_id": 5370934248066816651,
+            "image": "catalog_export/Mirage_Lamp/models/Frost_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Tear",
+            "rarity_permille": 25,
+            "document_id": 5461067473962969863,
+            "image": "catalog_export/Mirage_Lamp/models/Azure_Tear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Generous Glow",
+            "rarity_permille": 25,
+            "document_id": 5215482450863499188,
+            "image": "catalog_export/Mirage_Lamp/models/Generous_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ivory Veil",
+            "rarity_permille": 25,
+            "document_id": 5417874057313954109,
+            "image": "catalog_export/Mirage_Lamp/models/Ivory_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magma Crown",
+            "rarity_permille": 25,
+            "document_id": 5217867716785908173,
+            "image": "catalog_export/Mirage_Lamp/models/Magma_Crown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eternal Jade",
+            "rarity_permille": 25,
+            "document_id": 5388856979089302482,
+            "image": "catalog_export/Mirage_Lamp/models/Eternal_Jade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearl Dome",
+            "rarity_permille": 25,
+            "document_id": 5375595301195261893,
+            "image": "catalog_export/Mirage_Lamp/models/Pearl_Dome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Agrabah",
+            "rarity_permille": 25,
+            "document_id": 5215348778596342994,
+            "image": "catalog_export/Mirage_Lamp/models/Agrabah.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Chalice",
+            "rarity_permille": 25,
+            "document_id": 5415704819656597741,
+            "image": "catalog_export/Mirage_Lamp/models/Silver_Chalice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celestia",
+            "rarity_permille": 25,
+            "document_id": 5215288146543027344,
+            "image": "catalog_export/Mirage_Lamp/models/Celestia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dream Orb",
+            "rarity_permille": 25,
+            "document_id": 5215623862661718904,
+            "image": "catalog_export/Mirage_Lamp/models/Dream_Orb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dancing Shadows",
+            "rarity_permille": 25,
+            "document_id": 5427039805286426144,
+            "image": "catalog_export/Mirage_Lamp/models/Dancing_Shadows.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oasis",
+            "rarity_permille": 30,
+            "document_id": 5215305730139136657,
+            "image": "catalog_export/Mirage_Lamp/models/Oasis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Purple",
+            "rarity_permille": 30,
+            "document_id": 5370605597169326097,
+            "image": "catalog_export/Mirage_Lamp/models/Mystic_Purple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosted Glass",
+            "rarity_permille": 30,
+            "document_id": 5195195808496004239,
+            "image": "catalog_export/Mirage_Lamp/models/Frosted_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlit Flower",
+            "rarity_permille": 30,
+            "document_id": 5215402628896301509,
+            "image": "catalog_export/Mirage_Lamp/models/Moonlit_Flower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Desert Jewel",
+            "rarity_permille": 30,
+            "document_id": 5469689118298515525,
+            "image": "catalog_export/Mirage_Lamp/models/Desert_Jewel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zahira",
+            "rarity_permille": 30,
+            "document_id": 5377403108764720995,
+            "image": "catalog_export/Mirage_Lamp/models/Zahira.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Gilded",
+            "rarity_permille": 30,
+            "document_id": 5370865979561649110,
+            "image": "catalog_export/Mirage_Lamp/models/White_Gilded.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fiery Leaf",
+            "rarity_permille": 30,
+            "document_id": 5454008948615062691,
+            "image": "catalog_export/Mirage_Lamp/models/Fiery_Leaf.tgs",
+            "downloaded": true
+        }
+    ]
+}

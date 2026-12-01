@@ -1,0 +1,567 @@
+{
+    "collection": "Loot Bag",
+    "gift_id": 5868659926187901653,
+    "models_count": 80,
+    "models": [
+        {
+            "name": "Circus",
+            "rarity_permille": 5,
+            "document_id": 5289643711293055119,
+            "image": "catalog_export/Loot_Bag/models/Circus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scrooge",
+            "rarity_permille": 5,
+            "document_id": 5291999410660599948,
+            "image": "catalog_export/Loot_Bag/models/Scrooge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Conductor",
+            "rarity_permille": 5,
+            "document_id": 5291984644563033374,
+            "image": "catalog_export/Loot_Bag/models/Conductor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Woof Pack",
+            "rarity_permille": 5,
+            "document_id": 5289861298631241937,
+            "image": "catalog_export/Loot_Bag/models/Woof_Pack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lust Beat",
+            "rarity_permille": 5,
+            "document_id": 5292042944449110542,
+            "image": "catalog_export/Loot_Bag/models/Lust_Beat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Purrse",
+            "rarity_permille": 5,
+            "document_id": 5292214348003959542,
+            "image": "catalog_export/Loot_Bag/models/Black_Purrse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Instabag",
+            "rarity_permille": 5,
+            "document_id": 5290023373517124057,
+            "image": "catalog_export/Loot_Bag/models/Instabag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightmare",
+            "rarity_permille": 5,
+            "document_id": 5292283827689906616,
+            "image": "catalog_export/Loot_Bag/models/Nightmare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pendragon",
+            "rarity_permille": 5,
+            "document_id": 5292195939774127101,
+            "image": "catalog_export/Loot_Bag/models/Pendragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glacier",
+            "rarity_permille": 5,
+            "document_id": 5291992903785144462,
+            "image": "catalog_export/Loot_Bag/models/Glacier.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Dart",
+            "rarity_permille": 5,
+            "document_id": 5290038075190178911,
+            "image": "catalog_export/Loot_Bag/models/Poison_Dart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Toys",
+            "rarity_permille": 5,
+            "document_id": 5289940394748961588,
+            "image": "catalog_export/Loot_Bag/models/Secret_Toys.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liberty",
+            "rarity_permille": 5,
+            "document_id": 5292073112299396572,
+            "image": "catalog_export/Loot_Bag/models/Liberty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Money Bag",
+            "rarity_permille": 5,
+            "document_id": 5291820310524354257,
+            "image": "catalog_export/Loot_Bag/models/Money_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Byte",
+            "rarity_permille": 5,
+            "document_id": 5291965604973017417,
+            "image": "catalog_export/Loot_Bag/models/Crypto_Byte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Travel Bag",
+            "rarity_permille": 5,
+            "document_id": 5291743546573873502,
+            "image": "catalog_export/Loot_Bag/models/Travel_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Punk",
+            "rarity_permille": 5,
+            "document_id": 5292059020511701739,
+            "image": "catalog_export/Loot_Bag/models/Crypto_Punk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Bag",
+            "rarity_permille": 5,
+            "document_id": 5292212191930385083,
+            "image": "catalog_export/Loot_Bag/models/Pepe_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Riot Pack",
+            "rarity_permille": 5,
+            "document_id": 5292079318527142146,
+            "image": "catalog_export/Loot_Bag/models/Riot_Pack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miranda",
+            "rarity_permille": 5,
+            "document_id": 5287606376376331242,
+            "image": "catalog_export/Loot_Bag/models/Miranda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Priestly",
+            "rarity_permille": 5,
+            "document_id": 5290030434443356081,
+            "image": "catalog_export/Loot_Bag/models/Priestly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ardente",
+            "rarity_permille": 5,
+            "document_id": 5292184738499419682,
+            "image": "catalog_export/Loot_Bag/models/Ardente.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "City Life",
+            "rarity_permille": 5,
+            "document_id": 5292080637082100939,
+            "image": "catalog_export/Loot_Bag/models/City_Life.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Panthera",
+            "rarity_permille": 5,
+            "document_id": 5287331846361737006,
+            "image": "catalog_export/Loot_Bag/models/Panthera.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fluorescent",
+            "rarity_permille": 5,
+            "document_id": 5291853622290703222,
+            "image": "catalog_export/Loot_Bag/models/Fluorescent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bouquet",
+            "rarity_permille": 5,
+            "document_id": 5287658354070545586,
+            "image": "catalog_export/Loot_Bag/models/Bouquet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Pulsar",
+            "rarity_permille": 10,
+            "document_id": 5287695539897396356,
+            "image": "catalog_export/Loot_Bag/models/Pink_Pulsar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Contour",
+            "rarity_permille": 10,
+            "document_id": 5287250418076774334,
+            "image": "catalog_export/Loot_Bag/models/Contour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night City",
+            "rarity_permille": 10,
+            "document_id": 5291752501580688380,
+            "image": "catalog_export/Loot_Bag/models/Night_City.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Boulevard",
+            "rarity_permille": 10,
+            "document_id": 5287329565734102592,
+            "image": "catalog_export/Loot_Bag/models/Boulevard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Road Trip",
+            "rarity_permille": 10,
+            "document_id": 5287673996341440108,
+            "image": "catalog_export/Loot_Bag/models/Road_Trip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Highway",
+            "rarity_permille": 10,
+            "document_id": 5291848906416612766,
+            "image": "catalog_export/Loot_Bag/models/Highway.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Faubourg",
+            "rarity_permille": 10,
+            "document_id": 5287427864650607686,
+            "image": "catalog_export/Loot_Bag/models/Faubourg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Metro Trench",
+            "rarity_permille": 10,
+            "document_id": 5292091748162495665,
+            "image": "catalog_export/Loot_Bag/models/Metro_Trench.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Arches",
+            "rarity_permille": 10,
+            "document_id": 5287458315968734382,
+            "image": "catalog_export/Loot_Bag/models/Dark_Arches.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Verso Blue",
+            "rarity_permille": 15,
+            "document_id": 5289646172309319160,
+            "image": "catalog_export/Loot_Bag/models/Verso_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steel Agate",
+            "rarity_permille": 15,
+            "document_id": 5291983871468922057,
+            "image": "catalog_export/Loot_Bag/models/Steel_Agate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vert d’Eau",
+            "rarity_permille": 15,
+            "document_id": 5291736236539537325,
+            "image": "catalog_export/Loot_Bag/models/Vert_d’Eau.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jaune Poussin",
+            "rarity_permille": 15,
+            "document_id": 5291990627452479706,
+            "image": "catalog_export/Loot_Bag/models/Jaune_Poussin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Satin Beige",
+            "rarity_permille": 15,
+            "document_id": 5292104508510333850,
+            "image": "catalog_export/Loot_Bag/models/Satin_Beige.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Courchevel",
+            "rarity_permille": 15,
+            "document_id": 5291855585090757272,
+            "image": "catalog_export/Loot_Bag/models/Courchevel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Menthol",
+            "rarity_permille": 15,
+            "document_id": 5292016809573114080,
+            "image": "catalog_export/Loot_Bag/models/Menthol.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aero Swift",
+            "rarity_permille": 15,
+            "document_id": 5292069556066478287,
+            "image": "catalog_export/Loot_Bag/models/Aero_Swift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rouge Royale",
+            "rarity_permille": 15,
+            "document_id": 5292220442562552933,
+            "image": "catalog_export/Loot_Bag/models/Rouge_Royale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anemone",
+            "rarity_permille": 15,
+            "document_id": 5291734986704053511,
+            "image": "catalog_export/Loot_Bag/models/Anemone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grizzly",
+            "rarity_permille": 15,
+            "document_id": 5291969839810765817,
+            "image": "catalog_export/Loot_Bag/models/Grizzly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Tyrien",
+            "rarity_permille": 15,
+            "document_id": 5287704902926105640,
+            "image": "catalog_export/Loot_Bag/models/Rose_Tyrien.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunrise Bands",
+            "rarity_permille": 15,
+            "document_id": 5287539121483441256,
+            "image": "catalog_export/Loot_Bag/models/Sunrise_Bands.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Reptile Noir",
+            "rarity_permille": 15,
+            "document_id": 5287636501276944971,
+            "image": "catalog_export/Loot_Bag/models/Reptile_Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Pony",
+            "rarity_permille": 15,
+            "document_id": 5285509556162571613,
+            "image": "catalog_export/Loot_Bag/models/White_Pony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Biscuit",
+            "rarity_permille": 15,
+            "document_id": 5287436841132257948,
+            "image": "catalog_export/Loot_Bag/models/Biscuit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropical",
+            "rarity_permille": 15,
+            "document_id": 5287539057058932754,
+            "image": "catalog_export/Loot_Bag/models/Tropical.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Serpent",
+            "rarity_permille": 15,
+            "document_id": 5287420881033784452,
+            "image": "catalog_export/Loot_Bag/models/Jade_Serpent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Stripes",
+            "rarity_permille": 15,
+            "document_id": 5287651434878230617,
+            "image": "catalog_export/Loot_Bag/models/Sunset_Stripes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Croc",
+            "rarity_permille": 15,
+            "document_id": 5292159058889958071,
+            "image": "catalog_export/Loot_Bag/models/Cherry_Croc.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aqua Atoll",
+            "rarity_permille": 15,
+            "document_id": 5285023125346479495,
+            "image": "catalog_export/Loot_Bag/models/Aqua_Atoll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Croc",
+            "rarity_permille": 15,
+            "document_id": 5287763086848058642,
+            "image": "catalog_export/Loot_Bag/models/Orange_Croc.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Gator",
+            "rarity_permille": 15,
+            "document_id": 5287552255493434968,
+            "image": "catalog_export/Loot_Bag/models/Silver_Gator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Suede",
+            "rarity_permille": 15,
+            "document_id": 5287727571763486677,
+            "image": "catalog_export/Loot_Bag/models/Soft_Suede.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Riviera",
+            "rarity_permille": 20,
+            "document_id": 5287422225358549607,
+            "image": "catalog_export/Loot_Bag/models/Riviera.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Studded Green",
+            "rarity_permille": 20,
+            "document_id": 5287682912693546156,
+            "image": "catalog_export/Loot_Bag/models/Studded_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Potamus",
+            "rarity_permille": 20,
+            "document_id": 5285325559763595796,
+            "image": "catalog_export/Loot_Bag/models/Potamus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome Clutch",
+            "rarity_permille": 20,
+            "document_id": 5287571355212995921,
+            "image": "catalog_export/Loot_Bag/models/Chrome_Clutch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matte Mint",
+            "rarity_permille": 20,
+            "document_id": 5284982632394812967,
+            "image": "catalog_export/Loot_Bag/models/Matte_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ombre",
+            "rarity_permille": 20,
+            "document_id": 5285427359078445888,
+            "image": "catalog_export/Loot_Bag/models/Ombre.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Argylle",
+            "rarity_permille": 20,
+            "document_id": 5287394174927138220,
+            "image": "catalog_export/Loot_Bag/models/Argylle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cortado",
+            "rarity_permille": 20,
+            "document_id": 5287606256117246036,
+            "image": "catalog_export/Loot_Bag/models/Cortado.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jaune Citrone",
+            "rarity_permille": 20,
+            "document_id": 5287586791325462660,
+            "image": "catalog_export/Loot_Bag/models/Jaune_Citrone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tressage",
+            "rarity_permille": 20,
+            "document_id": 5289957158006319202,
+            "image": "catalog_export/Loot_Bag/models/Tressage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bleu Officier",
+            "rarity_permille": 20,
+            "document_id": 5287421452264433887,
+            "image": "catalog_export/Loot_Bag/models/Bleu_Officier.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burgun Bag",
+            "rarity_permille": 20,
+            "document_id": 5285004339159525537,
+            "image": "catalog_export/Loot_Bag/models/Burgun_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tangerine",
+            "rarity_permille": 20,
+            "document_id": 5287328925783977903,
+            "image": "catalog_export/Loot_Bag/models/Tangerine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Red",
+            "rarity_permille": 20,
+            "document_id": 5287719600304185486,
+            "image": "catalog_export/Loot_Bag/models/Cherry_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vertigo",
+            "rarity_permille": 20,
+            "document_id": 5287412888099648167,
+            "image": "catalog_export/Loot_Bag/models/Vertigo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 20,
+            "document_id": 5287403254488001826,
+            "image": "catalog_export/Loot_Bag/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Racing Stripes",
+            "rarity_permille": 20,
+            "document_id": 5287252458186235039,
+            "image": "catalog_export/Loot_Bag/models/Racing_Stripes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cargo Citron",
+            "rarity_permille": 20,
+            "document_id": 5287297911825130690,
+            "image": "catalog_export/Loot_Bag/models/Cargo_Citron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Academic",
+            "rarity_permille": 20,
+            "document_id": 5292135578303749343,
+            "image": "catalog_export/Loot_Bag/models/Academic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zip Pocket",
+            "rarity_permille": 20,
+            "document_id": 5287477072090915861,
+            "image": "catalog_export/Loot_Bag/models/Zip_Pocket.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Ascot",
+            "rarity_permille": 20,
+            "document_id": 5287737205375135536,
+            "image": "catalog_export/Loot_Bag/models/Black_Ascot.tgs",
+            "downloaded": true
+        }
+    ]
+}

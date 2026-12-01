@@ -1,0 +1,1106 @@
+{
+    "collection": "Desk Calendar",
+    "gift_id": 5782988952268964995,
+    "models_count": 157,
+    "models": [
+        {
+            "name": "Burning Time",
+            "rarity_permille": 2,
+            "document_id": 5226718622180732394,
+            "image": "catalog_export/Desk_Calendar/models/Burning_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Independence",
+            "rarity_permille": 2,
+            "document_id": 5238073703962535808,
+            "image": "catalog_export/Desk_Calendar/models/Independence.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deadline",
+            "rarity_permille": 2,
+            "document_id": 5226588493261598754,
+            "image": "catalog_export/Desk_Calendar/models/Deadline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Balloon Face",
+            "rarity_permille": 2,
+            "document_id": 5226497315400871881,
+            "image": "catalog_export/Desk_Calendar/models/Balloon_Face.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Plans",
+            "rarity_permille": 3,
+            "document_id": 5231213666233244629,
+            "image": "catalog_export/Desk_Calendar/models/Pepe_Plans.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Adult Tasks",
+            "rarity_permille": 3,
+            "document_id": 5228764435362900200,
+            "image": "catalog_export/Desk_Calendar/models/Adult_Tasks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fawkes Night",
+            "rarity_permille": 2,
+            "document_id": 5237979060063199894,
+            "image": "catalog_export/Desk_Calendar/models/Fawkes_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hodler",
+            "rarity_permille": 5,
+            "document_id": 5233261334841289002,
+            "image": "catalog_export/Desk_Calendar/models/Hodler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peach Week",
+            "rarity_permille": 4,
+            "document_id": 5231124283668849849,
+            "image": "catalog_export/Desk_Calendar/models/Peach_Week.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Durov Day",
+            "rarity_permille": 5,
+            "document_id": 5231096091503515302,
+            "image": "catalog_export/Desk_Calendar/models/Durov_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celebration",
+            "rarity_permille": 4,
+            "document_id": 5226732198572355779,
+            "image": "catalog_export/Desk_Calendar/models/Celebration.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luftballons",
+            "rarity_permille": 3,
+            "document_id": 5226814902462605987,
+            "image": "catalog_export/Desk_Calendar/models/Luftballons.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fund Manager",
+            "rarity_permille": 4,
+            "document_id": 5231188729653127746,
+            "image": "catalog_export/Desk_Calendar/models/Fund_Manager.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Checklist",
+            "rarity_permille": 3,
+            "document_id": 5226581251946736406,
+            "image": "catalog_export/Desk_Calendar/models/Checklist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 5,
+            "document_id": 5226563981883240193,
+            "image": "catalog_export/Desk_Calendar/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tic Tac Toe",
+            "rarity_permille": 3,
+            "document_id": 5226652668662932471,
+            "image": "catalog_export/Desk_Calendar/models/Tic_Tac_Toe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sherlock",
+            "rarity_permille": 4,
+            "document_id": 5238147865162834575,
+            "image": "catalog_export/Desk_Calendar/models/Sherlock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Investor",
+            "rarity_permille": 5,
+            "document_id": 5231112502573555738,
+            "image": "catalog_export/Desk_Calendar/models/Investor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "May",
+            "rarity_permille": 5,
+            "document_id": 5228721683258437499,
+            "image": "catalog_export/Desk_Calendar/models/May.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "April",
+            "rarity_permille": 5,
+            "document_id": 5226794488483047978,
+            "image": "catalog_export/Desk_Calendar/models/April.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "June",
+            "rarity_permille": 5,
+            "document_id": 5226597108965993909,
+            "image": "catalog_export/Desk_Calendar/models/June.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "July",
+            "rarity_permille": 5,
+            "document_id": 5226819777250486498,
+            "image": "catalog_export/Desk_Calendar/models/July.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "August",
+            "rarity_permille": 5,
+            "document_id": 5228878440974804941,
+            "image": "catalog_export/Desk_Calendar/models/August.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Like Cycle",
+            "rarity_permille": 5,
+            "document_id": 5231457659030363535,
+            "image": "catalog_export/Desk_Calendar/models/Like_Cycle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heartbreak",
+            "rarity_permille": 6,
+            "document_id": 5231154137986521978,
+            "image": "catalog_export/Desk_Calendar/models/Heartbreak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saturday",
+            "rarity_permille": 5,
+            "document_id": 5231349099436992337,
+            "image": "catalog_export/Desk_Calendar/models/Saturday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "January",
+            "rarity_permille": 6,
+            "document_id": 5226843721693163228,
+            "image": "catalog_export/Desk_Calendar/models/January.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "February",
+            "rarity_permille": 6,
+            "document_id": 5229136637228772163,
+            "image": "catalog_export/Desk_Calendar/models/February.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "March",
+            "rarity_permille": 5,
+            "document_id": 5228969945253046484,
+            "image": "catalog_export/Desk_Calendar/models/March.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "September",
+            "rarity_permille": 5,
+            "document_id": 5226808906688260456,
+            "image": "catalog_export/Desk_Calendar/models/September.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festive Day",
+            "rarity_permille": 5,
+            "document_id": 5237832193656512382,
+            "image": "catalog_export/Desk_Calendar/models/Festive_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunday",
+            "rarity_permille": 6,
+            "document_id": 5231305453979328360,
+            "image": "catalog_export/Desk_Calendar/models/Sunday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Friday",
+            "rarity_permille": 6,
+            "document_id": 5231039964870894722,
+            "image": "catalog_export/Desk_Calendar/models/Friday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monday",
+            "rarity_permille": 5,
+            "document_id": 5228842281645139727,
+            "image": "catalog_export/Desk_Calendar/models/Monday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tuesday",
+            "rarity_permille": 5,
+            "document_id": 5226517544696837316,
+            "image": "catalog_export/Desk_Calendar/models/Tuesday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thursday",
+            "rarity_permille": 5,
+            "document_id": 5230982816036052696,
+            "image": "catalog_export/Desk_Calendar/models/Thursday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wednesday",
+            "rarity_permille": 5,
+            "document_id": 5237975748643417332,
+            "image": "catalog_export/Desk_Calendar/models/Wednesday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "December",
+            "rarity_permille": 5,
+            "document_id": 5228839721844631204,
+            "image": "catalog_export/Desk_Calendar/models/December.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "November",
+            "rarity_permille": 5,
+            "document_id": 5226556603129426135,
+            "image": "catalog_export/Desk_Calendar/models/November.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "October",
+            "rarity_permille": 5,
+            "document_id": 5226523862593726683,
+            "image": "catalog_export/Desk_Calendar/models/October.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kawaii",
+            "rarity_permille": 8,
+            "document_id": 5226835415226410578,
+            "image": "catalog_export/Desk_Calendar/models/Kawaii.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Day Five",
+            "rarity_permille": 7,
+            "document_id": 5226538654461096290,
+            "image": "catalog_export/Desk_Calendar/models/Day_Five.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gato Ocho",
+            "rarity_permille": 8,
+            "document_id": 5237785541721744303,
+            "image": "catalog_export/Desk_Calendar/models/Gato_Ocho.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rare Event",
+            "rarity_permille": 7,
+            "document_id": 5237787392852651297,
+            "image": "catalog_export/Desk_Calendar/models/Rare_Event.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ninety Nine",
+            "rarity_permille": 7,
+            "document_id": 5240144926171230880,
+            "image": "catalog_export/Desk_Calendar/models/Ninety_Nine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crossed Out",
+            "rarity_permille": 9,
+            "document_id": 5233594409555093013,
+            "image": "catalog_export/Desk_Calendar/models/Crossed_Out.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Planner",
+            "rarity_permille": 10,
+            "document_id": 5235963994551902172,
+            "image": "catalog_export/Desk_Calendar/models/Pink_Planner.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Years",
+            "rarity_permille": 10,
+            "document_id": 5229132514060167056,
+            "image": "catalog_export/Desk_Calendar/models/Golden_Years.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Newsprint",
+            "rarity_permille": 10,
+            "document_id": 5233429444156223307,
+            "image": "catalog_export/Desk_Calendar/models/Newsprint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Hearts",
+            "rarity_permille": 10,
+            "document_id": 5233453843865430003,
+            "image": "catalog_export/Desk_Calendar/models/Pink_Hearts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monochrome",
+            "rarity_permille": 9,
+            "document_id": 5233515377861879701,
+            "image": "catalog_export/Desk_Calendar/models/Monochrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shocktober",
+            "rarity_permille": 9,
+            "document_id": 5238149445710799919,
+            "image": "catalog_export/Desk_Calendar/models/Shocktober.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blank Page",
+            "rarity_permille": 8,
+            "document_id": 5228889951487160772,
+            "image": "catalog_export/Desk_Calendar/models/Blank_Page.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueprint",
+            "rarity_permille": 9,
+            "document_id": 5235875883297824772,
+            "image": "catalog_export/Desk_Calendar/models/Blueprint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Groundhog Day",
+            "rarity_permille": 9,
+            "document_id": 5237814653010076467,
+            "image": "catalog_export/Desk_Calendar/models/Groundhog_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fresh Start",
+            "rarity_permille": 8,
+            "document_id": 5226722934327896581,
+            "image": "catalog_export/Desk_Calendar/models/Fresh_Start.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Nineties",
+            "rarity_permille": 13,
+            "document_id": 5233711554788095699,
+            "image": "catalog_export/Desk_Calendar/models/The_Nineties.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Very Visible",
+            "rarity_permille": 13,
+            "document_id": 5233665362414823287,
+            "image": "catalog_export/Desk_Calendar/models/Very_Visible.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Binding",
+            "rarity_permille": 13,
+            "document_id": 5233707813871577215,
+            "image": "catalog_export/Desk_Calendar/models/Dark_Binding.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Path",
+            "rarity_permille": 14,
+            "document_id": 5233247977492995807,
+            "image": "catalog_export/Desk_Calendar/models/Fire_Path.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Time",
+            "rarity_permille": 13,
+            "document_id": 5233738690391466796,
+            "image": "catalog_export/Desk_Calendar/models/Party_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Flip",
+            "rarity_permille": 14,
+            "document_id": 5235804625495416769,
+            "image": "catalog_export/Desk_Calendar/models/Black_Flip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sticky Note",
+            "rarity_permille": 13,
+            "document_id": 5235809942664928129,
+            "image": "catalog_export/Desk_Calendar/models/Sticky_Note.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harvest",
+            "rarity_permille": 14,
+            "document_id": 5233621334705074337,
+            "image": "catalog_export/Desk_Calendar/models/Harvest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lilac Black",
+            "rarity_permille": 13,
+            "document_id": 5233705236891200085,
+            "image": "catalog_export/Desk_Calendar/models/Lilac_Black.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Ocean",
+            "rarity_permille": 13,
+            "document_id": 5233366797763241655,
+            "image": "catalog_export/Desk_Calendar/models/Deep_Ocean.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Flow",
+            "rarity_permille": 13,
+            "document_id": 5233465513291574951,
+            "image": "catalog_export/Desk_Calendar/models/Magic_Flow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavendays",
+            "rarity_permille": 14,
+            "document_id": 5233482697455724077,
+            "image": "catalog_export/Desk_Calendar/models/Lavendays.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Surfer",
+            "rarity_permille": 13,
+            "document_id": 5233541246449904135,
+            "image": "catalog_export/Desk_Calendar/models/Surfer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minting Date",
+            "rarity_permille": 13,
+            "document_id": 5233318084244172910,
+            "image": "catalog_export/Desk_Calendar/models/Minting_Date.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eco Friendly",
+            "rarity_permille": 13,
+            "document_id": 5233200028478108367,
+            "image": "catalog_export/Desk_Calendar/models/Eco_Friendly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plum Peach",
+            "rarity_permille": 14,
+            "document_id": 5233539760391221050,
+            "image": "catalog_export/Desk_Calendar/models/Plum_Peach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miami Beach",
+            "rarity_permille": 14,
+            "document_id": 5233730637327790685,
+            "image": "catalog_export/Desk_Calendar/models/Miami_Beach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Touch",
+            "rarity_permille": 13,
+            "document_id": 5233535465423926830,
+            "image": "catalog_export/Desk_Calendar/models/Golden_Touch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Front",
+            "rarity_permille": 13,
+            "document_id": 5233319153691024779,
+            "image": "catalog_export/Desk_Calendar/models/Purple_Front.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beet Diary",
+            "rarity_permille": 13,
+            "document_id": 5233682692607860016,
+            "image": "catalog_export/Desk_Calendar/models/Beet_Diary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Basic Blue",
+            "rarity_permille": 13,
+            "document_id": 5233625715571712742,
+            "image": "catalog_export/Desk_Calendar/models/Basic_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strong Circle",
+            "rarity_permille": 13,
+            "document_id": 5233483796967351683,
+            "image": "catalog_export/Desk_Calendar/models/Strong_Circle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Going Green",
+            "rarity_permille": 13,
+            "document_id": 5233631969044096044,
+            "image": "catalog_export/Desk_Calendar/models/Going_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beachy",
+            "rarity_permille": 13,
+            "document_id": 5233684938875762021,
+            "image": "catalog_export/Desk_Calendar/models/Beachy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bright Coral",
+            "rarity_permille": 13,
+            "document_id": 5233255983312040368,
+            "image": "catalog_export/Desk_Calendar/models/Bright_Coral.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leather Top",
+            "rarity_permille": 13,
+            "document_id": 5233266291233547111,
+            "image": "catalog_export/Desk_Calendar/models/Leather_Top.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Sky",
+            "rarity_permille": 13,
+            "document_id": 5233446392097171559,
+            "image": "catalog_export/Desk_Calendar/models/Blue_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Day",
+            "rarity_permille": 14,
+            "document_id": 5406638422867597985,
+            "image": "catalog_export/Desk_Calendar/models/Pink_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Suede",
+            "rarity_permille": 14,
+            "document_id": 5233297137688668518,
+            "image": "catalog_export/Desk_Calendar/models/Black_Suede.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Mint",
+            "rarity_permille": 13,
+            "document_id": 5235829433226518672,
+            "image": "catalog_export/Desk_Calendar/models/Purple_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Mood",
+            "rarity_permille": 13,
+            "document_id": 5233352993738350005,
+            "image": "catalog_export/Desk_Calendar/models/Orange_Mood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yellow Page",
+            "rarity_permille": 13,
+            "document_id": 5233671315239495494,
+            "image": "catalog_export/Desk_Calendar/models/Yellow_Page.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropical",
+            "rarity_permille": 13,
+            "document_id": 5233482302318733955,
+            "image": "catalog_export/Desk_Calendar/models/Tropical.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbie Day",
+            "rarity_permille": 13,
+            "document_id": 5233598055982328443,
+            "image": "catalog_export/Desk_Calendar/models/Barbie_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovely",
+            "rarity_permille": 14,
+            "document_id": 5233512092211897968,
+            "image": "catalog_export/Desk_Calendar/models/Lovely.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Leaf",
+            "rarity_permille": 13,
+            "document_id": 5233688323309985865,
+            "image": "catalog_export/Desk_Calendar/models/Gold_Leaf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunshine",
+            "rarity_permille": 13,
+            "document_id": 5233236170627902585,
+            "image": "catalog_export/Desk_Calendar/models/Sunshine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blossoms",
+            "rarity_permille": 14,
+            "document_id": 5233305955256527691,
+            "image": "catalog_export/Desk_Calendar/models/Blossoms.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon",
+            "rarity_permille": 13,
+            "document_id": 5233239026781155930,
+            "image": "catalog_export/Desk_Calendar/models/Lemon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Day",
+            "rarity_permille": 13,
+            "document_id": 5233610635941536345,
+            "image": "catalog_export/Desk_Calendar/models/Green_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Highlighter",
+            "rarity_permille": 13,
+            "document_id": 5233466385169935502,
+            "image": "catalog_export/Desk_Calendar/models/Highlighter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Top",
+            "rarity_permille": 13,
+            "document_id": 5233523108803010524,
+            "image": "catalog_export/Desk_Calendar/models/Choco_Top.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Pink",
+            "rarity_permille": 14,
+            "document_id": 5233291653015432639,
+            "image": "catalog_export/Desk_Calendar/models/Gold_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Pen",
+            "rarity_permille": 13,
+            "document_id": 5233352358083194664,
+            "image": "catalog_export/Desk_Calendar/models/Red_Pen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Óðinsdagr",
+            "rarity_permille": null,
+            "document_id": 5192779150657622348,
+            "image": "catalog_export/Desk_Calendar/models/Óðinsdagr.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Day of Mars",
+            "rarity_permille": null,
+            "document_id": 5463351997132476289,
+            "image": "catalog_export/Desk_Calendar/models/Day_of_Mars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celestial Map",
+            "rarity_permille": null,
+            "document_id": 5456193321737161897,
+            "image": "catalog_export/Desk_Calendar/models/Celestial_Map.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Loki’s Day",
+            "rarity_permille": null,
+            "document_id": 5467660502165394621,
+            "image": "catalog_export/Desk_Calendar/models/Loki’s_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "May the Fourth",
+            "rarity_permille": null,
+            "document_id": 5460876622796199971,
+            "image": "catalog_export/Desk_Calendar/models/May_the_Fourth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aphrodite",
+            "rarity_permille": null,
+            "document_id": 5463207097820813368,
+            "image": "catalog_export/Desk_Calendar/models/Aphrodite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Selena",
+            "rarity_permille": null,
+            "document_id": 5190831047981436735,
+            "image": "catalog_export/Desk_Calendar/models/Selena.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Týsdagr",
+            "rarity_permille": null,
+            "document_id": 5474490694166942127,
+            "image": "catalog_export/Desk_Calendar/models/Týsdagr.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frjádagr",
+            "rarity_permille": null,
+            "document_id": 5474227691844574092,
+            "image": "catalog_export/Desk_Calendar/models/Frjádagr.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Þórsdagr",
+            "rarity_permille": null,
+            "document_id": 5188614870626502636,
+            "image": "catalog_export/Desk_Calendar/models/Þórsdagr.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "TON Core",
+            "rarity_permille": null,
+            "document_id": 5447134063183823915,
+            "image": "catalog_export/Desk_Calendar/models/TON_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kronos",
+            "rarity_permille": null,
+            "document_id": 5463320149949977603,
+            "image": "catalog_export/Desk_Calendar/models/Kronos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Payday",
+            "rarity_permille": null,
+            "document_id": 5192802549639451576,
+            "image": "catalog_export/Desk_Calendar/models/Payday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Flush",
+            "rarity_permille": null,
+            "document_id": 5201824450567246438,
+            "image": "catalog_export/Desk_Calendar/models/Royal_Flush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sol Invictus",
+            "rarity_permille": null,
+            "document_id": 5202216009850720331,
+            "image": "catalog_export/Desk_Calendar/models/Sol_Invictus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shinto Shrine",
+            "rarity_permille": null,
+            "document_id": 5451710329362878490,
+            "image": "catalog_export/Desk_Calendar/models/Shinto_Shrine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucky Day",
+            "rarity_permille": null,
+            "document_id": 5458847190619295922,
+            "image": "catalog_export/Desk_Calendar/models/Lucky_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mánadagr",
+            "rarity_permille": null,
+            "document_id": 5201659742866411866,
+            "image": "catalog_export/Desk_Calendar/models/Mánadagr.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Treasure Map",
+            "rarity_permille": null,
+            "document_id": 5447312781067978808,
+            "image": "catalog_export/Desk_Calendar/models/Treasure_Map.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glam Day",
+            "rarity_permille": null,
+            "document_id": 5195265047663777422,
+            "image": "catalog_export/Desk_Calendar/models/Glam_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frog Day",
+            "rarity_permille": null,
+            "document_id": 5472156199052936817,
+            "image": "catalog_export/Desk_Calendar/models/Frog_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Date",
+            "rarity_permille": null,
+            "document_id": 5454023766252226876,
+            "image": "catalog_export/Desk_Calendar/models/First_Date.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Era",
+            "rarity_permille": null,
+            "document_id": 5474261952798691064,
+            "image": "catalog_export/Desk_Calendar/models/Space_Era.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Weekly Set",
+            "rarity_permille": null,
+            "document_id": 5474316284134986691,
+            "image": "catalog_export/Desk_Calendar/models/Weekly_Set.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grimoire",
+            "rarity_permille": null,
+            "document_id": 5190794446270138323,
+            "image": "catalog_export/Desk_Calendar/models/Grimoire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Seasons",
+            "rarity_permille": null,
+            "document_id": 5474537358986614733,
+            "image": "catalog_export/Desk_Calendar/models/Cat_Seasons.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Artwork",
+            "rarity_permille": null,
+            "document_id": 5195444521462176426,
+            "image": "catalog_export/Desk_Calendar/models/Artwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Party",
+            "rarity_permille": null,
+            "document_id": 5192932270536693777,
+            "image": "catalog_export/Desk_Calendar/models/Ghost_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zeus",
+            "rarity_permille": null,
+            "document_id": 5472130433544133585,
+            "image": "catalog_export/Desk_Calendar/models/Zeus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Outlaw",
+            "rarity_permille": null,
+            "document_id": 5470139724792368236,
+            "image": "catalog_export/Desk_Calendar/models/Outlaw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Samhain",
+            "rarity_permille": null,
+            "document_id": 5470057166931005386,
+            "image": "catalog_export/Desk_Calendar/models/Samhain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hermes",
+            "rarity_permille": null,
+            "document_id": 5469795045076930574,
+            "image": "catalog_export/Desk_Calendar/models/Hermes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Count Dracula",
+            "rarity_permille": null,
+            "document_id": 5462908022068132773,
+            "image": "catalog_export/Desk_Calendar/models/Count_Dracula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wedding",
+            "rarity_permille": null,
+            "document_id": 5188633820022219450,
+            "image": "catalog_export/Desk_Calendar/models/Wedding.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sekhmet",
+            "rarity_permille": null,
+            "document_id": 5193060020043946545,
+            "image": "catalog_export/Desk_Calendar/models/Sekhmet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyberpunk",
+            "rarity_permille": null,
+            "document_id": 5188405220387886398,
+            "image": "catalog_export/Desk_Calendar/models/Cyberpunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anniversary",
+            "rarity_permille": null,
+            "document_id": 5190960055914111337,
+            "image": "catalog_export/Desk_Calendar/models/Anniversary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crunch Time",
+            "rarity_permille": null,
+            "document_id": 5195457165845896078,
+            "image": "catalog_export/Desk_Calendar/models/Crunch_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mesozoic",
+            "rarity_permille": null,
+            "document_id": 5470046644261128981,
+            "image": "catalog_export/Desk_Calendar/models/Mesozoic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchestra",
+            "rarity_permille": null,
+            "document_id": 5472110517780781993,
+            "image": "catalog_export/Desk_Calendar/models/Orchestra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daily Bread",
+            "rarity_permille": null,
+            "document_id": 5463129105509687165,
+            "image": "catalog_export/Desk_Calendar/models/Daily_Bread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Helios",
+            "rarity_permille": null,
+            "document_id": 5463306384579792389,
+            "image": "catalog_export/Desk_Calendar/models/Helios.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "God of Wine",
+            "rarity_permille": null,
+            "document_id": 5456173247060024037,
+            "image": "catalog_export/Desk_Calendar/models/God_of_Wine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steampunk",
+            "rarity_permille": null,
+            "document_id": 5467848707632303372,
+            "image": "catalog_export/Desk_Calendar/models/Steampunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Launch Date",
+            "rarity_permille": null,
+            "document_id": 5465591625008848563,
+            "image": "catalog_export/Desk_Calendar/models/Launch_Date.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shuffle",
+            "rarity_permille": null,
+            "document_id": 5472079808764611209,
+            "image": "catalog_export/Desk_Calendar/models/Shuffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Time Spin",
+            "rarity_permille": null,
+            "document_id": 5472291932904397341,
+            "image": "catalog_export/Desk_Calendar/models/Time_Spin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holy Month",
+            "rarity_permille": null,
+            "document_id": 5456649026357202504,
+            "image": "catalog_export/Desk_Calendar/models/Holy_Month.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anno Domini",
+            "rarity_permille": null,
+            "document_id": 5454316317949598789,
+            "image": "catalog_export/Desk_Calendar/models/Anno_Domini.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "New Year",
+            "rarity_permille": null,
+            "document_id": 5195250341695758319,
+            "image": "catalog_export/Desk_Calendar/models/New_Year.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vacation",
+            "rarity_permille": null,
+            "document_id": 5188298284292148616,
+            "image": "catalog_export/Desk_Calendar/models/Vacation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shopping List",
+            "rarity_permille": null,
+            "document_id": 5447343554508655771,
+            "image": "catalog_export/Desk_Calendar/models/Shopping_List.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "April Fools",
+            "rarity_permille": null,
+            "document_id": 5472045685249446875,
+            "image": "catalog_export/Desk_Calendar/models/April_Fools.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Women’s Day",
+            "rarity_permille": null,
+            "document_id": 5469997419640952211,
+            "image": "catalog_export/Desk_Calendar/models/Women’s_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vintage",
+            "rarity_permille": null,
+            "document_id": 5465371537999693808,
+            "image": "catalog_export/Desk_Calendar/models/Vintage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yoga Time",
+            "rarity_permille": null,
+            "document_id": 5467491834504712190,
+            "image": "catalog_export/Desk_Calendar/models/Yoga_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toy Calendar",
+            "rarity_permille": null,
+            "document_id": 5456411183953255012,
+            "image": "catalog_export/Desk_Calendar/models/Toy_Calendar.tgs",
+            "downloaded": true
+        }
+    ]
+}

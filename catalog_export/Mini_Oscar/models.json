@@ -1,0 +1,707 @@
+{
+    "collection": "Mini Oscar",
+    "gift_id": 5879737836550226478,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Patina",
+            "rarity_permille": 5,
+            "document_id": 5233522219744782529,
+            "image": "catalog_export/Mini_Oscar/models/Patina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mango Tango",
+            "rarity_permille": 5,
+            "document_id": 5233607925817174212,
+            "image": "catalog_export/Mini_Oscar/models/Mango_Tango.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Dream",
+            "rarity_permille": 5,
+            "document_id": 5233736950929712431,
+            "image": "catalog_export/Mini_Oscar/models/Red_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prestige",
+            "rarity_permille": 5,
+            "document_id": 5233495530818003672,
+            "image": "catalog_export/Mini_Oscar/models/Prestige.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Premiere",
+            "rarity_permille": 5,
+            "document_id": 5233735640964687688,
+            "image": "catalog_export/Mini_Oscar/models/Premiere.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Sky",
+            "rarity_permille": 5,
+            "document_id": 5231308847003493728,
+            "image": "catalog_export/Mini_Oscar/models/Golden_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radioactive",
+            "rarity_permille": 5,
+            "document_id": 5233618787789465063,
+            "image": "catalog_export/Mini_Oscar/models/Radioactive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Makeup",
+            "rarity_permille": 5,
+            "document_id": 5231451049075696350,
+            "image": "catalog_export/Mini_Oscar/models/Makeup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jokester",
+            "rarity_permille": 5,
+            "document_id": 5233202747192401107,
+            "image": "catalog_export/Mini_Oscar/models/Jokester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fiery-Hot",
+            "rarity_permille": 5,
+            "document_id": 5233221730947849974,
+            "image": "catalog_export/Mini_Oscar/models/Fiery-Hot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nominee",
+            "rarity_permille": 5,
+            "document_id": 5233226506951484352,
+            "image": "catalog_export/Mini_Oscar/models/Nominee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Molten Gold",
+            "rarity_permille": 5,
+            "document_id": 5233558778506406252,
+            "image": "catalog_export/Mini_Oscar/models/Molten_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Zebra",
+            "rarity_permille": 5,
+            "document_id": 5233350202009608588,
+            "image": "catalog_export/Mini_Oscar/models/Silver_Zebra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 5,
+            "document_id": 5233598017327622018,
+            "image": "catalog_export/Mini_Oscar/models/Leopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Giraffe",
+            "rarity_permille": 5,
+            "document_id": 5231374980909917170,
+            "image": "catalog_export/Mini_Oscar/models/Giraffe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet",
+            "rarity_permille": 5,
+            "document_id": 5233242316726099876,
+            "image": "catalog_export/Mini_Oscar/models/Violet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 5,
+            "document_id": 5233710051549535386,
+            "image": "catalog_export/Mini_Oscar/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Woody Allen",
+            "rarity_permille": 5,
+            "document_id": 5231197478501507582,
+            "image": "catalog_export/Mini_Oscar/models/Woody_Allen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Shots",
+            "rarity_permille": 5,
+            "document_id": 5231201532950635438,
+            "image": "catalog_export/Mini_Oscar/models/Hot_Shots.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Screen",
+            "rarity_permille": 5,
+            "document_id": 5231202366174291589,
+            "image": "catalog_export/Mini_Oscar/models/Silver_Screen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Sky",
+            "rarity_permille": 5,
+            "document_id": 5233680536534279300,
+            "image": "catalog_export/Mini_Oscar/models/Blue_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Feet",
+            "rarity_permille": 5,
+            "document_id": 5233232266502627592,
+            "image": "catalog_export/Mini_Oscar/models/Cold_Feet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solid Bronze",
+            "rarity_permille": 5,
+            "document_id": 5233657713078068155,
+            "image": "catalog_export/Mini_Oscar/models/Solid_Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Carpet",
+            "rarity_permille": 5,
+            "document_id": 5233662523441438894,
+            "image": "catalog_export/Mini_Oscar/models/Red_Carpet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trailer",
+            "rarity_permille": 5,
+            "document_id": 5233688576713056230,
+            "image": "catalog_export/Mini_Oscar/models/Trailer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Gummy",
+            "rarity_permille": 5,
+            "document_id": 5231157058564284563,
+            "image": "catalog_export/Mini_Oscar/models/Sour_Gummy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlight",
+            "rarity_permille": 5,
+            "document_id": 5230933041660058735,
+            "image": "catalog_export/Mini_Oscar/models/Starlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Idol",
+            "rarity_permille": 5,
+            "document_id": 5231004741844098076,
+            "image": "catalog_export/Mini_Oscar/models/Sunset_Idol.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Boulevard",
+            "rarity_permille": 5,
+            "document_id": 5233722451120121176,
+            "image": "catalog_export/Mini_Oscar/models/Boulevard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobalt",
+            "rarity_permille": 5,
+            "document_id": 5233490213648490477,
+            "image": "catalog_export/Mini_Oscar/models/Cobalt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grenadine",
+            "rarity_permille": 5,
+            "document_id": 5231465145158360321,
+            "image": "catalog_export/Mini_Oscar/models/Grenadine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 5,
+            "document_id": 5233518624857154041,
+            "image": "catalog_export/Mini_Oscar/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grape Cola",
+            "rarity_permille": 5,
+            "document_id": 5231191018870697930,
+            "image": "catalog_export/Mini_Oscar/models/Grape_Cola.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightmare",
+            "rarity_permille": 5,
+            "document_id": 5233659272151196130,
+            "image": "catalog_export/Mini_Oscar/models/Nightmare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spirulina",
+            "rarity_permille": 5,
+            "document_id": 5231259862901479927,
+            "image": "catalog_export/Mini_Oscar/models/Spirulina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hobgoblin",
+            "rarity_permille": 5,
+            "document_id": 5233744969633653087,
+            "image": "catalog_export/Mini_Oscar/models/Hobgoblin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zesty",
+            "rarity_permille": 5,
+            "document_id": 5233352912133973834,
+            "image": "catalog_export/Mini_Oscar/models/Zesty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Police",
+            "rarity_permille": 5,
+            "document_id": 5233298842790683235,
+            "image": "catalog_export/Mini_Oscar/models/Neon_Police.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana",
+            "rarity_permille": 5,
+            "document_id": 5231188102587899411,
+            "image": "catalog_export/Mini_Oscar/models/Banana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nebula",
+            "rarity_permille": 5,
+            "document_id": 5233428640997333836,
+            "image": "catalog_export/Mini_Oscar/models/Nebula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Regent",
+            "rarity_permille": 5,
+            "document_id": 5233739686823880286,
+            "image": "catalog_export/Mini_Oscar/models/Regent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Lagoon",
+            "rarity_permille": 5,
+            "document_id": 5233701367125665930,
+            "image": "catalog_export/Mini_Oscar/models/Blue_Lagoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fading Flare",
+            "rarity_permille": 5,
+            "document_id": 5233692540967873806,
+            "image": "catalog_export/Mini_Oscar/models/Fading_Flare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Producer",
+            "rarity_permille": 5,
+            "document_id": 5231082618191111353,
+            "image": "catalog_export/Mini_Oscar/models/Producer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Khajiit",
+            "rarity_permille": 10,
+            "document_id": 5231277661245956037,
+            "image": "catalog_export/Mini_Oscar/models/Khajiit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Android",
+            "rarity_permille": 10,
+            "document_id": 5233402656445194673,
+            "image": "catalog_export/Mini_Oscar/models/Android.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ballerino",
+            "rarity_permille": 10,
+            "document_id": 5233329199619531555,
+            "image": "catalog_export/Mini_Oscar/models/Ballerino.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Catwoman",
+            "rarity_permille": 10,
+            "document_id": 5233511963362889762,
+            "image": "catalog_export/Mini_Oscar/models/Catwoman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skeleton",
+            "rarity_permille": 10,
+            "document_id": 5233561686199264306,
+            "image": "catalog_export/Mini_Oscar/models/Skeleton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Finest Fish",
+            "rarity_permille": 10,
+            "document_id": 5233188663994640472,
+            "image": "catalog_export/Mini_Oscar/models/Finest_Fish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gas Mask",
+            "rarity_permille": 10,
+            "document_id": 5233273326389979294,
+            "image": "catalog_export/Mini_Oscar/models/Gas_Mask.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amanita",
+            "rarity_permille": 10,
+            "document_id": 5233561497220702013,
+            "image": "catalog_export/Mini_Oscar/models/Amanita.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stuntman",
+            "rarity_permille": 10,
+            "document_id": 5231473258351584920,
+            "image": "catalog_export/Mini_Oscar/models/Stuntman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin",
+            "rarity_permille": 10,
+            "document_id": 5233587958514214933,
+            "image": "catalog_export/Mini_Oscar/models/Pumpkin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Martian",
+            "rarity_permille": 10,
+            "document_id": 5231203899477614829,
+            "image": "catalog_export/Mini_Oscar/models/Martian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brain Slug",
+            "rarity_permille": 10,
+            "document_id": 5233501346203722495,
+            "image": "catalog_export/Mini_Oscar/models/Brain_Slug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eye Candy",
+            "rarity_permille": 10,
+            "document_id": 5230951381170416084,
+            "image": "catalog_export/Mini_Oscar/models/Eye_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blockbuster",
+            "rarity_permille": 10,
+            "document_id": 5233742500027458124,
+            "image": "catalog_export/Mini_Oscar/models/Blockbuster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moai Figure",
+            "rarity_permille": 10,
+            "document_id": 5230934712402339213,
+            "image": "catalog_export/Mini_Oscar/models/Moai_Figure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mars Attacks",
+            "rarity_permille": 10,
+            "document_id": 5233187607432684720,
+            "image": "catalog_export/Mini_Oscar/models/Mars_Attacks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rear End",
+            "rarity_permille": 10,
+            "document_id": 5233566286109236985,
+            "image": "catalog_export/Mini_Oscar/models/Rear_End.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pigeon",
+            "rarity_permille": 15,
+            "document_id": 5233252998309766859,
+            "image": "catalog_export/Mini_Oscar/models/Pigeon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chieftain",
+            "rarity_permille": 15,
+            "document_id": 5233600624372769681,
+            "image": "catalog_export/Mini_Oscar/models/Chieftain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sprunki",
+            "rarity_permille": 15,
+            "document_id": 5233397906211365024,
+            "image": "catalog_export/Mini_Oscar/models/Sprunki.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spidey",
+            "rarity_permille": 15,
+            "document_id": 5233491948815281239,
+            "image": "catalog_export/Mini_Oscar/models/Spidey.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Best Comedy",
+            "rarity_permille": 15,
+            "document_id": 5233477418940919757,
+            "image": "catalog_export/Mini_Oscar/models/Best_Comedy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brainiac",
+            "rarity_permille": 15,
+            "document_id": 5233598043097432374,
+            "image": "catalog_export/Mini_Oscar/models/Brainiac.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Undead",
+            "rarity_permille": 15,
+            "document_id": 5233427270902770694,
+            "image": "catalog_export/Mini_Oscar/models/Undead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyclopes",
+            "rarity_permille": 15,
+            "document_id": 5231419030094504601,
+            "image": "catalog_export/Mini_Oscar/models/Cyclopes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Main Villain",
+            "rarity_permille": 15,
+            "document_id": 5233321962599638607,
+            "image": "catalog_export/Mini_Oscar/models/Main_Villain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Guard",
+            "rarity_permille": 15,
+            "document_id": 5233722730292994766,
+            "image": "catalog_export/Mini_Oscar/models/Pink_Guard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crusader",
+            "rarity_permille": 15,
+            "document_id": 5233516168135861476,
+            "image": "catalog_export/Mini_Oscar/models/Crusader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Static",
+            "rarity_permille": 15,
+            "document_id": 5230991852647244897,
+            "image": "catalog_export/Mini_Oscar/models/Static.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Deep",
+            "rarity_permille": 15,
+            "document_id": 5233217728038331843,
+            "image": "catalog_export/Mini_Oscar/models/The_Deep.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Side",
+            "rarity_permille": 15,
+            "document_id": 5233255424966285632,
+            "image": "catalog_export/Mini_Oscar/models/Dark_Side.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Claus",
+            "rarity_permille": 15,
+            "document_id": 5233720578514382501,
+            "image": "catalog_export/Mini_Oscar/models/Santa_Claus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Viking",
+            "rarity_permille": 15,
+            "document_id": 5233646030767021539,
+            "image": "catalog_export/Mini_Oscar/models/Viking.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mummy",
+            "rarity_permille": 15,
+            "document_id": 5233200844521889617,
+            "image": "catalog_export/Mini_Oscar/models/Mummy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Welder",
+            "rarity_permille": 15,
+            "document_id": 5233308300308670230,
+            "image": "catalog_export/Mini_Oscar/models/Welder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pirate",
+            "rarity_permille": 15,
+            "document_id": 5231186333061372472,
+            "image": "catalog_export/Mini_Oscar/models/Pirate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golfer",
+            "rarity_permille": 15,
+            "document_id": 5231045578393151599,
+            "image": "catalog_export/Mini_Oscar/models/Golfer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tribal Idol",
+            "rarity_permille": 15,
+            "document_id": 5230985040829111218,
+            "image": "catalog_export/Mini_Oscar/models/Tribal_Idol.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aztec God",
+            "rarity_permille": 15,
+            "document_id": 5231328973220241450,
+            "image": "catalog_export/Mini_Oscar/models/Aztec_God.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pharaoh",
+            "rarity_permille": 15,
+            "document_id": 5233688276065346263,
+            "image": "catalog_export/Mini_Oscar/models/Pharaoh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flexible",
+            "rarity_permille": 15,
+            "document_id": 5233594937836068831,
+            "image": "catalog_export/Mini_Oscar/models/Flexible.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dracula",
+            "rarity_permille": 15,
+            "document_id": 5231140385501242188,
+            "image": "catalog_export/Mini_Oscar/models/Dracula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Speaker",
+            "rarity_permille": 15,
+            "document_id": 5233320313332195052,
+            "image": "catalog_export/Mini_Oscar/models/Speaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Robocop",
+            "rarity_permille": 15,
+            "document_id": 5233353028098091742,
+            "image": "catalog_export/Mini_Oscar/models/Robocop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scream",
+            "rarity_permille": 15,
+            "document_id": 5233320377756706384,
+            "image": "catalog_export/Mini_Oscar/models/Scream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Legionary",
+            "rarity_permille": 15,
+            "document_id": 5233586399441085822,
+            "image": "catalog_export/Mini_Oscar/models/Legionary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Knight",
+            "rarity_permille": 15,
+            "document_id": 5233725436122393055,
+            "image": "catalog_export/Mini_Oscar/models/Dark_Knight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astronaut",
+            "rarity_permille": 15,
+            "document_id": 5233744020445882453,
+            "image": "catalog_export/Mini_Oscar/models/Astronaut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seraphim",
+            "rarity_permille": 15,
+            "document_id": 5233553276653298978,
+            "image": "catalog_export/Mini_Oscar/models/Seraphim.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caveman",
+            "rarity_permille": 15,
+            "document_id": 5233283093145607038,
+            "image": "catalog_export/Mini_Oscar/models/Caveman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poseidon",
+            "rarity_permille": 15,
+            "document_id": 5233689147943708361,
+            "image": "catalog_export/Mini_Oscar/models/Poseidon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Action Film",
+            "rarity_permille": 20,
+            "document_id": 5233346053071199589,
+            "image": "catalog_export/Mini_Oscar/models/Action_Film.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electric",
+            "rarity_permille": 20,
+            "document_id": 5233610893639575610,
+            "image": "catalog_export/Mini_Oscar/models/Electric.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Christmas",
+            "rarity_permille": 20,
+            "document_id": 5233555381187274131,
+            "image": "catalog_export/Mini_Oscar/models/Christmas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Laser Scan",
+            "rarity_permille": 20,
+            "document_id": 5233392524617341681,
+            "image": "catalog_export/Mini_Oscar/models/Laser_Scan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Freeze",
+            "rarity_permille": 20,
+            "document_id": 5231299466794919085,
+            "image": "catalog_export/Mini_Oscar/models/Deep_Freeze.tgs",
+            "downloaded": true
+        }
+    ]
+}

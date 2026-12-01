@@ -1,0 +1,371 @@
+{
+    "collection": "Timeless Book",
+    "gift_id": 5886387158889005864,
+    "models_count": 52,
+    "models": [
+        {
+            "name": "Death Note",
+            "rarity_permille": 1,
+            "document_id": 5258138317995677843,
+            "image": "catalog_export/Timeless_Book/models/Death_Note.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Ledger",
+            "rarity_permille": 2,
+            "document_id": 5298610417596140879,
+            "image": "catalog_export/Timeless_Book/models/The_Ledger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Token Vault",
+            "rarity_permille": 2,
+            "document_id": 5296782041428302422,
+            "image": "catalog_export/Timeless_Book/models/Token_Vault.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evidence",
+            "rarity_permille": 5,
+            "document_id": 5287420095054779073,
+            "image": "catalog_export/Timeless_Book/models/Evidence.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Journal 1",
+            "rarity_permille": 5,
+            "document_id": 5244772676123270471,
+            "image": "catalog_export/Timeless_Book/models/Journal_1.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kamasutra",
+            "rarity_permille": 5,
+            "document_id": 5323499310694831163,
+            "image": "catalog_export/Timeless_Book/models/Kamasutra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tom’s Diary",
+            "rarity_permille": 5,
+            "document_id": 5251692066005622307,
+            "image": "catalog_export/Timeless_Book/models/Tom’s_Diary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebel Dog",
+            "rarity_permille": 5,
+            "document_id": 5242555021299585440,
+            "image": "catalog_export/Timeless_Book/models/Rebel_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fairy Tales",
+            "rarity_permille": 10,
+            "document_id": 5244649938842849296,
+            "image": "catalog_export/Timeless_Book/models/Fairy_Tales.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Age",
+            "rarity_permille": 10,
+            "document_id": 5296450684701418622,
+            "image": "catalog_export/Timeless_Book/models/Dragon_Age.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monster Book",
+            "rarity_permille": 10,
+            "document_id": 5323390407504070048,
+            "image": "catalog_export/Timeless_Book/models/Monster_Book.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fahrenheit 451",
+            "rarity_permille": 10,
+            "document_id": 5275978963603198403,
+            "image": "catalog_export/Timeless_Book/models/Fahrenheit_451.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovecraft",
+            "rarity_permille": 10,
+            "document_id": 5278546233059737841,
+            "image": "catalog_export/Timeless_Book/models/Lovecraft.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Froges",
+            "rarity_permille": 10,
+            "document_id": 5230934149761634099,
+            "image": "catalog_export/Timeless_Book/models/Froges.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "E-Reader",
+            "rarity_permille": 15,
+            "document_id": 5393499254620722876,
+            "image": "catalog_export/Timeless_Book/models/E-Reader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Metro",
+            "rarity_permille": 15,
+            "document_id": 5449718190387008347,
+            "image": "catalog_export/Timeless_Book/models/Metro.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Billy Milligan",
+            "rarity_permille": 15,
+            "document_id": 5242710280072369164,
+            "image": "catalog_export/Timeless_Book/models/Billy_Milligan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astrology",
+            "rarity_permille": 15,
+            "document_id": 5278527945088996503,
+            "image": "catalog_export/Timeless_Book/models/Astrology.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wisdom Scroll",
+            "rarity_permille": 15,
+            "document_id": 5215446815519841035,
+            "image": "catalog_export/Timeless_Book/models/Wisdom_Scroll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liberty Scroll",
+            "rarity_permille": 15,
+            "document_id": 5395516562104945993,
+            "image": "catalog_export/Timeless_Book/models/Liberty_Scroll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hitchhiker",
+            "rarity_permille": 15,
+            "document_id": 5231008886487552880,
+            "image": "catalog_export/Timeless_Book/models/Hitchhiker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Tome",
+            "rarity_permille": 20,
+            "document_id": 5244863909818571734,
+            "image": "catalog_export/Timeless_Book/models/Crystal_Tome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ulysses",
+            "rarity_permille": 20,
+            "document_id": 5217654716472793124,
+            "image": "catalog_export/Timeless_Book/models/Ulysses.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystique",
+            "rarity_permille": 20,
+            "document_id": 5296264987495404686,
+            "image": "catalog_export/Timeless_Book/models/Mystique.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unfinished",
+            "rarity_permille": 20,
+            "document_id": 5249381781622267019,
+            "image": "catalog_export/Timeless_Book/models/Unfinished.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lord of Flies",
+            "rarity_permille": 20,
+            "document_id": 5278437733595909100,
+            "image": "catalog_export/Timeless_Book/models/Lord_of_Flies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Big Brother",
+            "rarity_permille": 20,
+            "document_id": 5305521075809983116,
+            "image": "catalog_export/Timeless_Book/models/Big_Brother.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rocket Science",
+            "rarity_permille": 20,
+            "document_id": 5244747627873999685,
+            "image": "catalog_export/Timeless_Book/models/Rocket_Science.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crazy Book",
+            "rarity_permille": 20,
+            "document_id": 5449600203340422880,
+            "image": "catalog_export/Timeless_Book/models/Crazy_Book.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiny Kingdom",
+            "rarity_permille": 20,
+            "document_id": 5447145792739515951,
+            "image": "catalog_export/Timeless_Book/models/Tiny_Kingdom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burn Book",
+            "rarity_permille": 20,
+            "document_id": 5278351963099008923,
+            "image": "catalog_export/Timeless_Book/models/Burn_Book.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Songbook",
+            "rarity_permille": 20,
+            "document_id": 5449585591861677063,
+            "image": "catalog_export/Timeless_Book/models/Songbook.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Chapter",
+            "rarity_permille": 20,
+            "document_id": 5449836645585033545,
+            "image": "catalog_export/Timeless_Book/models/Secret_Chapter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unipedia",
+            "rarity_permille": 25,
+            "document_id": 5287767119822361737,
+            "image": "catalog_export/Timeless_Book/models/Unipedia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anatomy",
+            "rarity_permille": 25,
+            "document_id": 5258214695399101101,
+            "image": "catalog_export/Timeless_Book/models/Anatomy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Files",
+            "rarity_permille": 25,
+            "document_id": 5449888490135263403,
+            "image": "catalog_export/Timeless_Book/models/Secret_Files.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Animator",
+            "rarity_permille": 25,
+            "document_id": 5244984929112068573,
+            "image": "catalog_export/Timeless_Book/models/Animator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Voodoo",
+            "rarity_permille": 25,
+            "document_id": 5323346882305493484,
+            "image": "catalog_export/Timeless_Book/models/Voodoo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pirate Tales",
+            "rarity_permille": 25,
+            "document_id": 5244734781626812258,
+            "image": "catalog_export/Timeless_Book/models/Pirate_Tales.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Story",
+            "rarity_permille": 25,
+            "document_id": 5449423998012138743,
+            "image": "catalog_export/Timeless_Book/models/Love_Story.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Divine Comedy",
+            "rarity_permille": 25,
+            "document_id": 5231253304486431901,
+            "image": "catalog_export/Timeless_Book/models/Divine_Comedy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Nine",
+            "rarity_permille": 30,
+            "document_id": 5449885573852468231,
+            "image": "catalog_export/Timeless_Book/models/Ice_Nine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shakespeare",
+            "rarity_permille": 30,
+            "document_id": 5449373033930200440,
+            "image": "catalog_export/Timeless_Book/models/Shakespeare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clay Tablets",
+            "rarity_permille": 30,
+            "document_id": 5253468614803100521,
+            "image": "catalog_export/Timeless_Book/models/Clay_Tablets.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chemistry",
+            "rarity_permille": 30,
+            "document_id": 5449646971239305476,
+            "image": "catalog_export/Timeless_Book/models/Chemistry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paleontology",
+            "rarity_permille": 35,
+            "document_id": 5233459564761880014,
+            "image": "catalog_export/Timeless_Book/models/Paleontology.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alphabet",
+            "rarity_permille": 35,
+            "document_id": 5296677201276609772,
+            "image": "catalog_export/Timeless_Book/models/Alphabet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Herbarium",
+            "rarity_permille": 35,
+            "document_id": 5298792738957861012,
+            "image": "catalog_export/Timeless_Book/models/Herbarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Geometry",
+            "rarity_permille": 35,
+            "document_id": 5287437798909975878,
+            "image": "catalog_export/Timeless_Book/models/Geometry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cookbook",
+            "rarity_permille": 35,
+            "document_id": 5258027056867874336,
+            "image": "catalog_export/Timeless_Book/models/Cookbook.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Academic",
+            "rarity_permille": 35,
+            "document_id": 5287334436227030398,
+            "image": "catalog_export/Timeless_Book/models/Academic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Animal Friends",
+            "rarity_permille": 35,
+            "document_id": 5287708231525767121,
+            "image": "catalog_export/Timeless_Book/models/Animal_Friends.tgs",
+            "downloaded": true
+        }
+    ]
+}

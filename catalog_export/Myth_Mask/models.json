@@ -1,0 +1,945 @@
+{
+    "collection": "Myth Mask",
+    "gift_id": 5775966332847654507,
+    "models_count": 134,
+    "models": [
+        {
+            "name": "Dark Knight",
+            "rarity_permille": 1,
+            "document_id": 5407120116334769280,
+            "image": "catalog_export/Myth_Mask/models/Dark_Knight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Howler",
+            "rarity_permille": 1,
+            "document_id": 5417969714825569820,
+            "image": "catalog_export/Myth_Mask/models/Night_Howler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iron Maiden",
+            "rarity_permille": 2,
+            "document_id": 5402563130263907866,
+            "image": "catalog_export/Myth_Mask/models/Iron_Maiden.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plague Doctor",
+            "rarity_permille": 2,
+            "document_id": 5391267331915688363,
+            "image": "catalog_export/Myth_Mask/models/Plague_Doctor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Billy Puppet",
+            "rarity_permille": 3,
+            "document_id": 5391251358932312537,
+            "image": "catalog_export/Myth_Mask/models/Billy_Puppet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Enderman",
+            "rarity_permille": 3,
+            "document_id": 5402551937579133635,
+            "image": "catalog_export/Myth_Mask/models/Enderman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kinkster",
+            "rarity_permille": 3,
+            "document_id": 5371099836235948923,
+            "image": "catalog_export/Myth_Mask/models/Kinkster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellspawn",
+            "rarity_permille": 2,
+            "document_id": 5422475174173781327,
+            "image": "catalog_export/Myth_Mask/models/Hellspawn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hannibal",
+            "rarity_permille": 2,
+            "document_id": 5417913824416145777,
+            "image": "catalog_export/Myth_Mask/models/Hannibal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Techno Panda",
+            "rarity_permille": 2,
+            "document_id": 5404556115348336603,
+            "image": "catalog_export/Myth_Mask/models/Techno_Panda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baldwin",
+            "rarity_permille": 3,
+            "document_id": 5415888124565826759,
+            "image": "catalog_export/Myth_Mask/models/Baldwin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Donald",
+            "rarity_permille": 3,
+            "document_id": 5417879649361373098,
+            "image": "catalog_export/Myth_Mask/models/The_Donald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin Jack",
+            "rarity_permille": 2,
+            "document_id": 5386654412485730722,
+            "image": "catalog_export/Myth_Mask/models/Pumpkin_Jack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wrong Number",
+            "rarity_permille": 2,
+            "document_id": 5418345331190441884,
+            "image": "catalog_export/Myth_Mask/models/Wrong_Number.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Hound",
+            "rarity_permille": 2,
+            "document_id": 5413831290497573526,
+            "image": "catalog_export/Myth_Mask/models/Mystic_Hound.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anubis",
+            "rarity_permille": 2,
+            "document_id": 5413821785734949933,
+            "image": "catalog_export/Myth_Mask/models/Anubis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Dog",
+            "rarity_permille": 3,
+            "document_id": 5418285528065810403,
+            "image": "catalog_export/Myth_Mask/models/First_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kitsune",
+            "rarity_permille": 3,
+            "document_id": 5399970181197902473,
+            "image": "catalog_export/Myth_Mask/models/Kitsune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monkey Heist",
+            "rarity_permille": 2,
+            "document_id": 5343661429075517553,
+            "image": "catalog_export/Myth_Mask/models/Monkey_Heist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Death Blossom",
+            "rarity_permille": 2,
+            "document_id": 5411438439662923500,
+            "image": "catalog_export/Myth_Mask/models/Death_Blossom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Predator",
+            "rarity_permille": 2,
+            "document_id": 5417974843016522520,
+            "image": "catalog_export/Myth_Mask/models/Predator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shift Mode",
+            "rarity_permille": 4,
+            "document_id": 5416043288849328750,
+            "image": "catalog_export/Myth_Mask/models/Shift_Mode.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thunderbolt",
+            "rarity_permille": 4,
+            "document_id": 5415856994642864962,
+            "image": "catalog_export/Myth_Mask/models/Thunderbolt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Death Skull",
+            "rarity_permille": 6,
+            "document_id": 5415976914424737153,
+            "image": "catalog_export/Myth_Mask/models/Death_Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire Kiss",
+            "rarity_permille": 5,
+            "document_id": 5413432210726367604,
+            "image": "catalog_export/Myth_Mask/models/Sapphire_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Ghost",
+            "rarity_permille": 6,
+            "document_id": 5409009377958998102,
+            "image": "catalog_export/Myth_Mask/models/Little_Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Face",
+            "rarity_permille": 5,
+            "document_id": 5413773149525286400,
+            "image": "catalog_export/Myth_Mask/models/Silver_Face.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alien Visitor",
+            "rarity_permille": 5,
+            "document_id": 5411526885924449555,
+            "image": "catalog_export/Myth_Mask/models/Alien_Visitor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duality",
+            "rarity_permille": 5,
+            "document_id": 5413669692353062725,
+            "image": "catalog_export/Myth_Mask/models/Duality.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wolf Skull",
+            "rarity_permille": 5,
+            "document_id": 5413476947105721501,
+            "image": "catalog_export/Myth_Mask/models/Wolf_Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mecha Soldier",
+            "rarity_permille": 5,
+            "document_id": 5408930870251796019,
+            "image": "catalog_export/Myth_Mask/models/Mecha_Soldier.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bella Ciao",
+            "rarity_permille": 6,
+            "document_id": 5334971572069378891,
+            "image": "catalog_export/Myth_Mask/models/Bella_Ciao.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Oracle",
+            "rarity_permille": 5,
+            "document_id": 5418176650644858633,
+            "image": "catalog_export/Myth_Mask/models/Azure_Oracle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gem Tear",
+            "rarity_permille": 5,
+            "document_id": 5418261703882221861,
+            "image": "catalog_export/Myth_Mask/models/Gem_Tear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kaleidoscope",
+            "rarity_permille": 4,
+            "document_id": 5418208583726705872,
+            "image": "catalog_export/Myth_Mask/models/Kaleidoscope.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wise Owl",
+            "rarity_permille": 9,
+            "document_id": 5413686816387672057,
+            "image": "catalog_export/Myth_Mask/models/Wise_Owl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Skull",
+            "rarity_permille": 9,
+            "document_id": 5411084341084204473,
+            "image": "catalog_export/Myth_Mask/models/Dark_Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Metal",
+            "rarity_permille": 8,
+            "document_id": 5422734508594079900,
+            "image": "catalog_export/Myth_Mask/models/Liquid_Metal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patchy",
+            "rarity_permille": 8,
+            "document_id": 5418305302095245685,
+            "image": "catalog_export/Myth_Mask/models/Patchy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Immortal",
+            "rarity_permille": 9,
+            "document_id": 5411267345345720084,
+            "image": "catalog_export/Myth_Mask/models/Immortal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghostface",
+            "rarity_permille": 12,
+            "document_id": 5380042344693281082,
+            "image": "catalog_export/Myth_Mask/models/Ghostface.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nerdy",
+            "rarity_permille": 8,
+            "document_id": 5411435514790194917,
+            "image": "catalog_export/Myth_Mask/models/Nerdy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Dance",
+            "rarity_permille": 10,
+            "document_id": 5314640850452524516,
+            "image": "catalog_export/Myth_Mask/models/Dragon_Dance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Cupid",
+            "rarity_permille": 10,
+            "document_id": 5415661174198940578,
+            "image": "catalog_export/Myth_Mask/models/Pink_Cupid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Broken Time",
+            "rarity_permille": 8,
+            "document_id": 5413374301682313260,
+            "image": "catalog_export/Myth_Mask/models/Broken_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anonymous",
+            "rarity_permille": 11,
+            "document_id": 5366148366008887837,
+            "image": "catalog_export/Myth_Mask/models/Anonymous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lunar Rabbit",
+            "rarity_permille": 9,
+            "document_id": 5413824225276372964,
+            "image": "catalog_export/Myth_Mask/models/Lunar_Rabbit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucky Rabbit",
+            "rarity_permille": 8,
+            "document_id": 5413718229778477129,
+            "image": "catalog_export/Myth_Mask/models/Lucky_Rabbit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tragic Muse",
+            "rarity_permille": 10,
+            "document_id": 5413450047725549453,
+            "image": "catalog_export/Myth_Mask/models/Tragic_Muse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paint Riot",
+            "rarity_permille": 8,
+            "document_id": 5418271878659747262,
+            "image": "catalog_export/Myth_Mask/models/Paint_Riot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arthur Fool",
+            "rarity_permille": 9,
+            "document_id": 5366363887467799857,
+            "image": "catalog_export/Myth_Mask/models/Arthur_Fool.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gear Master",
+            "rarity_permille": 8,
+            "document_id": 5418173644167748909,
+            "image": "catalog_export/Myth_Mask/models/Gear_Master.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twisted Jester",
+            "rarity_permille": 9,
+            "document_id": 5416015088094064814,
+            "image": "catalog_export/Myth_Mask/models/Twisted_Jester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zorro",
+            "rarity_permille": 10,
+            "document_id": 5418116345009056324,
+            "image": "catalog_export/Myth_Mask/models/Zorro.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Backbreaker",
+            "rarity_permille": 8,
+            "document_id": 5404637749791728656,
+            "image": "catalog_export/Myth_Mask/models/Backbreaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Crush",
+            "rarity_permille": 9,
+            "document_id": 5418365135284643076,
+            "image": "catalog_export/Myth_Mask/models/Pink_Crush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Purge",
+            "rarity_permille": 10,
+            "document_id": 5408887010045763711,
+            "image": "catalog_export/Myth_Mask/models/Neon_Purge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wasteland",
+            "rarity_permille": 8,
+            "document_id": 5413400135910597239,
+            "image": "catalog_export/Myth_Mask/models/Wasteland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Rider",
+            "rarity_permille": 9,
+            "document_id": 5416086771098232447,
+            "image": "catalog_export/Myth_Mask/models/Neon_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Medusa",
+            "rarity_permille": 10,
+            "document_id": 5415677228786690912,
+            "image": "catalog_export/Myth_Mask/models/Medusa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grey Matter",
+            "rarity_permille": 8,
+            "document_id": 5416078090969330549,
+            "image": "catalog_export/Myth_Mask/models/Grey_Matter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Jackal",
+            "rarity_permille": 9,
+            "document_id": 5411504204202157202,
+            "image": "catalog_export/Myth_Mask/models/Neon_Jackal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iron Thorn",
+            "rarity_permille": 7,
+            "document_id": 5416095970918180626,
+            "image": "catalog_export/Myth_Mask/models/Iron_Thorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystaline",
+            "rarity_permille": 9,
+            "document_id": 5418212685420470957,
+            "image": "catalog_export/Myth_Mask/models/Crystaline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "ALL CAPS",
+            "rarity_permille": 10,
+            "document_id": 5404549750206803365,
+            "image": "catalog_export/Myth_Mask/models/ALL_CAPS.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Third Eye",
+            "rarity_permille": 12,
+            "document_id": 5417942613581931196,
+            "image": "catalog_export/Myth_Mask/models/Third_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evil Genius",
+            "rarity_permille": 12,
+            "document_id": 5418264804848607207,
+            "image": "catalog_export/Myth_Mask/models/Evil_Genius.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witch King",
+            "rarity_permille": 13,
+            "document_id": 5418026270954924365,
+            "image": "catalog_export/Myth_Mask/models/Witch_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brick Face",
+            "rarity_permille": 12,
+            "document_id": 5416030567156197006,
+            "image": "catalog_export/Myth_Mask/models/Brick_Face.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Package",
+            "rarity_permille": 12,
+            "document_id": 5415942052175192612,
+            "image": "catalog_export/Myth_Mask/models/Mad_Package.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clockwork",
+            "rarity_permille": 13,
+            "document_id": 5416137825374480756,
+            "image": "catalog_export/Myth_Mask/models/Clockwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hug Me",
+            "rarity_permille": 14,
+            "document_id": 5415795499301122471,
+            "image": "catalog_export/Myth_Mask/models/Hug_Me.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson Lady",
+            "rarity_permille": 14,
+            "document_id": 5411635192114753919,
+            "image": "catalog_export/Myth_Mask/models/Crimson_Lady.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "No Face",
+            "rarity_permille": 13,
+            "document_id": 5404786514573965546,
+            "image": "catalog_export/Myth_Mask/models/No_Face.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uni Dream",
+            "rarity_permille": 12,
+            "document_id": 5402581302270534896,
+            "image": "catalog_export/Myth_Mask/models/Uni_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Dragon",
+            "rarity_permille": 12,
+            "document_id": 5404551622812544461,
+            "image": "catalog_export/Myth_Mask/models/Sea_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Weld Master",
+            "rarity_permille": 11,
+            "document_id": 5422593062436121021,
+            "image": "catalog_export/Myth_Mask/models/Weld_Master.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Eye",
+            "rarity_permille": 11,
+            "document_id": 5413446100650600541,
+            "image": "catalog_export/Myth_Mask/models/Red_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deadly Hug",
+            "rarity_permille": 14,
+            "document_id": 5386792585878608497,
+            "image": "catalog_export/Myth_Mask/models/Deadly_Hug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cuban Pete",
+            "rarity_permille": 12,
+            "document_id": 5368820290933534129,
+            "image": "catalog_export/Myth_Mask/models/Cuban_Pete.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cursed Straw",
+            "rarity_permille": 13,
+            "document_id": 5368612672214447363,
+            "image": "catalog_export/Myth_Mask/models/Cursed_Straw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiki Mana",
+            "rarity_permille": 10,
+            "document_id": 5334783065954758414,
+            "image": "catalog_export/Myth_Mask/models/Tiki_Mana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "La Muerte",
+            "rarity_permille": 13,
+            "document_id": 5348390329802337720,
+            "image": "catalog_export/Myth_Mask/models/La_Muerte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doomsday",
+            "rarity_permille": 15,
+            "document_id": 5357166017434920430,
+            "image": "catalog_export/Myth_Mask/models/Doomsday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild Stallion",
+            "rarity_permille": 13,
+            "document_id": 5368525664766961247,
+            "image": "catalog_export/Myth_Mask/models/Wild_Stallion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Vision",
+            "rarity_permille": 12,
+            "document_id": 5406947033447709747,
+            "image": "catalog_export/Myth_Mask/models/Night_Vision.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Giggle Grief",
+            "rarity_permille": 13,
+            "document_id": 5406750199391499834,
+            "image": "catalog_export/Myth_Mask/models/Giggle_Grief.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Jester",
+            "rarity_permille": 12,
+            "document_id": 5411582479981125674,
+            "image": "catalog_export/Myth_Mask/models/Royal_Jester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Area 51",
+            "rarity_permille": 12,
+            "document_id": 5413663928506950293,
+            "image": "catalog_export/Myth_Mask/models/Area_51.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep One",
+            "rarity_permille": 12,
+            "document_id": 5413640095733425628,
+            "image": "catalog_export/Myth_Mask/models/Deep_One.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson Face",
+            "rarity_permille": 12,
+            "document_id": 5408828353677406182,
+            "image": "catalog_export/Myth_Mask/models/Crimson_Face.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marble David",
+            "rarity_permille": 19,
+            "document_id": 5409361019816421763,
+            "image": "catalog_export/Myth_Mask/models/Marble_David.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyber Knight",
+            "rarity_permille": 17,
+            "document_id": 5411207623825468810,
+            "image": "catalog_export/Myth_Mask/models/Cyber_Knight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Bloom",
+            "rarity_permille": 16,
+            "document_id": 5411420168872045600,
+            "image": "catalog_export/Myth_Mask/models/Soft_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tragic Face",
+            "rarity_permille": 17,
+            "document_id": 5411325967354342567,
+            "image": "catalog_export/Myth_Mask/models/Tragic_Face.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wooden Smile",
+            "rarity_permille": 20,
+            "document_id": 5411385465536292588,
+            "image": "catalog_export/Myth_Mask/models/Wooden_Smile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Horny",
+            "rarity_permille": 20,
+            "document_id": 5402499611992569902,
+            "image": "catalog_export/Myth_Mask/models/Horny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Moth",
+            "rarity_permille": 18,
+            "document_id": 5418274915201624417,
+            "image": "catalog_export/Myth_Mask/models/Golden_Moth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tribal Warrior",
+            "rarity_permille": 13,
+            "document_id": 5409127137372320371,
+            "image": "catalog_export/Myth_Mask/models/Tribal_Warrior.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Oni",
+            "rarity_permille": 18,
+            "document_id": 5411264506372336773,
+            "image": "catalog_export/Myth_Mask/models/Red_Oni.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Devil",
+            "rarity_permille": 17,
+            "document_id": 5382180482492443596,
+            "image": "catalog_export/Myth_Mask/models/Red_Devil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bitcoinicle",
+            "rarity_permille": null,
+            "document_id": 5417852805815772248,
+            "image": "catalog_export/Myth_Mask/models/Bitcoinicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fatality",
+            "rarity_permille": null,
+            "document_id": 5415706284240446228,
+            "image": "catalog_export/Myth_Mask/models/Fatality.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Ram",
+            "rarity_permille": null,
+            "document_id": 5418392223643380631,
+            "image": "catalog_export/Myth_Mask/models/Golden_Ram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Seeker",
+            "rarity_permille": null,
+            "document_id": 5417863959845842141,
+            "image": "catalog_export/Myth_Mask/models/The_Seeker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Taurus",
+            "rarity_permille": null,
+            "document_id": 5418166836644587979,
+            "image": "catalog_export/Myth_Mask/models/Golden_Taurus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Kitsune",
+            "rarity_permille": null,
+            "document_id": 5418220979002319634,
+            "image": "catalog_export/Myth_Mask/models/Mystic_Kitsune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frontman",
+            "rarity_permille": null,
+            "document_id": 5415776494070836249,
+            "image": "catalog_export/Myth_Mask/models/Frontman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyber Wolf",
+            "rarity_permille": null,
+            "document_id": 5418311568452529140,
+            "image": "catalog_export/Myth_Mask/models/Cyber_Wolf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Golem",
+            "rarity_permille": null,
+            "document_id": 5418130376667212682,
+            "image": "catalog_export/Myth_Mask/models/Gold_Golem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wise Goddess",
+            "rarity_permille": null,
+            "document_id": 5418212243038842945,
+            "image": "catalog_export/Myth_Mask/models/Wise_Goddess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pharaoh",
+            "rarity_permille": null,
+            "document_id": 5417919747176048350,
+            "image": "catalog_export/Myth_Mask/models/Pharaoh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Phoenix",
+            "rarity_permille": null,
+            "document_id": 5418009065315937349,
+            "image": "catalog_export/Myth_Mask/models/Red_Phoenix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apollo",
+            "rarity_permille": null,
+            "document_id": 5418315369498583044,
+            "image": "catalog_export/Myth_Mask/models/Apollo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sun God",
+            "rarity_permille": null,
+            "document_id": 5415788008878154646,
+            "image": "catalog_export/Myth_Mask/models/Sun_God.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Knight",
+            "rarity_permille": null,
+            "document_id": 5418022555808211241,
+            "image": "catalog_export/Myth_Mask/models/Black_Knight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holy Crusader",
+            "rarity_permille": null,
+            "document_id": 5418164130815193259,
+            "image": "catalog_export/Myth_Mask/models/Holy_Crusader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Demon",
+            "rarity_permille": null,
+            "document_id": 5418356678494038387,
+            "image": "catalog_export/Myth_Mask/models/Fire_Demon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Ra",
+            "rarity_permille": null,
+            "document_id": 5416115899566435403,
+            "image": "catalog_export/Myth_Mask/models/Golden_Ra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Venus",
+            "rarity_permille": null,
+            "document_id": 5418357279789459356,
+            "image": "catalog_export/Myth_Mask/models/Venus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ancient Rune",
+            "rarity_permille": null,
+            "document_id": 5418292391423555598,
+            "image": "catalog_export/Myth_Mask/models/Ancient_Rune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Crown",
+            "rarity_permille": null,
+            "document_id": 5417869191116008651,
+            "image": "catalog_export/Myth_Mask/models/Crystal_Crown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shadow Rome",
+            "rarity_permille": null,
+            "document_id": 5418264070409203156,
+            "image": "catalog_export/Myth_Mask/models/Shadow_Rome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Masquerade",
+            "rarity_permille": null,
+            "document_id": 5418366698652739808,
+            "image": "catalog_export/Myth_Mask/models/Dark_Masquerade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frostbite",
+            "rarity_permille": null,
+            "document_id": 5417939671529333384,
+            "image": "catalog_export/Myth_Mask/models/Frostbite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Temptress",
+            "rarity_permille": null,
+            "document_id": 5415930378454086648,
+            "image": "catalog_export/Myth_Mask/models/Temptress.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stone Warrior",
+            "rarity_permille": null,
+            "document_id": 5418081822061930664,
+            "image": "catalog_export/Myth_Mask/models/Stone_Warrior.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midas Bear",
+            "rarity_permille": null,
+            "document_id": 5415710811135977426,
+            "image": "catalog_export/Myth_Mask/models/Midas_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Helios",
+            "rarity_permille": null,
+            "document_id": 5416110509382478458,
+            "image": "catalog_export/Myth_Mask/models/Helios.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steel Wisdom",
+            "rarity_permille": null,
+            "document_id": 5417968048378313206,
+            "image": "catalog_export/Myth_Mask/models/Steel_Wisdom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Seeker",
+            "rarity_permille": null,
+            "document_id": 5417859536029525240,
+            "image": "catalog_export/Myth_Mask/models/Star_Seeker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mayan Mask",
+            "rarity_permille": null,
+            "document_id": 5418270353946356338,
+            "image": "catalog_export/Myth_Mask/models/Mayan_Mask.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Panther",
+            "rarity_permille": null,
+            "document_id": 5418228069993325024,
+            "image": "catalog_export/Myth_Mask/models/Panther.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sacred Glass",
+            "rarity_permille": null,
+            "document_id": 5417850194475657707,
+            "image": "catalog_export/Myth_Mask/models/Sacred_Glass.tgs",
+            "downloaded": true
+        }
+    ]
+}

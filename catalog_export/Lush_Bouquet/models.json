@@ -1,0 +1,357 @@
+{
+    "collection": "Lush Bouquet",
+    "gift_id": 5871002671934079382,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Chamomile",
+            "rarity_permille": 5,
+            "document_id": 5255764133088884285,
+            "image": "catalog_export/Lush_Bouquet/models/Chamomile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cable Mess",
+            "rarity_permille": 5,
+            "document_id": 5258007042320266715,
+            "image": "catalog_export/Lush_Bouquet/models/Cable_Mess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lotus Garden",
+            "rarity_permille": 5,
+            "document_id": 5258171921819803001,
+            "image": "catalog_export/Lush_Bouquet/models/Lotus_Garden.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Million Roses",
+            "rarity_permille": 5,
+            "document_id": 5260645049888172135,
+            "image": "catalog_export/Lush_Bouquet/models/Million_Roses.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fast Food",
+            "rarity_permille": 10,
+            "document_id": 5251292350579239717,
+            "image": "catalog_export/Lush_Bouquet/models/Fast_Food.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Butterflies",
+            "rarity_permille": 10,
+            "document_id": 5251526370462298453,
+            "image": "catalog_export/Lush_Bouquet/models/Butterflies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rafflesia",
+            "rarity_permille": 10,
+            "document_id": 5226504170168676022,
+            "image": "catalog_export/Lush_Bouquet/models/Rafflesia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Toys",
+            "rarity_permille": 10,
+            "document_id": 5253999382566566679,
+            "image": "catalog_export/Lush_Bouquet/models/Happy_Toys.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peashooter",
+            "rarity_permille": 10,
+            "document_id": 5258044863802274407,
+            "image": "catalog_export/Lush_Bouquet/models/Peashooter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Sign",
+            "rarity_permille": 15,
+            "document_id": 5242632816042209169,
+            "image": "catalog_export/Lush_Bouquet/models/Neon_Sign.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nucleus",
+            "rarity_permille": 15,
+            "document_id": 5244540893918162625,
+            "image": "catalog_export/Lush_Bouquet/models/Nucleus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fisherman",
+            "rarity_permille": 15,
+            "document_id": 5242657542168933376,
+            "image": "catalog_export/Lush_Bouquet/models/Fisherman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lobsters",
+            "rarity_permille": 15,
+            "document_id": 5249209909915975282,
+            "image": "catalog_export/Lush_Bouquet/models/Lobsters.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skull Flowers",
+            "rarity_permille": 15,
+            "document_id": 5251223437828977454,
+            "image": "catalog_export/Lush_Bouquet/models/Skull_Flowers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowrose",
+            "rarity_permille": 15,
+            "document_id": 5217906332836852274,
+            "image": "catalog_export/Lush_Bouquet/models/Snowrose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Narcissus",
+            "rarity_permille": 15,
+            "document_id": 5249182933226386640,
+            "image": "catalog_export/Lush_Bouquet/models/Narcissus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mushrooms",
+            "rarity_permille": 15,
+            "document_id": 5251368697917894512,
+            "image": "catalog_export/Lush_Bouquet/models/Mushrooms.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Potion",
+            "rarity_permille": 15,
+            "document_id": 5235834724626229729,
+            "image": "catalog_export/Lush_Bouquet/models/Love_Potion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chompy",
+            "rarity_permille": 15,
+            "document_id": 5402381835399360154,
+            "image": "catalog_export/Lush_Bouquet/models/Chompy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Balloons",
+            "rarity_permille": 15,
+            "document_id": 5215413190220867994,
+            "image": "catalog_export/Lush_Bouquet/models/Balloons.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Catnip",
+            "rarity_permille": 15,
+            "document_id": 5436147657099735075,
+            "image": "catalog_export/Lush_Bouquet/models/Catnip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Venus Flytrap",
+            "rarity_permille": 15,
+            "document_id": 5402499925525164707,
+            "image": "catalog_export/Lush_Bouquet/models/Venus_Flytrap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Benjamins",
+            "rarity_permille": 15,
+            "document_id": 5208656059907993789,
+            "image": "catalog_export/Lush_Bouquet/models/Benjamins.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mandrake",
+            "rarity_permille": 20,
+            "document_id": 5402124708592251864,
+            "image": "catalog_export/Lush_Bouquet/models/Mandrake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oculus",
+            "rarity_permille": 20,
+            "document_id": 5433658014882098455,
+            "image": "catalog_export/Lush_Bouquet/models/Oculus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlight",
+            "rarity_permille": 20,
+            "document_id": 5219856746205441695,
+            "image": "catalog_export/Lush_Bouquet/models/Moonlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dandelions",
+            "rarity_permille": 20,
+            "document_id": 5435916076758100116,
+            "image": "catalog_export/Lush_Bouquet/models/Dandelions.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Artichoke",
+            "rarity_permille": 20,
+            "document_id": 5402337863524183686,
+            "image": "catalog_export/Lush_Bouquet/models/Artichoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cactus",
+            "rarity_permille": 20,
+            "document_id": 5402432327034891257,
+            "image": "catalog_export/Lush_Bouquet/models/Cactus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cabbage",
+            "rarity_permille": 20,
+            "document_id": 5208828734773161823,
+            "image": "catalog_export/Lush_Bouquet/models/Cabbage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wildfire",
+            "rarity_permille": 20,
+            "document_id": 5213384058691677546,
+            "image": "catalog_export/Lush_Bouquet/models/Wildfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Garden Roses",
+            "rarity_permille": 25,
+            "document_id": 5210886238856313194,
+            "image": "catalog_export/Lush_Bouquet/models/Garden_Roses.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tulips",
+            "rarity_permille": 25,
+            "document_id": 5404336062698910779,
+            "image": "catalog_export/Lush_Bouquet/models/Tulips.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton",
+            "rarity_permille": 30,
+            "document_id": 5402134028671284237,
+            "image": "catalog_export/Lush_Bouquet/models/Cotton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carrots",
+            "rarity_permille": 30,
+            "document_id": 5402278580090596290,
+            "image": "catalog_export/Lush_Bouquet/models/Carrots.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crocodile",
+            "rarity_permille": 30,
+            "document_id": 5251605299076296908,
+            "image": "catalog_export/Lush_Bouquet/models/Crocodile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berries",
+            "rarity_permille": 30,
+            "document_id": 5402612788675765044,
+            "image": "catalog_export/Lush_Bouquet/models/Berries.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maple Leaves",
+            "rarity_permille": 30,
+            "document_id": 5249334820449841257,
+            "image": "catalog_export/Lush_Bouquet/models/Maple_Leaves.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavender",
+            "rarity_permille": 30,
+            "document_id": 5260330864440537226,
+            "image": "catalog_export/Lush_Bouquet/models/Lavender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Missing Shoe",
+            "rarity_permille": 30,
+            "document_id": 5244804257017787326,
+            "image": "catalog_export/Lush_Bouquet/models/Missing_Shoe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunflowers",
+            "rarity_permille": 30,
+            "document_id": 5402573871977097903,
+            "image": "catalog_export/Lush_Bouquet/models/Sunflowers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fishbowl Vase",
+            "rarity_permille": 30,
+            "document_id": 5222139276510130337,
+            "image": "catalog_export/Lush_Bouquet/models/Fishbowl_Vase.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frida Planter",
+            "rarity_permille": 30,
+            "document_id": 5219946180309446223,
+            "image": "catalog_export/Lush_Bouquet/models/Frida_Planter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Petals",
+            "rarity_permille": 30,
+            "document_id": 5244674810998455921,
+            "image": "catalog_export/Lush_Bouquet/models/Golden_Petals.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silvershade",
+            "rarity_permille": 30,
+            "document_id": 5247042081007891354,
+            "image": "catalog_export/Lush_Bouquet/models/Silvershade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harvest",
+            "rarity_permille": 30,
+            "document_id": 5249024719516101510,
+            "image": "catalog_export/Lush_Bouquet/models/Harvest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Donuts",
+            "rarity_permille": 30,
+            "document_id": 5248996316897374640,
+            "image": "catalog_export/Lush_Bouquet/models/Donuts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Lilac",
+            "rarity_permille": 30,
+            "document_id": 5249216210632993559,
+            "image": "catalog_export/Lush_Bouquet/models/Purple_Lilac.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oak Crown",
+            "rarity_permille": 30,
+            "document_id": 5249469905761239702,
+            "image": "catalog_export/Lush_Bouquet/models/Oak_Crown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yarn Balls",
+            "rarity_permille": 30,
+            "document_id": 5249344149118806579,
+            "image": "catalog_export/Lush_Bouquet/models/Yarn_Balls.tgs",
+            "downloaded": true
+        }
+    ]
+}

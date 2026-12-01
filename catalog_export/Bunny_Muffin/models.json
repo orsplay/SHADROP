@@ -1,0 +1,707 @@
+{
+    "collection": "Bunny Muffin",
+    "gift_id": 5935936766358847989,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Lovely Ruby",
+            "rarity_permille": 3,
+            "document_id": 5212942497398941080,
+            "image": "catalog_export/Bunny_Muffin/models/Lovely_Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 3,
+            "document_id": 5215518970970401583,
+            "image": "catalog_export/Bunny_Muffin/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold",
+            "rarity_permille": 3,
+            "document_id": 5427063457671304878,
+            "image": "catalog_export/Bunny_Muffin/models/Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Froggy",
+            "rarity_permille": 3,
+            "document_id": 5422874661966862971,
+            "image": "catalog_export/Bunny_Muffin/models/Froggy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mermaid",
+            "rarity_permille": 4,
+            "document_id": 5222025837833906712,
+            "image": "catalog_export/Bunny_Muffin/models/Mermaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 4,
+            "document_id": 5204405734502063639,
+            "image": "catalog_export/Bunny_Muffin/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Time",
+            "rarity_permille": 4,
+            "document_id": 5222423762258913630,
+            "image": "catalog_export/Bunny_Muffin/models/Party_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Sign",
+            "rarity_permille": 4,
+            "document_id": 5235718940897866604,
+            "image": "catalog_export/Bunny_Muffin/models/Neon_Sign.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lu Crystal",
+            "rarity_permille": 4,
+            "document_id": 5238051069484883170,
+            "image": "catalog_export/Bunny_Muffin/models/Lu_Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shiba Inu",
+            "rarity_permille": 4,
+            "document_id": 5224315940165936432,
+            "image": "catalog_export/Bunny_Muffin/models/Shiba_Inu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hackathon",
+            "rarity_permille": 4,
+            "document_id": 5447474666975287508,
+            "image": "catalog_export/Bunny_Muffin/models/Hackathon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Bee",
+            "rarity_permille": 4,
+            "document_id": 5224289843944647928,
+            "image": "catalog_export/Bunny_Muffin/models/Honey_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 4,
+            "document_id": 5235614113631070963,
+            "image": "catalog_export/Bunny_Muffin/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electric",
+            "rarity_permille": 4,
+            "document_id": 5447639172812660691,
+            "image": "catalog_export/Bunny_Muffin/models/Electric.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mr. Souffle",
+            "rarity_permille": 4,
+            "document_id": 5449527085817158844,
+            "image": "catalog_export/Bunny_Muffin/models/Mr._Souffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Clown",
+            "rarity_permille": 4,
+            "document_id": 5199804879635242939,
+            "image": "catalog_export/Bunny_Muffin/models/Party_Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "With Love",
+            "rarity_permille": 4,
+            "document_id": 5208659530241565559,
+            "image": "catalog_export/Bunny_Muffin/models/With_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowman",
+            "rarity_permille": 4,
+            "document_id": 5199791797164860171,
+            "image": "catalog_export/Bunny_Muffin/models/Snowman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gothic",
+            "rarity_permille": 4,
+            "document_id": 5442816500064870961,
+            "image": "catalog_export/Bunny_Muffin/models/Gothic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meltdown",
+            "rarity_permille": 4,
+            "document_id": 5440882755464358805,
+            "image": "catalog_export/Bunny_Muffin/models/Meltdown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Bear",
+            "rarity_permille": 4,
+            "document_id": 5440831864396869008,
+            "image": "catalog_export/Bunny_Muffin/models/Choco_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cookie Bun",
+            "rarity_permille": 5,
+            "document_id": 5222255859102408488,
+            "image": "catalog_export/Bunny_Muffin/models/Cookie_Bun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Bow",
+            "rarity_permille": 5,
+            "document_id": 5224484723790734620,
+            "image": "catalog_export/Bunny_Muffin/models/Pink_Bow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Miracle",
+            "rarity_permille": 5,
+            "document_id": 5440520767030720361,
+            "image": "catalog_export/Bunny_Muffin/models/Sweet_Miracle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Day and Night",
+            "rarity_permille": 5,
+            "document_id": 5442756263148544736,
+            "image": "catalog_export/Bunny_Muffin/models/Day_and_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Glade",
+            "rarity_permille": 5,
+            "document_id": 5440657488724649733,
+            "image": "catalog_export/Bunny_Muffin/models/Sugar_Glade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meow Meow",
+            "rarity_permille": 5,
+            "document_id": 5424838948079821135,
+            "image": "catalog_export/Bunny_Muffin/models/Meow_Meow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Cream",
+            "rarity_permille": 5,
+            "document_id": 5213231853640640477,
+            "image": "catalog_export/Bunny_Muffin/models/Ice_Cream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Airy Souffle",
+            "rarity_permille": 5,
+            "document_id": 5447263509203150197,
+            "image": "catalog_export/Bunny_Muffin/models/Airy_Souffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 5,
+            "document_id": 5424974398463434129,
+            "image": "catalog_export/Bunny_Muffin/models/Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosted",
+            "rarity_permille": 5,
+            "document_id": 5440445111181797437,
+            "image": "catalog_export/Bunny_Muffin/models/Frosted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus",
+            "rarity_permille": 8,
+            "document_id": 5440415536036995959,
+            "image": "catalog_export/Bunny_Muffin/models/Citrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lollipop",
+            "rarity_permille": 8,
+            "document_id": 5224697118513456353,
+            "image": "catalog_export/Bunny_Muffin/models/Lollipop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Apple",
+            "rarity_permille": 8,
+            "document_id": 5440788888954102433,
+            "image": "catalog_export/Bunny_Muffin/models/Sour_Apple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brave Tiger",
+            "rarity_permille": 8,
+            "document_id": 5445199493949580622,
+            "image": "catalog_export/Bunny_Muffin/models/Brave_Tiger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 8,
+            "document_id": 5208791630550688494,
+            "image": "catalog_export/Bunny_Muffin/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Tale",
+            "rarity_permille": 8,
+            "document_id": 5418072098255953535,
+            "image": "catalog_export/Bunny_Muffin/models/Berry_Tale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Sister",
+            "rarity_permille": 8,
+            "document_id": 5224218693516419480,
+            "image": "catalog_export/Bunny_Muffin/models/Little_Sister.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cutie",
+            "rarity_permille": 8,
+            "document_id": 5442893255425417042,
+            "image": "catalog_export/Bunny_Muffin/models/Cutie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grandma’s Pie",
+            "rarity_permille": 8,
+            "document_id": 5445040167842767786,
+            "image": "catalog_export/Bunny_Muffin/models/Grandma’s_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Young Chili",
+            "rarity_permille": 8,
+            "document_id": 5429577117346063060,
+            "image": "catalog_export/Bunny_Muffin/models/Young_Chili.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Tea",
+            "rarity_permille": 8,
+            "document_id": 5442606957200434986,
+            "image": "catalog_export/Bunny_Muffin/models/Green_Tea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiffani",
+            "rarity_permille": 8,
+            "document_id": 5235995717180351866,
+            "image": "catalog_export/Bunny_Muffin/models/Tiffani.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 8,
+            "document_id": 5425033480033558573,
+            "image": "catalog_export/Bunny_Muffin/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvet Rose",
+            "rarity_permille": 8,
+            "document_id": 5440782953309299538,
+            "image": "catalog_export/Bunny_Muffin/models/Velvet_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Slime",
+            "rarity_permille": 9,
+            "document_id": 5208594775019643341,
+            "image": "catalog_export/Bunny_Muffin/models/Slime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 9,
+            "document_id": 5224688382549977577,
+            "image": "catalog_export/Bunny_Muffin/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Butterfly Tie",
+            "rarity_permille": 10,
+            "document_id": 5224203064130432357,
+            "image": "catalog_export/Bunny_Muffin/models/Butterfly_Tie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Punch",
+            "rarity_permille": 10,
+            "document_id": 5208431677931544195,
+            "image": "catalog_export/Bunny_Muffin/models/Berry_Punch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Сhamomile",
+            "rarity_permille": 10,
+            "document_id": 5224190660264878849,
+            "image": "catalog_export/Bunny_Muffin/models/Сhamomile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunshine",
+            "rarity_permille": 12,
+            "document_id": 5235507946334481280,
+            "image": "catalog_export/Bunny_Muffin/models/Sunshine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wolverine",
+            "rarity_permille": 12,
+            "document_id": 5237713751343390000,
+            "image": "catalog_export/Bunny_Muffin/models/Wolverine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hulk",
+            "rarity_permille": 12,
+            "document_id": 5237968915350445508,
+            "image": "catalog_export/Bunny_Muffin/models/Hulk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spiderman",
+            "rarity_permille": 12,
+            "document_id": 5238046989265951771,
+            "image": "catalog_export/Bunny_Muffin/models/Spiderman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Batman",
+            "rarity_permille": 12,
+            "document_id": 5237839095668958329,
+            "image": "catalog_export/Bunny_Muffin/models/Old_Batman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Boom",
+            "rarity_permille": 14,
+            "document_id": 5235704655836637579,
+            "image": "catalog_export/Bunny_Muffin/models/Citrus_Boom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dreamer",
+            "rarity_permille": 14,
+            "document_id": 5238196686056088259,
+            "image": "catalog_export/Bunny_Muffin/models/Dreamer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clear Sky",
+            "rarity_permille": 14,
+            "document_id": 5237758139830393069,
+            "image": "catalog_export/Bunny_Muffin/models/Clear_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matcha",
+            "rarity_permille": 14,
+            "document_id": 5235450170434413619,
+            "image": "catalog_export/Bunny_Muffin/models/Matcha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchid",
+            "rarity_permille": 14,
+            "document_id": 5235841789847431090,
+            "image": "catalog_export/Bunny_Muffin/models/Orchid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gorgeous",
+            "rarity_permille": 14,
+            "document_id": 5235976218028831558,
+            "image": "catalog_export/Bunny_Muffin/models/Gorgeous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Drop",
+            "rarity_permille": 14,
+            "document_id": 5235811355709171868,
+            "image": "catalog_export/Bunny_Muffin/models/Sour_Drop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Cruise",
+            "rarity_permille": 14,
+            "document_id": 5235859665501319084,
+            "image": "catalog_export/Bunny_Muffin/models/Sea_Cruise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry",
+            "rarity_permille": 14,
+            "document_id": 5235827161188822602,
+            "image": "catalog_export/Bunny_Muffin/models/Blueberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apple Fresh",
+            "rarity_permille": 14,
+            "document_id": 5235517038780245914,
+            "image": "catalog_export/Bunny_Muffin/models/Apple_Fresh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jellyfish",
+            "rarity_permille": 14,
+            "document_id": 5237881456931399822,
+            "image": "catalog_export/Bunny_Muffin/models/Jellyfish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Cake",
+            "rarity_permille": 14,
+            "document_id": 5235495628368275264,
+            "image": "catalog_export/Bunny_Muffin/models/Lava_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iceberry",
+            "rarity_permille": 14,
+            "document_id": 5235981951810169576,
+            "image": "catalog_export/Bunny_Muffin/models/Iceberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla",
+            "rarity_permille": 14,
+            "document_id": 5238156644075987410,
+            "image": "catalog_export/Bunny_Muffin/models/Vanilla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grapefruit",
+            "rarity_permille": 14,
+            "document_id": 5235809826700814562,
+            "image": "catalog_export/Bunny_Muffin/models/Grapefruit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Gum",
+            "rarity_permille": 14,
+            "document_id": 5235445476035161116,
+            "image": "catalog_export/Bunny_Muffin/models/Bubble_Gum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eclair",
+            "rarity_permille": 14,
+            "document_id": 5235937911215515203,
+            "image": "catalog_export/Bunny_Muffin/models/Eclair.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Refreshing",
+            "rarity_permille": 14,
+            "document_id": 5235851363329536059,
+            "image": "catalog_export/Bunny_Muffin/models/Refreshing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Photonegative",
+            "rarity_permille": 14,
+            "document_id": 5235542250238272551,
+            "image": "catalog_export/Bunny_Muffin/models/Photonegative.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silent Film",
+            "rarity_permille": 14,
+            "document_id": 5235805566093261120,
+            "image": "catalog_export/Bunny_Muffin/models/Silent_Film.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Drive",
+            "rarity_permille": 14,
+            "document_id": 5235901618741861983,
+            "image": "catalog_export/Bunny_Muffin/models/Space_Drive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Alert",
+            "rarity_permille": 14,
+            "document_id": 5235510995761261955,
+            "image": "catalog_export/Bunny_Muffin/models/Red_Alert.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Softness",
+            "rarity_permille": 14,
+            "document_id": 5237764023935590765,
+            "image": "catalog_export/Bunny_Muffin/models/Softness.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Fruit",
+            "rarity_permille": 14,
+            "document_id": 5235997125929627159,
+            "image": "catalog_export/Bunny_Muffin/models/Dragon_Fruit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Bliss",
+            "rarity_permille": 14,
+            "document_id": 5235743911837722504,
+            "image": "catalog_export/Bunny_Muffin/models/Orange_Bliss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter Dessert",
+            "rarity_permille": 14,
+            "document_id": 5235881754518121758,
+            "image": "catalog_export/Bunny_Muffin/models/Winter_Dessert.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 14,
+            "document_id": 5235504518950578188,
+            "image": "catalog_export/Bunny_Muffin/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Cherry",
+            "rarity_permille": 14,
+            "document_id": 5235444754480653876,
+            "image": "catalog_export/Bunny_Muffin/models/Dark_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chill-Out",
+            "rarity_permille": 14,
+            "document_id": 5235986938267199460,
+            "image": "catalog_export/Bunny_Muffin/models/Chill-Out.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Droplet",
+            "rarity_permille": 14,
+            "document_id": 5235720207913216210,
+            "image": "catalog_export/Bunny_Muffin/models/Droplet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Macaron",
+            "rarity_permille": 14,
+            "document_id": 5235514951426138538,
+            "image": "catalog_export/Bunny_Muffin/models/Macaron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Jam",
+            "rarity_permille": 14,
+            "document_id": 5237923770949197920,
+            "image": "catalog_export/Bunny_Muffin/models/Berry_Jam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Key Lime",
+            "rarity_permille": 14,
+            "document_id": 5237954956706734889,
+            "image": "catalog_export/Bunny_Muffin/models/Key_Lime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mandarin",
+            "rarity_permille": 14,
+            "document_id": 5237985055837544630,
+            "image": "catalog_export/Bunny_Muffin/models/Mandarin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cloud",
+            "rarity_permille": 14,
+            "document_id": 5235718356782310270,
+            "image": "catalog_export/Bunny_Muffin/models/Cloud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chocolate",
+            "rarity_permille": 14,
+            "document_id": 5237775336879449018,
+            "image": "catalog_export/Bunny_Muffin/models/Chocolate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cornflower",
+            "rarity_permille": 14,
+            "document_id": 5235958518468601851,
+            "image": "catalog_export/Bunny_Muffin/models/Cornflower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Grape",
+            "rarity_permille": 14,
+            "document_id": 5235934501011484637,
+            "image": "catalog_export/Bunny_Muffin/models/Sweet_Grape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavender Kiss",
+            "rarity_permille": 14,
+            "document_id": 5237864745213651407,
+            "image": "catalog_export/Bunny_Muffin/models/Lavender_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Juicy Melon",
+            "rarity_permille": 14,
+            "document_id": 5235717832796299849,
+            "image": "catalog_export/Bunny_Muffin/models/Juicy_Melon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Opera Ghost",
+            "rarity_permille": 15,
+            "document_id": 5235929780842424461,
+            "image": "catalog_export/Bunny_Muffin/models/Opera_Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Girlfriend",
+            "rarity_permille": 15,
+            "document_id": 5235735519471625744,
+            "image": "catalog_export/Bunny_Muffin/models/Girlfriend.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Latte",
+            "rarity_permille": 20,
+            "document_id": 5235645153359718483,
+            "image": "catalog_export/Bunny_Muffin/models/Latte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic",
+            "rarity_permille": 20,
+            "document_id": 5237819008106913564,
+            "image": "catalog_export/Bunny_Muffin/models/Classic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cappuccino",
+            "rarity_permille": 20,
+            "document_id": 5235647275073564171,
+            "image": "catalog_export/Bunny_Muffin/models/Cappuccino.tgs",
+            "downloaded": true
+        }
+    ]
+}

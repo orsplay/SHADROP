@@ -1,0 +1,497 @@
+{
+    "collection": "Berry Box",
+    "gift_id": 5882252952218894938,
+    "models_count": 70,
+    "models": [
+        {
+            "name": "Sweet Kiss",
+            "rarity_permille": 5,
+            "document_id": 5429218753864821692,
+            "image": "catalog_export/Berry_Box/models/Sweet_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumberries",
+            "rarity_permille": 5,
+            "document_id": 5431457458323215799,
+            "image": "catalog_export/Berry_Box/models/Bumberries.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lady Bites",
+            "rarity_permille": 5,
+            "document_id": 5431700334428837841,
+            "image": "catalog_export/Berry_Box/models/Lady_Bites.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Megabite",
+            "rarity_permille": 5,
+            "document_id": 5431873962776746270,
+            "image": "catalog_export/Berry_Box/models/Megabite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berrific",
+            "rarity_permille": 5,
+            "document_id": 5418189153294639083,
+            "image": "catalog_export/Berry_Box/models/Berrific.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nature Box",
+            "rarity_permille": 10,
+            "document_id": 5413805589413260635,
+            "image": "catalog_export/Berry_Box/models/Nature_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Infrared",
+            "rarity_permille": 10,
+            "document_id": 5415760375058555070,
+            "image": "catalog_export/Berry_Box/models/Infrared.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Canis Major",
+            "rarity_permille": 10,
+            "document_id": 5418002957872424774,
+            "image": "catalog_export/Berry_Box/models/Canis_Major.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Art Project",
+            "rarity_permille": 10,
+            "document_id": 5429208420173507319,
+            "image": "catalog_export/Berry_Box/models/Art_Project.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mood Ring",
+            "rarity_permille": 10,
+            "document_id": 5429188311136624467,
+            "image": "catalog_export/Berry_Box/models/Mood_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovestorm",
+            "rarity_permille": 10,
+            "document_id": 5429313466483632466,
+            "image": "catalog_export/Berry_Box/models/Lovestorm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wedded",
+            "rarity_permille": 10,
+            "document_id": 5431838013900479049,
+            "image": "catalog_export/Berry_Box/models/Wedded.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glitchberry",
+            "rarity_permille": 10,
+            "document_id": 5422880906849312934,
+            "image": "catalog_export/Berry_Box/models/Glitchberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strobe",
+            "rarity_permille": 10,
+            "document_id": 5413510224512313229,
+            "image": "catalog_export/Berry_Box/models/Strobe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anniversary",
+            "rarity_permille": 10,
+            "document_id": 5418030106360704775,
+            "image": "catalog_export/Berry_Box/models/Anniversary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kawaii",
+            "rarity_permille": 10,
+            "document_id": 5413464942672110766,
+            "image": "catalog_export/Berry_Box/models/Kawaii.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketchy",
+            "rarity_permille": 10,
+            "document_id": 5426877927969025902,
+            "image": "catalog_export/Berry_Box/models/Sketchy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovely Bites",
+            "rarity_permille": 10,
+            "document_id": 5431634810407773212,
+            "image": "catalog_export/Berry_Box/models/Lovely_Bites.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berryllium",
+            "rarity_permille": 10,
+            "document_id": 5429158903495551217,
+            "image": "catalog_export/Berry_Box/models/Berryllium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "High Voltage",
+            "rarity_permille": 10,
+            "document_id": 5425146171385472250,
+            "image": "catalog_export/Berry_Box/models/High_Voltage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Natural",
+            "rarity_permille": 10,
+            "document_id": 5424908286031845751,
+            "image": "catalog_export/Berry_Box/models/Natural.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noir",
+            "rarity_permille": 10,
+            "document_id": 5424908732708446051,
+            "image": "catalog_export/Berry_Box/models/Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring",
+            "rarity_permille": 10,
+            "document_id": 5431833903616777843,
+            "image": "catalog_export/Berry_Box/models/Spring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zomberry",
+            "rarity_permille": 10,
+            "document_id": 5422550490720266236,
+            "image": "catalog_export/Berry_Box/models/Zomberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harlequin",
+            "rarity_permille": 10,
+            "document_id": 5418159625394476520,
+            "image": "catalog_export/Berry_Box/models/Harlequin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid",
+            "rarity_permille": 15,
+            "document_id": 5422634470215805022,
+            "image": "catalog_export/Berry_Box/models/Cupid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovey Dovey",
+            "rarity_permille": 15,
+            "document_id": 5424588079040060071,
+            "image": "catalog_export/Berry_Box/models/Lovey_Dovey.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosty Icing",
+            "rarity_permille": 15,
+            "document_id": 5417965041901136273,
+            "image": "catalog_export/Berry_Box/models/Frosty_Icing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rawberry",
+            "rarity_permille": 15,
+            "document_id": 5418355703536447637,
+            "image": "catalog_export/Berry_Box/models/Rawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starberry",
+            "rarity_permille": 15,
+            "document_id": 5429133503058963467,
+            "image": "catalog_export/Berry_Box/models/Starberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milky Cows",
+            "rarity_permille": 15,
+            "document_id": 5427007425527962656,
+            "image": "catalog_export/Berry_Box/models/Milky_Cows.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorns",
+            "rarity_permille": 15,
+            "document_id": 5431516514123536333,
+            "image": "catalog_export/Berry_Box/models/Unicorns.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glimglam",
+            "rarity_permille": 15,
+            "document_id": 5416102877225574794,
+            "image": "catalog_export/Berry_Box/models/Glimglam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teeth Crush",
+            "rarity_permille": 15,
+            "document_id": 5427036463801853890,
+            "image": "catalog_export/Berry_Box/models/Teeth_Crush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Game",
+            "rarity_permille": 15,
+            "document_id": 5429598008066990771,
+            "image": "catalog_export/Berry_Box/models/Sweet_Game.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clarity",
+            "rarity_permille": 15,
+            "document_id": 5413869373972570931,
+            "image": "catalog_export/Berry_Box/models/Clarity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Gold",
+            "rarity_permille": 15,
+            "document_id": 5413433795569282370,
+            "image": "catalog_export/Berry_Box/models/Rose_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Confetti",
+            "rarity_permille": 15,
+            "document_id": 5426890679726924046,
+            "image": "catalog_export/Berry_Box/models/Confetti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Lime",
+            "rarity_permille": 15,
+            "document_id": 5413661046583878761,
+            "image": "catalog_export/Berry_Box/models/Lemon_Lime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Extra Berry",
+            "rarity_permille": 15,
+            "document_id": 5415635821006970729,
+            "image": "catalog_export/Berry_Box/models/Extra_Berry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comic Book",
+            "rarity_permille": 15,
+            "document_id": 5415869956854146673,
+            "image": "catalog_export/Berry_Box/models/Comic_Book.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anatomy",
+            "rarity_permille": 15,
+            "document_id": 5416068697875832543,
+            "image": "catalog_export/Berry_Box/models/Anatomy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bowtied",
+            "rarity_permille": 15,
+            "document_id": 5413493100477706690,
+            "image": "catalog_export/Berry_Box/models/Bowtied.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sine Wave",
+            "rarity_permille": 15,
+            "document_id": 5415781209944908489,
+            "image": "catalog_export/Berry_Box/models/Sine_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Atmosphere",
+            "rarity_permille": 15,
+            "document_id": 5420255444880874216,
+            "image": "catalog_export/Berry_Box/models/Atmosphere.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Martian",
+            "rarity_permille": 15,
+            "document_id": 5413837097293344736,
+            "image": "catalog_export/Berry_Box/models/Martian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alpha",
+            "rarity_permille": 15,
+            "document_id": 5413627932386027496,
+            "image": "catalog_export/Berry_Box/models/Alpha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gryffindor",
+            "rarity_permille": 15,
+            "document_id": 5416093247908896917,
+            "image": "catalog_export/Berry_Box/models/Gryffindor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tuxedo",
+            "rarity_permille": 15,
+            "document_id": 5413354892725085660,
+            "image": "catalog_export/Berry_Box/models/Tuxedo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Diamond",
+            "rarity_permille": 15,
+            "document_id": 5415880316315263398,
+            "image": "catalog_export/Berry_Box/models/Ice_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fresh",
+            "rarity_permille": 20,
+            "document_id": 5418159685524021222,
+            "image": "catalog_export/Berry_Box/models/Fresh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rarity",
+            "rarity_permille": 20,
+            "document_id": 5413609614350508740,
+            "image": "catalog_export/Berry_Box/models/Rarity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Dip",
+            "rarity_permille": 20,
+            "document_id": 5413856703819048455,
+            "image": "catalog_export/Berry_Box/models/Golden_Dip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Refraction",
+            "rarity_permille": 20,
+            "document_id": 5413773832425074539,
+            "image": "catalog_export/Berry_Box/models/Refraction.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chillberry",
+            "rarity_permille": 20,
+            "document_id": 5415589937871351059,
+            "image": "catalog_export/Berry_Box/models/Chillberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magenta",
+            "rarity_permille": 20,
+            "document_id": 5413376487820650363,
+            "image": "catalog_export/Berry_Box/models/Magenta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luxury",
+            "rarity_permille": 20,
+            "document_id": 5413676628725229749,
+            "image": "catalog_export/Berry_Box/models/Luxury.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Foraged",
+            "rarity_permille": 20,
+            "document_id": 5415834609273298812,
+            "image": "catalog_export/Berry_Box/models/Foraged.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Ribbon",
+            "rarity_permille": 20,
+            "document_id": 5413527378611690730,
+            "image": "catalog_export/Berry_Box/models/Purple_Ribbon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Cocoa",
+            "rarity_permille": 20,
+            "document_id": 5413773145230302974,
+            "image": "catalog_export/Berry_Box/models/White_Cocoa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 20,
+            "document_id": 5413808681789713279,
+            "image": "catalog_export/Berry_Box/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pointilism",
+            "rarity_permille": 20,
+            "document_id": 5415893059483230601,
+            "image": "catalog_export/Berry_Box/models/Pointilism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eiffel 95",
+            "rarity_permille": 20,
+            "document_id": 5413330888152868866,
+            "image": "catalog_export/Berry_Box/models/Eiffel_95.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paparazzi",
+            "rarity_permille": 20,
+            "document_id": 5413885656193591796,
+            "image": "catalog_export/Berry_Box/models/Paparazzi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "RGBerry",
+            "rarity_permille": 20,
+            "document_id": 5415801306096884123,
+            "image": "catalog_export/Berry_Box/models/RGBerry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ribbons",
+            "rarity_permille": 20,
+            "document_id": 5413810661769635906,
+            "image": "catalog_export/Berry_Box/models/Ribbons.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iridescent",
+            "rarity_permille": 20,
+            "document_id": 5415871442912829757,
+            "image": "catalog_export/Berry_Box/models/Iridescent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baubles",
+            "rarity_permille": 20,
+            "document_id": 5413664534097325484,
+            "image": "catalog_export/Berry_Box/models/Baubles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Star",
+            "rarity_permille": 20,
+            "document_id": 5413660286374666509,
+            "image": "catalog_export/Berry_Box/models/Sweet_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Manga",
+            "rarity_permille": 20,
+            "document_id": 5413656893350505537,
+            "image": "catalog_export/Berry_Box/models/Manga.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,392 @@
+{
+    "collection": "Fine Pen",
+    "gift_id": 5882129648002794519,
+    "models_count": 55,
+    "models": [
+        {
+            "name": "Survivalist",
+            "rarity_permille": 5,
+            "document_id": 5318937917987530051,
+            "image": "catalog_export/Fine_Pen/models/Survivalist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Redacted",
+            "rarity_permille": 5,
+            "document_id": 5269532947836346998,
+            "image": "catalog_export/Fine_Pen/models/Redacted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "School Time",
+            "rarity_permille": 5,
+            "document_id": 5305534888424807536,
+            "image": "catalog_export/Fine_Pen/models/School_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coin Mint",
+            "rarity_permille": 5,
+            "document_id": 5238197923006684863,
+            "image": "catalog_export/Fine_Pen/models/Coin_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Spire",
+            "rarity_permille": 10,
+            "document_id": 5271909675363769040,
+            "image": "catalog_export/Fine_Pen/models/Crystal_Spire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neuralyzer",
+            "rarity_permille": 10,
+            "document_id": 5442621530024484560,
+            "image": "catalog_export/Fine_Pen/models/Neuralyzer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Lipstick",
+            "rarity_permille": 10,
+            "document_id": 5222416104332239636,
+            "image": "catalog_export/Fine_Pen/models/Red_Lipstick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hopscotch",
+            "rarity_permille": 10,
+            "document_id": 5237914545359460997,
+            "image": "catalog_export/Fine_Pen/models/Hopscotch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Message",
+            "rarity_permille": 10,
+            "document_id": 5379604730475487266,
+            "image": "catalog_export/Fine_Pen/models/Secret_Message.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snakebound",
+            "rarity_permille": 10,
+            "document_id": 5366557307025007776,
+            "image": "catalog_export/Fine_Pen/models/Snakebound.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nesting Doll",
+            "rarity_permille": 10,
+            "document_id": 5368347432214111165,
+            "image": "catalog_export/Fine_Pen/models/Nesting_Doll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firebird",
+            "rarity_permille": 10,
+            "document_id": 5388575207759846757,
+            "image": "catalog_export/Fine_Pen/models/Firebird.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heart Key",
+            "rarity_permille": 10,
+            "document_id": 5391311058977726535,
+            "image": "catalog_export/Fine_Pen/models/Heart_Key.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Ink",
+            "rarity_permille": 15,
+            "document_id": 5388977848058947495,
+            "image": "catalog_export/Fine_Pen/models/Royal_Ink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Calligraphy",
+            "rarity_permille": 15,
+            "document_id": 5366551311250662930,
+            "image": "catalog_export/Fine_Pen/models/Calligraphy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Big Iron",
+            "rarity_permille": 15,
+            "document_id": 5274058344422743497,
+            "image": "catalog_export/Fine_Pen/models/Big_Iron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Master Stroke",
+            "rarity_permille": 15,
+            "document_id": 5316770419791931641,
+            "image": "catalog_export/Fine_Pen/models/Master_Stroke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheetah King",
+            "rarity_permille": 15,
+            "document_id": 5366590670330963262,
+            "image": "catalog_export/Fine_Pen/models/Cheetah_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gram Validator",
+            "rarity_permille": 15,
+            "document_id": 5318917551252611882,
+            "image": "catalog_export/Fine_Pen/models/Gram_Validator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tip and Strip",
+            "rarity_permille": 15,
+            "document_id": 5242714381766136679,
+            "image": "catalog_export/Fine_Pen/models/Tip_and_Strip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Dynasty",
+            "rarity_permille": 15,
+            "document_id": 5391030988455321147,
+            "image": "catalog_export/Fine_Pen/models/Dragon_Dynasty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Legend",
+            "rarity_permille": 15,
+            "document_id": 5366514460431260738,
+            "image": "catalog_export/Fine_Pen/models/Sea_Legend.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ravenlord",
+            "rarity_permille": 15,
+            "document_id": 5393123432097424032,
+            "image": "catalog_export/Fine_Pen/models/Ravenlord.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pharaoh",
+            "rarity_permille": 20,
+            "document_id": 5368621850559551680,
+            "image": "catalog_export/Fine_Pen/models/Pharaoh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tsar Gold",
+            "rarity_permille": 20,
+            "document_id": 5393262988469772442,
+            "image": "catalog_export/Fine_Pen/models/Tsar_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aether",
+            "rarity_permille": 20,
+            "document_id": 5449844071583492944,
+            "image": "catalog_export/Fine_Pen/models/Aether.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stylus",
+            "rarity_permille": 20,
+            "document_id": 5393318814454686802,
+            "image": "catalog_export/Fine_Pen/models/Stylus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astronaut",
+            "rarity_permille": 20,
+            "document_id": 5379932329105993539,
+            "image": "catalog_export/Fine_Pen/models/Astronaut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Imperial Gem",
+            "rarity_permille": 20,
+            "document_id": 5390811064654930892,
+            "image": "catalog_export/Fine_Pen/models/Imperial_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "London Fog",
+            "rarity_permille": 20,
+            "document_id": 5391049370915347653,
+            "image": "catalog_export/Fine_Pen/models/London_Fog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lotus Lines",
+            "rarity_permille": 20,
+            "document_id": 5393530264284608530,
+            "image": "catalog_export/Fine_Pen/models/Lotus_Lines.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Constellation",
+            "rarity_permille": 20,
+            "document_id": 5393247874479857835,
+            "image": "catalog_export/Fine_Pen/models/Constellation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wood Burn",
+            "rarity_permille": 20,
+            "document_id": 5393106857818629288,
+            "image": "catalog_export/Fine_Pen/models/Wood_Burn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dream Caster",
+            "rarity_permille": 20,
+            "document_id": 5316538787910689793,
+            "image": "catalog_export/Fine_Pen/models/Dream_Caster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flesh Etcher",
+            "rarity_permille": 20,
+            "document_id": 5386361641745034926,
+            "image": "catalog_export/Fine_Pen/models/Flesh_Etcher.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berserker",
+            "rarity_permille": 20,
+            "document_id": 5269560740569718074,
+            "image": "catalog_export/Fine_Pen/models/Berserker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doom Scrawler",
+            "rarity_permille": 20,
+            "document_id": 5442962017851843678,
+            "image": "catalog_export/Fine_Pen/models/Doom_Scrawler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Shell",
+            "rarity_permille": 20,
+            "document_id": 5276434758417553874,
+            "image": "catalog_export/Fine_Pen/models/Ocean_Shell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Triple Meow",
+            "rarity_permille": 20,
+            "document_id": 5388841890869191499,
+            "image": "catalog_export/Fine_Pen/models/Triple_Meow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Laser Pointer",
+            "rarity_permille": 20,
+            "document_id": 5269257691972279687,
+            "image": "catalog_export/Fine_Pen/models/Laser_Pointer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unbreakable",
+            "rarity_permille": 20,
+            "document_id": 5393410078214759423,
+            "image": "catalog_export/Fine_Pen/models/Unbreakable.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Airbrush",
+            "rarity_permille": 25,
+            "document_id": 5393148793879307346,
+            "image": "catalog_export/Fine_Pen/models/Airbrush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sultan’s Peacock",
+            "rarity_permille": 25,
+            "document_id": 5377529990688577503,
+            "image": "catalog_export/Fine_Pen/models/Sultan’s_Peacock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bony Skull",
+            "rarity_permille": 25,
+            "document_id": 5276298908601981765,
+            "image": "catalog_export/Fine_Pen/models/Bony_Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rhinestone",
+            "rarity_permille": 25,
+            "document_id": 5318925698805569479,
+            "image": "catalog_export/Fine_Pen/models/Rhinestone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mesh Maker",
+            "rarity_permille": 25,
+            "document_id": 5442646148777024009,
+            "image": "catalog_export/Fine_Pen/models/Mesh_Maker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Umbra Inferno",
+            "rarity_permille": 25,
+            "document_id": 5368842474439612353,
+            "image": "catalog_export/Fine_Pen/models/Umbra_Inferno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar Atlas",
+            "rarity_permille": 25,
+            "document_id": 5388906744875359000,
+            "image": "catalog_export/Fine_Pen/models/Solar_Atlas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Detective",
+            "rarity_permille": 25,
+            "document_id": 5366363092898847252,
+            "image": "catalog_export/Fine_Pen/models/Detective.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elastic",
+            "rarity_permille": 30,
+            "document_id": 5364092171890761924,
+            "image": "catalog_export/Fine_Pen/models/Elastic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Feather",
+            "rarity_permille": 30,
+            "document_id": 5278761020079249606,
+            "image": "catalog_export/Fine_Pen/models/Silver_Feather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tender Rose",
+            "rarity_permille": 30,
+            "document_id": 5377349567702408600,
+            "image": "catalog_export/Fine_Pen/models/Tender_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "My Little Pen",
+            "rarity_permille": 30,
+            "document_id": 5319244080436255157,
+            "image": "catalog_export/Fine_Pen/models/My_Little_Pen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Signature Scribe",
+            "rarity_permille": 30,
+            "document_id": 5316809555533931739,
+            "image": "catalog_export/Fine_Pen/models/Signature_Scribe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vibe Coder",
+            "rarity_permille": 30,
+            "document_id": 5460944036602881379,
+            "image": "catalog_export/Fine_Pen/models/Vibe_Coder.tgs",
+            "downloaded": true
+        }
+    ]
+}

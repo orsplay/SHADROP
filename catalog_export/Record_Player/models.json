@@ -1,0 +1,707 @@
+{
+    "collection": "Record Player",
+    "gift_id": 5856973938650776169,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Emocore",
+            "rarity_permille": 2,
+            "document_id": 5298921390408229821,
+            "image": "catalog_export/Record_Player/models/Emocore.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "High-End",
+            "rarity_permille": 2,
+            "document_id": 5298959319264421861,
+            "image": "catalog_export/Record_Player/models/High-End.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbie Land",
+            "rarity_permille": 2,
+            "document_id": 5296601807420679796,
+            "image": "catalog_export/Record_Player/models/Barbie_Land.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Broken Record",
+            "rarity_permille": 2,
+            "document_id": 5298640890389097165,
+            "image": "catalog_export/Record_Player/models/Broken_Record.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Illuminati",
+            "rarity_permille": 2,
+            "document_id": 5296298084513378363,
+            "image": "catalog_export/Record_Player/models/Illuminati.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mood Swing",
+            "rarity_permille": 5,
+            "document_id": 5299038119029399063,
+            "image": "catalog_export/Record_Player/models/Mood_Swing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Misfits",
+            "rarity_permille": 5,
+            "document_id": 5298994104204553080,
+            "image": "catalog_export/Record_Player/models/Misfits.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Clown",
+            "rarity_permille": 5,
+            "document_id": 5296453510789882341,
+            "image": "catalog_export/Record_Player/models/Happy_Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter",
+            "rarity_permille": 5,
+            "document_id": 5298949878926305832,
+            "image": "catalog_export/Record_Player/models/Winter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stardust",
+            "rarity_permille": 5,
+            "document_id": 5296734418830911865,
+            "image": "catalog_export/Record_Player/models/Stardust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana Split",
+            "rarity_permille": 5,
+            "document_id": 5298611491337954006,
+            "image": "catalog_export/Record_Player/models/Banana_Split.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neo-Noir",
+            "rarity_permille": 5,
+            "document_id": 5298759122248823498,
+            "image": "catalog_export/Record_Player/models/Neo-Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunny",
+            "rarity_permille": 5,
+            "document_id": 5296658634132972176,
+            "image": "catalog_export/Record_Player/models/Sunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Time",
+            "rarity_permille": 5,
+            "document_id": 5296360168265639499,
+            "image": "catalog_export/Record_Player/models/Party_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Birthday",
+            "rarity_permille": 5,
+            "document_id": 5298828644884441680,
+            "image": "catalog_export/Record_Player/models/Birthday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Until Dusk",
+            "rarity_permille": 5,
+            "document_id": 5298942066380794594,
+            "image": "catalog_export/Record_Player/models/Until_Dusk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electric Pink",
+            "rarity_permille": 5,
+            "document_id": 5298677543640007249,
+            "image": "catalog_export/Record_Player/models/Electric_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fluorescent",
+            "rarity_permille": 5,
+            "document_id": 5298795977363188857,
+            "image": "catalog_export/Record_Player/models/Fluorescent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Citrus",
+            "rarity_permille": 5,
+            "document_id": 5296524802952029107,
+            "image": "catalog_export/Record_Player/models/Neon_Citrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 5,
+            "document_id": 5296723007102805070,
+            "image": "catalog_export/Record_Player/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Hard",
+            "rarity_permille": 5,
+            "document_id": 5296503456964568632,
+            "image": "catalog_export/Record_Player/models/Party_Hard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Rave",
+            "rarity_permille": 5,
+            "document_id": 5296686895017780550,
+            "image": "catalog_export/Record_Player/models/Toxic_Rave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Noir",
+            "rarity_permille": 5,
+            "document_id": 5296327367600399541,
+            "image": "catalog_export/Record_Player/models/Dark_Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candyland",
+            "rarity_permille": 5,
+            "document_id": 5296572137786599011,
+            "image": "catalog_export/Record_Player/models/Candyland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Wall",
+            "rarity_permille": 5,
+            "document_id": 5296432963666342736,
+            "image": "catalog_export/Record_Player/models/The_Wall.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "High Voltage",
+            "rarity_permille": 5,
+            "document_id": 5298532575608859304,
+            "image": "catalog_export/Record_Player/models/High_Voltage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holy Spirit",
+            "rarity_permille": 5,
+            "document_id": 5298840078087384948,
+            "image": "catalog_export/Record_Player/models/Holy_Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milk Pop",
+            "rarity_permille": 5,
+            "document_id": 5296769444289210332,
+            "image": "catalog_export/Record_Player/models/Milk_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poisonwave",
+            "rarity_permille": 5,
+            "document_id": 5296710478683204160,
+            "image": "catalog_export/Record_Player/models/Poisonwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco Fever",
+            "rarity_permille": 5,
+            "document_id": 5298600281473313739,
+            "image": "catalog_export/Record_Player/models/Disco_Fever.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellfire",
+            "rarity_permille": 5,
+            "document_id": 5296317274427253757,
+            "image": "catalog_export/Record_Player/models/Hellfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 5,
+            "document_id": 5298534254941071791,
+            "image": "catalog_export/Record_Player/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radio Active",
+            "rarity_permille": 5,
+            "document_id": 5299046129143407787,
+            "image": "catalog_export/Record_Player/models/Radio_Active.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Show",
+            "rarity_permille": 5,
+            "document_id": 5298913410358995838,
+            "image": "catalog_export/Record_Player/models/Fire_Show.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn Pop",
+            "rarity_permille": 5,
+            "document_id": 5296787040770221485,
+            "image": "catalog_export/Record_Player/models/Unicorn_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Beach",
+            "rarity_permille": 5,
+            "document_id": 5296389258079138069,
+            "image": "catalog_export/Record_Player/models/Sunset_Beach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "School Disco",
+            "rarity_permille": 5,
+            "document_id": 5296546909148703342,
+            "image": "catalog_export/Record_Player/models/School_Disco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Splash",
+            "rarity_permille": 5,
+            "document_id": 5296759948116516434,
+            "image": "catalog_export/Record_Player/models/Color_Splash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ladybugs",
+            "rarity_permille": 5,
+            "document_id": 5298672763341400598,
+            "image": "catalog_export/Record_Player/models/Ladybugs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Punk Forever!",
+            "rarity_permille": 5,
+            "document_id": 5298819758597105101,
+            "image": "catalog_export/Record_Player/models/Punk_Forever!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yin-Yang",
+            "rarity_permille": 5,
+            "document_id": 5296242520521469033,
+            "image": "catalog_export/Record_Player/models/Yin-Yang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bang-Bang",
+            "rarity_permille": 5,
+            "document_id": 5296624691006432960,
+            "image": "catalog_export/Record_Player/models/Bang-Bang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mono Chrome",
+            "rarity_permille": 10,
+            "document_id": 5296581694088833545,
+            "image": "catalog_export/Record_Player/models/Mono_Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cameroon",
+            "rarity_permille": 10,
+            "document_id": 5296328617435881641,
+            "image": "catalog_export/Record_Player/models/Cameroon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemonight",
+            "rarity_permille": 10,
+            "document_id": 5296359816078319865,
+            "image": "catalog_export/Record_Player/models/Lemonight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snow White",
+            "rarity_permille": 10,
+            "document_id": 5296516359046324682,
+            "image": "catalog_export/Record_Player/models/Snow_White.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodbeat",
+            "rarity_permille": 10,
+            "document_id": 5296715078593177560,
+            "image": "catalog_export/Record_Player/models/Bloodbeat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Police Party",
+            "rarity_permille": 10,
+            "document_id": 5296287342800169796,
+            "image": "catalog_export/Record_Player/models/Police_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Acid Neon",
+            "rarity_permille": 10,
+            "document_id": 5298948556076380507,
+            "image": "catalog_export/Record_Player/models/Acid_Neon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matrix",
+            "rarity_permille": 10,
+            "document_id": 5298672441218853085,
+            "image": "catalog_export/Record_Player/models/Matrix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Disco",
+            "rarity_permille": 10,
+            "document_id": 5294073845504828972,
+            "image": "catalog_export/Record_Player/models/Neon_Disco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonglows",
+            "rarity_permille": 10,
+            "document_id": 5296460520176511332,
+            "image": "catalog_export/Record_Player/models/Moonglows.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melon Blues",
+            "rarity_permille": 10,
+            "document_id": 5296680100379520047,
+            "image": "catalog_export/Record_Player/models/Melon_Blues.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadow",
+            "rarity_permille": 10,
+            "document_id": 5296688655954370757,
+            "image": "catalog_export/Record_Player/models/Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Ruby",
+            "rarity_permille": 10,
+            "document_id": 5296455722698040022,
+            "image": "catalog_export/Record_Player/models/Hot_Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eucalyptus",
+            "rarity_permille": 10,
+            "document_id": 5292269091657115465,
+            "image": "catalog_export/Record_Player/models/Eucalyptus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Retrowave",
+            "rarity_permille": 10,
+            "document_id": 5293991772974771921,
+            "image": "catalog_export/Record_Player/models/Retrowave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Blues",
+            "rarity_permille": 10,
+            "document_id": 5292287246483877438,
+            "image": "catalog_export/Record_Player/models/Golden_Blues.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Gold",
+            "rarity_permille": 10,
+            "document_id": 5292087418835467709,
+            "image": "catalog_export/Record_Player/models/Black_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Record",
+            "rarity_permille": 10,
+            "document_id": 5291873937486017376,
+            "image": "catalog_export/Record_Player/models/Golden_Record.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Folk Revival",
+            "rarity_permille": 10,
+            "document_id": 5292284592194087708,
+            "image": "catalog_export/Record_Player/models/Folk_Revival.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Driftwood",
+            "rarity_permille": 10,
+            "document_id": 5296287347095135132,
+            "image": "catalog_export/Record_Player/models/Driftwood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midas Jazz",
+            "rarity_permille": 10,
+            "document_id": 5287433486762793547,
+            "image": "catalog_export/Record_Player/models/Midas_Jazz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Dream",
+            "rarity_permille": 10,
+            "document_id": 5296491465415876904,
+            "image": "catalog_export/Record_Player/models/Azure_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sonic Fuchsia",
+            "rarity_permille": 10,
+            "document_id": 5296699337538035974,
+            "image": "catalog_export/Record_Player/models/Sonic_Fuchsia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "DJ Neon",
+            "rarity_permille": 10,
+            "document_id": 5296401795088671870,
+            "image": "catalog_export/Record_Player/models/DJ_Neon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Brute",
+            "rarity_permille": 10,
+            "document_id": 5296667507535406589,
+            "image": "catalog_export/Record_Player/models/Dragon_Brute.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mon Cherry",
+            "rarity_permille": 10,
+            "document_id": 5296742626513415475,
+            "image": "catalog_export/Record_Player/models/Mon_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rattlesnake",
+            "rarity_permille": 10,
+            "document_id": 5296795132488606091,
+            "image": "catalog_export/Record_Player/models/Rattlesnake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jamaica",
+            "rarity_permille": 10,
+            "document_id": 5296785851064279897,
+            "image": "catalog_export/Record_Player/models/Jamaica.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iceberg",
+            "rarity_permille": 10,
+            "document_id": 5296572236570845351,
+            "image": "catalog_export/Record_Player/models/Iceberg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Vinyl",
+            "rarity_permille": 10,
+            "document_id": 5296599612692393577,
+            "image": "catalog_export/Record_Player/models/Mint_Vinyl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Passion Funk",
+            "rarity_permille": 15,
+            "document_id": 5287374843279336315,
+            "image": "catalog_export/Record_Player/models/Passion_Funk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fizzy Dizzy",
+            "rarity_permille": 15,
+            "document_id": 5298901702278145467,
+            "image": "catalog_export/Record_Player/models/Fizzy_Dizzy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coldwave",
+            "rarity_permille": 15,
+            "document_id": 5292010659179946277,
+            "image": "catalog_export/Record_Player/models/Coldwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Mirage",
+            "rarity_permille": 15,
+            "document_id": 5296483786014351999,
+            "image": "catalog_export/Record_Player/models/Red_Mirage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mr. Orange",
+            "rarity_permille": 15,
+            "document_id": 5287243795237200990,
+            "image": "catalog_export/Record_Player/models/Mr._Orange.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Records",
+            "rarity_permille": 15,
+            "document_id": 5287478304746529439,
+            "image": "catalog_export/Record_Player/models/Pink_Records.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Olive Groove",
+            "rarity_permille": 15,
+            "document_id": 5391205303997979931,
+            "image": "catalog_export/Record_Player/models/Olive_Groove.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Cruiser",
+            "rarity_permille": 15,
+            "document_id": 5287695368098701865,
+            "image": "catalog_export/Record_Player/models/Red_Cruiser.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mangosteen",
+            "rarity_permille": 15,
+            "document_id": 5287590369033219914,
+            "image": "catalog_export/Record_Player/models/Mangosteen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry Hill",
+            "rarity_permille": 15,
+            "document_id": 5289523924655170538,
+            "image": "catalog_export/Record_Player/models/Blueberry_Hill.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Retro Silver",
+            "rarity_permille": 15,
+            "document_id": 5292064917501799434,
+            "image": "catalog_export/Record_Player/models/Retro_Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inktober",
+            "rarity_permille": 20,
+            "document_id": 5291998744940671109,
+            "image": "catalog_export/Record_Player/models/Inktober.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Acid Jazz",
+            "rarity_permille": 20,
+            "document_id": 5294113573952314865,
+            "image": "catalog_export/Record_Player/models/Acid_Jazz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inverted",
+            "rarity_permille": 20,
+            "document_id": 5292005470859454974,
+            "image": "catalog_export/Record_Player/models/Inverted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Serenity",
+            "rarity_permille": 20,
+            "document_id": 5296739886324278131,
+            "image": "catalog_export/Record_Player/models/Serenity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Noir",
+            "rarity_permille": 20,
+            "document_id": 5296250741088872221,
+            "image": "catalog_export/Record_Player/models/Pink_Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maroon",
+            "rarity_permille": 20,
+            "document_id": 5296595545358366209,
+            "image": "catalog_export/Record_Player/models/Maroon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chartreuse",
+            "rarity_permille": 20,
+            "document_id": 5296470823803053489,
+            "image": "catalog_export/Record_Player/models/Chartreuse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Beat",
+            "rarity_permille": 20,
+            "document_id": 5296783411522855496,
+            "image": "catalog_export/Record_Player/models/Jade_Beat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla Sky",
+            "rarity_permille": 20,
+            "document_id": 5296789759484517578,
+            "image": "catalog_export/Record_Player/models/Vanilla_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yellow Line",
+            "rarity_permille": 20,
+            "document_id": 5296595133041501690,
+            "image": "catalog_export/Record_Player/models/Yellow_Line.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvet Draft",
+            "rarity_permille": 20,
+            "document_id": 5296312013092316013,
+            "image": "catalog_export/Record_Player/models/Velvet_Draft.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 20,
+            "document_id": 5294521741874325183,
+            "image": "catalog_export/Record_Player/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbie Rock",
+            "rarity_permille": 20,
+            "document_id": 5294317679388157587,
+            "image": "catalog_export/Record_Player/models/Barbie_Rock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gentle Soul",
+            "rarity_permille": 20,
+            "document_id": 5296442923695502420,
+            "image": "catalog_export/Record_Player/models/Gentle_Soul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Chrome",
+            "rarity_permille": 20,
+            "document_id": 5294037565916077893,
+            "image": "catalog_export/Record_Player/models/Pink_Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jazz Bar",
+            "rarity_permille": 20,
+            "document_id": 5294297308358272078,
+            "image": "catalog_export/Record_Player/models/Jazz_Bar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Swag",
+            "rarity_permille": 20,
+            "document_id": 5292137433729624948,
+            "image": "catalog_export/Record_Player/models/Purple_Swag.tgs",
+            "downloaded": true
+        }
+    ]
+}

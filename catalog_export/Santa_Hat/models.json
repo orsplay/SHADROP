@@ -1,0 +1,497 @@
+{
+    "collection": "Santa Hat",
+    "gift_id": 5983471780763796287,
+    "models_count": 70,
+    "models": [
+        {
+            "name": "Telecap",
+            "rarity_permille": 2,
+            "document_id": 5447591150783322738,
+            "image": "catalog_export/Santa_Hat/models/Telecap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Cane",
+            "rarity_permille": 2,
+            "document_id": 5443002059831928948,
+            "image": "catalog_export/Santa_Hat/models/Sweet_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jingle Volts",
+            "rarity_permille": 2,
+            "document_id": 5447355739330864451,
+            "image": "catalog_export/Santa_Hat/models/Jingle_Volts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Let It Go",
+            "rarity_permille": 2,
+            "document_id": 5445366366313930930,
+            "image": "catalog_export/Santa_Hat/models/Let_It_Go.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireball",
+            "rarity_permille": 2,
+            "document_id": 5445302044883709049,
+            "image": "catalog_export/Santa_Hat/models/Fireball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Creamy",
+            "rarity_permille": 2,
+            "document_id": 5443005156503346429,
+            "image": "catalog_export/Santa_Hat/models/Creamy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "KFC",
+            "rarity_permille": 2,
+            "document_id": 5444855316745313321,
+            "image": "catalog_export/Santa_Hat/models/KFC.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Love",
+            "rarity_permille": 2,
+            "document_id": 5443095844737805520,
+            "image": "catalog_export/Santa_Hat/models/Magic_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rave",
+            "rarity_permille": 2,
+            "document_id": 5442939623892343401,
+            "image": "catalog_export/Santa_Hat/models/Rave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yule Hat",
+            "rarity_permille": 2,
+            "document_id": 5445286578706476156,
+            "image": "catalog_export/Santa_Hat/models/Yule_Hat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubbly",
+            "rarity_permille": 5,
+            "document_id": 5442870599472932520,
+            "image": "catalog_export/Santa_Hat/models/Bubbly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "All-Star",
+            "rarity_permille": 5,
+            "document_id": 5442916899220380916,
+            "image": "catalog_export/Santa_Hat/models/All-Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festive",
+            "rarity_permille": 5,
+            "document_id": 5447401669711126294,
+            "image": "catalog_export/Santa_Hat/models/Festive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lollipop",
+            "rarity_permille": 5,
+            "document_id": 5445106112770630099,
+            "image": "catalog_export/Santa_Hat/models/Lollipop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jingle Bells",
+            "rarity_permille": 5,
+            "document_id": 5442763431448959914,
+            "image": "catalog_export/Santa_Hat/models/Jingle_Bells.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Gleam",
+            "rarity_permille": 10,
+            "document_id": 5442647188159095603,
+            "image": "catalog_export/Santa_Hat/models/Royal_Gleam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "RGBling",
+            "rarity_permille": 10,
+            "document_id": 5400053804211133981,
+            "image": "catalog_export/Santa_Hat/models/RGBling.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rave",
+            "rarity_permille": 10,
+            "document_id": 5447240595552623618,
+            "image": "catalog_export/Santa_Hat/models/Rave_18.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Tooth",
+            "rarity_permille": 10,
+            "document_id": 5442654352164543933,
+            "image": "catalog_export/Santa_Hat/models/Sweet_Tooth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nighttime",
+            "rarity_permille": 15,
+            "document_id": 5399882924642296126,
+            "image": "catalog_export/Santa_Hat/models/Nighttime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polar Glow",
+            "rarity_permille": 15,
+            "document_id": 5400159503356287840,
+            "image": "catalog_export/Santa_Hat/models/Polar_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Sky",
+            "rarity_permille": 15,
+            "document_id": 5400322913976998900,
+            "image": "catalog_export/Santa_Hat/models/Night_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zesty",
+            "rarity_permille": 15,
+            "document_id": 5397786297702049715,
+            "image": "catalog_export/Santa_Hat/models/Zesty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mistletoe",
+            "rarity_permille": 15,
+            "document_id": 5399818676226515330,
+            "image": "catalog_export/Santa_Hat/models/Mistletoe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinkie Cap",
+            "rarity_permille": 15,
+            "document_id": 5397896240274892993,
+            "image": "catalog_export/Santa_Hat/models/Pinkie_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mother Frost",
+            "rarity_permille": 15,
+            "document_id": 5397677355856584963,
+            "image": "catalog_export/Santa_Hat/models/Mother_Frost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Drops",
+            "rarity_permille": 15,
+            "document_id": 5398091266149867953,
+            "image": "catalog_export/Santa_Hat/models/Black_Drops.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pure Chill",
+            "rarity_permille": 15,
+            "document_id": 5399837397988956846,
+            "image": "catalog_export/Santa_Hat/models/Pure_Chill.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Panda Puff",
+            "rarity_permille": 15,
+            "document_id": 5397951452079480021,
+            "image": "catalog_export/Santa_Hat/models/Panda_Puff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "80s TV",
+            "rarity_permille": 15,
+            "document_id": 5400080059346214642,
+            "image": "catalog_export/Santa_Hat/models/80s_TV.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry Mint",
+            "rarity_permille": 15,
+            "document_id": 5400137148051512079,
+            "image": "catalog_export/Santa_Hat/models/Blueberry_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inky White",
+            "rarity_permille": 15,
+            "document_id": 5400230791223467699,
+            "image": "catalog_export/Santa_Hat/models/Inky_White.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Limeade",
+            "rarity_permille": 15,
+            "document_id": 5400136387842301134,
+            "image": "catalog_export/Santa_Hat/models/Cold_Limeade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thin Ice",
+            "rarity_permille": 15,
+            "document_id": 5400137934030528553,
+            "image": "catalog_export/Santa_Hat/models/Thin_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Vapor",
+            "rarity_permille": 15,
+            "document_id": 5397788226142362688,
+            "image": "catalog_export/Santa_Hat/models/Cold_Vapor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minty Fresh",
+            "rarity_permille": 15,
+            "document_id": 5400160985120006368,
+            "image": "catalog_export/Santa_Hat/models/Minty_Fresh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monosnow",
+            "rarity_permille": 15,
+            "document_id": 5397633465585786585,
+            "image": "catalog_export/Santa_Hat/models/Monosnow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Cap",
+            "rarity_permille": 15,
+            "document_id": 5447574980231454634,
+            "image": "catalog_export/Santa_Hat/models/Night_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dreamy",
+            "rarity_permille": 15,
+            "document_id": 5445143951432509143,
+            "image": "catalog_export/Santa_Hat/models/Dreamy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sleepy Claus",
+            "rarity_permille": 15,
+            "document_id": 5447231077905095788,
+            "image": "catalog_export/Santa_Hat/models/Sleepy_Claus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holiday Spirit",
+            "rarity_permille": 20,
+            "document_id": 5397655159465598719,
+            "image": "catalog_export/Santa_Hat/models/Holiday_Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minted Rose",
+            "rarity_permille": 20,
+            "document_id": 5397877956599112689,
+            "image": "catalog_export/Santa_Hat/models/Minted_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunrise",
+            "rarity_permille": 20,
+            "document_id": 5397996330192755992,
+            "image": "catalog_export/Santa_Hat/models/Sunrise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Below Zero",
+            "rarity_permille": 20,
+            "document_id": 5400141760846391702,
+            "image": "catalog_export/Santa_Hat/models/Below_Zero.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Cap",
+            "rarity_permille": 20,
+            "document_id": 5400135142301789356,
+            "image": "catalog_export/Santa_Hat/models/Ice_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Autumn",
+            "rarity_permille": 20,
+            "document_id": 5399961509658910669,
+            "image": "catalog_export/Santa_Hat/models/Cold_Autumn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Tide",
+            "rarity_permille": 20,
+            "document_id": 5397572159222602216,
+            "image": "catalog_export/Santa_Hat/models/Golden_Tide.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hearth’s Fire",
+            "rarity_permille": 20,
+            "document_id": 5400235021766255086,
+            "image": "catalog_export/Santa_Hat/models/Hearth’s_Fire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Flakes",
+            "rarity_permille": 20,
+            "document_id": 5399994894439703536,
+            "image": "catalog_export/Santa_Hat/models/Citrus_Flakes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Grinch",
+            "rarity_permille": 20,
+            "document_id": 5400106258646719994,
+            "image": "catalog_export/Santa_Hat/models/The_Grinch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icicle",
+            "rarity_permille": 20,
+            "document_id": 5400128747095482170,
+            "image": "catalog_export/Santa_Hat/models/Icicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evergreen",
+            "rarity_permille": 20,
+            "document_id": 5399984663827601944,
+            "image": "catalog_export/Santa_Hat/models/Evergreen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Sorbet",
+            "rarity_permille": 20,
+            "document_id": 5398094431540763904,
+            "image": "catalog_export/Santa_Hat/models/Lemon_Sorbet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Whipped Lime",
+            "rarity_permille": 20,
+            "document_id": 5400181880135900317,
+            "image": "catalog_export/Santa_Hat/models/Whipped_Lime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset",
+            "rarity_permille": 20,
+            "document_id": 5400070936835678083,
+            "image": "catalog_export/Santa_Hat/models/Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dandelion",
+            "rarity_permille": 20,
+            "document_id": 5399844669368588300,
+            "image": "catalog_export/Santa_Hat/models/Dandelion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warm Winter",
+            "rarity_permille": 20,
+            "document_id": 5397842669147806758,
+            "image": "catalog_export/Santa_Hat/models/Warm_Winter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Slushy",
+            "rarity_permille": 20,
+            "document_id": 5399843720180819013,
+            "image": "catalog_export/Santa_Hat/models/Cold_Slushy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warm Light",
+            "rarity_permille": 20,
+            "document_id": 5397857628518900281,
+            "image": "catalog_export/Santa_Hat/models/Warm_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Coral",
+            "rarity_permille": 20,
+            "document_id": 5397795089500101690,
+            "image": "catalog_export/Santa_Hat/models/Candy_Coral.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheery Vibe",
+            "rarity_permille": 20,
+            "document_id": 5399908724510843374,
+            "image": "catalog_export/Santa_Hat/models/Cheery_Vibe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Night",
+            "rarity_permille": 20,
+            "document_id": 5400178465636901580,
+            "image": "catalog_export/Santa_Hat/models/Sweet_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Claus",
+            "rarity_permille": 20,
+            "document_id": 5399892390750216238,
+            "image": "catalog_export/Santa_Hat/models/Santa_Claus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Frosty",
+            "rarity_permille": 20,
+            "document_id": 5397640805684894952,
+            "image": "catalog_export/Santa_Hat/models/Berry_Frosty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lagoon",
+            "rarity_permille": 20,
+            "document_id": 5397620408885207621,
+            "image": "catalog_export/Santa_Hat/models/Lagoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peachy",
+            "rarity_permille": 20,
+            "document_id": 5397979081604094501,
+            "image": "catalog_export/Santa_Hat/models/Peachy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warm Sky",
+            "rarity_permille": 20,
+            "document_id": 5398021112154054425,
+            "image": "catalog_export/Santa_Hat/models/Warm_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Ice",
+            "rarity_permille": 20,
+            "document_id": 5397671987147463152,
+            "image": "catalog_export/Santa_Hat/models/Cherry_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora Borealis",
+            "rarity_permille": 20,
+            "document_id": 5399973453962960203,
+            "image": "catalog_export/Santa_Hat/models/Aurora_Borealis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosted Sun",
+            "rarity_permille": 20,
+            "document_id": 5400152472494824407,
+            "image": "catalog_export/Santa_Hat/models/Frosted_Sun.tgs",
+            "downloaded": true
+        }
+    ]
+}

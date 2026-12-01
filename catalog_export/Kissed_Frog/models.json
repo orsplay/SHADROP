@@ -1,0 +1,357 @@
+{
+    "collection": "Kissed Frog",
+    "gift_id": 5845776576658015084,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Zodiak Croak",
+            "rarity_permille": 5,
+            "document_id": 5422497808651409628,
+            "image": "catalog_export/Kissed_Frog/models/Zodiak_Croak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lilie Pond",
+            "rarity_permille": 5,
+            "document_id": 5422623316185737711,
+            "image": "catalog_export/Kissed_Frog/models/Lilie_Pond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rocky Hopper",
+            "rarity_permille": 5,
+            "document_id": 5420499390433357470,
+            "image": "catalog_export/Kissed_Frog/models/Rocky_Hopper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tree Frog",
+            "rarity_permille": 5,
+            "document_id": 5418338244494389952,
+            "image": "catalog_export/Kissed_Frog/models/Tree_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Count Croakula",
+            "rarity_permille": 5,
+            "document_id": 5416131365743650867,
+            "image": "catalog_export/Kissed_Frog/models/Count_Croakula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melty Butter",
+            "rarity_permille": 5,
+            "document_id": 5418183660031469744,
+            "image": "catalog_export/Kissed_Frog/models/Melty_Butter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honeyhop",
+            "rarity_permille": 5,
+            "document_id": 5429298434098094399,
+            "image": "catalog_export/Kissed_Frog/models/Honeyhop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brewtoad",
+            "rarity_permille": 5,
+            "document_id": 5427123737537306936,
+            "image": "catalog_export/Kissed_Frog/models/Brewtoad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Pepe",
+            "rarity_permille": 5,
+            "document_id": 5431671038456916397,
+            "image": "catalog_export/Kissed_Frog/models/Happy_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frogmaid",
+            "rarity_permille": 5,
+            "document_id": 5431706261483711323,
+            "image": "catalog_export/Kissed_Frog/models/Frogmaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Puddles",
+            "rarity_permille": 5,
+            "document_id": 5434078105633314816,
+            "image": "catalog_export/Kissed_Frog/models/Puddles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Dream",
+            "rarity_permille": 5,
+            "document_id": 5431611024878887001,
+            "image": "catalog_export/Kissed_Frog/models/Sweet_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucifrog",
+            "rarity_permille": 5,
+            "document_id": 5429133322670335508,
+            "image": "catalog_export/Kissed_Frog/models/Lucifrog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tesla Frog",
+            "rarity_permille": 10,
+            "document_id": 5418206058285916467,
+            "image": "catalog_export/Kissed_Frog/models/Tesla_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Leap",
+            "rarity_permille": 10,
+            "document_id": 5429375790754065543,
+            "image": "catalog_export/Kissed_Frog/models/Lava_Leap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icefrog",
+            "rarity_permille": 10,
+            "document_id": 5429592373069898945,
+            "image": "catalog_export/Kissed_Frog/models/Icefrog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trixie",
+            "rarity_permille": 10,
+            "document_id": 5429466221290481288,
+            "image": "catalog_export/Kissed_Frog/models/Trixie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pond Fairy",
+            "rarity_permille": 10,
+            "document_id": 5402099913746050915,
+            "image": "catalog_export/Kissed_Frog/models/Pond_Fairy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toadstool",
+            "rarity_permille": 15,
+            "document_id": 5411466520159084129,
+            "image": "catalog_export/Kissed_Frog/models/Toadstool.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ms. Toad",
+            "rarity_permille": 15,
+            "document_id": 5413818427070504499,
+            "image": "catalog_export/Kissed_Frog/models/Ms._Toad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid",
+            "rarity_permille": 15,
+            "document_id": 5411274247358143530,
+            "image": "catalog_export/Kissed_Frog/models/Cupid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Boingo",
+            "rarity_permille": 15,
+            "document_id": 5406893243277272765,
+            "image": "catalog_export/Kissed_Frog/models/Boingo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Desert Frog",
+            "rarity_permille": 15,
+            "document_id": 5409289770603929958,
+            "image": "catalog_export/Kissed_Frog/models/Desert_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prince Ribbit",
+            "rarity_permille": 15,
+            "document_id": 5413344430184754556,
+            "image": "catalog_export/Kissed_Frog/models/Prince_Ribbit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hopberry",
+            "rarity_permille": 15,
+            "document_id": 5413587443729325708,
+            "image": "catalog_export/Kissed_Frog/models/Hopberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 20,
+            "document_id": 5397613717326161706,
+            "image": "catalog_export/Kissed_Frog/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 20,
+            "document_id": 5397614305736679400,
+            "image": "catalog_export/Kissed_Frog/models/Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Drop",
+            "rarity_permille": 25,
+            "document_id": 5399882735663735736,
+            "image": "catalog_export/Kissed_Frog/models/Lemon_Drop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Void Hopper",
+            "rarity_permille": 25,
+            "document_id": 5400174784849927955,
+            "image": "catalog_export/Kissed_Frog/models/Void_Hopper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sarutoad",
+            "rarity_permille": 25,
+            "document_id": 5400244028312676261,
+            "image": "catalog_export/Kissed_Frog/models/Sarutoad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duskhopper",
+            "rarity_permille": 25,
+            "document_id": 5400110858556693819,
+            "image": "catalog_export/Kissed_Frog/models/Duskhopper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ectofrog",
+            "rarity_permille": 25,
+            "document_id": 5400359893645420272,
+            "image": "catalog_export/Kissed_Frog/models/Ectofrog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ectobloom",
+            "rarity_permille": 25,
+            "document_id": 5400033514785629380,
+            "image": "catalog_export/Kissed_Frog/models/Ectobloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minty Bloom",
+            "rarity_permille": 25,
+            "document_id": 5400148211887269564,
+            "image": "catalog_export/Kissed_Frog/models/Minty_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Night",
+            "rarity_permille": 25,
+            "document_id": 5397712553113574392,
+            "image": "catalog_export/Kissed_Frog/models/Starry_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ramune",
+            "rarity_permille": 25,
+            "document_id": 5400081493865307795,
+            "image": "catalog_export/Kissed_Frog/models/Ramune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison",
+            "rarity_permille": 25,
+            "document_id": 5399988280190068467,
+            "image": "catalog_export/Kissed_Frog/models/Poison.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana Pox",
+            "rarity_permille": 30,
+            "document_id": 5395561856830038316,
+            "image": "catalog_export/Kissed_Frog/models/Banana_Pox.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melon",
+            "rarity_permille": 30,
+            "document_id": 5400291242888160110,
+            "image": "catalog_export/Kissed_Frog/models/Melon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frogtart",
+            "rarity_permille": 30,
+            "document_id": 5400193493727471162,
+            "image": "catalog_export/Kissed_Frog/models/Frogtart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sky Leaper",
+            "rarity_permille": 40,
+            "document_id": 5395471336099308503,
+            "image": "catalog_export/Kissed_Frog/models/Sky_Leaper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Breeze",
+            "rarity_permille": 40,
+            "document_id": 5398010112742810913,
+            "image": "catalog_export/Kissed_Frog/models/Sea_Breeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lily Pond",
+            "rarity_permille": 40,
+            "document_id": 5397581432056994384,
+            "image": "catalog_export/Kissed_Frog/models/Lily_Pond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cranberry",
+            "rarity_permille": 40,
+            "document_id": 5397909657752721226,
+            "image": "catalog_export/Kissed_Frog/models/Cranberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Juice",
+            "rarity_permille": 40,
+            "document_id": 5397896059886265136,
+            "image": "catalog_export/Kissed_Frog/models/Lemon_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toadberry",
+            "rarity_permille": 40,
+            "document_id": 5395719056928040777,
+            "image": "catalog_export/Kissed_Frog/models/Toadberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tide Pod",
+            "rarity_permille": 40,
+            "document_id": 5397884489244372530,
+            "image": "catalog_export/Kissed_Frog/models/Tide_Pod.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brownie",
+            "rarity_permille": 40,
+            "document_id": 5395704217816035384,
+            "image": "catalog_export/Kissed_Frog/models/Brownie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frogwave",
+            "rarity_permille": 40,
+            "document_id": 5395862148058475082,
+            "image": "catalog_export/Kissed_Frog/models/Frogwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peach",
+            "rarity_permille": 40,
+            "document_id": 5395764501977000312,
+            "image": "catalog_export/Kissed_Frog/models/Peach.tgs",
+            "downloaded": true
+        }
+    ]
+}

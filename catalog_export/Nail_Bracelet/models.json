@@ -1,0 +1,357 @@
+{
+    "collection": "Nail Bracelet",
+    "gift_id": 5870720080265871962,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Gold Rush",
+            "rarity_permille": 5,
+            "document_id": 5425087892974235514,
+            "image": "catalog_export/Nail_Bracelet/models/Gold_Rush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Interstellar",
+            "rarity_permille": 5,
+            "document_id": 5400351024537954432,
+            "image": "catalog_export/Nail_Bracelet/models/Interstellar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 5,
+            "document_id": 5426846390024172577,
+            "image": "catalog_export/Nail_Bracelet/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Copper",
+            "rarity_permille": 5,
+            "document_id": 5424769726091915944,
+            "image": "catalog_export/Nail_Bracelet/models/Mystic_Copper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypno Kaa",
+            "rarity_permille": 10,
+            "document_id": 5384389684820471923,
+            "image": "catalog_export/Nail_Bracelet/models/Hypno_Kaa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Velvet",
+            "rarity_permille": 10,
+            "document_id": 5424841207232623934,
+            "image": "catalog_export/Nail_Bracelet/models/Blue_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tesla Coil",
+            "rarity_permille": 15,
+            "document_id": 5289838037088368065,
+            "image": "catalog_export/Nail_Bracelet/models/Tesla_Coil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ouroboros",
+            "rarity_permille": 15,
+            "document_id": 5334898067999058688,
+            "image": "catalog_export/Nail_Bracelet/models/Ouroboros.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aqua Ring",
+            "rarity_permille": 15,
+            "document_id": 5425135880643833920,
+            "image": "catalog_export/Nail_Bracelet/models/Aqua_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scorpio",
+            "rarity_permille": 15,
+            "document_id": 5406768508837063371,
+            "image": "catalog_export/Nail_Bracelet/models/Scorpio.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heavy Metal",
+            "rarity_permille": 15,
+            "document_id": 5368341754267331441,
+            "image": "catalog_export/Nail_Bracelet/models/Heavy_Metal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Gem",
+            "rarity_permille": 15,
+            "document_id": 5393389939113090467,
+            "image": "catalog_export/Nail_Bracelet/models/Crypto_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearl Glam",
+            "rarity_permille": 15,
+            "document_id": 5368635813498217330,
+            "image": "catalog_export/Nail_Bracelet/models/Pearl_Glam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duck Amulet",
+            "rarity_permille": 15,
+            "document_id": 5381995042984456255,
+            "image": "catalog_export/Nail_Bracelet/models/Duck_Amulet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Succubus",
+            "rarity_permille": 15,
+            "document_id": 5409036264454253231,
+            "image": "catalog_export/Nail_Bracelet/models/Succubus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Resistance",
+            "rarity_permille": 15,
+            "document_id": 5404683156185967720,
+            "image": "catalog_export/Nail_Bracelet/models/Resistance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocelot",
+            "rarity_permille": 15,
+            "document_id": 5330119311291867974,
+            "image": "catalog_export/Nail_Bracelet/models/Ocelot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Cat",
+            "rarity_permille": 15,
+            "document_id": 5418051555427380065,
+            "image": "catalog_export/Nail_Bracelet/models/Moon_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hachikō",
+            "rarity_permille": 15,
+            "document_id": 5413512981881317444,
+            "image": "catalog_export/Nail_Bracelet/models/Hachikō.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Dolphin",
+            "rarity_permille": 15,
+            "document_id": 5424966895155571890,
+            "image": "catalog_export/Nail_Bracelet/models/Blue_Dolphin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mario Pipe",
+            "rarity_permille": 15,
+            "document_id": 5422657014499143620,
+            "image": "catalog_export/Nail_Bracelet/models/Mario_Pipe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Band",
+            "rarity_permille": 15,
+            "document_id": 5330103548761892845,
+            "image": "catalog_export/Nail_Bracelet/models/Pepe_Band.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Person",
+            "rarity_permille": 15,
+            "document_id": 5424698013022971637,
+            "image": "catalog_export/Nail_Bracelet/models/Cat_Person.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carrot Bunny",
+            "rarity_permille": 15,
+            "document_id": 5409105675420726573,
+            "image": "catalog_export/Nail_Bracelet/models/Carrot_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Panther",
+            "rarity_permille": 15,
+            "document_id": 5330314165368152105,
+            "image": "catalog_export/Nail_Bracelet/models/Black_Panther.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Market Rally",
+            "rarity_permille": 15,
+            "document_id": 5393340611413697485,
+            "image": "catalog_export/Nail_Bracelet/models/Market_Rally.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monster Eye",
+            "rarity_permille": 20,
+            "document_id": 5422626095029580789,
+            "image": "catalog_export/Nail_Bracelet/models/Monster_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pug Royale",
+            "rarity_permille": 20,
+            "document_id": 5420609380250840022,
+            "image": "catalog_export/Nail_Bracelet/models/Pug_Royale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Pills",
+            "rarity_permille": 20,
+            "document_id": 5418264980942254839,
+            "image": "catalog_export/Nail_Bracelet/models/Rainbow_Pills.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nuclear Silo",
+            "rarity_permille": 20,
+            "document_id": 5357446977015539232,
+            "image": "catalog_export/Nail_Bracelet/models/Nuclear_Silo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pencil",
+            "rarity_permille": 20,
+            "document_id": 5368747242129747575,
+            "image": "catalog_export/Nail_Bracelet/models/Pencil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candle Wax",
+            "rarity_permille": 20,
+            "document_id": 5425016252919737492,
+            "image": "catalog_export/Nail_Bracelet/models/Candle_Wax.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vague Dream",
+            "rarity_permille": 25,
+            "document_id": 5346155035547952300,
+            "image": "catalog_export/Nail_Bracelet/models/Vague_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Explosive",
+            "rarity_permille": 25,
+            "document_id": 5420355882691095132,
+            "image": "catalog_export/Nail_Bracelet/models/Explosive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "X-Ray",
+            "rarity_permille": 25,
+            "document_id": 5368588259620318314,
+            "image": "catalog_export/Nail_Bracelet/models/X-Ray.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Needle",
+            "rarity_permille": 25,
+            "document_id": 5418192902801092002,
+            "image": "catalog_export/Nail_Bracelet/models/Needle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hologram",
+            "rarity_permille": 25,
+            "document_id": 5305617119868642382,
+            "image": "catalog_export/Nail_Bracelet/models/Hologram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Tube",
+            "rarity_permille": 25,
+            "document_id": 5418384501292165845,
+            "image": "catalog_export/Nail_Bracelet/models/Neon_Tube.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rusty Nail",
+            "rarity_permille": 25,
+            "document_id": 5425027699007583317,
+            "image": "catalog_export/Nail_Bracelet/models/Rusty_Nail.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firebronze",
+            "rarity_permille": 30,
+            "document_id": 5303352890419601834,
+            "image": "catalog_export/Nail_Bracelet/models/Firebronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mantis",
+            "rarity_permille": 30,
+            "document_id": 5300932590448962083,
+            "image": "catalog_export/Nail_Bracelet/models/Mantis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pure Amber",
+            "rarity_permille": 30,
+            "document_id": 5307941732262898191,
+            "image": "catalog_export/Nail_Bracelet/models/Pure_Amber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Serpent",
+            "rarity_permille": 30,
+            "document_id": 5307682642655734361,
+            "image": "catalog_export/Nail_Bracelet/models/Jade_Serpent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultramarine",
+            "rarity_permille": 35,
+            "document_id": 5307723818507201296,
+            "image": "catalog_export/Nail_Bracelet/models/Ultramarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Gold",
+            "rarity_permille": 35,
+            "document_id": 5303169740129198543,
+            "image": "catalog_export/Nail_Bracelet/models/Rose_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skyline",
+            "rarity_permille": 35,
+            "document_id": 5301245904018235447,
+            "image": "catalog_export/Nail_Bracelet/models/Skyline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Fang",
+            "rarity_permille": 35,
+            "document_id": 5301001292745828913,
+            "image": "catalog_export/Nail_Bracelet/models/Red_Fang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Thorn",
+            "rarity_permille": 35,
+            "document_id": 5303263696833767812,
+            "image": "catalog_export/Nail_Bracelet/models/Rose_Thorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shadow",
+            "rarity_permille": 35,
+            "document_id": 5305528153916073606,
+            "image": "catalog_export/Nail_Bracelet/models/Shadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Argent",
+            "rarity_permille": 35,
+            "document_id": 5307495111498687124,
+            "image": "catalog_export/Nail_Bracelet/models/Argent.tgs",
+            "downloaded": true
+        }
+    ]
+}

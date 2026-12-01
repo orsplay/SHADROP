@@ -1,0 +1,357 @@
+{
+    "collection": "Sleigh Bell",
+    "gift_id": 5981026247860290310,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Darth Vader",
+            "rarity_permille": 5,
+            "document_id": 5262879553868556890,
+            "image": "catalog_export/Sleigh_Bell/models/Darth_Vader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stuart",
+            "rarity_permille": 5,
+            "document_id": 5251555477455657937,
+            "image": "catalog_export/Sleigh_Bell/models/Stuart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stellar Map",
+            "rarity_permille": 5,
+            "document_id": 5271797271774652462,
+            "image": "catalog_export/Sleigh_Bell/models/Stellar_Map.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco Blast",
+            "rarity_permille": 5,
+            "document_id": 5264837062523118211,
+            "image": "catalog_export/Sleigh_Bell/models/Disco_Blast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dead Space",
+            "rarity_permille": 10,
+            "document_id": 5264965482045272061,
+            "image": "catalog_export/Sleigh_Bell/models/Dead_Space.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tinker Bell",
+            "rarity_permille": 10,
+            "document_id": 5271678528813819801,
+            "image": "catalog_export/Sleigh_Bell/models/Tinker_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Last Player",
+            "rarity_permille": 10,
+            "document_id": 5215579607318687027,
+            "image": "catalog_export/Sleigh_Bell/models/Last_Player.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soap Bubble",
+            "rarity_permille": 10,
+            "document_id": 5271646028796291509,
+            "image": "catalog_export/Sleigh_Bell/models/Soap_Bubble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Confetti",
+            "rarity_permille": 10,
+            "document_id": 5262654643611135291,
+            "image": "catalog_export/Sleigh_Bell/models/Confetti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Line Art",
+            "rarity_permille": 10,
+            "document_id": 5231325378332617730,
+            "image": "catalog_export/Sleigh_Bell/models/Line_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beehive",
+            "rarity_permille": 10,
+            "document_id": 5271519159757335148,
+            "image": "catalog_export/Sleigh_Bell/models/Beehive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blizzard",
+            "rarity_permille": 10,
+            "document_id": 5265216355379995945,
+            "image": "catalog_export/Sleigh_Bell/models/Blizzard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Orb",
+            "rarity_permille": 10,
+            "document_id": 5233291949368174205,
+            "image": "catalog_export/Sleigh_Bell/models/Dark_Orb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Fog",
+            "rarity_permille": 10,
+            "document_id": 5246834904670430424,
+            "image": "catalog_export/Sleigh_Bell/models/Ghost_Fog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry",
+            "rarity_permille": 15,
+            "document_id": 5228811735837730359,
+            "image": "catalog_export/Sleigh_Bell/models/Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holy Grenade",
+            "rarity_permille": 15,
+            "document_id": 5271532650249611699,
+            "image": "catalog_export/Sleigh_Bell/models/Holy_Grenade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dracula",
+            "rarity_permille": 15,
+            "document_id": 5249218353821670864,
+            "image": "catalog_export/Sleigh_Bell/models/Dracula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireball",
+            "rarity_permille": 15,
+            "document_id": 5192724853681054547,
+            "image": "catalog_export/Sleigh_Bell/models/Fireball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cowbell",
+            "rarity_permille": 15,
+            "document_id": 5188550089634768376,
+            "image": "catalog_export/Sleigh_Bell/models/Cowbell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Piranha Plant",
+            "rarity_permille": 15,
+            "document_id": 5474313964852634653,
+            "image": "catalog_export/Sleigh_Bell/models/Piranha_Plant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Ride",
+            "rarity_permille": 15,
+            "document_id": 5197370694035335720,
+            "image": "catalog_export/Sleigh_Bell/models/Moon_Ride.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poké Bell",
+            "rarity_permille": 15,
+            "document_id": 5273899044085720825,
+            "image": "catalog_export/Sleigh_Bell/models/Poké_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Dusk",
+            "rarity_permille": 15,
+            "document_id": 5215256114676919139,
+            "image": "catalog_export/Sleigh_Bell/models/Golden_Dusk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mortabella",
+            "rarity_permille": 15,
+            "document_id": 5210728128225238466,
+            "image": "catalog_export/Sleigh_Bell/models/Mortabella.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Zebra",
+            "rarity_permille": 20,
+            "document_id": 5273730041417589569,
+            "image": "catalog_export/Sleigh_Bell/models/Golden_Zebra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iron Mint",
+            "rarity_permille": 20,
+            "document_id": 5249132978461763129,
+            "image": "catalog_export/Sleigh_Bell/models/Iron_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Cane",
+            "rarity_permille": 20,
+            "document_id": 5217435565766504626,
+            "image": "catalog_export/Sleigh_Bell/models/Candy_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Silver",
+            "rarity_permille": 20,
+            "document_id": 5251698242168576952,
+            "image": "catalog_export/Sleigh_Bell/models/Black_Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Club",
+            "rarity_permille": 20,
+            "document_id": 5273755158386340762,
+            "image": "catalog_export/Sleigh_Bell/models/Night_Club.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spetsnaz",
+            "rarity_permille": 20,
+            "document_id": 5235816153187638794,
+            "image": "catalog_export/Sleigh_Bell/models/Spetsnaz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arctic Igloo",
+            "rarity_permille": 20,
+            "document_id": 5222461283093211889,
+            "image": "catalog_export/Sleigh_Bell/models/Arctic_Igloo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Police Siren",
+            "rarity_permille": 20,
+            "document_id": 5224661161047255260,
+            "image": "catalog_export/Sleigh_Bell/models/Police_Siren.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian Oak",
+            "rarity_permille": 20,
+            "document_id": 5276260030558004901,
+            "image": "catalog_export/Sleigh_Bell/models/Obsidian_Oak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deutschland",
+            "rarity_permille": 25,
+            "document_id": 5262480177744604562,
+            "image": "catalog_export/Sleigh_Bell/models/Deutschland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Gold",
+            "rarity_permille": 25,
+            "document_id": 5226498032660408145,
+            "image": "catalog_export/Sleigh_Bell/models/Rose_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Faint Pearl",
+            "rarity_permille": 25,
+            "document_id": 5235440927664796014,
+            "image": "catalog_export/Sleigh_Bell/models/Faint_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pistachio",
+            "rarity_permille": 25,
+            "document_id": 5469679020830381888,
+            "image": "catalog_export/Sleigh_Bell/models/Pistachio.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Joker",
+            "rarity_permille": 25,
+            "document_id": 5224607658639649548,
+            "image": "catalog_export/Sleigh_Bell/models/Joker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Satin Brass",
+            "rarity_permille": 25,
+            "document_id": 5224534021425357611,
+            "image": "catalog_export/Sleigh_Bell/models/Satin_Brass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raspberry",
+            "rarity_permille": 30,
+            "document_id": 5213407947299775188,
+            "image": "catalog_export/Sleigh_Bell/models/Raspberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Echo",
+            "rarity_permille": 30,
+            "document_id": 5276335402939083472,
+            "image": "catalog_export/Sleigh_Bell/models/Deep_Echo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Cloud",
+            "rarity_permille": 30,
+            "document_id": 5276402683601773323,
+            "image": "catalog_export/Sleigh_Bell/models/Candy_Cloud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Rose",
+            "rarity_permille": 30,
+            "document_id": 5264939969939530861,
+            "image": "catalog_export/Sleigh_Bell/models/Copper_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sparkles",
+            "rarity_permille": 30,
+            "document_id": 5262619566613230117,
+            "image": "catalog_export/Sleigh_Bell/models/Sparkles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Argentum",
+            "rarity_permille": 40,
+            "document_id": 5467459978732266580,
+            "image": "catalog_export/Sleigh_Bell/models/Argentum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 40,
+            "document_id": 5467507992171673116,
+            "image": "catalog_export/Sleigh_Bell/models/Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Gold",
+            "rarity_permille": 40,
+            "document_id": 5470108663588873536,
+            "image": "catalog_export/Sleigh_Bell/models/Purple_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Light",
+            "rarity_permille": 40,
+            "document_id": 5235553030606184561,
+            "image": "catalog_export/Sleigh_Bell/models/Green_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Truffle",
+            "rarity_permille": 40,
+            "document_id": 5235803023472617378,
+            "image": "catalog_export/Sleigh_Bell/models/Truffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fairycore",
+            "rarity_permille": 50,
+            "document_id": 5230965597512162916,
+            "image": "catalog_export/Sleigh_Bell/models/Fairycore.tgs",
+            "downloaded": true
+        }
+    ]
+}

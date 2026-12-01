@@ -1,0 +1,357 @@
+{
+    "collection": "Fresh Socks",
+    "gift_id": 5895603153683874485,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Puppet Master",
+            "rarity_permille": 5,
+            "document_id": 5411510088307339443,
+            "image": "catalog_export/Fresh_Socks/models/Puppet_Master.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Billie Jean",
+            "rarity_permille": 5,
+            "document_id": 5354873973777655551,
+            "image": "catalog_export/Fresh_Socks/models/Billie_Jean.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Free Elf",
+            "rarity_permille": 10,
+            "document_id": 5249144424549611698,
+            "image": "catalog_export/Fresh_Socks/models/Free_Elf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldfinger",
+            "rarity_permille": 10,
+            "document_id": 5334666938628991016,
+            "image": "catalog_export/Fresh_Socks/models/Goldfinger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quest Item",
+            "rarity_permille": 10,
+            "document_id": 5386767808212264794,
+            "image": "catalog_export/Fresh_Socks/models/Quest_Item.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grandma",
+            "rarity_permille": 10,
+            "document_id": 5350346837729503891,
+            "image": "catalog_export/Fresh_Socks/models/Grandma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Merc",
+            "rarity_permille": 15,
+            "document_id": 5251246987134662492,
+            "image": "catalog_export/Fresh_Socks/models/Space_Merc.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gingerbread",
+            "rarity_permille": 15,
+            "document_id": 5260681436851109074,
+            "image": "catalog_export/Fresh_Socks/models/Gingerbread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "SquareSocks",
+            "rarity_permille": 15,
+            "document_id": 5395424890322971662,
+            "image": "catalog_export/Fresh_Socks/models/SquareSocks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Prism",
+            "rarity_permille": 15,
+            "document_id": 5258292159429245434,
+            "image": "catalog_export/Fresh_Socks/models/Moon_Prism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Scientist",
+            "rarity_permille": 15,
+            "document_id": 5256110131359281275,
+            "image": "catalog_export/Fresh_Socks/models/Mad_Scientist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ratatouille",
+            "rarity_permille": 15,
+            "document_id": 5388617380043714546,
+            "image": "catalog_export/Fresh_Socks/models/Ratatouille.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Socks",
+            "rarity_permille": 15,
+            "document_id": 5346121775321214179,
+            "image": "catalog_export/Fresh_Socks/models/Pepe_Socks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monsters",
+            "rarity_permille": 15,
+            "document_id": 5249359907353819297,
+            "image": "catalog_export/Fresh_Socks/models/Monsters.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radioactive",
+            "rarity_permille": 15,
+            "document_id": 5337268623658476615,
+            "image": "catalog_export/Fresh_Socks/models/Radioactive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "This Is Fine",
+            "rarity_permille": 15,
+            "document_id": 5393286035264269667,
+            "image": "catalog_export/Fresh_Socks/models/This_Is_Fine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trader",
+            "rarity_permille": 15,
+            "document_id": 5249206718755277921,
+            "image": "catalog_export/Fresh_Socks/models/Trader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spike",
+            "rarity_permille": 15,
+            "document_id": 5258144515633476474,
+            "image": "catalog_export/Fresh_Socks/models/Spike.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twin Peaks",
+            "rarity_permille": 20,
+            "document_id": 5357184481499309112,
+            "image": "catalog_export/Fresh_Socks/models/Twin_Peaks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Adventure",
+            "rarity_permille": 20,
+            "document_id": 5249416313159317931,
+            "image": "catalog_export/Fresh_Socks/models/Adventure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Office",
+            "rarity_permille": 20,
+            "document_id": 5255794863579890378,
+            "image": "catalog_export/Fresh_Socks/models/The_Office.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebel Spirit",
+            "rarity_permille": 20,
+            "document_id": 5258353440022625792,
+            "image": "catalog_export/Fresh_Socks/models/Rebel_Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peg Leg",
+            "rarity_permille": 20,
+            "document_id": 5249296045485096413,
+            "image": "catalog_export/Fresh_Socks/models/Peg_Leg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Foundation",
+            "rarity_permille": 20,
+            "document_id": 5332745413210432659,
+            "image": "catalog_export/Fresh_Socks/models/Foundation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gunk Fight",
+            "rarity_permille": 20,
+            "document_id": 5400053241570420463,
+            "image": "catalog_export/Fresh_Socks/models/Gunk_Fight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hermes",
+            "rarity_permille": 20,
+            "document_id": 5350656603655792728,
+            "image": "catalog_export/Fresh_Socks/models/Hermes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Power",
+            "rarity_permille": 20,
+            "document_id": 5398042513976091579,
+            "image": "catalog_export/Fresh_Socks/models/Dark_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barry Allen",
+            "rarity_permille": 20,
+            "document_id": 5355147954036433775,
+            "image": "catalog_export/Fresh_Socks/models/Barry_Allen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Biohazard",
+            "rarity_permille": 20,
+            "document_id": 5336817265545338630,
+            "image": "catalog_export/Fresh_Socks/models/Biohazard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brothers",
+            "rarity_permille": 20,
+            "document_id": 5258151945926899926,
+            "image": "catalog_export/Fresh_Socks/models/Brothers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ballerina",
+            "rarity_permille": 20,
+            "document_id": 5258410202310410163,
+            "image": "catalog_export/Fresh_Socks/models/Ballerina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patriot",
+            "rarity_permille": 20,
+            "document_id": 5251443395989109092,
+            "image": "catalog_export/Fresh_Socks/models/Patriot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sporty",
+            "rarity_permille": 25,
+            "document_id": 5337157882221727445,
+            "image": "catalog_export/Fresh_Socks/models/Sporty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stitches",
+            "rarity_permille": 25,
+            "document_id": 5346052987125001518,
+            "image": "catalog_export/Fresh_Socks/models/Stitches.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spider Web",
+            "rarity_permille": 25,
+            "document_id": 5406616668858247991,
+            "image": "catalog_export/Fresh_Socks/models/Spider_Web.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Towelie",
+            "rarity_permille": 25,
+            "document_id": 5364148796739578974,
+            "image": "catalog_export/Fresh_Socks/models/Towelie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Panther",
+            "rarity_permille": 25,
+            "document_id": 5402440508947588027,
+            "image": "catalog_export/Fresh_Socks/models/Black_Panther.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shrunk",
+            "rarity_permille": 25,
+            "document_id": 5400218786789877288,
+            "image": "catalog_export/Fresh_Socks/models/Shrunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Friend In Me",
+            "rarity_permille": 25,
+            "document_id": 5388557091587780595,
+            "image": "catalog_export/Fresh_Socks/models/Friend_In_Me.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heavy Rain",
+            "rarity_permille": 25,
+            "document_id": 5334877525170480648,
+            "image": "catalog_export/Fresh_Socks/models/Heavy_Rain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alcatraz",
+            "rarity_permille": 25,
+            "document_id": 5346162964057582617,
+            "image": "catalog_export/Fresh_Socks/models/Alcatraz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bartender",
+            "rarity_permille": 25,
+            "document_id": 5393083849678811770,
+            "image": "catalog_export/Fresh_Socks/models/Bartender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Passion",
+            "rarity_permille": 30,
+            "document_id": 5332680060988057839,
+            "image": "catalog_export/Fresh_Socks/models/Passion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Courage",
+            "rarity_permille": 30,
+            "document_id": 5402407476354118228,
+            "image": "catalog_export/Fresh_Socks/models/Courage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Garfield",
+            "rarity_permille": 30,
+            "document_id": 5402326185508106313,
+            "image": "catalog_export/Fresh_Socks/models/Garfield.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Drumsticks",
+            "rarity_permille": 30,
+            "document_id": 5402499371474383082,
+            "image": "catalog_export/Fresh_Socks/models/Drumsticks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Intellect",
+            "rarity_permille": 30,
+            "document_id": 5402443820367373921,
+            "image": "catalog_export/Fresh_Socks/models/Intellect.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Loyalty",
+            "rarity_permille": 30,
+            "document_id": 5402351676139006569,
+            "image": "catalog_export/Fresh_Socks/models/Loyalty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ambition",
+            "rarity_permille": 30,
+            "document_id": 5402468808487105850,
+            "image": "catalog_export/Fresh_Socks/models/Ambition.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 30,
+            "document_id": 5402393470465767068,
+            "image": "catalog_export/Fresh_Socks/models/Leopard.tgs",
+            "downloaded": true
+        }
+    ]
+}

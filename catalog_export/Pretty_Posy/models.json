@@ -1,0 +1,357 @@
+{
+    "collection": "Pretty Posy",
+    "gift_id": 5933737850477478635,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Aubergines",
+            "rarity_permille": 5,
+            "document_id": 5447294510277100035,
+            "image": "catalog_export/Pretty_Posy/models/Aubergines.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Roadworks",
+            "rarity_permille": 5,
+            "document_id": 5190696022799585684,
+            "image": "catalog_export/Pretty_Posy/models/Roadworks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Semki",
+            "rarity_permille": 5,
+            "document_id": 5451895210525103509,
+            "image": "catalog_export/Pretty_Posy/models/Semki.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Momo",
+            "rarity_permille": 10,
+            "document_id": 5197410826209754954,
+            "image": "catalog_export/Pretty_Posy/models/Momo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Van Gogh",
+            "rarity_permille": 10,
+            "document_id": 5449507307492772640,
+            "image": "catalog_export/Pretty_Posy/models/Van_Gogh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clown Flowers",
+            "rarity_permille": 10,
+            "document_id": 5465541519920370378,
+            "image": "catalog_export/Pretty_Posy/models/Clown_Flowers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Funeral",
+            "rarity_permille": 10,
+            "document_id": 5190524340071862995,
+            "image": "catalog_export/Pretty_Posy/models/Funeral.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shawarma",
+            "rarity_permille": 10,
+            "document_id": 5433983766676671387,
+            "image": "catalog_export/Pretty_Posy/models/Shawarma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampire",
+            "rarity_permille": 10,
+            "document_id": 5199790263861543636,
+            "image": "catalog_export/Pretty_Posy/models/Vampire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jackpot",
+            "rarity_permille": 10,
+            "document_id": 5206526580762923152,
+            "image": "catalog_export/Pretty_Posy/models/Jackpot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunflower Oil",
+            "rarity_permille": 10,
+            "document_id": 5204285922094384466,
+            "image": "catalog_export/Pretty_Posy/models/Sunflower_Oil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duck Spa",
+            "rarity_permille": 15,
+            "document_id": 5203929547182997910,
+            "image": "catalog_export/Pretty_Posy/models/Duck_Spa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireworks",
+            "rarity_permille": 15,
+            "document_id": 5204329254019432064,
+            "image": "catalog_export/Pretty_Posy/models/Fireworks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Shanty",
+            "rarity_permille": 15,
+            "document_id": 5451836846214516203,
+            "image": "catalog_export/Pretty_Posy/models/Sea_Shanty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Shrooms",
+            "rarity_permille": 15,
+            "document_id": 5449580742843596372,
+            "image": "catalog_export/Pretty_Posy/models/Moon_Shrooms.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teddy Luxe",
+            "rarity_permille": 15,
+            "document_id": 5197283334400544309,
+            "image": "catalog_export/Pretty_Posy/models/Teddy_Luxe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dead Roses",
+            "rarity_permille": 15,
+            "document_id": 5453883977951638774,
+            "image": "catalog_export/Pretty_Posy/models/Dead_Roses.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fast Food",
+            "rarity_permille": 15,
+            "document_id": 5433847079342476310,
+            "image": "catalog_export/Pretty_Posy/models/Fast_Food.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Boom Bloom",
+            "rarity_permille": 15,
+            "document_id": 5452073636351476998,
+            "image": "catalog_export/Pretty_Posy/models/Boom_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Venus Flytrap",
+            "rarity_permille": 15,
+            "document_id": 5197500006910693085,
+            "image": "catalog_export/Pretty_Posy/models/Venus_Flytrap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cinnabon",
+            "rarity_permille": 20,
+            "document_id": 5197382505195407641,
+            "image": "catalog_export/Pretty_Posy/models/Cinnabon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Forester",
+            "rarity_permille": 20,
+            "document_id": 5434084217371786655,
+            "image": "catalog_export/Pretty_Posy/models/Forester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gummy Bears",
+            "rarity_permille": 20,
+            "document_id": 5195170566973195104,
+            "image": "catalog_export/Pretty_Posy/models/Gummy_Bears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zen Garden",
+            "rarity_permille": 20,
+            "document_id": 5469728348529788037,
+            "image": "catalog_export/Pretty_Posy/models/Zen_Garden.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Croissant",
+            "rarity_permille": 20,
+            "document_id": 5435998986806788672,
+            "image": "catalog_export/Pretty_Posy/models/Croissant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Viva Italia",
+            "rarity_permille": 20,
+            "document_id": 5471994257311042673,
+            "image": "catalog_export/Pretty_Posy/models/Viva_Italia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duty Free",
+            "rarity_permille": 20,
+            "document_id": 5447383802647182053,
+            "image": "catalog_export/Pretty_Posy/models/Duty_Free.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cinema",
+            "rarity_permille": 25,
+            "document_id": 5438480563075842576,
+            "image": "catalog_export/Pretty_Posy/models/Cinema.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Diamond",
+            "rarity_permille": 25,
+            "document_id": 5204079823793718913,
+            "image": "catalog_export/Pretty_Posy/models/Rose_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tangerine",
+            "rarity_permille": 25,
+            "document_id": 5436185190818940095,
+            "image": "catalog_export/Pretty_Posy/models/Tangerine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 25,
+            "document_id": 5197309361902356792,
+            "image": "catalog_export/Pretty_Posy/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Salami Set",
+            "rarity_permille": 25,
+            "document_id": 5197351426812053281,
+            "image": "catalog_export/Pretty_Posy/models/Salami_Set.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Waffle Cone",
+            "rarity_permille": 25,
+            "document_id": 5445117490139006338,
+            "image": "catalog_export/Pretty_Posy/models/Waffle_Cone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fresh Cash",
+            "rarity_permille": 25,
+            "document_id": 5201693226431450846,
+            "image": "catalog_export/Pretty_Posy/models/Fresh_Cash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Edelweiss",
+            "rarity_permille": 25,
+            "document_id": 5201815456905725135,
+            "image": "catalog_export/Pretty_Posy/models/Edelweiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Halloween",
+            "rarity_permille": 25,
+            "document_id": 5469970322692278247,
+            "image": "catalog_export/Pretty_Posy/models/Halloween.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchids",
+            "rarity_permille": 25,
+            "document_id": 5197336132433513107,
+            "image": "catalog_export/Pretty_Posy/models/Orchids.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Temaki",
+            "rarity_permille": 25,
+            "document_id": 5465358391104798915,
+            "image": "catalog_export/Pretty_Posy/models/Temaki.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lotus Pay",
+            "rarity_permille": 25,
+            "document_id": 5197384841657614998,
+            "image": "catalog_export/Pretty_Posy/models/Lotus_Pay.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Precious",
+            "rarity_permille": 30,
+            "document_id": 5203930504960705405,
+            "image": "catalog_export/Pretty_Posy/models/Precious.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hollywood",
+            "rarity_permille": 30,
+            "document_id": 5197249331144461055,
+            "image": "catalog_export/Pretty_Posy/models/Hollywood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Payday",
+            "rarity_permille": 30,
+            "document_id": 5197418557150889404,
+            "image": "catalog_export/Pretty_Posy/models/Payday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rock Band",
+            "rarity_permille": 30,
+            "document_id": 5204066324711509485,
+            "image": "catalog_export/Pretty_Posy/models/Rock_Band.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frankfurter",
+            "rarity_permille": 30,
+            "document_id": 5465312890221264892,
+            "image": "catalog_export/Pretty_Posy/models/Frankfurter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snake Den",
+            "rarity_permille": 30,
+            "document_id": 5453896553615885779,
+            "image": "catalog_export/Pretty_Posy/models/Snake_Den.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rich Lilac",
+            "rarity_permille": 30,
+            "document_id": 5188276470153249474,
+            "image": "catalog_export/Pretty_Posy/models/Rich_Lilac.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Art Therapy",
+            "rarity_permille": 30,
+            "document_id": 5203981159804997049,
+            "image": "catalog_export/Pretty_Posy/models/Art_Therapy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavender",
+            "rarity_permille": 30,
+            "document_id": 5197462911278157732,
+            "image": "catalog_export/Pretty_Posy/models/Lavender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Provence",
+            "rarity_permille": 30,
+            "document_id": 5197609812044581828,
+            "image": "catalog_export/Pretty_Posy/models/Provence.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harvest",
+            "rarity_permille": 30,
+            "document_id": 5199717064733918448,
+            "image": "catalog_export/Pretty_Posy/models/Harvest.tgs",
+            "downloaded": true
+        }
+    ]
+}

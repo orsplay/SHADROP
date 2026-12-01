@@ -1,0 +1,427 @@
+{
+    "collection": "Neko Helmet",
+    "gift_id": 5933793770951673155,
+    "models_count": 60,
+    "models": [
+        {
+            "name": "Bulldog Bob",
+            "rarity_permille": 5,
+            "document_id": 5357068229619508080,
+            "image": "catalog_export/Neko_Helmet/models/Bulldog_Bob.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Turbo Frog",
+            "rarity_permille": 5,
+            "document_id": 5357557825826479742,
+            "image": "catalog_export/Neko_Helmet/models/Turbo_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sky Diver",
+            "rarity_permille": 5,
+            "document_id": 5336912291696767358,
+            "image": "catalog_export/Neko_Helmet/models/Sky_Diver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Rabbit",
+            "rarity_permille": 5,
+            "document_id": 5355132066952406648,
+            "image": "catalog_export/Neko_Helmet/models/White_Rabbit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dalmatian",
+            "rarity_permille": 5,
+            "document_id": 5352916946159430246,
+            "image": "catalog_export/Neko_Helmet/models/Dalmatian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Clown",
+            "rarity_permille": 5,
+            "document_id": 5357487689010539518,
+            "image": "catalog_export/Neko_Helmet/models/Mad_Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild Cat",
+            "rarity_permille": 5,
+            "document_id": 5337173777895680352,
+            "image": "catalog_export/Neko_Helmet/models/Wild_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 10,
+            "document_id": 5357171446273566862,
+            "image": "catalog_export/Neko_Helmet/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kawaii",
+            "rarity_permille": 10,
+            "document_id": 5357278159031001831,
+            "image": "catalog_export/Neko_Helmet/models/Kawaii.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco Ball",
+            "rarity_permille": 10,
+            "document_id": 5357420146354842110,
+            "image": "catalog_export/Neko_Helmet/models/Disco_Ball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dullahan",
+            "rarity_permille": 10,
+            "document_id": 5357578884051134482,
+            "image": "catalog_export/Neko_Helmet/models/Dullahan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Queen Bee",
+            "rarity_permille": 10,
+            "document_id": 5350822775940472993,
+            "image": "catalog_export/Neko_Helmet/models/Queen_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Formula One",
+            "rarity_permille": 10,
+            "document_id": 5357085280639676449,
+            "image": "catalog_export/Neko_Helmet/models/Formula_One.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess",
+            "rarity_permille": 10,
+            "document_id": 5348506083465918299,
+            "image": "catalog_export/Neko_Helmet/models/Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hell Rider",
+            "rarity_permille": 10,
+            "document_id": 5341703181686565674,
+            "image": "catalog_export/Neko_Helmet/models/Hell_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maneki Neko",
+            "rarity_permille": 10,
+            "document_id": 5357486409110284691,
+            "image": "catalog_export/Neko_Helmet/models/Maneki_Neko.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astronaut",
+            "rarity_permille": 10,
+            "document_id": 5357111703278476773,
+            "image": "catalog_export/Neko_Helmet/models/Astronaut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frostbear",
+            "rarity_permille": 10,
+            "document_id": 5348551992371342536,
+            "image": "catalog_export/Neko_Helmet/models/Frostbear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild Daisy",
+            "rarity_permille": 10,
+            "document_id": 5355034880432433724,
+            "image": "catalog_export/Neko_Helmet/models/Wild_Daisy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Retro-Future",
+            "rarity_permille": 10,
+            "document_id": 5355336966957201337,
+            "image": "catalog_export/Neko_Helmet/models/Retro-Future.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cookie Monster",
+            "rarity_permille": 10,
+            "document_id": 5352995922018065699,
+            "image": "catalog_export/Neko_Helmet/models/Cookie_Monster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Road Queen",
+            "rarity_permille": 10,
+            "document_id": 5354884406253221239,
+            "image": "catalog_export/Neko_Helmet/models/Road_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Savage",
+            "rarity_permille": 10,
+            "document_id": 5357532146217018406,
+            "image": "catalog_export/Neko_Helmet/models/Savage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glitch",
+            "rarity_permille": 10,
+            "document_id": 5357157809752402706,
+            "image": "catalog_export/Neko_Helmet/models/Glitch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Ghost",
+            "rarity_permille": 10,
+            "document_id": 5359479853756211458,
+            "image": "catalog_export/Neko_Helmet/models/Love_Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sonic Rave",
+            "rarity_permille": 10,
+            "document_id": 5348026322734052147,
+            "image": "catalog_export/Neko_Helmet/models/Sonic_Rave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Sky",
+            "rarity_permille": 15,
+            "document_id": 5355135275292976964,
+            "image": "catalog_export/Neko_Helmet/models/Starry_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ladybug",
+            "rarity_permille": 15,
+            "document_id": 5355229747393620209,
+            "image": "catalog_export/Neko_Helmet/models/Ladybug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grey Shark",
+            "rarity_permille": 15,
+            "document_id": 5350729317452113907,
+            "image": "catalog_export/Neko_Helmet/models/Grey_Shark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steampunk",
+            "rarity_permille": 15,
+            "document_id": 5352682196131931479,
+            "image": "catalog_export/Neko_Helmet/models/Steampunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Rush",
+            "rarity_permille": 15,
+            "document_id": 5352847762826227932,
+            "image": "catalog_export/Neko_Helmet/models/Gold_Rush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome",
+            "rarity_permille": 20,
+            "document_id": 5352858362805512179,
+            "image": "catalog_export/Neko_Helmet/models/Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 20,
+            "document_id": 5357143258403201559,
+            "image": "catalog_export/Neko_Helmet/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twister",
+            "rarity_permille": 20,
+            "document_id": 5352937016541605992,
+            "image": "catalog_export/Neko_Helmet/models/Twister.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Techno",
+            "rarity_permille": 20,
+            "document_id": 5355103303556426944,
+            "image": "catalog_export/Neko_Helmet/models/Techno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Ivy",
+            "rarity_permille": 20,
+            "document_id": 5352800290552700994,
+            "image": "catalog_export/Neko_Helmet/models/Poison_Ivy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lightspeed",
+            "rarity_permille": 20,
+            "document_id": 5357121856581165486,
+            "image": "catalog_export/Neko_Helmet/models/Lightspeed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Biker Girl",
+            "rarity_permille": 20,
+            "document_id": 5352620885473782014,
+            "image": "catalog_export/Neko_Helmet/models/Biker_Girl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blackout",
+            "rarity_permille": 23,
+            "document_id": 5357176918061901529,
+            "image": "catalog_export/Neko_Helmet/models/Blackout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Whiteout",
+            "rarity_permille": 23,
+            "document_id": 5357460609241738746,
+            "image": "catalog_export/Neko_Helmet/models/Whiteout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hornet",
+            "rarity_permille": 25,
+            "document_id": 5357330733725673172,
+            "image": "catalog_export/Neko_Helmet/models/Hornet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lagoon",
+            "rarity_permille": 25,
+            "document_id": 5350829841161681670,
+            "image": "catalog_export/Neko_Helmet/models/Lagoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hothead",
+            "rarity_permille": 25,
+            "document_id": 5352766252936883948,
+            "image": "catalog_export/Neko_Helmet/models/Hothead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultravolt",
+            "rarity_permille": 25,
+            "document_id": 5353052284873894519,
+            "image": "catalog_export/Neko_Helmet/models/Ultravolt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Optimus Prime",
+            "rarity_permille": 25,
+            "document_id": 5352911560270442451,
+            "image": "catalog_export/Neko_Helmet/models/Optimus_Prime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Panther",
+            "rarity_permille": 25,
+            "document_id": 5350798221612446519,
+            "image": "catalog_export/Neko_Helmet/models/Panther.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Drift",
+            "rarity_permille": 25,
+            "document_id": 5350783631608540818,
+            "image": "catalog_export/Neko_Helmet/models/Cotton_Drift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tokyo Sunset",
+            "rarity_permille": 25,
+            "document_id": 5350477980260921566,
+            "image": "catalog_export/Neko_Helmet/models/Tokyo_Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Databreak",
+            "rarity_permille": 25,
+            "document_id": 5352885515588759863,
+            "image": "catalog_export/Neko_Helmet/models/Databreak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nebula",
+            "rarity_permille": 25,
+            "document_id": 5352796850283898591,
+            "image": "catalog_export/Neko_Helmet/models/Nebula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Shift",
+            "rarity_permille": 25,
+            "document_id": 5352732704947334759,
+            "image": "catalog_export/Neko_Helmet/models/Red_Shift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Breeze",
+            "rarity_permille": 25,
+            "document_id": 5350612283888267222,
+            "image": "catalog_export/Neko_Helmet/models/Jade_Breeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Race",
+            "rarity_permille": 25,
+            "document_id": 5353012088274970968,
+            "image": "catalog_export/Neko_Helmet/models/Night_Race.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shockwave",
+            "rarity_permille": 27,
+            "document_id": 5352914218855196914,
+            "image": "catalog_export/Neko_Helmet/models/Shockwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Surfer",
+            "rarity_permille": 27,
+            "document_id": 5350613430644536364,
+            "image": "catalog_export/Neko_Helmet/models/Silver_Surfer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lime Juice",
+            "rarity_permille": 27,
+            "document_id": 5352812733072958437,
+            "image": "catalog_export/Neko_Helmet/models/Lime_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Alloy",
+            "rarity_permille": 27,
+            "document_id": 5352681736570432645,
+            "image": "catalog_export/Neko_Helmet/models/Copper_Alloy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar Glare",
+            "rarity_permille": 27,
+            "document_id": 5352943635086210017,
+            "image": "catalog_export/Neko_Helmet/models/Solar_Glare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Acid Punch",
+            "rarity_permille": 27,
+            "document_id": 5352549211059544524,
+            "image": "catalog_export/Neko_Helmet/models/Acid_Punch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caffeine",
+            "rarity_permille": 27,
+            "document_id": 5352818673012728958,
+            "image": "catalog_export/Neko_Helmet/models/Caffeine.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,357 @@
+{
+    "collection": "Snoop Dogg",
+    "gift_id": 6014591077976114307,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "King Snoop",
+            "rarity_permille": 5,
+            "document_id": 5413414472511418217,
+            "image": "catalog_export/Snoop_Dogg/models/King_Snoop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doggfather",
+            "rarity_permille": 5,
+            "document_id": 5413783788159268009,
+            "image": "catalog_export/Snoop_Dogg/models/Doggfather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldizzle",
+            "rarity_permille": 5,
+            "document_id": 5375505416119680306,
+            "image": "catalog_export/Snoop_Dogg/models/Goldizzle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plastic Beach",
+            "rarity_permille": 10,
+            "document_id": 5411573774082405779,
+            "image": "catalog_export/Snoop_Dogg/models/Plastic_Beach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Horseman",
+            "rarity_permille": 10,
+            "document_id": 5375579714758934187,
+            "image": "catalog_export/Snoop_Dogg/models/Horseman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Label Lord",
+            "rarity_permille": 10,
+            "document_id": 5434131676760408297,
+            "image": "catalog_export/Snoop_Dogg/models/Label_Lord.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Fur Coat",
+            "rarity_permille": 10,
+            "document_id": 5408924771398219597,
+            "image": "catalog_export/Snoop_Dogg/models/Red_Fur_Coat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "AI Dogg",
+            "rarity_permille": 10,
+            "document_id": 5399895676400203858,
+            "image": "catalog_export/Snoop_Dogg/models/AI_Dogg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doberman",
+            "rarity_permille": 10,
+            "document_id": 5413879089188599530,
+            "image": "catalog_export/Snoop_Dogg/models/Doberman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Afro Disco",
+            "rarity_permille": 15,
+            "document_id": 5375060178334939767,
+            "image": "catalog_export/Snoop_Dogg/models/Afro_Disco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Retro Vibe",
+            "rarity_permille": 15,
+            "document_id": 5416082991526999323,
+            "image": "catalog_export/Snoop_Dogg/models/Retro_Vibe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dapper Doggo",
+            "rarity_permille": 15,
+            "document_id": 5413563701150119574,
+            "image": "catalog_export/Snoop_Dogg/models/Dapper_Doggo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Gold",
+            "rarity_permille": 15,
+            "document_id": 5413342690723001605,
+            "image": "catalog_export/Snoop_Dogg/models/Black_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Backspin",
+            "rarity_permille": 15,
+            "document_id": 5433640976746837573,
+            "image": "catalog_export/Snoop_Dogg/models/Backspin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Captain Mack",
+            "rarity_permille": 15,
+            "document_id": 5375409857392310512,
+            "image": "catalog_export/Snoop_Dogg/models/Captain_Mack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire",
+            "rarity_permille": 20,
+            "document_id": 5408849261578188005,
+            "image": "catalog_export/Snoop_Dogg/models/Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Topaz",
+            "rarity_permille": 20,
+            "document_id": 5411249684440183134,
+            "image": "catalog_export/Snoop_Dogg/models/Cold_Topaz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chow Wow",
+            "rarity_permille": 20,
+            "document_id": 5400124885919893067,
+            "image": "catalog_export/Snoop_Dogg/models/Chow_Wow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 20,
+            "document_id": 5413607196283925542,
+            "image": "catalog_export/Snoop_Dogg/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blonde",
+            "rarity_permille": 20,
+            "document_id": 5409232918121835757,
+            "image": "catalog_export/Snoop_Dogg/models/Blonde.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 20,
+            "document_id": 5413665844062351935,
+            "image": "catalog_export/Snoop_Dogg/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yap Yap",
+            "rarity_permille": 20,
+            "document_id": 5388819466844926410,
+            "image": "catalog_export/Snoop_Dogg/models/Yap_Yap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome",
+            "rarity_permille": 20,
+            "document_id": 5413534314983882188,
+            "image": "catalog_export/Snoop_Dogg/models/Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King Ruby",
+            "rarity_permille": 20,
+            "document_id": 5413333761485996738,
+            "image": "catalog_export/Snoop_Dogg/models/King_Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bollywood",
+            "rarity_permille": 20,
+            "document_id": 5413665582069347258,
+            "image": "catalog_export/Snoop_Dogg/models/Bollywood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Streetwise",
+            "rarity_permille": 20,
+            "document_id": 5413393448646507371,
+            "image": "catalog_export/Snoop_Dogg/models/Streetwise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barks A Locks",
+            "rarity_permille": 20,
+            "document_id": 5393271939181604947,
+            "image": "catalog_export/Snoop_Dogg/models/Barks_A_Locks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old School",
+            "rarity_permille": 20,
+            "document_id": 5413579240341797696,
+            "image": "catalog_export/Snoop_Dogg/models/Old_School.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Y2K Skin",
+            "rarity_permille": 20,
+            "document_id": 5386331259146373710,
+            "image": "catalog_export/Snoop_Dogg/models/Y2K_Skin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Woofee",
+            "rarity_permille": 20,
+            "document_id": 5381856199576680068,
+            "image": "catalog_export/Snoop_Dogg/models/Woofee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Light",
+            "rarity_permille": 20,
+            "document_id": 5408948213329722394,
+            "image": "catalog_export/Snoop_Dogg/models/Green_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bow Wizzle",
+            "rarity_permille": 20,
+            "document_id": 5389061509726894135,
+            "image": "catalog_export/Snoop_Dogg/models/Bow_Wizzle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Diamond",
+            "rarity_permille": 25,
+            "document_id": 5413350267045314415,
+            "image": "catalog_export/Snoop_Dogg/models/Black_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barks Lightyear",
+            "rarity_permille": 25,
+            "document_id": 5409215106892460057,
+            "image": "catalog_export/Snoop_Dogg/models/Barks_Lightyear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shower Cap",
+            "rarity_permille": 25,
+            "document_id": 5386801390561554882,
+            "image": "catalog_export/Snoop_Dogg/models/Shower_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Funky Homie",
+            "rarity_permille": 25,
+            "document_id": 5375546325683172543,
+            "image": "catalog_export/Snoop_Dogg/models/Funky_Homie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beanie",
+            "rarity_permille": 25,
+            "document_id": 5433637978859666047,
+            "image": "catalog_export/Snoop_Dogg/models/Beanie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Long Beach",
+            "rarity_permille": 25,
+            "document_id": 5386705114574649465,
+            "image": "catalog_export/Snoop_Dogg/models/Long_Beach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Olympics",
+            "rarity_permille": 25,
+            "document_id": 5433814218547688500,
+            "image": "catalog_export/Snoop_Dogg/models/Olympics.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Hoodie",
+            "rarity_permille": 25,
+            "document_id": 5433942560760428747,
+            "image": "catalog_export/Snoop_Dogg/models/Purple_Hoodie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Team USA",
+            "rarity_permille": 25,
+            "document_id": 5408969469122867955,
+            "image": "catalog_export/Snoop_Dogg/models/Team_USA.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Double G",
+            "rarity_permille": 30,
+            "document_id": 5413612771151478979,
+            "image": "catalog_export/Snoop_Dogg/models/Double_G.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chill Homie",
+            "rarity_permille": 30,
+            "document_id": 5413569224478063408,
+            "image": "catalog_export/Snoop_Dogg/models/Chill_Homie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Groove Pup",
+            "rarity_permille": 30,
+            "document_id": 5375463638972789944,
+            "image": "catalog_export/Snoop_Dogg/models/Groove_Pup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fish Hat",
+            "rarity_permille": 30,
+            "document_id": 5379797497197655222,
+            "image": "catalog_export/Snoop_Dogg/models/Fish_Hat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iconic Dude",
+            "rarity_permille": 30,
+            "document_id": 5409014931351696094,
+            "image": "catalog_export/Snoop_Dogg/models/Iconic_Dude.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Huggy Bear",
+            "rarity_permille": 30,
+            "document_id": 5409192120227491071,
+            "image": "catalog_export/Snoop_Dogg/models/Huggy_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peach Mode",
+            "rarity_permille": 30,
+            "document_id": 5433731347153712317,
+            "image": "catalog_export/Snoop_Dogg/models/Peach_Mode.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Super Bowl",
+            "rarity_permille": 30,
+            "document_id": 5379567149511637415,
+            "image": "catalog_export/Snoop_Dogg/models/Super_Bowl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Club Dawg",
+            "rarity_permille": 30,
+            "document_id": 5379947563354978773,
+            "image": "catalog_export/Snoop_Dogg/models/Club_Dawg.tgs",
+            "downloaded": true
+        }
+    ]
+}

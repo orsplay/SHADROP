@@ -1,0 +1,427 @@
+{
+    "collection": "Heart Locket",
+    "gift_id": 5868455043362980631,
+    "models_count": 60,
+    "models": [
+        {
+            "name": "Neptune",
+            "rarity_permille": 10,
+            "document_id": 5220127616907898032,
+            "image": "catalog_export/Heart_Locket/models/Neptune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mirror",
+            "rarity_permille": 10,
+            "document_id": 5224550299351415108,
+            "image": "catalog_export/Heart_Locket/models/Mirror.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Turtles",
+            "rarity_permille": 10,
+            "document_id": 5213459405302950912,
+            "image": "catalog_export/Heart_Locket/models/Turtles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cirque",
+            "rarity_permille": 10,
+            "document_id": 5211010560979657851,
+            "image": "catalog_export/Heart_Locket/models/Cirque.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uranus",
+            "rarity_permille": 10,
+            "document_id": 5204395838897418303,
+            "image": "catalog_export/Heart_Locket/models/Uranus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Wolf",
+            "rarity_permille": 10,
+            "document_id": 5210678710331534265,
+            "image": "catalog_export/Heart_Locket/models/White_Wolf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 10,
+            "document_id": 5228957120480701248,
+            "image": "catalog_export/Heart_Locket/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tuxedo Mask",
+            "rarity_permille": 10,
+            "document_id": 5221939212638516621,
+            "image": "catalog_export/Heart_Locket/models/Tuxedo_Mask.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden",
+            "rarity_permille": 10,
+            "document_id": 5393087959962511179,
+            "image": "catalog_export/Heart_Locket/models/Golden.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Great Wave",
+            "rarity_permille": 10,
+            "document_id": 5226540874959187702,
+            "image": "catalog_export/Heart_Locket/models/Great_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Queen Bee",
+            "rarity_permille": 15,
+            "document_id": 5210826165148740660,
+            "image": "catalog_export/Heart_Locket/models/Queen_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gem Shards",
+            "rarity_permille": 15,
+            "document_id": 5210836704998484738,
+            "image": "catalog_export/Heart_Locket/models/Gem_Shards.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lady Bug",
+            "rarity_permille": 15,
+            "document_id": 5208476972656653158,
+            "image": "catalog_export/Heart_Locket/models/Lady_Bug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spider Web",
+            "rarity_permille": 15,
+            "document_id": 5208521949554176405,
+            "image": "catalog_export/Heart_Locket/models/Spider_Web.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mecha Love",
+            "rarity_permille": 15,
+            "document_id": 5202218041370241352,
+            "image": "catalog_export/Heart_Locket/models/Mecha_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stone Flower",
+            "rarity_permille": 15,
+            "document_id": 5226688295416656238,
+            "image": "catalog_export/Heart_Locket/models/Stone_Flower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shaman",
+            "rarity_permille": 15,
+            "document_id": 5226735638841161818,
+            "image": "catalog_export/Heart_Locket/models/Shaman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Synthwave",
+            "rarity_permille": 15,
+            "document_id": 5226918183541173882,
+            "image": "catalog_export/Heart_Locket/models/Synthwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jupiter",
+            "rarity_permille": 15,
+            "document_id": 5211150190366451836,
+            "image": "catalog_export/Heart_Locket/models/Jupiter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shield of Sun",
+            "rarity_permille": 15,
+            "document_id": 5226650538359158786,
+            "image": "catalog_export/Heart_Locket/models/Shield_of_Sun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Acorn Hunter",
+            "rarity_permille": 15,
+            "document_id": 5226910963701147511,
+            "image": "catalog_export/Heart_Locket/models/Acorn_Hunter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matryoshka",
+            "rarity_permille": 15,
+            "document_id": 5226829170343963240,
+            "image": "catalog_export/Heart_Locket/models/Matryoshka.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lunar Grail",
+            "rarity_permille": 15,
+            "document_id": 5224510059802818242,
+            "image": "catalog_export/Heart_Locket/models/Lunar_Grail.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fairy Dust",
+            "rarity_permille": 15,
+            "document_id": 5471928836369182661,
+            "image": "catalog_export/Heart_Locket/models/Fairy_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebellion",
+            "rarity_permille": 15,
+            "document_id": 5226676995357700083,
+            "image": "catalog_export/Heart_Locket/models/Rebellion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pluto",
+            "rarity_permille": 15,
+            "document_id": 5219876193817360749,
+            "image": "catalog_export/Heart_Locket/models/Pluto.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saturn",
+            "rarity_permille": 15,
+            "document_id": 5210929175644369463,
+            "image": "catalog_export/Heart_Locket/models/Saturn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Heart",
+            "rarity_permille": 15,
+            "document_id": 5472121525781946622,
+            "image": "catalog_export/Heart_Locket/models/Royal_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Star",
+            "rarity_permille": 15,
+            "document_id": 5413524685667199572,
+            "image": "catalog_export/Heart_Locket/models/Ocean_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Koi Pond",
+            "rarity_permille": 15,
+            "document_id": 5415923699779925251,
+            "image": "catalog_export/Heart_Locket/models/Koi_Pond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sanctuary",
+            "rarity_permille": 15,
+            "document_id": 5415766426667476205,
+            "image": "catalog_export/Heart_Locket/models/Sanctuary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 15,
+            "document_id": 5413525123753864838,
+            "image": "catalog_export/Heart_Locket/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Casino Bugs",
+            "rarity_permille": 15,
+            "document_id": 5413825612550796425,
+            "image": "catalog_export/Heart_Locket/models/Casino_Bugs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mars",
+            "rarity_permille": 15,
+            "document_id": 5451623854491333509,
+            "image": "catalog_export/Heart_Locket/models/Mars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Venus",
+            "rarity_permille": 15,
+            "document_id": 5454160230248116658,
+            "image": "catalog_export/Heart_Locket/models/Venus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mercury",
+            "rarity_permille": 15,
+            "document_id": 5456617256484104965,
+            "image": "catalog_export/Heart_Locket/models/Mercury.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 20,
+            "document_id": 5224697981801884838,
+            "image": "catalog_export/Heart_Locket/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glam Furry",
+            "rarity_permille": 20,
+            "document_id": 5413610374559721657,
+            "image": "catalog_export/Heart_Locket/models/Glam_Furry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soulkeeper",
+            "rarity_permille": 20,
+            "document_id": 5413864314501097423,
+            "image": "catalog_export/Heart_Locket/models/Soulkeeper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angelic Pink",
+            "rarity_permille": 20,
+            "document_id": 5391248769067018306,
+            "image": "catalog_export/Heart_Locket/models/Angelic_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heartwood",
+            "rarity_permille": 20,
+            "document_id": 5393111337469502641,
+            "image": "catalog_export/Heart_Locket/models/Heartwood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luna",
+            "rarity_permille": 20,
+            "document_id": 5413342682133065188,
+            "image": "catalog_export/Heart_Locket/models/Luna.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toy Joy",
+            "rarity_permille": 20,
+            "document_id": 5215469802184797866,
+            "image": "catalog_export/Heart_Locket/models/Toy_Joy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampire",
+            "rarity_permille": 20,
+            "document_id": 5413689543691888770,
+            "image": "catalog_export/Heart_Locket/models/Vampire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Reactor",
+            "rarity_permille": 20,
+            "document_id": 5228773527808665406,
+            "image": "catalog_export/Heart_Locket/models/Reactor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Ring",
+            "rarity_permille": 20,
+            "document_id": 5452070359291423512,
+            "image": "catalog_export/Heart_Locket/models/Love_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Karaoke Bar",
+            "rarity_permille": 20,
+            "document_id": 5215597444317867597,
+            "image": "catalog_export/Heart_Locket/models/Karaoke_Bar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trapped Heart",
+            "rarity_permille": 20,
+            "document_id": 5226665673823905217,
+            "image": "catalog_export/Heart_Locket/models/Trapped_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Compass",
+            "rarity_permille": 20,
+            "document_id": 5210972954246014715,
+            "image": "catalog_export/Heart_Locket/models/Compass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Waffle Maker",
+            "rarity_permille": 20,
+            "document_id": 5451610574452453384,
+            "image": "catalog_export/Heart_Locket/models/Waffle_Maker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emocore",
+            "rarity_permille": 20,
+            "document_id": 5451690989125136287,
+            "image": "catalog_export/Heart_Locket/models/Emocore.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Satoru",
+            "rarity_permille": 20,
+            "document_id": 5427170118889137986,
+            "image": "catalog_export/Heart_Locket/models/Satoru.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Hole",
+            "rarity_permille": 20,
+            "document_id": 5413691180074428790,
+            "image": "catalog_export/Heart_Locket/models/Black_Hole.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hell Rise",
+            "rarity_permille": 20,
+            "document_id": 5413739515636377238,
+            "image": "catalog_export/Heart_Locket/models/Hell_Rise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Flush",
+            "rarity_permille": 25,
+            "document_id": 5221982823736442382,
+            "image": "catalog_export/Heart_Locket/models/Royal_Flush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comic Book",
+            "rarity_permille": 25,
+            "document_id": 5391264230949285636,
+            "image": "catalog_export/Heart_Locket/models/Comic_Book.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightclub",
+            "rarity_permille": 25,
+            "document_id": 5393493263141331044,
+            "image": "catalog_export/Heart_Locket/models/Nightclub.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Gem",
+            "rarity_permille": 25,
+            "document_id": 5393243089886274180,
+            "image": "catalog_export/Heart_Locket/models/Azure_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepperoni",
+            "rarity_permille": 25,
+            "document_id": 5458595814773385652,
+            "image": "catalog_export/Heart_Locket/models/Pepperoni.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco",
+            "rarity_permille": 25,
+            "document_id": 5393419153480641357,
+            "image": "catalog_export/Heart_Locket/models/Disco.tgs",
+            "downloaded": true
+        }
+    ]
+}

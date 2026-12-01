@@ -1,0 +1,357 @@
+{
+    "collection": "Mood Pack",
+    "gift_id": 5886756255493523118,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Proton Pack",
+            "rarity_permille": 5,
+            "document_id": 5395720255223929058,
+            "image": "catalog_export/Mood_Pack/models/Proton_Pack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jetpack",
+            "rarity_permille": 5,
+            "document_id": 5447131464728612367,
+            "image": "catalog_export/Mood_Pack/models/Jetpack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Net Worth",
+            "rarity_permille": 5,
+            "document_id": 5397932992310055757,
+            "image": "catalog_export/Mood_Pack/models/Net_Worth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Unleashed",
+            "rarity_permille": 5,
+            "document_id": 5395615466611840936,
+            "image": "catalog_export/Mood_Pack/models/Pepe_Unleashed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Battle Royale",
+            "rarity_permille": 5,
+            "document_id": 5238180369475344015,
+            "image": "catalog_export/Mood_Pack/models/Battle_Royale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Travel Duck",
+            "rarity_permille": 10,
+            "document_id": 5377329162312779345,
+            "image": "catalog_export/Mood_Pack/models/Travel_Duck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Dragon",
+            "rarity_permille": 10,
+            "document_id": 5253981081710926902,
+            "image": "catalog_export/Mood_Pack/models/Golden_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Laika Dog",
+            "rarity_permille": 10,
+            "document_id": 5267482302815967755,
+            "image": "catalog_export/Mood_Pack/models/Laika_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jolly Roger",
+            "rarity_permille": 10,
+            "document_id": 5267119661547295209,
+            "image": "catalog_export/Mood_Pack/models/Jolly_Roger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lady Arcana",
+            "rarity_permille": 10,
+            "document_id": 5269351459698286438,
+            "image": "catalog_export/Mood_Pack/models/Lady_Arcana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Void Beast",
+            "rarity_permille": 10,
+            "document_id": 5415807435015228609,
+            "image": "catalog_export/Mood_Pack/models/Void_Beast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nezuko",
+            "rarity_permille": 10,
+            "document_id": 5246919957907805577,
+            "image": "catalog_export/Mood_Pack/models/Nezuko.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Power",
+            "rarity_permille": 10,
+            "document_id": 5442798783324785749,
+            "image": "catalog_export/Mood_Pack/models/Moon_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Infernal Goat",
+            "rarity_permille": 15,
+            "document_id": 5269397171035213622,
+            "image": "catalog_export/Mood_Pack/models/Infernal_Goat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "VIP Pass",
+            "rarity_permille": 15,
+            "document_id": 5213051413474610646,
+            "image": "catalog_export/Mood_Pack/models/VIP_Pass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Heart",
+            "rarity_permille": 15,
+            "document_id": 5265100833644650095,
+            "image": "catalog_export/Mood_Pack/models/Ruby_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rare Drop",
+            "rarity_permille": 15,
+            "document_id": 5258294092164535893,
+            "image": "catalog_export/Mood_Pack/models/Rare_Drop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Scarab",
+            "rarity_permille": 15,
+            "document_id": 5213330960011008877,
+            "image": "catalog_export/Mood_Pack/models/Crystal_Scarab.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Road Rebel",
+            "rarity_permille": 20,
+            "document_id": 5398116086765882579,
+            "image": "catalog_export/Mood_Pack/models/Road_Rebel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fluffy Monster",
+            "rarity_permille": 20,
+            "document_id": 5238119539853529342,
+            "image": "catalog_export/Mood_Pack/models/Fluffy_Monster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bank Vault",
+            "rarity_permille": 20,
+            "document_id": 5224250957310757810,
+            "image": "catalog_export/Mood_Pack/models/Bank_Vault.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emo Phase",
+            "rarity_permille": 20,
+            "document_id": 5262461546176485028,
+            "image": "catalog_export/Mood_Pack/models/Emo_Phase.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Turtle Shell",
+            "rarity_permille": 20,
+            "document_id": 5303371212750098821,
+            "image": "catalog_export/Mood_Pack/models/Turtle_Shell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plush Shark",
+            "rarity_permille": 20,
+            "document_id": 5415609290993995080,
+            "image": "catalog_export/Mood_Pack/models/Plush_Shark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wanderer",
+            "rarity_permille": 25,
+            "document_id": 5224354289928934240,
+            "image": "catalog_export/Mood_Pack/models/Wanderer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Davy Jones",
+            "rarity_permille": 25,
+            "document_id": 5368376603631978439,
+            "image": "catalog_export/Mood_Pack/models/Davy_Jones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rock and Roll",
+            "rarity_permille": 25,
+            "document_id": 5235895940795110061,
+            "image": "catalog_export/Mood_Pack/models/Rock_and_Roll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paladin",
+            "rarity_permille": 25,
+            "document_id": 5235438754411352048,
+            "image": "catalog_export/Mood_Pack/models/Paladin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gingerbread",
+            "rarity_permille": 25,
+            "document_id": 5397790691453602082,
+            "image": "catalog_export/Mood_Pack/models/Gingerbread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Show",
+            "rarity_permille": 25,
+            "document_id": 5267486580603394679,
+            "image": "catalog_export/Mood_Pack/models/Fire_Show.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Master Angler",
+            "rarity_permille": 25,
+            "document_id": 5258057052919468996,
+            "image": "catalog_export/Mood_Pack/models/Master_Angler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fast Courier",
+            "rarity_permille": 25,
+            "document_id": 5222017630151413854,
+            "image": "catalog_export/Mood_Pack/models/Fast_Courier.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Movie Night",
+            "rarity_permille": 25,
+            "document_id": 5260615032361751955,
+            "image": "catalog_export/Mood_Pack/models/Movie_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rodeo King",
+            "rarity_permille": 25,
+            "document_id": 5467617638391778892,
+            "image": "catalog_export/Mood_Pack/models/Rodeo_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquarium",
+            "rarity_permille": 25,
+            "document_id": 5398039855391343917,
+            "image": "catalog_export/Mood_Pack/models/Aquarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Striker",
+            "rarity_permille": 25,
+            "document_id": 5269618340376121990,
+            "image": "catalog_export/Mood_Pack/models/Striker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fashionista",
+            "rarity_permille": 25,
+            "document_id": 5323449265735898241,
+            "image": "catalog_export/Mood_Pack/models/Fashionista.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fallout",
+            "rarity_permille": 25,
+            "document_id": 5395773938020160017,
+            "image": "catalog_export/Mood_Pack/models/Fallout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grand Slam",
+            "rarity_permille": 25,
+            "document_id": 5204087374346225705,
+            "image": "catalog_export/Mood_Pack/models/Grand_Slam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Retro Wave",
+            "rarity_permille": 25,
+            "document_id": 5271748322032391410,
+            "image": "catalog_export/Mood_Pack/models/Retro_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burger Bag",
+            "rarity_permille": 30,
+            "document_id": 5397826537250654636,
+            "image": "catalog_export/Mood_Pack/models/Burger_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goth Gir",
+            "rarity_permille": 30,
+            "document_id": 5312477230612387268,
+            "image": "catalog_export/Mood_Pack/models/Goth_Gir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Pack",
+            "rarity_permille": 30,
+            "document_id": 5269360358870522546,
+            "image": "catalog_export/Mood_Pack/models/Cat_Pack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloom Pack",
+            "rarity_permille": 30,
+            "document_id": 5242435681338298682,
+            "image": "catalog_export/Mood_Pack/models/Bloom_Pack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Letters",
+            "rarity_permille": 30,
+            "document_id": 5398006483495455351,
+            "image": "catalog_export/Mood_Pack/models/Love_Letters.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Street Art",
+            "rarity_permille": 30,
+            "document_id": 5210978258530638623,
+            "image": "catalog_export/Mood_Pack/models/Street_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Pupil",
+            "rarity_permille": 30,
+            "document_id": 5222300243294458777,
+            "image": "catalog_export/Mood_Pack/models/Star_Pupil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Croc Sack",
+            "rarity_permille": 30,
+            "document_id": 5316603843780317522,
+            "image": "catalog_export/Mood_Pack/models/Croc_Sack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Cat",
+            "rarity_permille": 30,
+            "document_id": 5271677188784038145,
+            "image": "catalog_export/Mood_Pack/models/Space_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angel Wings",
+            "rarity_permille": 30,
+            "document_id": 5422368169358563358,
+            "image": "catalog_export/Mood_Pack/models/Angel_Wings.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,371 @@
+{
+    "collection": "Light Sword",
+    "gift_id": 5897581235231785485,
+    "models_count": 52,
+    "models": [
+        {
+            "name": "Wrath of Vader",
+            "rarity_permille": 1,
+            "document_id": 5449673587151634581,
+            "image": "catalog_export/Light_Sword/models/Wrath_of_Vader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Master Yoda",
+            "rarity_permille": 2,
+            "document_id": 5449359470423488880,
+            "image": "catalog_export/Light_Sword/models/Master_Yoda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jedi Luke",
+            "rarity_permille": 2,
+            "document_id": 5449640258205418747,
+            "image": "catalog_export/Light_Sword/models/Jedi_Luke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fury of Kylo",
+            "rarity_permille": 2,
+            "document_id": 5449657824621656719,
+            "image": "catalog_export/Light_Sword/models/Fury_of_Kylo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Might of Maul",
+            "rarity_permille": 2,
+            "document_id": 5449800774018168273,
+            "image": "catalog_export/Light_Sword/models/Might_of_Maul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Skywalker",
+            "rarity_permille": 2,
+            "document_id": 5449913680118445663,
+            "image": "catalog_export/Light_Sword/models/The_Skywalker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Darksaber",
+            "rarity_permille": 4,
+            "document_id": 5447642857894605874,
+            "image": "catalog_export/Light_Sword/models/Darksaber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fruit Katana",
+            "rarity_permille": 5,
+            "document_id": 5449770408599383571,
+            "image": "catalog_export/Light_Sword/models/Fruit_Katana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eva Unit-01",
+            "rarity_permille": 5,
+            "document_id": 5449758567374547220,
+            "image": "catalog_export/Light_Sword/models/Eva_Unit-01.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doom Slayer",
+            "rarity_permille": 5,
+            "document_id": 5449841584797413927,
+            "image": "catalog_export/Light_Sword/models/Doom_Slayer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steve",
+            "rarity_permille": 5,
+            "document_id": 5447322513463864919,
+            "image": "catalog_export/Light_Sword/models/Steve.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Absinthe",
+            "rarity_permille": 10,
+            "document_id": 5449751416254002554,
+            "image": "catalog_export/Light_Sword/models/Absinthe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Tempest",
+            "rarity_permille": 10,
+            "document_id": 5449631646795983100,
+            "image": "catalog_export/Light_Sword/models/The_Tempest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stargazer",
+            "rarity_permille": 10,
+            "document_id": 5449917360905416366,
+            "image": "catalog_export/Light_Sword/models/Stargazer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fukushimmer",
+            "rarity_permille": 10,
+            "document_id": 5449792123954033907,
+            "image": "catalog_export/Light_Sword/models/Fukushimmer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom",
+            "rarity_permille": 10,
+            "document_id": 5449440954543009378,
+            "image": "catalog_export/Light_Sword/models/Phantom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragonfire",
+            "rarity_permille": 10,
+            "document_id": 5447468860179509892,
+            "image": "catalog_export/Light_Sword/models/Dragonfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electric Force",
+            "rarity_permille": 10,
+            "document_id": 5449638222390915087,
+            "image": "catalog_export/Light_Sword/models/Electric_Force.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Lash",
+            "rarity_permille": 10,
+            "document_id": 5249403226393964965,
+            "image": "catalog_export/Light_Sword/models/Lava_Lash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tsunami",
+            "rarity_permille": 10,
+            "document_id": 5251610740799862505,
+            "image": "catalog_export/Light_Sword/models/Tsunami.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Samurai",
+            "rarity_permille": 10,
+            "document_id": 5449811472781700831,
+            "image": "catalog_export/Light_Sword/models/Love_Samurai.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Enforcer",
+            "rarity_permille": 15,
+            "document_id": 5465155174727181965,
+            "image": "catalog_export/Light_Sword/models/Enforcer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cultist",
+            "rarity_permille": 15,
+            "document_id": 5449883370534238228,
+            "image": "catalog_export/Light_Sword/models/Cultist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clown Wars",
+            "rarity_permille": 15,
+            "document_id": 5463191975240956338,
+            "image": "catalog_export/Light_Sword/models/Clown_Wars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bananakin",
+            "rarity_permille": 20,
+            "document_id": 5449858369529605582,
+            "image": "catalog_export/Light_Sword/models/Bananakin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stick",
+            "rarity_permille": 20,
+            "document_id": 5449355931370417539,
+            "image": "catalog_export/Light_Sword/models/Stick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lotus Saber",
+            "rarity_permille": 30,
+            "document_id": 5449823240992091075,
+            "image": "catalog_export/Light_Sword/models/Lotus_Saber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Low Battery",
+            "rarity_permille": 30,
+            "document_id": 5449568076985036191,
+            "image": "catalog_export/Light_Sword/models/Low_Battery.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Police Droid",
+            "rarity_permille": 30,
+            "document_id": 5447302962772734264,
+            "image": "catalog_export/Light_Sword/models/Police_Droid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hoth Aurora",
+            "rarity_permille": 30,
+            "document_id": 5447510147700125545,
+            "image": "catalog_export/Light_Sword/models/Hoth_Aurora.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brand Name",
+            "rarity_permille": 30,
+            "document_id": 5449572827218866878,
+            "image": "catalog_export/Light_Sword/models/Brand_Name.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sensei",
+            "rarity_permille": 30,
+            "document_id": 5447273129929895043,
+            "image": "catalog_export/Light_Sword/models/Sensei.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nunchaku",
+            "rarity_permille": 30,
+            "document_id": 5449781824622456579,
+            "image": "catalog_export/Light_Sword/models/Nunchaku.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Double Time",
+            "rarity_permille": 30,
+            "document_id": 5449779157447769723,
+            "image": "catalog_export/Light_Sword/models/Double_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gaslight",
+            "rarity_permille": 30,
+            "document_id": 5449754916652348061,
+            "image": "catalog_export/Light_Sword/models/Gaslight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Windu",
+            "rarity_permille": 30,
+            "document_id": 5449442341817448288,
+            "image": "catalog_export/Light_Sword/models/Windu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duelist",
+            "rarity_permille": 30,
+            "document_id": 5449450072758580349,
+            "image": "catalog_export/Light_Sword/models/Duelist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Refraction",
+            "rarity_permille": 30,
+            "document_id": 5447457207933232849,
+            "image": "catalog_export/Light_Sword/models/Refraction.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prismatic",
+            "rarity_permille": 30,
+            "document_id": 5449859417501627909,
+            "image": "catalog_export/Light_Sword/models/Prismatic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comics",
+            "rarity_permille": 30,
+            "document_id": 5449864820570481488,
+            "image": "catalog_export/Light_Sword/models/Comics.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quasar",
+            "rarity_permille": 30,
+            "document_id": 5449717589091579466,
+            "image": "catalog_export/Light_Sword/models/Quasar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jedi Princess",
+            "rarity_permille": 30,
+            "document_id": 5449460711392571960,
+            "image": "catalog_export/Light_Sword/models/Jedi_Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toy Blade",
+            "rarity_permille": 30,
+            "document_id": 5449494529965056984,
+            "image": "catalog_export/Light_Sword/models/Toy_Blade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Queen",
+            "rarity_permille": 30,
+            "document_id": 5447511388945675866,
+            "image": "catalog_export/Light_Sword/models/Crystal_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bifrost",
+            "rarity_permille": 30,
+            "document_id": 5449674806922341083,
+            "image": "catalog_export/Light_Sword/models/Bifrost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polygon",
+            "rarity_permille": 30,
+            "document_id": 5447469890971662862,
+            "image": "catalog_export/Light_Sword/models/Polygon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Andromeda",
+            "rarity_permille": 30,
+            "document_id": 5451834574176808126,
+            "image": "catalog_export/Light_Sword/models/Andromeda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valhalla",
+            "rarity_permille": 30,
+            "document_id": 5449881845820845745,
+            "image": "catalog_export/Light_Sword/models/Valhalla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hyperdrive",
+            "rarity_permille": 30,
+            "document_id": 5449486726009482945,
+            "image": "catalog_export/Light_Sword/models/Hyperdrive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Super Saiyan",
+            "rarity_permille": 30,
+            "document_id": 5449868651681317077,
+            "image": "catalog_export/Light_Sword/models/Super_Saiyan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jet Fuel",
+            "rarity_permille": 30,
+            "document_id": 5452056263208758720,
+            "image": "catalog_export/Light_Sword/models/Jet_Fuel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Forge",
+            "rarity_permille": 30,
+            "document_id": 5447279224488490651,
+            "image": "catalog_export/Light_Sword/models/Lava_Forge.tgs",
+            "downloaded": true
+        }
+    ]
+}

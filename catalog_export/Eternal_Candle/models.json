@@ -1,0 +1,567 @@
+{
+    "collection": "Eternal Candle",
+    "gift_id": 5821205665758053411,
+    "models_count": 80,
+    "models": [
+        {
+            "name": "Wildflowers",
+            "rarity_permille": 5,
+            "document_id": 5238040972016772525,
+            "image": "catalog_export/Eternal_Candle/models/Wildflowers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snake Skin",
+            "rarity_permille": 5,
+            "document_id": 5237917324203286779,
+            "image": "catalog_export/Eternal_Candle/models/Snake_Skin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rare Jewels",
+            "rarity_permille": 5,
+            "document_id": 5235953751054904707,
+            "image": "catalog_export/Eternal_Candle/models/Rare_Jewels.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sequin",
+            "rarity_permille": 5,
+            "document_id": 5233450717129239279,
+            "image": "catalog_export/Eternal_Candle/models/Sequin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Satin Bow",
+            "rarity_permille": 5,
+            "document_id": 5237902901703106782,
+            "image": "catalog_export/Eternal_Candle/models/Satin_Bow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Bath",
+            "rarity_permille": 5,
+            "document_id": 5235523339497271460,
+            "image": "catalog_export/Eternal_Candle/models/Bubble_Bath.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Healing Mist",
+            "rarity_permille": 5,
+            "document_id": 5238015047594174345,
+            "image": "catalog_export/Eternal_Candle/models/Healing_Mist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Cocoa",
+            "rarity_permille": 5,
+            "document_id": 5237899255275874631,
+            "image": "catalog_export/Eternal_Candle/models/Hot_Cocoa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Burn",
+            "rarity_permille": 5,
+            "document_id": 5238229250498127598,
+            "image": "catalog_export/Eternal_Candle/models/Cherry_Burn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Star",
+            "rarity_permille": 5,
+            "document_id": 5238119466839075747,
+            "image": "catalog_export/Eternal_Candle/models/Little_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearl Clam",
+            "rarity_permille": 10,
+            "document_id": 5204078251835680355,
+            "image": "catalog_export/Eternal_Candle/models/Pearl_Clam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Stars",
+            "rarity_permille": 10,
+            "document_id": 5201835389848936253,
+            "image": "catalog_export/Eternal_Candle/models/Gold_Stars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honeycomb",
+            "rarity_permille": 10,
+            "document_id": 5215235284085534792,
+            "image": "catalog_export/Eternal_Candle/models/Honeycomb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Tea",
+            "rarity_permille": 10,
+            "document_id": 5201851611940412854,
+            "image": "catalog_export/Eternal_Candle/models/Rose_Tea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iceberg",
+            "rarity_permille": 10,
+            "document_id": 5217800573562150413,
+            "image": "catalog_export/Eternal_Candle/models/Iceberg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Dreams",
+            "rarity_permille": 10,
+            "document_id": 5199794747807395111,
+            "image": "catalog_export/Eternal_Candle/models/Love_Dreams.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Proposal",
+            "rarity_permille": 10,
+            "document_id": 5217777655616658581,
+            "image": "catalog_export/Eternal_Candle/models/Proposal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gruyere",
+            "rarity_permille": 10,
+            "document_id": 5201705209390196525,
+            "image": "catalog_export/Eternal_Candle/models/Gruyere.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cult Candle",
+            "rarity_permille": 10,
+            "document_id": 5199898372483355120,
+            "image": "catalog_export/Eternal_Candle/models/Cult_Candle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Skull",
+            "rarity_permille": 10,
+            "document_id": 5199922432890136546,
+            "image": "catalog_export/Eternal_Candle/models/Sugar_Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Kiss",
+            "rarity_permille": 10,
+            "document_id": 5220013830339325946,
+            "image": "catalog_export/Eternal_Candle/models/Hot_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tortuga",
+            "rarity_permille": 10,
+            "document_id": 5231491305804163956,
+            "image": "catalog_export/Eternal_Candle/models/Tortuga.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Krakatoa",
+            "rarity_permille": 10,
+            "document_id": 5228993739371866667,
+            "image": "catalog_export/Eternal_Candle/models/Krakatoa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mirkwood",
+            "rarity_permille": 10,
+            "document_id": 5231383837132481694,
+            "image": "catalog_export/Eternal_Candle/models/Mirkwood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Horoscope",
+            "rarity_permille": 10,
+            "document_id": 5217883758488742579,
+            "image": "catalog_export/Eternal_Candle/models/Horoscope.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baphomet",
+            "rarity_permille": 10,
+            "document_id": 5229074312958334084,
+            "image": "catalog_export/Eternal_Candle/models/Baphomet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Ivy",
+            "rarity_permille": 10,
+            "document_id": 5233703810962059020,
+            "image": "catalog_export/Eternal_Candle/models/Poison_Ivy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sacred Lotus",
+            "rarity_permille": 10,
+            "document_id": 5224435701034016587,
+            "image": "catalog_export/Eternal_Candle/models/Sacred_Lotus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Floral Scent",
+            "rarity_permille": 10,
+            "document_id": 5224604557673262155,
+            "image": "catalog_export/Eternal_Candle/models/Floral_Scent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring Bloom",
+            "rarity_permille": 10,
+            "document_id": 5224348349989155264,
+            "image": "catalog_export/Eternal_Candle/models/Spring_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yellow Gold",
+            "rarity_permille": 15,
+            "document_id": 5422867970407818514,
+            "image": "catalog_export/Eternal_Candle/models/Yellow_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinstripe",
+            "rarity_permille": 15,
+            "document_id": 5422782513443527649,
+            "image": "catalog_export/Eternal_Candle/models/Pinstripe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Burst",
+            "rarity_permille": 15,
+            "document_id": 5422377837329935105,
+            "image": "catalog_export/Eternal_Candle/models/Citrus_Burst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Supernova",
+            "rarity_permille": 15,
+            "document_id": 5422812238912184015,
+            "image": "catalog_export/Eternal_Candle/models/Supernova.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Desire",
+            "rarity_permille": 15,
+            "document_id": 5422765775955976794,
+            "image": "catalog_export/Eternal_Candle/models/Dark_Desire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spiced Apple",
+            "rarity_permille": 15,
+            "document_id": 5422426147122078580,
+            "image": "catalog_export/Eternal_Candle/models/Spiced_Apple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Sea",
+            "rarity_permille": 15,
+            "document_id": 5422724638759220488,
+            "image": "catalog_export/Eternal_Candle/models/Deep_Sea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Two-Tone",
+            "rarity_permille": 15,
+            "document_id": 5422336201916966497,
+            "image": "catalog_export/Eternal_Candle/models/Two-Tone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candyman",
+            "rarity_permille": 15,
+            "document_id": 5424759903501703372,
+            "image": "catalog_export/Eternal_Candle/models/Candyman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evening Star",
+            "rarity_permille": 15,
+            "document_id": 5422673069086891622,
+            "image": "catalog_export/Eternal_Candle/models/Evening_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warm Embrace",
+            "rarity_permille": 15,
+            "document_id": 5422677419888765149,
+            "image": "catalog_export/Eternal_Candle/models/Warm_Embrace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunrise",
+            "rarity_permille": 15,
+            "document_id": 5422842286503387899,
+            "image": "catalog_export/Eternal_Candle/models/Sunrise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mermaid",
+            "rarity_permille": 15,
+            "document_id": 5422701639209346800,
+            "image": "catalog_export/Eternal_Candle/models/Mermaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saturated",
+            "rarity_permille": 15,
+            "document_id": 5422652251380407902,
+            "image": "catalog_export/Eternal_Candle/models/Saturated.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Serenity",
+            "rarity_permille": 15,
+            "document_id": 5422814193122302849,
+            "image": "catalog_export/Eternal_Candle/models/Serenity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Late Dusk",
+            "rarity_permille": 15,
+            "document_id": 5424738703543130775,
+            "image": "catalog_export/Eternal_Candle/models/Late_Dusk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wolfsbane",
+            "rarity_permille": 15,
+            "document_id": 5422383708550228017,
+            "image": "catalog_export/Eternal_Candle/models/Wolfsbane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cranberry",
+            "rarity_permille": 15,
+            "document_id": 5422480401148961900,
+            "image": "catalog_export/Eternal_Candle/models/Cranberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ephemeral",
+            "rarity_permille": 15,
+            "document_id": 5422816362080789900,
+            "image": "catalog_export/Eternal_Candle/models/Ephemeral.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Smoke",
+            "rarity_permille": 15,
+            "document_id": 5425016162725420735,
+            "image": "catalog_export/Eternal_Candle/models/Toxic_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Melter",
+            "rarity_permille": 15,
+            "document_id": 5422681392733512724,
+            "image": "catalog_export/Eternal_Candle/models/Red_Melter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter Mist",
+            "rarity_permille": 15,
+            "document_id": 5422580070160031628,
+            "image": "catalog_export/Eternal_Candle/models/Winter_Mist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carnation",
+            "rarity_permille": 15,
+            "document_id": 5422746199495041120,
+            "image": "catalog_export/Eternal_Candle/models/Carnation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight",
+            "rarity_permille": 15,
+            "document_id": 5422833125338144904,
+            "image": "catalog_export/Eternal_Candle/models/Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hydrangea",
+            "rarity_permille": 15,
+            "document_id": 5422726172062541433,
+            "image": "catalog_export/Eternal_Candle/models/Hydrangea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Art",
+            "rarity_permille": 15,
+            "document_id": 5422725343133851218,
+            "image": "catalog_export/Eternal_Candle/models/Pop_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Indiglow",
+            "rarity_permille": 15,
+            "document_id": 5422341055230010173,
+            "image": "catalog_export/Eternal_Candle/models/Indiglow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Rose",
+            "rarity_permille": 15,
+            "document_id": 5422822366445070516,
+            "image": "catalog_export/Eternal_Candle/models/Bronze_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gradient Wax",
+            "rarity_permille": 15,
+            "document_id": 5422742544477873442,
+            "image": "catalog_export/Eternal_Candle/models/Gradient_Wax.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Half Moon",
+            "rarity_permille": 15,
+            "document_id": 5422433620365173990,
+            "image": "catalog_export/Eternal_Candle/models/Half_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Ash",
+            "rarity_permille": 15,
+            "document_id": 5422721679526750310,
+            "image": "catalog_export/Eternal_Candle/models/White_Ash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thick Honey",
+            "rarity_permille": 15,
+            "document_id": 5422776302920819331,
+            "image": "catalog_export/Eternal_Candle/models/Thick_Honey.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 15,
+            "document_id": 5422755077192444065,
+            "image": "catalog_export/Eternal_Candle/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 15,
+            "document_id": 5422349821258263094,
+            "image": "catalog_export/Eternal_Candle/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Spark",
+            "rarity_permille": 15,
+            "document_id": 5422705315701353885,
+            "image": "catalog_export/Eternal_Candle/models/Silver_Spark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Steel",
+            "rarity_permille": 15,
+            "document_id": 5422561906743338853,
+            "image": "catalog_export/Eternal_Candle/models/Blue_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Wave",
+            "rarity_permille": 15,
+            "document_id": 5422405247811215886,
+            "image": "catalog_export/Eternal_Candle/models/Purple_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Dawn",
+            "rarity_permille": 15,
+            "document_id": 5422413305169863131,
+            "image": "catalog_export/Eternal_Candle/models/First_Dawn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witch’s Candle",
+            "rarity_permille": 15,
+            "document_id": 5424711490630346758,
+            "image": "catalog_export/Eternal_Candle/models/Witch’s_Candle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Beam",
+            "rarity_permille": 15,
+            "document_id": 5422683213799648827,
+            "image": "catalog_export/Eternal_Candle/models/Blue_Beam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla Oasis",
+            "rarity_permille": 15,
+            "document_id": 5422516959910585063,
+            "image": "catalog_export/Eternal_Candle/models/Vanilla_Oasis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cool Metal",
+            "rarity_permille": 15,
+            "document_id": 5422614408423565349,
+            "image": "catalog_export/Eternal_Candle/models/Cool_Metal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dreamscape",
+            "rarity_permille": 15,
+            "document_id": 5422707879796826819,
+            "image": "catalog_export/Eternal_Candle/models/Dreamscape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neroli Noir",
+            "rarity_permille": 15,
+            "document_id": 5422556787142320762,
+            "image": "catalog_export/Eternal_Candle/models/Neroli_Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burnt Amber",
+            "rarity_permille": 15,
+            "document_id": 5422569955512050705,
+            "image": "catalog_export/Eternal_Candle/models/Burnt_Amber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Emerald",
+            "rarity_permille": 15,
+            "document_id": 5422857104140559510,
+            "image": "catalog_export/Eternal_Candle/models/Hot_Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosted Glass",
+            "rarity_permille": 15,
+            "document_id": 5422435157963464709,
+            "image": "catalog_export/Eternal_Candle/models/Frosted_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "My Precious",
+            "rarity_permille": 15,
+            "document_id": 5422789063268656911,
+            "image": "catalog_export/Eternal_Candle/models/My_Precious.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coastal Cove",
+            "rarity_permille": 15,
+            "document_id": 5422721404648840041,
+            "image": "catalog_export/Eternal_Candle/models/Coastal_Cove.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jasmine",
+            "rarity_permille": 15,
+            "document_id": 5422557392732708235,
+            "image": "catalog_export/Eternal_Candle/models/Jasmine.tgs",
+            "downloaded": true
+        }
+    ]
+}

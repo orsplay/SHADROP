@@ -1,0 +1,707 @@
+{
+    "collection": "Sakura Flower",
+    "gift_id": 5167939598143193218,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Flowey",
+            "rarity_permille": 1,
+            "document_id": 5305632530211297270,
+            "image": "catalog_export/Sakura_Flower/models/Flowey.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunflower",
+            "rarity_permille": 2,
+            "document_id": 5305795245047308805,
+            "image": "catalog_export/Sakura_Flower/models/Sunflower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wilted",
+            "rarity_permille": 2,
+            "document_id": 5305606897846478760,
+            "image": "catalog_export/Sakura_Flower/models/Wilted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zap Aster",
+            "rarity_permille": 2,
+            "document_id": 5310114551922975204,
+            "image": "catalog_export/Sakura_Flower/models/Zap_Aster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carnation",
+            "rarity_permille": 2,
+            "document_id": 5303474270490359409,
+            "image": "catalog_export/Sakura_Flower/models/Carnation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meower",
+            "rarity_permille": 2,
+            "document_id": 5309982400074245296,
+            "image": "catalog_export/Sakura_Flower/models/Meower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dog Flower",
+            "rarity_permille": 2,
+            "document_id": 5307697434523098258,
+            "image": "catalog_export/Sakura_Flower/models/Dog_Flower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Bloom",
+            "rarity_permille": 4,
+            "document_id": 5305334519610499983,
+            "image": "catalog_export/Sakura_Flower/models/Fire_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monsoon",
+            "rarity_permille": 4,
+            "document_id": 5303408772239093973,
+            "image": "catalog_export/Sakura_Flower/models/Monsoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icebound",
+            "rarity_permille": 4,
+            "document_id": 5303009907216248779,
+            "image": "catalog_export/Sakura_Flower/models/Icebound.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Loves Or Not",
+            "rarity_permille": 4,
+            "document_id": 5298974557808390674,
+            "image": "catalog_export/Sakura_Flower/models/Loves_Or_Not.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowdrop",
+            "rarity_permille": 4,
+            "document_id": 5332791764497497060,
+            "image": "catalog_export/Sakura_Flower/models/Snowdrop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Neo",
+            "rarity_permille": 4,
+            "document_id": 5310215170121819338,
+            "image": "catalog_export/Sakura_Flower/models/Dark_Neo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bull’s Eye",
+            "rarity_permille": 4,
+            "document_id": 5303405014142711631,
+            "image": "catalog_export/Sakura_Flower/models/Bull’s_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heartbeat",
+            "rarity_permille": 4,
+            "document_id": 5307529192064183157,
+            "image": "catalog_export/Sakura_Flower/models/Heartbeat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shake It",
+            "rarity_permille": 4,
+            "document_id": 5305540025205680275,
+            "image": "catalog_export/Sakura_Flower/models/Shake_It.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blazing Dusk",
+            "rarity_permille": 4,
+            "document_id": 5305295328033928352,
+            "image": "catalog_export/Sakura_Flower/models/Blazing_Dusk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixel Bloom",
+            "rarity_permille": 4,
+            "document_id": 5305511742846034682,
+            "image": "catalog_export/Sakura_Flower/models/Pixel_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 4,
+            "document_id": 5305707743678585806,
+            "image": "catalog_export/Sakura_Flower/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Venus Flytrap",
+            "rarity_permille": 4,
+            "document_id": 5307521615741872806,
+            "image": "catalog_export/Sakura_Flower/models/Venus_Flytrap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Big Bang",
+            "rarity_permille": 4,
+            "document_id": 5303174314269373003,
+            "image": "catalog_export/Sakura_Flower/models/Big_Bang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubblia",
+            "rarity_permille": 4,
+            "document_id": 5307579048044557558,
+            "image": "catalog_export/Sakura_Flower/models/Bubblia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Myrtella",
+            "rarity_permille": 5,
+            "document_id": 5260470605496478426,
+            "image": "catalog_export/Sakura_Flower/models/Myrtella.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jellybud",
+            "rarity_permille": 6,
+            "document_id": 5298635749313242270,
+            "image": "catalog_export/Sakura_Flower/models/Jellybud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wildflower",
+            "rarity_permille": 6,
+            "document_id": 5303075444122218071,
+            "image": "catalog_export/Sakura_Flower/models/Wildflower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pokerface",
+            "rarity_permille": 7,
+            "document_id": 5303524577442297044,
+            "image": "catalog_export/Sakura_Flower/models/Pokerface.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Time",
+            "rarity_permille": 7,
+            "document_id": 5305515492352488010,
+            "image": "catalog_export/Sakura_Flower/models/Party_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shimeria",
+            "rarity_permille": 7,
+            "document_id": 5310000125404276886,
+            "image": "catalog_export/Sakura_Flower/models/Shimeria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glitch",
+            "rarity_permille": 7,
+            "document_id": 5303059170491134380,
+            "image": "catalog_export/Sakura_Flower/models/Glitch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luminosia",
+            "rarity_permille": 7,
+            "document_id": 5310096345556608825,
+            "image": "catalog_export/Sakura_Flower/models/Luminosia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ping Blossom",
+            "rarity_permille": 7,
+            "document_id": 5305305073314718667,
+            "image": "catalog_export/Sakura_Flower/models/Ping_Blossom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Savanna",
+            "rarity_permille": 7,
+            "document_id": 5253847795990815795,
+            "image": "catalog_export/Sakura_Flower/models/Savanna.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spotty Leo",
+            "rarity_permille": 7,
+            "document_id": 5260312997376584836,
+            "image": "catalog_export/Sakura_Flower/models/Spotty_Leo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Peony",
+            "rarity_permille": 8,
+            "document_id": 5305556633844212035,
+            "image": "catalog_export/Sakura_Flower/models/White_Peony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Bloom",
+            "rarity_permille": 8,
+            "document_id": 5260518206619020031,
+            "image": "catalog_export/Sakura_Flower/models/Party_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yellow Poppy",
+            "rarity_permille": 8,
+            "document_id": 5309871847616048489,
+            "image": "catalog_export/Sakura_Flower/models/Yellow_Poppy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Poppy",
+            "rarity_permille": 8,
+            "document_id": 5307633710093336209,
+            "image": "catalog_export/Sakura_Flower/models/Red_Poppy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plumeria",
+            "rarity_permille": 8,
+            "document_id": 5305471206944697493,
+            "image": "catalog_export/Sakura_Flower/models/Plumeria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Morning Sun",
+            "rarity_permille": 8,
+            "document_id": 5305571348402168537,
+            "image": "catalog_export/Sakura_Flower/models/Morning_Sun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronzula",
+            "rarity_permille": 8,
+            "document_id": 5303542285592457395,
+            "image": "catalog_export/Sakura_Flower/models/Bronzula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Windy",
+            "rarity_permille": 8,
+            "document_id": 5305428635228856487,
+            "image": "catalog_export/Sakura_Flower/models/Windy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldensia",
+            "rarity_permille": 8,
+            "document_id": 5303454883007982075,
+            "image": "catalog_export/Sakura_Flower/models/Goldensia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silveria",
+            "rarity_permille": 8,
+            "document_id": 5303182586376384478,
+            "image": "catalog_export/Sakura_Flower/models/Silveria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peony",
+            "rarity_permille": 8,
+            "document_id": 5305744152116356338,
+            "image": "catalog_export/Sakura_Flower/models/Peony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Loader",
+            "rarity_permille": 8,
+            "document_id": 5298891780903689405,
+            "image": "catalog_export/Sakura_Flower/models/Dark_Loader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Allamanda",
+            "rarity_permille": 11,
+            "document_id": 5305779044430670387,
+            "image": "catalog_export/Sakura_Flower/models/Allamanda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Petunia",
+            "rarity_permille": 11,
+            "document_id": 5307936599776978422,
+            "image": "catalog_export/Sakura_Flower/models/Petunia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightshade",
+            "rarity_permille": 11,
+            "document_id": 5303270701925430985,
+            "image": "catalog_export/Sakura_Flower/models/Nightshade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brunnera",
+            "rarity_permille": 11,
+            "document_id": 5289922763908214335,
+            "image": "catalog_export/Sakura_Flower/models/Brunnera.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Geranium",
+            "rarity_permille": 11,
+            "document_id": 5289925237809376454,
+            "image": "catalog_export/Sakura_Flower/models/Geranium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hydrangea",
+            "rarity_permille": 11,
+            "document_id": 5289534851051971580,
+            "image": "catalog_export/Sakura_Flower/models/Hydrangea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellebore",
+            "rarity_permille": 11,
+            "document_id": 5289774493047218689,
+            "image": "catalog_export/Sakura_Flower/models/Hellebore.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clivia",
+            "rarity_permille": 11,
+            "document_id": 5292270328607693888,
+            "image": "catalog_export/Sakura_Flower/models/Clivia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aetheris",
+            "rarity_permille": 11,
+            "document_id": 5289528034938874588,
+            "image": "catalog_export/Sakura_Flower/models/Aetheris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gerbera",
+            "rarity_permille": 11,
+            "document_id": 5289918945682288004,
+            "image": "catalog_export/Sakura_Flower/models/Gerbera.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumblebee",
+            "rarity_permille": 11,
+            "document_id": 5289636126380810661,
+            "image": "catalog_export/Sakura_Flower/models/Bumblebee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hybrid",
+            "rarity_permille": 12,
+            "document_id": 5289619930059141287,
+            "image": "catalog_export/Sakura_Flower/models/Hybrid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anemone",
+            "rarity_permille": 12,
+            "document_id": 5305555504267816855,
+            "image": "catalog_export/Sakura_Flower/models/Anemone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dahlia",
+            "rarity_permille": 12,
+            "document_id": 5305380875192523897,
+            "image": "catalog_export/Sakura_Flower/models/Dahlia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Queen",
+            "rarity_permille": 12,
+            "document_id": 5305359954406825443,
+            "image": "catalog_export/Sakura_Flower/models/Lemon_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hollyhock",
+            "rarity_permille": 12,
+            "document_id": 5305554731173698604,
+            "image": "catalog_export/Sakura_Flower/models/Hollyhock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimsonia",
+            "rarity_permille": 13,
+            "document_id": 5291758789412807348,
+            "image": "catalog_export/Sakura_Flower/models/Crimsonia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oxalis",
+            "rarity_permille": 13,
+            "document_id": 5291892049363099503,
+            "image": "catalog_export/Sakura_Flower/models/Oxalis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropicana",
+            "rarity_permille": 13,
+            "document_id": 5291835201175969394,
+            "image": "catalog_export/Sakura_Flower/models/Tropicana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Indigo",
+            "rarity_permille": 13,
+            "document_id": 5289615115400799625,
+            "image": "catalog_export/Sakura_Flower/models/Indigo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eclipsia",
+            "rarity_permille": 15,
+            "document_id": 5418201690304174768,
+            "image": "catalog_export/Sakura_Flower/models/Eclipsia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Verdania",
+            "rarity_permille": 15,
+            "document_id": 5418061902003596124,
+            "image": "catalog_export/Sakura_Flower/models/Verdania.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Floris",
+            "rarity_permille": 15,
+            "document_id": 5420126686056309342,
+            "image": "catalog_export/Sakura_Flower/models/Floris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lunaris",
+            "rarity_permille": 15,
+            "document_id": 5420366134778026706,
+            "image": "catalog_export/Sakura_Flower/models/Lunaris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbia",
+            "rarity_permille": 15,
+            "document_id": 5305480295095492033,
+            "image": "catalog_export/Sakura_Flower/models/Barbia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noctivis",
+            "rarity_permille": 15,
+            "document_id": 5418116942009490918,
+            "image": "catalog_export/Sakura_Flower/models/Noctivis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure",
+            "rarity_permille": 15,
+            "document_id": 5260299554128948472,
+            "image": "catalog_export/Sakura_Flower/models/Azure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla",
+            "rarity_permille": 15,
+            "document_id": 5305713786697575600,
+            "image": "catalog_export/Sakura_Flower/models/Vanilla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peach Perfect",
+            "rarity_permille": 15,
+            "document_id": 5305683614552319407,
+            "image": "catalog_export/Sakura_Flower/models/Peach_Perfect.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cosmea",
+            "rarity_permille": 15,
+            "document_id": 5303370276447220274,
+            "image": "catalog_export/Sakura_Flower/models/Cosmea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hibiscus",
+            "rarity_permille": 15,
+            "document_id": 5305697513066490797,
+            "image": "catalog_export/Sakura_Flower/models/Hibiscus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celestara",
+            "rarity_permille": 15,
+            "document_id": 5292022367260793778,
+            "image": "catalog_export/Sakura_Flower/models/Celestara.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight",
+            "rarity_permille": 15,
+            "document_id": 5309849668404929875,
+            "image": "catalog_export/Sakura_Flower/models/Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet",
+            "rarity_permille": 15,
+            "document_id": 5305616346774530430,
+            "image": "catalog_export/Sakura_Flower/models/Violet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Primrose",
+            "rarity_permille": 15,
+            "document_id": 5305482618672799086,
+            "image": "catalog_export/Sakura_Flower/models/Primrose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fabulous",
+            "rarity_permille": 15,
+            "document_id": 5303521364806756657,
+            "image": "catalog_export/Sakura_Flower/models/Fabulous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nectarium",
+            "rarity_permille": 15,
+            "document_id": 5289550600697047332,
+            "image": "catalog_export/Sakura_Flower/models/Nectarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghostia",
+            "rarity_permille": 15,
+            "document_id": 5289874527130510992,
+            "image": "catalog_export/Sakura_Flower/models/Ghostia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadowlyn",
+            "rarity_permille": 15,
+            "document_id": 5291931893774702463,
+            "image": "catalog_export/Sakura_Flower/models/Meadowlyn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Iris",
+            "rarity_permille": 15,
+            "document_id": 5289609763871548157,
+            "image": "catalog_export/Sakura_Flower/models/Violet_Iris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flameris",
+            "rarity_permille": 15,
+            "document_id": 5289742478360998289,
+            "image": "catalog_export/Sakura_Flower/models/Flameris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "False Bird",
+            "rarity_permille": 15,
+            "document_id": 5291873924601111982,
+            "image": "catalog_export/Sakura_Flower/models/False_Bird.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solivine",
+            "rarity_permille": 15,
+            "document_id": 5289617426093205699,
+            "image": "catalog_export/Sakura_Flower/models/Solivine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lanceolata",
+            "rarity_permille": 15,
+            "document_id": 5289702861582656678,
+            "image": "catalog_export/Sakura_Flower/models/Lanceolata.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurivelle",
+            "rarity_permille": 15,
+            "document_id": 5292035226392880027,
+            "image": "catalog_export/Sakura_Flower/models/Aurivelle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seraphina",
+            "rarity_permille": 15,
+            "document_id": 5289750819187486239,
+            "image": "catalog_export/Sakura_Flower/models/Seraphina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sylvaris",
+            "rarity_permille": 15,
+            "document_id": 5289961139441000810,
+            "image": "catalog_export/Sakura_Flower/models/Sylvaris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Floravelle",
+            "rarity_permille": 15,
+            "document_id": 5290029794493231189,
+            "image": "catalog_export/Sakura_Flower/models/Floravelle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hawaii",
+            "rarity_permille": 15,
+            "document_id": 5289741640842372879,
+            "image": "catalog_export/Sakura_Flower/models/Hawaii.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zephyra",
+            "rarity_permille": 15,
+            "document_id": 5292180065575002788,
+            "image": "catalog_export/Sakura_Flower/models/Zephyra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aster",
+            "rarity_permille": 15,
+            "document_id": 5291791701747196535,
+            "image": "catalog_export/Sakura_Flower/models/Aster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Floraven",
+            "rarity_permille": 15,
+            "document_id": 5289621360283248285,
+            "image": "catalog_export/Sakura_Flower/models/Floraven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aubrieta",
+            "rarity_permille": 15,
+            "document_id": 5289793073075741267,
+            "image": "catalog_export/Sakura_Flower/models/Aubrieta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marigold",
+            "rarity_permille": 15,
+            "document_id": 5292167180673113670,
+            "image": "catalog_export/Sakura_Flower/models/Marigold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchidra",
+            "rarity_permille": 15,
+            "document_id": 5289773608283958770,
+            "image": "catalog_export/Sakura_Flower/models/Orchidra.tgs",
+            "downloaded": true
+        }
+    ]
+}

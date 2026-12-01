@@ -1,0 +1,526 @@
+[
+  {
+    "file": "catalog_export\\Chill_Flame\\models\\Spring_Grove.tgs",
+    "error": "Пустое изображение"
+  },
+  {
+    "file": "catalog_export\\Cupid_Charm\\models\\Blossom.tgs",
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "file": "catalog_export\\Cupid_Charm\\models\\Faerie.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Cupid_Charm\\models\\Snow_Queen.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Desk_Calendar\\models\\Weekly_Set.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Durov’s_Glasses\\models\\Cyberpunk.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Durov’s_Glasses\\models\\Pepe_Dream.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Durov’s_Glasses\\models\\Spy_Flex.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Durov’s_Glasses\\models\\The_Seeker.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Durov’s_Glasses\\models\\Vegas_Trip.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7716)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)"
+  },
+  {
+    "file": "catalog_export\\Fine_Pen\\models\\Aether.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Fine_Pen\\models\\Cheetah_King.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Fine_Pen\\models\\Secret_Message.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Happy_Brownie\\models\\Wrestler.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Amber_Sunstone.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Arabian.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Cavalry.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Cog_Steed.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Conquest.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Death.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Doom_Knight.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Golden_Sky.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Heavy_Metal.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Lich_King.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Lightning_Star.tgs",
+    "error": "Пустое изображение"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Maharaja.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Night_Mare.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Plague_Doctor.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Qilin.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Red_Pearl.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Romany_Rose.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Sheriff.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Templar.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Hoarse_Horse\\models\\Vice_City.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Instant_Ramen\\models\\Dragon_Soup.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Jingle_Bells\\models\\Circus.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Jingle_Bells\\models\\Dolls.tgs",
+    "error": "Пустое изображение"
+  },
+  {
+    "file": "catalog_export\\Jingle_Bells\\models\\Little_Gifts.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Khabib’s_Papakha\\models\\Boom_Fists.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Khabib’s_Papakha\\models\\Knockout.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Khabib’s_Papakha\\models\\Papakha_Swag.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Khabib’s_Papakha\\models\\Rage_Mode.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Khabib’s_Papakha\\models\\Thunder.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Liberty_Figure\\models\\Golden_Torch.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Liberty_Figure\\models\\Ice_Queen.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Liberty_Figure\\models\\Plushie.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Liberty_Figure\\models\\Treant.tgs",
+    "error": "Пустое изображение"
+  },
+  {
+    "file": "catalog_export\\Money_Pot\\models\\Broadside.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Money_Pot\\models\\Potato_Sack.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Mood_Pack\\models\\Bloom_Pack.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Mood_Pack\\models\\Davy_Jones.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Mood_Pack\\models\\Fallout.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Mood_Pack\\models\\Jolly_Roger.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Mood_Pack\\models\\Rodeo_King.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Mood_Pack\\models\\Striker.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Mood_Pack\\models\\VIP_Pass.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Ancient_Rune.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Backbreaker.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Broken_Time.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Clockwork.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Crystaline.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Dark_Masquerade.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Death_Blossom.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Evil_Genius.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\First_Dog.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Immortal.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Kinkster.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Neon_Rider.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Night_Howler.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Paint_Riot.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Patchy.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Shift_Mode.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Steel_Wisdom.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\The_Donald.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Wild_Stallion.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Wolf_Skull.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Myth_Mask\\models\\Zorro.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Pool_Float\\models\\Bald_Eagle.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Pool_Float\\models\\Crypto_Whale.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Pool_Float\\models\\Leonardo.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Pool_Float\\models\\Stonks.tgs",
+    "error": "Пустое изображение"
+  },
+  {
+    "file": "catalog_export\\Pretty_Posy\\models\\Clown_Flowers.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Pretty_Posy\\models\\Van_Gogh.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\ACAB.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Adamant.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Angelic.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Arrakis.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Assassin.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Asterix.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Digital_Rain.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Druid.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Geisha.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Genius.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Ghost_Rider.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Gopnik.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Grim_Reaper.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Ken_Dog.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Mad_Dog.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Mastermind.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Prometheus.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Proxy_Server.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Reforged.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Renegade.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Rorschach.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Samurai_Onna.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Shadow_Step.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Short_Circuit.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Spartacus.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\The_Watcher.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Turtle_Ninja.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Ultras.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Valhalla.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\Vandal.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Resistance_Dog\\models\\VPN.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Surge_Board\\models\\Bitcoin.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Timeless_Book\\models\\Billy_Milligan.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Timeless_Book\\models\\Crazy_Book.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Timeless_Book\\models\\Crystal_Tome.tgs",
+    "error": "Пустое изображение"
+  },
+  {
+    "file": "catalog_export\\Timeless_Book\\models\\Geometry.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Timeless_Book\\models\\Ice_Nine.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Timeless_Book\\models\\Metro.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Timeless_Book\\models\\Paleontology.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\UFC_Strike\\models\\Blue_Glove_Token.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\UFC_Strike\\models\\Gold_Adesanya.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\UFC_Strike\\models\\Level_Up.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\UFC_Strike\\models\\Red_Glove_Token.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Vice_Cream\\models\\Chilly_Bones.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Vice_Cream\\models\\Gold_Leaf.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Vice_Cream\\models\\Punk_Rock.tgs",
+    "error": "Page.evaluate: Error: Render timeout\n    at eval (eval at evaluate (:370:30), <anonymous>:23:40)"
+  },
+  {
+    "file": "catalog_export\\Vice_Cream\\models\\Scoopzilla.tgs",
+    "error": "Page.evaluate: TypeError: Cannot read properties of undefined (reading 'length')\n    at i (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:8012)\n    at t (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7740)\n    at Object.completeData (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:11244)\n    at C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:12490\n    at Object.postMessage (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:7007)\n    at Object.completeAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:13347)\n    at AnimationItem.setupAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20580)\n    at AnimationItem.setParams (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:20059)\n    at t.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:34777)\n    at Object.loadAnimation (C:\\Users\\Admin\\Documents\\GitHub\\SHADROP\\lottie.min.js:1:68335)"
+  },
+  {
+    "file": "catalog_export\\Winter_Wreath\\models\\Bubble_Gum.tgs",
+    "error": "Пустое изображение"
+  }
+]

@@ -1,0 +1,357 @@
+{
+    "collection": "Eternal Rose",
+    "gift_id": 5882125812596999035,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Quantum",
+            "rarity_permille": 8,
+            "document_id": 5427221224704991714,
+            "image": "catalog_export/Eternal_Rose/models/Quantum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vivid Prize",
+            "rarity_permille": 8,
+            "document_id": 5424718847909320136,
+            "image": "catalog_export/Eternal_Rose/models/Vivid_Prize.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thor-ny",
+            "rarity_permille": 13,
+            "document_id": 5425084920856860277,
+            "image": "catalog_export/Eternal_Rose/models/Thor-ny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Atlantis",
+            "rarity_permille": 13,
+            "document_id": 5424636259983191098,
+            "image": "catalog_export/Eternal_Rose/models/Atlantis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Lock",
+            "rarity_permille": 13,
+            "document_id": 5424648036783514235,
+            "image": "catalog_export/Eternal_Rose/models/Golden_Lock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inferno",
+            "rarity_permille": 13,
+            "document_id": 5427378231529464898,
+            "image": "catalog_export/Eternal_Rose/models/Inferno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fracture",
+            "rarity_permille": 13,
+            "document_id": 5425138951545449836,
+            "image": "catalog_export/Eternal_Rose/models/Fracture.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter",
+            "rarity_permille": 13,
+            "document_id": 5426964136552587686,
+            "image": "catalog_export/Eternal_Rose/models/Winter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stolen Bloom",
+            "rarity_permille": 13,
+            "document_id": 5425099369126848135,
+            "image": "catalog_export/Eternal_Rose/models/Stolen_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glitchy Spell",
+            "rarity_permille": 13,
+            "document_id": 5424915699145397639,
+            "image": "catalog_export/Eternal_Rose/models/Glitchy_Spell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ink Blaze",
+            "rarity_permille": 19,
+            "document_id": 5424837577985254548,
+            "image": "catalog_export/Eternal_Rose/models/Ink_Blaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Ink",
+            "rarity_permille": 19,
+            "document_id": 5425016798380581678,
+            "image": "catalog_export/Eternal_Rose/models/Mystic_Ink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampire",
+            "rarity_permille": 19,
+            "document_id": 5424862316996878825,
+            "image": "catalog_export/Eternal_Rose/models/Vampire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Flower",
+            "rarity_permille": 19,
+            "document_id": 5424730435731088935,
+            "image": "catalog_export/Eternal_Rose/models/Silver_Flower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Petal",
+            "rarity_permille": 19,
+            "document_id": 5424661368362002284,
+            "image": "catalog_export/Eternal_Rose/models/Pop_Petal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Sparkle",
+            "rarity_permille": 19,
+            "document_id": 5424632510476738484,
+            "image": "catalog_export/Eternal_Rose/models/Bronze_Sparkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainglow",
+            "rarity_permille": 19,
+            "document_id": 5424673334140888367,
+            "image": "catalog_export/Eternal_Rose/models/Rainglow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Artifact",
+            "rarity_permille": 19,
+            "document_id": 5426927135409332517,
+            "image": "catalog_export/Eternal_Rose/models/Ice_Artifact.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Shine",
+            "rarity_permille": 19,
+            "document_id": 5425146489213049396,
+            "image": "catalog_export/Eternal_Rose/models/Golden_Shine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Addams",
+            "rarity_permille": 19,
+            "document_id": 5427396961881841991,
+            "image": "catalog_export/Eternal_Rose/models/Addams.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketchy",
+            "rarity_permille": 19,
+            "document_id": 5427357727355593769,
+            "image": "catalog_export/Eternal_Rose/models/Sketchy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smooch",
+            "rarity_permille": 19,
+            "document_id": 5427324892330615917,
+            "image": "catalog_export/Eternal_Rose/models/Smooch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Halftone",
+            "rarity_permille": 19,
+            "document_id": 5424931861107336115,
+            "image": "catalog_export/Eternal_Rose/models/Halftone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "3D Glow",
+            "rarity_permille": 19,
+            "document_id": 5424742066502524006,
+            "image": "catalog_export/Eternal_Rose/models/3D_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paper Bloom",
+            "rarity_permille": 19,
+            "document_id": 5427065781248614543,
+            "image": "catalog_export/Eternal_Rose/models/Paper_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silent Bloom",
+            "rarity_permille": 22,
+            "document_id": 5424901946660118202,
+            "image": "catalog_export/Eternal_Rose/models/Silent_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonstone",
+            "rarity_permille": 22,
+            "document_id": 5427212269698183061,
+            "image": "catalog_export/Eternal_Rose/models/Moonstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightfall",
+            "rarity_permille": 22,
+            "document_id": 5427051835489804797,
+            "image": "catalog_export/Eternal_Rose/models/Nightfall.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom Glow",
+            "rarity_permille": 22,
+            "document_id": 5427178966521768323,
+            "image": "catalog_export/Eternal_Rose/models/Phantom_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Opal Dream",
+            "rarity_permille": 22,
+            "document_id": 5424586537146803965,
+            "image": "catalog_export/Eternal_Rose/models/Opal_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mirage",
+            "rarity_permille": 22,
+            "document_id": 5427372738266305948,
+            "image": "catalog_export/Eternal_Rose/models/Mirage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ember Spark",
+            "rarity_permille": 22,
+            "document_id": 5424758224169494310,
+            "image": "catalog_export/Eternal_Rose/models/Ember_Spark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora Veil",
+            "rarity_permille": 22,
+            "document_id": 5427182797632597942,
+            "image": "catalog_export/Eternal_Rose/models/Aurora_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Ivy",
+            "rarity_permille": 22,
+            "document_id": 5425050264765752204,
+            "image": "catalog_export/Eternal_Rose/models/Poison_Ivy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lunar Charm",
+            "rarity_permille": 22,
+            "document_id": 5427006742628163518,
+            "image": "catalog_export/Eternal_Rose/models/Lunar_Charm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Bloom",
+            "rarity_permille": 25,
+            "document_id": 5427015689045042607,
+            "image": "catalog_export/Eternal_Rose/models/Jade_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Frost",
+            "rarity_permille": 25,
+            "document_id": 5426856543326857004,
+            "image": "catalog_export/Eternal_Rose/models/Mystic_Frost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fallout",
+            "rarity_permille": 25,
+            "document_id": 5424736745038047449,
+            "image": "catalog_export/Eternal_Rose/models/Fallout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Bloom",
+            "rarity_permille": 25,
+            "document_id": 5424996229782201983,
+            "image": "catalog_export/Eternal_Rose/models/Purple_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celestial Bud",
+            "rarity_permille": 25,
+            "document_id": 5424936280628683704,
+            "image": "catalog_export/Eternal_Rose/models/Celestial_Bud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gilded Petal",
+            "rarity_permille": 25,
+            "document_id": 5427297288575804738,
+            "image": "catalog_export/Eternal_Rose/models/Gilded_Petal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar Flare",
+            "rarity_permille": 25,
+            "document_id": 5424700289355637276,
+            "image": "catalog_export/Eternal_Rose/models/Solar_Flare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Jewel",
+            "rarity_permille": 25,
+            "document_id": 5424768033874797653,
+            "image": "catalog_export/Eternal_Rose/models/Sunset_Jewel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gentle Magic",
+            "rarity_permille": 25,
+            "document_id": 5424618654912240560,
+            "image": "catalog_export/Eternal_Rose/models/Gentle_Magic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prism",
+            "rarity_permille": 25,
+            "document_id": 5425029528663646777,
+            "image": "catalog_export/Eternal_Rose/models/Prism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireflies",
+            "rarity_permille": 25,
+            "document_id": 5427140423485252982,
+            "image": "catalog_export/Eternal_Rose/models/Fireflies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midnight Glow",
+            "rarity_permille": 25,
+            "document_id": 5424668489417777192,
+            "image": "catalog_export/Eternal_Rose/models/Midnight_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight Mist",
+            "rarity_permille": 25,
+            "document_id": 5427093213204741689,
+            "image": "catalog_export/Eternal_Rose/models/Twilight_Mist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lilac Relic",
+            "rarity_permille": 25,
+            "document_id": 5426917471732914678,
+            "image": "catalog_export/Eternal_Rose/models/Lilac_Relic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobalt Magic",
+            "rarity_permille": 25,
+            "document_id": 5425051158118950265,
+            "image": "catalog_export/Eternal_Rose/models/Cobalt_Magic.tgs",
+            "downloaded": true
+        }
+    ]
+}

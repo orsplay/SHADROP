@@ -1,0 +1,357 @@
+{
+    "collection": "Low Rider",
+    "gift_id": 6014675319464657779,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Telegram Bus",
+            "rarity_permille": 5,
+            "document_id": 5434023572433565614,
+            "image": "catalog_export/Low_Rider/models/Telegram_Bus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gigahorse",
+            "rarity_permille": 5,
+            "document_id": 5393122843686893850,
+            "image": "catalog_export/Low_Rider/models/Gigahorse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "DeLorean",
+            "rarity_permille": 5,
+            "document_id": 5375296809558112354,
+            "image": "catalog_export/Low_Rider/models/DeLorean.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Ruby",
+            "rarity_permille": 10,
+            "document_id": 5434123439013135120,
+            "image": "catalog_export/Low_Rider/models/Blood_Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Rush",
+            "rarity_permille": 10,
+            "document_id": 5415682752114622552,
+            "image": "catalog_export/Low_Rider/models/Gold_Rush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava-Forged",
+            "rarity_permille": 10,
+            "document_id": 5418332626677168185,
+            "image": "catalog_export/Low_Rider/models/Lava-Forged.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Bike",
+            "rarity_permille": 10,
+            "document_id": 5413623074778020106,
+            "image": "catalog_export/Low_Rider/models/Golden_Bike.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "High Flyer",
+            "rarity_permille": 10,
+            "document_id": 5415848258679371684,
+            "image": "catalog_export/Low_Rider/models/High_Flyer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soul Plane",
+            "rarity_permille": 10,
+            "document_id": 5379933660545842931,
+            "image": "catalog_export/Low_Rider/models/Soul_Plane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Class",
+            "rarity_permille": 10,
+            "document_id": 5416125481638458511,
+            "image": "catalog_export/Low_Rider/models/First_Class.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Road Ape",
+            "rarity_permille": 15,
+            "document_id": 5431772889311378105,
+            "image": "catalog_export/Low_Rider/models/Road_Ape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toy Car",
+            "rarity_permille": 15,
+            "document_id": 5406720272059365362,
+            "image": "catalog_export/Low_Rider/models/Toy_Car.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bombay",
+            "rarity_permille": 15,
+            "document_id": 5418010972281403492,
+            "image": "catalog_export/Low_Rider/models/Bombay.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sticker Gang",
+            "rarity_permille": 15,
+            "document_id": 5411119366542490991,
+            "image": "catalog_export/Low_Rider/models/Sticker_Gang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doggyland Bus",
+            "rarity_permille": 15,
+            "document_id": 5408892662222715668,
+            "image": "catalog_export/Low_Rider/models/Doggyland_Bus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "LA Noir",
+            "rarity_permille": 15,
+            "document_id": 5415703075899869354,
+            "image": "catalog_export/Low_Rider/models/LA_Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silent Hill",
+            "rarity_permille": 15,
+            "document_id": 5418311405243756997,
+            "image": "catalog_export/Low_Rider/models/Silent_Hill.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dry Eyes",
+            "rarity_permille": 15,
+            "document_id": 5436237752628703131,
+            "image": "catalog_export/Low_Rider/models/Dry_Eyes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grid Runner",
+            "rarity_permille": 15,
+            "document_id": 5433795144597927970,
+            "image": "catalog_export/Low_Rider/models/Grid_Runner.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mothership",
+            "rarity_permille": 15,
+            "document_id": 5407034070959946546,
+            "image": "catalog_export/Low_Rider/models/Mothership.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "War Rig",
+            "rarity_permille": 15,
+            "document_id": 5418148067637494911,
+            "image": "catalog_export/Low_Rider/models/War_Rig.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tricycle",
+            "rarity_permille": 15,
+            "document_id": 5379633584065770269,
+            "image": "catalog_export/Low_Rider/models/Tricycle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Helicopter",
+            "rarity_permille": 15,
+            "document_id": 5375493278542099683,
+            "image": "catalog_export/Low_Rider/models/Helicopter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Roast",
+            "rarity_permille": 20,
+            "document_id": 5433869657985547740,
+            "image": "catalog_export/Low_Rider/models/Dark_Roast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green DeVille",
+            "rarity_permille": 20,
+            "document_id": 5415738578099534457,
+            "image": "catalog_export/Low_Rider/models/Green_DeVille.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Emperor",
+            "rarity_permille": 20,
+            "document_id": 5416043774180619047,
+            "image": "catalog_export/Low_Rider/models/Jade_Emperor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alpine Gold",
+            "rarity_permille": 20,
+            "document_id": 5415976987439169080,
+            "image": "catalog_export/Low_Rider/models/Alpine_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hippie",
+            "rarity_permille": 20,
+            "document_id": 5435922600813429451,
+            "image": "catalog_export/Low_Rider/models/Hippie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultramarine",
+            "rarity_permille": 25,
+            "document_id": 5431369660601761927,
+            "image": "catalog_export/Low_Rider/models/Ultramarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paparazzi",
+            "rarity_permille": 25,
+            "document_id": 5415858463521665104,
+            "image": "catalog_export/Low_Rider/models/Paparazzi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blizzard",
+            "rarity_permille": 25,
+            "document_id": 5415839789003864275,
+            "image": "catalog_export/Low_Rider/models/Blizzard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flamingo",
+            "rarity_permille": 25,
+            "document_id": 5415610832887248237,
+            "image": "catalog_export/Low_Rider/models/Flamingo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Money Rider",
+            "rarity_permille": 25,
+            "document_id": 5415861031912111629,
+            "image": "catalog_export/Low_Rider/models/Money_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grasshopper",
+            "rarity_permille": 25,
+            "document_id": 5431619335640613758,
+            "image": "catalog_export/Low_Rider/models/Grasshopper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Phantom",
+            "rarity_permille": 25,
+            "document_id": 5409266998687330896,
+            "image": "catalog_export/Low_Rider/models/Neon_Phantom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vape Wave",
+            "rarity_permille": 25,
+            "document_id": 5436077601888174072,
+            "image": "catalog_export/Low_Rider/models/Vape_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dribble",
+            "rarity_permille": 30,
+            "document_id": 5415780389606161919,
+            "image": "catalog_export/Low_Rider/models/Dribble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Angel",
+            "rarity_permille": 30,
+            "document_id": 5434145497965167384,
+            "image": "catalog_export/Low_Rider/models/Silver_Angel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blaze",
+            "rarity_permille": 30,
+            "document_id": 5382349678434087652,
+            "image": "catalog_export/Low_Rider/models/Blaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "DeVille 1968",
+            "rarity_permille": 30,
+            "document_id": 5413334560349911796,
+            "image": "catalog_export/Low_Rider/models/DeVille_1968.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bass Drop",
+            "rarity_permille": 30,
+            "document_id": 5416064463038087559,
+            "image": "catalog_export/Low_Rider/models/Bass_Drop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Let Me Ride",
+            "rarity_permille": 30,
+            "document_id": 5393258452984296201,
+            "image": "catalog_export/Low_Rider/models/Let_Me_Ride.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chevy 1964",
+            "rarity_permille": 30,
+            "document_id": 5398087306190023903,
+            "image": "catalog_export/Low_Rider/models/Chevy_1964.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Speedboat",
+            "rarity_permille": 30,
+            "document_id": 5404568265810801638,
+            "image": "catalog_export/Low_Rider/models/Speedboat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Drop It!",
+            "rarity_permille": 30,
+            "document_id": 5415917119890029395,
+            "image": "catalog_export/Low_Rider/models/Drop_It!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco Rider",
+            "rarity_permille": 30,
+            "document_id": 5434027425019233189,
+            "image": "catalog_export/Low_Rider/models/Disco_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Malibu",
+            "rarity_permille": 30,
+            "document_id": 5416138336475575547,
+            "image": "catalog_export/Low_Rider/models/Malibu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovemobile",
+            "rarity_permille": 30,
+            "document_id": 5434049677244793018,
+            "image": "catalog_export/Low_Rider/models/Lovemobile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Nitro",
+            "rarity_permille": 30,
+            "document_id": 5434052331534581022,
+            "image": "catalog_export/Low_Rider/models/Neon_Nitro.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brown Sugar",
+            "rarity_permille": 30,
+            "document_id": 5416031043897555417,
+            "image": "catalog_export/Low_Rider/models/Brown_Sugar.tgs",
+            "downloaded": true
+        }
+    ]
+}

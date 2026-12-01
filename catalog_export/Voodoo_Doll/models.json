@@ -1,0 +1,357 @@
+{
+    "collection": "Voodoo Doll",
+    "gift_id": 5836780359634649414,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Scribble Stab",
+            "rarity_permille": 4,
+            "document_id": 5231239332957809168,
+            "image": "catalog_export/Voodoo_Doll/models/Scribble_Stab.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco Doll",
+            "rarity_permille": 4,
+            "document_id": 5228978694101429243,
+            "image": "catalog_export/Voodoo_Doll/models/Disco_Doll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magma Ooze",
+            "rarity_permille": 5,
+            "document_id": 5231007293054672628,
+            "image": "catalog_export/Voodoo_Doll/models/Magma_Ooze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cruella",
+            "rarity_permille": 5,
+            "document_id": 5231430772535091961,
+            "image": "catalog_export/Voodoo_Doll/models/Cruella.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jellousy",
+            "rarity_permille": 5,
+            "document_id": 5228896514197186276,
+            "image": "catalog_export/Voodoo_Doll/models/Jellousy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Block",
+            "rarity_permille": 6,
+            "document_id": 5229003729465797151,
+            "image": "catalog_export/Voodoo_Doll/models/Ice_Block.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Broken Hope",
+            "rarity_permille": 6,
+            "document_id": 5229189731614485226,
+            "image": "catalog_export/Voodoo_Doll/models/Broken_Hope.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gingerbread",
+            "rarity_permille": 10,
+            "document_id": 5231122862034672078,
+            "image": "catalog_export/Voodoo_Doll/models/Gingerbread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Concept Art",
+            "rarity_permille": 10,
+            "document_id": 5231436240028461508,
+            "image": "catalog_export/Voodoo_Doll/models/Concept_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Layer One",
+            "rarity_permille": 10,
+            "document_id": 5230934072452213220,
+            "image": "catalog_export/Voodoo_Doll/models/Layer_One.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin",
+            "rarity_permille": 10,
+            "document_id": 5231172236978710642,
+            "image": "catalog_export/Voodoo_Doll/models/Pumpkin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Medium Rare",
+            "rarity_permille": 10,
+            "document_id": 5231163960576731232,
+            "image": "catalog_export/Voodoo_Doll/models/Medium_Rare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Salad Spell",
+            "rarity_permille": 10,
+            "document_id": 5231030103625981316,
+            "image": "catalog_export/Voodoo_Doll/models/Salad_Spell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shrek",
+            "rarity_permille": 10,
+            "document_id": 5231476148864572156,
+            "image": "catalog_export/Voodoo_Doll/models/Shrek.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubbles",
+            "rarity_permille": 10,
+            "document_id": 5228931861778034767,
+            "image": "catalog_export/Voodoo_Doll/models/Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Redemption",
+            "rarity_permille": 10,
+            "document_id": 5231422238435076990,
+            "image": "catalog_export/Voodoo_Doll/models/Redemption.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxicity",
+            "rarity_permille": 10,
+            "document_id": 5230984529728004163,
+            "image": "catalog_export/Voodoo_Doll/models/Toxicity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Birthday Cake",
+            "rarity_permille": 10,
+            "document_id": 5231323033280471637,
+            "image": "catalog_export/Voodoo_Doll/models/Birthday_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Revenge",
+            "rarity_permille": 15,
+            "document_id": 5231348008515295815,
+            "image": "catalog_export/Voodoo_Doll/models/Revenge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clear Water",
+            "rarity_permille": 15,
+            "document_id": 5228839524276137201,
+            "image": "catalog_export/Voodoo_Doll/models/Clear_Water.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Needle",
+            "rarity_permille": 15,
+            "document_id": 5231169775962452098,
+            "image": "catalog_export/Voodoo_Doll/models/Pink_Needle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Low Gravity",
+            "rarity_permille": 15,
+            "document_id": 5228804382853719327,
+            "image": "catalog_export/Voodoo_Doll/models/Low_Gravity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Terminator",
+            "rarity_permille": 20,
+            "document_id": 5228981202362329519,
+            "image": "catalog_export/Voodoo_Doll/models/Terminator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "En Passant",
+            "rarity_permille": 20,
+            "document_id": 5231071992442019668,
+            "image": "catalog_export/Voodoo_Doll/models/En_Passant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Night",
+            "rarity_permille": 20,
+            "document_id": 5231368624358318086,
+            "image": "catalog_export/Voodoo_Doll/models/Starry_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fingerprint",
+            "rarity_permille": 20,
+            "document_id": 5231207322566552478,
+            "image": "catalog_export/Voodoo_Doll/models/Fingerprint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emo Curse",
+            "rarity_permille": 20,
+            "document_id": 5228893048158580655,
+            "image": "catalog_export/Voodoo_Doll/models/Emo_Curse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumblebee",
+            "rarity_permille": 20,
+            "document_id": 5231233294233790940,
+            "image": "catalog_export/Voodoo_Doll/models/Bumblebee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chromed Out",
+            "rarity_permille": 20,
+            "document_id": 5228753350052311154,
+            "image": "catalog_export/Voodoo_Doll/models/Chromed_Out.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vendetta",
+            "rarity_permille": 20,
+            "document_id": 5231138706169029127,
+            "image": "catalog_export/Voodoo_Doll/models/Vendetta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight",
+            "rarity_permille": 25,
+            "document_id": 5231078379058388326,
+            "image": "catalog_export/Voodoo_Doll/models/Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bitten Lip",
+            "rarity_permille": 25,
+            "document_id": 5228980820110238049,
+            "image": "catalog_export/Voodoo_Doll/models/Bitten_Lip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mocha Man",
+            "rarity_permille": 25,
+            "document_id": 5231323999648116214,
+            "image": "catalog_export/Voodoo_Doll/models/Mocha_Man.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Abyss",
+            "rarity_permille": 25,
+            "document_id": 5231389154301995077,
+            "image": "catalog_export/Voodoo_Doll/models/Blue_Abyss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pain Train",
+            "rarity_permille": 25,
+            "document_id": 5228921433597438885,
+            "image": "catalog_export/Voodoo_Doll/models/Pain_Train.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Far Galaxy",
+            "rarity_permille": 25,
+            "document_id": 5231293509675280360,
+            "image": "catalog_export/Voodoo_Doll/models/Far_Galaxy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Checker",
+            "rarity_permille": 30,
+            "document_id": 5231013494987450873,
+            "image": "catalog_export/Voodoo_Doll/models/Red_Checker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tan Gent",
+            "rarity_permille": 35,
+            "document_id": 5231201541540570117,
+            "image": "catalog_export/Voodoo_Doll/models/Tan_Gent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold-Blooded",
+            "rarity_permille": 35,
+            "document_id": 5231050612094823259,
+            "image": "catalog_export/Voodoo_Doll/models/Cold-Blooded.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebel Spirit",
+            "rarity_permille": 35,
+            "document_id": 5231403048521196523,
+            "image": "catalog_export/Voodoo_Doll/models/Rebel_Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aqua Gem",
+            "rarity_permille": 35,
+            "document_id": 5228712002402152360,
+            "image": "catalog_export/Voodoo_Doll/models/Aqua_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Textile",
+            "rarity_permille": 35,
+            "document_id": 5230962397761529827,
+            "image": "catalog_export/Voodoo_Doll/models/Textile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Painful Love",
+            "rarity_permille": 35,
+            "document_id": 5231256289488690537,
+            "image": "catalog_export/Voodoo_Doll/models/Painful_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electrician",
+            "rarity_permille": 35,
+            "document_id": 5231306536311090771,
+            "image": "catalog_export/Voodoo_Doll/models/Electrician.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Gold",
+            "rarity_permille": 35,
+            "document_id": 5231382462742948543,
+            "image": "catalog_export/Voodoo_Doll/models/Royal_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Malachite",
+            "rarity_permille": 35,
+            "document_id": 5229127918445160912,
+            "image": "catalog_export/Voodoo_Doll/models/Malachite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vengeance",
+            "rarity_permille": 35,
+            "document_id": 5228958408970890694,
+            "image": "catalog_export/Voodoo_Doll/models/Vengeance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Side",
+            "rarity_permille": 35,
+            "document_id": 5231481221220949813,
+            "image": "catalog_export/Voodoo_Doll/models/Dark_Side.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pure Hatred",
+            "rarity_permille": 35,
+            "document_id": 5229015093949263575,
+            "image": "catalog_export/Voodoo_Doll/models/Pure_Hatred.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Horror Movie",
+            "rarity_permille": 35,
+            "document_id": 5231395171551174465,
+            "image": "catalog_export/Voodoo_Doll/models/Horror_Movie.tgs",
+            "downloaded": true
+        }
+    ]
+}

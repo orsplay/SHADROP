@@ -1,0 +1,497 @@
+{
+    "collection": "Snake Box",
+    "gift_id": 6023679164349940429,
+    "models_count": 70,
+    "models": [
+        {
+            "name": "Claw Crane",
+            "rarity_permille": 1,
+            "document_id": 5380075725179087326,
+            "image": "catalog_export/Snake_Box/models/Claw_Crane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jackbox",
+            "rarity_permille": 1,
+            "document_id": 5379861810037942382,
+            "image": "catalog_export/Snake_Box/models/Jackbox.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snake Wok",
+            "rarity_permille": 2,
+            "document_id": 5366536721246743643,
+            "image": "catalog_export/Snake_Box/models/Snake_Wok.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Balloons",
+            "rarity_permille": 2,
+            "document_id": 5366590648856112053,
+            "image": "catalog_export/Snake_Box/models/Balloons.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gummy Worms",
+            "rarity_permille": 2,
+            "document_id": 5366325408855777787,
+            "image": "catalog_export/Snake_Box/models/Gummy_Worms.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquarium",
+            "rarity_permille": 2,
+            "document_id": 5377447127884526251,
+            "image": "catalog_export/Snake_Box/models/Aquarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Naga",
+            "rarity_permille": 2,
+            "document_id": 5366224683282754081,
+            "image": "catalog_export/Snake_Box/models/Love_Naga.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Cube",
+            "rarity_permille": 2,
+            "document_id": 5379806469384335415,
+            "image": "catalog_export/Snake_Box/models/Ice_Cube.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Award",
+            "rarity_permille": 4,
+            "document_id": 5370880152953713914,
+            "image": "catalog_export/Snake_Box/models/Gold_Award.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Award",
+            "rarity_permille": 4,
+            "document_id": 5371000278894012769,
+            "image": "catalog_export/Snake_Box/models/Bronze_Award.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Award",
+            "rarity_permille": 4,
+            "document_id": 5370962302793182661,
+            "image": "catalog_export/Snake_Box/models/Silver_Award.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Furnace",
+            "rarity_permille": 4,
+            "document_id": 5366373997820799075,
+            "image": "catalog_export/Snake_Box/models/Furnace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prison Cell",
+            "rarity_permille": 4,
+            "document_id": 5366269673065180400,
+            "image": "catalog_export/Snake_Box/models/Prison_Cell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheese",
+            "rarity_permille": 4,
+            "document_id": 5370552326689944158,
+            "image": "catalog_export/Snake_Box/models/Cheese.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixel Cobra",
+            "rarity_permille": 6,
+            "document_id": 5370725061684653649,
+            "image": "catalog_export/Snake_Box/models/Pixel_Cobra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shopping",
+            "rarity_permille": 6,
+            "document_id": 5379804455044669582,
+            "image": "catalog_export/Snake_Box/models/Shopping.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Boa",
+            "rarity_permille": 6,
+            "document_id": 5373085781868965572,
+            "image": "catalog_export/Snake_Box/models/Pink_Boa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Box",
+            "rarity_permille": 6,
+            "document_id": 5366161886565921204,
+            "image": "catalog_export/Snake_Box/models/Berry_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bento",
+            "rarity_permille": 6,
+            "document_id": 5364191493009469308,
+            "image": "catalog_export/Snake_Box/models/Bento.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Bubble",
+            "rarity_permille": 6,
+            "document_id": 5371049649543079377,
+            "image": "catalog_export/Snake_Box/models/Candy_Bubble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Ivy",
+            "rarity_permille": 6,
+            "document_id": 5370941914583426721,
+            "image": "catalog_export/Snake_Box/models/Poison_Ivy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jelly Snake",
+            "rarity_permille": 6,
+            "document_id": 5370856324475154443,
+            "image": "catalog_export/Snake_Box/models/Jelly_Snake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burger",
+            "rarity_permille": 6,
+            "document_id": 5366520559284809382,
+            "image": "catalog_export/Snake_Box/models/Burger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Donut Box",
+            "rarity_permille": 6,
+            "document_id": 5366337052512120099,
+            "image": "catalog_export/Snake_Box/models/Donut_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Cobrus",
+            "rarity_permille": 6,
+            "document_id": 5380089864211423783,
+            "image": "catalog_export/Snake_Box/models/Santa_Cobrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Popcorn",
+            "rarity_permille": 6,
+            "document_id": 5363873781393679080,
+            "image": "catalog_export/Snake_Box/models/Popcorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Birthday",
+            "rarity_permille": 6,
+            "document_id": 5366551109387184161,
+            "image": "catalog_export/Snake_Box/models/Birthday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Best Hisses!",
+            "rarity_permille": 8,
+            "document_id": 5366526460569872774,
+            "image": "catalog_export/Snake_Box/models/Best_Hisses!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heart Box",
+            "rarity_permille": 8,
+            "document_id": 5366314770221789053,
+            "image": "catalog_export/Snake_Box/models/Heart_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fluorescent",
+            "rarity_permille": 8,
+            "document_id": 5366388257112222073,
+            "image": "catalog_export/Snake_Box/models/Fluorescent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Spots",
+            "rarity_permille": 8,
+            "document_id": 5366154731150402560,
+            "image": "catalog_export/Snake_Box/models/Green_Spots.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shine Bright",
+            "rarity_permille": 8,
+            "document_id": 5370893454467427473,
+            "image": "catalog_export/Snake_Box/models/Shine_Bright.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fragile",
+            "rarity_permille": 8,
+            "document_id": 5366471278830052114,
+            "image": "catalog_export/Snake_Box/models/Fragile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Fang",
+            "rarity_permille": 8,
+            "document_id": 5366444658622752650,
+            "image": "catalog_export/Snake_Box/models/Neon_Fang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dream Big",
+            "rarity_permille": 8,
+            "document_id": 5370687704059118681,
+            "image": "catalog_export/Snake_Box/models/Dream_Big.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Fang",
+            "rarity_permille": 10,
+            "document_id": 5314464945771932509,
+            "image": "catalog_export/Snake_Box/models/Golden_Fang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Player 456",
+            "rarity_permille": 10,
+            "document_id": 5370799149870508848,
+            "image": "catalog_export/Snake_Box/models/Player_456.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Bee",
+            "rarity_permille": 10,
+            "document_id": 5370626522249980508,
+            "image": "catalog_export/Snake_Box/models/Honey_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Double Joy",
+            "rarity_permille": 10,
+            "document_id": 5366578605767814952,
+            "image": "catalog_export/Snake_Box/models/Double_Joy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Nest",
+            "rarity_permille": 10,
+            "document_id": 5319168111054709309,
+            "image": "catalog_export/Snake_Box/models/Love_Nest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shamrock",
+            "rarity_permille": 10,
+            "document_id": 5317039589687321866,
+            "image": "catalog_export/Snake_Box/models/Shamrock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Surprise",
+            "rarity_permille": 15,
+            "document_id": 5379640662171872880,
+            "image": "catalog_export/Snake_Box/models/Choco_Surprise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shimmer",
+            "rarity_permille": 15,
+            "document_id": 5370711309199373109,
+            "image": "catalog_export/Snake_Box/models/Shimmer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketch",
+            "rarity_permille": 15,
+            "document_id": 5370988678187344452,
+            "image": "catalog_export/Snake_Box/models/Sketch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elegance",
+            "rarity_permille": 15,
+            "document_id": 5370779612064280241,
+            "image": "catalog_export/Snake_Box/models/Elegance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Interstellar",
+            "rarity_permille": 15,
+            "document_id": 5316806677905829785,
+            "image": "catalog_export/Snake_Box/models/Interstellar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper",
+            "rarity_permille": 15,
+            "document_id": 5370785672263132419,
+            "image": "catalog_export/Snake_Box/models/Copper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemonade",
+            "rarity_permille": 20,
+            "document_id": 5370568316853184021,
+            "image": "catalog_export/Snake_Box/models/Lemonade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Morning Fog",
+            "rarity_permille": 20,
+            "document_id": 5368679085293728634,
+            "image": "catalog_export/Snake_Box/models/Morning_Fog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Santa",
+            "rarity_permille": 30,
+            "document_id": 5379913474199545080,
+            "image": "catalog_export/Snake_Box/models/Secret_Santa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fuchsia",
+            "rarity_permille": 30,
+            "document_id": 5368450348220444359,
+            "image": "catalog_export/Snake_Box/models/Fuchsia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Bloom",
+            "rarity_permille": 30,
+            "document_id": 5379650845539331676,
+            "image": "catalog_export/Snake_Box/models/Pink_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Buttercup",
+            "rarity_permille": 30,
+            "document_id": 5368314880656962054,
+            "image": "catalog_export/Snake_Box/models/Buttercup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scarlet Gold",
+            "rarity_permille": 30,
+            "document_id": 5379928785757959372,
+            "image": "catalog_export/Snake_Box/models/Scarlet_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fresh Mint",
+            "rarity_permille": 30,
+            "document_id": 5370918936508394406,
+            "image": "catalog_export/Snake_Box/models/Fresh_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 30,
+            "document_id": 5368811207077688205,
+            "image": "catalog_export/Snake_Box/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Ribbon",
+            "rarity_permille": 30,
+            "document_id": 5370762840216990513,
+            "image": "catalog_export/Snake_Box/models/Red_Ribbon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holly Jolly",
+            "rarity_permille": 30,
+            "document_id": 5371040247859669738,
+            "image": "catalog_export/Snake_Box/models/Holly_Jolly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Box",
+            "rarity_permille": 30,
+            "document_id": 5370638844511150656,
+            "image": "catalog_export/Snake_Box/models/Black_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadow",
+            "rarity_permille": 30,
+            "document_id": 5368643389820531623,
+            "image": "catalog_export/Snake_Box/models/Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bluebell",
+            "rarity_permille": 30,
+            "document_id": 5370962564786186377,
+            "image": "catalog_export/Snake_Box/models/Bluebell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raspberry",
+            "rarity_permille": 30,
+            "document_id": 5368313746785596740,
+            "image": "catalog_export/Snake_Box/models/Raspberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobra Noir",
+            "rarity_permille": 30,
+            "document_id": 5330440660744966799,
+            "image": "catalog_export/Snake_Box/models/Cobra_Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Dot",
+            "rarity_permille": 30,
+            "document_id": 5371067301858665670,
+            "image": "catalog_export/Snake_Box/models/Polka_Dot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunshine",
+            "rarity_permille": 30,
+            "document_id": 5370719100270047568,
+            "image": "catalog_export/Snake_Box/models/Sunshine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Dash",
+            "rarity_permille": 30,
+            "document_id": 5368805885613206415,
+            "image": "catalog_export/Snake_Box/models/Red_Dash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fantasy",
+            "rarity_permille": 30,
+            "document_id": 5370927698241677430,
+            "image": "catalog_export/Snake_Box/models/Fantasy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 30,
+            "document_id": 5368482547590264355,
+            "image": "catalog_export/Snake_Box/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple",
+            "rarity_permille": 30,
+            "document_id": 5368852163885823970,
+            "image": "catalog_export/Snake_Box/models/Purple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seashore",
+            "rarity_permille": 30,
+            "document_id": 5368708102092777154,
+            "image": "catalog_export/Snake_Box/models/Seashore.tgs",
+            "downloaded": true
+        }
+    ]
+}

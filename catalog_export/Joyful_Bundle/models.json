@@ -1,0 +1,357 @@
+{
+    "collection": "Joyful Bundle",
+    "gift_id": 5870862540036113469,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Pure Gold",
+            "rarity_permille": 5,
+            "document_id": 5307743824464867488,
+            "image": "catalog_export/Joyful_Bundle/models/Pure_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spider-Dog",
+            "rarity_permille": 5,
+            "document_id": 5343777019530343495,
+            "image": "catalog_export/Joyful_Bundle/models/Spider-Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Bag",
+            "rarity_permille": 5,
+            "document_id": 5400329197514156563,
+            "image": "catalog_export/Joyful_Bundle/models/Pepe_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bull Run",
+            "rarity_permille": 5,
+            "document_id": 5346270114901685593,
+            "image": "catalog_export/Joyful_Bundle/models/Bull_Run.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Imp Simp",
+            "rarity_permille": 10,
+            "document_id": 5206305239623298687,
+            "image": "catalog_export/Joyful_Bundle/models/Imp_Simp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 10,
+            "document_id": 5341466709377186333,
+            "image": "catalog_export/Joyful_Bundle/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neko Love",
+            "rarity_permille": 10,
+            "document_id": 5336805497334950583,
+            "image": "catalog_export/Joyful_Bundle/models/Neko_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ninja Turtles",
+            "rarity_permille": 10,
+            "document_id": 5343961557095183741,
+            "image": "catalog_export/Joyful_Bundle/models/Ninja_Turtles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gem Stash",
+            "rarity_permille": 10,
+            "document_id": 5408964091823810435,
+            "image": "catalog_export/Joyful_Bundle/models/Gem_Stash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Professor",
+            "rarity_permille": 10,
+            "document_id": 5344048298254694432,
+            "image": "catalog_export/Joyful_Bundle/models/Professor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 10,
+            "document_id": 5307993830216200861,
+            "image": "catalog_export/Joyful_Bundle/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steve’s Pet",
+            "rarity_permille": 10,
+            "document_id": 5341348992913537697,
+            "image": "catalog_export/Joyful_Bundle/models/Steve’s_Pet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebel Kit",
+            "rarity_permille": 10,
+            "document_id": 5341515298342205463,
+            "image": "catalog_export/Joyful_Bundle/models/Rebel_Kit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frankenstein",
+            "rarity_permille": 15,
+            "document_id": 5429191669801053866,
+            "image": "catalog_export/Joyful_Bundle/models/Frankenstein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pacman",
+            "rarity_permille": 15,
+            "document_id": 5337012716622082719,
+            "image": "catalog_export/Joyful_Bundle/models/Pacman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sad Clown",
+            "rarity_permille": 15,
+            "document_id": 5341596726627170559,
+            "image": "catalog_export/Joyful_Bundle/models/Sad_Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ollie Squirrel",
+            "rarity_permille": 15,
+            "document_id": 5310186080308332539,
+            "image": "catalog_export/Joyful_Bundle/models/Ollie_Squirrel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mia Bunny",
+            "rarity_permille": 15,
+            "document_id": 5334531569849759028,
+            "image": "catalog_export/Joyful_Bundle/models/Mia_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sailor Moon",
+            "rarity_permille": 15,
+            "document_id": 5341512738541697855,
+            "image": "catalog_export/Joyful_Bundle/models/Sailor_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Furry Dogarin",
+            "rarity_permille": 15,
+            "document_id": 5336814774464312695,
+            "image": "catalog_export/Joyful_Bundle/models/Furry_Dogarin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Antarctica",
+            "rarity_permille": 20,
+            "document_id": 5334997230203989162,
+            "image": "catalog_export/Joyful_Bundle/models/Antarctica.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "One Piece",
+            "rarity_permille": 20,
+            "document_id": 5341288420989762663,
+            "image": "catalog_export/Joyful_Bundle/models/One_Piece.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ed Opossum",
+            "rarity_permille": 20,
+            "document_id": 5343955505486262507,
+            "image": "catalog_export/Joyful_Bundle/models/Ed_Opossum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cinema Night",
+            "rarity_permille": 20,
+            "document_id": 5388955372495071331,
+            "image": "catalog_export/Joyful_Bundle/models/Cinema_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiger Cub",
+            "rarity_permille": 20,
+            "document_id": 5343568052191523145,
+            "image": "catalog_export/Joyful_Bundle/models/Tiger_Cub.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Axolotl Sven",
+            "rarity_permille": 25,
+            "document_id": 5337118544616255411,
+            "image": "catalog_export/Joyful_Bundle/models/Axolotl_Sven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shepherd Dog",
+            "rarity_permille": 25,
+            "document_id": 5258089119145294722,
+            "image": "catalog_export/Joyful_Bundle/models/Shepherd_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pool Party",
+            "rarity_permille": 25,
+            "document_id": 5224315291625878756,
+            "image": "catalog_export/Joyful_Bundle/models/Pool_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Streamer",
+            "rarity_permille": 25,
+            "document_id": 5341622212963103383,
+            "image": "catalog_export/Joyful_Bundle/models/Streamer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quack Pack",
+            "rarity_permille": 25,
+            "document_id": 5327861919430769357,
+            "image": "catalog_export/Joyful_Bundle/models/Quack_Pack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Basket",
+            "rarity_permille": 25,
+            "document_id": 5278750261186163602,
+            "image": "catalog_export/Joyful_Bundle/models/Candy_Basket.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harry",
+            "rarity_permille": 25,
+            "document_id": 5336883691509542607,
+            "image": "catalog_export/Joyful_Bundle/models/Harry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teddy Bears",
+            "rarity_permille": 25,
+            "document_id": 5447232216071431993,
+            "image": "catalog_export/Joyful_Bundle/models/Teddy_Bears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ginger",
+            "rarity_permille": 25,
+            "document_id": 5226869994008112237,
+            "image": "catalog_export/Joyful_Bundle/models/Ginger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 25,
+            "document_id": 5309817430380412321,
+            "image": "catalog_export/Joyful_Bundle/models/Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Big Bang",
+            "rarity_permille": 25,
+            "document_id": 5226809555228322929,
+            "image": "catalog_export/Joyful_Bundle/models/The_Big_Bang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Letter",
+            "rarity_permille": 25,
+            "document_id": 5267313824133835324,
+            "image": "catalog_export/Joyful_Bundle/models/Love_Letter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dalmatian",
+            "rarity_permille": 25,
+            "document_id": 5343602287375838376,
+            "image": "catalog_export/Joyful_Bundle/models/Dalmatian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 30,
+            "document_id": 5312441870146629158,
+            "image": "catalog_export/Joyful_Bundle/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patchwork",
+            "rarity_permille": 30,
+            "document_id": 5312464242631276315,
+            "image": "catalog_export/Joyful_Bundle/models/Patchwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ladypug",
+            "rarity_permille": 30,
+            "document_id": 5343828391634173121,
+            "image": "catalog_export/Joyful_Bundle/models/Ladypug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plush Panda",
+            "rarity_permille": 30,
+            "document_id": 5334904763853072657,
+            "image": "catalog_export/Joyful_Bundle/models/Plush_Panda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Biscuit",
+            "rarity_permille": 30,
+            "document_id": 5343949466762242052,
+            "image": "catalog_export/Joyful_Bundle/models/Biscuit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Bear",
+            "rarity_permille": 30,
+            "document_id": 5206440672827045148,
+            "image": "catalog_export/Joyful_Bundle/models/Honey_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 30,
+            "document_id": 5343550752063266261,
+            "image": "catalog_export/Joyful_Bundle/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Safari",
+            "rarity_permille": 30,
+            "document_id": 5341271893955606285,
+            "image": "catalog_export/Joyful_Bundle/models/Safari.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovesick",
+            "rarity_permille": 30,
+            "document_id": 5346181041574932137,
+            "image": "catalog_export/Joyful_Bundle/models/Lovesick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prize Cake",
+            "rarity_permille": 30,
+            "document_id": 5266967791503698280,
+            "image": "catalog_export/Joyful_Bundle/models/Prize_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Charming",
+            "rarity_permille": 30,
+            "document_id": 5337252307077721780,
+            "image": "catalog_export/Joyful_Bundle/models/Charming.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Pink",
+            "rarity_permille": 30,
+            "document_id": 5343998008482622106,
+            "image": "catalog_export/Joyful_Bundle/models/Rose_Pink.tgs",
+            "downloaded": true
+        }
+    ]
+}

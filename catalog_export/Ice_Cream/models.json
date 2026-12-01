@@ -1,0 +1,357 @@
+{
+    "collection": "Ice Cream",
+    "gift_id": 5900177027566142759,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Cryo Pepe",
+            "rarity_permille": 1,
+            "document_id": 5332330747002910847,
+            "image": "catalog_export/Ice_Cream/models/Cryo_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poopsicle",
+            "rarity_permille": 2,
+            "document_id": 5366433792355498819,
+            "image": "catalog_export/Ice_Cream/models/Poopsicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Resistance",
+            "rarity_permille": 2,
+            "document_id": 5332295854688601204,
+            "image": "catalog_export/Ice_Cream/models/Resistance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Drake",
+            "rarity_permille": 5,
+            "document_id": 5366226641787846519,
+            "image": "catalog_export/Ice_Cream/models/Golden_Drake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kraken",
+            "rarity_permille": 5,
+            "document_id": 5366592753390093400,
+            "image": "catalog_export/Ice_Cream/models/Kraken.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Ingot",
+            "rarity_permille": 10,
+            "document_id": 5350403234945070109,
+            "image": "catalog_export/Ice_Cream/models/Gold_Ingot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Utya Pop",
+            "rarity_permille": 10,
+            "document_id": 5332492997982454128,
+            "image": "catalog_export/Ice_Cream/models/Utya_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shivery",
+            "rarity_permille": 10,
+            "document_id": 5316590336108166776,
+            "image": "catalog_export/Ice_Cream/models/Shivery.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pharaoh",
+            "rarity_permille": 10,
+            "document_id": 5366569624991205079,
+            "image": "catalog_export/Ice_Cream/models/Pharaoh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stardust",
+            "rarity_permille": 10,
+            "document_id": 5370724799691654757,
+            "image": "catalog_export/Ice_Cream/models/Stardust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emperor",
+            "rarity_permille": 10,
+            "document_id": 5359805635615554493,
+            "image": "catalog_export/Ice_Cream/models/Emperor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal",
+            "rarity_permille": 10,
+            "document_id": 5350647348001272191,
+            "image": "catalog_export/Ice_Cream/models/Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Biters",
+            "rarity_permille": 15,
+            "document_id": 5314473716095162865,
+            "image": "catalog_export/Ice_Cream/models/Ghost_Biters.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Divine Justice",
+            "rarity_permille": 15,
+            "document_id": 5332579399839546413,
+            "image": "catalog_export/Ice_Cream/models/Divine_Justice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brain Freeze",
+            "rarity_permille": 15,
+            "document_id": 5316661868788482016,
+            "image": "catalog_export/Ice_Cream/models/Brain_Freeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ton Cone",
+            "rarity_permille": 15,
+            "document_id": 5332571428380246841,
+            "image": "catalog_export/Ice_Cream/models/Ton_Cone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Craft",
+            "rarity_permille": 15,
+            "document_id": 5332705070582627661,
+            "image": "catalog_export/Ice_Cream/models/Ice_Craft.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "BiteCoin",
+            "rarity_permille": 15,
+            "document_id": 5314684938291806236,
+            "image": "catalog_export/Ice_Cream/models/BiteCoin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "TNT Stick",
+            "rarity_permille": 15,
+            "document_id": 5458557701233607033,
+            "image": "catalog_export/Ice_Cream/models/TNT_Stick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fried Chicken",
+            "rarity_permille": 15,
+            "document_id": 5240271344238622711,
+            "image": "catalog_export/Ice_Cream/models/Fried_Chicken.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Granite",
+            "rarity_permille": 15,
+            "document_id": 5348545695949289935,
+            "image": "catalog_export/Ice_Cream/models/Granite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubbles",
+            "rarity_permille": 20,
+            "document_id": 5314362158614611167,
+            "image": "catalog_export/Ice_Cream/models/Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Extra Spicy",
+            "rarity_permille": 20,
+            "document_id": 5350717154104742970,
+            "image": "catalog_export/Ice_Cream/models/Extra_Spicy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Fusion",
+            "rarity_permille": 20,
+            "document_id": 5348419041658700082,
+            "image": "catalog_export/Ice_Cream/models/Cold_Fusion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pawpsicle",
+            "rarity_permille": 20,
+            "document_id": 5197699748659756081,
+            "image": "catalog_export/Ice_Cream/models/Pawpsicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlit",
+            "rarity_permille": 20,
+            "document_id": 5242281401818055657,
+            "image": "catalog_export/Ice_Cream/models/Starlit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pigeon",
+            "rarity_permille": 20,
+            "document_id": 5370557295967112258,
+            "image": "catalog_export/Ice_Cream/models/Pigeon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Funky Disco",
+            "rarity_permille": 25,
+            "document_id": 5359285588090451565,
+            "image": "catalog_export/Ice_Cream/models/Funky_Disco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beehive",
+            "rarity_permille": 25,
+            "document_id": 5368756278740943156,
+            "image": "catalog_export/Ice_Cream/models/Beehive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plastic Pop",
+            "rarity_permille": 25,
+            "document_id": 5195288493890238786,
+            "image": "catalog_export/Ice_Cream/models/Plastic_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Whisker",
+            "rarity_permille": 25,
+            "document_id": 5242192977031364148,
+            "image": "catalog_export/Ice_Cream/models/Whisker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apple Dip",
+            "rarity_permille": 25,
+            "document_id": 5332814042492864743,
+            "image": "catalog_export/Ice_Cream/models/Apple_Dip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid Aim",
+            "rarity_permille": 25,
+            "document_id": 5240347352274861155,
+            "image": "catalog_export/Ice_Cream/models/Cupid_Aim.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Steel",
+            "rarity_permille": 30,
+            "document_id": 5368578003238419778,
+            "image": "catalog_export/Ice_Cream/models/Cold_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Precious",
+            "rarity_permille": 30,
+            "document_id": 5370809913058556832,
+            "image": "catalog_export/Ice_Cream/models/Precious.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 30,
+            "document_id": 5195261890862806945,
+            "image": "catalog_export/Ice_Cream/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vice Dream",
+            "rarity_permille": 30,
+            "document_id": 5366129940599178946,
+            "image": "catalog_export/Ice_Cream/models/Vice_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cucumber",
+            "rarity_permille": 30,
+            "document_id": 5370814066291934137,
+            "image": "catalog_export/Ice_Cream/models/Cucumber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana",
+            "rarity_permille": 30,
+            "document_id": 5194943397562970620,
+            "image": "catalog_export/Ice_Cream/models/Banana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus",
+            "rarity_permille": 30,
+            "document_id": 5195419395903485210,
+            "image": "catalog_export/Ice_Cream/models/Citrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bite-Size",
+            "rarity_permille": 30,
+            "document_id": 5240322067802390007,
+            "image": "catalog_export/Ice_Cream/models/Bite-Size.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyclone",
+            "rarity_permille": 30,
+            "document_id": 5239958610489932393,
+            "image": "catalog_export/Ice_Cream/models/Cyclone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Split",
+            "rarity_permille": 30,
+            "document_id": 5240047585032437751,
+            "image": "catalog_export/Ice_Cream/models/Berry_Split.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 30,
+            "document_id": 5195198587339829957,
+            "image": "catalog_export/Ice_Cream/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kiwi Sorbet",
+            "rarity_permille": 30,
+            "document_id": 5195050617126550326,
+            "image": "catalog_export/Ice_Cream/models/Kiwi_Sorbet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fresh Berry",
+            "rarity_permille": 30,
+            "document_id": 5368312754648155974,
+            "image": "catalog_export/Ice_Cream/models/Fresh_Berry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trio Scoop",
+            "rarity_permille": 30,
+            "document_id": 5359771786978295848,
+            "image": "catalog_export/Ice_Cream/models/Trio_Scoop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starship",
+            "rarity_permille": 30,
+            "document_id": 5458770890525278704,
+            "image": "catalog_export/Ice_Cream/models/Starship.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Almond",
+            "rarity_permille": 30,
+            "document_id": 5242420713377266630,
+            "image": "catalog_export/Ice_Cream/models/Choco_Almond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crude Oil",
+            "rarity_permille": 30,
+            "document_id": 5359497244078800574,
+            "image": "catalog_export/Ice_Cream/models/Crude_Oil.tgs",
+            "downloaded": true
+        }
+    ]
+}

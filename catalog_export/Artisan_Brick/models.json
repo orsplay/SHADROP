@@ -1,0 +1,427 @@
+{
+    "collection": "Artisan Brick",
+    "gift_id": 6005797617768858105,
+    "models_count": 60,
+    "models": [
+        {
+            "name": "Gold Bar",
+            "rarity_permille": 5,
+            "document_id": 5348432888633261020,
+            "image": "catalog_export/Artisan_Brick/models/Gold_Bar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "USBrick",
+            "rarity_permille": 5,
+            "document_id": 5206631919130802756,
+            "image": "catalog_export/Artisan_Brick/models/USBrick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Block",
+            "rarity_permille": 5,
+            "document_id": 5445240734225559852,
+            "image": "catalog_export/Artisan_Brick/models/Gold_Block.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Treasure",
+            "rarity_permille": 10,
+            "document_id": 5249258636319949349,
+            "image": "catalog_export/Artisan_Brick/models/Treasure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duck Bath",
+            "rarity_permille": 10,
+            "document_id": 5255839466815256209,
+            "image": "catalog_export/Artisan_Brick/models/Duck_Bath.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Ruby",
+            "rarity_permille": 10,
+            "document_id": 5248984467082608310,
+            "image": "catalog_export/Artisan_Brick/models/Cherry_Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fifth Element",
+            "rarity_permille": 10,
+            "document_id": 5249297411284696267,
+            "image": "catalog_export/Artisan_Brick/models/Fifth_Element.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oriental",
+            "rarity_permille": 10,
+            "document_id": 5249415814943110782,
+            "image": "catalog_export/Artisan_Brick/models/Oriental.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gemstones",
+            "rarity_permille": 10,
+            "document_id": 5249325367226824656,
+            "image": "catalog_export/Artisan_Brick/models/Gemstones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearl",
+            "rarity_permille": 10,
+            "document_id": 5251562658640984711,
+            "image": "catalog_export/Artisan_Brick/models/Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 10,
+            "document_id": 5249193395766721608,
+            "image": "catalog_export/Artisan_Brick/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cash Roll",
+            "rarity_permille": 10,
+            "document_id": 5337113725662950046,
+            "image": "catalog_export/Artisan_Brick/models/Cash_Roll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "El Dorado",
+            "rarity_permille": 10,
+            "document_id": 5248967132594601031,
+            "image": "catalog_export/Artisan_Brick/models/El_Dorado.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jewelry Box",
+            "rarity_permille": 10,
+            "document_id": 5251264325917638859,
+            "image": "catalog_export/Artisan_Brick/models/Jewelry_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 15,
+            "document_id": 5204184363297697851,
+            "image": "catalog_export/Artisan_Brick/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Trap",
+            "rarity_permille": 15,
+            "document_id": 5203984728922812638,
+            "image": "catalog_export/Artisan_Brick/models/Ghost_Trap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Mammoth",
+            "rarity_permille": 15,
+            "document_id": 5226855043226958073,
+            "image": "catalog_export/Artisan_Brick/models/Ice_Mammoth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Switch",
+            "rarity_permille": 15,
+            "document_id": 5220016742327154641,
+            "image": "catalog_export/Artisan_Brick/models/Switch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 15,
+            "document_id": 5249308526660058032,
+            "image": "catalog_export/Artisan_Brick/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheesecake",
+            "rarity_permille": 15,
+            "document_id": 5255704952734512373,
+            "image": "catalog_export/Artisan_Brick/models/Cheesecake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nuclear Waste",
+            "rarity_permille": 15,
+            "document_id": 5249390762398873824,
+            "image": "catalog_export/Artisan_Brick/models/Nuclear_Waste.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fight Club",
+            "rarity_permille": 15,
+            "document_id": 5249489636840996693,
+            "image": "catalog_export/Artisan_Brick/models/Fight_Club.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fashion Bag",
+            "rarity_permille": 15,
+            "document_id": 5249074506777000010,
+            "image": "catalog_export/Artisan_Brick/models/Fashion_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scorpion",
+            "rarity_permille": 15,
+            "document_id": 5197259243928975331,
+            "image": "catalog_export/Artisan_Brick/models/Scorpion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bomb Planted",
+            "rarity_permille": 15,
+            "document_id": 5201843670545887054,
+            "image": "catalog_export/Artisan_Brick/models/Bomb_Planted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Caviar",
+            "rarity_permille": 15,
+            "document_id": 5337297494428641176,
+            "image": "catalog_export/Artisan_Brick/models/Red_Caviar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Safe Box",
+            "rarity_permille": 15,
+            "document_id": 5453898731164298508,
+            "image": "catalog_export/Artisan_Brick/models/Safe_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grass Block",
+            "rarity_permille": 15,
+            "document_id": 5454065869816623822,
+            "image": "catalog_export/Artisan_Brick/models/Grass_Block.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brick 3310",
+            "rarity_permille": 15,
+            "document_id": 5348068701176363752,
+            "image": "catalog_export/Artisan_Brick/models/Brick_3310.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "TON Ledger",
+            "rarity_permille": 15,
+            "document_id": 5348419222047322823,
+            "image": "catalog_export/Artisan_Brick/models/TON_Ledger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pyramid",
+            "rarity_permille": 15,
+            "document_id": 5454058302084248000,
+            "image": "catalog_export/Artisan_Brick/models/Pyramid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luggage",
+            "rarity_permille": 15,
+            "document_id": 5444888396583433036,
+            "image": "catalog_export/Artisan_Brick/models/Luggage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grand Piano",
+            "rarity_permille": 15,
+            "document_id": 5336904088309233025,
+            "image": "catalog_export/Artisan_Brick/models/Grand_Piano.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Infinity Box",
+            "rarity_permille": 15,
+            "document_id": 5197161907085149775,
+            "image": "catalog_export/Artisan_Brick/models/Infinity_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Escher’s Cube",
+            "rarity_permille": 15,
+            "document_id": 5454374660785337638,
+            "image": "catalog_export/Artisan_Brick/models/Escher’s_Cube.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chessboard",
+            "rarity_permille": 20,
+            "document_id": 5197412939333662508,
+            "image": "catalog_export/Artisan_Brick/models/Chessboard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mimic Chest",
+            "rarity_permille": 20,
+            "document_id": 5253890707009077131,
+            "image": "catalog_export/Artisan_Brick/models/Mimic_Chest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Retro Player",
+            "rarity_permille": 20,
+            "document_id": 5334783770329379069,
+            "image": "catalog_export/Artisan_Brick/models/Retro_Player.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sardines",
+            "rarity_permille": 20,
+            "document_id": 5348459418646246448,
+            "image": "catalog_export/Artisan_Brick/models/Sardines.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Ooze",
+            "rarity_permille": 20,
+            "document_id": 5334562553743832228,
+            "image": "catalog_export/Artisan_Brick/models/Toxic_Ooze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Game Console",
+            "rarity_permille": 20,
+            "document_id": 5348145606860764801,
+            "image": "catalog_export/Artisan_Brick/models/Game_Console.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 20,
+            "document_id": 5249181842304693175,
+            "image": "catalog_export/Artisan_Brick/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Keyboard",
+            "rarity_permille": 20,
+            "document_id": 5249275932153249459,
+            "image": "catalog_export/Artisan_Brick/models/Keyboard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Art Nouveau",
+            "rarity_permille": 20,
+            "document_id": 5251743197591270805,
+            "image": "catalog_export/Artisan_Brick/models/Art_Nouveau.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "VHS Tape",
+            "rarity_permille": 20,
+            "document_id": 5348403901898979464,
+            "image": "catalog_export/Artisan_Brick/models/VHS_Tape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pro Gamer",
+            "rarity_permille": 20,
+            "document_id": 5195366267158033241,
+            "image": "catalog_export/Artisan_Brick/models/Pro_Gamer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poker Chips",
+            "rarity_permille": 20,
+            "document_id": 5204074339120479919,
+            "image": "catalog_export/Artisan_Brick/models/Poker_Chips.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oranges",
+            "rarity_permille": 20,
+            "document_id": 5195413670712078968,
+            "image": "catalog_export/Artisan_Brick/models/Oranges.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Foosball",
+            "rarity_permille": 20,
+            "document_id": 5217589527459175235,
+            "image": "catalog_export/Artisan_Brick/models/Foosball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Molten Core",
+            "rarity_permille": 20,
+            "document_id": 5219843345907481397,
+            "image": "catalog_export/Artisan_Brick/models/Molten_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Buzzy Bee",
+            "rarity_permille": 20,
+            "document_id": 5244480923289813571,
+            "image": "catalog_export/Artisan_Brick/models/Buzzy_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chocolate",
+            "rarity_permille": 25,
+            "document_id": 5195401369925743842,
+            "image": "catalog_export/Artisan_Brick/models/Chocolate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Delicate Wash",
+            "rarity_permille": 25,
+            "document_id": 5197550996762427033,
+            "image": "catalog_export/Artisan_Brick/models/Delicate_Wash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harlequin",
+            "rarity_permille": 25,
+            "document_id": 5249226123417517322,
+            "image": "catalog_export/Artisan_Brick/models/Harlequin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firestarter",
+            "rarity_permille": 25,
+            "document_id": 5197156186188709704,
+            "image": "catalog_export/Artisan_Brick/models/Firestarter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Floppa Plush",
+            "rarity_permille": 25,
+            "document_id": 5348313832139814510,
+            "image": "catalog_export/Artisan_Brick/models/Floppa_Plush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Big Cubus",
+            "rarity_permille": 25,
+            "document_id": 5219685407075104553,
+            "image": "catalog_export/Artisan_Brick/models/Big_Cubus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sandstone",
+            "rarity_permille": 30,
+            "document_id": 5332398976853376314,
+            "image": "catalog_export/Artisan_Brick/models/Sandstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Domino",
+            "rarity_permille": 30,
+            "document_id": 5454226037737028006,
+            "image": "catalog_export/Artisan_Brick/models/Domino.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Concrete",
+            "rarity_permille": 30,
+            "document_id": 5332609602049568703,
+            "image": "catalog_export/Artisan_Brick/models/Concrete.tgs",
+            "downloaded": true
+        }
+    ]
+}

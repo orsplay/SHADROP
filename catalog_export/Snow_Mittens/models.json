@@ -1,0 +1,707 @@
+{
+    "collection": "Snow Mittens",
+    "gift_id": 5980789805615678057,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Water Bender",
+            "rarity_permille": 4,
+            "document_id": 5228685708612362112,
+            "image": "catalog_export/Snow_Mittens/models/Water_Bender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Nation",
+            "rarity_permille": 4,
+            "document_id": 5226545410444651973,
+            "image": "catalog_export/Snow_Mittens/models/Fire_Nation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fortune",
+            "rarity_permille": 4,
+            "document_id": 5226956997160628901,
+            "image": "catalog_export/Snow_Mittens/models/Fortune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astronaut",
+            "rarity_permille": 4,
+            "document_id": 5228933244757499492,
+            "image": "catalog_export/Snow_Mittens/models/Astronaut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "In Bloom",
+            "rarity_permille": 4,
+            "document_id": 5228737849515337844,
+            "image": "catalog_export/Snow_Mittens/models/In_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond Hands",
+            "rarity_permille": 4,
+            "document_id": 5226714692285655982,
+            "image": "catalog_export/Snow_Mittens/models/Diamond_Hands.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jelly Bears",
+            "rarity_permille": 4,
+            "document_id": 5228882920625692911,
+            "image": "catalog_export/Snow_Mittens/models/Jelly_Bears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wet Clap",
+            "rarity_permille": 4,
+            "document_id": 5228934769470890240,
+            "image": "catalog_export/Snow_Mittens/models/Wet_Clap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smitten",
+            "rarity_permille": 4,
+            "document_id": 5226660794741060734,
+            "image": "catalog_export/Snow_Mittens/models/Smitten.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polaris",
+            "rarity_permille": 4,
+            "document_id": 5229013564940905538,
+            "image": "catalog_export/Snow_Mittens/models/Polaris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Static Shock",
+            "rarity_permille": 4,
+            "document_id": 5228862571070646057,
+            "image": "catalog_export/Snow_Mittens/models/Static_Shock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starburst",
+            "rarity_permille": 5,
+            "document_id": 5229221046221039184,
+            "image": "catalog_export/Snow_Mittens/models/Starburst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 5,
+            "document_id": 5226824248311444532,
+            "image": "catalog_export/Snow_Mittens/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Rhombus",
+            "rarity_permille": 8,
+            "document_id": 5228980257469522713,
+            "image": "catalog_export/Snow_Mittens/models/Ruby_Rhombus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holly Hands",
+            "rarity_permille": 8,
+            "document_id": 5226650619963534656,
+            "image": "catalog_export/Snow_Mittens/models/Holly_Hands.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cute Bunnies",
+            "rarity_permille": 8,
+            "document_id": 5228717349636431588,
+            "image": "catalog_export/Snow_Mittens/models/Cute_Bunnies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Sparkle",
+            "rarity_permille": 8,
+            "document_id": 5228905546513407064,
+            "image": "catalog_export/Snow_Mittens/models/Pink_Sparkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kitten-Mittens",
+            "rarity_permille": 8,
+            "document_id": 5229173217465229163,
+            "image": "catalog_export/Snow_Mittens/models/Kitten-Mittens.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Woodman",
+            "rarity_permille": 8,
+            "document_id": 5228749926963373707,
+            "image": "catalog_export/Snow_Mittens/models/Woodman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arborist",
+            "rarity_permille": 8,
+            "document_id": 5229180196787087040,
+            "image": "catalog_export/Snow_Mittens/models/Arborist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twinkle",
+            "rarity_permille": 8,
+            "document_id": 5226688505870055907,
+            "image": "catalog_export/Snow_Mittens/models/Twinkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheetah",
+            "rarity_permille": 8,
+            "document_id": 5228871392933469314,
+            "image": "catalog_export/Snow_Mittens/models/Cheetah.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milkmaid",
+            "rarity_permille": 8,
+            "document_id": 5226934409927619433,
+            "image": "catalog_export/Snow_Mittens/models/Milkmaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hive Five",
+            "rarity_permille": 8,
+            "document_id": 5228749991387880492,
+            "image": "catalog_export/Snow_Mittens/models/Hive_Five.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Pine",
+            "rarity_permille": 8,
+            "document_id": 5228917357673471185,
+            "image": "catalog_export/Snow_Mittens/models/Golden_Pine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tartan Flake",
+            "rarity_permille": 8,
+            "document_id": 5228890492653035196,
+            "image": "catalog_export/Snow_Mittens/models/Tartan_Flake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Skater",
+            "rarity_permille": 8,
+            "document_id": 5226717861971522335,
+            "image": "catalog_export/Snow_Mittens/models/Red_Skater.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stripe Knot",
+            "rarity_permille": 8,
+            "document_id": 5228928593307921526,
+            "image": "catalog_export/Snow_Mittens/models/Stripe_Knot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "November",
+            "rarity_permille": 8,
+            "document_id": 5229111314101592598,
+            "image": "catalog_export/Snow_Mittens/models/November.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Cane",
+            "rarity_permille": 8,
+            "document_id": 5229134369486036450,
+            "image": "catalog_export/Snow_Mittens/models/Candy_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blizzard",
+            "rarity_permille": 8,
+            "document_id": 5229081283690261166,
+            "image": "catalog_export/Snow_Mittens/models/Blizzard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rudolph",
+            "rarity_permille": 8,
+            "document_id": 5229207641628106398,
+            "image": "catalog_export/Snow_Mittens/models/Rudolph.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dinosaurs",
+            "rarity_permille": 8,
+            "document_id": 5226542000240619683,
+            "image": "catalog_export/Snow_Mittens/models/Dinosaurs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pingu",
+            "rarity_permille": 8,
+            "document_id": 5226471579956832084,
+            "image": "catalog_export/Snow_Mittens/models/Pingu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moulin Rouge",
+            "rarity_permille": 8,
+            "document_id": 5228845429856166083,
+            "image": "catalog_export/Snow_Mittens/models/Moulin_Rouge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Claus",
+            "rarity_permille": 8,
+            "document_id": 5228693529747811282,
+            "image": "catalog_export/Snow_Mittens/models/Santa_Claus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grandma",
+            "rarity_permille": 8,
+            "document_id": 5228724706915408798,
+            "image": "catalog_export/Snow_Mittens/models/Grandma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "LED Lights",
+            "rarity_permille": 8,
+            "document_id": 5228690214033056822,
+            "image": "catalog_export/Snow_Mittens/models/LED_Lights.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fursona",
+            "rarity_permille": 8,
+            "document_id": 5228720811380072532,
+            "image": "catalog_export/Snow_Mittens/models/Fursona.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frost Fingers",
+            "rarity_permille": 8,
+            "document_id": 5229156432733039413,
+            "image": "catalog_export/Snow_Mittens/models/Frost_Fingers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ladybug",
+            "rarity_permille": 8,
+            "document_id": 5226798268054268759,
+            "image": "catalog_export/Snow_Mittens/models/Ladybug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Polka",
+            "rarity_permille": 8,
+            "document_id": 5228750743007163586,
+            "image": "catalog_export/Snow_Mittens/models/Red_Polka.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Narcissus",
+            "rarity_permille": 8,
+            "document_id": 5228836397539946692,
+            "image": "catalog_export/Snow_Mittens/models/Narcissus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Menthol",
+            "rarity_permille": 8,
+            "document_id": 5228710099731638542,
+            "image": "catalog_export/Snow_Mittens/models/Menthol.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amanita",
+            "rarity_permille": 8,
+            "document_id": 5228844295984801568,
+            "image": "catalog_export/Snow_Mittens/models/Amanita.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa’s Gifts",
+            "rarity_permille": 8,
+            "document_id": 5228829856304751911,
+            "image": "catalog_export/Snow_Mittens/models/Santa’s_Gifts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skellington",
+            "rarity_permille": 8,
+            "document_id": 5228975739163928672,
+            "image": "catalog_export/Snow_Mittens/models/Skellington.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shortcake",
+            "rarity_permille": 8,
+            "document_id": 5226665553564822820,
+            "image": "catalog_export/Snow_Mittens/models/Shortcake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Two Hearts",
+            "rarity_permille": 8,
+            "document_id": 5229135365918449673,
+            "image": "catalog_export/Snow_Mittens/models/Two_Hearts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Power",
+            "rarity_permille": 8,
+            "document_id": 5228785502177485514,
+            "image": "catalog_export/Snow_Mittens/models/Star_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Father Frost",
+            "rarity_permille": 13,
+            "document_id": 5229233544575871323,
+            "image": "catalog_export/Snow_Mittens/models/Father_Frost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchid",
+            "rarity_permille": 13,
+            "document_id": 5229103364117126385,
+            "image": "catalog_export/Snow_Mittens/models/Orchid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Greenland",
+            "rarity_permille": 13,
+            "document_id": 5229069189062353282,
+            "image": "catalog_export/Snow_Mittens/models/Greenland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Currant",
+            "rarity_permille": 13,
+            "document_id": 5228911576647491123,
+            "image": "catalog_export/Snow_Mittens/models/Currant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seafoam",
+            "rarity_permille": 13,
+            "document_id": 5226567490871520769,
+            "image": "catalog_export/Snow_Mittens/models/Seafoam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brown Suede",
+            "rarity_permille": 13,
+            "document_id": 5229107757868674170,
+            "image": "catalog_export/Snow_Mittens/models/Brown_Suede.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burgundy",
+            "rarity_permille": 13,
+            "document_id": 5228993103716705990,
+            "image": "catalog_export/Snow_Mittens/models/Burgundy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry",
+            "rarity_permille": 13,
+            "document_id": 5228808712180752191,
+            "image": "catalog_export/Snow_Mittens/models/Blueberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Wine",
+            "rarity_permille": 13,
+            "document_id": 5228684359992630851,
+            "image": "catalog_export/Snow_Mittens/models/Honey_Wine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pistachio",
+            "rarity_permille": 13,
+            "document_id": 5228909059796656712,
+            "image": "catalog_export/Snow_Mittens/models/Pistachio.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evergreen",
+            "rarity_permille": 13,
+            "document_id": 5228802123700923541,
+            "image": "catalog_export/Snow_Mittens/models/Evergreen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flamingo",
+            "rarity_permille": 13,
+            "document_id": 5228963584406478115,
+            "image": "catalog_export/Snow_Mittens/models/Flamingo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mintens",
+            "rarity_permille": 13,
+            "document_id": 5228831711730622682,
+            "image": "catalog_export/Snow_Mittens/models/Mintens.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pyrite",
+            "rarity_permille": 13,
+            "document_id": 5229040052004221142,
+            "image": "catalog_export/Snow_Mittens/models/Pyrite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Gloves",
+            "rarity_permille": 13,
+            "document_id": 5228851331141229571,
+            "image": "catalog_export/Snow_Mittens/models/Green_Gloves.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mauvelous",
+            "rarity_permille": 13,
+            "document_id": 5228912113518402732,
+            "image": "catalog_export/Snow_Mittens/models/Mauvelous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Grape",
+            "rarity_permille": 13,
+            "document_id": 5228908780623781135,
+            "image": "catalog_export/Snow_Mittens/models/Dark_Grape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry",
+            "rarity_permille": 13,
+            "document_id": 5226870359080340766,
+            "image": "catalog_export/Snow_Mittens/models/Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosty Pink",
+            "rarity_permille": 13,
+            "document_id": 5228681104407419978,
+            "image": "catalog_export/Snow_Mittens/models/Frosty_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anemone",
+            "rarity_permille": 13,
+            "document_id": 5226825803089604671,
+            "image": "catalog_export/Snow_Mittens/models/Anemone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Thread",
+            "rarity_permille": 13,
+            "document_id": 5229029675363228085,
+            "image": "catalog_export/Snow_Mittens/models/Gold_Thread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alpine Fern",
+            "rarity_permille": 13,
+            "document_id": 5226657440371601813,
+            "image": "catalog_export/Snow_Mittens/models/Alpine_Fern.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milk Tea",
+            "rarity_permille": 13,
+            "document_id": 5228871500307655566,
+            "image": "catalog_export/Snow_Mittens/models/Milk_Tea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cedar",
+            "rarity_permille": 13,
+            "document_id": 5229209844946330048,
+            "image": "catalog_export/Snow_Mittens/models/Cedar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champagne",
+            "rarity_permille": 13,
+            "document_id": 5226691971908662132,
+            "image": "catalog_export/Snow_Mittens/models/Champagne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aubergine",
+            "rarity_permille": 13,
+            "document_id": 5228991669197629379,
+            "image": "catalog_export/Snow_Mittens/models/Aubergine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Salmon",
+            "rarity_permille": 13,
+            "document_id": 5229202809789899658,
+            "image": "catalog_export/Snow_Mittens/models/Salmon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bechamel",
+            "rarity_permille": 13,
+            "document_id": 5229178770857943621,
+            "image": "catalog_export/Snow_Mittens/models/Bechamel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sencha",
+            "rarity_permille": 13,
+            "document_id": 5226920562953056118,
+            "image": "catalog_export/Snow_Mittens/models/Sencha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grape Soda",
+            "rarity_permille": 13,
+            "document_id": 5226977557169074564,
+            "image": "catalog_export/Snow_Mittens/models/Grape_Soda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heather",
+            "rarity_permille": 13,
+            "document_id": 5226803456374762594,
+            "image": "catalog_export/Snow_Mittens/models/Heather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Riddler",
+            "rarity_permille": 13,
+            "document_id": 5226867872294267038,
+            "image": "catalog_export/Snow_Mittens/models/The_Riddler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daydream",
+            "rarity_permille": 13,
+            "document_id": 5228988121554642641,
+            "image": "catalog_export/Snow_Mittens/models/Daydream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Cuffs",
+            "rarity_permille": 13,
+            "document_id": 5229093374023198513,
+            "image": "catalog_export/Snow_Mittens/models/Pink_Cuffs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sequoia",
+            "rarity_permille": 13,
+            "document_id": 5226799715458249172,
+            "image": "catalog_export/Snow_Mittens/models/Sequoia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight",
+            "rarity_permille": 13,
+            "document_id": 5229160650390922163,
+            "image": "catalog_export/Snow_Mittens/models/Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lipstick",
+            "rarity_permille": 13,
+            "document_id": 5226777321498768340,
+            "image": "catalog_export/Snow_Mittens/models/Lipstick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Periwinkle",
+            "rarity_permille": 13,
+            "document_id": 5228900061840175547,
+            "image": "catalog_export/Snow_Mittens/models/Periwinkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mistletoe",
+            "rarity_permille": 13,
+            "document_id": 5228762000116440005,
+            "image": "catalog_export/Snow_Mittens/models/Mistletoe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Pear",
+            "rarity_permille": 13,
+            "document_id": 5226449813062578931,
+            "image": "catalog_export/Snow_Mittens/models/White_Pear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bright Lilac",
+            "rarity_permille": 13,
+            "document_id": 5228804473048030700,
+            "image": "catalog_export/Snow_Mittens/models/Bright_Lilac.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mocha",
+            "rarity_permille": 13,
+            "document_id": 5228881026545117927,
+            "image": "catalog_export/Snow_Mittens/models/Mocha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carnation",
+            "rarity_permille": 13,
+            "document_id": 5229034666115226052,
+            "image": "catalog_export/Snow_Mittens/models/Carnation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "New Year",
+            "rarity_permille": 13,
+            "document_id": 5229158988238579211,
+            "image": "catalog_export/Snow_Mittens/models/New_Year.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 13,
+            "document_id": 5229237985572053735,
+            "image": "catalog_export/Snow_Mittens/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Karelia",
+            "rarity_permille": 13,
+            "document_id": 5228906555830722728,
+            "image": "catalog_export/Snow_Mittens/models/Karelia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iceland",
+            "rarity_permille": 13,
+            "document_id": 5226968056701415606,
+            "image": "catalog_export/Snow_Mittens/models/Iceland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Norway",
+            "rarity_permille": 13,
+            "document_id": 5229105283967510282,
+            "image": "catalog_export/Snow_Mittens/models/Norway.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lapland",
+            "rarity_permille": 13,
+            "document_id": 5228837913663396852,
+            "image": "catalog_export/Snow_Mittens/models/Lapland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raspberry",
+            "rarity_permille": 13,
+            "document_id": 5228735281124893768,
+            "image": "catalog_export/Snow_Mittens/models/Raspberry.tgs",
+            "downloaded": true
+        }
+    ]
+}

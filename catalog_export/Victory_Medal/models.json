@@ -1,0 +1,357 @@
+{
+    "collection": "Victory Medal",
+    "gift_id": 5830340739074097859,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Aegis",
+            "rarity_permille": 2,
+            "document_id": 5474317787373538775,
+            "image": "catalog_export/Victory_Medal/models/Aegis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Founder",
+            "rarity_permille": 2,
+            "document_id": 5204028206876757785,
+            "image": "catalog_export/Victory_Medal/models/The_Founder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King Troll",
+            "rarity_permille": 2,
+            "document_id": 5201992138975382009,
+            "image": "catalog_export/Victory_Medal/models/King_Troll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noble Prize",
+            "rarity_permille": 2,
+            "document_id": 5467907952411183485,
+            "image": "catalog_export/Victory_Medal/models/Noble_Prize.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Finisher",
+            "rarity_permille": 2,
+            "document_id": 5208639176391558371,
+            "image": "catalog_export/Victory_Medal/models/First_Finisher.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Master Of Luck",
+            "rarity_permille": 5,
+            "document_id": 5463388658973313626,
+            "image": "catalog_export/Victory_Medal/models/Master_Of_Luck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gem Holder",
+            "rarity_permille": 5,
+            "document_id": 5208813178401620837,
+            "image": "catalog_export/Victory_Medal/models/Gem_Holder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heartbreaker",
+            "rarity_permille": 5,
+            "document_id": 5219843131159120631,
+            "image": "catalog_export/Victory_Medal/models/Heartbreaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "High Roller",
+            "rarity_permille": 5,
+            "document_id": 5462925446750439372,
+            "image": "catalog_export/Victory_Medal/models/High_Roller.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Whale",
+            "rarity_permille": 5,
+            "document_id": 5201741884115946604,
+            "image": "catalog_export/Victory_Medal/models/Crypto_Whale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Master Gamer",
+            "rarity_permille": 5,
+            "document_id": 5463218157361597037,
+            "image": "catalog_export/Victory_Medal/models/Master_Gamer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold",
+            "rarity_permille": 10,
+            "document_id": 5208862501806053395,
+            "image": "catalog_export/Victory_Medal/models/Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Illuminatus",
+            "rarity_permille": 10,
+            "document_id": 5190579796689586091,
+            "image": "catalog_export/Victory_Medal/models/Illuminatus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Queen Bee",
+            "rarity_permille": 10,
+            "document_id": 5465456823165287023,
+            "image": "catalog_export/Victory_Medal/models/Queen_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Good Boy",
+            "rarity_permille": 10,
+            "document_id": 5463022422817013051,
+            "image": "catalog_export/Victory_Medal/models/Good_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crown of Grace",
+            "rarity_permille": 15,
+            "document_id": 5463152448656933156,
+            "image": "catalog_export/Victory_Medal/models/Crown_of_Grace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eternal Glory",
+            "rarity_permille": 15,
+            "document_id": 5467558608361263063,
+            "image": "catalog_export/Victory_Medal/models/Eternal_Glory.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heart of Steel",
+            "rarity_permille": 15,
+            "document_id": 5463221103709160787,
+            "image": "catalog_export/Victory_Medal/models/Heart_of_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telecrafter",
+            "rarity_permille": 15,
+            "document_id": 5465636107985126881,
+            "image": "catalog_export/Victory_Medal/models/Telecrafter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grandmaster",
+            "rarity_permille": 15,
+            "document_id": 5462958543768422457,
+            "image": "catalog_export/Victory_Medal/models/Grandmaster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clown",
+            "rarity_permille": 20,
+            "document_id": 5208495269217339795,
+            "image": "catalog_export/Victory_Medal/models/Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 20,
+            "document_id": 5210817072702980909,
+            "image": "catalog_export/Victory_Medal/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brewmaster",
+            "rarity_permille": 20,
+            "document_id": 5465399158934371671,
+            "image": "catalog_export/Victory_Medal/models/Brewmaster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ton Titan",
+            "rarity_permille": 20,
+            "document_id": 5463071600192554832,
+            "image": "catalog_export/Victory_Medal/models/Ton_Titan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess",
+            "rarity_permille": 25,
+            "document_id": 5202144730573475817,
+            "image": "catalog_export/Victory_Medal/models/Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crown Jewel",
+            "rarity_permille": 25,
+            "document_id": 5462982629945019951,
+            "image": "catalog_export/Victory_Medal/models/Crown_Jewel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Viking",
+            "rarity_permille": 25,
+            "document_id": 5208473090006222294,
+            "image": "catalog_export/Victory_Medal/models/Viking.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebel Award",
+            "rarity_permille": 30,
+            "document_id": 5463155253270577883,
+            "image": "catalog_export/Victory_Medal/models/Rebel_Award.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Great Athlete",
+            "rarity_permille": 30,
+            "document_id": 5463364267854039889,
+            "image": "catalog_export/Victory_Medal/models/Great_Athlete.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Racing Champ",
+            "rarity_permille": 30,
+            "document_id": 5204170469078500982,
+            "image": "catalog_export/Victory_Medal/models/Racing_Champ.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nice Try",
+            "rarity_permille": 30,
+            "document_id": 5467462916489906592,
+            "image": "catalog_export/Victory_Medal/models/Nice_Try.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Trophy",
+            "rarity_permille": 30,
+            "document_id": 5201920133848665059,
+            "image": "catalog_export/Victory_Medal/models/Crystal_Trophy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pathfinder",
+            "rarity_permille": 30,
+            "document_id": 5208432901997232253,
+            "image": "catalog_export/Victory_Medal/models/Pathfinder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 30,
+            "document_id": 5208502995863503931,
+            "image": "catalog_export/Victory_Medal/models/Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Finish Line",
+            "rarity_permille": 30,
+            "document_id": 5190851041054198505,
+            "image": "catalog_export/Victory_Medal/models/Finish_Line.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dunk Master",
+            "rarity_permille": 30,
+            "document_id": 5190908172709171979,
+            "image": "catalog_export/Victory_Medal/models/Dunk_Master.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heroic Honor",
+            "rarity_permille": 30,
+            "document_id": 5462957525861171762,
+            "image": "catalog_export/Victory_Medal/models/Heroic_Honor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glory Goal",
+            "rarity_permille": 30,
+            "document_id": 5190700339241714712,
+            "image": "catalog_export/Victory_Medal/models/Glory_Goal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Reward",
+            "rarity_permille": 30,
+            "document_id": 5465569845229684482,
+            "image": "catalog_export/Victory_Medal/models/Sweet_Reward.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sharpshooter",
+            "rarity_permille": 30,
+            "document_id": 5462879885737361217,
+            "image": "catalog_export/Victory_Medal/models/Sharpshooter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inventor",
+            "rarity_permille": 30,
+            "document_id": 5462914696447295608,
+            "image": "catalog_export/Victory_Medal/models/Inventor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starbound",
+            "rarity_permille": 30,
+            "document_id": 5463014567321831387,
+            "image": "catalog_export/Victory_Medal/models/Starbound.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radiant Order",
+            "rarity_permille": 30,
+            "document_id": 5474355475711562313,
+            "image": "catalog_export/Victory_Medal/models/Radiant_Order.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Veteran",
+            "rarity_permille": 30,
+            "document_id": 5474570176831716109,
+            "image": "catalog_export/Victory_Medal/models/Veteran.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Puck",
+            "rarity_permille": 30,
+            "document_id": 5190537121894531758,
+            "image": "catalog_export/Victory_Medal/models/Golden_Puck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy King",
+            "rarity_permille": 30,
+            "document_id": 5206370497356402310,
+            "image": "catalog_export/Victory_Medal/models/Candy_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dealmaker",
+            "rarity_permille": 30,
+            "document_id": 5190773873376790471,
+            "image": "catalog_export/Victory_Medal/models/Dealmaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lifesaver",
+            "rarity_permille": 30,
+            "document_id": 5463101673553562174,
+            "image": "catalog_export/Victory_Medal/models/Lifesaver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Top Swimmer",
+            "rarity_permille": 30,
+            "document_id": 5465185613160416502,
+            "image": "catalog_export/Victory_Medal/models/Top_Swimmer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Genius",
+            "rarity_permille": 30,
+            "document_id": 5204010352697706435,
+            "image": "catalog_export/Victory_Medal/models/Genius.tgs",
+            "downloaded": true
+        }
+    ]
+}

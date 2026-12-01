@@ -1,0 +1,357 @@
+{
+    "collection": "Gem Signet",
+    "gift_id": 5859442703032386168,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Molten Core",
+            "rarity_permille": 1,
+            "document_id": 5377761910332613461,
+            "image": "catalog_export/Gem_Signet/models/Molten_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spinny Boi",
+            "rarity_permille": 1,
+            "document_id": 5377467971360811804,
+            "image": "catalog_export/Gem_Signet/models/Spinny_Boi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eternal Life",
+            "rarity_permille": 2,
+            "document_id": 5377607179840806260,
+            "image": "catalog_export/Gem_Signet/models/Eternal_Life.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night King",
+            "rarity_permille": 2,
+            "document_id": 5377596360818190585,
+            "image": "catalog_export/Gem_Signet/models/Night_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Stone",
+            "rarity_permille": 2,
+            "document_id": 5375443401086888815,
+            "image": "catalog_export/Gem_Signet/models/Fire_Stone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Seal",
+            "rarity_permille": 2,
+            "document_id": 5375148444207838025,
+            "image": "catalog_export/Gem_Signet/models/Love_Seal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Atomic Bomb",
+            "rarity_permille": 2,
+            "document_id": 5375384190667747835,
+            "image": "catalog_export/Gem_Signet/models/Atomic_Bomb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Flame",
+            "rarity_permille": 2,
+            "document_id": 5375252579984896469,
+            "image": "catalog_export/Gem_Signet/models/Cold_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Queen",
+            "rarity_permille": 2,
+            "document_id": 5375245626432853430,
+            "image": "catalog_export/Gem_Signet/models/Bubble_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Water Lily",
+            "rarity_permille": 3,
+            "document_id": 5375126230636982032,
+            "image": "catalog_export/Gem_Signet/models/Water_Lily.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Soul",
+            "rarity_permille": 3,
+            "document_id": 5375387807030209339,
+            "image": "catalog_export/Gem_Signet/models/Dragon_Soul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunstone",
+            "rarity_permille": 3,
+            "document_id": 5375378263612877936,
+            "image": "catalog_export/Gem_Signet/models/Sunstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "8 Bit Diamond",
+            "rarity_permille": 3,
+            "document_id": 5375536850985318669,
+            "image": "catalog_export/Gem_Signet/models/8_Bit_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixel Emerald",
+            "rarity_permille": 3,
+            "document_id": 5377615215724618328,
+            "image": "catalog_export/Gem_Signet/models/Pixel_Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paper Topaz",
+            "rarity_permille": 3,
+            "document_id": 5375457875126677005,
+            "image": "catalog_export/Gem_Signet/models/Paper_Topaz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arabica",
+            "rarity_permille": 5,
+            "document_id": 5375127351623447460,
+            "image": "catalog_export/Gem_Signet/models/Arabica.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearl Eye",
+            "rarity_permille": 5,
+            "document_id": 5377735723917010285,
+            "image": "catalog_export/Gem_Signet/models/Pearl_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Event Horizon",
+            "rarity_permille": 5,
+            "document_id": 5375079394018618845,
+            "image": "catalog_export/Gem_Signet/models/Event_Horizon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Cherry",
+            "rarity_permille": 5,
+            "document_id": 5375504119039553249,
+            "image": "catalog_export/Gem_Signet/models/Hot_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Timekeeper",
+            "rarity_permille": 5,
+            "document_id": 5375129778279968773,
+            "image": "catalog_export/Gem_Signet/models/Timekeeper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "El Dorado",
+            "rarity_permille": 5,
+            "document_id": 5375321282281762559,
+            "image": "catalog_export/Gem_Signet/models/El_Dorado.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arc Reactor",
+            "rarity_permille": 12,
+            "document_id": 5375549525433807208,
+            "image": "catalog_export/Gem_Signet/models/Arc_Reactor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Feral Rage",
+            "rarity_permille": 15,
+            "document_id": 5377855025223590927,
+            "image": "catalog_export/Gem_Signet/models/Feral_Rage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sentry Turret",
+            "rarity_permille": 15,
+            "document_id": 5375208341821747777,
+            "image": "catalog_export/Gem_Signet/models/Sentry_Turret.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Lotus",
+            "rarity_permille": 15,
+            "document_id": 5377464397948018423,
+            "image": "catalog_export/Gem_Signet/models/Black_Lotus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Opal",
+            "rarity_permille": 15,
+            "document_id": 5375265808484166819,
+            "image": "catalog_export/Gem_Signet/models/Blood_Opal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Death Star",
+            "rarity_permille": 15,
+            "document_id": 5375294455916033272,
+            "image": "catalog_export/Gem_Signet/models/Death_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fading Crown",
+            "rarity_permille": 15,
+            "document_id": 5375247898470544118,
+            "image": "catalog_export/Gem_Signet/models/Fading_Crown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodstone",
+            "rarity_permille": 20,
+            "document_id": 5375055028669147853,
+            "image": "catalog_export/Gem_Signet/models/Bloodstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Signet",
+            "rarity_permille": 30,
+            "document_id": 5377624845041295166,
+            "image": "catalog_export/Gem_Signet/models/Neon_Signet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Render",
+            "rarity_permille": 30,
+            "document_id": 5375420719364602142,
+            "image": "catalog_export/Gem_Signet/models/Render.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jet Black",
+            "rarity_permille": 30,
+            "document_id": 5375565197769469984,
+            "image": "catalog_export/Gem_Signet/models/Jet_Black.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brass Zircon",
+            "rarity_permille": 35,
+            "document_id": 5375444603677731602,
+            "image": "catalog_export/Gem_Signet/models/Brass_Zircon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Bronze",
+            "rarity_permille": 35,
+            "document_id": 5375227368526867792,
+            "image": "catalog_export/Gem_Signet/models/Old_Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Malibu Pink",
+            "rarity_permille": 40,
+            "document_id": 5375518829302541405,
+            "image": "catalog_export/Gem_Signet/models/Malibu_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Gold",
+            "rarity_permille": 40,
+            "document_id": 5375551660032553896,
+            "image": "catalog_export/Gem_Signet/models/Silver_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 40,
+            "document_id": 5375092145776522095,
+            "image": "catalog_export/Gem_Signet/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Quartz",
+            "rarity_permille": 40,
+            "document_id": 5375573886488309909,
+            "image": "catalog_export/Gem_Signet/models/Pink_Quartz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tanzanite",
+            "rarity_permille": 40,
+            "document_id": 5377796987330520314,
+            "image": "catalog_export/Gem_Signet/models/Tanzanite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ogre’s Kiss",
+            "rarity_permille": 40,
+            "document_id": 5375170125202746211,
+            "image": "catalog_export/Gem_Signet/models/Ogre’s_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Malachite",
+            "rarity_permille": 40,
+            "document_id": 5375473959779201867,
+            "image": "catalog_export/Gem_Signet/models/Malachite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snake Ruby",
+            "rarity_permille": 40,
+            "document_id": 5377706324865870394,
+            "image": "catalog_export/Gem_Signet/models/Snake_Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elven Shade",
+            "rarity_permille": 40,
+            "document_id": 5375392187896854684,
+            "image": "catalog_export/Gem_Signet/models/Elven_Shade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire",
+            "rarity_permille": 40,
+            "document_id": 5377716753046464406,
+            "image": "catalog_export/Gem_Signet/models/Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nuclear Core",
+            "rarity_permille": 40,
+            "document_id": 5375526538768837469,
+            "image": "catalog_export/Gem_Signet/models/Nuclear_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonstone",
+            "rarity_permille": 40,
+            "document_id": 5377492469854265905,
+            "image": "catalog_export/Gem_Signet/models/Moonstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Violet",
+            "rarity_permille": 40,
+            "document_id": 5375303093095265238,
+            "image": "catalog_export/Gem_Signet/models/Dark_Violet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Beryl",
+            "rarity_permille": 42,
+            "document_id": 5375296496025499507,
+            "image": "catalog_export/Gem_Signet/models/Green_Beryl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fleur de Mer",
+            "rarity_permille": 42,
+            "document_id": 5377488883556574134,
+            "image": "catalog_export/Gem_Signet/models/Fleur_de_Mer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Helios",
+            "rarity_permille": 50,
+            "document_id": 5375348993410757196,
+            "image": "catalog_export/Gem_Signet/models/Helios.tgs",
+            "downloaded": true
+        }
+    ]
+}

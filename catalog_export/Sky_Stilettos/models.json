@@ -1,0 +1,357 @@
+{
+    "collection": "Sky Stilettos",
+    "gift_id": 5870947077877400011,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Crypto Queen",
+            "rarity_permille": 5,
+            "document_id": 5199743156660239720,
+            "image": "catalog_export/Sky_Stilettos/models/Crypto_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spidergirl",
+            "rarity_permille": 5,
+            "document_id": 5215203363888593701,
+            "image": "catalog_export/Sky_Stilettos/models/Spidergirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fortuna",
+            "rarity_permille": 5,
+            "document_id": 5447372708746656239,
+            "image": "catalog_export/Sky_Stilettos/models/Fortuna.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diva",
+            "rarity_permille": 10,
+            "document_id": 5204133059913352322,
+            "image": "catalog_export/Sky_Stilettos/models/Diva.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cinderella",
+            "rarity_permille": 10,
+            "document_id": 5211105037375273045,
+            "image": "catalog_export/Sky_Stilettos/models/Cinderella.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glossy",
+            "rarity_permille": 10,
+            "document_id": 5242387620654249332,
+            "image": "catalog_export/Sky_Stilettos/models/Glossy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lost World",
+            "rarity_permille": 10,
+            "document_id": 5233306852904698192,
+            "image": "catalog_export/Sky_Stilettos/models/Lost_World.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellcat",
+            "rarity_permille": 10,
+            "document_id": 5195345732919394818,
+            "image": "catalog_export/Sky_Stilettos/models/Hellcat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fluffy Cloud",
+            "rarity_permille": 15,
+            "document_id": 5235546034104465529,
+            "image": "catalog_export/Sky_Stilettos/models/Fluffy_Cloud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cowgirl",
+            "rarity_permille": 15,
+            "document_id": 5206316982063886631,
+            "image": "catalog_export/Sky_Stilettos/models/Cowgirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jester",
+            "rarity_permille": 15,
+            "document_id": 5210877442763290633,
+            "image": "catalog_export/Sky_Stilettos/models/Jester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frozen",
+            "rarity_permille": 15,
+            "document_id": 5237966694852360873,
+            "image": "catalog_export/Sky_Stilettos/models/Frozen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glam Doll",
+            "rarity_permille": 15,
+            "document_id": 5447631798353818704,
+            "image": "catalog_export/Sky_Stilettos/models/Glam_Doll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heartbeat",
+            "rarity_permille": 15,
+            "document_id": 5226954390115481165,
+            "image": "catalog_export/Sky_Stilettos/models/Heartbeat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Asmodea",
+            "rarity_permille": 15,
+            "document_id": 5465528725212792036,
+            "image": "catalog_export/Sky_Stilettos/models/Asmodea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Serpent",
+            "rarity_permille": 20,
+            "document_id": 5199753743754622052,
+            "image": "catalog_export/Sky_Stilettos/models/Serpent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vogue",
+            "rarity_permille": 20,
+            "document_id": 5449678676687880804,
+            "image": "catalog_export/Sky_Stilettos/models/Vogue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fergie",
+            "rarity_permille": 20,
+            "document_id": 5458564427152390112,
+            "image": "catalog_export/Sky_Stilettos/models/Fergie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixie Dust",
+            "rarity_permille": 20,
+            "document_id": 5447545168863460508,
+            "image": "catalog_export/Sky_Stilettos/models/Pixie_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Free Spirit",
+            "rarity_permille": 20,
+            "document_id": 5213025411742598742,
+            "image": "catalog_export/Sky_Stilettos/models/Free_Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosaria",
+            "rarity_permille": 20,
+            "document_id": 5213304747825594418,
+            "image": "catalog_export/Sky_Stilettos/models/Rosaria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Rose",
+            "rarity_permille": 20,
+            "document_id": 5229089216494858477,
+            "image": "catalog_export/Sky_Stilettos/models/White_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Companion",
+            "rarity_permille": 20,
+            "document_id": 5235465615136815262,
+            "image": "catalog_export/Sky_Stilettos/models/Companion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "April",
+            "rarity_permille": 20,
+            "document_id": 5190400456035169194,
+            "image": "catalog_export/Sky_Stilettos/models/April.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mermaid",
+            "rarity_permille": 20,
+            "document_id": 5472389042114951380,
+            "image": "catalog_export/Sky_Stilettos/models/Mermaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snow White",
+            "rarity_permille": 20,
+            "document_id": 5193043694873243250,
+            "image": "catalog_export/Sky_Stilettos/models/Snow_White.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Good Fairy",
+            "rarity_permille": 20,
+            "document_id": 5456142134316921282,
+            "image": "catalog_export/Sky_Stilettos/models/Good_Fairy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tinker",
+            "rarity_permille": 20,
+            "document_id": 5474471280914757836,
+            "image": "catalog_export/Sky_Stilettos/models/Tinker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebel",
+            "rarity_permille": 20,
+            "document_id": 5474356871575928707,
+            "image": "catalog_export/Sky_Stilettos/models/Rebel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild Cherry",
+            "rarity_permille": 20,
+            "document_id": 5233532768184469161,
+            "image": "catalog_export/Sky_Stilettos/models/Wild_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teardrops",
+            "rarity_permille": 25,
+            "document_id": 5235865321973250428,
+            "image": "catalog_export/Sky_Stilettos/models/Teardrops.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coquette",
+            "rarity_permille": 25,
+            "document_id": 5240433719772215533,
+            "image": "catalog_export/Sky_Stilettos/models/Coquette.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Forget-Me-Not",
+            "rarity_permille": 25,
+            "document_id": 5231113348682119854,
+            "image": "catalog_export/Sky_Stilettos/models/Forget-Me-Not.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Graphium",
+            "rarity_permille": 25,
+            "document_id": 5217965405817040897,
+            "image": "catalog_export/Sky_Stilettos/models/Graphium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heliconius",
+            "rarity_permille": 25,
+            "document_id": 5222175349940453234,
+            "image": "catalog_export/Sky_Stilettos/models/Heliconius.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shining Star",
+            "rarity_permille": 25,
+            "document_id": 5219868467171196893,
+            "image": "catalog_export/Sky_Stilettos/models/Shining_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rendezvous",
+            "rarity_permille": 25,
+            "document_id": 5202207630369521397,
+            "image": "catalog_export/Sky_Stilettos/models/Rendezvous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosy Moth",
+            "rarity_permille": 25,
+            "document_id": 5462953411282497639,
+            "image": "catalog_export/Sky_Stilettos/models/Rosy_Moth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystery",
+            "rarity_permille": 25,
+            "document_id": 5465159907781144703,
+            "image": "catalog_export/Sky_Stilettos/models/Mystery.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Ivy",
+            "rarity_permille": 25,
+            "document_id": 5215633526338126151,
+            "image": "catalog_export/Sky_Stilettos/models/Poison_Ivy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mistress",
+            "rarity_permille": 25,
+            "document_id": 5449482087444809271,
+            "image": "catalog_export/Sky_Stilettos/models/Mistress.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jasmine",
+            "rarity_permille": 25,
+            "document_id": 5445250526750996746,
+            "image": "catalog_export/Sky_Stilettos/models/Jasmine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora",
+            "rarity_permille": 25,
+            "document_id": 5445134657123283088,
+            "image": "catalog_export/Sky_Stilettos/models/Aurora.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom Blush",
+            "rarity_permille": 25,
+            "document_id": 5201707704766202638,
+            "image": "catalog_export/Sky_Stilettos/models/Phantom_Blush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Machaon",
+            "rarity_permille": 30,
+            "document_id": 5456397641921361570,
+            "image": "catalog_export/Sky_Stilettos/models/Machaon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diaethria",
+            "rarity_permille": 30,
+            "document_id": 5467658582315005674,
+            "image": "catalog_export/Sky_Stilettos/models/Diaethria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eooxy",
+            "rarity_permille": 30,
+            "document_id": 5188504966708362880,
+            "image": "catalog_export/Sky_Stilettos/models/Eooxy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 30,
+            "document_id": 5192784673985558811,
+            "image": "catalog_export/Sky_Stilettos/models/Leopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Queen Bee",
+            "rarity_permille": 30,
+            "document_id": 5188688022509484472,
+            "image": "catalog_export/Sky_Stilettos/models/Queen_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ladybug",
+            "rarity_permille": 30,
+            "document_id": 5465680363328143054,
+            "image": "catalog_export/Sky_Stilettos/models/Ladybug.tgs",
+            "downloaded": true
+        }
+    ]
+}

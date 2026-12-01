@@ -1,0 +1,567 @@
+{
+    "collection": "Hex Pot",
+    "gift_id": 5825801628657124140,
+    "models_count": 80,
+    "models": [
+        {
+            "name": "Fire Storm",
+            "rarity_permille": 3,
+            "document_id": 5431842965997773211,
+            "image": "catalog_export/Hex_Pot/models/Fire_Storm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amortentia",
+            "rarity_permille": 3,
+            "document_id": 5431473624580122796,
+            "image": "catalog_export/Hex_Pot/models/Amortentia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Defensive",
+            "rarity_permille": 3,
+            "document_id": 5431437851797510978,
+            "image": "catalog_export/Hex_Pot/models/Defensive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Felix Felicis",
+            "rarity_permille": 3,
+            "document_id": 5431438380078489810,
+            "image": "catalog_export/Hex_Pot/models/Felix_Felicis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gust of Wind",
+            "rarity_permille": 3,
+            "document_id": 5431489601858461681,
+            "image": "catalog_export/Hex_Pot/models/Gust_of_Wind.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pikabrew",
+            "rarity_permille": 3,
+            "document_id": 5431654515717728400,
+            "image": "catalog_export/Hex_Pot/models/Pikabrew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beholder",
+            "rarity_permille": 4,
+            "document_id": 5431363076416888306,
+            "image": "catalog_export/Hex_Pot/models/Beholder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Bath",
+            "rarity_permille": 4,
+            "document_id": 5431491388564856560,
+            "image": "catalog_export/Hex_Pot/models/Bubble_Bath.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coldbrew",
+            "rarity_permille": 4,
+            "document_id": 5431677936174393134,
+            "image": "catalog_export/Hex_Pot/models/Coldbrew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holiday Spirit",
+            "rarity_permille": 8,
+            "document_id": 5431736622607524061,
+            "image": "catalog_export/Hex_Pot/models/Holiday_Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlight",
+            "rarity_permille": 8,
+            "document_id": 5431828122590797527,
+            "image": "catalog_export/Hex_Pot/models/Starlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Malibu",
+            "rarity_permille": 8,
+            "document_id": 5431515629360276937,
+            "image": "catalog_export/Hex_Pot/models/Malibu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypnosis",
+            "rarity_permille": 8,
+            "document_id": 5431712021034852692,
+            "image": "catalog_export/Hex_Pot/models/Hypnosis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Eye",
+            "rarity_permille": 8,
+            "document_id": 5431679662751245863,
+            "image": "catalog_export/Hex_Pot/models/Mad_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Citrus",
+            "rarity_permille": 8,
+            "document_id": 5431710779789307531,
+            "image": "catalog_export/Hex_Pot/models/Ice_Citrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Desert Friend",
+            "rarity_permille": 8,
+            "document_id": 5431811879024483261,
+            "image": "catalog_export/Hex_Pot/models/Desert_Friend.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strike",
+            "rarity_permille": 8,
+            "document_id": 5431583330929767226,
+            "image": "catalog_export/Hex_Pot/models/Strike.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Movie Night",
+            "rarity_permille": 8,
+            "document_id": 5431372843172521461,
+            "image": "catalog_export/Hex_Pot/models/Movie_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Pearl",
+            "rarity_permille": 8,
+            "document_id": 5431765489082721064,
+            "image": "catalog_export/Hex_Pot/models/Rainbow_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Death Star",
+            "rarity_permille": 8,
+            "document_id": 5431722440625512269,
+            "image": "catalog_export/Hex_Pot/models/Death_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon",
+            "rarity_permille": 8,
+            "document_id": 5431414311081763670,
+            "image": "catalog_export/Hex_Pot/models/Neon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset",
+            "rarity_permille": 8,
+            "document_id": 5431427561055872082,
+            "image": "catalog_export/Hex_Pot/models/Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Code Red",
+            "rarity_permille": 8,
+            "document_id": 5431486006970833974,
+            "image": "catalog_export/Hex_Pot/models/Code_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tornado",
+            "rarity_permille": 8,
+            "document_id": 5431612618311756097,
+            "image": "catalog_export/Hex_Pot/models/Tornado.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peachy Fume",
+            "rarity_permille": 8,
+            "document_id": 5433758199289241469,
+            "image": "catalog_export/Hex_Pot/models/Peachy_Fume.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peppermint",
+            "rarity_permille": 8,
+            "document_id": 5431379697940324229,
+            "image": "catalog_export/Hex_Pot/models/Peppermint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Bubbles",
+            "rarity_permille": 8,
+            "document_id": 5431851019061452715,
+            "image": "catalog_export/Hex_Pot/models/Citrus_Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Halloween Brew",
+            "rarity_permille": 8,
+            "document_id": 5431690120996609617,
+            "image": "catalog_export/Hex_Pot/models/Halloween_Brew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueprint",
+            "rarity_permille": 8,
+            "document_id": 5431348679686513191,
+            "image": "catalog_export/Hex_Pot/models/Blueprint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana Split",
+            "rarity_permille": 8,
+            "document_id": 5431445879091389381,
+            "image": "catalog_export/Hex_Pot/models/Banana_Split.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Backstroke",
+            "rarity_permille": 8,
+            "document_id": 5431611776498165282,
+            "image": "catalog_export/Hex_Pot/models/Backstroke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inky",
+            "rarity_permille": 8,
+            "document_id": 5431387205543158962,
+            "image": "catalog_export/Hex_Pot/models/Inky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quicksilver",
+            "rarity_permille": 8,
+            "document_id": 5431765656586444787,
+            "image": "catalog_export/Hex_Pot/models/Quicksilver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Digital Sap",
+            "rarity_permille": 8,
+            "document_id": 5431368200312871962,
+            "image": "catalog_export/Hex_Pot/models/Digital_Sap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava",
+            "rarity_permille": 8,
+            "document_id": 5431755520463625426,
+            "image": "catalog_export/Hex_Pot/models/Lava.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melon Brew",
+            "rarity_permille": 8,
+            "document_id": 5431717746226258626,
+            "image": "catalog_export/Hex_Pot/models/Melon_Brew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Bomb",
+            "rarity_permille": 8,
+            "document_id": 5431448778194313190,
+            "image": "catalog_export/Hex_Pot/models/Cherry_Bomb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matrix",
+            "rarity_permille": 8,
+            "document_id": 5431370639854297912,
+            "image": "catalog_export/Hex_Pot/models/Matrix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daiquiri",
+            "rarity_permille": 8,
+            "document_id": 5434047856178650281,
+            "image": "catalog_export/Hex_Pot/models/Daiquiri.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Cloud",
+            "rarity_permille": 8,
+            "document_id": 5431748128824912535,
+            "image": "catalog_export/Hex_Pot/models/Choco_Cloud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fine Wine",
+            "rarity_permille": 8,
+            "document_id": 5431710092594538624,
+            "image": "catalog_export/Hex_Pot/models/Fine_Wine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firefly",
+            "rarity_permille": 10,
+            "document_id": 5431786839365150242,
+            "image": "catalog_export/Hex_Pot/models/Firefly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gummy Worm",
+            "rarity_permille": 13,
+            "document_id": 5431470300275434326,
+            "image": "catalog_export/Hex_Pot/models/Gummy_Worm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Coral",
+            "rarity_permille": 13,
+            "document_id": 5431451479728745197,
+            "image": "catalog_export/Hex_Pot/models/Soft_Coral.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Butterbeer",
+            "rarity_permille": 13,
+            "document_id": 5431662203709186019,
+            "image": "catalog_export/Hex_Pot/models/Butterbeer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fairy Fluff",
+            "rarity_permille": 13,
+            "document_id": 5431739581839993462,
+            "image": "catalog_export/Hex_Pot/models/Fairy_Fluff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Shift",
+            "rarity_permille": 13,
+            "document_id": 5431697851937744008,
+            "image": "catalog_export/Hex_Pot/models/Red_Shift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Petalwine",
+            "rarity_permille": 13,
+            "document_id": 5434079510087622289,
+            "image": "catalog_export/Hex_Pot/models/Petalwine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Ocean",
+            "rarity_permille": 13,
+            "document_id": 5431523162732913813,
+            "image": "catalog_export/Hex_Pot/models/Ruby_Ocean.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spectral Dew",
+            "rarity_permille": 13,
+            "document_id": 5431483142227649918,
+            "image": "catalog_export/Hex_Pot/models/Spectral_Dew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Glow",
+            "rarity_permille": 13,
+            "document_id": 5431873417315901077,
+            "image": "catalog_export/Hex_Pot/models/Golden_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Haze",
+            "rarity_permille": 13,
+            "document_id": 5431555881793777478,
+            "image": "catalog_export/Hex_Pot/models/Purple_Haze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minty Fresh",
+            "rarity_permille": 13,
+            "document_id": 5431825674459440243,
+            "image": "catalog_export/Hex_Pot/models/Minty_Fresh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Greenwitch",
+            "rarity_permille": 13,
+            "document_id": 5431421221684143478,
+            "image": "catalog_export/Hex_Pot/models/Greenwitch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Mixture",
+            "rarity_permille": 13,
+            "document_id": 5431798478726523328,
+            "image": "catalog_export/Hex_Pot/models/Night_Mixture.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlight",
+            "rarity_permille": 13,
+            "document_id": 5431892121898477064,
+            "image": "catalog_export/Hex_Pot/models/Moonlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heat Map",
+            "rarity_permille": 13,
+            "document_id": 5431551350603276925,
+            "image": "catalog_export/Hex_Pot/models/Heat_Map.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Mirage",
+            "rarity_permille": 14,
+            "document_id": 5431353683323412188,
+            "image": "catalog_export/Hex_Pot/models/Red_Mirage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora",
+            "rarity_permille": 14,
+            "document_id": 5431503225494723366,
+            "image": "catalog_export/Hex_Pot/models/Aurora.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burned Love",
+            "rarity_permille": 14,
+            "document_id": 5431405643837760451,
+            "image": "catalog_export/Hex_Pot/models/Burned_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burnt Roses",
+            "rarity_permille": 14,
+            "document_id": 5431369901119922284,
+            "image": "catalog_export/Hex_Pot/models/Burnt_Roses.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Veil",
+            "rarity_permille": 14,
+            "document_id": 5431534011820300881,
+            "image": "catalog_export/Hex_Pot/models/Violet_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honeydew",
+            "rarity_permille": 14,
+            "document_id": 5431491384269889918,
+            "image": "catalog_export/Hex_Pot/models/Honeydew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burnt Petals",
+            "rarity_permille": 14,
+            "document_id": 5431840517866414025,
+            "image": "catalog_export/Hex_Pot/models/Burnt_Petals.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skygold",
+            "rarity_permille": 25,
+            "document_id": 5431744052900947644,
+            "image": "catalog_export/Hex_Pot/models/Skygold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Indigo Storm",
+            "rarity_permille": 25,
+            "document_id": 5431580779719189343,
+            "image": "catalog_export/Hex_Pot/models/Indigo_Storm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scarlet Sun",
+            "rarity_permille": 25,
+            "document_id": 5431481991176413876,
+            "image": "catalog_export/Hex_Pot/models/Scarlet_Sun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vermilion",
+            "rarity_permille": 25,
+            "document_id": 5431617742207737696,
+            "image": "catalog_export/Hex_Pot/models/Vermilion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus",
+            "rarity_permille": 25,
+            "document_id": 5431834582221612850,
+            "image": "catalog_export/Hex_Pot/models/Citrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Grog",
+            "rarity_permille": 25,
+            "document_id": 5431623802406595350,
+            "image": "catalog_export/Hex_Pot/models/Jade_Grog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Full Moon",
+            "rarity_permille": 25,
+            "document_id": 5431406949507818773,
+            "image": "catalog_export/Hex_Pot/models/Full_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sangria",
+            "rarity_permille": 25,
+            "document_id": 5431404582980839650,
+            "image": "catalog_export/Hex_Pot/models/Sangria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skywash",
+            "rarity_permille": 25,
+            "document_id": 5431845787791286990,
+            "image": "catalog_export/Hex_Pot/models/Skywash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fairy",
+            "rarity_permille": 26,
+            "document_id": 5431734213130873313,
+            "image": "catalog_export/Hex_Pot/models/Fairy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rusty",
+            "rarity_permille": 26,
+            "document_id": 5431552072157781631,
+            "image": "catalog_export/Hex_Pot/models/Rusty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Potpourri",
+            "rarity_permille": 26,
+            "document_id": 5431752054425018865,
+            "image": "catalog_export/Hex_Pot/models/Potpourri.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchid Volt",
+            "rarity_permille": 26,
+            "document_id": 5431605222378068909,
+            "image": "catalog_export/Hex_Pot/models/Orchid_Volt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 26,
+            "document_id": 5431446076659884023,
+            "image": "catalog_export/Hex_Pot/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Inferno",
+            "rarity_permille": 26,
+            "document_id": 5431823565630505627,
+            "image": "catalog_export/Hex_Pot/models/Blue_Inferno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witchy",
+            "rarity_permille": 30,
+            "document_id": 5431703306546210534,
+            "image": "catalog_export/Hex_Pot/models/Witchy.tgs",
+            "downloaded": true
+        }
+    ]
+}

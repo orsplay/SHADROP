@@ -1,0 +1,497 @@
+{
+    "collection": "Top Hat",
+    "gift_id": 5897593557492957738,
+    "models_count": 70,
+    "models": [
+        {
+            "name": "Pixel Perfect",
+            "rarity_permille": 2,
+            "document_id": 5316861292709962583,
+            "image": "catalog_export/Top_Hat/models/Pixel_Perfect.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar System",
+            "rarity_permille": 3,
+            "document_id": 5314476860011209119,
+            "image": "catalog_export/Top_Hat/models/Solar_System.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Megawatt",
+            "rarity_permille": 3,
+            "document_id": 5319109879888109959,
+            "image": "catalog_export/Top_Hat/models/Megawatt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Constable",
+            "rarity_permille": 3,
+            "document_id": 5316707511405929436,
+            "image": "catalog_export/Top_Hat/models/Constable.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grey Gatsby",
+            "rarity_permille": 3,
+            "document_id": 5314443230417284779,
+            "image": "catalog_export/Top_Hat/models/Grey_Gatsby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypnosis",
+            "rarity_permille": 3,
+            "document_id": 5319003880095242702,
+            "image": "catalog_export/Top_Hat/models/Hypnosis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polygon",
+            "rarity_permille": 3,
+            "document_id": 5316702640913019076,
+            "image": "catalog_export/Top_Hat/models/Polygon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucifer",
+            "rarity_permille": 3,
+            "document_id": 5310230842457484342,
+            "image": "catalog_export/Top_Hat/models/Lucifer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hippie",
+            "rarity_permille": 5,
+            "document_id": 5312429461986111392,
+            "image": "catalog_export/Top_Hat/models/Hippie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Atlantis",
+            "rarity_permille": 5,
+            "document_id": 5314803870231190881,
+            "image": "catalog_export/Top_Hat/models/Atlantis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tree Stump",
+            "rarity_permille": 5,
+            "document_id": 5314484393383846437,
+            "image": "catalog_export/Top_Hat/models/Tree_Stump.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowstorm",
+            "rarity_permille": 5,
+            "document_id": 5314787115563773683,
+            "image": "catalog_export/Top_Hat/models/Snowstorm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Stars",
+            "rarity_permille": 5,
+            "document_id": 5312109173389946186,
+            "image": "catalog_export/Top_Hat/models/Green_Stars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Edison",
+            "rarity_permille": 5,
+            "document_id": 5314756440907341294,
+            "image": "catalog_export/Top_Hat/models/Edison.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Romantic",
+            "rarity_permille": 5,
+            "document_id": 5316585955241520811,
+            "image": "catalog_export/Top_Hat/models/Romantic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Top",
+            "rarity_permille": 5,
+            "document_id": 5314384071537749751,
+            "image": "catalog_export/Top_Hat/models/Bubble_Top.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Is It Cake?",
+            "rarity_permille": 5,
+            "document_id": 5316904349757106267,
+            "image": "catalog_export/Top_Hat/models/Is_It_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Abracadabra",
+            "rarity_permille": 5,
+            "document_id": 5316845147927898157,
+            "image": "catalog_export/Top_Hat/models/Abracadabra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alien Invasion",
+            "rarity_permille": 5,
+            "document_id": 5316783721305627579,
+            "image": "catalog_export/Top_Hat/models/Alien_Invasion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mr. Whiskers",
+            "rarity_permille": 5,
+            "document_id": 5312461206089393211,
+            "image": "catalog_export/Top_Hat/models/Mr._Whiskers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pickle Jar",
+            "rarity_permille": 5,
+            "document_id": 5309949582229138627,
+            "image": "catalog_export/Top_Hat/models/Pickle_Jar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sceleritas Fel",
+            "rarity_permille": 5,
+            "document_id": 5316560013639052087,
+            "image": "catalog_export/Top_Hat/models/Sceleritas_Fel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hat Toss",
+            "rarity_permille": 5,
+            "document_id": 5318819746257333101,
+            "image": "catalog_export/Top_Hat/models/Hat_Toss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brainiac",
+            "rarity_permille": 5,
+            "document_id": 5312512221710935949,
+            "image": "catalog_export/Top_Hat/models/Brainiac.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prestige",
+            "rarity_permille": 5,
+            "document_id": 5316789837339059406,
+            "image": "catalog_export/Top_Hat/models/Prestige.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Submarine",
+            "rarity_permille": 10,
+            "document_id": 5319232673003104446,
+            "image": "catalog_export/Top_Hat/models/Submarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dairy Dandy",
+            "rarity_permille": 10,
+            "document_id": 5316972880255278995,
+            "image": "catalog_export/Top_Hat/models/Dairy_Dandy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Antiquity",
+            "rarity_permille": 10,
+            "document_id": 5318952276063183337,
+            "image": "catalog_export/Top_Hat/models/Antiquity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celestial",
+            "rarity_permille": 10,
+            "document_id": 5309793747930738079,
+            "image": "catalog_export/Top_Hat/models/Celestial.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witch Doctor",
+            "rarity_permille": 10,
+            "document_id": 5310007718906459745,
+            "image": "catalog_export/Top_Hat/models/Witch_Doctor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Hatter",
+            "rarity_permille": 10,
+            "document_id": 5314403987301100683,
+            "image": "catalog_export/Top_Hat/models/Mad_Hatter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glam Safari",
+            "rarity_permille": 10,
+            "document_id": 5316843889502483414,
+            "image": "catalog_export/Top_Hat/models/Glam_Safari.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Bunny",
+            "rarity_permille": 10,
+            "document_id": 5319230495454681732,
+            "image": "catalog_export/Top_Hat/models/Pink_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Performer",
+            "rarity_permille": 10,
+            "document_id": 5312289497591868496,
+            "image": "catalog_export/Top_Hat/models/Performer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steampunk",
+            "rarity_permille": 10,
+            "document_id": 5314437415031565085,
+            "image": "catalog_export/Top_Hat/models/Steampunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blackjack",
+            "rarity_permille": 10,
+            "document_id": 5316771562253215673,
+            "image": "catalog_export/Top_Hat/models/Blackjack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chronos",
+            "rarity_permille": 12,
+            "document_id": 5309793146635317038,
+            "image": "catalog_export/Top_Hat/models/Chronos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bull Baron",
+            "rarity_permille": 15,
+            "document_id": 5310214169394441882,
+            "image": "catalog_export/Top_Hat/models/Bull_Baron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Glass",
+            "rarity_permille": 15,
+            "document_id": 5316891619474039834,
+            "image": "catalog_export/Top_Hat/models/Silver_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elegance",
+            "rarity_permille": 15,
+            "document_id": 5316556221182928791,
+            "image": "catalog_export/Top_Hat/models/Elegance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uncle Sam",
+            "rarity_permille": 15,
+            "document_id": 5312524672821128384,
+            "image": "catalog_export/Top_Hat/models/Uncle_Sam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cranberry",
+            "rarity_permille": 15,
+            "document_id": 5316804045090875670,
+            "image": "catalog_export/Top_Hat/models/Cranberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leprechaun",
+            "rarity_permille": 15,
+            "document_id": 5317025128532438910,
+            "image": "catalog_export/Top_Hat/models/Leprechaun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Huntsman",
+            "rarity_permille": 15,
+            "document_id": 5312531832531608598,
+            "image": "catalog_export/Top_Hat/models/Huntsman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blake",
+            "rarity_permille": 15,
+            "document_id": 5314606074102308604,
+            "image": "catalog_export/Top_Hat/models/Blake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crosswalk",
+            "rarity_permille": 20,
+            "document_id": 5316846659756388327,
+            "image": "catalog_export/Top_Hat/models/Crosswalk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Willy Wonka",
+            "rarity_permille": 20,
+            "document_id": 5316805535444528431,
+            "image": "catalog_export/Top_Hat/models/Willy_Wonka.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scrooge",
+            "rarity_permille": 20,
+            "document_id": 5316987637762912962,
+            "image": "catalog_export/Top_Hat/models/Scrooge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Low Rider",
+            "rarity_permille": 20,
+            "document_id": 5312290021577878222,
+            "image": "catalog_export/Top_Hat/models/Low_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burned Brass",
+            "rarity_permille": 20,
+            "document_id": 5316604586809647504,
+            "image": "catalog_export/Top_Hat/models/Burned_Brass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lincoln",
+            "rarity_permille": 20,
+            "document_id": 5316535845858081086,
+            "image": "catalog_export/Top_Hat/models/Lincoln.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Veil",
+            "rarity_permille": 20,
+            "document_id": 5316751229878033912,
+            "image": "catalog_export/Top_Hat/models/Blood_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Charlie",
+            "rarity_permille": 20,
+            "document_id": 5317042050703581896,
+            "image": "catalog_export/Top_Hat/models/Charlie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Limoncello",
+            "rarity_permille": 20,
+            "document_id": 5316907772846042295,
+            "image": "catalog_export/Top_Hat/models/Limoncello.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clockwork",
+            "rarity_permille": 20,
+            "document_id": 5316733268324803313,
+            "image": "catalog_export/Top_Hat/models/Clockwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maroon",
+            "rarity_permille": 30,
+            "document_id": 5318828177278131566,
+            "image": "catalog_export/Top_Hat/models/Maroon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Windsor",
+            "rarity_permille": 30,
+            "document_id": 5318893920342537557,
+            "image": "catalog_export/Top_Hat/models/White_Windsor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grandmaster",
+            "rarity_permille": 30,
+            "document_id": 5316882569977950703,
+            "image": "catalog_export/Top_Hat/models/Grandmaster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Raven",
+            "rarity_permille": 30,
+            "document_id": 5312032117381686987,
+            "image": "catalog_export/Top_Hat/models/Black_Raven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlight",
+            "rarity_permille": 30,
+            "document_id": 5319094581214603754,
+            "image": "catalog_export/Top_Hat/models/Starlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Ratio",
+            "rarity_permille": 30,
+            "document_id": 5314425028345881360,
+            "image": "catalog_export/Top_Hat/models/Golden_Ratio.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Rain",
+            "rarity_permille": 30,
+            "document_id": 5314623490194694556,
+            "image": "catalog_export/Top_Hat/models/Purple_Rain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cardinal",
+            "rarity_permille": 30,
+            "document_id": 5314807606852743760,
+            "image": "catalog_export/Top_Hat/models/Cardinal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spectrum",
+            "rarity_permille": 30,
+            "document_id": 5314512400865583695,
+            "image": "catalog_export/Top_Hat/models/Spectrum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dreamwave",
+            "rarity_permille": 30,
+            "document_id": 5314533789802719486,
+            "image": "catalog_export/Top_Hat/models/Dreamwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodline",
+            "rarity_permille": 30,
+            "document_id": 5317025884446680622,
+            "image": "catalog_export/Top_Hat/models/Bloodline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Graphite",
+            "rarity_permille": 30,
+            "document_id": 5316797353531825943,
+            "image": "catalog_export/Top_Hat/models/Graphite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Victorian Era",
+            "rarity_permille": 30,
+            "document_id": 5316946534925888275,
+            "image": "catalog_export/Top_Hat/models/Victorian_Era.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maestro",
+            "rarity_permille": 30,
+            "document_id": 5314399413160929373,
+            "image": "catalog_export/Top_Hat/models/Maestro.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alabaster",
+            "rarity_permille": 30,
+            "document_id": 5316890601566793467,
+            "image": "catalog_export/Top_Hat/models/Alabaster.tgs",
+            "downloaded": true
+        }
+    ]
+}

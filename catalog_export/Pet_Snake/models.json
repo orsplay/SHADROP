@@ -1,0 +1,427 @@
+{
+    "collection": "Pet Snake",
+    "gift_id": 6023917088358269866,
+    "models_count": 60,
+    "models": [
+        {
+            "name": "Portal",
+            "rarity_permille": 1,
+            "document_id": 5397619837654564411,
+            "image": "catalog_export/Pet_Snake/models/Portal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spooky",
+            "rarity_permille": 2,
+            "document_id": 5393080748712426327,
+            "image": "catalog_export/Pet_Snake/models/Spooky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana",
+            "rarity_permille": 2,
+            "document_id": 5393580296358620551,
+            "image": "catalog_export/Pet_Snake/models/Banana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sherlock",
+            "rarity_permille": 3,
+            "document_id": 5393095501925084653,
+            "image": "catalog_export/Pet_Snake/models/Sherlock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunflower",
+            "rarity_permille": 3,
+            "document_id": 5393572174575465191,
+            "image": "catalog_export/Pet_Snake/models/Sunflower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon",
+            "rarity_permille": 4,
+            "document_id": 5393518002152958211,
+            "image": "catalog_export/Pet_Snake/models/Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dracula",
+            "rarity_permille": 5,
+            "document_id": 5393301192203858036,
+            "image": "catalog_export/Pet_Snake/models/Dracula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soap Bubble",
+            "rarity_permille": 5,
+            "document_id": 5393283501233566398,
+            "image": "catalog_export/Pet_Snake/models/Soap_Bubble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Confused",
+            "rarity_permille": 5,
+            "document_id": 5393621210217084659,
+            "image": "catalog_export/Pet_Snake/models/Confused.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dobby",
+            "rarity_permille": 5,
+            "document_id": 5393422065468468357,
+            "image": "catalog_export/Pet_Snake/models/Dobby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goofy Twins",
+            "rarity_permille": 5,
+            "document_id": 5402549231749721799,
+            "image": "catalog_export/Pet_Snake/models/Goofy_Twins.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spicy Wings",
+            "rarity_permille": 5,
+            "document_id": 5400215934931595024,
+            "image": "catalog_export/Pet_Snake/models/Spicy_Wings.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Popper",
+            "rarity_permille": 5,
+            "document_id": 5393189763572332200,
+            "image": "catalog_export/Pet_Snake/models/Party_Popper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zombie",
+            "rarity_permille": 5,
+            "document_id": 5399848251371321088,
+            "image": "catalog_export/Pet_Snake/models/Zombie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Autumn",
+            "rarity_permille": 5,
+            "document_id": 5393300281670792171,
+            "image": "catalog_export/Pet_Snake/models/Autumn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Deceiver",
+            "rarity_permille": 5,
+            "document_id": 5393457803891339487,
+            "image": "catalog_export/Pet_Snake/models/The_Deceiver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainy Day",
+            "rarity_permille": 5,
+            "document_id": 5393099131172448328,
+            "image": "catalog_export/Pet_Snake/models/Rainy_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flushed Away",
+            "rarity_permille": 5,
+            "document_id": 5393563090719634618,
+            "image": "catalog_export/Pet_Snake/models/Flushed_Away.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yaaaaaay!",
+            "rarity_permille": 5,
+            "document_id": 5393421193590106500,
+            "image": "catalog_export/Pet_Snake/models/Yaaaaaay!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nimbus",
+            "rarity_permille": 7,
+            "document_id": 5393460771713739910,
+            "image": "catalog_export/Pet_Snake/models/Nimbus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snakey Mouse",
+            "rarity_permille": 7,
+            "document_id": 5393578483882421257,
+            "image": "catalog_export/Pet_Snake/models/Snakey_Mouse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Dreams",
+            "rarity_permille": 7,
+            "document_id": 5393363267366185728,
+            "image": "catalog_export/Pet_Snake/models/Sweet_Dreams.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hisssmas",
+            "rarity_permille": 7,
+            "document_id": 5393558022658222342,
+            "image": "catalog_export/Pet_Snake/models/Hisssmas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fast Food",
+            "rarity_permille": 7,
+            "document_id": 5400334325705111296,
+            "image": "catalog_export/Pet_Snake/models/Fast_Food.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champagne",
+            "rarity_permille": 7,
+            "document_id": 5400286690222828931,
+            "image": "catalog_export/Pet_Snake/models/Champagne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coffee!",
+            "rarity_permille": 7,
+            "document_id": 5400090728044981638,
+            "image": "catalog_export/Pet_Snake/models/Coffee!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beer Mamba",
+            "rarity_permille": 7,
+            "document_id": 5397714288280367260,
+            "image": "catalog_export/Pet_Snake/models/Beer_Mamba.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deadline",
+            "rarity_permille": 10,
+            "document_id": 5393262606217671156,
+            "image": "catalog_export/Pet_Snake/models/Deadline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hooded",
+            "rarity_permille": 10,
+            "document_id": 5393439644769612068,
+            "image": "catalog_export/Pet_Snake/models/Hooded.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mistletoe",
+            "rarity_permille": 10,
+            "document_id": 5393597824120155504,
+            "image": "catalog_export/Pet_Snake/models/Mistletoe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Domination",
+            "rarity_permille": 10,
+            "document_id": 5393132546018014382,
+            "image": "catalog_export/Pet_Snake/models/Domination.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Water Snake",
+            "rarity_permille": 10,
+            "document_id": 5393158096778458366,
+            "image": "catalog_export/Pet_Snake/models/Water_Snake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Bomb",
+            "rarity_permille": 15,
+            "document_id": 5393487477820386967,
+            "image": "catalog_export/Pet_Snake/models/Cherry_Bomb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crayon",
+            "rarity_permille": 15,
+            "document_id": 5393536182749523572,
+            "image": "catalog_export/Pet_Snake/models/Crayon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pure Gold",
+            "rarity_permille": 15,
+            "document_id": 5397743893489937399,
+            "image": "catalog_export/Pet_Snake/models/Pure_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poopsicle",
+            "rarity_permille": 15,
+            "document_id": 5393320781549693514,
+            "image": "catalog_export/Pet_Snake/models/Poopsicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Durov’s Cap",
+            "rarity_permille": 15,
+            "document_id": 5393354445503362985,
+            "image": "catalog_export/Pet_Snake/models/Durov’s_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neko-San",
+            "rarity_permille": 15,
+            "document_id": 5393405804722287078,
+            "image": "catalog_export/Pet_Snake/models/Neko-San.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Libertarian",
+            "rarity_permille": 19,
+            "document_id": 5393147655712958739,
+            "image": "catalog_export/Pet_Snake/models/Libertarian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Leo",
+            "rarity_permille": 20,
+            "document_id": 5393115911609673644,
+            "image": "catalog_export/Pet_Snake/models/Pink_Leo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Bunny",
+            "rarity_permille": 20,
+            "document_id": 5393064354822253919,
+            "image": "catalog_export/Pet_Snake/models/Pink_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Mamba",
+            "rarity_permille": 20,
+            "document_id": 5393222817640640340,
+            "image": "catalog_export/Pet_Snake/models/Black_Mamba.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jungle",
+            "rarity_permille": 20,
+            "document_id": 5393187762117569388,
+            "image": "catalog_export/Pet_Snake/models/Jungle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King Cobra",
+            "rarity_permille": 20,
+            "document_id": 5393309073468843825,
+            "image": "catalog_export/Pet_Snake/models/King_Cobra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dalmatian",
+            "rarity_permille": 20,
+            "document_id": 5393246607464493206,
+            "image": "catalog_export/Pet_Snake/models/Dalmatian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketchy",
+            "rarity_permille": 20,
+            "document_id": 5393112776283550504,
+            "image": "catalog_export/Pet_Snake/models/Sketchy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luminous",
+            "rarity_permille": 20,
+            "document_id": 5393558774277499434,
+            "image": "catalog_export/Pet_Snake/models/Luminous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Froggy",
+            "rarity_permille": 20,
+            "document_id": 5393133989127026447,
+            "image": "catalog_export/Pet_Snake/models/Froggy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 20,
+            "document_id": 5391001847102202997,
+            "image": "catalog_export/Pet_Snake/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wiggly",
+            "rarity_permille": 30,
+            "document_id": 5393067430018835959,
+            "image": "catalog_export/Pet_Snake/models/Wiggly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Albino",
+            "rarity_permille": 40,
+            "document_id": 5402558371440129190,
+            "image": "catalog_export/Pet_Snake/models/Albino.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tempest",
+            "rarity_permille": 45,
+            "document_id": 5402469731905070969,
+            "image": "catalog_export/Pet_Snake/models/Tempest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa’s Helper",
+            "rarity_permille": 45,
+            "document_id": 5400079535360208499,
+            "image": "catalog_export/Pet_Snake/models/Santa’s_Helper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Venomous",
+            "rarity_permille": 45,
+            "document_id": 5402169140028926202,
+            "image": "catalog_export/Pet_Snake/models/Venomous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Viper",
+            "rarity_permille": 50,
+            "document_id": 5402586486296048225,
+            "image": "catalog_export/Pet_Snake/models/Lava_Viper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Bites",
+            "rarity_permille": 50,
+            "document_id": 5402072194027121115,
+            "image": "catalog_export/Pet_Snake/models/Sour_Bites.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold-Blooded",
+            "rarity_permille": 50,
+            "document_id": 5402186650610590541,
+            "image": "catalog_export/Pet_Snake/models/Cold-Blooded.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mojito",
+            "rarity_permille": 50,
+            "document_id": 5400102152657988970,
+            "image": "catalog_export/Pet_Snake/models/Mojito.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainforest",
+            "rarity_permille": 50,
+            "document_id": 5402617483075021203,
+            "image": "catalog_export/Pet_Snake/models/Rainforest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lollipop",
+            "rarity_permille": 50,
+            "document_id": 5402129385811635503,
+            "image": "catalog_export/Pet_Snake/models/Lollipop.tgs",
+            "downloaded": true
+        }
+    ]
+}

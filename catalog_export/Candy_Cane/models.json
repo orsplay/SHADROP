@@ -1,0 +1,357 @@
+{
+    "collection": "Candy Cane",
+    "gift_id": 6003373314888696650,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Masterpiece",
+            "rarity_permille": 6,
+            "document_id": 5341795205655848810,
+            "image": "catalog_export/Candy_Cane/models/Masterpiece.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Designer",
+            "rarity_permille": 6,
+            "document_id": 5341595369417501695,
+            "image": "catalog_export/Candy_Cane/models/Designer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mythic Candy",
+            "rarity_permille": 6,
+            "document_id": 5341705118716813611,
+            "image": "catalog_export/Candy_Cane/models/Mythic_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hex Pot",
+            "rarity_permille": 6,
+            "document_id": 5330545737119852562,
+            "image": "catalog_export/Candy_Cane/models/Hex_Pot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Weasley",
+            "rarity_permille": 6,
+            "document_id": 5341270798738939958,
+            "image": "catalog_export/Candy_Cane/models/Weasley.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Short Circuit",
+            "rarity_permille": 10,
+            "document_id": 5341657126752248464,
+            "image": "catalog_export/Candy_Cane/models/Short_Circuit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Discount",
+            "rarity_permille": 10,
+            "document_id": 5305573663389545694,
+            "image": "catalog_export/Candy_Cane/models/Discount.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grinch",
+            "rarity_permille": 10,
+            "document_id": 5339047259810064655,
+            "image": "catalog_export/Candy_Cane/models/Grinch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honeycomb",
+            "rarity_permille": 10,
+            "document_id": 5339181683696496957,
+            "image": "catalog_export/Candy_Cane/models/Honeycomb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Treat",
+            "rarity_permille": 10,
+            "document_id": 5341365189235209397,
+            "image": "catalog_export/Candy_Cane/models/Toxic_Treat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oblina",
+            "rarity_permille": 10,
+            "document_id": 5271589056055109697,
+            "image": "catalog_export/Candy_Cane/models/Oblina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldium",
+            "rarity_permille": 10,
+            "document_id": 5339468866684742229,
+            "image": "catalog_export/Candy_Cane/models/Goldium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Malfoy",
+            "rarity_permille": 10,
+            "document_id": 5332762683273929756,
+            "image": "catalog_export/Candy_Cane/models/Malfoy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Charm",
+            "rarity_permille": 20,
+            "document_id": 5341804186432465082,
+            "image": "catalog_export/Candy_Cane/models/Cherry_Charm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Demonius",
+            "rarity_permille": 20,
+            "document_id": 5282917633593730120,
+            "image": "catalog_export/Candy_Cane/models/Demonius.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sticky Sweet",
+            "rarity_permille": 20,
+            "document_id": 5339375657304485392,
+            "image": "catalog_export/Candy_Cane/models/Sticky_Sweet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hologlow",
+            "rarity_permille": 20,
+            "document_id": 5339049853970311443,
+            "image": "catalog_export/Candy_Cane/models/Hologlow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightmare",
+            "rarity_permille": 20,
+            "document_id": 5339424675766231692,
+            "image": "catalog_export/Candy_Cane/models/Nightmare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Wave",
+            "rarity_permille": 20,
+            "document_id": 5341336382889551208,
+            "image": "catalog_export/Candy_Cane/models/Neon_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovegood",
+            "rarity_permille": 20,
+            "document_id": 5334545983760001883,
+            "image": "catalog_export/Candy_Cane/models/Lovegood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Deal",
+            "rarity_permille": 20,
+            "document_id": 5305366568656463680,
+            "image": "catalog_export/Candy_Cane/models/Sweet_Deal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angelius",
+            "rarity_permille": 20,
+            "document_id": 5285152201998623459,
+            "image": "catalog_export/Candy_Cane/models/Angelius.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old School",
+            "rarity_permille": 20,
+            "document_id": 5341814498648943396,
+            "image": "catalog_export/Candy_Cane/models/Old_School.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lazy Nap",
+            "rarity_permille": 20,
+            "document_id": 5339045292715043567,
+            "image": "catalog_export/Candy_Cane/models/Lazy_Nap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Argento",
+            "rarity_permille": 20,
+            "document_id": 5303544329996889731,
+            "image": "catalog_export/Candy_Cane/models/Argento.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronzy",
+            "rarity_permille": 26,
+            "document_id": 5339037231061428396,
+            "image": "catalog_export/Candy_Cane/models/Bronzy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Colorfunk",
+            "rarity_permille": 26,
+            "document_id": 5339468995533762749,
+            "image": "catalog_export/Candy_Cane/models/Colorfunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Final Offer",
+            "rarity_permille": 26,
+            "document_id": 5305253310368867020,
+            "image": "catalog_export/Candy_Cane/models/Final_Offer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Negativus",
+            "rarity_permille": 26,
+            "document_id": 5339280510893977424,
+            "image": "catalog_export/Candy_Cane/models/Negativus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxicane",
+            "rarity_permille": 26,
+            "document_id": 5341422960840302937,
+            "image": "catalog_export/Candy_Cane/models/Toxicane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diggory",
+            "rarity_permille": 26,
+            "document_id": 5341736553582456078,
+            "image": "catalog_export/Candy_Cane/models/Diggory.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phoenix",
+            "rarity_permille": 26,
+            "document_id": 5339359168925034628,
+            "image": "catalog_export/Candy_Cane/models/Phoenix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Mango",
+            "rarity_permille": 26,
+            "document_id": 5289933136254234689,
+            "image": "catalog_export/Candy_Cane/models/Pink_Mango.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropico",
+            "rarity_permille": 26,
+            "document_id": 5339431809706913019,
+            "image": "catalog_export/Candy_Cane/models/Tropico.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Frost",
+            "rarity_permille": 26,
+            "document_id": 5339253877801775497,
+            "image": "catalog_export/Candy_Cane/models/Silver_Frost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Joker",
+            "rarity_permille": 26,
+            "document_id": 5339149772089488299,
+            "image": "catalog_export/Candy_Cane/models/Joker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "New Layer",
+            "rarity_permille": 26,
+            "document_id": 5339089560942963056,
+            "image": "catalog_export/Candy_Cane/models/New_Layer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peppy Pink",
+            "rarity_permille": 26,
+            "document_id": 5291849168409620714,
+            "image": "catalog_export/Candy_Cane/models/Peppy_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Bliss",
+            "rarity_permille": 26,
+            "document_id": 5339082869383918238,
+            "image": "catalog_export/Candy_Cane/models/Blue_Bliss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Berry",
+            "rarity_permille": 26,
+            "document_id": 5292010749374258102,
+            "image": "catalog_export/Candy_Cane/models/Violet_Berry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Pop",
+            "rarity_permille": 26,
+            "document_id": 5341713867565198160,
+            "image": "catalog_export/Candy_Cane/models/Polka_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovely Kiss",
+            "rarity_permille": 26,
+            "document_id": 5339463150083271333,
+            "image": "catalog_export/Candy_Cane/models/Lovely_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iceblink",
+            "rarity_permille": 26,
+            "document_id": 5292160119746881167,
+            "image": "catalog_export/Candy_Cane/models/Iceblink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minty Mirth",
+            "rarity_permille": 26,
+            "document_id": 5339485217625240503,
+            "image": "catalog_export/Candy_Cane/models/Minty_Mirth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Cane",
+            "rarity_permille": 26,
+            "document_id": 5341460954121008686,
+            "image": "catalog_export/Candy_Cane/models/Starry_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom",
+            "rarity_permille": 26,
+            "document_id": 5278718959464505585,
+            "image": "catalog_export/Candy_Cane/models/Phantom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amber Glitter",
+            "rarity_permille": 26,
+            "document_id": 5339416519623341798,
+            "image": "catalog_export/Candy_Cane/models/Amber_Glitter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Jelly",
+            "rarity_permille": 26,
+            "document_id": 5339158357729112594,
+            "image": "catalog_export/Candy_Cane/models/Golden_Jelly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lime Twist",
+            "rarity_permille": 26,
+            "document_id": 5292285193489513786,
+            "image": "catalog_export/Candy_Cane/models/Lime_Twist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Crush",
+            "rarity_permille": 26,
+            "document_id": 5339318895016702305,
+            "image": "catalog_export/Candy_Cane/models/Sugar_Crush.tgs",
+            "downloaded": true
+        }
+    ]
+}

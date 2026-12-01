@@ -1,0 +1,413 @@
+{
+    "collection": "Jack-in-the-Box",
+    "gift_id": 6005659564635063386,
+    "models_count": 58,
+    "models": [
+        {
+            "name": "Haunted House",
+            "rarity_permille": 3,
+            "document_id": 5429652236324073076,
+            "image": "catalog_export/Jack-in-the-Box/models/Haunted_House.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Splash",
+            "rarity_permille": 5,
+            "document_id": 5427017398442029285,
+            "image": "catalog_export/Jack-in-the-Box/models/Splash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Poo",
+            "rarity_permille": 5,
+            "document_id": 5424642105433680718,
+            "image": "catalog_export/Jack-in-the-Box/models/Happy_Poo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thinking Foot",
+            "rarity_permille": 5,
+            "document_id": 5422396005041597575,
+            "image": "catalog_export/Jack-in-the-Box/models/Thinking_Foot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crash TNT",
+            "rarity_permille": 5,
+            "document_id": 5429114669627370802,
+            "image": "catalog_export/Jack-in-the-Box/models/Crash_TNT.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luggage",
+            "rarity_permille": 5,
+            "document_id": 5427328757801187719,
+            "image": "catalog_export/Jack-in-the-Box/models/Luggage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toasted",
+            "rarity_permille": 5,
+            "document_id": 5420162922695389261,
+            "image": "catalog_export/Jack-in-the-Box/models/Toasted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sponge Box",
+            "rarity_permille": 5,
+            "document_id": 5424866727928292887,
+            "image": "catalog_export/Jack-in-the-Box/models/Sponge_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Treasure",
+            "rarity_permille": 5,
+            "document_id": 5413786588477945307,
+            "image": "catalog_export/Jack-in-the-Box/models/Treasure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Money Safe",
+            "rarity_permille": 7,
+            "document_id": 5424686884762709048,
+            "image": "catalog_export/Jack-in-the-Box/models/Money_Safe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat House",
+            "rarity_permille": 7,
+            "document_id": 5415676391268050355,
+            "image": "catalog_export/Jack-in-the-Box/models/Cat_House.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Top Prize",
+            "rarity_permille": 7,
+            "document_id": 5425050625543010251,
+            "image": "catalog_export/Jack-in-the-Box/models/Top_Prize.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pennywise",
+            "rarity_permille": 7,
+            "document_id": 5424722962487997139,
+            "image": "catalog_export/Jack-in-the-Box/models/Pennywise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "New Sneakers",
+            "rarity_permille": 8,
+            "document_id": 5427294277803729948,
+            "image": "catalog_export/Jack-in-the-Box/models/New_Sneakers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shy Pepe",
+            "rarity_permille": 10,
+            "document_id": 5422733714025113014,
+            "image": "catalog_export/Jack-in-the-Box/models/Shy_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mamma Mia",
+            "rarity_permille": 10,
+            "document_id": 5422639581226890933,
+            "image": "catalog_export/Jack-in-the-Box/models/Mamma_Mia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aliens",
+            "rarity_permille": 10,
+            "document_id": 5422488857939567994,
+            "image": "catalog_export/Jack-in-the-Box/models/Aliens.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peace Bro",
+            "rarity_permille": 10,
+            "document_id": 5422513399382698239,
+            "image": "catalog_export/Jack-in-the-Box/models/Peace_Bro.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Undead",
+            "rarity_permille": 10,
+            "document_id": 5418106234656027426,
+            "image": "catalog_export/Jack-in-the-Box/models/Undead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rubik’s Cube",
+            "rarity_permille": 15,
+            "document_id": 5413405762317742269,
+            "image": "catalog_export/Jack-in-the-Box/models/Rubik’s_Cube.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Let’s Rock",
+            "rarity_permille": 15,
+            "document_id": 5422698731516489839,
+            "image": "catalog_export/Jack-in-the-Box/models/Let’s_Rock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minifigure",
+            "rarity_permille": 15,
+            "document_id": 5424694130372540086,
+            "image": "catalog_export/Jack-in-the-Box/models/Minifigure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trash Panda",
+            "rarity_permille": 15,
+            "document_id": 5429362897262243732,
+            "image": "catalog_export/Jack-in-the-Box/models/Trash_Panda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Piñata",
+            "rarity_permille": 15,
+            "document_id": 5424918366320097871,
+            "image": "catalog_export/Jack-in-the-Box/models/Piñata.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fake Flower",
+            "rarity_permille": 15,
+            "document_id": 5427171772451547009,
+            "image": "catalog_export/Jack-in-the-Box/models/Fake_Flower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bombox",
+            "rarity_permille": 15,
+            "document_id": 5420407460953353403,
+            "image": "catalog_export/Jack-in-the-Box/models/Bombox.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Muerte",
+            "rarity_permille": 15,
+            "document_id": 5427170209083451276,
+            "image": "catalog_export/Jack-in-the-Box/models/Santa_Muerte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Bunny",
+            "rarity_permille": 15,
+            "document_id": 5418294083640649807,
+            "image": "catalog_export/Jack-in-the-Box/models/Pink_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Recursion",
+            "rarity_permille": 15,
+            "document_id": 5426926061667510369,
+            "image": "catalog_export/Jack-in-the-Box/models/Recursion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Joker",
+            "rarity_permille": 15,
+            "document_id": 5424784475009611113,
+            "image": "catalog_export/Jack-in-the-Box/models/Joker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucifer",
+            "rarity_permille": 15,
+            "document_id": 5422606986720077963,
+            "image": "catalog_export/Jack-in-the-Box/models/Lucifer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prank Spider",
+            "rarity_permille": 15,
+            "document_id": 5425119594127847837,
+            "image": "catalog_export/Jack-in-the-Box/models/Prank_Spider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 16,
+            "document_id": 5422730351065722299,
+            "image": "catalog_export/Jack-in-the-Box/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amogus",
+            "rarity_permille": 20,
+            "document_id": 5429495285334176772,
+            "image": "catalog_export/Jack-in-the-Box/models/Amogus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Piranha Plant",
+            "rarity_permille": 20,
+            "document_id": 5427393865210426119,
+            "image": "catalog_export/Jack-in-the-Box/models/Piranha_Plant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maneki Neko",
+            "rarity_permille": 20,
+            "document_id": 5425116282708061390,
+            "image": "catalog_export/Jack-in-the-Box/models/Maneki_Neko.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matryoshka",
+            "rarity_permille": 20,
+            "document_id": 5422603022465266051,
+            "image": "catalog_export/Jack-in-the-Box/models/Matryoshka.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spaceship",
+            "rarity_permille": 20,
+            "document_id": 5422488063370621668,
+            "image": "catalog_export/Jack-in-the-Box/models/Spaceship.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Terror",
+            "rarity_permille": 20,
+            "document_id": 5422488411262968935,
+            "image": "catalog_export/Jack-in-the-Box/models/Night_Terror.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jack-a-Snake",
+            "rarity_permille": 20,
+            "document_id": 5427315035380673115,
+            "image": "catalog_export/Jack-in-the-Box/models/Jack-a-Snake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Christmas",
+            "rarity_permille": 25,
+            "document_id": 5422572485247791253,
+            "image": "catalog_export/Jack-in-the-Box/models/Christmas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beetle Juice",
+            "rarity_permille": 25,
+            "document_id": 5425092424164733439,
+            "image": "catalog_export/Jack-in-the-Box/models/Beetle_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teddy Bear",
+            "rarity_permille": 25,
+            "document_id": 5422875125823335152,
+            "image": "catalog_export/Jack-in-the-Box/models/Teddy_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Friend",
+            "rarity_permille": 25,
+            "document_id": 5427267722020941332,
+            "image": "catalog_export/Jack-in-the-Box/models/Blue_Friend.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Knockdown",
+            "rarity_permille": 30,
+            "document_id": 5420144643314575252,
+            "image": "catalog_export/Jack-in-the-Box/models/Knockdown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Super Block",
+            "rarity_permille": 30,
+            "document_id": 5420306859934381670,
+            "image": "catalog_export/Jack-in-the-Box/models/Super_Block.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dentures",
+            "rarity_permille": 30,
+            "document_id": 5418209794907466787,
+            "image": "catalog_export/Jack-in-the-Box/models/Dentures.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cockcrow",
+            "rarity_permille": 30,
+            "document_id": 5420162806731270952,
+            "image": "catalog_export/Jack-in-the-Box/models/Cockcrow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wonderland",
+            "rarity_permille": 30,
+            "document_id": 5420572971813071819,
+            "image": "catalog_export/Jack-in-the-Box/models/Wonderland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thumbs Up",
+            "rarity_permille": 30,
+            "document_id": 5418188612128762929,
+            "image": "catalog_export/Jack-in-the-Box/models/Thumbs_Up.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trickster",
+            "rarity_permille": 30,
+            "document_id": 5427058097552126603,
+            "image": "catalog_export/Jack-in-the-Box/models/Trickster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bouquet",
+            "rarity_permille": 30,
+            "document_id": 5426837812974480015,
+            "image": "catalog_export/Jack-in-the-Box/models/Bouquet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lunch Break",
+            "rarity_permille": 30,
+            "document_id": 5424718938103636935,
+            "image": "catalog_export/Jack-in-the-Box/models/Lunch_Break.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tombstone",
+            "rarity_permille": 30,
+            "document_id": 5425037951094516893,
+            "image": "catalog_export/Jack-in-the-Box/models/Tombstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doghouse",
+            "rarity_permille": 30,
+            "document_id": 5429648405213246511,
+            "image": "catalog_export/Jack-in-the-Box/models/Doghouse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Music Box",
+            "rarity_permille": 30,
+            "document_id": 5422754072170097072,
+            "image": "catalog_export/Jack-in-the-Box/models/Music_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oktoberfest",
+            "rarity_permille": 30,
+            "document_id": 5422682951806642574,
+            "image": "catalog_export/Jack-in-the-Box/models/Oktoberfest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doughnut",
+            "rarity_permille": 30,
+            "document_id": 5422800943148199619,
+            "image": "catalog_export/Jack-in-the-Box/models/Doughnut.tgs",
+            "downloaded": true
+        }
+    ]
+}

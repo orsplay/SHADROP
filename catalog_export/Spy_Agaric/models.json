@@ -1,0 +1,567 @@
+{
+    "collection": "Spy Agaric",
+    "gift_id": 5821261908354794038,
+    "models_count": 80,
+    "models": [
+        {
+            "name": "Amour Touch",
+            "rarity_permille": 2,
+            "document_id": 5420112813311944631,
+            "image": "catalog_export/Spy_Agaric/models/Amour_Touch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nosferatu",
+            "rarity_permille": 2,
+            "document_id": 5429107771909890383,
+            "image": "catalog_export/Spy_Agaric/models/Nosferatu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radiance",
+            "rarity_permille": 2,
+            "document_id": 5406579753614337022,
+            "image": "catalog_export/Spy_Agaric/models/Radiance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shrek Shroom",
+            "rarity_permille": 2,
+            "document_id": 5420161582665591177,
+            "image": "catalog_export/Spy_Agaric/models/Shrek_Shroom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blooming Cap",
+            "rarity_permille": 2,
+            "document_id": 5429131901036159192,
+            "image": "catalog_export/Spy_Agaric/models/Blooming_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Safari",
+            "rarity_permille": 5,
+            "document_id": 5420085089298051105,
+            "image": "catalog_export/Spy_Agaric/models/Safari.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Glow",
+            "rarity_permille": 5,
+            "document_id": 5431440128130178213,
+            "image": "catalog_export/Spy_Agaric/models/Ruby_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Glow",
+            "rarity_permille": 5,
+            "document_id": 5420092468051861920,
+            "image": "catalog_export/Spy_Agaric/models/Rainbow_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Savannah",
+            "rarity_permille": 5,
+            "document_id": 5427289488915193885,
+            "image": "catalog_export/Spy_Agaric/models/Savannah.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald Trip",
+            "rarity_permille": 5,
+            "document_id": 5420193077660771239,
+            "image": "catalog_export/Spy_Agaric/models/Emerald_Trip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zebra Cap",
+            "rarity_permille": 5,
+            "document_id": 5420631842929794991,
+            "image": "catalog_export/Spy_Agaric/models/Zebra_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cloudy Night",
+            "rarity_permille": 5,
+            "document_id": 5431808193942542257,
+            "image": "catalog_export/Spy_Agaric/models/Cloudy_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Gold",
+            "rarity_permille": 5,
+            "document_id": 5420187661707009051,
+            "image": "catalog_export/Spy_Agaric/models/Royal_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Jelly",
+            "rarity_permille": 5,
+            "document_id": 5431451355174689602,
+            "image": "catalog_export/Spy_Agaric/models/Ghost_Jelly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Glow",
+            "rarity_permille": 5,
+            "document_id": 5420139867310940049,
+            "image": "catalog_export/Spy_Agaric/models/Sunset_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Cold",
+            "rarity_permille": 5,
+            "document_id": 5420545539856949657,
+            "image": "catalog_export/Spy_Agaric/models/Ice_Cold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Die Agaric",
+            "rarity_permille": 5,
+            "document_id": 5433769031196761467,
+            "image": "catalog_export/Spy_Agaric/models/Die_Agaric.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "RoboCap",
+            "rarity_permille": 5,
+            "document_id": 5431542782143519579,
+            "image": "catalog_export/Spy_Agaric/models/RoboCap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mickey Cap",
+            "rarity_permille": 5,
+            "document_id": 5429453005676108498,
+            "image": "catalog_export/Spy_Agaric/models/Mickey_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nitrous",
+            "rarity_permille": 5,
+            "document_id": 5420260993978622628,
+            "image": "catalog_export/Spy_Agaric/models/Nitrous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Mania",
+            "rarity_permille": 5,
+            "document_id": 5431690739471902152,
+            "image": "catalog_export/Spy_Agaric/models/Pepe_Mania.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evil Eye",
+            "rarity_permille": 5,
+            "document_id": 5429517039343525898,
+            "image": "catalog_export/Spy_Agaric/models/Evil_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Square Cap",
+            "rarity_permille": 5,
+            "document_id": 5424732209552583712,
+            "image": "catalog_export/Spy_Agaric/models/Square_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Star",
+            "rarity_permille": 5,
+            "document_id": 5426958746368630587,
+            "image": "catalog_export/Spy_Agaric/models/Ocean_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bliss",
+            "rarity_permille": 10,
+            "document_id": 5420527011368035095,
+            "image": "catalog_export/Spy_Agaric/models/Bliss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Stuff",
+            "rarity_permille": 10,
+            "document_id": 5424885196287665554,
+            "image": "catalog_export/Spy_Agaric/models/Hot_Stuff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scaly Cap",
+            "rarity_permille": 10,
+            "document_id": 5427048017263879964,
+            "image": "catalog_export/Spy_Agaric/models/Scaly_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiger’s Eye",
+            "rarity_permille": 10,
+            "document_id": 5420592548274003407,
+            "image": "catalog_export/Spy_Agaric/models/Tiger’s_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wizard Cap",
+            "rarity_permille": 10,
+            "document_id": 5431683103020047147,
+            "image": "catalog_export/Spy_Agaric/models/Wizard_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marshmallow",
+            "rarity_permille": 10,
+            "document_id": 5429123306806598369,
+            "image": "catalog_export/Spy_Agaric/models/Marshmallow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miner’s Bloom",
+            "rarity_permille": 10,
+            "document_id": 5431356367677971599,
+            "image": "catalog_export/Spy_Agaric/models/Miner’s_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teleshroom",
+            "rarity_permille": 10,
+            "document_id": 5429242792796775690,
+            "image": "catalog_export/Spy_Agaric/models/Teleshroom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "D’oh! Shroom",
+            "rarity_permille": 10,
+            "document_id": 5420478126050272711,
+            "image": "catalog_export/Spy_Agaric/models/D’oh!_Shroom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Safari Glam",
+            "rarity_permille": 10,
+            "document_id": 5427187831334268364,
+            "image": "catalog_export/Spy_Agaric/models/Safari_Glam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mirage",
+            "rarity_permille": 10,
+            "document_id": 5427068572977357374,
+            "image": "catalog_export/Spy_Agaric/models/Mirage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Acid Trip",
+            "rarity_permille": 10,
+            "document_id": 5431402130554511405,
+            "image": "catalog_export/Spy_Agaric/models/Acid_Trip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunspot",
+            "rarity_permille": 10,
+            "document_id": 5431342078321778870,
+            "image": "catalog_export/Spy_Agaric/models/Sunspot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skin Cap",
+            "rarity_permille": 15,
+            "document_id": 5420133124212287339,
+            "image": "catalog_export/Spy_Agaric/models/Skin_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lab Rat",
+            "rarity_permille": 15,
+            "document_id": 5406788411715510501,
+            "image": "catalog_export/Spy_Agaric/models/Lab_Rat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red X",
+            "rarity_permille": 15,
+            "document_id": 5424816768868705991,
+            "image": "catalog_export/Spy_Agaric/models/Red_X.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Metal",
+            "rarity_permille": 15,
+            "document_id": 5431750143164572464,
+            "image": "catalog_export/Spy_Agaric/models/Liquid_Metal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dalmatin",
+            "rarity_permille": 15,
+            "document_id": 5400289280088107875,
+            "image": "catalog_export/Spy_Agaric/models/Dalmatin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Sea",
+            "rarity_permille": 15,
+            "document_id": 5420640883835956560,
+            "image": "catalog_export/Spy_Agaric/models/Copper_Sea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prime Night",
+            "rarity_permille": 15,
+            "document_id": 5431509865514165244,
+            "image": "catalog_export/Spy_Agaric/models/Prime_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prime Day",
+            "rarity_permille": 15,
+            "document_id": 5431519297262345531,
+            "image": "catalog_export/Spy_Agaric/models/Prime_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Dust",
+            "rarity_permille": 15,
+            "document_id": 5431540153623536167,
+            "image": "catalog_export/Spy_Agaric/models/Golden_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wet Fungus",
+            "rarity_permille": 15,
+            "document_id": 5429213316436222520,
+            "image": "catalog_export/Spy_Agaric/models/Wet_Fungus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypnotoad",
+            "rarity_permille": 15,
+            "document_id": 5429645660729141287,
+            "image": "catalog_export/Spy_Agaric/models/Hypnotoad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bag Pipe",
+            "rarity_permille": 15,
+            "document_id": 5429240181456660368,
+            "image": "catalog_export/Spy_Agaric/models/Bag_Pipe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kilt Cap",
+            "rarity_permille": 15,
+            "document_id": 5429601813408017361,
+            "image": "catalog_export/Spy_Agaric/models/Kilt_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lime Pop",
+            "rarity_permille": 15,
+            "document_id": 5431427634070312892,
+            "image": "catalog_export/Spy_Agaric/models/Lime_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mercury Drops",
+            "rarity_permille": 15,
+            "document_id": 5431439067273259543,
+            "image": "catalog_export/Spy_Agaric/models/Mercury_Drops.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milka",
+            "rarity_permille": 15,
+            "document_id": 5431363553158257777,
+            "image": "catalog_export/Spy_Agaric/models/Milka.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Carnaval",
+            "rarity_permille": 15,
+            "document_id": 5431513408862184232,
+            "image": "catalog_export/Spy_Agaric/models/Dark_Carnaval.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twister",
+            "rarity_permille": 15,
+            "document_id": 5431855576021753431,
+            "image": "catalog_export/Spy_Agaric/models/Twister.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Dot",
+            "rarity_permille": 15,
+            "document_id": 5429514445183280108,
+            "image": "catalog_export/Spy_Agaric/models/Polka_Dot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheeto",
+            "rarity_permille": 20,
+            "document_id": 5407032937088574602,
+            "image": "catalog_export/Spy_Agaric/models/Cheeto.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nighteye",
+            "rarity_permille": 20,
+            "document_id": 5399885299759209892,
+            "image": "catalog_export/Spy_Agaric/models/Nighteye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Truffle Trip",
+            "rarity_permille": 20,
+            "document_id": 5406606365231703846,
+            "image": "catalog_export/Spy_Agaric/models/Truffle_Trip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monoshroom",
+            "rarity_permille": 20,
+            "document_id": 5406848128940794199,
+            "image": "catalog_export/Spy_Agaric/models/Monoshroom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Acidic",
+            "rarity_permille": 20,
+            "document_id": 5400258953324030206,
+            "image": "catalog_export/Spy_Agaric/models/Acidic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Haze",
+            "rarity_permille": 20,
+            "document_id": 5400272873313036273,
+            "image": "catalog_export/Spy_Agaric/models/Lemon_Haze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunburst",
+            "rarity_permille": 20,
+            "document_id": 5400377412817016478,
+            "image": "catalog_export/Spy_Agaric/models/Sunburst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Merry Cap",
+            "rarity_permille": 20,
+            "document_id": 5409266590665432526,
+            "image": "catalog_export/Spy_Agaric/models/Merry_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinecap",
+            "rarity_permille": 20,
+            "document_id": 5398063786949108915,
+            "image": "catalog_export/Spy_Agaric/models/Pinecap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cloudy",
+            "rarity_permille": 20,
+            "document_id": 5400126234539613616,
+            "image": "catalog_export/Spy_Agaric/models/Cloudy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mysctic",
+            "rarity_permille": 20,
+            "document_id": 5400341867667677965,
+            "image": "catalog_export/Spy_Agaric/models/Mysctic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Drop",
+            "rarity_permille": 20,
+            "document_id": 5420507589525920762,
+            "image": "catalog_export/Spy_Agaric/models/Cherry_Drop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "DuskBloom",
+            "rarity_permille": 20,
+            "document_id": 5427238018027119084,
+            "image": "catalog_export/Spy_Agaric/models/DuskBloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Camo",
+            "rarity_permille": 20,
+            "document_id": 5431660829319652046,
+            "image": "catalog_export/Spy_Agaric/models/Camo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Gummy",
+            "rarity_permille": 20,
+            "document_id": 5426900403532884354,
+            "image": "catalog_export/Spy_Agaric/models/Sour_Gummy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Limelight",
+            "rarity_permille": 20,
+            "document_id": 5425120225488034589,
+            "image": "catalog_export/Spy_Agaric/models/Limelight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixie Cap",
+            "rarity_permille": 20,
+            "document_id": 5398012767032597863,
+            "image": "catalog_export/Spy_Agaric/models/Pixie_Cap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Lamp",
+            "rarity_permille": 20,
+            "document_id": 5427098826726990170,
+            "image": "catalog_export/Spy_Agaric/models/Lava_Lamp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bleached",
+            "rarity_permille": 20,
+            "document_id": 5406882613233216178,
+            "image": "catalog_export/Spy_Agaric/models/Bleached.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Periwinkle",
+            "rarity_permille": 20,
+            "document_id": 5407023690023983659,
+            "image": "catalog_export/Spy_Agaric/models/Periwinkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Light",
+            "rarity_permille": 20,
+            "document_id": 5406665859118686360,
+            "image": "catalog_export/Spy_Agaric/models/Night_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Neon",
+            "rarity_permille": 20,
+            "document_id": 5406596001475616516,
+            "image": "catalog_export/Spy_Agaric/models/Pink_Neon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fungal Dew",
+            "rarity_permille": 20,
+            "document_id": 5420430018121589806,
+            "image": "catalog_export/Spy_Agaric/models/Fungal_Dew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Herbalist",
+            "rarity_permille": 20,
+            "document_id": 5407049614446582878,
+            "image": "catalog_export/Spy_Agaric/models/Herbalist.tgs",
+            "downloaded": true
+        }
+    ]
+}

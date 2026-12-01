@@ -1,0 +1,357 @@
+{
+    "collection": "Plush Pepe",
+    "gift_id": 5936013938331222567,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Gucci Leap",
+            "rarity_permille": 10,
+            "document_id": 5422606814921386856,
+            "image": "catalog_export/Plush_Pepe/models/Gucci_Leap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Louis Vuittoad",
+            "rarity_permille": 10,
+            "document_id": 5424914711302924658,
+            "image": "catalog_export/Plush_Pepe/models/Louis_Vuittoad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald Plush",
+            "rarity_permille": 10,
+            "document_id": 5422464664388790603,
+            "image": "catalog_export/Plush_Pepe/models/Emerald_Plush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steel Frog",
+            "rarity_permille": 10,
+            "document_id": 5424878564858159334,
+            "image": "catalog_export/Plush_Pepe/models/Steel_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midas Pepe",
+            "rarity_permille": 10,
+            "document_id": 5422584575580726060,
+            "image": "catalog_export/Plush_Pepe/models/Midas_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magnate",
+            "rarity_permille": 10,
+            "document_id": 5424992892592613188,
+            "image": "catalog_export/Plush_Pepe/models/Magnate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Puppy Pug",
+            "rarity_permille": 10,
+            "document_id": 5422871299007471858,
+            "image": "catalog_export/Plush_Pepe/models/Puppy_Pug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fifty Shades",
+            "rarity_permille": 10,
+            "document_id": 5425072873473601813,
+            "image": "catalog_export/Plush_Pepe/models/Fifty_Shades.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Donatello",
+            "rarity_permille": 10,
+            "document_id": 5422431713399696390,
+            "image": "catalog_export/Plush_Pepe/models/Donatello.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cozy Galaxy",
+            "rarity_permille": 10,
+            "document_id": 5422668031090255672,
+            "image": "catalog_export/Plush_Pepe/models/Cozy_Galaxy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ninja Mike",
+            "rarity_permille": 10,
+            "document_id": 5424933527554646594,
+            "image": "catalog_export/Plush_Pepe/models/Ninja_Mike.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toading...",
+            "rarity_permille": 10,
+            "document_id": 5422525618564654353,
+            "image": "catalog_export/Plush_Pepe/models/Toading.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leonardo",
+            "rarity_permille": 10,
+            "document_id": 5424844883724620357,
+            "image": "catalog_export/Plush_Pepe/models/Leonardo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raphael",
+            "rarity_permille": 10,
+            "document_id": 5424860912542573983,
+            "image": "catalog_export/Plush_Pepe/models/Raphael.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kung Fu Pepe",
+            "rarity_permille": 20,
+            "document_id": 5424654517889161293,
+            "image": "catalog_export/Plush_Pepe/models/Kung_Fu_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amalgam",
+            "rarity_permille": 20,
+            "document_id": 5422547574437472509,
+            "image": "catalog_export/Plush_Pepe/models/Amalgam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Pepe",
+            "rarity_permille": 20,
+            "document_id": 5422857275939253795,
+            "image": "catalog_export/Plush_Pepe/models/Santa_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "X-Ray",
+            "rarity_permille": 20,
+            "document_id": 5424897213606159288,
+            "image": "catalog_export/Plush_Pepe/models/X-Ray.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emo Boi",
+            "rarity_permille": 20,
+            "document_id": 5422848359587146620,
+            "image": "catalog_export/Plush_Pepe/models/Emo_Boi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marble",
+            "rarity_permille": 20,
+            "document_id": 5422383699960293216,
+            "image": "catalog_export/Plush_Pepe/models/Marble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Galaxy",
+            "rarity_permille": 20,
+            "document_id": 5424760337293402339,
+            "image": "catalog_export/Plush_Pepe/models/Pink_Galaxy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess",
+            "rarity_permille": 20,
+            "document_id": 5424963781304278698,
+            "image": "catalog_export/Plush_Pepe/models/Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frozen",
+            "rarity_permille": 20,
+            "document_id": 5424697553461469127,
+            "image": "catalog_export/Plush_Pepe/models/Frozen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Latex",
+            "rarity_permille": 20,
+            "document_id": 5424842693291300942,
+            "image": "catalog_export/Plush_Pepe/models/Pink_Latex.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketchy",
+            "rarity_permille": 20,
+            "document_id": 5422563216708365247,
+            "image": "catalog_export/Plush_Pepe/models/Sketchy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Pepple",
+            "rarity_permille": 20,
+            "document_id": 5422556907401407999,
+            "image": "catalog_export/Plush_Pepe/models/Red_Pepple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milano",
+            "rarity_permille": 20,
+            "document_id": 5424743393647419078,
+            "image": "catalog_export/Plush_Pepe/models/Milano.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Christmas",
+            "rarity_permille": 20,
+            "document_id": 5422343627915422286,
+            "image": "catalog_export/Plush_Pepe/models/Christmas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Two Face",
+            "rarity_permille": 20,
+            "document_id": 5424745708634790411,
+            "image": "catalog_export/Plush_Pepe/models/Two_Face.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Birmingham",
+            "rarity_permille": 20,
+            "document_id": 5422842153359404595,
+            "image": "catalog_export/Plush_Pepe/models/Birmingham.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe La Rana",
+            "rarity_permille": 20,
+            "document_id": 5424765306570563109,
+            "image": "catalog_export/Plush_Pepe/models/Pepe_La_Rana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barcelona",
+            "rarity_permille": 20,
+            "document_id": 5422334926311681026,
+            "image": "catalog_export/Plush_Pepe/models/Barcelona.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stripes",
+            "rarity_permille": 20,
+            "document_id": 5424892691005595203,
+            "image": "catalog_export/Plush_Pepe/models/Stripes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yellow Purp",
+            "rarity_permille": 20,
+            "document_id": 5424923125143857057,
+            "image": "catalog_export/Plush_Pepe/models/Yellow_Purp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset",
+            "rarity_permille": 20,
+            "document_id": 5425045866719241525,
+            "image": "catalog_export/Plush_Pepe/models/Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bavaria",
+            "rarity_permille": 20,
+            "document_id": 5424773600152410617,
+            "image": "catalog_export/Plush_Pepe/models/Bavaria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gummy Frog",
+            "rarity_permille": 30,
+            "document_id": 5424813272765330422,
+            "image": "catalog_export/Plush_Pepe/models/Gummy_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yellow Hug",
+            "rarity_permille": 30,
+            "document_id": 5424953443317998789,
+            "image": "catalog_export/Plush_Pepe/models/Yellow_Hug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin",
+            "rarity_permille": 30,
+            "document_id": 5424690578434581413,
+            "image": "catalog_export/Plush_Pepe/models/Pumpkin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hue Jester",
+            "rarity_permille": 30,
+            "document_id": 5422821717905009997,
+            "image": "catalog_export/Plush_Pepe/models/Hue_Jester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Menace",
+            "rarity_permille": 30,
+            "document_id": 5425082545739951006,
+            "image": "catalog_export/Plush_Pepe/models/Red_Menace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Dots",
+            "rarity_permille": 30,
+            "document_id": 5424934983548560744,
+            "image": "catalog_export/Plush_Pepe/models/Polka_Dots.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Dart",
+            "rarity_permille": 30,
+            "document_id": 5422627061397220424,
+            "image": "catalog_export/Plush_Pepe/models/Poison_Dart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spectrum",
+            "rarity_permille": 30,
+            "document_id": 5422543107671485267,
+            "image": "catalog_export/Plush_Pepe/models/Spectrum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eggplant",
+            "rarity_permille": 30,
+            "document_id": 5422347441846381240,
+            "image": "catalog_export/Plush_Pepe/models/Eggplant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropical",
+            "rarity_permille": 30,
+            "document_id": 5422796012525744455,
+            "image": "catalog_export/Plush_Pepe/models/Tropical.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepemint",
+            "rarity_permille": 30,
+            "document_id": 5424923975547377257,
+            "image": "catalog_export/Plush_Pepe/models/Pepemint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aqua Plush",
+            "rarity_permille": 30,
+            "document_id": 5425144049671627237,
+            "image": "catalog_export/Plush_Pepe/models/Aqua_Plush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hothead",
+            "rarity_permille": 30,
+            "document_id": 5422676844363149011,
+            "image": "catalog_export/Plush_Pepe/models/Hothead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Heart",
+            "rarity_permille": 30,
+            "document_id": 5424955857089616771,
+            "image": "catalog_export/Plush_Pepe/models/Cold_Heart.tgs",
+            "downloaded": true
+        }
+    ]
+}

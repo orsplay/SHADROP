@@ -1,0 +1,357 @@
+{
+    "collection": "Astral Shard",
+    "gift_id": 5933629604416717361,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Eve’s Apple",
+            "rarity_permille": 8,
+            "document_id": 5235650869961186864,
+            "image": "catalog_export/Astral_Shard/models/Eve’s_Apple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elven Might",
+            "rarity_permille": 8,
+            "document_id": 5228911598122330170,
+            "image": "catalog_export/Astral_Shard/models/Elven_Might.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Soul",
+            "rarity_permille": 8,
+            "document_id": 5231048980007250548,
+            "image": "catalog_export/Astral_Shard/models/Dark_Soul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Excalibrite",
+            "rarity_permille": 13,
+            "document_id": 5235477774189225492,
+            "image": "catalog_export/Astral_Shard/models/Excalibrite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nectarite",
+            "rarity_permille": 13,
+            "document_id": 5228868601204732845,
+            "image": "catalog_export/Astral_Shard/models/Nectarite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Punk",
+            "rarity_permille": 13,
+            "document_id": 5237722654810597423,
+            "image": "catalog_export/Astral_Shard/models/Crystal_Punk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquarium",
+            "rarity_permille": 13,
+            "document_id": 5230972439395068561,
+            "image": "catalog_export/Astral_Shard/models/Aquarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Muffin",
+            "rarity_permille": 13,
+            "document_id": 5235851831480970469,
+            "image": "catalog_export/Astral_Shard/models/Muffin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovestone",
+            "rarity_permille": 13,
+            "document_id": 5238089586751593236,
+            "image": "catalog_export/Astral_Shard/models/Lovestone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arctite",
+            "rarity_permille": 17,
+            "document_id": 5228888010161941058,
+            "image": "catalog_export/Astral_Shard/models/Arctite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fractured",
+            "rarity_permille": 17,
+            "document_id": 5231184237117336335,
+            "image": "catalog_export/Astral_Shard/models/Fractured.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blender",
+            "rarity_permille": 17,
+            "document_id": 5231256603021304047,
+            "image": "catalog_export/Astral_Shard/models/Blender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ivy Vine",
+            "rarity_permille": 17,
+            "document_id": 5237984153894411241,
+            "image": "catalog_export/Astral_Shard/models/Ivy_Vine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbed",
+            "rarity_permille": 17,
+            "document_id": 5228875206864432045,
+            "image": "catalog_export/Astral_Shard/models/Barbed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warholite",
+            "rarity_permille": 20,
+            "document_id": 5229203780452509411,
+            "image": "catalog_export/Astral_Shard/models/Warholite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uranium",
+            "rarity_permille": 20,
+            "document_id": 5235506120973377950,
+            "image": "catalog_export/Astral_Shard/models/Uranium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bogartite",
+            "rarity_permille": 20,
+            "document_id": 5229057837463789792,
+            "image": "catalog_export/Astral_Shard/models/Bogartite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold 999",
+            "rarity_permille": 20,
+            "document_id": 5228988078604969573,
+            "image": "catalog_export/Astral_Shard/models/Gold_999.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pure Silver",
+            "rarity_permille": 20,
+            "document_id": 5231070734016607712,
+            "image": "catalog_export/Astral_Shard/models/Pure_Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nouveau Gold",
+            "rarity_permille": 20,
+            "document_id": 5235774766882773613,
+            "image": "catalog_export/Astral_Shard/models/Nouveau_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jurassic",
+            "rarity_permille": 20,
+            "document_id": 5229213023222131686,
+            "image": "catalog_export/Astral_Shard/models/Jurassic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gramite",
+            "rarity_permille": 20,
+            "document_id": 5231409757260111786,
+            "image": "catalog_export/Astral_Shard/models/Gramite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Galactite",
+            "rarity_permille": 20,
+            "document_id": 5228909326084630459,
+            "image": "catalog_export/Astral_Shard/models/Galactite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Premium",
+            "rarity_permille": 20,
+            "document_id": 5231351100891749937,
+            "image": "catalog_export/Astral_Shard/models/Premium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Art",
+            "rarity_permille": 20,
+            "document_id": 5235686127347720748,
+            "image": "catalog_export/Astral_Shard/models/Silver_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Labradorite",
+            "rarity_permille": 23,
+            "document_id": 5229057940543005628,
+            "image": "catalog_export/Astral_Shard/models/Labradorite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Opal",
+            "rarity_permille": 23,
+            "document_id": 5231184713858703552,
+            "image": "catalog_export/Astral_Shard/models/White_Opal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "RGB-ite",
+            "rarity_permille": 23,
+            "document_id": 5231310659479693336,
+            "image": "catalog_export/Astral_Shard/models/RGB-ite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonstone",
+            "rarity_permille": 23,
+            "document_id": 5228724745570116166,
+            "image": "catalog_export/Astral_Shard/models/Moonstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glowstone",
+            "rarity_permille": 23,
+            "document_id": 5231134836403494883,
+            "image": "catalog_export/Astral_Shard/models/Glowstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Diamond",
+            "rarity_permille": 23,
+            "document_id": 5231150598933470872,
+            "image": "catalog_export/Astral_Shard/models/Black_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "True Opal",
+            "rarity_permille": 23,
+            "document_id": 5228778054704195989,
+            "image": "catalog_export/Astral_Shard/models/True_Opal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Jasper",
+            "rarity_permille": 24,
+            "document_id": 5228884879130782046,
+            "image": "catalog_export/Astral_Shard/models/Ocean_Jasper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire",
+            "rarity_permille": 24,
+            "document_id": 5228981786477881645,
+            "image": "catalog_export/Astral_Shard/models/Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 24,
+            "document_id": 5228790643253340034,
+            "image": "catalog_export/Astral_Shard/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spinel",
+            "rarity_permille": 24,
+            "document_id": 5228847641764324578,
+            "image": "catalog_export/Astral_Shard/models/Spinel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 24,
+            "document_id": 5228869674946556294,
+            "image": "catalog_export/Astral_Shard/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquamarine",
+            "rarity_permille": 24,
+            "document_id": 5231175642887776933,
+            "image": "catalog_export/Astral_Shard/models/Aquamarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunstone",
+            "rarity_permille": 24,
+            "document_id": 5228728782839375852,
+            "image": "catalog_export/Astral_Shard/models/Sunstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrine",
+            "rarity_permille": 24,
+            "document_id": 5228801380671579872,
+            "image": "catalog_export/Astral_Shard/models/Citrine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ammolite",
+            "rarity_permille": 24,
+            "document_id": 5231236932071091733,
+            "image": "catalog_export/Astral_Shard/models/Ammolite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Garnet",
+            "rarity_permille": 24,
+            "document_id": 5228879463177019590,
+            "image": "catalog_export/Astral_Shard/models/Garnet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tourmaline",
+            "rarity_permille": 24,
+            "document_id": 5228894873519685084,
+            "image": "catalog_export/Astral_Shard/models/Tourmaline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Flossite",
+            "rarity_permille": 24,
+            "document_id": 5229220865832412484,
+            "image": "catalog_export/Astral_Shard/models/Candy_Flossite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Fuchsite",
+            "rarity_permille": 24,
+            "document_id": 5229170335542175398,
+            "image": "catalog_export/Astral_Shard/models/Ruby_Fuchsite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ethereal",
+            "rarity_permille": 24,
+            "document_id": 5228725956750894991,
+            "image": "catalog_export/Astral_Shard/models/Ethereal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tanzanite",
+            "rarity_permille": 24,
+            "document_id": 5229006173302185555,
+            "image": "catalog_export/Astral_Shard/models/Tanzanite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bouquet",
+            "rarity_permille": 24,
+            "document_id": 5228778445546218401,
+            "image": "catalog_export/Astral_Shard/models/Bouquet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlit",
+            "rarity_permille": 24,
+            "document_id": 5229005748100427055,
+            "image": "catalog_export/Astral_Shard/models/Moonlit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Ruby",
+            "rarity_permille": 24,
+            "document_id": 5231242025902302930,
+            "image": "catalog_export/Astral_Shard/models/Red_Ruby.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,357 @@
+{
+    "collection": "Evil Eye",
+    "gift_id": 5825480571261813595,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Tesla Coil",
+            "rarity_permille": 5,
+            "document_id": 5429139232545335682,
+            "image": "catalog_export/Evil_Eye/models/Tesla_Coil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Event Horizon",
+            "rarity_permille": 5,
+            "document_id": 5429368789957372593,
+            "image": "catalog_export/Evil_Eye/models/Event_Horizon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Flame",
+            "rarity_permille": 5,
+            "document_id": 5429477078967805217,
+            "image": "catalog_export/Evil_Eye/models/Blue_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Morphing",
+            "rarity_permille": 5,
+            "document_id": 5429226278647522123,
+            "image": "catalog_export/Evil_Eye/models/Morphing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seeing Stars",
+            "rarity_permille": 5,
+            "document_id": 5431474698321947954,
+            "image": "catalog_export/Evil_Eye/models/Seeing_Stars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Sight",
+            "rarity_permille": 5,
+            "document_id": 5431854661193720845,
+            "image": "catalog_export/Evil_Eye/models/Ice_Sight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jarvis",
+            "rarity_permille": 5,
+            "document_id": 5431707275095991155,
+            "image": "catalog_export/Evil_Eye/models/Jarvis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Output Error",
+            "rarity_permille": 5,
+            "document_id": 5431593647441208344,
+            "image": "catalog_export/Evil_Eye/models/Output_Error.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Transparency",
+            "rarity_permille": 10,
+            "document_id": 5429614170028923943,
+            "image": "catalog_export/Evil_Eye/models/Transparency.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Gleam",
+            "rarity_permille": 10,
+            "document_id": 5429610910148748577,
+            "image": "catalog_export/Evil_Eye/models/Golden_Gleam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Sight",
+            "rarity_permille": 10,
+            "document_id": 5429428498592718952,
+            "image": "catalog_export/Evil_Eye/models/First_Sight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlight",
+            "rarity_permille": 15,
+            "document_id": 5429497892379323810,
+            "image": "catalog_export/Evil_Eye/models/Starlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apex Predator",
+            "rarity_permille": 15,
+            "document_id": 5429470494782942290,
+            "image": "catalog_export/Evil_Eye/models/Apex_Predator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Concentric Circles",
+            "rarity_permille": 15,
+            "document_id": 5429460435969534131,
+            "image": "catalog_export/Evil_Eye/models/Concentric_Circles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "HAL 9000",
+            "rarity_permille": 15,
+            "document_id": 5429126180139722304,
+            "image": "catalog_export/Evil_Eye/models/HAL_9000.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eye Bone",
+            "rarity_permille": 15,
+            "document_id": 5429498283221349891,
+            "image": "catalog_export/Evil_Eye/models/Eye_Bone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypnosis",
+            "rarity_permille": 15,
+            "document_id": 5429321927569206157,
+            "image": "catalog_export/Evil_Eye/models/Hypnosis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Ring",
+            "rarity_permille": 15,
+            "document_id": 5429605421180543878,
+            "image": "catalog_export/Evil_Eye/models/Red_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "True North",
+            "rarity_permille": 15,
+            "document_id": 5429641932697528493,
+            "image": "catalog_export/Evil_Eye/models/True_North.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Canceled",
+            "rarity_permille": 15,
+            "document_id": 5429279991508529139,
+            "image": "catalog_export/Evil_Eye/models/Canceled.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Glass",
+            "rarity_permille": 15,
+            "document_id": 5429123551619735697,
+            "image": "catalog_export/Evil_Eye/models/Silver_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Press Play",
+            "rarity_permille": 15,
+            "document_id": 5429267441614087225,
+            "image": "catalog_export/Evil_Eye/models/Press_Play.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Plus",
+            "rarity_permille": 15,
+            "document_id": 5429598811225876273,
+            "image": "catalog_export/Evil_Eye/models/Poison_Plus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monochrome",
+            "rarity_permille": 15,
+            "document_id": 5429571327730150489,
+            "image": "catalog_export/Evil_Eye/models/Monochrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inverted",
+            "rarity_permille": 15,
+            "document_id": 5429568265418467681,
+            "image": "catalog_export/Evil_Eye/models/Inverted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Purple",
+            "rarity_permille": 25,
+            "document_id": 5429483186411301130,
+            "image": "catalog_export/Evil_Eye/models/Deep_Purple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Direct Current",
+            "rarity_permille": 25,
+            "document_id": 5429398442411583182,
+            "image": "catalog_export/Evil_Eye/models/Direct_Current.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Outbreak",
+            "rarity_permille": 25,
+            "document_id": 5429543071140309507,
+            "image": "catalog_export/Evil_Eye/models/Outbreak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Visible Spectrum",
+            "rarity_permille": 25,
+            "document_id": 5429371886628792042,
+            "image": "catalog_export/Evil_Eye/models/Visible_Spectrum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monster Mash",
+            "rarity_permille": 25,
+            "document_id": 5429573629832618967,
+            "image": "catalog_export/Evil_Eye/models/Monster_Mash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Period",
+            "rarity_permille": 25,
+            "document_id": 5429265019252530891,
+            "image": "catalog_export/Evil_Eye/models/Blue_Period.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Succubus",
+            "rarity_permille": 30,
+            "document_id": 5425129103185436928,
+            "image": "catalog_export/Evil_Eye/models/Succubus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragonborn",
+            "rarity_permille": 30,
+            "document_id": 5427133839300390652,
+            "image": "catalog_export/Evil_Eye/models/Dragonborn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radioactive",
+            "rarity_permille": 30,
+            "document_id": 5429242376184948596,
+            "image": "catalog_export/Evil_Eye/models/Radioactive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cybernetic",
+            "rarity_permille": 30,
+            "document_id": 5427264505090434917,
+            "image": "catalog_export/Evil_Eye/models/Cybernetic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "8 Ball",
+            "rarity_permille": 30,
+            "document_id": 5402381848284260084,
+            "image": "catalog_export/Evil_Eye/models/8_Ball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Eye",
+            "rarity_permille": 30,
+            "document_id": 5429154282110739358,
+            "image": "catalog_export/Evil_Eye/models/Pink_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodshot",
+            "rarity_permille": 30,
+            "document_id": 5406666108226795069,
+            "image": "catalog_export/Evil_Eye/models/Bloodshot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Do Not Disturb",
+            "rarity_permille": 30,
+            "document_id": 5404813349529608629,
+            "image": "catalog_export/Evil_Eye/models/Do_Not_Disturb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blink",
+            "rarity_permille": 30,
+            "document_id": 5404743779649348488,
+            "image": "catalog_export/Evil_Eye/models/Blink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cirrus",
+            "rarity_permille": 30,
+            "document_id": 5429478019565643517,
+            "image": "catalog_export/Evil_Eye/models/Cirrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Periwinkle",
+            "rarity_permille": 30,
+            "document_id": 5429404257797301982,
+            "image": "catalog_export/Evil_Eye/models/Periwinkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baltic Amber",
+            "rarity_permille": 30,
+            "document_id": 5429325410787680030,
+            "image": "catalog_export/Evil_Eye/models/Baltic_Amber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grinch Gaze",
+            "rarity_permille": 30,
+            "document_id": 5429292696021786766,
+            "image": "catalog_export/Evil_Eye/models/Grinch_Gaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pale Palette",
+            "rarity_permille": 30,
+            "document_id": 5426883249433501889,
+            "image": "catalog_export/Evil_Eye/models/Pale_Palette.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Secret",
+            "rarity_permille": 30,
+            "document_id": 5429623610367042005,
+            "image": "catalog_export/Evil_Eye/models/Dark_Secret.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar Flare",
+            "rarity_permille": 30,
+            "document_id": 5429395083747158491,
+            "image": "catalog_export/Evil_Eye/models/Solar_Flare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Lantern",
+            "rarity_permille": 30,
+            "document_id": 5429132021295243092,
+            "image": "catalog_export/Evil_Eye/models/Green_Lantern.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grayscale",
+            "rarity_permille": 30,
+            "document_id": 5404711451430509626,
+            "image": "catalog_export/Evil_Eye/models/Grayscale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Submarine",
+            "rarity_permille": 30,
+            "document_id": 5429330770906866193,
+            "image": "catalog_export/Evil_Eye/models/Submarine.tgs",
+            "downloaded": true
+        }
+    ]
+}

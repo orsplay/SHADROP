@@ -1,0 +1,357 @@
+{
+    "collection": "Love Candle",
+    "gift_id": 5915550639663874519,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Iceberg",
+            "rarity_permille": 5,
+            "document_id": 5201825043272724090,
+            "image": "catalog_export/Love_Candle/models/Iceberg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "North Pole",
+            "rarity_permille": 5,
+            "document_id": 5204420668103352535,
+            "image": "catalog_export/Love_Candle/models/North_Pole.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harvest",
+            "rarity_permille": 5,
+            "document_id": 5203994916585237880,
+            "image": "catalog_export/Love_Candle/models/Harvest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Burner",
+            "rarity_permille": 5,
+            "document_id": 5204237122675961048,
+            "image": "catalog_export/Love_Candle/models/Blood_Burner.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom",
+            "rarity_permille": 5,
+            "document_id": 5204162785382001796,
+            "image": "catalog_export/Love_Candle/models/Phantom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vivid Foam",
+            "rarity_permille": 5,
+            "document_id": 5203975932829788662,
+            "image": "catalog_export/Love_Candle/models/Vivid_Foam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Bubbles",
+            "rarity_permille": 5,
+            "document_id": 5201774139320329434,
+            "image": "catalog_export/Love_Candle/models/Love_Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyberpunk",
+            "rarity_permille": 5,
+            "document_id": 5204379518021689308,
+            "image": "catalog_export/Love_Candle/models/Cyberpunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pure Lavender",
+            "rarity_permille": 5,
+            "document_id": 5213408922257350030,
+            "image": "catalog_export/Love_Candle/models/Pure_Lavender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mistletoe",
+            "rarity_permille": 5,
+            "document_id": 5204328283356816044,
+            "image": "catalog_export/Love_Candle/models/Mistletoe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Waikiki",
+            "rarity_permille": 5,
+            "document_id": 5215444934324150008,
+            "image": "catalog_export/Love_Candle/models/Waikiki.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlight",
+            "rarity_permille": 5,
+            "document_id": 5215707193617179216,
+            "image": "catalog_export/Love_Candle/models/Moonlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronzed Ember",
+            "rarity_permille": 10,
+            "document_id": 5201814533487748632,
+            "image": "catalog_export/Love_Candle/models/Bronzed_Ember.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silverstone",
+            "rarity_permille": 10,
+            "document_id": 5204265280481550842,
+            "image": "catalog_export/Love_Candle/models/Silverstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Glow",
+            "rarity_permille": 10,
+            "document_id": 5204260826600464569,
+            "image": "catalog_export/Love_Candle/models/Golden_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gouda Wax",
+            "rarity_permille": 10,
+            "document_id": 5215638688888809439,
+            "image": "catalog_export/Love_Candle/models/Gouda_Wax.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Garden",
+            "rarity_permille": 15,
+            "document_id": 5215250183327080618,
+            "image": "catalog_export/Love_Candle/models/Rose_Garden.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Surprise",
+            "rarity_permille": 15,
+            "document_id": 5449722562663702081,
+            "image": "catalog_export/Love_Candle/models/Surprise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celebrity",
+            "rarity_permille": 15,
+            "document_id": 5213167807088320378,
+            "image": "catalog_export/Love_Candle/models/Celebrity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Vapor",
+            "rarity_permille": 15,
+            "document_id": 5215493703677795648,
+            "image": "catalog_export/Love_Candle/models/Blue_Vapor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gothic Tears",
+            "rarity_permille": 15,
+            "document_id": 5215563561320866475,
+            "image": "catalog_export/Love_Candle/models/Gothic_Tears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cloud",
+            "rarity_permille": 15,
+            "document_id": 5215556517574502076,
+            "image": "catalog_export/Love_Candle/models/Cloud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Wax",
+            "rarity_permille": 20,
+            "document_id": 5442920683086569143,
+            "image": "catalog_export/Love_Candle/models/White_Wax.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noir & Blanc",
+            "rarity_permille": 20,
+            "document_id": 5442721173265734239,
+            "image": "catalog_export/Love_Candle/models/Noir_&_Blanc.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vibrant Trio",
+            "rarity_permille": 20,
+            "document_id": 5444926385569161710,
+            "image": "catalog_export/Love_Candle/models/Vibrant_Trio.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Dream",
+            "rarity_permille": 30,
+            "document_id": 5411343920317620175,
+            "image": "catalog_export/Love_Candle/models/Crystal_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arabian Night",
+            "rarity_permille": 30,
+            "document_id": 5397599097257484348,
+            "image": "catalog_export/Love_Candle/models/Arabian_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celadon",
+            "rarity_permille": 30,
+            "document_id": 5397606566205609359,
+            "image": "catalog_export/Love_Candle/models/Celadon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coral Reef",
+            "rarity_permille": 30,
+            "document_id": 5404722772964304130,
+            "image": "catalog_export/Love_Candle/models/Coral_Reef.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Setting Sun",
+            "rarity_permille": 30,
+            "document_id": 5404372067409748775,
+            "image": "catalog_export/Love_Candle/models/Setting_Sun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropical Rain",
+            "rarity_permille": 30,
+            "document_id": 5404364838979789003,
+            "image": "catalog_export/Love_Candle/models/Tropical_Rain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Porcelain",
+            "rarity_permille": 30,
+            "document_id": 5395582820565409693,
+            "image": "catalog_export/Love_Candle/models/Porcelain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mykonos",
+            "rarity_permille": 30,
+            "document_id": 5395821629337002586,
+            "image": "catalog_export/Love_Candle/models/Mykonos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mulberry",
+            "rarity_permille": 30,
+            "document_id": 5393278703755090372,
+            "image": "catalog_export/Love_Candle/models/Mulberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zen Garden",
+            "rarity_permille": 30,
+            "document_id": 5393305298192588875,
+            "image": "catalog_export/Love_Candle/models/Zen_Garden.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apricot",
+            "rarity_permille": 30,
+            "document_id": 5397964431470647603,
+            "image": "catalog_export/Love_Candle/models/Apricot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gray Smoke",
+            "rarity_permille": 30,
+            "document_id": 5395540167245194410,
+            "image": "catalog_export/Love_Candle/models/Gray_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peach Perfume",
+            "rarity_permille": 30,
+            "document_id": 5406933585905081805,
+            "image": "catalog_export/Love_Candle/models/Peach_Perfume.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Serenity",
+            "rarity_permille": 30,
+            "document_id": 5404473922559172311,
+            "image": "catalog_export/Love_Candle/models/Serenity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Herbal Bliss",
+            "rarity_permille": 30,
+            "document_id": 5406819064897101817,
+            "image": "catalog_export/Love_Candle/models/Herbal_Bliss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Afterglow",
+            "rarity_permille": 30,
+            "document_id": 5411174509627596173,
+            "image": "catalog_export/Love_Candle/models/Afterglow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gentle Wind",
+            "rarity_permille": 30,
+            "document_id": 5411123807538667253,
+            "image": "catalog_export/Love_Candle/models/Gentle_Wind.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Timber Glow",
+            "rarity_permille": 30,
+            "document_id": 5411465420647457520,
+            "image": "catalog_export/Love_Candle/models/Timber_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dreamscape",
+            "rarity_permille": 30,
+            "document_id": 5407034659370458990,
+            "image": "catalog_export/Love_Candle/models/Dreamscape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Temple",
+            "rarity_permille": 30,
+            "document_id": 5406696585314722701,
+            "image": "catalog_export/Love_Candle/models/Silver_Temple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midnight Rose",
+            "rarity_permille": 30,
+            "document_id": 5406694983291920649,
+            "image": "catalog_export/Love_Candle/models/Midnight_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Passion",
+            "rarity_permille": 30,
+            "document_id": 5404383616576807530,
+            "image": "catalog_export/Love_Candle/models/Passion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nectarine",
+            "rarity_permille": 30,
+            "document_id": 5404829794959386964,
+            "image": "catalog_export/Love_Candle/models/Nectarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight",
+            "rarity_permille": 30,
+            "document_id": 5407010384215302133,
+            "image": "catalog_export/Love_Candle/models/Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Breeze",
+            "rarity_permille": 30,
+            "document_id": 5393619651143950996,
+            "image": "catalog_export/Love_Candle/models/Ocean_Breeze.tgs",
+            "downloaded": true
+        }
+    ]
+}

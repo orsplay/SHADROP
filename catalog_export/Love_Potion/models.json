@@ -1,0 +1,497 @@
+{
+    "collection": "Love Potion",
+    "gift_id": 5868348541058942091,
+    "models_count": 70,
+    "models": [
+        {
+            "name": "Angel Wings",
+            "rarity_permille": 5,
+            "document_id": 5276364368198524811,
+            "image": "catalog_export/Love_Potion/models/Angel_Wings.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Molten Gold",
+            "rarity_permille": 5,
+            "document_id": 5287775048331977122,
+            "image": "catalog_export/Love_Potion/models/Molten_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodlust",
+            "rarity_permille": 5,
+            "document_id": 5278540198630681185,
+            "image": "catalog_export/Love_Potion/models/Bloodlust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Power",
+            "rarity_permille": 5,
+            "document_id": 5275979934265794843,
+            "image": "catalog_export/Love_Potion/models/Star_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Queen",
+            "rarity_permille": 5,
+            "document_id": 5283184011760395436,
+            "image": "catalog_export/Love_Potion/models/Ice_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pickle Rick",
+            "rarity_permille": 5,
+            "document_id": 5280835240175101706,
+            "image": "catalog_export/Love_Potion/models/Pickle_Rick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eye-lixir",
+            "rarity_permille": 5,
+            "document_id": 5283011418499605504,
+            "image": "catalog_export/Love_Potion/models/Eye-lixir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Soul",
+            "rarity_permille": 5,
+            "document_id": 5280924884732506447,
+            "image": "catalog_export/Love_Potion/models/Dragon_Soul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Energy Drink",
+            "rarity_permille": 5,
+            "document_id": 5284993017625729790,
+            "image": "catalog_export/Love_Potion/models/Energy_Drink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Kiss",
+            "rarity_permille": 5,
+            "document_id": 5285312107926018617,
+            "image": "catalog_export/Love_Potion/models/First_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Healing Potion",
+            "rarity_permille": 5,
+            "document_id": 5289962513830539557,
+            "image": "catalog_export/Love_Potion/models/Healing_Potion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astral Guide",
+            "rarity_permille": 5,
+            "document_id": 5289878688953819208,
+            "image": "catalog_export/Love_Potion/models/Astral_Guide.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Durov Duck",
+            "rarity_permille": 5,
+            "document_id": 5287727391374859716,
+            "image": "catalog_export/Love_Potion/models/Durov_Duck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Espresso",
+            "rarity_permille": 5,
+            "document_id": 5291945856713382770,
+            "image": "catalog_export/Love_Potion/models/Espresso.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn Tears",
+            "rarity_permille": 5,
+            "document_id": 5292203468851799117,
+            "image": "catalog_export/Love_Potion/models/Unicorn_Tears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana",
+            "rarity_permille": 5,
+            "document_id": 5289515313245745506,
+            "image": "catalog_export/Love_Potion/models/Banana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beholder",
+            "rarity_permille": 5,
+            "document_id": 5291800433415711018,
+            "image": "catalog_export/Love_Potion/models/Beholder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emo Tears",
+            "rarity_permille": 5,
+            "document_id": 5274048487472785953,
+            "image": "catalog_export/Love_Potion/models/Emo_Tears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucky Charm",
+            "rarity_permille": 5,
+            "document_id": 5276190314648854845,
+            "image": "catalog_export/Love_Potion/models/Lucky_Charm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "No Signal",
+            "rarity_permille": 5,
+            "document_id": 5287750919205708216,
+            "image": "catalog_export/Love_Potion/models/No_Signal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Whole Milk",
+            "rarity_permille": 5,
+            "document_id": 5269238510648325396,
+            "image": "catalog_export/Love_Potion/models/Whole_Milk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jinx Tonic",
+            "rarity_permille": 5,
+            "document_id": 5278307896734543189,
+            "image": "catalog_export/Love_Potion/models/Jinx_Tonic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nurgle’s Rot",
+            "rarity_permille": 5,
+            "document_id": 5271885395913633947,
+            "image": "catalog_export/Love_Potion/models/Nurgle’s_Rot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beauty Brew",
+            "rarity_permille": 10,
+            "document_id": 5292173253756869867,
+            "image": "catalog_export/Love_Potion/models/Beauty_Brew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hearts",
+            "rarity_permille": 10,
+            "document_id": 5271477666078286726,
+            "image": "catalog_export/Love_Potion/models/Hearts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clubs",
+            "rarity_permille": 10,
+            "document_id": 5271574272777676141,
+            "image": "catalog_export/Love_Potion/models/Clubs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamonds",
+            "rarity_permille": 10,
+            "document_id": 5269543728204247620,
+            "image": "catalog_export/Love_Potion/models/Diamonds.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Gum",
+            "rarity_permille": 10,
+            "document_id": 5287371901226740723,
+            "image": "catalog_export/Love_Potion/models/Bubble_Gum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spades",
+            "rarity_permille": 10,
+            "document_id": 5269763170968297861,
+            "image": "catalog_export/Love_Potion/models/Spades.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropicano",
+            "rarity_permille": 10,
+            "document_id": 5290014848007037091,
+            "image": "catalog_export/Love_Potion/models/Tropicano.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kiwi Juice",
+            "rarity_permille": 10,
+            "document_id": 5269664167677159980,
+            "image": "catalog_export/Love_Potion/models/Kiwi_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gothic Cola",
+            "rarity_permille": 10,
+            "document_id": 5289677435376268187,
+            "image": "catalog_export/Love_Potion/models/Gothic_Cola.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Bath",
+            "rarity_permille": 15,
+            "document_id": 5273986953476336640,
+            "image": "catalog_export/Love_Potion/models/Bubble_Bath.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fine Mead",
+            "rarity_permille": 15,
+            "document_id": 5280811261372688167,
+            "image": "catalog_export/Love_Potion/models/Fine_Mead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paint Bottle",
+            "rarity_permille": 15,
+            "document_id": 5276492873620021661,
+            "image": "catalog_export/Love_Potion/models/Paint_Bottle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fragrant Oil",
+            "rarity_permille": 15,
+            "document_id": 5291835802471394169,
+            "image": "catalog_export/Love_Potion/models/Fragrant_Oil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Ink",
+            "rarity_permille": 15,
+            "document_id": 5276424484855769216,
+            "image": "catalog_export/Love_Potion/models/White_Ink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flat Pink",
+            "rarity_permille": 15,
+            "document_id": 5278430565295481219,
+            "image": "catalog_export/Love_Potion/models/Flat_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Surreal",
+            "rarity_permille": 15,
+            "document_id": 5278662918731230176,
+            "image": "catalog_export/Love_Potion/models/Surreal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Laxative",
+            "rarity_permille": 15,
+            "document_id": 5280999685882930313,
+            "image": "catalog_export/Love_Potion/models/Laxative.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crime Scene",
+            "rarity_permille": 15,
+            "document_id": 5282986443264779887,
+            "image": "catalog_export/Love_Potion/models/Crime_Scene.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peach Nectar",
+            "rarity_permille": 15,
+            "document_id": 5292233976004504056,
+            "image": "catalog_export/Love_Potion/models/Peach_Nectar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Mire",
+            "rarity_permille": 15,
+            "document_id": 5291759098650454600,
+            "image": "catalog_export/Love_Potion/models/Golden_Mire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Essence",
+            "rarity_permille": 15,
+            "document_id": 5292197747955359680,
+            "image": "catalog_export/Love_Potion/models/Ruby_Essence.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Aid",
+            "rarity_permille": 15,
+            "document_id": 5276064794229632925,
+            "image": "catalog_export/Love_Potion/models/First_Aid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Flask",
+            "rarity_permille": 20,
+            "document_id": 5285223665959464838,
+            "image": "catalog_export/Love_Potion/models/Poison_Flask.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Romeo",
+            "rarity_permille": 20,
+            "document_id": 5285383400088170066,
+            "image": "catalog_export/Love_Potion/models/Romeo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mouthwash",
+            "rarity_permille": 20,
+            "document_id": 5285525271447893237,
+            "image": "catalog_export/Love_Potion/models/Mouthwash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milkshake",
+            "rarity_permille": 20,
+            "document_id": 5285438925425371430,
+            "image": "catalog_export/Love_Potion/models/Milkshake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Wine",
+            "rarity_permille": 20,
+            "document_id": 5285119856599918852,
+            "image": "catalog_export/Love_Potion/models/Cherry_Wine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seeker’s Wish",
+            "rarity_permille": 25,
+            "document_id": 5287422397157240185,
+            "image": "catalog_export/Love_Potion/models/Seeker’s_Wish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Glow",
+            "rarity_permille": 25,
+            "document_id": 5285502624085339081,
+            "image": "catalog_export/Love_Potion/models/Ocean_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Rush",
+            "rarity_permille": 25,
+            "document_id": 5285081923448760194,
+            "image": "catalog_export/Love_Potion/models/Gold_Rush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Juliet",
+            "rarity_permille": 25,
+            "document_id": 5287788375615499081,
+            "image": "catalog_export/Love_Potion/models/Juliet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Spritz",
+            "rarity_permille": 25,
+            "document_id": 5287295790111285594,
+            "image": "catalog_export/Love_Potion/models/Royal_Spritz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Dew",
+            "rarity_permille": 25,
+            "document_id": 5287504718795400438,
+            "image": "catalog_export/Love_Potion/models/Mystic_Dew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Night",
+            "rarity_permille": 25,
+            "document_id": 5285226105500886551,
+            "image": "catalog_export/Love_Potion/models/Starry_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Formic Acid",
+            "rarity_permille": 25,
+            "document_id": 5285083293543329548,
+            "image": "catalog_export/Love_Potion/models/Formic_Acid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Salt",
+            "rarity_permille": 25,
+            "document_id": 5285214826916770171,
+            "image": "catalog_export/Love_Potion/models/Sea_Salt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Serum",
+            "rarity_permille": 25,
+            "document_id": 5285248624014421683,
+            "image": "catalog_export/Love_Potion/models/Sunset_Serum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fairy Pollen",
+            "rarity_permille": 25,
+            "document_id": 5285415638112692724,
+            "image": "catalog_export/Love_Potion/models/Fairy_Pollen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rusty Water",
+            "rarity_permille": 25,
+            "document_id": 5287473829390607716,
+            "image": "catalog_export/Love_Potion/models/Rusty_Water.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Waste",
+            "rarity_permille": 25,
+            "document_id": 5287699521332079197,
+            "image": "catalog_export/Love_Potion/models/Toxic_Waste.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Bomb",
+            "rarity_permille": 25,
+            "document_id": 5287429711486545615,
+            "image": "catalog_export/Love_Potion/models/Berry_Bomb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aerogel",
+            "rarity_permille": 25,
+            "document_id": 5287266644463217568,
+            "image": "catalog_export/Love_Potion/models/Aerogel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Pearl",
+            "rarity_permille": 25,
+            "document_id": 5287323694513811853,
+            "image": "catalog_export/Love_Potion/models/Liquid_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Rum",
+            "rarity_permille": 25,
+            "document_id": 5285070649159609808,
+            "image": "catalog_export/Love_Potion/models/Old_Rum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Ponies",
+            "rarity_permille": 25,
+            "document_id": 5285270000066651395,
+            "image": "catalog_export/Love_Potion/models/Sugar_Ponies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Cider",
+            "rarity_permille": 25,
+            "document_id": 5285406373868238076,
+            "image": "catalog_export/Love_Potion/models/Sour_Cider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Sulfate",
+            "rarity_permille": 25,
+            "document_id": 5287398315275610455,
+            "image": "catalog_export/Love_Potion/models/Copper_Sulfate.tgs",
+            "downloaded": true
+        }
+    ]
+}

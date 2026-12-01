@@ -1,0 +1,322 @@
+{
+    "collection": "UFC Strike",
+    "gift_id": 5882260270843168924,
+    "models_count": 45,
+    "models": [
+        {
+            "name": "Gold Volkanovski",
+            "rarity_permille": 5,
+            "document_id": 5294056163124482592,
+            "image": "catalog_export/UFC_Strike/models/Gold_Volkanovski.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Topuria",
+            "rarity_permille": 5,
+            "document_id": 5294521320967540652,
+            "image": "catalog_export/UFC_Strike/models/Gold_Topuria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold O’Malley",
+            "rarity_permille": 5,
+            "document_id": 5294271164892353187,
+            "image": "catalog_export/UFC_Strike/models/Gold_O’Malley.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC World",
+            "rarity_permille": 5,
+            "document_id": 5289881888704486305,
+            "image": "catalog_export/UFC_Strike/models/UFC_World.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Jones",
+            "rarity_permille": 5,
+            "document_id": 5294306486703394699,
+            "image": "catalog_export/UFC_Strike/models/Gold_Jones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Pereira",
+            "rarity_permille": 5,
+            "document_id": 5294537594598626342,
+            "image": "catalog_export/UFC_Strike/models/Gold_Pereira.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ult Fighting",
+            "rarity_permille": 5,
+            "document_id": 5291966700189685205,
+            "image": "catalog_export/UFC_Strike/models/Ult_Fighting.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Chimaev",
+            "rarity_permille": 5,
+            "document_id": 5294384401705109516,
+            "image": "catalog_export/UFC_Strike/models/Gold_Chimaev.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Pantoja",
+            "rarity_permille": 5,
+            "document_id": 5294207401807876854,
+            "image": "catalog_export/UFC_Strike/models/Gold_Pantoja.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Adesanya",
+            "rarity_permille": 5,
+            "document_id": 5296281643378577626,
+            "image": "catalog_export/UFC_Strike/models/Gold_Adesanya.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Oliveira",
+            "rarity_permille": 5,
+            "document_id": 5294534171509691132,
+            "image": "catalog_export/UFC_Strike/models/Gold_Oliveira.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Dvalishvili",
+            "rarity_permille": 5,
+            "document_id": 5296734835442747988,
+            "image": "catalog_export/UFC_Strike/models/Gold_Dvalishvili.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold UFC Octagon",
+            "rarity_permille": 10,
+            "document_id": 5296735243464645108,
+            "image": "catalog_export/UFC_Strike/models/Gold_UFC_Octagon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC Glove Token",
+            "rarity_permille": 10,
+            "document_id": 5292043099067943357,
+            "image": "catalog_export/UFC_Strike/models/UFC_Glove_Token.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultimate Ult",
+            "rarity_permille": 10,
+            "document_id": 5287353626140903835,
+            "image": "catalog_export/UFC_Strike/models/Ultimate_Ult.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC Classic",
+            "rarity_permille": 10,
+            "document_id": 5280866752350161166,
+            "image": "catalog_export/UFC_Strike/models/UFC_Classic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC Keychain",
+            "rarity_permille": 15,
+            "document_id": 5294104868053617617,
+            "image": "catalog_export/UFC_Strike/models/UFC_Keychain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prime Relic",
+            "rarity_permille": 15,
+            "document_id": 5287582573667583796,
+            "image": "catalog_export/UFC_Strike/models/Prime_Relic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC BMF",
+            "rarity_permille": 15,
+            "document_id": 5287544339868714512,
+            "image": "catalog_export/UFC_Strike/models/UFC_BMF.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC Love",
+            "rarity_permille": 15,
+            "document_id": 5280949709643484079,
+            "image": "catalog_export/UFC_Strike/models/UFC_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC Legacy",
+            "rarity_permille": 20,
+            "document_id": 5278632394398666718,
+            "image": "catalog_export/UFC_Strike/models/UFC_Legacy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Keychain Blue",
+            "rarity_permille": 20,
+            "document_id": 5301127581964207748,
+            "image": "catalog_export/UFC_Strike/models/Keychain_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Keychain Red",
+            "rarity_permille": 20,
+            "document_id": 5300986243180429514,
+            "image": "catalog_export/UFC_Strike/models/Keychain_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Glove Token",
+            "rarity_permille": 20,
+            "document_id": 5294418765738445005,
+            "image": "catalog_export/UFC_Strike/models/Blue_Glove_Token.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Glove Token",
+            "rarity_permille": 20,
+            "document_id": 5294145133372015762,
+            "image": "catalog_export/UFC_Strike/models/Red_Glove_Token.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Combo Hit",
+            "rarity_permille": 30,
+            "document_id": 5292106750483270518,
+            "image": "catalog_export/UFC_Strike/models/Combo_Hit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dumbbell",
+            "rarity_permille": 30,
+            "document_id": 5294154822818239928,
+            "image": "catalog_export/UFC_Strike/models/Dumbbell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Train Time",
+            "rarity_permille": 30,
+            "document_id": 5296431584981847768,
+            "image": "catalog_export/UFC_Strike/models/Train_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC Octagon",
+            "rarity_permille": 30,
+            "document_id": 5294190303543069974,
+            "image": "catalog_export/UFC_Strike/models/UFC_Octagon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Level Up",
+            "rarity_permille": 30,
+            "document_id": 5294117881804522696,
+            "image": "catalog_export/UFC_Strike/models/Level_Up.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fist Bump",
+            "rarity_permille": 30,
+            "document_id": 5292280082478436537,
+            "image": "catalog_export/UFC_Strike/models/Fist_Bump.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "M. Dvalishvili",
+            "rarity_permille": 40,
+            "document_id": 5291869238791801520,
+            "image": "catalog_export/UFC_Strike/models/M._Dvalishvili.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "A. Pantoja",
+            "rarity_permille": 40,
+            "document_id": 5294506249927299903,
+            "image": "catalog_export/UFC_Strike/models/A._Pantoja.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "C. Oliveira",
+            "rarity_permille": 40,
+            "document_id": 5294484173795395009,
+            "image": "catalog_export/UFC_Strike/models/C._Oliveira.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "J. Jones",
+            "rarity_permille": 40,
+            "document_id": 5283024286221632142,
+            "image": "catalog_export/UFC_Strike/models/J._Jones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "I. Adesanya",
+            "rarity_permille": 40,
+            "document_id": 5278520300047209295,
+            "image": "catalog_export/UFC_Strike/models/I._Adesanya.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "K. Chimaev",
+            "rarity_permille": 40,
+            "document_id": 5285166530009532721,
+            "image": "catalog_export/UFC_Strike/models/K._Chimaev.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "S. O’Malley",
+            "rarity_permille": 40,
+            "document_id": 5294077229939070420,
+            "image": "catalog_export/UFC_Strike/models/S._O’Malley.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC 30 Red",
+            "rarity_permille": 40,
+            "document_id": 5285235627443391986,
+            "image": "catalog_export/UFC_Strike/models/UFC_30_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "UFC 25 Blue",
+            "rarity_permille": 40,
+            "document_id": 5283278621300003457,
+            "image": "catalog_export/UFC_Strike/models/UFC_25_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic Red",
+            "rarity_permille": 40,
+            "document_id": 5285045497831129756,
+            "image": "catalog_export/UFC_Strike/models/Classic_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic Blue",
+            "rarity_permille": 40,
+            "document_id": 5283171586420016136,
+            "image": "catalog_export/UFC_Strike/models/Classic_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "I. Topuria",
+            "rarity_permille": 40,
+            "document_id": 5283110988726437505,
+            "image": "catalog_export/UFC_Strike/models/I._Topuria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "A. Volkanovski",
+            "rarity_permille": 40,
+            "document_id": 5292252182370879716,
+            "image": "catalog_export/UFC_Strike/models/A._Volkanovski.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "A. Pereira",
+            "rarity_permille": 40,
+            "document_id": 5294178067181244124,
+            "image": "catalog_export/UFC_Strike/models/A._Pereira.tgs",
+            "downloaded": true
+        }
+    ]
+}

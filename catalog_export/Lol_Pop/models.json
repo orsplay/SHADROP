@@ -1,0 +1,707 @@
+{
+    "collection": "Lol Pop",
+    "gift_id": 5170594532177215681,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Satellite",
+            "rarity_permille": 5,
+            "document_id": 5219947262641207064,
+            "image": "catalog_export/Lol_Pop/models/Satellite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glowstick",
+            "rarity_permille": 5,
+            "document_id": 5220035141967046212,
+            "image": "catalog_export/Lol_Pop/models/Glowstick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doodle Art",
+            "rarity_permille": 5,
+            "document_id": 5222287908148371157,
+            "image": "catalog_export/Lol_Pop/models/Doodle_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosebud",
+            "rarity_permille": 5,
+            "document_id": 5219696148788307720,
+            "image": "catalog_export/Lol_Pop/models/Rosebud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Einstein",
+            "rarity_permille": 5,
+            "document_id": 5222303112332598744,
+            "image": "catalog_export/Lol_Pop/models/Einstein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cookie Dip",
+            "rarity_permille": 5,
+            "document_id": 5222305195391740380,
+            "image": "catalog_export/Lol_Pop/models/Cookie_Dip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Sky",
+            "rarity_permille": 5,
+            "document_id": 5220123403544980177,
+            "image": "catalog_export/Lol_Pop/models/Dark_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celestia",
+            "rarity_permille": 5,
+            "document_id": 5228882959280401161,
+            "image": "catalog_export/Lol_Pop/models/Celestia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Andromeda",
+            "rarity_permille": 5,
+            "document_id": 5226754927539287314,
+            "image": "catalog_export/Lol_Pop/models/Andromeda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angelina",
+            "rarity_permille": 5,
+            "document_id": 5224681093990478312,
+            "image": "catalog_export/Lol_Pop/models/Angelina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milky Way",
+            "rarity_permille": 5,
+            "document_id": 5226526310725086929,
+            "image": "catalog_export/Lol_Pop/models/Milky_Way.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icicle",
+            "rarity_permille": 5,
+            "document_id": 5224531289826157876,
+            "image": "catalog_export/Lol_Pop/models/Icicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 5,
+            "document_id": 5224565799888382217,
+            "image": "catalog_export/Lol_Pop/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mortal Sin",
+            "rarity_permille": 5,
+            "document_id": 5224537882600955399,
+            "image": "catalog_export/Lol_Pop/models/Mortal_Sin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sick Leave",
+            "rarity_permille": 5,
+            "document_id": 5224496122633941486,
+            "image": "catalog_export/Lol_Pop/models/Sick_Leave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin",
+            "rarity_permille": 5,
+            "document_id": 5224338222456283026,
+            "image": "catalog_export/Lol_Pop/models/Pumpkin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweetheart",
+            "rarity_permille": 5,
+            "document_id": 5224306392453640289,
+            "image": "catalog_export/Lol_Pop/models/Sweetheart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jolly Roger",
+            "rarity_permille": 5,
+            "document_id": 5224524039921365315,
+            "image": "catalog_export/Lol_Pop/models/Jolly_Roger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Sucker",
+            "rarity_permille": 5,
+            "document_id": 5224659060808250648,
+            "image": "catalog_export/Lol_Pop/models/Blood_Sucker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobweb",
+            "rarity_permille": 5,
+            "document_id": 5224343488086173151,
+            "image": "catalog_export/Lol_Pop/models/Cobweb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Bubbles",
+            "rarity_permille": 10,
+            "document_id": 5208797884023073494,
+            "image": "catalog_export/Lol_Pop/models/Love_Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heart Pop",
+            "rarity_permille": 10,
+            "document_id": 5226504410686845283,
+            "image": "catalog_export/Lol_Pop/models/Heart_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Romance",
+            "rarity_permille": 10,
+            "document_id": 5229039502248405031,
+            "image": "catalog_export/Lol_Pop/models/Romance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Wand",
+            "rarity_permille": 10,
+            "document_id": 5208479510982321993,
+            "image": "catalog_export/Lol_Pop/models/Magic_Wand.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Comet",
+            "rarity_permille": 10,
+            "document_id": 5226641548992606428,
+            "image": "catalog_export/Lol_Pop/models/Crystal_Comet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comic Crunch",
+            "rarity_permille": 10,
+            "document_id": 5208560814713237390,
+            "image": "catalog_export/Lol_Pop/models/Comic_Crunch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nostalgia",
+            "rarity_permille": 10,
+            "document_id": 5228863326984887787,
+            "image": "catalog_export/Lol_Pop/models/Nostalgia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jinxed",
+            "rarity_permille": 10,
+            "document_id": 5211156821795956908,
+            "image": "catalog_export/Lol_Pop/models/Jinxed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soap Bubbles",
+            "rarity_permille": 10,
+            "document_id": 5208943560723820702,
+            "image": "catalog_export/Lol_Pop/models/Soap_Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Shift",
+            "rarity_permille": 10,
+            "document_id": 5226963985072422325,
+            "image": "catalog_export/Lol_Pop/models/Red_Shift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sailor Moon",
+            "rarity_permille": 10,
+            "document_id": 5210953622598214587,
+            "image": "catalog_export/Lol_Pop/models/Sailor_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Portable Pop",
+            "rarity_permille": 10,
+            "document_id": 5208846262534695841,
+            "image": "catalog_export/Lol_Pop/models/Portable_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plastic Ice",
+            "rarity_permille": 10,
+            "document_id": 5226763178171460533,
+            "image": "catalog_export/Lol_Pop/models/Plastic_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystalline",
+            "rarity_permille": 10,
+            "document_id": 5226448795155331278,
+            "image": "catalog_export/Lol_Pop/models/Crystalline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Foil",
+            "rarity_permille": 10,
+            "document_id": 5226938803679162970,
+            "image": "catalog_export/Lol_Pop/models/Pink_Foil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wonka Berry",
+            "rarity_permille": 10,
+            "document_id": 5226936291123295076,
+            "image": "catalog_export/Lol_Pop/models/Wonka_Berry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lagoon",
+            "rarity_permille": 10,
+            "document_id": 5222379030174526318,
+            "image": "catalog_export/Lol_Pop/models/Lagoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hollywood",
+            "rarity_permille": 10,
+            "document_id": 5229197127548170112,
+            "image": "catalog_export/Lol_Pop/models/Hollywood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shock Wave",
+            "rarity_permille": 10,
+            "document_id": 5208572368175262810,
+            "image": "catalog_export/Lol_Pop/models/Shock_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Goo",
+            "rarity_permille": 10,
+            "document_id": 5229057012830071691,
+            "image": "catalog_export/Lol_Pop/models/Blue_Goo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Lime",
+            "rarity_permille": 10,
+            "document_id": 5221961357489892670,
+            "image": "catalog_export/Lol_Pop/models/Liquid_Lime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Amber",
+            "rarity_permille": 10,
+            "document_id": 5226934878079052543,
+            "image": "catalog_export/Lol_Pop/models/Golden_Amber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rising Star",
+            "rarity_permille": 10,
+            "document_id": 5228904829253869947,
+            "image": "catalog_export/Lol_Pop/models/Rising_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Star",
+            "rarity_permille": 10,
+            "document_id": 5222121319251860086,
+            "image": "catalog_export/Lol_Pop/models/Gold_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Ember",
+            "rarity_permille": 10,
+            "document_id": 5208726716414981909,
+            "image": "catalog_export/Lol_Pop/models/Blood_Ember.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icy Touch",
+            "rarity_permille": 10,
+            "document_id": 5210697539468157364,
+            "image": "catalog_export/Lol_Pop/models/Icy_Touch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hexed Helix",
+            "rarity_permille": 10,
+            "document_id": 5226534191990074874,
+            "image": "catalog_export/Lol_Pop/models/Hexed_Helix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Vortex",
+            "rarity_permille": 10,
+            "document_id": 5226839516920181422,
+            "image": "catalog_export/Lol_Pop/models/Fire_Vortex.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Portal",
+            "rarity_permille": 10,
+            "document_id": 5228934185355338030,
+            "image": "catalog_export/Lol_Pop/models/Dark_Portal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cosmic Green",
+            "rarity_permille": 10,
+            "document_id": 5228714622332203932,
+            "image": "catalog_export/Lol_Pop/models/Cosmic_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Delight",
+            "rarity_permille": 12,
+            "document_id": 5393211972848215112,
+            "image": "catalog_export/Lol_Pop/models/Dark_Delight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Free",
+            "rarity_permille": 12,
+            "document_id": 5388749201179959909,
+            "image": "catalog_export/Lol_Pop/models/Sugar_Free.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orangery",
+            "rarity_permille": 12,
+            "document_id": 5386385843885727670,
+            "image": "catalog_export/Lol_Pop/models/Orangery.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gobstopper",
+            "rarity_permille": 12,
+            "document_id": 5389015179914667119,
+            "image": "catalog_export/Lol_Pop/models/Gobstopper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 12,
+            "document_id": 5386843094693995053,
+            "image": "catalog_export/Lol_Pop/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrone",
+            "rarity_permille": 12,
+            "document_id": 5386579160363721492,
+            "image": "catalog_export/Lol_Pop/models/Citrone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grape Gin",
+            "rarity_permille": 12,
+            "document_id": 5388976843036583988,
+            "image": "catalog_export/Lol_Pop/models/Grape_Gin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Refresh",
+            "rarity_permille": 12,
+            "document_id": 5388615662056790632,
+            "image": "catalog_export/Lol_Pop/models/Refresh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Bee",
+            "rarity_permille": 12,
+            "document_id": 5393341968623362615,
+            "image": "catalog_export/Lol_Pop/models/Honey_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild Mango",
+            "rarity_permille": 12,
+            "document_id": 5393390622012891887,
+            "image": "catalog_export/Lol_Pop/models/Wild_Mango.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Liqueur",
+            "rarity_permille": 12,
+            "document_id": 5393469795440029242,
+            "image": "catalog_export/Lol_Pop/models/Old_Liqueur.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavender Ice",
+            "rarity_permille": 12,
+            "document_id": 5393457593437940730,
+            "image": "catalog_export/Lol_Pop/models/Lavender_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pina Colada",
+            "rarity_permille": 12,
+            "document_id": 5386526748877808886,
+            "image": "catalog_export/Lol_Pop/models/Pina_Colada.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prisma",
+            "rarity_permille": 12,
+            "document_id": 5388817285001536041,
+            "image": "catalog_export/Lol_Pop/models/Prisma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pineapple",
+            "rarity_permille": 12,
+            "document_id": 5389067170493784235,
+            "image": "catalog_export/Lol_Pop/models/Pineapple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Lemon",
+            "rarity_permille": 12,
+            "document_id": 5386698680713635368,
+            "image": "catalog_export/Lol_Pop/models/Mint_Lemon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blender",
+            "rarity_permille": 12,
+            "document_id": 5386678442827735983,
+            "image": "catalog_export/Lol_Pop/models/Blender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Delusion",
+            "rarity_permille": 12,
+            "document_id": 5388930315655863699,
+            "image": "catalog_export/Lol_Pop/models/Delusion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holidaze",
+            "rarity_permille": 12,
+            "document_id": 5386329055828140582,
+            "image": "catalog_export/Lol_Pop/models/Holidaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Cola",
+            "rarity_permille": 12,
+            "document_id": 5386734333237162176,
+            "image": "catalog_export/Lol_Pop/models/Cherry_Cola.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Wine",
+            "rarity_permille": 12,
+            "document_id": 5388828366017157449,
+            "image": "catalog_export/Lol_Pop/models/Rose_Wine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla Swirl",
+            "rarity_permille": 12,
+            "document_id": 5389094198722975595,
+            "image": "catalog_export/Lol_Pop/models/Vanilla_Swirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin Latte",
+            "rarity_permille": 12,
+            "document_id": 5386727010317920597,
+            "image": "catalog_export/Lol_Pop/models/Pumpkin_Latte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melon Spin",
+            "rarity_permille": 12,
+            "document_id": 5386407920017631586,
+            "image": "catalog_export/Lol_Pop/models/Melon_Spin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla Jam",
+            "rarity_permille": 12,
+            "document_id": 5393188835859392016,
+            "image": "catalog_export/Lol_Pop/models/Vanilla_Jam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mirage",
+            "rarity_permille": 12,
+            "document_id": 5393420832812854353,
+            "image": "catalog_export/Lol_Pop/models/Mirage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mandarin",
+            "rarity_permille": 12,
+            "document_id": 5393156941432253434,
+            "image": "catalog_export/Lol_Pop/models/Mandarin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milkshake",
+            "rarity_permille": 12,
+            "document_id": 5393284854148268468,
+            "image": "catalog_export/Lol_Pop/models/Milkshake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tsunami",
+            "rarity_permille": 12,
+            "document_id": 5393228800530082595,
+            "image": "catalog_export/Lol_Pop/models/Tsunami.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Yogurt",
+            "rarity_permille": 12,
+            "document_id": 5393619092798203738,
+            "image": "catalog_export/Lol_Pop/models/Sweet_Yogurt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mandarin Ice",
+            "rarity_permille": 12,
+            "document_id": 5395485573915893671,
+            "image": "catalog_export/Lol_Pop/models/Mandarin_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spicy Tequila",
+            "rarity_permille": 12,
+            "document_id": 5393278836899078174,
+            "image": "catalog_export/Lol_Pop/models/Spicy_Tequila.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cucumber",
+            "rarity_permille": 12,
+            "document_id": 5393374129338477486,
+            "image": "catalog_export/Lol_Pop/models/Cucumber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Milk",
+            "rarity_permille": 12,
+            "document_id": 5393404778225101298,
+            "image": "catalog_export/Lol_Pop/models/Cherry_Milk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iced Latte",
+            "rarity_permille": 12,
+            "document_id": 5395513809030898022,
+            "image": "catalog_export/Lol_Pop/models/Iced_Latte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cappuccino",
+            "rarity_permille": 12,
+            "document_id": 5393574416548390339,
+            "image": "catalog_export/Lol_Pop/models/Cappuccino.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry Pie",
+            "rarity_permille": 12,
+            "document_id": 5393350318039787181,
+            "image": "catalog_export/Lol_Pop/models/Blueberry_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Berry",
+            "rarity_permille": 12,
+            "document_id": 5395371804527190140,
+            "image": "catalog_export/Lol_Pop/models/Cherry_Berry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plum Candy",
+            "rarity_permille": 12,
+            "document_id": 5395470326781993189,
+            "image": "catalog_export/Lol_Pop/models/Plum_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Mint",
+            "rarity_permille": 12,
+            "document_id": 5393564598253154765,
+            "image": "catalog_export/Lol_Pop/models/Choco_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spearmint",
+            "rarity_permille": 12,
+            "document_id": 5393194015589951343,
+            "image": "catalog_export/Lol_Pop/models/Spearmint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Blue",
+            "rarity_permille": 12,
+            "document_id": 5393260136611470776,
+            "image": "catalog_export/Lol_Pop/models/Sunset_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Pop",
+            "rarity_permille": 12,
+            "document_id": 5395394061047715094,
+            "image": "catalog_export/Lol_Pop/models/Choco_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Dash",
+            "rarity_permille": 12,
+            "document_id": 5393257984832857275,
+            "image": "catalog_export/Lol_Pop/models/Rainbow_Dash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spectrum",
+            "rarity_permille": 12,
+            "document_id": 5393358920859280345,
+            "image": "catalog_export/Lol_Pop/models/Spectrum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lychee Mint",
+            "rarity_permille": 12,
+            "document_id": 5395644994511985494,
+            "image": "catalog_export/Lol_Pop/models/Lychee_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubblegum",
+            "rarity_permille": 12,
+            "document_id": 5393451821001892023,
+            "image": "catalog_export/Lol_Pop/models/Bubblegum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caramel",
+            "rarity_permille": 12,
+            "document_id": 5393335697971113024,
+            "image": "catalog_export/Lol_Pop/models/Caramel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bitter Lemon",
+            "rarity_permille": 12,
+            "document_id": 5393593292929654216,
+            "image": "catalog_export/Lol_Pop/models/Bitter_Lemon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Grape",
+            "rarity_permille": 12,
+            "document_id": 5395727200186031468,
+            "image": "catalog_export/Lol_Pop/models/Red_Grape.tgs",
+            "downloaded": true
+        }
+    ]
+}

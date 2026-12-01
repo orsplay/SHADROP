@@ -1,0 +1,357 @@
+{
+    "collection": "Holiday Drink",
+    "gift_id": 6003735372041814769,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Gold Dust",
+            "rarity_permille": 1,
+            "document_id": 5420376906556009028,
+            "image": "catalog_export/Holiday_Drink/models/Gold_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyber Mix",
+            "rarity_permille": 2,
+            "document_id": 5420325431372967572,
+            "image": "catalog_export/Holiday_Drink/models/Cyber_Mix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ogre Latte",
+            "rarity_permille": 4,
+            "document_id": 5415804123595433223,
+            "image": "catalog_export/Holiday_Drink/models/Ogre_Latte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Depresso",
+            "rarity_permille": 4,
+            "document_id": 5311997834952733755,
+            "image": "catalog_export/Holiday_Drink/models/Depresso.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin Juice",
+            "rarity_permille": 4,
+            "document_id": 5415786832057100423,
+            "image": "catalog_export/Holiday_Drink/models/Pumpkin_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brain Gum",
+            "rarity_permille": 4,
+            "document_id": 5422779760369494367,
+            "image": "catalog_export/Holiday_Drink/models/Brain_Gum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honolulu",
+            "rarity_permille": 4,
+            "document_id": 5418181890504942960,
+            "image": "catalog_export/Holiday_Drink/models/Honolulu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mermaid",
+            "rarity_permille": 5,
+            "document_id": 5381855211734199618,
+            "image": "catalog_export/Holiday_Drink/models/Mermaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Darkside",
+            "rarity_permille": 6,
+            "document_id": 5380044513651747395,
+            "image": "catalog_export/Holiday_Drink/models/Darkside.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fish Basket",
+            "rarity_permille": 6,
+            "document_id": 5422490558746619137,
+            "image": "catalog_export/Holiday_Drink/models/Fish_Basket.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milky Way",
+            "rarity_permille": 6,
+            "document_id": 5420166161100730339,
+            "image": "catalog_export/Holiday_Drink/models/Milky_Way.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lizard Blood",
+            "rarity_permille": 6,
+            "document_id": 5382210946695457960,
+            "image": "catalog_export/Holiday_Drink/models/Lizard_Blood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leprechaun",
+            "rarity_permille": 9,
+            "document_id": 5422382389995268674,
+            "image": "catalog_export/Holiday_Drink/models/Leprechaun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emo Drip",
+            "rarity_permille": 9,
+            "document_id": 5314301084179654129,
+            "image": "catalog_export/Holiday_Drink/models/Emo_Drip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Checkmate",
+            "rarity_permille": 10,
+            "document_id": 5382348587512392264,
+            "image": "catalog_export/Holiday_Drink/models/Checkmate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Waste",
+            "rarity_permille": 12,
+            "document_id": 5422834379468596219,
+            "image": "catalog_export/Holiday_Drink/models/Toxic_Waste.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Taser",
+            "rarity_permille": 13,
+            "document_id": 5337006948481002929,
+            "image": "catalog_export/Holiday_Drink/models/Blue_Taser.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Area 51",
+            "rarity_permille": 13,
+            "document_id": 5364086279195615750,
+            "image": "catalog_export/Holiday_Drink/models/Area_51.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bowser Brew",
+            "rarity_permille": 13,
+            "document_id": 5337078206283410883,
+            "image": "catalog_export/Holiday_Drink/models/Bowser_Brew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mr. Freeze",
+            "rarity_permille": 13,
+            "document_id": 5368682924994489692,
+            "image": "catalog_export/Holiday_Drink/models/Mr._Freeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Chariot",
+            "rarity_permille": 14,
+            "document_id": 5337077948585372003,
+            "image": "catalog_export/Holiday_Drink/models/Fire_Chariot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flaming B-52",
+            "rarity_permille": 14,
+            "document_id": 5381883056007180389,
+            "image": "catalog_export/Holiday_Drink/models/Flaming_B-52.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Potion",
+            "rarity_permille": 14,
+            "document_id": 5422649575615785993,
+            "image": "catalog_export/Holiday_Drink/models/Love_Potion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Shot",
+            "rarity_permille": 14,
+            "document_id": 5361730811756308694,
+            "image": "catalog_export/Holiday_Drink/models/Crystal_Shot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cubism",
+            "rarity_permille": 14,
+            "document_id": 5368403249609076827,
+            "image": "catalog_export/Holiday_Drink/models/Cubism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucid Roast",
+            "rarity_permille": 14,
+            "document_id": 5314387146734333093,
+            "image": "catalog_export/Holiday_Drink/models/Lucid_Roast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candyman",
+            "rarity_permille": 15,
+            "document_id": 5364280166904261793,
+            "image": "catalog_export/Holiday_Drink/models/Candyman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stickers",
+            "rarity_permille": 15,
+            "document_id": 5341789557773858236,
+            "image": "catalog_export/Holiday_Drink/models/Stickers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Pixel",
+            "rarity_permille": 16,
+            "document_id": 5344079518371972522,
+            "image": "catalog_export/Holiday_Drink/models/Berry_Pixel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peach Latte",
+            "rarity_permille": 17,
+            "document_id": 5341420581428425994,
+            "image": "catalog_export/Holiday_Drink/models/Peach_Latte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Low Poly",
+            "rarity_permille": 18,
+            "document_id": 5341758780038213240,
+            "image": "catalog_export/Holiday_Drink/models/Low_Poly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kiwi Box",
+            "rarity_permille": 19,
+            "document_id": 5343728404795519157,
+            "image": "catalog_export/Holiday_Drink/models/Kiwi_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Ghost",
+            "rarity_permille": 24,
+            "document_id": 5344069425198820306,
+            "image": "catalog_export/Holiday_Drink/models/Orange_Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Fuchsia",
+            "rarity_permille": 26,
+            "document_id": 5314789748378726724,
+            "image": "catalog_export/Holiday_Drink/models/Hot_Fuchsia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 27,
+            "document_id": 5343554656188526764,
+            "image": "catalog_export/Holiday_Drink/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honeyfire",
+            "rarity_permille": 30,
+            "document_id": 5343684394265634975,
+            "image": "catalog_export/Holiday_Drink/models/Honeyfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ginger Joker",
+            "rarity_permille": 31,
+            "document_id": 5422802377667276145,
+            "image": "catalog_export/Holiday_Drink/models/Ginger_Joker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matcha",
+            "rarity_permille": 32,
+            "document_id": 5361761976039006940,
+            "image": "catalog_export/Holiday_Drink/models/Matcha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hibiscus Tea",
+            "rarity_permille": 33,
+            "document_id": 5422485782742985596,
+            "image": "catalog_export/Holiday_Drink/models/Hibiscus_Tea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavender Tea",
+            "rarity_permille": 34,
+            "document_id": 5357549781352739689,
+            "image": "catalog_export/Holiday_Drink/models/Lavender_Tea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonberry",
+            "rarity_permille": 35,
+            "document_id": 5359297433610249260,
+            "image": "catalog_export/Holiday_Drink/models/Moonberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marigold",
+            "rarity_permille": 36,
+            "document_id": 5357426610280624516,
+            "image": "catalog_export/Holiday_Drink/models/Marigold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus",
+            "rarity_permille": 37,
+            "document_id": 5359652764844582520,
+            "image": "catalog_export/Holiday_Drink/models/Citrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubblegum",
+            "rarity_permille": 39,
+            "document_id": 5357121143616598083,
+            "image": "catalog_export/Holiday_Drink/models/Bubblegum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Mint",
+            "rarity_permille": 45,
+            "document_id": 5359696530561328419,
+            "image": "catalog_export/Holiday_Drink/models/Choco_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Russian",
+            "rarity_permille": 47,
+            "document_id": 5357440865277074304,
+            "image": "catalog_export/Holiday_Drink/models/Black_Russian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Velvet",
+            "rarity_permille": 48,
+            "document_id": 5312165854073350362,
+            "image": "catalog_export/Holiday_Drink/models/Rose_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mango Blast",
+            "rarity_permille": 49,
+            "document_id": 5285512549754759576,
+            "image": "catalog_export/Holiday_Drink/models/Mango_Blast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana Split",
+            "rarity_permille": 49,
+            "document_id": 5296291981364848707,
+            "image": "catalog_export/Holiday_Drink/models/Banana_Split.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apple Mousse",
+            "rarity_permille": 50,
+            "document_id": 5296503594403522366,
+            "image": "catalog_export/Holiday_Drink/models/Apple_Mousse.tgs",
+            "downloaded": true
+        }
+    ]
+}

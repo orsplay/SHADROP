@@ -1,0 +1,497 @@
+{
+    "collection": "Winter Wreath",
+    "gift_id": 5983259145522906006,
+    "models_count": 70,
+    "models": [
+        {
+            "name": "Hellfire",
+            "rarity_permille": 3,
+            "document_id": 5317055773124092807,
+            "image": "catalog_export/Winter_Wreath/models/Hellfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Sign",
+            "rarity_permille": 3,
+            "document_id": 5300811090119124922,
+            "image": "catalog_export/Winter_Wreath/models/Neon_Sign.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 3,
+            "document_id": 5312287844029460322,
+            "image": "catalog_export/Winter_Wreath/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Kitty",
+            "rarity_permille": 3,
+            "document_id": 5301190408745804627,
+            "image": "catalog_export/Winter_Wreath/models/Black_Kitty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crossbones",
+            "rarity_permille": 3,
+            "document_id": 5316712403373679315,
+            "image": "catalog_export/Winter_Wreath/models/Crossbones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candles",
+            "rarity_permille": 3,
+            "document_id": 5319096797417727783,
+            "image": "catalog_export/Winter_Wreath/models/Candles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireworks",
+            "rarity_permille": 3,
+            "document_id": 5319056351710702324,
+            "image": "catalog_export/Winter_Wreath/models/Fireworks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seashell",
+            "rarity_permille": 3,
+            "document_id": 5314696199696049719,
+            "image": "catalog_export/Winter_Wreath/models/Seashell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Smoke",
+            "rarity_permille": 3,
+            "document_id": 5332586808658126053,
+            "image": "catalog_export/Winter_Wreath/models/Love_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Meadow",
+            "rarity_permille": 3,
+            "document_id": 5312153110905382762,
+            "image": "catalog_export/Winter_Wreath/models/Berry_Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spider Web",
+            "rarity_permille": 5,
+            "document_id": 5307639392335062260,
+            "image": "catalog_export/Winter_Wreath/models/Spider_Web.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fluffy",
+            "rarity_permille": 5,
+            "document_id": 5307722663160999790,
+            "image": "catalog_export/Winter_Wreath/models/Fluffy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mouse",
+            "rarity_permille": 5,
+            "document_id": 5314251421472812348,
+            "image": "catalog_export/Winter_Wreath/models/Mouse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowman",
+            "rarity_permille": 5,
+            "document_id": 5314686703523358135,
+            "image": "catalog_export/Winter_Wreath/models/Snowman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wonderland",
+            "rarity_permille": 5,
+            "document_id": 5334556068343211556,
+            "image": "catalog_export/Winter_Wreath/models/Wonderland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Cat",
+            "rarity_permille": 5,
+            "document_id": 5332329729095658055,
+            "image": "catalog_export/Winter_Wreath/models/Moon_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festive Pepe",
+            "rarity_permille": 5,
+            "document_id": 5314492725620402573,
+            "image": "catalog_export/Winter_Wreath/models/Festive_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Cane",
+            "rarity_permille": 7,
+            "document_id": 5330289924572736463,
+            "image": "catalog_export/Winter_Wreath/models/Candy_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gingerbread",
+            "rarity_permille": 7,
+            "document_id": 5330530352546997867,
+            "image": "catalog_export/Winter_Wreath/models/Gingerbread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holly Leaves",
+            "rarity_permille": 7,
+            "document_id": 5310061534846678449,
+            "image": "catalog_export/Winter_Wreath/models/Holly_Leaves.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heart Bell",
+            "rarity_permille": 9,
+            "document_id": 5307556490876314665,
+            "image": "catalog_export/Winter_Wreath/models/Heart_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter Tea",
+            "rarity_permille": 9,
+            "document_id": 5305766958392698976,
+            "image": "catalog_export/Winter_Wreath/models/Winter_Tea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Halloween",
+            "rarity_permille": 9,
+            "document_id": 5314730520779711928,
+            "image": "catalog_export/Winter_Wreath/models/Halloween.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Butterfly",
+            "rarity_permille": 9,
+            "document_id": 5316523403337822599,
+            "image": "catalog_export/Winter_Wreath/models/Butterfly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ornament",
+            "rarity_permille": 9,
+            "document_id": 5316583318131600789,
+            "image": "catalog_export/Winter_Wreath/models/Ornament.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Santa",
+            "rarity_permille": 9,
+            "document_id": 5330110712767343257,
+            "image": "catalog_export/Winter_Wreath/models/Happy_Santa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Bough",
+            "rarity_permille": 10,
+            "document_id": 5334755449315025108,
+            "image": "catalog_export/Winter_Wreath/models/Golden_Bough.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rowan Berry",
+            "rarity_permille": 10,
+            "document_id": 5316926516083321747,
+            "image": "catalog_export/Winter_Wreath/models/Rowan_Berry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mojito",
+            "rarity_permille": 20,
+            "document_id": 5305331289795093969,
+            "image": "catalog_export/Winter_Wreath/models/Mojito.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowball",
+            "rarity_permille": 20,
+            "document_id": 5305240614445543055,
+            "image": "catalog_export/Winter_Wreath/models/Snowball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hearth",
+            "rarity_permille": 20,
+            "document_id": 5305298059633122740,
+            "image": "catalog_export/Winter_Wreath/models/Hearth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbie Core",
+            "rarity_permille": 20,
+            "document_id": 5305459129496660551,
+            "image": "catalog_export/Winter_Wreath/models/Barbie_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noel Twist",
+            "rarity_permille": 20,
+            "document_id": 5330069292102739737,
+            "image": "catalog_export/Winter_Wreath/models/Noel_Twist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragee",
+            "rarity_permille": 20,
+            "document_id": 5307885747364194614,
+            "image": "catalog_export/Winter_Wreath/models/Dragee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin",
+            "rarity_permille": 20,
+            "document_id": 5332477961301943132,
+            "image": "catalog_export/Winter_Wreath/models/Pumpkin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spirit",
+            "rarity_permille": 20,
+            "document_id": 5307905414019442027,
+            "image": "catalog_export/Winter_Wreath/models/Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Night",
+            "rarity_permille": 20,
+            "document_id": 5278688400772195885,
+            "image": "catalog_export/Winter_Wreath/models/Starry_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Cake",
+            "rarity_permille": 20,
+            "document_id": 5291917840641719931,
+            "image": "catalog_export/Winter_Wreath/models/Lemon_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pine Bloom",
+            "rarity_permille": 20,
+            "document_id": 5278316710007433277,
+            "image": "catalog_export/Winter_Wreath/models/Pine_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flamingo",
+            "rarity_permille": 20,
+            "document_id": 5330382408103522905,
+            "image": "catalog_export/Winter_Wreath/models/Flamingo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festivity",
+            "rarity_permille": 20,
+            "document_id": 5292189359884232128,
+            "image": "catalog_export/Winter_Wreath/models/Festivity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheesecake",
+            "rarity_permille": 20,
+            "document_id": 5292063822285138413,
+            "image": "catalog_export/Winter_Wreath/models/Cheesecake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry",
+            "rarity_permille": 20,
+            "document_id": 5276428676743850278,
+            "image": "catalog_export/Winter_Wreath/models/Blueberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Gum",
+            "rarity_permille": 20,
+            "document_id": 5291961713732645371,
+            "image": "catalog_export/Winter_Wreath/models/Bubble_Gum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tinsel",
+            "rarity_permille": 20,
+            "document_id": 5278544661101702884,
+            "image": "catalog_export/Winter_Wreath/models/Tinsel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coloring Book",
+            "rarity_permille": 20,
+            "document_id": 5271521062427846893,
+            "image": "catalog_export/Winter_Wreath/models/Coloring_Book.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comics",
+            "rarity_permille": 20,
+            "document_id": 5271535459158220490,
+            "image": "catalog_export/Winter_Wreath/models/Comics.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Negative",
+            "rarity_permille": 20,
+            "document_id": 5271792345447163440,
+            "image": "catalog_export/Winter_Wreath/models/Negative.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 20,
+            "document_id": 5292179266711086378,
+            "image": "catalog_export/Winter_Wreath/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raspberry",
+            "rarity_permille": 20,
+            "document_id": 5330443637157294642,
+            "image": "catalog_export/Winter_Wreath/models/Raspberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Bell",
+            "rarity_permille": 20,
+            "document_id": 5278615442162739542,
+            "image": "catalog_export/Winter_Wreath/models/Night_Bell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 20,
+            "document_id": 5291911226392079721,
+            "image": "catalog_export/Winter_Wreath/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Yogurt",
+            "rarity_permille": 20,
+            "document_id": 5330247975627156521,
+            "image": "catalog_export/Winter_Wreath/models/Berry_Yogurt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Everbright",
+            "rarity_permille": 20,
+            "document_id": 5276136734931839211,
+            "image": "catalog_export/Winter_Wreath/models/Everbright.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Dew",
+            "rarity_permille": 20,
+            "document_id": 5305414045224952008,
+            "image": "catalog_export/Winter_Wreath/models/Honey_Dew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquamarine",
+            "rarity_permille": 20,
+            "document_id": 5305748030471825418,
+            "image": "catalog_export/Winter_Wreath/models/Aquamarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grape",
+            "rarity_permille": 20,
+            "document_id": 5305623094168150468,
+            "image": "catalog_export/Winter_Wreath/models/Grape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunny Bunny",
+            "rarity_permille": 20,
+            "document_id": 5330544611838423059,
+            "image": "catalog_export/Winter_Wreath/models/Sunny_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Night",
+            "rarity_permille": 20,
+            "document_id": 5305548864248376368,
+            "image": "catalog_export/Winter_Wreath/models/Cold_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harmony",
+            "rarity_permille": 20,
+            "document_id": 5330431924781475612,
+            "image": "catalog_export/Winter_Wreath/models/Harmony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosty",
+            "rarity_permille": 20,
+            "document_id": 5305670291563768907,
+            "image": "catalog_export/Winter_Wreath/models/Frosty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chocolate",
+            "rarity_permille": 20,
+            "document_id": 5305521243313695283,
+            "image": "catalog_export/Winter_Wreath/models/Chocolate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evergreen",
+            "rarity_permille": 20,
+            "document_id": 5332634057593349363,
+            "image": "catalog_export/Winter_Wreath/models/Evergreen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glimmer",
+            "rarity_permille": 20,
+            "document_id": 5278513028667565569,
+            "image": "catalog_export/Winter_Wreath/models/Glimmer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess Day",
+            "rarity_permille": 20,
+            "document_id": 5292112441314929609,
+            "image": "catalog_export/Winter_Wreath/models/Princess_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Confetti",
+            "rarity_permille": 20,
+            "document_id": 5276421448313890954,
+            "image": "catalog_export/Winter_Wreath/models/Confetti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celebration",
+            "rarity_permille": 20,
+            "document_id": 5305778713718185253,
+            "image": "catalog_export/Winter_Wreath/models/Celebration.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mulled Wine",
+            "rarity_permille": 20,
+            "document_id": 5305688798577846187,
+            "image": "catalog_export/Winter_Wreath/models/Mulled_Wine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sprinkles",
+            "rarity_permille": 20,
+            "document_id": 5330458940125770033,
+            "image": "catalog_export/Winter_Wreath/models/Sprinkles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Movie",
+            "rarity_permille": 20,
+            "document_id": 5271764423864773168,
+            "image": "catalog_export/Winter_Wreath/models/Old_Movie.tgs",
+            "downloaded": true
+        }
+    ]
+}

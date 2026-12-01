@@ -1,0 +1,357 @@
+{
+    "collection": "Restless Jar",
+    "gift_id": 5870784783948186838,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Gift Holder",
+            "rarity_permille": 5,
+            "document_id": 5447109049294288516,
+            "image": "catalog_export/Restless_Jar/models/Gift_Holder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kittens",
+            "rarity_permille": 7,
+            "document_id": 5190640295598909278,
+            "image": "catalog_export/Restless_Jar/models/Kittens.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Piggy Bank",
+            "rarity_permille": 7,
+            "document_id": 5434111374449993977,
+            "image": "catalog_export/Restless_Jar/models/Piggy_Bank.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Utya Duck",
+            "rarity_permille": 7,
+            "document_id": 5190467436050149762,
+            "image": "catalog_export/Restless_Jar/models/Utya_Duck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Pod",
+            "rarity_permille": 7,
+            "document_id": 5188384638904594312,
+            "image": "catalog_export/Restless_Jar/models/Pepe_Pod.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frundles",
+            "rarity_permille": 9,
+            "document_id": 5228738566774876703,
+            "image": "catalog_export/Restless_Jar/models/Frundles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arcade",
+            "rarity_permille": 15,
+            "document_id": 5231328427759399789,
+            "image": "catalog_export/Restless_Jar/models/Arcade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Succulents",
+            "rarity_permille": 15,
+            "document_id": 5431372697143637602,
+            "image": "catalog_export/Restless_Jar/models/Succulents.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miniland",
+            "rarity_permille": 15,
+            "document_id": 5433945588712368149,
+            "image": "catalog_export/Restless_Jar/models/Miniland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soul Shards",
+            "rarity_permille": 15,
+            "document_id": 5206359201592411150,
+            "image": "catalog_export/Restless_Jar/models/Soul_Shards.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uranium",
+            "rarity_permille": 15,
+            "document_id": 5206297530157004403,
+            "image": "catalog_export/Restless_Jar/models/Uranium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Repair Kit",
+            "rarity_permille": 15,
+            "document_id": 5228809468095006225,
+            "image": "catalog_export/Restless_Jar/models/Repair_Kit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Dreams",
+            "rarity_permille": 15,
+            "document_id": 5231412493154279754,
+            "image": "catalog_export/Restless_Jar/models/Sweet_Dreams.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chained Soul",
+            "rarity_permille": 15,
+            "document_id": 5230943255092291089,
+            "image": "catalog_export/Restless_Jar/models/Chained_Soul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snack Bones",
+            "rarity_permille": 15,
+            "document_id": 5231413442342056076,
+            "image": "catalog_export/Restless_Jar/models/Snack_Bones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mocktail",
+            "rarity_permille": 15,
+            "document_id": 5229234953325147213,
+            "image": "catalog_export/Restless_Jar/models/Mocktail.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Painkillers",
+            "rarity_permille": 15,
+            "document_id": 5215485633434253762,
+            "image": "catalog_export/Restless_Jar/models/Painkillers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Pills",
+            "rarity_permille": 15,
+            "document_id": 5215556272761367743,
+            "image": "catalog_export/Restless_Jar/models/Happy_Pills.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Booster",
+            "rarity_permille": 15,
+            "document_id": 5217462838808830779,
+            "image": "catalog_export/Restless_Jar/models/Booster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Crystals",
+            "rarity_permille": 15,
+            "document_id": 5206445594859564062,
+            "image": "catalog_export/Restless_Jar/models/Neon_Crystals.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiny Tulips",
+            "rarity_permille": 15,
+            "document_id": 5434031024201819884,
+            "image": "catalog_export/Restless_Jar/models/Tiny_Tulips.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witchcraft",
+            "rarity_permille": 15,
+            "document_id": 5433792700761534468,
+            "image": "catalog_export/Restless_Jar/models/Witchcraft.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Punch",
+            "rarity_permille": 17,
+            "document_id": 5231304070999868093,
+            "image": "catalog_export/Restless_Jar/models/Cherry_Punch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pickles",
+            "rarity_permille": 17,
+            "document_id": 5231195103384594972,
+            "image": "catalog_export/Restless_Jar/models/Pickles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Popcorn",
+            "rarity_permille": 17,
+            "document_id": 5431698483297940822,
+            "image": "catalog_export/Restless_Jar/models/Popcorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tomatoes",
+            "rarity_permille": 17,
+            "document_id": 5228693250574941225,
+            "image": "catalog_export/Restless_Jar/models/Tomatoes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tricky Treats",
+            "rarity_permille": 22,
+            "document_id": 5433697670315141730,
+            "image": "catalog_export/Restless_Jar/models/Tricky_Treats.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coffee Beans",
+            "rarity_permille": 25,
+            "document_id": 5447480525310681110,
+            "image": "catalog_export/Restless_Jar/models/Coffee_Beans.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar System",
+            "rarity_permille": 25,
+            "document_id": 5226933160092136539,
+            "image": "catalog_export/Restless_Jar/models/Solar_System.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Tea",
+            "rarity_permille": 25,
+            "document_id": 5226458716529783489,
+            "image": "catalog_export/Restless_Jar/models/Hot_Tea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tornado",
+            "rarity_permille": 25,
+            "document_id": 5226665390356068638,
+            "image": "catalog_export/Restless_Jar/models/Tornado.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Autumn Candle",
+            "rarity_permille": 25,
+            "document_id": 5226770110248678017,
+            "image": "catalog_export/Restless_Jar/models/Autumn_Candle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gummy Bears",
+            "rarity_permille": 25,
+            "document_id": 5262916890019262428,
+            "image": "catalog_export/Restless_Jar/models/Gummy_Bears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Cookies",
+            "rarity_permille": 25,
+            "document_id": 5231390331123038115,
+            "image": "catalog_export/Restless_Jar/models/Choco_Cookies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Bugs",
+            "rarity_permille": 25,
+            "document_id": 5431721890869704592,
+            "image": "catalog_export/Restless_Jar/models/Bubble_Bugs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Bees",
+            "rarity_permille": 25,
+            "document_id": 5431695549835278279,
+            "image": "catalog_export/Restless_Jar/models/Honey_Bees.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Moths",
+            "rarity_permille": 25,
+            "document_id": 5433950218687111086,
+            "image": "catalog_export/Restless_Jar/models/Silver_Moths.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireflies",
+            "rarity_permille": 25,
+            "document_id": 5433805916375902959,
+            "image": "catalog_export/Restless_Jar/models/Fireflies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mini Blocks",
+            "rarity_permille": 25,
+            "document_id": 5456552677355845702,
+            "image": "catalog_export/Restless_Jar/models/Mini_Blocks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquarium",
+            "rarity_permille": 25,
+            "document_id": 5470183103962048494,
+            "image": "catalog_export/Restless_Jar/models/Aquarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Mint",
+            "rarity_permille": 30,
+            "document_id": 5431646028862354367,
+            "image": "catalog_export/Restless_Jar/models/Cold_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pineapple",
+            "rarity_permille": 30,
+            "document_id": 5433813088971285369,
+            "image": "catalog_export/Restless_Jar/models/Pineapple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marshmallow",
+            "rarity_permille": 30,
+            "document_id": 5433773579567133228,
+            "image": "catalog_export/Restless_Jar/models/Marshmallow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry",
+            "rarity_permille": 30,
+            "document_id": 5434063262226346529,
+            "image": "catalog_export/Restless_Jar/models/Blueberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 30,
+            "document_id": 5431628260582649992,
+            "image": "catalog_export/Restless_Jar/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Charcoal",
+            "rarity_permille": 30,
+            "document_id": 5431786036206268494,
+            "image": "catalog_export/Restless_Jar/models/Charcoal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketch",
+            "rarity_permille": 30,
+            "document_id": 5431585053211652598,
+            "image": "catalog_export/Restless_Jar/models/Sketch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Free",
+            "rarity_permille": 30,
+            "document_id": 5431632735938571814,
+            "image": "catalog_export/Restless_Jar/models/Sugar_Free.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Art",
+            "rarity_permille": 30,
+            "document_id": 5434148130780114269,
+            "image": "catalog_export/Restless_Jar/models/Pop_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chocolate",
+            "rarity_permille": 33,
+            "document_id": 5433780683443036819,
+            "image": "catalog_export/Restless_Jar/models/Chocolate.tgs",
+            "downloaded": true
+        }
+    ]
+}

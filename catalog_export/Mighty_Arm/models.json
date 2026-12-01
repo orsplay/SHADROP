@@ -1,0 +1,357 @@
+{
+    "collection": "Mighty Arm",
+    "gift_id": 5895518353849582541,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Icebreaker",
+            "rarity_permille": 5,
+            "document_id": 5298586760916267162,
+            "image": "catalog_export/Mighty_Arm/models/Icebreaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Colossus",
+            "rarity_permille": 5,
+            "document_id": 5294192420961942452,
+            "image": "catalog_export/Mighty_Arm/models/Colossus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Best Muscles",
+            "rarity_permille": 5,
+            "document_id": 5301178477326664793,
+            "image": "catalog_export/Mighty_Arm/models/Best_Muscles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Overlord",
+            "rarity_permille": 10,
+            "document_id": 5294117469487660797,
+            "image": "catalog_export/Mighty_Arm/models/Overlord.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Titan",
+            "rarity_permille": 10,
+            "document_id": 5206519030210393770,
+            "image": "catalog_export/Mighty_Arm/models/Jade_Titan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Bat",
+            "rarity_permille": 10,
+            "document_id": 5281010766898559463,
+            "image": "catalog_export/Mighty_Arm/models/Night_Bat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Fist",
+            "rarity_permille": 10,
+            "document_id": 5298793151274710797,
+            "image": "catalog_export/Mighty_Arm/models/Crystal_Fist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champion",
+            "rarity_permille": 10,
+            "document_id": 5204234700314410820,
+            "image": "catalog_export/Mighty_Arm/models/Champion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gladiator",
+            "rarity_permille": 10,
+            "document_id": 5294543130811465378,
+            "image": "catalog_export/Mighty_Arm/models/Gladiator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Infinity",
+            "rarity_permille": 10,
+            "document_id": 5294324559925772854,
+            "image": "catalog_export/Mighty_Arm/models/Infinity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Predator",
+            "rarity_permille": 10,
+            "document_id": 5287476535220010743,
+            "image": "catalog_export/Mighty_Arm/models/Predator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gymhotep",
+            "rarity_permille": 15,
+            "document_id": 5456198875129870260,
+            "image": "catalog_export/Mighty_Arm/models/Gymhotep.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Knight",
+            "rarity_permille": 15,
+            "document_id": 5204415776135610407,
+            "image": "catalog_export/Mighty_Arm/models/Silver_Knight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bicep Curls",
+            "rarity_permille": 15,
+            "document_id": 5287587530059842181,
+            "image": "catalog_export/Mighty_Arm/models/Bicep_Curls.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "We Can Do It!",
+            "rarity_permille": 15,
+            "document_id": 5278317251173316373,
+            "image": "catalog_export/Mighty_Arm/models/We_Can_Do_It!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragonborn",
+            "rarity_permille": 15,
+            "document_id": 5303021452088340977,
+            "image": "catalog_export/Mighty_Arm/models/Dragonborn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gem Brawler",
+            "rarity_permille": 15,
+            "document_id": 5204338058702389154,
+            "image": "catalog_export/Mighty_Arm/models/Gem_Brawler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cratos",
+            "rarity_permille": 15,
+            "document_id": 5289532188172254594,
+            "image": "catalog_export/Mighty_Arm/models/Cratos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Genie",
+            "rarity_permille": 15,
+            "document_id": 5456144973290305199,
+            "image": "catalog_export/Mighty_Arm/models/Genie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magma Man",
+            "rarity_permille": 15,
+            "document_id": 5294236044944766199,
+            "image": "catalog_export/Mighty_Arm/models/Magma_Man.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bone Warrior",
+            "rarity_permille": 20,
+            "document_id": 5280603530984454898,
+            "image": "catalog_export/Mighty_Arm/models/Bone_Warrior.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Petrified",
+            "rarity_permille": 20,
+            "document_id": 5456247867821814641,
+            "image": "catalog_export/Mighty_Arm/models/Petrified.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frostbite",
+            "rarity_permille": 20,
+            "document_id": 5206187536044554393,
+            "image": "catalog_export/Mighty_Arm/models/Frostbite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Dragon",
+            "rarity_permille": 20,
+            "document_id": 5231215246781215529,
+            "image": "catalog_export/Mighty_Arm/models/Gold_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valhalla",
+            "rarity_permille": 20,
+            "document_id": 5287686851178564041,
+            "image": "catalog_export/Mighty_Arm/models/Valhalla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paladin",
+            "rarity_permille": 20,
+            "document_id": 5278757021464690121,
+            "image": "catalog_export/Mighty_Arm/models/Paladin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liberator",
+            "rarity_permille": 20,
+            "document_id": 5287724479387044368,
+            "image": "catalog_export/Mighty_Arm/models/Liberator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ex Machina",
+            "rarity_permille": 20,
+            "document_id": 5280973224589427196,
+            "image": "catalog_export/Mighty_Arm/models/Ex_Machina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pizza Pump",
+            "rarity_permille": 25,
+            "document_id": 5287243421575055285,
+            "image": "catalog_export/Mighty_Arm/models/Pizza_Pump.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Salted Flex",
+            "rarity_permille": 25,
+            "document_id": 5197154670065256221,
+            "image": "catalog_export/Mighty_Arm/models/Salted_Flex.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heavy Metal",
+            "rarity_permille": 25,
+            "document_id": 5456520641194783545,
+            "image": "catalog_export/Mighty_Arm/models/Heavy_Metal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heisenberg",
+            "rarity_permille": 25,
+            "document_id": 5458389600508607754,
+            "image": "catalog_export/Mighty_Arm/models/Heisenberg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paramedic",
+            "rarity_permille": 25,
+            "document_id": 5458875503043703259,
+            "image": "catalog_export/Mighty_Arm/models/Paramedic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hercules",
+            "rarity_permille": 25,
+            "document_id": 5456437683901463801,
+            "image": "catalog_export/Mighty_Arm/models/Hercules.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Werewolf",
+            "rarity_permille": 25,
+            "document_id": 5456642433582404591,
+            "image": "catalog_export/Mighty_Arm/models/Werewolf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Xeno Grip",
+            "rarity_permille": 25,
+            "document_id": 5458580919826806354,
+            "image": "catalog_export/Mighty_Arm/models/Xeno_Grip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Homer",
+            "rarity_permille": 25,
+            "document_id": 5458665058236134091,
+            "image": "catalog_export/Mighty_Arm/models/Homer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Body Builder",
+            "rarity_permille": 25,
+            "document_id": 5197196807989391807,
+            "image": "catalog_export/Mighty_Arm/models/Body_Builder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snake Charmer",
+            "rarity_permille": 30,
+            "document_id": 5456190130576454973,
+            "image": "catalog_export/Mighty_Arm/models/Snake_Charmer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Knockout",
+            "rarity_permille": 30,
+            "document_id": 5458751833755383430,
+            "image": "catalog_export/Mighty_Arm/models/Knockout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frankenstein",
+            "rarity_permille": 30,
+            "document_id": 5458524441006863370,
+            "image": "catalog_export/Mighty_Arm/models/Frankenstein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iron Hook",
+            "rarity_permille": 30,
+            "document_id": 5456237701634224979,
+            "image": "catalog_export/Mighty_Arm/models/Iron_Hook.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poor Yorick",
+            "rarity_permille": 30,
+            "document_id": 5280696847738915747,
+            "image": "catalog_export/Mighty_Arm/models/Poor_Yorick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Popeye",
+            "rarity_permille": 30,
+            "document_id": 5458487792050927030,
+            "image": "catalog_export/Mighty_Arm/models/Popeye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Squeaker",
+            "rarity_permille": 30,
+            "document_id": 5458453694305565552,
+            "image": "catalog_export/Mighty_Arm/models/Squeaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crab Crusher",
+            "rarity_permille": 30,
+            "document_id": 5458780317978490492,
+            "image": "catalog_export/Mighty_Arm/models/Crab_Crusher.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Robocop",
+            "rarity_permille": 30,
+            "document_id": 5458476985913212141,
+            "image": "catalog_export/Mighty_Arm/models/Robocop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fatality",
+            "rarity_permille": 30,
+            "document_id": 5197686524455452153,
+            "image": "catalog_export/Mighty_Arm/models/Fatality.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Power",
+            "rarity_permille": 30,
+            "document_id": 5458367902333828366,
+            "image": "catalog_export/Mighty_Arm/models/Cat_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "T800",
+            "rarity_permille": 30,
+            "document_id": 5458803137139733614,
+            "image": "catalog_export/Mighty_Arm/models/T800.tgs",
+            "downloaded": true
+        }
+    ]
+}

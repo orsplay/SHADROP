@@ -1,0 +1,357 @@
+{
+    "collection": "Stellar Rocket",
+    "gift_id": 6042113507581755979,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Mission Uranus",
+            "rarity_permille": 5,
+            "document_id": 5451642181116785832,
+            "image": "catalog_export/Stellar_Rocket/models/Mission_Uranus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "To The Moon",
+            "rarity_permille": 5,
+            "document_id": 5211116642376909065,
+            "image": "catalog_export/Stellar_Rocket/models/To_The_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bitcoin",
+            "rarity_permille": 5,
+            "document_id": 5211208206784687810,
+            "image": "catalog_export/Stellar_Rocket/models/Bitcoin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 10,
+            "document_id": 5210975866233848603,
+            "image": "catalog_export/Stellar_Rocket/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Wing",
+            "rarity_permille": 10,
+            "document_id": 5355180063211944815,
+            "image": "catalog_export/Stellar_Rocket/models/Black_Wing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Veggie",
+            "rarity_permille": 10,
+            "document_id": 5355104158254923346,
+            "image": "catalog_export/Stellar_Rocket/models/Space_Veggie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gunship",
+            "rarity_permille": 10,
+            "document_id": 5210805514945985107,
+            "image": "catalog_export/Stellar_Rocket/models/Gunship.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nostromo",
+            "rarity_permille": 10,
+            "document_id": 5211069904542792026,
+            "image": "catalog_export/Stellar_Rocket/models/Nostromo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jewels",
+            "rarity_permille": 10,
+            "document_id": 5195310063215999275,
+            "image": "catalog_export/Stellar_Rocket/models/Jewels.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Normandy",
+            "rarity_permille": 10,
+            "document_id": 5195041009284711672,
+            "image": "catalog_export/Stellar_Rocket/models/Normandy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mega Death",
+            "rarity_permille": 10,
+            "document_id": 5355234570641896373,
+            "image": "catalog_export/Stellar_Rocket/models/Mega_Death.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Bot",
+            "rarity_permille": 10,
+            "document_id": 5452007768733022758,
+            "image": "catalog_export/Stellar_Rocket/models/Space_Bot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome",
+            "rarity_permille": 15,
+            "document_id": 5451886620590505595,
+            "image": "catalog_export/Stellar_Rocket/models/Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Planet Express",
+            "rarity_permille": 15,
+            "document_id": 5287695977984061820,
+            "image": "catalog_export/Stellar_Rocket/models/Planet_Express.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Submarine",
+            "rarity_permille": 15,
+            "document_id": 5474367918231814938,
+            "image": "catalog_export/Stellar_Rocket/models/Submarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Police Box",
+            "rarity_permille": 15,
+            "document_id": 5192807454492097332,
+            "image": "catalog_export/Stellar_Rocket/models/Police_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepelatz",
+            "rarity_permille": 15,
+            "document_id": 5449583358478679072,
+            "image": "catalog_export/Stellar_Rocket/models/Pepelatz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Knowledge",
+            "rarity_permille": 15,
+            "document_id": 5449403747241329977,
+            "image": "catalog_export/Stellar_Rocket/models/Knowledge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fishing Cat",
+            "rarity_permille": 20,
+            "document_id": 5339115807488112112,
+            "image": "catalog_export/Stellar_Rocket/models/Fishing_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Journey",
+            "rarity_permille": 20,
+            "document_id": 5352917100778255766,
+            "image": "catalog_export/Stellar_Rocket/models/Little_Journey.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baby Carrot",
+            "rarity_permille": 20,
+            "document_id": 5285420070518945957,
+            "image": "catalog_export/Stellar_Rocket/models/Baby_Carrot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clever Bird",
+            "rarity_permille": 20,
+            "document_id": 5194983572687059736,
+            "image": "catalog_export/Stellar_Rocket/models/Clever_Bird.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Worm Gun",
+            "rarity_permille": 20,
+            "document_id": 5193091072657489107,
+            "image": "catalog_export/Stellar_Rocket/models/Worm_Gun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alien Pizza",
+            "rarity_permille": 20,
+            "document_id": 5449789538383724664,
+            "image": "catalog_export/Stellar_Rocket/models/Alien_Pizza.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pencil",
+            "rarity_permille": 20,
+            "document_id": 5269604806934163374,
+            "image": "catalog_export/Stellar_Rocket/models/Pencil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Laika",
+            "rarity_permille": 20,
+            "document_id": 5210716733677008867,
+            "image": "catalog_export/Stellar_Rocket/models/Laika.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doomsday",
+            "rarity_permille": 20,
+            "document_id": 5332376819117093266,
+            "image": "catalog_export/Stellar_Rocket/models/Doomsday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Squirrel",
+            "rarity_permille": 20,
+            "document_id": 5217590446582169740,
+            "image": "catalog_export/Stellar_Rocket/models/Squirrel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jet Bike",
+            "rarity_permille": 25,
+            "document_id": 5267483050140266422,
+            "image": "catalog_export/Stellar_Rocket/models/Jet_Bike.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Lamp",
+            "rarity_permille": 25,
+            "document_id": 5194911838143282994,
+            "image": "catalog_export/Stellar_Rocket/models/Lava_Lamp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Malfunction",
+            "rarity_permille": 25,
+            "document_id": 5287284979678606077,
+            "image": "catalog_export/Stellar_Rocket/models/Malfunction.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flower Power",
+            "rarity_permille": 25,
+            "document_id": 5285079505382177910,
+            "image": "catalog_export/Stellar_Rocket/models/Flower_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rocket Plush",
+            "rarity_permille": 25,
+            "document_id": 5213286202156806623,
+            "image": "catalog_export/Stellar_Rocket/models/Rocket_Plush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana",
+            "rarity_permille": 25,
+            "document_id": 5332726038612961440,
+            "image": "catalog_export/Stellar_Rocket/models/Banana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cardboard",
+            "rarity_permille": 25,
+            "document_id": 5354961754319256787,
+            "image": "catalog_export/Stellar_Rocket/models/Cardboard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Ride",
+            "rarity_permille": 25,
+            "document_id": 5451864196566250830,
+            "image": "catalog_export/Stellar_Rocket/models/Silver_Ride.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Step",
+            "rarity_permille": 25,
+            "document_id": 5264996732227317864,
+            "image": "catalog_export/Stellar_Rocket/models/First_Step.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soap Bubbles",
+            "rarity_permille": 25,
+            "document_id": 5193179501739145102,
+            "image": "catalog_export/Stellar_Rocket/models/Soap_Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Checkered",
+            "rarity_permille": 25,
+            "document_id": 5213386566952580017,
+            "image": "catalog_export/Stellar_Rocket/models/Checkered.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vintage Toy",
+            "rarity_permille": 30,
+            "document_id": 5215716195868635571,
+            "image": "catalog_export/Stellar_Rocket/models/Vintage_Toy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 30,
+            "document_id": 5213380210400982478,
+            "image": "catalog_export/Stellar_Rocket/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Sparkle",
+            "rarity_permille": 30,
+            "document_id": 5188536066566553356,
+            "image": "catalog_export/Stellar_Rocket/models/Ruby_Sparkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astro Peach",
+            "rarity_permille": 30,
+            "document_id": 5474226613807773923,
+            "image": "catalog_export/Stellar_Rocket/models/Astro_Peach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Jelly",
+            "rarity_permille": 30,
+            "document_id": 5188153870311781207,
+            "image": "catalog_export/Stellar_Rocket/models/Green_Jelly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireworks",
+            "rarity_permille": 30,
+            "document_id": 5289714788706841965,
+            "image": "catalog_export/Stellar_Rocket/models/Fireworks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Fuel",
+            "rarity_permille": 30,
+            "document_id": 5188160544690961551,
+            "image": "catalog_export/Stellar_Rocket/models/Neon_Fuel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hornet",
+            "rarity_permille": 30,
+            "document_id": 5195269780717729488,
+            "image": "catalog_export/Stellar_Rocket/models/Hornet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lollipop",
+            "rarity_permille": 30,
+            "document_id": 5195436850650576751,
+            "image": "catalog_export/Stellar_Rocket/models/Lollipop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Popsicle",
+            "rarity_permille": 30,
+            "document_id": 5194990814001917532,
+            "image": "catalog_export/Stellar_Rocket/models/Popsicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sky Ghost",
+            "rarity_permille": 30,
+            "document_id": 5195206833677038385,
+            "image": "catalog_export/Stellar_Rocket/models/Sky_Ghost.tgs",
+            "downloaded": true
+        }
+    ]
+}

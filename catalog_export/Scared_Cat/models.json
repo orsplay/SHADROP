@@ -1,0 +1,357 @@
+{
+    "collection": "Scared Cat",
+    "gift_id": 5837059369300132790,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Bubblegum",
+            "rarity_permille": 5,
+            "document_id": 5429106865671793190,
+            "image": "catalog_export/Scared_Cat/models/Bubblegum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fern",
+            "rarity_permille": 5,
+            "document_id": 5397607914825342650,
+            "image": "catalog_export/Scared_Cat/models/Fern.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Misty Ash",
+            "rarity_permille": 5,
+            "document_id": 5397576175017024622,
+            "image": "catalog_export/Scared_Cat/models/Misty_Ash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mentos",
+            "rarity_permille": 5,
+            "document_id": 5429590766752132047,
+            "image": "catalog_export/Scared_Cat/models/Mentos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Garfield",
+            "rarity_permille": 5,
+            "document_id": 5395851646863431567,
+            "image": "catalog_export/Scared_Cat/models/Garfield.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azuki Siam",
+            "rarity_permille": 5,
+            "document_id": 5393072253267106923,
+            "image": "catalog_export/Scared_Cat/models/Azuki_Siam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Salem",
+            "rarity_permille": 10,
+            "document_id": 5393122856571788805,
+            "image": "catalog_export/Scared_Cat/models/Salem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caramel",
+            "rarity_permille": 10,
+            "document_id": 5398003026046770668,
+            "image": "catalog_export/Scared_Cat/models/Caramel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vice Kitty",
+            "rarity_permille": 10,
+            "document_id": 5429393387235075806,
+            "image": "catalog_export/Scared_Cat/models/Vice_Kitty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oreo",
+            "rarity_permille": 10,
+            "document_id": 5429308338292678879,
+            "image": "catalog_export/Scared_Cat/models/Oreo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cake",
+            "rarity_permille": 10,
+            "document_id": 5395544148679875486,
+            "image": "catalog_export/Scared_Cat/models/Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cookie",
+            "rarity_permille": 10,
+            "document_id": 5429413199919211124,
+            "image": "catalog_export/Scared_Cat/models/Cookie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampkitty",
+            "rarity_permille": 10,
+            "document_id": 5429607641678635576,
+            "image": "catalog_export/Scared_Cat/models/Vampkitty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jaddy",
+            "rarity_permille": 10,
+            "document_id": 5398044197603267209,
+            "image": "catalog_export/Scared_Cat/models/Jaddy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yolkster",
+            "rarity_permille": 10,
+            "document_id": 5395538599582129760,
+            "image": "catalog_export/Scared_Cat/models/Yolkster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purrrple",
+            "rarity_permille": 10,
+            "document_id": 5398005697516429909,
+            "image": "catalog_export/Scared_Cat/models/Purrrple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat2O",
+            "rarity_permille": 10,
+            "document_id": 5393329234045333904,
+            "image": "catalog_export/Scared_Cat/models/Cat2O.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chili Whisk",
+            "rarity_permille": 10,
+            "document_id": 5393413698872174017,
+            "image": "catalog_export/Scared_Cat/models/Chili_Whisk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby",
+            "rarity_permille": 15,
+            "document_id": 5431401185661704813,
+            "image": "catalog_export/Scared_Cat/models/Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gecko Cat",
+            "rarity_permille": 15,
+            "document_id": 5393451782347186696,
+            "image": "catalog_export/Scared_Cat/models/Gecko_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom",
+            "rarity_permille": 15,
+            "document_id": 5431689528291122177,
+            "image": "catalog_export/Scared_Cat/models/Phantom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "El Tigre",
+            "rarity_permille": 15,
+            "document_id": 5429525032277663390,
+            "image": "catalog_export/Scared_Cat/models/El_Tigre.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jeopard",
+            "rarity_permille": 15,
+            "document_id": 5395714873629892642,
+            "image": "catalog_export/Scared_Cat/models/Jeopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bipolar Cat",
+            "rarity_permille": 15,
+            "document_id": 5429570722139758285,
+            "image": "catalog_export/Scared_Cat/models/Bipolar_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copperclaw",
+            "rarity_permille": 15,
+            "document_id": 5398021760694114120,
+            "image": "catalog_export/Scared_Cat/models/Copperclaw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blitzo",
+            "rarity_permille": 15,
+            "document_id": 5395692982181586756,
+            "image": "catalog_export/Scared_Cat/models/Blitzo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goodbye Kitty",
+            "rarity_permille": 15,
+            "document_id": 5395469446313698628,
+            "image": "catalog_export/Scared_Cat/models/Goodbye_Kitty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ranni",
+            "rarity_permille": 15,
+            "document_id": 5395333282965514052,
+            "image": "catalog_export/Scared_Cat/models/Ranni.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Napper",
+            "rarity_permille": 20,
+            "document_id": 5397583412036921631,
+            "image": "catalog_export/Scared_Cat/models/Silver_Napper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obelisk",
+            "rarity_permille": 20,
+            "document_id": 5431901635251035996,
+            "image": "catalog_export/Scared_Cat/models/Obelisk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Esmeralda",
+            "rarity_permille": 25,
+            "document_id": 5431808348561365726,
+            "image": "catalog_export/Scared_Cat/models/Esmeralda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nebula",
+            "rarity_permille": 25,
+            "document_id": 5431652991004334712,
+            "image": "catalog_export/Scared_Cat/models/Nebula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Niko",
+            "rarity_permille": 25,
+            "document_id": 5431598380495165986,
+            "image": "catalog_export/Scared_Cat/models/Niko.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meowdas",
+            "rarity_permille": 25,
+            "document_id": 5400347214901960579,
+            "image": "catalog_export/Scared_Cat/models/Meowdas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Paws",
+            "rarity_permille": 30,
+            "document_id": 5397614503305175763,
+            "image": "catalog_export/Scared_Cat/models/Pepe_Paws.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caustic",
+            "rarity_permille": 30,
+            "document_id": 5429189831555047441,
+            "image": "catalog_export/Scared_Cat/models/Caustic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Endercat",
+            "rarity_permille": 30,
+            "document_id": 5429363627406683656,
+            "image": "catalog_export/Scared_Cat/models/Endercat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celestia",
+            "rarity_permille": 30,
+            "document_id": 5395387798985402317,
+            "image": "catalog_export/Scared_Cat/models/Celestia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cathulhu",
+            "rarity_permille": 30,
+            "document_id": 5393603072570186748,
+            "image": "catalog_export/Scared_Cat/models/Cathulhu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Instacat",
+            "rarity_permille": 35,
+            "document_id": 5431458446165693639,
+            "image": "catalog_export/Scared_Cat/models/Instacat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Creeper",
+            "rarity_permille": 35,
+            "document_id": 5431718454895861193,
+            "image": "catalog_export/Scared_Cat/models/Creeper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nyan Cat",
+            "rarity_permille": 35,
+            "document_id": 5429597703124312813,
+            "image": "catalog_export/Scared_Cat/models/Nyan_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Weedcat",
+            "rarity_permille": 35,
+            "document_id": 5429338965704469344,
+            "image": "catalog_export/Scared_Cat/models/Weedcat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Torracat",
+            "rarity_permille": 35,
+            "document_id": 5431524309489180049,
+            "image": "catalog_export/Scared_Cat/models/Torracat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purrlion",
+            "rarity_permille": 35,
+            "document_id": 5431815542631587000,
+            "image": "catalog_export/Scared_Cat/models/Purrlion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Voodoo",
+            "rarity_permille": 40,
+            "document_id": 5402146179133762073,
+            "image": "catalog_export/Scared_Cat/models/Voodoo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Puss in Boots",
+            "rarity_permille": 40,
+            "document_id": 5398061476256701581,
+            "image": "catalog_export/Scared_Cat/models/Puss_in_Boots.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Virus",
+            "rarity_permille": 40,
+            "document_id": 5429465658649765298,
+            "image": "catalog_export/Scared_Cat/models/Virus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Nukem",
+            "rarity_permille": 40,
+            "document_id": 5429152847591660650,
+            "image": "catalog_export/Scared_Cat/models/Cat_Nukem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vapurr",
+            "rarity_permille": 40,
+            "document_id": 5397843455126822230,
+            "image": "catalog_export/Scared_Cat/models/Vapurr.tgs",
+            "downloaded": true
+        }
+    ]
+}

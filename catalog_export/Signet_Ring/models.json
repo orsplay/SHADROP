@@ -1,0 +1,357 @@
+{
+    "collection": "Signet Ring",
+    "gift_id": 5936085638515261992,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Skibidi",
+            "rarity_permille": 3,
+            "document_id": 5431572649346098150,
+            "image": "catalog_export/Signet_Ring/models/Skibidi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Boom",
+            "rarity_permille": 8,
+            "document_id": 5433670994273263862,
+            "image": "catalog_export/Signet_Ring/models/Crypto_Boom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kitteh",
+            "rarity_permille": 10,
+            "document_id": 5431742927619516006,
+            "image": "catalog_export/Signet_Ring/models/Kitteh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dirt Diamond",
+            "rarity_permille": 10,
+            "document_id": 5431879340075804233,
+            "image": "catalog_export/Signet_Ring/models/Dirt_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Good Boy",
+            "rarity_permille": 10,
+            "document_id": 5431696911339904476,
+            "image": "catalog_export/Signet_Ring/models/Good_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mood Ring",
+            "rarity_permille": 10,
+            "document_id": 5431680629118888148,
+            "image": "catalog_export/Signet_Ring/models/Mood_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tony Stark",
+            "rarity_permille": 10,
+            "document_id": 5434067282315737401,
+            "image": "catalog_export/Signet_Ring/models/Tony_Stark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skull",
+            "rarity_permille": 10,
+            "document_id": 5431439135992735525,
+            "image": "catalog_export/Signet_Ring/models/Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carpenter",
+            "rarity_permille": 10,
+            "document_id": 5431659626728809639,
+            "image": "catalog_export/Signet_Ring/models/Carpenter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saturn Ring",
+            "rarity_permille": 10,
+            "document_id": 5431600072712283970,
+            "image": "catalog_export/Signet_Ring/models/Saturn_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Off-Axis",
+            "rarity_permille": 10,
+            "document_id": 5431579688797495145,
+            "image": "catalog_export/Signet_Ring/models/Off-Axis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ring of Power",
+            "rarity_permille": 10,
+            "document_id": 5431891202775475831,
+            "image": "catalog_export/Signet_Ring/models/Ring_of_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Queen",
+            "rarity_permille": 10,
+            "document_id": 5433708588122004791,
+            "image": "catalog_export/Signet_Ring/models/Ice_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Noir",
+            "rarity_permille": 10,
+            "document_id": 5431654867905045389,
+            "image": "catalog_export/Signet_Ring/models/Black_Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nyan Cat",
+            "rarity_permille": 12,
+            "document_id": 5434095886797922125,
+            "image": "catalog_export/Signet_Ring/models/Nyan_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silverscreen",
+            "rarity_permille": 15,
+            "document_id": 5431542103538689559,
+            "image": "catalog_export/Signet_Ring/models/Silverscreen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Platinum",
+            "rarity_permille": 15,
+            "document_id": 5431674809438202234,
+            "image": "catalog_export/Signet_Ring/models/Star_Platinum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Utya",
+            "rarity_permille": 15,
+            "document_id": 5433861493252708173,
+            "image": "catalog_export/Signet_Ring/models/Utya.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Symbolic",
+            "rarity_permille": 15,
+            "document_id": 5433968944744521827,
+            "image": "catalog_export/Signet_Ring/models/Symbolic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Christmas",
+            "rarity_permille": 20,
+            "document_id": 5431829333771578320,
+            "image": "catalog_export/Signet_Ring/models/Christmas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire",
+            "rarity_permille": 20,
+            "document_id": 5431832477687638107,
+            "image": "catalog_export/Signet_Ring/models/Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Lantern",
+            "rarity_permille": 20,
+            "document_id": 5431788230934556181,
+            "image": "catalog_export/Signet_Ring/models/Green_Lantern.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura Gold",
+            "rarity_permille": 20,
+            "document_id": 5431590688208741451,
+            "image": "catalog_export/Signet_Ring/models/Sakura_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "TON",
+            "rarity_permille": 20,
+            "document_id": 5431661516514420454,
+            "image": "catalog_export/Signet_Ring/models/TON.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Cane",
+            "rarity_permille": 20,
+            "document_id": 5431776346760045394,
+            "image": "catalog_export/Signet_Ring/models/Candy_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pristine",
+            "rarity_permille": 20,
+            "document_id": 5431544272497174450,
+            "image": "catalog_export/Signet_Ring/models/Pristine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrine",
+            "rarity_permille": 20,
+            "document_id": 5431528136305043215,
+            "image": "catalog_export/Signet_Ring/models/Citrine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 20,
+            "document_id": 5431794170874323924,
+            "image": "catalog_export/Signet_Ring/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Titanium",
+            "rarity_permille": 20,
+            "document_id": 5431805934789749263,
+            "image": "catalog_export/Signet_Ring/models/Titanium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome",
+            "rarity_permille": 20,
+            "document_id": 5431575703067847809,
+            "image": "catalog_export/Signet_Ring/models/Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 20,
+            "document_id": 5434101938406844432,
+            "image": "catalog_export/Signet_Ring/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hearts",
+            "rarity_permille": 20,
+            "document_id": 5431345991036985574,
+            "image": "catalog_export/Signet_Ring/models/Hearts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spades",
+            "rarity_permille": 20,
+            "document_id": 5431348052621288433,
+            "image": "catalog_export/Signet_Ring/models/Spades.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mandarin",
+            "rarity_permille": 20,
+            "document_id": 5433829710494719069,
+            "image": "catalog_export/Signet_Ring/models/Mandarin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clubs",
+            "rarity_permille": 20,
+            "document_id": 5431757990069820873,
+            "image": "catalog_export/Signet_Ring/models/Clubs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liberty",
+            "rarity_permille": 20,
+            "document_id": 5433683647246917783,
+            "image": "catalog_export/Signet_Ring/models/Liberty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamonds",
+            "rarity_permille": 20,
+            "document_id": 5431725348318372036,
+            "image": "catalog_export/Signet_Ring/models/Diamonds.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yin-Yang",
+            "rarity_permille": 25,
+            "document_id": 5433861115295589359,
+            "image": "catalog_export/Signet_Ring/models/Yin-Yang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Lord",
+            "rarity_permille": 30,
+            "document_id": 5431447515473929701,
+            "image": "catalog_export/Signet_Ring/models/Jade_Lord.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Gold",
+            "rarity_permille": 30,
+            "document_id": 5431552295496082014,
+            "image": "catalog_export/Signet_Ring/models/Blue_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Onyx Demon",
+            "rarity_permille": 30,
+            "document_id": 5434017164342353231,
+            "image": "catalog_export/Signet_Ring/models/Onyx_Demon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Opal",
+            "rarity_permille": 30,
+            "document_id": 5431890713149202734,
+            "image": "catalog_export/Signet_Ring/models/Black_Opal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blued Steel",
+            "rarity_permille": 30,
+            "document_id": 5431806892567457777,
+            "image": "catalog_export/Signet_Ring/models/Blued_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Star",
+            "rarity_permille": 30,
+            "document_id": 5433998923616248181,
+            "image": "catalog_export/Signet_Ring/models/Little_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Rose",
+            "rarity_permille": 32,
+            "document_id": 5431836149884674128,
+            "image": "catalog_export/Signet_Ring/models/Green_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Gold",
+            "rarity_permille": 40,
+            "document_id": 5431767670926110719,
+            "image": "catalog_export/Signet_Ring/models/White_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Platinum",
+            "rarity_permille": 40,
+            "document_id": 5431694686546854699,
+            "image": "catalog_export/Signet_Ring/models/Platinum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Gold",
+            "rarity_permille": 40,
+            "document_id": 5431748463832359906,
+            "image": "catalog_export/Signet_Ring/models/Rose_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Pearl",
+            "rarity_permille": 40,
+            "document_id": 5431856709893122431,
+            "image": "catalog_export/Signet_Ring/models/Golden_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold",
+            "rarity_permille": 40,
+            "document_id": 5431771987368239804,
+            "image": "catalog_export/Signet_Ring/models/Gold.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,357 @@
+{
+    "collection": "Clover Pin",
+    "gift_id": 5960747083030856414,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Moon Power",
+            "rarity_permille": 5,
+            "document_id": 5229001281334444091,
+            "image": "catalog_export/Clover_Pin/models/Moon_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emo Pin",
+            "rarity_permille": 5,
+            "document_id": 5262708992127303727,
+            "image": "catalog_export/Clover_Pin/models/Emo_Pin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kelly Green",
+            "rarity_permille": 5,
+            "document_id": 5231258037540386188,
+            "image": "catalog_export/Clover_Pin/models/Kelly_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tama Gadget",
+            "rarity_permille": 5,
+            "document_id": 5231272859472524045,
+            "image": "catalog_export/Clover_Pin/models/Tama_Gadget.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 5,
+            "document_id": 5228923662685474576,
+            "image": "catalog_export/Clover_Pin/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepperoni",
+            "rarity_permille": 15,
+            "document_id": 5231204092751147966,
+            "image": "catalog_export/Clover_Pin/models/Pepperoni.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Merrow",
+            "rarity_permille": 15,
+            "document_id": 5260374746121400933,
+            "image": "catalog_export/Clover_Pin/models/Merrow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Butterfly",
+            "rarity_permille": 15,
+            "document_id": 5231255804157402564,
+            "image": "catalog_export/Clover_Pin/models/Butterfly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Corrupted",
+            "rarity_permille": 15,
+            "document_id": 5260606034405258816,
+            "image": "catalog_export/Clover_Pin/models/Corrupted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheese",
+            "rarity_permille": 15,
+            "document_id": 5262656176914463553,
+            "image": "catalog_export/Clover_Pin/models/Cheese.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Ale",
+            "rarity_permille": 20,
+            "document_id": 5258293782926881895,
+            "image": "catalog_export/Clover_Pin/models/Golden_Ale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Ticket",
+            "rarity_permille": 20,
+            "document_id": 5260630550078584622,
+            "image": "catalog_export/Clover_Pin/models/Golden_Ticket.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fabulous",
+            "rarity_permille": 20,
+            "document_id": 5260456127161728361,
+            "image": "catalog_export/Clover_Pin/models/Fabulous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Good Boy",
+            "rarity_permille": 20,
+            "document_id": 5262952881845208674,
+            "image": "catalog_export/Clover_Pin/models/Good_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kaleidoscope",
+            "rarity_permille": 20,
+            "document_id": 5231332374834344855,
+            "image": "catalog_export/Clover_Pin/models/Kaleidoscope.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stained Glass",
+            "rarity_permille": 20,
+            "document_id": 5229088623789376730,
+            "image": "catalog_export/Clover_Pin/models/Stained_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinwheel",
+            "rarity_permille": 20,
+            "document_id": 5260650495906710651,
+            "image": "catalog_export/Clover_Pin/models/Pinwheel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maple Leaf",
+            "rarity_permille": 20,
+            "document_id": 5260415037209603827,
+            "image": "catalog_export/Clover_Pin/models/Maple_Leaf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sangria",
+            "rarity_permille": 20,
+            "document_id": 5251562495432226987,
+            "image": "catalog_export/Clover_Pin/models/Sangria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Hearts",
+            "rarity_permille": 20,
+            "document_id": 5260218551045747517,
+            "image": "catalog_export/Clover_Pin/models/Crystal_Hearts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Clover",
+            "rarity_permille": 20,
+            "document_id": 5231133324575011594,
+            "image": "catalog_export/Clover_Pin/models/Ruby_Clover.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Juice",
+            "rarity_permille": 20,
+            "document_id": 5260480818928712894,
+            "image": "catalog_export/Clover_Pin/models/Orange_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fortune Meter",
+            "rarity_permille": 20,
+            "document_id": 5262784227069426485,
+            "image": "catalog_export/Clover_Pin/models/Fortune_Meter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Waffle",
+            "rarity_permille": 20,
+            "document_id": 5258418143704939684,
+            "image": "catalog_export/Clover_Pin/models/Berry_Waffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Princess",
+            "rarity_permille": 20,
+            "document_id": 5231386384048090692,
+            "image": "catalog_export/Clover_Pin/models/Star_Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Lamp",
+            "rarity_permille": 20,
+            "document_id": 5228903867181204495,
+            "image": "catalog_export/Clover_Pin/models/Lava_Lamp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soap Bubbles",
+            "rarity_permille": 20,
+            "document_id": 5231481092371938334,
+            "image": "catalog_export/Clover_Pin/models/Soap_Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vinyl Record",
+            "rarity_permille": 20,
+            "document_id": 5231095773675942179,
+            "image": "catalog_export/Clover_Pin/models/Vinyl_Record.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Brand",
+            "rarity_permille": 20,
+            "document_id": 5260621229999549893,
+            "image": "catalog_export/Clover_Pin/models/Hot_Brand.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lollipop",
+            "rarity_permille": 20,
+            "document_id": 5323812130342861341,
+            "image": "catalog_export/Clover_Pin/models/Lollipop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fortune Cookie",
+            "rarity_permille": 20,
+            "document_id": 5260344990587977347,
+            "image": "catalog_export/Clover_Pin/models/Fortune_Cookie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Joystick",
+            "rarity_permille": 20,
+            "document_id": 5260378207865042027,
+            "image": "catalog_export/Clover_Pin/models/Joystick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Four Wishes",
+            "rarity_permille": 20,
+            "document_id": 5229163390580064187,
+            "image": "catalog_export/Clover_Pin/models/Four_Wishes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Quartz",
+            "rarity_permille": 20,
+            "document_id": 5231350718639668068,
+            "image": "catalog_export/Clover_Pin/models/Rose_Quartz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frutiger Aero",
+            "rarity_permille": 20,
+            "document_id": 5260397702721599446,
+            "image": "catalog_export/Clover_Pin/models/Frutiger_Aero.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purrfect Paw",
+            "rarity_permille": 20,
+            "document_id": 5231331764948990717,
+            "image": "catalog_export/Clover_Pin/models/Purrfect_Paw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Needlework",
+            "rarity_permille": 20,
+            "document_id": 5231216372062648495,
+            "image": "catalog_export/Clover_Pin/models/Needlework.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Cream",
+            "rarity_permille": 20,
+            "document_id": 5260677777538971071,
+            "image": "catalog_export/Clover_Pin/models/Ice_Cream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 20,
+            "document_id": 5231416169646292048,
+            "image": "catalog_export/Clover_Pin/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Balloon",
+            "rarity_permille": 20,
+            "document_id": 5231448231577154432,
+            "image": "catalog_export/Clover_Pin/models/Balloon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glass Rainbow",
+            "rarity_permille": 30,
+            "document_id": 5260572185768002238,
+            "image": "catalog_export/Clover_Pin/models/Glass_Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peacock",
+            "rarity_permille": 30,
+            "document_id": 5231323024690542422,
+            "image": "catalog_export/Clover_Pin/models/Peacock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matrix",
+            "rarity_permille": 30,
+            "document_id": 5231367640810810236,
+            "image": "catalog_export/Clover_Pin/models/Matrix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Tartan",
+            "rarity_permille": 30,
+            "document_id": 5231152600388237469,
+            "image": "catalog_export/Clover_Pin/models/Red_Tartan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Verdant Plaid",
+            "rarity_permille": 30,
+            "document_id": 5231150908171123765,
+            "image": "catalog_export/Clover_Pin/models/Verdant_Plaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Top Student",
+            "rarity_permille": 30,
+            "document_id": 5231052690859000228,
+            "image": "catalog_export/Clover_Pin/models/Top_Student.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sell High",
+            "rarity_permille": 30,
+            "document_id": 5231285319172649536,
+            "image": "catalog_export/Clover_Pin/models/Sell_High.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nebula",
+            "rarity_permille": 30,
+            "document_id": 5231113421696562600,
+            "image": "catalog_export/Clover_Pin/models/Nebula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Buy Low",
+            "rarity_permille": 30,
+            "document_id": 5230951789192315394,
+            "image": "catalog_export/Clover_Pin/models/Buy_Low.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celtic Knot",
+            "rarity_permille": 30,
+            "document_id": 5231021895943483044,
+            "image": "catalog_export/Clover_Pin/models/Celtic_Knot.tgs",
+            "downloaded": true
+        }
+    ]
+}

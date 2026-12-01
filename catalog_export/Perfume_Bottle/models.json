@@ -1,0 +1,357 @@
+{
+    "collection": "Perfume Bottle",
+    "gift_id": 5913517067138499193,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Blizzard",
+            "rarity_permille": 3,
+            "document_id": 5411595579631363296,
+            "image": "catalog_export/Perfume_Bottle/models/Blizzard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electric Aura",
+            "rarity_permille": 3,
+            "document_id": 5411428007187342793,
+            "image": "catalog_export/Perfume_Bottle/models/Electric_Aura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flame Kiss",
+            "rarity_permille": 3,
+            "document_id": 5411125439626240022,
+            "image": "catalog_export/Perfume_Bottle/models/Flame_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson Veil",
+            "rarity_permille": 4,
+            "document_id": 5408989548094972975,
+            "image": "catalog_export/Perfume_Bottle/models/Crimson_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dynamight",
+            "rarity_permille": 4,
+            "document_id": 5411382673807532326,
+            "image": "catalog_export/Perfume_Bottle/models/Dynamight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosé Thorn",
+            "rarity_permille": 5,
+            "document_id": 5411530725625191738,
+            "image": "catalog_export/Perfume_Bottle/models/Rosé_Thorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Elixir",
+            "rarity_permille": 5,
+            "document_id": 5409380982824396371,
+            "image": "catalog_export/Perfume_Bottle/models/Golden_Elixir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Misty Smoke",
+            "rarity_permille": 5,
+            "document_id": 5409113595340415462,
+            "image": "catalog_export/Perfume_Bottle/models/Misty_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Essence",
+            "rarity_permille": 5,
+            "document_id": 5411120530478624479,
+            "image": "catalog_export/Perfume_Bottle/models/Silver_Essence.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prism Bubble",
+            "rarity_permille": 8,
+            "document_id": 5411460232326964016,
+            "image": "catalog_export/Perfume_Bottle/models/Prism_Bubble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dairy Dew",
+            "rarity_permille": 10,
+            "document_id": 5411107387878694626,
+            "image": "catalog_export/Perfume_Bottle/models/Dairy_Dew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mono Delight",
+            "rarity_permille": 10,
+            "document_id": 5409033721833609725,
+            "image": "catalog_export/Perfume_Bottle/models/Mono_Delight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Essence",
+            "rarity_permille": 10,
+            "document_id": 5411367104551084426,
+            "image": "catalog_export/Perfume_Bottle/models/Dark_Essence.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketch Shade",
+            "rarity_permille": 10,
+            "document_id": 5411334857936623833,
+            "image": "catalog_export/Perfume_Bottle/models/Sketch_Shade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora Joy",
+            "rarity_permille": 10,
+            "document_id": 5411200799122415746,
+            "image": "catalog_export/Perfume_Bottle/models/Aurora_Joy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Venom Mist",
+            "rarity_permille": 10,
+            "document_id": 5409222537185878880,
+            "image": "catalog_export/Perfume_Bottle/models/Venom_Mist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "LoveSpritz",
+            "rarity_permille": 10,
+            "document_id": 5409108784977041000,
+            "image": "catalog_export/Perfume_Bottle/models/LoveSpritz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eau De Parfum",
+            "rarity_permille": 15,
+            "document_id": 5395391995168448431,
+            "image": "catalog_export/Perfume_Bottle/models/Eau_De_Parfum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "№5 L’eau",
+            "rarity_permille": 15,
+            "document_id": 5384356635047126733,
+            "image": "catalog_export/Perfume_Bottle/models/№5_L’eau.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "№19",
+            "rarity_permille": 15,
+            "document_id": 5393246289636909608,
+            "image": "catalog_export/Perfume_Bottle/models/№19.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Madmoiselle",
+            "rarity_permille": 15,
+            "document_id": 5393416713939216351,
+            "image": "catalog_export/Perfume_Bottle/models/Madmoiselle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noir",
+            "rarity_permille": 15,
+            "document_id": 5395454422518093139,
+            "image": "catalog_export/Perfume_Bottle/models/Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Steel",
+            "rarity_permille": 20,
+            "document_id": 5411307876952071659,
+            "image": "catalog_export/Perfume_Bottle/models/Ruby_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Steel",
+            "rarity_permille": 20,
+            "document_id": 5411563406031347556,
+            "image": "catalog_export/Perfume_Bottle/models/Jade_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Alloy",
+            "rarity_permille": 20,
+            "document_id": 5411516122736386242,
+            "image": "catalog_export/Perfume_Bottle/models/Golden_Alloy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobalt Alloy",
+            "rarity_permille": 20,
+            "document_id": 5409236255311420820,
+            "image": "catalog_export/Perfume_Bottle/models/Cobalt_Alloy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luminous",
+            "rarity_permille": 20,
+            "document_id": 5411225314795740249,
+            "image": "catalog_export/Perfume_Bottle/models/Luminous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Veil",
+            "rarity_permille": 20,
+            "document_id": 5411392620951790468,
+            "image": "catalog_export/Perfume_Bottle/models/Violet_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grape Juice",
+            "rarity_permille": 20,
+            "document_id": 5411623488328852188,
+            "image": "catalog_export/Perfume_Bottle/models/Grape_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunny Doodle",
+            "rarity_permille": 20,
+            "document_id": 5411583081276532165,
+            "image": "catalog_export/Perfume_Bottle/models/Sunny_Doodle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cartoon Sky",
+            "rarity_permille": 20,
+            "document_id": 5411483476689967816,
+            "image": "catalog_export/Perfume_Bottle/models/Cartoon_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inkspire Red",
+            "rarity_permille": 20,
+            "document_id": 5411289498787012395,
+            "image": "catalog_export/Perfume_Bottle/models/Inkspire_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ebony Rose",
+            "rarity_permille": 20,
+            "document_id": 5411563079613833857,
+            "image": "catalog_export/Perfume_Bottle/models/Ebony_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Script",
+            "rarity_permille": 20,
+            "document_id": 5411231276210349214,
+            "image": "catalog_export/Perfume_Bottle/models/Jade_Script.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blush Petal",
+            "rarity_permille": 30,
+            "document_id": 5411200403985424833,
+            "image": "catalog_export/Perfume_Bottle/models/Blush_Petal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Serene Mist",
+            "rarity_permille": 30,
+            "document_id": 5411170811660755702,
+            "image": "catalog_export/Perfume_Bottle/models/Serene_Mist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glow Verde",
+            "rarity_permille": 30,
+            "document_id": 5411464059142825379,
+            "image": "catalog_export/Perfume_Bottle/models/Glow_Verde.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scarlet Kiss",
+            "rarity_permille": 30,
+            "document_id": 5411627048856739426,
+            "image": "catalog_export/Perfume_Bottle/models/Scarlet_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Luxe",
+            "rarity_permille": 30,
+            "document_id": 5409157159193698726,
+            "image": "catalog_export/Perfume_Bottle/models/Candy_Luxe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plum Cloud",
+            "rarity_permille": 30,
+            "document_id": 5411521719078773798,
+            "image": "catalog_export/Perfume_Bottle/models/Plum_Cloud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight Bliss",
+            "rarity_permille": 30,
+            "document_id": 5411129970816737002,
+            "image": "catalog_export/Perfume_Bottle/models/Twilight_Bliss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson Sky",
+            "rarity_permille": 40,
+            "document_id": 5408843240034032813,
+            "image": "catalog_export/Perfume_Bottle/models/Crimson_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar Eclipse",
+            "rarity_permille": 40,
+            "document_id": 5411300395119042410,
+            "image": "catalog_export/Perfume_Bottle/models/Solar_Eclipse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pure Essence",
+            "rarity_permille": 40,
+            "document_id": 5411195911449633221,
+            "image": "catalog_export/Perfume_Bottle/models/Pure_Essence.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Plum",
+            "rarity_permille": 40,
+            "document_id": 5411303186847785028,
+            "image": "catalog_export/Perfume_Bottle/models/Azure_Plum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchard Glow",
+            "rarity_permille": 40,
+            "document_id": 5411559308632546634,
+            "image": "catalog_export/Perfume_Bottle/models/Orchard_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grape Splash",
+            "rarity_permille": 40,
+            "document_id": 5411237864690179353,
+            "image": "catalog_export/Perfume_Bottle/models/Grape_Splash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Millet Fields",
+            "rarity_permille": 40,
+            "document_id": 5411176115945365146,
+            "image": "catalog_export/Perfume_Bottle/models/Millet_Fields.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 40,
+            "document_id": 5411537915400448260,
+            "image": "catalog_export/Perfume_Bottle/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Juicy Bliss",
+            "rarity_permille": 40,
+            "document_id": 5411222630441181753,
+            "image": "catalog_export/Perfume_Bottle/models/Juicy_Bliss.tgs",
+            "downloaded": true
+        }
+    ]
+}

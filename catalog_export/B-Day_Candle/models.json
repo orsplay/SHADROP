@@ -1,0 +1,707 @@
+{
+    "collection": "B-Day Candle",
+    "gift_id": 5782984811920491178,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Kaboom!",
+            "rarity_permille": 2,
+            "document_id": 5220215247125633958,
+            "image": "catalog_export/B-Day_Candle/models/Kaboom!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shocker",
+            "rarity_permille": 2,
+            "document_id": 5215402031895831101,
+            "image": "catalog_export/B-Day_Candle/models/Shocker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Final Boss",
+            "rarity_permille": 2,
+            "document_id": 5215536571746381518,
+            "image": "catalog_export/B-Day_Candle/models/Final_Boss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixel Wish",
+            "rarity_permille": 2,
+            "document_id": 5215677966364733232,
+            "image": "catalog_export/B-Day_Candle/models/Pixel_Wish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "On Fire",
+            "rarity_permille": 2,
+            "document_id": 5219728227899040413,
+            "image": "catalog_export/B-Day_Candle/models/On_Fire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter Fun",
+            "rarity_permille": 4,
+            "document_id": 5215680122438316328,
+            "image": "catalog_export/B-Day_Candle/models/Winter_Fun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crunchy",
+            "rarity_permille": 4,
+            "document_id": 5217835190998557080,
+            "image": "catalog_export/B-Day_Candle/models/Crunchy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Payday",
+            "rarity_permille": 4,
+            "document_id": 5215460606659817169,
+            "image": "catalog_export/B-Day_Candle/models/Payday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melted Butter",
+            "rarity_permille": 4,
+            "document_id": 5215300090847068641,
+            "image": "catalog_export/B-Day_Candle/models/Melted_Butter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eggcellent",
+            "rarity_permille": 4,
+            "document_id": 5215546746523905327,
+            "image": "catalog_export/B-Day_Candle/models/Eggcellent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duck Attack",
+            "rarity_permille": 4,
+            "document_id": 5215178663531666575,
+            "image": "catalog_export/B-Day_Candle/models/Duck_Attack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Small Gifts",
+            "rarity_permille": 4,
+            "document_id": 5215242959192089980,
+            "image": "catalog_export/B-Day_Candle/models/Small_Gifts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubbly",
+            "rarity_permille": 4,
+            "document_id": 5215358047135754714,
+            "image": "catalog_export/B-Day_Candle/models/Bubbly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherrific",
+            "rarity_permille": 4,
+            "document_id": 5217509589527848304,
+            "image": "catalog_export/B-Day_Candle/models/Cherrific.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Meows",
+            "rarity_permille": 5,
+            "document_id": 5220053949628833374,
+            "image": "catalog_export/B-Day_Candle/models/Happy_Meows.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mouse Brunch",
+            "rarity_permille": 5,
+            "document_id": 5219996513031184204,
+            "image": "catalog_export/B-Day_Candle/models/Mouse_Brunch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purr Magic",
+            "rarity_permille": 5,
+            "document_id": 5219717340156943817,
+            "image": "catalog_export/B-Day_Candle/models/Purr_Magic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Lights",
+            "rarity_permille": 6,
+            "document_id": 5219857021083345444,
+            "image": "catalog_export/B-Day_Candle/models/Neon_Lights.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Broadway",
+            "rarity_permille": 6,
+            "document_id": 5215348671222148499,
+            "image": "catalog_export/B-Day_Candle/models/Broadway.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stay Cool",
+            "rarity_permille": 6,
+            "document_id": 5215424129502571738,
+            "image": "catalog_export/B-Day_Candle/models/Stay_Cool.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Backyard",
+            "rarity_permille": 6,
+            "document_id": 5215238161713623389,
+            "image": "catalog_export/B-Day_Candle/models/Backyard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crazy Frog",
+            "rarity_permille": 6,
+            "document_id": 5215272890819175898,
+            "image": "catalog_export/B-Day_Candle/models/Crazy_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firecracker",
+            "rarity_permille": 6,
+            "document_id": 5220096456920163348,
+            "image": "catalog_export/B-Day_Candle/models/Firecracker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Sign",
+            "rarity_permille": 6,
+            "document_id": 5220050779942968876,
+            "image": "catalog_export/B-Day_Candle/models/Neon_Sign.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Ribbon",
+            "rarity_permille": 6,
+            "document_id": 5219965580676718141,
+            "image": "catalog_export/B-Day_Candle/models/Red_Ribbon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 6,
+            "document_id": 5215611218277984558,
+            "image": "catalog_export/B-Day_Candle/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Hard",
+            "rarity_permille": 6,
+            "document_id": 5220187334133179419,
+            "image": "catalog_export/B-Day_Candle/models/Party_Hard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "You Rock!",
+            "rarity_permille": 6,
+            "document_id": 5215397943086965977,
+            "image": "catalog_export/B-Day_Candle/models/You_Rock!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glitch",
+            "rarity_permille": 6,
+            "document_id": 5215465485742666460,
+            "image": "catalog_export/B-Day_Candle/models/Glitch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sparkler",
+            "rarity_permille": 8,
+            "document_id": 5217766870953779968,
+            "image": "catalog_export/B-Day_Candle/models/Sparkler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jelly Desert",
+            "rarity_permille": 8,
+            "document_id": 5215316763910104601,
+            "image": "catalog_export/B-Day_Candle/models/Jelly_Desert.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festive Day",
+            "rarity_permille": 8,
+            "document_id": 5215709933806316567,
+            "image": "catalog_export/B-Day_Candle/models/Festive_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jelly Bubble",
+            "rarity_permille": 8,
+            "document_id": 5215659171587845012,
+            "image": "catalog_export/B-Day_Candle/models/Jelly_Bubble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Donut Cream",
+            "rarity_permille": 8,
+            "document_id": 5220016553348586769,
+            "image": "catalog_export/B-Day_Candle/models/Donut_Cream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Superstar",
+            "rarity_permille": 8,
+            "document_id": 5215392591557718461,
+            "image": "catalog_export/B-Day_Candle/models/Superstar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anniversary",
+            "rarity_permille": 8,
+            "document_id": 5215201280829448960,
+            "image": "catalog_export/B-Day_Candle/models/Anniversary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Forecast",
+            "rarity_permille": 8,
+            "document_id": 5215400262369307561,
+            "image": "catalog_export/B-Day_Candle/models/Forecast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wait a Minute",
+            "rarity_permille": 8,
+            "document_id": 5215254160466799783,
+            "image": "catalog_export/B-Day_Candle/models/Wait_a_Minute.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 10,
+            "document_id": 5215254705927647410,
+            "image": "catalog_export/B-Day_Candle/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shine On",
+            "rarity_permille": 10,
+            "document_id": 5215440519097772918,
+            "image": "catalog_export/B-Day_Candle/models/Shine_On.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Cartoon",
+            "rarity_permille": 10,
+            "document_id": 5215179174632779781,
+            "image": "catalog_export/B-Day_Candle/models/Old_Cartoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Art",
+            "rarity_permille": 10,
+            "document_id": 5217712887509835603,
+            "image": "catalog_export/B-Day_Candle/models/Pop_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Tart",
+            "rarity_permille": 10,
+            "document_id": 5215690821201846521,
+            "image": "catalog_export/B-Day_Candle/models/Pop_Tart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Age",
+            "rarity_permille": 10,
+            "document_id": 5215581905126192257,
+            "image": "catalog_export/B-Day_Candle/models/Golden_Age.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Year",
+            "rarity_permille": 10,
+            "document_id": 5219835146814907181,
+            "image": "catalog_export/B-Day_Candle/models/Silver_Year.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Wax",
+            "rarity_permille": 10,
+            "document_id": 5220153932172518153,
+            "image": "catalog_export/B-Day_Candle/models/Choco_Wax.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Age",
+            "rarity_permille": 10,
+            "document_id": 5215513829894548701,
+            "image": "catalog_export/B-Day_Candle/models/Bronze_Age.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Ink",
+            "rarity_permille": 10,
+            "document_id": 5215663303346383491,
+            "image": "catalog_export/B-Day_Candle/models/Black_Ink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steel Strong",
+            "rarity_permille": 10,
+            "document_id": 5215179677143953297,
+            "image": "catalog_export/B-Day_Candle/models/Steel_Strong.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poltergeist",
+            "rarity_permille": 10,
+            "document_id": 5221943133943650829,
+            "image": "catalog_export/B-Day_Candle/models/Poltergeist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glittery Day",
+            "rarity_permille": 12,
+            "document_id": 5391197564466917716,
+            "image": "catalog_export/B-Day_Candle/models/Glittery_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess",
+            "rarity_permille": 12,
+            "document_id": 5384093576890181879,
+            "image": "catalog_export/B-Day_Candle/models/Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Multicolor",
+            "rarity_permille": 12,
+            "document_id": 5391320701179293297,
+            "image": "catalog_export/B-Day_Candle/models/Multicolor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Mint",
+            "rarity_permille": 12,
+            "document_id": 5384325629678219610,
+            "image": "catalog_export/B-Day_Candle/models/Rose_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icy Pink",
+            "rarity_permille": 12,
+            "document_id": 5384359766078284192,
+            "image": "catalog_export/B-Day_Candle/models/Icy_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jage Crystal",
+            "rarity_permille": 12,
+            "document_id": 5386483666060859867,
+            "image": "catalog_export/B-Day_Candle/models/Jage_Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lolipop",
+            "rarity_permille": 12,
+            "document_id": 5384097334986564649,
+            "image": "catalog_export/B-Day_Candle/models/Lolipop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Caramel",
+            "rarity_permille": 12,
+            "document_id": 5386853247996679986,
+            "image": "catalog_export/B-Day_Candle/models/Blue_Caramel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fresh Mint",
+            "rarity_permille": 12,
+            "document_id": 5386783669526485626,
+            "image": "catalog_export/B-Day_Candle/models/Fresh_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pear Cocktail",
+            "rarity_permille": 12,
+            "document_id": 5384193503599291215,
+            "image": "catalog_export/B-Day_Candle/models/Pear_Cocktail.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Candy",
+            "rarity_permille": 12,
+            "document_id": 5386560103593827640,
+            "image": "catalog_export/B-Day_Candle/models/Citrus_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Mood",
+            "rarity_permille": 12,
+            "document_id": 5384510248847436706,
+            "image": "catalog_export/B-Day_Candle/models/Orange_Mood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warm Wick",
+            "rarity_permille": 12,
+            "document_id": 5386491349757352548,
+            "image": "catalog_export/B-Day_Candle/models/Warm_Wick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peachy",
+            "rarity_permille": 12,
+            "document_id": 5386372082810510230,
+            "image": "catalog_export/B-Day_Candle/models/Peachy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Night",
+            "rarity_permille": 12,
+            "document_id": 5386388416571136874,
+            "image": "catalog_export/B-Day_Candle/models/Starry_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Powers",
+            "rarity_permille": 12,
+            "document_id": 5393596767558194248,
+            "image": "catalog_export/B-Day_Candle/models/Magic_Powers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Flame",
+            "rarity_permille": 12,
+            "document_id": 5391294802526499918,
+            "image": "catalog_export/B-Day_Candle/models/Happy_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dream Big",
+            "rarity_permille": 12,
+            "document_id": 5384171191244188742,
+            "image": "catalog_export/B-Day_Candle/models/Dream_Big.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropicana",
+            "rarity_permille": 12,
+            "document_id": 5391179577143877702,
+            "image": "catalog_export/B-Day_Candle/models/Tropicana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pastel Spark",
+            "rarity_permille": 12,
+            "document_id": 5390892724868114529,
+            "image": "catalog_export/B-Day_Candle/models/Pastel_Spark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wicked",
+            "rarity_permille": 12,
+            "document_id": 5384061802722127628,
+            "image": "catalog_export/B-Day_Candle/models/Wicked.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Juicy Ginger",
+            "rarity_permille": 12,
+            "document_id": 5384067416244380317,
+            "image": "catalog_export/B-Day_Candle/models/Juicy_Ginger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinky Dream",
+            "rarity_permille": 12,
+            "document_id": 5386726409022497310,
+            "image": "catalog_export/B-Day_Candle/models/Pinky_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tender Flame",
+            "rarity_permille": 12,
+            "document_id": 5391134750570209644,
+            "image": "catalog_export/B-Day_Candle/models/Tender_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midnight",
+            "rarity_permille": 12,
+            "document_id": 5384429572181746522,
+            "image": "catalog_export/B-Day_Candle/models/Midnight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Forever Young",
+            "rarity_permille": 15,
+            "document_id": 5391309310926020939,
+            "image": "catalog_export/B-Day_Candle/models/Forever_Young.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter Noon",
+            "rarity_permille": 15,
+            "document_id": 5390955324016453386,
+            "image": "catalog_export/B-Day_Candle/models/Winter_Noon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Wish",
+            "rarity_permille": 15,
+            "document_id": 5390975007851572235,
+            "image": "catalog_export/B-Day_Candle/models/Moon_Wish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Summer Walk",
+            "rarity_permille": 15,
+            "document_id": 5390918365822871153,
+            "image": "catalog_export/B-Day_Candle/models/Summer_Walk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Glaze",
+            "rarity_permille": 15,
+            "document_id": 5390920302853119554,
+            "image": "catalog_export/B-Day_Candle/models/Sweet_Glaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icicle",
+            "rarity_permille": 15,
+            "document_id": 5390993952952315550,
+            "image": "catalog_export/B-Day_Candle/models/Icicle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight Beam",
+            "rarity_permille": 15,
+            "document_id": 5390821110583419371,
+            "image": "catalog_export/B-Day_Candle/models/Twilight_Beam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eternal Glow",
+            "rarity_permille": 15,
+            "document_id": 5391200356195655384,
+            "image": "catalog_export/B-Day_Candle/models/Eternal_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festive",
+            "rarity_permille": 15,
+            "document_id": 5384355398096546127,
+            "image": "catalog_export/B-Day_Candle/models/Festive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Confetti",
+            "rarity_permille": 15,
+            "document_id": 5390942383279988986,
+            "image": "catalog_export/B-Day_Candle/models/Confetti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stardust",
+            "rarity_permille": 15,
+            "document_id": 5391094725769976106,
+            "image": "catalog_export/B-Day_Candle/models/Stardust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bright Side",
+            "rarity_permille": 15,
+            "document_id": 5391147493738177047,
+            "image": "catalog_export/B-Day_Candle/models/Bright_Side.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring Meadow",
+            "rarity_permille": 15,
+            "document_id": 5390953868022536071,
+            "image": "catalog_export/B-Day_Candle/models/Spring_Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Hour",
+            "rarity_permille": 15,
+            "document_id": 5391153081490625595,
+            "image": "catalog_export/B-Day_Candle/models/Golden_Hour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shine Bright",
+            "rarity_permille": 15,
+            "document_id": 5391329986898586659,
+            "image": "catalog_export/B-Day_Candle/models/Shine_Bright.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheers",
+            "rarity_permille": 15,
+            "document_id": 5390969596192775934,
+            "image": "catalog_export/B-Day_Candle/models/Cheers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 15,
+            "document_id": 5391316066909580089,
+            "image": "catalog_export/B-Day_Candle/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Be Awesome!",
+            "rarity_permille": 15,
+            "document_id": 5391180152669492355,
+            "image": "catalog_export/B-Day_Candle/models/Be_Awesome!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropic Dream",
+            "rarity_permille": 15,
+            "document_id": 5391351723728070679,
+            "image": "catalog_export/B-Day_Candle/models/Tropic_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wax Glow",
+            "rarity_permille": 15,
+            "document_id": 5391003513549514345,
+            "image": "catalog_export/B-Day_Candle/models/Wax_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Crackle",
+            "rarity_permille": 15,
+            "document_id": 5391175088903054272,
+            "image": "catalog_export/B-Day_Candle/models/Ice_Crackle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Party",
+            "rarity_permille": 15,
+            "document_id": 5391084894589840215,
+            "image": "catalog_export/B-Day_Candle/models/Sugar_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Message",
+            "rarity_permille": 15,
+            "document_id": 5391229025102356140,
+            "image": "catalog_export/B-Day_Candle/models/Candy_Message.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wee Hours",
+            "rarity_permille": 15,
+            "document_id": 5393450618411047714,
+            "image": "catalog_export/B-Day_Candle/models/Wee_Hours.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Best Wishes",
+            "rarity_permille": 15,
+            "document_id": 5384284612740540774,
+            "image": "catalog_export/B-Day_Candle/models/Best_Wishes.tgs",
+            "downloaded": true
+        }
+    ]
+}

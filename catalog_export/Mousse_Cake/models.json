@@ -1,0 +1,357 @@
+{
+    "collection": "Mousse Cake",
+    "gift_id": 5935877878062253519,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Still Alive",
+            "rarity_permille": 1,
+            "document_id": 5314340095367606770,
+            "image": "catalog_export/Mousse_Cake/models/Still_Alive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Suprematism",
+            "rarity_permille": 4,
+            "document_id": 5379724779106369607,
+            "image": "catalog_export/Mousse_Cake/models/Suprematism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cursed Apple",
+            "rarity_permille": 5,
+            "document_id": 5395867430868255144,
+            "image": "catalog_export/Mousse_Cake/models/Cursed_Apple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monster Cake",
+            "rarity_permille": 5,
+            "document_id": 5375561843400014378,
+            "image": "catalog_export/Mousse_Cake/models/Monster_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Chips",
+            "rarity_permille": 5,
+            "document_id": 5334768390051494319,
+            "image": "catalog_export/Mousse_Cake/models/Crypto_Chips.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Imperial",
+            "rarity_permille": 5,
+            "document_id": 5375592243178538392,
+            "image": "catalog_export/Mousse_Cake/models/Imperial.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hollow Night",
+            "rarity_permille": 5,
+            "document_id": 5391247184224093053,
+            "image": "catalog_export/Mousse_Cake/models/Hollow_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luxury Taste",
+            "rarity_permille": 10,
+            "document_id": 5334772328536507442,
+            "image": "catalog_export/Mousse_Cake/models/Luxury_Taste.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Overlook",
+            "rarity_permille": 10,
+            "document_id": 5390810222841331483,
+            "image": "catalog_export/Mousse_Cake/models/Overlook.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Double King",
+            "rarity_permille": 10,
+            "document_id": 5312365952304711234,
+            "image": "catalog_export/Mousse_Cake/models/Double_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wicked Pie",
+            "rarity_permille": 15,
+            "document_id": 5325998659538549878,
+            "image": "catalog_export/Mousse_Cake/models/Wicked_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Night",
+            "rarity_permille": 15,
+            "document_id": 5326065497819613253,
+            "image": "catalog_export/Mousse_Cake/models/Starry_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Hatter",
+            "rarity_permille": 15,
+            "document_id": 5312429204288079026,
+            "image": "catalog_export/Mousse_Cake/models/Mad_Hatter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Frog",
+            "rarity_permille": 15,
+            "document_id": 5375549280620674310,
+            "image": "catalog_export/Mousse_Cake/models/Toxic_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Geode",
+            "rarity_permille": 15,
+            "document_id": 5390985040895181110,
+            "image": "catalog_export/Mousse_Cake/models/Purple_Geode.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar System",
+            "rarity_permille": 15,
+            "document_id": 5332727786664657606,
+            "image": "catalog_export/Mousse_Cake/models/Solar_System.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Opal Cherry",
+            "rarity_permille": 20,
+            "document_id": 5375080248717112847,
+            "image": "catalog_export/Mousse_Cake/models/Opal_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Checkmate",
+            "rarity_permille": 20,
+            "document_id": 5332496567100281950,
+            "image": "catalog_export/Mousse_Cake/models/Checkmate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Butterflies",
+            "rarity_permille": 20,
+            "document_id": 5375133897153610015,
+            "image": "catalog_export/Mousse_Cake/models/Butterflies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scarlet Drip",
+            "rarity_permille": 20,
+            "document_id": 5332416388650797831,
+            "image": "catalog_export/Mousse_Cake/models/Scarlet_Drip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sky Peacock",
+            "rarity_permille": 20,
+            "document_id": 5379768566297953519,
+            "image": "catalog_export/Mousse_Cake/models/Sky_Peacock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angel Cake",
+            "rarity_permille": 20,
+            "document_id": 5350327896923735500,
+            "image": "catalog_export/Mousse_Cake/models/Angel_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rock Band",
+            "rarity_permille": 20,
+            "document_id": 5391320555150407070,
+            "image": "catalog_export/Mousse_Cake/models/Rock_Band.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gemstones",
+            "rarity_permille": 20,
+            "document_id": 5386408620097306082,
+            "image": "catalog_export/Mousse_Cake/models/Gemstones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harvest",
+            "rarity_permille": 20,
+            "document_id": 5377799010260122647,
+            "image": "catalog_export/Mousse_Cake/models/Harvest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meatcake",
+            "rarity_permille": 20,
+            "document_id": 5386628917559852070,
+            "image": "catalog_export/Mousse_Cake/models/Meatcake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Treasure",
+            "rarity_permille": 20,
+            "document_id": 5391254816380975948,
+            "image": "catalog_export/Mousse_Cake/models/Treasure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Romance",
+            "rarity_permille": 20,
+            "document_id": 5332816713962521815,
+            "image": "catalog_export/Mousse_Cake/models/Romance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mermaid",
+            "rarity_permille": 25,
+            "document_id": 5391368710323731441,
+            "image": "catalog_export/Mousse_Cake/models/Mermaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pony Princess",
+            "rarity_permille": 25,
+            "document_id": 5375086686873094301,
+            "image": "catalog_export/Mousse_Cake/models/Pony_Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fiesta Muerta",
+            "rarity_permille": 25,
+            "document_id": 5390973831030535602,
+            "image": "catalog_export/Mousse_Cake/models/Fiesta_Muerta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Star",
+            "rarity_permille": 25,
+            "document_id": 5375117395889257385,
+            "image": "catalog_export/Mousse_Cake/models/Purple_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Circus Show",
+            "rarity_permille": 25,
+            "document_id": 5327978699591549100,
+            "image": "catalog_export/Mousse_Cake/models/Circus_Show.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Cream",
+            "rarity_permille": 25,
+            "document_id": 5382039603270157317,
+            "image": "catalog_export/Mousse_Cake/models/Ice_Cream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheesecake",
+            "rarity_permille": 25,
+            "document_id": 5350380995604416224,
+            "image": "catalog_export/Mousse_Cake/models/Cheesecake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Bricks",
+            "rarity_permille": 25,
+            "document_id": 5314443569719706392,
+            "image": "catalog_export/Mousse_Cake/models/Sugar_Bricks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvet Crown",
+            "rarity_permille": 25,
+            "document_id": 5395761164787419340,
+            "image": "catalog_export/Mousse_Cake/models/Velvet_Crown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Bouquet",
+            "rarity_permille": 25,
+            "document_id": 5375236774505252710,
+            "image": "catalog_export/Mousse_Cake/models/Rose_Bouquet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Razzle Dazzle",
+            "rarity_permille": 30,
+            "document_id": 5393593928584821392,
+            "image": "catalog_export/Mousse_Cake/models/Razzle_Dazzle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Jar",
+            "rarity_permille": 30,
+            "document_id": 5332731330012677772,
+            "image": "catalog_export/Mousse_Cake/models/Bubble_Jar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Film Noir",
+            "rarity_permille": 30,
+            "document_id": 5332731793869144421,
+            "image": "catalog_export/Mousse_Cake/models/Film_Noir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glacier",
+            "rarity_permille": 30,
+            "document_id": 5332268542991566604,
+            "image": "catalog_export/Mousse_Cake/models/Glacier.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Perfect Match",
+            "rarity_permille": 30,
+            "document_id": 5332392139265442108,
+            "image": "catalog_export/Mousse_Cake/models/Perfect_Match.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gummy Bears",
+            "rarity_permille": 30,
+            "document_id": 5332295648530173229,
+            "image": "catalog_export/Mousse_Cake/models/Gummy_Bears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chocolate",
+            "rarity_permille": 30,
+            "document_id": 5332437481235184761,
+            "image": "catalog_export/Mousse_Cake/models/Chocolate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Cake",
+            "rarity_permille": 30,
+            "document_id": 5359795946169337012,
+            "image": "catalog_export/Mousse_Cake/models/Honey_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meringue",
+            "rarity_permille": 30,
+            "document_id": 5314381889694366490,
+            "image": "catalog_export/Mousse_Cake/models/Meringue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Italian Pie",
+            "rarity_permille": 30,
+            "document_id": 5377479842650423525,
+            "image": "catalog_export/Mousse_Cake/models/Italian_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Froggy Pond",
+            "rarity_permille": 30,
+            "document_id": 5332718376391311747,
+            "image": "catalog_export/Mousse_Cake/models/Froggy_Pond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Music",
+            "rarity_permille": 30,
+            "document_id": 5334863411907952552,
+            "image": "catalog_export/Mousse_Cake/models/Sweet_Music.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,707 @@
+{
+    "collection": "Star Notepad",
+    "gift_id": 5936017773737018241,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Clown",
+            "rarity_permille": 3,
+            "document_id": 5237871453952566466,
+            "image": "catalog_export/Star_Notepad/models/Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toilet Paper",
+            "rarity_permille": 3,
+            "document_id": 5228862742869338936,
+            "image": "catalog_export/Star_Notepad/models/Toilet_Paper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mon Amour",
+            "rarity_permille": 3,
+            "document_id": 5226970779710677564,
+            "image": "catalog_export/Star_Notepad/models/Mon_Amour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peachless",
+            "rarity_permille": 3,
+            "document_id": 5229229898148637816,
+            "image": "catalog_export/Star_Notepad/models/Peachless.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alien Script",
+            "rarity_permille": 3,
+            "document_id": 5238235808913190077,
+            "image": "catalog_export/Star_Notepad/models/Alien_Script.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Diary",
+            "rarity_permille": 3,
+            "document_id": 5224714586145450070,
+            "image": "catalog_export/Star_Notepad/models/Pepe_Diary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cursed Tome",
+            "rarity_permille": 5,
+            "document_id": 5240355912144675158,
+            "image": "catalog_export/Star_Notepad/models/Cursed_Tome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inferno",
+            "rarity_permille": 5,
+            "document_id": 5239940545857479559,
+            "image": "catalog_export/Star_Notepad/models/Inferno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Enigma",
+            "rarity_permille": 5,
+            "document_id": 5240181656731542448,
+            "image": "catalog_export/Star_Notepad/models/Enigma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ink Splatter",
+            "rarity_permille": 5,
+            "document_id": 5217647638366676064,
+            "image": "catalog_export/Star_Notepad/models/Ink_Splatter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grimoire",
+            "rarity_permille": 5,
+            "document_id": 5235985147265837746,
+            "image": "catalog_export/Star_Notepad/models/Grimoire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spellbook",
+            "rarity_permille": 5,
+            "document_id": 5237687406013996578,
+            "image": "catalog_export/Star_Notepad/models/Spellbook.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Swatch",
+            "rarity_permille": 7,
+            "document_id": 5240256195888966914,
+            "image": "catalog_export/Star_Notepad/models/Swatch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Grid",
+            "rarity_permille": 7,
+            "document_id": 5237776191577941977,
+            "image": "catalog_export/Star_Notepad/models/Neon_Grid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearlescent",
+            "rarity_permille": 7,
+            "document_id": 5231351826741223455,
+            "image": "catalog_export/Star_Notepad/models/Pearlescent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Metallic",
+            "rarity_permille": 7,
+            "document_id": 5237781276819220714,
+            "image": "catalog_export/Star_Notepad/models/Metallic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hippie",
+            "rarity_permille": 7,
+            "document_id": 5238229349282375722,
+            "image": "catalog_export/Star_Notepad/models/Hippie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hologram",
+            "rarity_permille": 7,
+            "document_id": 5237812260713291192,
+            "image": "catalog_export/Star_Notepad/models/Hologram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess",
+            "rarity_permille": 7,
+            "document_id": 5238024324723531445,
+            "image": "catalog_export/Star_Notepad/models/Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 7,
+            "document_id": 5228871998523860384,
+            "image": "catalog_export/Star_Notepad/models/Leopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Springfield",
+            "rarity_permille": 7,
+            "document_id": 5231285954827805927,
+            "image": "catalog_export/Star_Notepad/models/Springfield.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiger",
+            "rarity_permille": 7,
+            "document_id": 5229189980722590666,
+            "image": "catalog_export/Star_Notepad/models/Tiger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twin Stars",
+            "rarity_permille": 7,
+            "document_id": 5235689692170582645,
+            "image": "catalog_export/Star_Notepad/models/Twin_Stars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Switch",
+            "rarity_permille": 7,
+            "document_id": 5235506975671872310,
+            "image": "catalog_export/Star_Notepad/models/Color_Switch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smoothie",
+            "rarity_permille": 7,
+            "document_id": 5239981348046793285,
+            "image": "catalog_export/Star_Notepad/models/Smoothie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Star",
+            "rarity_permille": 7,
+            "document_id": 5222396845698868405,
+            "image": "catalog_export/Star_Notepad/models/Golden_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 7,
+            "document_id": 5474265393067484370,
+            "image": "catalog_export/Star_Notepad/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Error Log",
+            "rarity_permille": 7,
+            "document_id": 5238071552183918919,
+            "image": "catalog_export/Star_Notepad/models/Error_Log.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "North Pole",
+            "rarity_permille": 7,
+            "document_id": 5231415654250208960,
+            "image": "catalog_export/Star_Notepad/models/North_Pole.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Le Club",
+            "rarity_permille": 7,
+            "document_id": 5235787514345710552,
+            "image": "catalog_export/Star_Notepad/models/Le_Club.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trade Ledger",
+            "rarity_permille": 7,
+            "document_id": 5220012292741034422,
+            "image": "catalog_export/Star_Notepad/models/Trade_Ledger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mermaid",
+            "rarity_permille": 7,
+            "document_id": 5229176885367303761,
+            "image": "catalog_export/Star_Notepad/models/Mermaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brainstorm",
+            "rarity_permille": 7,
+            "document_id": 5231280190981696917,
+            "image": "catalog_export/Star_Notepad/models/Brainstorm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phoenix",
+            "rarity_permille": 7,
+            "document_id": 5235696796046483610,
+            "image": "catalog_export/Star_Notepad/models/Phoenix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "True Love",
+            "rarity_permille": 7,
+            "document_id": 5237829616676135686,
+            "image": "catalog_export/Star_Notepad/models/True_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Girlboss",
+            "rarity_permille": 7,
+            "document_id": 5233251628215199468,
+            "image": "catalog_export/Star_Notepad/models/Girlboss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Florist",
+            "rarity_permille": 7,
+            "document_id": 5226648111702632088,
+            "image": "catalog_export/Star_Notepad/models/Florist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Affair",
+            "rarity_permille": 7,
+            "document_id": 5235896632284833656,
+            "image": "catalog_export/Star_Notepad/models/Love_Affair.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Executive",
+            "rarity_permille": 10,
+            "document_id": 5233729907183351578,
+            "image": "catalog_export/Star_Notepad/models/Executive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Night",
+            "rarity_permille": 10,
+            "document_id": 5229064992879306180,
+            "image": "catalog_export/Star_Notepad/models/Starry_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King Arthur",
+            "rarity_permille": 10,
+            "document_id": 5233299091898786890,
+            "image": "catalog_export/Star_Notepad/models/King_Arthur.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paw Pads",
+            "rarity_permille": 10,
+            "document_id": 5231305926425755554,
+            "image": "catalog_export/Star_Notepad/models/Paw_Pads.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lord Byron",
+            "rarity_permille": 10,
+            "document_id": 5233595139699535894,
+            "image": "catalog_export/Star_Notepad/models/Lord_Byron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Novelist",
+            "rarity_permille": 10,
+            "document_id": 5233573746467430122,
+            "image": "catalog_export/Star_Notepad/models/Novelist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paper Plane",
+            "rarity_permille": 10,
+            "document_id": 5222021371067914928,
+            "image": "catalog_export/Star_Notepad/models/Paper_Plane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chronicles",
+            "rarity_permille": 10,
+            "document_id": 5233618195083978614,
+            "image": "catalog_export/Star_Notepad/models/Chronicles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Superstar",
+            "rarity_permille": 10,
+            "document_id": 5222159054834524024,
+            "image": "catalog_export/Star_Notepad/models/Superstar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snow Globe",
+            "rarity_permille": 10,
+            "document_id": 5222427073678699996,
+            "image": "catalog_export/Star_Notepad/models/Snow_Globe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anemone",
+            "rarity_permille": 10,
+            "document_id": 5219970979450611851,
+            "image": "catalog_export/Star_Notepad/models/Anemone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Positive",
+            "rarity_permille": 10,
+            "document_id": 5235713774052207034,
+            "image": "catalog_export/Star_Notepad/models/Positive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coyote",
+            "rarity_permille": 13,
+            "document_id": 5210777567593784227,
+            "image": "catalog_export/Star_Notepad/models/Coyote.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Newmarket",
+            "rarity_permille": 13,
+            "document_id": 5447109856748137457,
+            "image": "catalog_export/Star_Notepad/models/Newmarket.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunflower",
+            "rarity_permille": 13,
+            "document_id": 5447528285347013748,
+            "image": "catalog_export/Star_Notepad/models/Sunflower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyprus",
+            "rarity_permille": 13,
+            "document_id": 5211203254687392527,
+            "image": "catalog_export/Star_Notepad/models/Cyprus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skies Above",
+            "rarity_permille": 13,
+            "document_id": 5208636642360849170,
+            "image": "catalog_export/Star_Notepad/models/Skies_Above.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hazelnut",
+            "rarity_permille": 13,
+            "document_id": 5211188565899241496,
+            "image": "catalog_export/Star_Notepad/models/Hazelnut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matcha",
+            "rarity_permille": 13,
+            "document_id": 5447652933887879052,
+            "image": "catalog_export/Star_Notepad/models/Matcha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hipster",
+            "rarity_permille": 13,
+            "document_id": 5447457611660157839,
+            "image": "catalog_export/Star_Notepad/models/Hipster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropical",
+            "rarity_permille": 13,
+            "document_id": 5211020332030255109,
+            "image": "catalog_export/Star_Notepad/models/Tropical.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Pink",
+            "rarity_permille": 13,
+            "document_id": 5202218380672655293,
+            "image": "catalog_export/Star_Notepad/models/Hot_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheerleader",
+            "rarity_permille": 13,
+            "document_id": 5204065547322421157,
+            "image": "catalog_export/Star_Notepad/models/Cheerleader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson",
+            "rarity_permille": 13,
+            "document_id": 5203913462530470997,
+            "image": "catalog_export/Star_Notepad/models/Crimson.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marmalade",
+            "rarity_permille": 13,
+            "document_id": 5447209551529009434,
+            "image": "catalog_export/Star_Notepad/models/Marmalade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Savoy Blue",
+            "rarity_permille": 13,
+            "document_id": 5447540032082567479,
+            "image": "catalog_export/Star_Notepad/models/Savoy_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Côte d’Azur",
+            "rarity_permille": 13,
+            "document_id": 5447181217629759000,
+            "image": "catalog_export/Star_Notepad/models/Côte_d’Azur.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Central Park",
+            "rarity_permille": 13,
+            "document_id": 5445241975471103753,
+            "image": "catalog_export/Star_Notepad/models/Central_Park.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marakuja",
+            "rarity_permille": 13,
+            "document_id": 5445398471194471797,
+            "image": "catalog_export/Star_Notepad/models/Marakuja.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Jeans",
+            "rarity_permille": 13,
+            "document_id": 5445018254919625731,
+            "image": "catalog_export/Star_Notepad/models/Blue_Jeans.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Cutie",
+            "rarity_permille": 13,
+            "document_id": 5215370270612679844,
+            "image": "catalog_export/Star_Notepad/models/The_Cutie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tangerine",
+            "rarity_permille": 13,
+            "document_id": 5229117567573976999,
+            "image": "catalog_export/Star_Notepad/models/Tangerine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daybook",
+            "rarity_permille": 13,
+            "document_id": 5203963975640837171,
+            "image": "catalog_export/Star_Notepad/models/Daybook.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Cover",
+            "rarity_permille": 13,
+            "document_id": 5447477123696582868,
+            "image": "catalog_export/Star_Notepad/models/Red_Cover.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Joker’s Notes",
+            "rarity_permille": 13,
+            "document_id": 5445410857880149791,
+            "image": "catalog_export/Star_Notepad/models/Joker’s_Notes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 13,
+            "document_id": 5230978040032419716,
+            "image": "catalog_export/Star_Notepad/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightpad",
+            "rarity_permille": 13,
+            "document_id": 5219729336000603823,
+            "image": "catalog_export/Star_Notepad/models/Nightpad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 13,
+            "document_id": 5447351298334681528,
+            "image": "catalog_export/Star_Notepad/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sterling",
+            "rarity_permille": 13,
+            "document_id": 5231391649677993239,
+            "image": "catalog_export/Star_Notepad/models/Sterling.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leather",
+            "rarity_permille": 13,
+            "document_id": 5204409106051390670,
+            "image": "catalog_export/Star_Notepad/models/Leather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snow White",
+            "rarity_permille": 13,
+            "document_id": 5447230712832879382,
+            "image": "catalog_export/Star_Notepad/models/Snow_White.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemonade",
+            "rarity_permille": 13,
+            "document_id": 5204018002034451767,
+            "image": "catalog_export/Star_Notepad/models/Lemonade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monarch",
+            "rarity_permille": 13,
+            "document_id": 5211165338716100001,
+            "image": "catalog_export/Star_Notepad/models/Monarch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tobacco",
+            "rarity_permille": 13,
+            "document_id": 5447616735903506502,
+            "image": "catalog_export/Star_Notepad/models/Tobacco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Walnut",
+            "rarity_permille": 13,
+            "document_id": 5199528404000467318,
+            "image": "catalog_export/Star_Notepad/models/Walnut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oak Tree",
+            "rarity_permille": 13,
+            "document_id": 5203933910869762765,
+            "image": "catalog_export/Star_Notepad/models/Oak_Tree.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Death Note",
+            "rarity_permille": 13,
+            "document_id": 5447476101494364295,
+            "image": "catalog_export/Star_Notepad/models/Death_Note.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Negative",
+            "rarity_permille": 13,
+            "document_id": 5222295067858855800,
+            "image": "catalog_export/Star_Notepad/models/Negative.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matte Black",
+            "rarity_permille": 13,
+            "document_id": 5199966245851523333,
+            "image": "catalog_export/Star_Notepad/models/Matte_Black.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Pink",
+            "rarity_permille": 13,
+            "document_id": 5204415836265149078,
+            "image": "catalog_export/Star_Notepad/models/Candy_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mustard",
+            "rarity_permille": 13,
+            "document_id": 5204080639837498501,
+            "image": "catalog_export/Star_Notepad/models/Mustard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daily Blues",
+            "rarity_permille": 13,
+            "document_id": 5201820877154444066,
+            "image": "catalog_export/Star_Notepad/models/Daily_Blues.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadow",
+            "rarity_permille": 13,
+            "document_id": 5204168282940138750,
+            "image": "catalog_export/Star_Notepad/models/Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Timber",
+            "rarity_permille": 13,
+            "document_id": 5204047989496114031,
+            "image": "catalog_export/Star_Notepad/models/Timber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tutti Frutti",
+            "rarity_permille": 13,
+            "document_id": 5447603885361360042,
+            "image": "catalog_export/Star_Notepad/models/Tutti_Frutti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Wave",
+            "rarity_permille": 13,
+            "document_id": 5447162895299272564,
+            "image": "catalog_export/Star_Notepad/models/Ocean_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vice City",
+            "rarity_permille": 13,
+            "document_id": 5201880667394171958,
+            "image": "catalog_export/Star_Notepad/models/Vice_City.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fashion Doll",
+            "rarity_permille": 13,
+            "document_id": 5221972472865253064,
+            "image": "catalog_export/Star_Notepad/models/Fashion_Doll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Indigo",
+            "rarity_permille": 13,
+            "document_id": 5210873014652005741,
+            "image": "catalog_export/Star_Notepad/models/Indigo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vineyard",
+            "rarity_permille": 13,
+            "document_id": 5217808764064786817,
+            "image": "catalog_export/Star_Notepad/models/Vineyard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Faculty",
+            "rarity_permille": 13,
+            "document_id": 5215196779703725511,
+            "image": "catalog_export/Star_Notepad/models/Faculty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ranger",
+            "rarity_permille": 13,
+            "document_id": 5442945082795780795,
+            "image": "catalog_export/Star_Notepad/models/Ranger.tgs",
+            "downloaded": true
+        }
+    ]
+}

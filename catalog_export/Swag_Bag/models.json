@@ -1,0 +1,357 @@
+{
+    "collection": "Swag Bag",
+    "gift_id": 6012607142387778152,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Cookie Dude",
+            "rarity_permille": 5,
+            "document_id": 5433791700034157721,
+            "image": "catalog_export/Swag_Bag/models/Cookie_Dude.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Missionary",
+            "rarity_permille": 5,
+            "document_id": 5388912036275058051,
+            "image": "catalog_export/Swag_Bag/models/Missionary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gin & Jewels",
+            "rarity_permille": 5,
+            "document_id": 5434146421383133665,
+            "image": "catalog_export/Swag_Bag/models/Gin_&_Jewels.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cashback",
+            "rarity_permille": 5,
+            "document_id": 5382138602266327520,
+            "image": "catalog_export/Swag_Bag/models/Cashback.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snoop Life",
+            "rarity_permille": 5,
+            "document_id": 5434134176431371567,
+            "image": "catalog_export/Swag_Bag/models/Snoop_Life.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Herbs",
+            "rarity_permille": 5,
+            "document_id": 5382217586714902322,
+            "image": "catalog_export/Swag_Bag/models/Happy_Herbs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Last Meal",
+            "rarity_permille": 10,
+            "document_id": 5438382113835482141,
+            "image": "catalog_export/Swag_Bag/models/The_Last_Meal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "P.I.M.P.",
+            "rarity_permille": 10,
+            "document_id": 5381982226802047867,
+            "image": "catalog_export/Swag_Bag/models/P.I.M.P.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blind Bag",
+            "rarity_permille": 10,
+            "document_id": 5409218895053616111,
+            "image": "catalog_export/Swag_Bag/models/Blind_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Nugs",
+            "rarity_permille": 10,
+            "document_id": 5377746564414467240,
+            "image": "catalog_export/Swag_Bag/models/Golden_Nugs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Darkness",
+            "rarity_permille": 10,
+            "document_id": 5415584431723276319,
+            "image": "catalog_export/Swag_Bag/models/Darkness.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 10,
+            "document_id": 5433839086408334992,
+            "image": "catalog_export/Swag_Bag/models/Leopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stack Pack",
+            "rarity_permille": 15,
+            "document_id": 5435883804373840315,
+            "image": "catalog_export/Swag_Bag/models/Stack_Pack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snoop S",
+            "rarity_permille": 15,
+            "document_id": 5433802398797692656,
+            "image": "catalog_export/Swag_Bag/models/Snoop_S.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doll Buttons",
+            "rarity_permille": 15,
+            "document_id": 5433743944292795171,
+            "image": "catalog_export/Swag_Bag/models/Doll_Buttons.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Shop",
+            "rarity_permille": 20,
+            "document_id": 5433596210302712211,
+            "image": "catalog_export/Swag_Bag/models/Candy_Shop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Walk Of Fame",
+            "rarity_permille": 20,
+            "document_id": 5409233205884644674,
+            "image": "catalog_export/Swag_Bag/models/Walk_Of_Fame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "April 20th",
+            "rarity_permille": 20,
+            "document_id": 5433678630725122804,
+            "image": "catalog_export/Swag_Bag/models/April_20th.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shuffle",
+            "rarity_permille": 20,
+            "document_id": 5434050068086815377,
+            "image": "catalog_export/Swag_Bag/models/Shuffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bulk Order",
+            "rarity_permille": 20,
+            "document_id": 5434074321767135917,
+            "image": "catalog_export/Swag_Bag/models/Bulk_Order.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Take It Easy",
+            "rarity_permille": 20,
+            "document_id": 5375324580816651772,
+            "image": "catalog_export/Swag_Bag/models/Take_It_Easy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doggy Doggs",
+            "rarity_permille": 20,
+            "document_id": 5438513767468007189,
+            "image": "catalog_export/Swag_Bag/models/Doggy_Doggs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Money Bag",
+            "rarity_permille": 20,
+            "document_id": 5434121639421837324,
+            "image": "catalog_export/Swag_Bag/models/Money_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baggy Bag",
+            "rarity_permille": 20,
+            "document_id": 5433780593248728385,
+            "image": "catalog_export/Swag_Bag/models/Baggy_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Muffins",
+            "rarity_permille": 20,
+            "document_id": 5408881293444281542,
+            "image": "catalog_export/Swag_Bag/models/Muffins.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fish Hat",
+            "rarity_permille": 20,
+            "document_id": 5384597471043287277,
+            "image": "catalog_export/Swag_Bag/models/Fish_Hat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aviators",
+            "rarity_permille": 20,
+            "document_id": 5399818826550371854,
+            "image": "catalog_export/Swag_Bag/models/Aviators.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Platinum 8",
+            "rarity_permille": 20,
+            "document_id": 5382064728828835836,
+            "image": "catalog_export/Swag_Bag/models/Platinum_8.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "West Toast",
+            "rarity_permille": 20,
+            "document_id": 5436228917880978264,
+            "image": "catalog_export/Swag_Bag/models/West_Toast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doggystyle",
+            "rarity_permille": 20,
+            "document_id": 5399947568195080620,
+            "image": "catalog_export/Swag_Bag/models/Doggystyle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Boiling Hot",
+            "rarity_permille": 20,
+            "document_id": 5433656245355576796,
+            "image": "catalog_export/Swag_Bag/models/Boiling_Hot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Serious Dude",
+            "rarity_permille": 25,
+            "document_id": 5413408137434656606,
+            "image": "catalog_export/Swag_Bag/models/Serious_Dude.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crook To Cook",
+            "rarity_permille": 25,
+            "document_id": 5413480520518499185,
+            "image": "catalog_export/Swag_Bag/models/Crook_To_Cook.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Smoke",
+            "rarity_permille": 25,
+            "document_id": 5413469400848171520,
+            "image": "catalog_export/Swag_Bag/models/Purple_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bark & Tag",
+            "rarity_permille": 25,
+            "document_id": 5438459036699753632,
+            "image": "catalog_export/Swag_Bag/models/Bark_&_Tag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tag Bag",
+            "rarity_permille": 25,
+            "document_id": 5433885429105455565,
+            "image": "catalog_export/Swag_Bag/models/Tag_Bag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rastafari",
+            "rarity_permille": 25,
+            "document_id": 5433852701454660699,
+            "image": "catalog_export/Swag_Bag/models/Rastafari.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Platinum Drip",
+            "rarity_permille": 30,
+            "document_id": 5434066943013320423,
+            "image": "catalog_export/Swag_Bag/models/Platinum_Drip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dogg’s Loot",
+            "rarity_permille": 30,
+            "document_id": 5434144626086805202,
+            "image": "catalog_export/Swag_Bag/models/Dogg’s_Loot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snoopcoins",
+            "rarity_permille": 30,
+            "document_id": 5433878342409423273,
+            "image": "catalog_export/Swag_Bag/models/Snoopcoins.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smokefest",
+            "rarity_permille": 30,
+            "document_id": 5415973203572976946,
+            "image": "catalog_export/Swag_Bag/models/Smokefest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hop Corn",
+            "rarity_permille": 30,
+            "document_id": 5435923713209957642,
+            "image": "catalog_export/Swag_Bag/models/Hop_Corn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spicy Onion",
+            "rarity_permille": 30,
+            "document_id": 5433763237285886300,
+            "image": "catalog_export/Swag_Bag/models/Spicy_Onion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dogg Treats",
+            "rarity_permille": 30,
+            "document_id": 5375540170995038843,
+            "image": "catalog_export/Swag_Bag/models/Dogg_Treats.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gin and Juice",
+            "rarity_permille": 30,
+            "document_id": 5386604608044957141,
+            "image": "catalog_export/Swag_Bag/models/Gin_and_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Doggs",
+            "rarity_permille": 30,
+            "document_id": 5388647431929884850,
+            "image": "catalog_export/Swag_Bag/models/Choco_Doggs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gummies",
+            "rarity_permille": 30,
+            "document_id": 5433969000579099294,
+            "image": "catalog_export/Swag_Bag/models/Gummies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lollipops",
+            "rarity_permille": 30,
+            "document_id": 5420241606496251273,
+            "image": "catalog_export/Swag_Bag/models/Lollipops.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Kush",
+            "rarity_permille": 30,
+            "document_id": 5433936646590464796,
+            "image": "catalog_export/Swag_Bag/models/Choco_Kush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Pepper",
+            "rarity_permille": 35,
+            "document_id": 5377413266362364650,
+            "image": "catalog_export/Swag_Bag/models/Lemon_Pepper.tgs",
+            "downloaded": true
+        }
+    ]
+}

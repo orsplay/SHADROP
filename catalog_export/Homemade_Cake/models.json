@@ -1,0 +1,707 @@
+{
+    "collection": "Homemade Cake",
+    "gift_id": 5783075783622787539,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Interstellar",
+            "rarity_permille": 2,
+            "document_id": 5415862741309090732,
+            "image": "catalog_export/Homemade_Cake/models/Interstellar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosty",
+            "rarity_permille": 2,
+            "document_id": 5415718400343171006,
+            "image": "catalog_export/Homemade_Cake/models/Frosty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Volcano",
+            "rarity_permille": 2,
+            "document_id": 5415830756687636125,
+            "image": "catalog_export/Homemade_Cake/models/Volcano.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Birthday",
+            "rarity_permille": 2,
+            "document_id": 5417987856767410078,
+            "image": "catalog_export/Homemade_Cake/models/Birthday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Cane",
+            "rarity_permille": 2,
+            "document_id": 5415788481324538964,
+            "image": "catalog_export/Homemade_Cake/models/Candy_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bonecake",
+            "rarity_permille": 2,
+            "document_id": 5429303626713556094,
+            "image": "catalog_export/Homemade_Cake/models/Bonecake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Depth",
+            "rarity_permille": 2,
+            "document_id": 5429320707798491938,
+            "image": "catalog_export/Homemade_Cake/models/Blue_Depth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Kiss",
+            "rarity_permille": 2,
+            "document_id": 5429472122575544380,
+            "image": "catalog_export/Homemade_Cake/models/Cherry_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Blast",
+            "rarity_permille": 2,
+            "document_id": 5418200285849874319,
+            "image": "catalog_export/Homemade_Cake/models/Fire_Blast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxicake",
+            "rarity_permille": 2,
+            "document_id": 5418274734812981149,
+            "image": "catalog_export/Homemade_Cake/models/Toxicake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 5,
+            "document_id": 5415973749033821996,
+            "image": "catalog_export/Homemade_Cake/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Сrown",
+            "rarity_permille": 5,
+            "document_id": 5415900494071619314,
+            "image": "catalog_export/Homemade_Cake/models/Berry_Сrown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Just A Slice",
+            "rarity_permille": 5,
+            "document_id": 5429159955762536332,
+            "image": "catalog_export/Homemade_Cake/models/Just_A_Slice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sand Castle",
+            "rarity_permille": 5,
+            "document_id": 5415823704351333277,
+            "image": "catalog_export/Homemade_Cake/models/Sand_Castle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 5,
+            "document_id": 5417990523942101179,
+            "image": "catalog_export/Homemade_Cake/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jelly Fantasy",
+            "rarity_permille": 5,
+            "document_id": 5418019467726708971,
+            "image": "catalog_export/Homemade_Cake/models/Jelly_Fantasy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jellycious",
+            "rarity_permille": 5,
+            "document_id": 5416061130143457570,
+            "image": "catalog_export/Homemade_Cake/models/Jellycious.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Glow",
+            "rarity_permille": 5,
+            "document_id": 5415954572004843455,
+            "image": "catalog_export/Homemade_Cake/models/Rainbow_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Bows",
+            "rarity_permille": 5,
+            "document_id": 5417963916619702759,
+            "image": "catalog_export/Homemade_Cake/models/Sugar_Bows.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 5,
+            "document_id": 5418087908030571070,
+            "image": "catalog_export/Homemade_Cake/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet  Lilac",
+            "rarity_permille": 5,
+            "document_id": 5429120330394263149,
+            "image": "catalog_export/Homemade_Cake/models/Sweet_Lilac.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cream Pie",
+            "rarity_permille": 5,
+            "document_id": 5426931640830025217,
+            "image": "catalog_export/Homemade_Cake/models/Cream_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paradise",
+            "rarity_permille": 5,
+            "document_id": 5429542456959984704,
+            "image": "catalog_export/Homemade_Cake/models/Paradise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Sky",
+            "rarity_permille": 5,
+            "document_id": 5429163022369185009,
+            "image": "catalog_export/Homemade_Cake/models/Starry_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Premium",
+            "rarity_permille": 5,
+            "document_id": 5429138270472661336,
+            "image": "catalog_export/Homemade_Cake/models/Premium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheesecake",
+            "rarity_permille": 5,
+            "document_id": 5415649436053299927,
+            "image": "catalog_export/Homemade_Cake/models/Cheesecake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yours Only",
+            "rarity_permille": 5,
+            "document_id": 5429331818878886084,
+            "image": "catalog_export/Homemade_Cake/models/Yours_Only.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Best Wishes",
+            "rarity_permille": 5,
+            "document_id": 5429239472787059412,
+            "image": "catalog_export/Homemade_Cake/models/Best_Wishes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 5,
+            "document_id": 5418037188761771634,
+            "image": "catalog_export/Homemade_Cake/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Cream",
+            "rarity_permille": 5,
+            "document_id": 5429470679466535732,
+            "image": "catalog_export/Homemade_Cake/models/Ice_Cream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Cake",
+            "rarity_permille": 5,
+            "document_id": 5429380493743253275,
+            "image": "catalog_export/Homemade_Cake/models/Cherry_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mario Cake",
+            "rarity_permille": 5,
+            "document_id": 5417948574996521531,
+            "image": "catalog_export/Homemade_Cake/models/Mario_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Cake",
+            "rarity_permille": 5,
+            "document_id": 5429618550895568390,
+            "image": "catalog_export/Homemade_Cake/models/Honey_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mistletoe",
+            "rarity_permille": 5,
+            "document_id": 5429250936054770297,
+            "image": "catalog_export/Homemade_Cake/models/Mistletoe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadow",
+            "rarity_permille": 5,
+            "document_id": 5417838945956292829,
+            "image": "catalog_export/Homemade_Cake/models/Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luigi Cake",
+            "rarity_permille": 5,
+            "document_id": 5415620870225815386,
+            "image": "catalog_export/Homemade_Cake/models/Luigi_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Pearl",
+            "rarity_permille": 5,
+            "document_id": 5427255627393035667,
+            "image": "catalog_export/Homemade_Cake/models/Red_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Velvet",
+            "rarity_permille": 5,
+            "document_id": 5415699897624060705,
+            "image": "catalog_export/Homemade_Cake/models/Red_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Naughty",
+            "rarity_permille": 5,
+            "document_id": 5415870253206887807,
+            "image": "catalog_export/Homemade_Cake/models/Naughty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fondant Fancy",
+            "rarity_permille": 10,
+            "document_id": 5417936166836003480,
+            "image": "catalog_export/Homemade_Cake/models/Fondant_Fancy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noir Night",
+            "rarity_permille": 10,
+            "document_id": 5416092891426613532,
+            "image": "catalog_export/Homemade_Cake/models/Noir_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Festive Mint",
+            "rarity_permille": 10,
+            "document_id": 5429421665299753346,
+            "image": "catalog_export/Homemade_Cake/models/Festive_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Candle",
+            "rarity_permille": 10,
+            "document_id": 5427056581428666802,
+            "image": "catalog_export/Homemade_Cake/models/Candy_Candle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinkie Pie",
+            "rarity_permille": 10,
+            "document_id": 5429514406528575059,
+            "image": "catalog_export/Homemade_Cake/models/Pinkie_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mickey Mousse",
+            "rarity_permille": 10,
+            "document_id": 5429439661212722533,
+            "image": "catalog_export/Homemade_Cake/models/Mickey_Mousse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toffee",
+            "rarity_permille": 10,
+            "document_id": 5429121636064323757,
+            "image": "catalog_export/Homemade_Cake/models/Toffee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Сhoco Сhips",
+            "rarity_permille": 10,
+            "document_id": 5427113897767232215,
+            "image": "catalog_export/Homemade_Cake/models/Сhoco_Сhips.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton Candy",
+            "rarity_permille": 10,
+            "document_id": 5426879658840843206,
+            "image": "catalog_export/Homemade_Cake/models/Cotton_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midsummer",
+            "rarity_permille": 10,
+            "document_id": 5379910837089625876,
+            "image": "catalog_export/Homemade_Cake/models/Midsummer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Whirl",
+            "rarity_permille": 10,
+            "document_id": 5427076711940384574,
+            "image": "catalog_export/Homemade_Cake/models/Pink_Whirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wishlist",
+            "rarity_permille": 10,
+            "document_id": 5429499833704537580,
+            "image": "catalog_export/Homemade_Cake/models/Wishlist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "It’s My Party",
+            "rarity_permille": 10,
+            "document_id": 5429205886142803541,
+            "image": "catalog_export/Homemade_Cake/models/It’s_My_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jam Layer",
+            "rarity_permille": 10,
+            "document_id": 5416088940056700153,
+            "image": "catalog_export/Homemade_Cake/models/Jam_Layer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cocoa Cloud",
+            "rarity_permille": 10,
+            "document_id": 5415627140878065104,
+            "image": "catalog_export/Homemade_Cake/models/Cocoa_Cloud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sprinkles",
+            "rarity_permille": 10,
+            "document_id": 5415905678097145162,
+            "image": "catalog_export/Homemade_Cake/models/Sprinkles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Bite",
+            "rarity_permille": 15,
+            "document_id": 5420338651282302360,
+            "image": "catalog_export/Homemade_Cake/models/Sweet_Bite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pistachio Sky",
+            "rarity_permille": 15,
+            "document_id": 5420233974339364195,
+            "image": "catalog_export/Homemade_Cake/models/Pistachio_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Dawn",
+            "rarity_permille": 15,
+            "document_id": 5420480617131302631,
+            "image": "catalog_export/Homemade_Cake/models/Sweet_Dawn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pastel",
+            "rarity_permille": 15,
+            "document_id": 5420108234876805460,
+            "image": "catalog_export/Homemade_Cake/models/Pastel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pistachio",
+            "rarity_permille": 15,
+            "document_id": 5420584804447968646,
+            "image": "catalog_export/Homemade_Cake/models/Pistachio.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugarstorm",
+            "rarity_permille": 15,
+            "document_id": 5377823650487491572,
+            "image": "catalog_export/Homemade_Cake/models/Sugarstorm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Hour",
+            "rarity_permille": 15,
+            "document_id": 5420468891870586289,
+            "image": "catalog_export/Homemade_Cake/models/Golden_Hour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosted Mint",
+            "rarity_permille": 15,
+            "document_id": 5418299911911269895,
+            "image": "catalog_export/Homemade_Cake/models/Frosted_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Dream",
+            "rarity_permille": 15,
+            "document_id": 5379641551230099137,
+            "image": "catalog_export/Homemade_Cake/models/Choco_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "French Yogurt",
+            "rarity_permille": 15,
+            "document_id": 5420192231552212025,
+            "image": "catalog_export/Homemade_Cake/models/French_Yogurt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mellow Gold",
+            "rarity_permille": 15,
+            "document_id": 5420616698875109527,
+            "image": "catalog_export/Homemade_Cake/models/Mellow_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blush",
+            "rarity_permille": 15,
+            "document_id": 5420605218427529559,
+            "image": "catalog_export/Homemade_Cake/models/Blush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cinnamon",
+            "rarity_permille": 15,
+            "document_id": 5379800529444557281,
+            "image": "catalog_export/Homemade_Cake/models/Cinnamon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lil Princess",
+            "rarity_permille": 15,
+            "document_id": 5379730585902143461,
+            "image": "catalog_export/Homemade_Cake/models/Lil_Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring Bloom",
+            "rarity_permille": 15,
+            "document_id": 5393497300410589377,
+            "image": "catalog_export/Homemade_Cake/models/Spring_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tender Peach",
+            "rarity_permille": 15,
+            "document_id": 5379673260973647142,
+            "image": "catalog_export/Homemade_Cake/models/Tender_Peach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cream Dream",
+            "rarity_permille": 15,
+            "document_id": 5377724733095698929,
+            "image": "catalog_export/Homemade_Cake/models/Cream_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropical Mist",
+            "rarity_permille": 15,
+            "document_id": 5380006705054640042,
+            "image": "catalog_export/Homemade_Cake/models/Tropical_Mist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chocolate",
+            "rarity_permille": 15,
+            "document_id": 5379927076360969946,
+            "image": "catalog_export/Homemade_Cake/models/Chocolate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caramel Joy",
+            "rarity_permille": 15,
+            "document_id": 5393421910849643770,
+            "image": "catalog_export/Homemade_Cake/models/Caramel_Joy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Opera Cake",
+            "rarity_permille": 15,
+            "document_id": 5393104156284184467,
+            "image": "catalog_export/Homemade_Cake/models/Opera_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Layer",
+            "rarity_permille": 15,
+            "document_id": 5379756686418402175,
+            "image": "catalog_export/Homemade_Cake/models/Red_Layer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset",
+            "rarity_permille": 15,
+            "document_id": 5379602411193129378,
+            "image": "catalog_export/Homemade_Cake/models/Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nutty Joy",
+            "rarity_permille": 15,
+            "document_id": 5379838007329187884,
+            "image": "catalog_export/Homemade_Cake/models/Nutty_Joy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla Sky",
+            "rarity_permille": 15,
+            "document_id": 5379737402015245292,
+            "image": "catalog_export/Homemade_Cake/models/Vanilla_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Parade",
+            "rarity_permille": 15,
+            "document_id": 5418272900861944282,
+            "image": "catalog_export/Homemade_Cake/models/Candy_Parade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Heaven",
+            "rarity_permille": 15,
+            "document_id": 5418246452453333981,
+            "image": "catalog_export/Homemade_Cake/models/Cold_Heaven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Wave",
+            "rarity_permille": 15,
+            "document_id": 5379637200428228088,
+            "image": "catalog_export/Homemade_Cake/models/Ocean_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carrot Cake",
+            "rarity_permille": 15,
+            "document_id": 5393328804548603155,
+            "image": "catalog_export/Homemade_Cake/models/Carrot_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosy Frost",
+            "rarity_permille": 15,
+            "document_id": 5420321651801745156,
+            "image": "catalog_export/Homemade_Cake/models/Rosy_Frost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin Pie",
+            "rarity_permille": 15,
+            "document_id": 5420210227465184551,
+            "image": "catalog_export/Homemade_Cake/models/Pumpkin_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lilac Splash",
+            "rarity_permille": 15,
+            "document_id": 5420543963603953073,
+            "image": "catalog_export/Homemade_Cake/models/Lilac_Splash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sponge Cake",
+            "rarity_permille": 15,
+            "document_id": 5420198021168129274,
+            "image": "catalog_export/Homemade_Cake/models/Sponge_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Kiss",
+            "rarity_permille": 15,
+            "document_id": 5420529884701155456,
+            "image": "catalog_export/Homemade_Cake/models/Mint_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fantasy",
+            "rarity_permille": 15,
+            "document_id": 5420514130761115006,
+            "image": "catalog_export/Homemade_Cake/models/Fantasy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lilac Slice",
+            "rarity_permille": 15,
+            "document_id": 5420279990618976210,
+            "image": "catalog_export/Homemade_Cake/models/Lilac_Slice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Сitrus Matcha",
+            "rarity_permille": 15,
+            "document_id": 5420584177382745821,
+            "image": "catalog_export/Homemade_Cake/models/Сitrus_Matcha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peachy Bloom",
+            "rarity_permille": 15,
+            "document_id": 5420609861287176337,
+            "image": "catalog_export/Homemade_Cake/models/Peachy_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvet Cocoa",
+            "rarity_permille": 15,
+            "document_id": 5420148281151872463,
+            "image": "catalog_export/Homemade_Cake/models/Velvet_Cocoa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Velvet",
+            "rarity_permille": 15,
+            "document_id": 5420578022694609686,
+            "image": "catalog_export/Homemade_Cake/models/Pink_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Mint",
+            "rarity_permille": 15,
+            "document_id": 5420375811339346770,
+            "image": "catalog_export/Homemade_Cake/models/Lemon_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Twist",
+            "rarity_permille": 15,
+            "document_id": 5420576755679258093,
+            "image": "catalog_export/Homemade_Cake/models/Choco_Twist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angel Cake",
+            "rarity_permille": 15,
+            "document_id": 5420155973438298900,
+            "image": "catalog_export/Homemade_Cake/models/Angel_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meringue",
+            "rarity_permille": 15,
+            "document_id": 5395828552824283174,
+            "image": "catalog_export/Homemade_Cake/models/Meringue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosty Mocha",
+            "rarity_permille": 15,
+            "document_id": 5420231861215454649,
+            "image": "catalog_export/Homemade_Cake/models/Frosty_Mocha.tgs",
+            "downloaded": true
+        }
+    ]
+}

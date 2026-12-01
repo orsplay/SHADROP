@@ -1,0 +1,357 @@
+{
+    "collection": "Swiss Watch",
+    "gift_id": 5936043693864651359,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Dr. Strange",
+            "rarity_permille": 15,
+            "document_id": 5224270469347177086,
+            "image": "catalog_export/Swiss_Watch/models/Dr._Strange.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Asteroid",
+            "rarity_permille": 15,
+            "document_id": 5224326909512409808,
+            "image": "catalog_export/Swiss_Watch/models/Asteroid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Xenowatch",
+            "rarity_permille": 15,
+            "document_id": 5222390828449692597,
+            "image": "catalog_export/Swiss_Watch/models/Xenowatch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Intergalactic",
+            "rarity_permille": 15,
+            "document_id": 5237697056805510735,
+            "image": "catalog_export/Swiss_Watch/models/Intergalactic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Memory Flash",
+            "rarity_permille": 15,
+            "document_id": 5226574766546118927,
+            "image": "catalog_export/Swiss_Watch/models/Memory_Flash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "DeLorean",
+            "rarity_permille": 15,
+            "document_id": 5224601143174261537,
+            "image": "catalog_export/Swiss_Watch/models/DeLorean.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Agent",
+            "rarity_permille": 15,
+            "document_id": 5224324620294843131,
+            "image": "catalog_export/Swiss_Watch/models/Secret_Agent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Day Trader",
+            "rarity_permille": 15,
+            "document_id": 5224619066072789105,
+            "image": "catalog_export/Swiss_Watch/models/Day_Trader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iced Out",
+            "rarity_permille": 15,
+            "document_id": 5235990494500119481,
+            "image": "catalog_export/Swiss_Watch/models/Iced_Out.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sputnik",
+            "rarity_permille": 15,
+            "document_id": 5235646227101544444,
+            "image": "catalog_export/Swiss_Watch/models/Sputnik.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pot of Gold",
+            "rarity_permille": 15,
+            "document_id": 5235450531211666687,
+            "image": "catalog_export/Swiss_Watch/models/Pot_of_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Salvador",
+            "rarity_permille": 15,
+            "document_id": 5237762915834030106,
+            "image": "catalog_export/Swiss_Watch/models/Salvador.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid Clock",
+            "rarity_permille": 15,
+            "document_id": 5235995227554082392,
+            "image": "catalog_export/Swiss_Watch/models/Cupid_Clock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Future Watch",
+            "rarity_permille": 15,
+            "document_id": 5235877511090434978,
+            "image": "catalog_export/Swiss_Watch/models/Future_Watch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Grid",
+            "rarity_permille": 15,
+            "document_id": 5233334993530416642,
+            "image": "catalog_export/Swiss_Watch/models/The_Grid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Cycle",
+            "rarity_permille": 15,
+            "document_id": 5235926525257212952,
+            "image": "catalog_export/Swiss_Watch/models/Pink_Cycle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spacewalk",
+            "rarity_permille": 15,
+            "document_id": 5233452731468902596,
+            "image": "catalog_export/Swiss_Watch/models/Spacewalk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sean Connery",
+            "rarity_permille": 15,
+            "document_id": 5235709320171117266,
+            "image": "catalog_export/Swiss_Watch/models/Sean_Connery.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Time",
+            "rarity_permille": 15,
+            "document_id": 5235495705677684685,
+            "image": "catalog_export/Swiss_Watch/models/Cherry_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bruce Wayne",
+            "rarity_permille": 20,
+            "document_id": 5224586815163363233,
+            "image": "catalog_export/Swiss_Watch/models/Bruce_Wayne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Helicopter",
+            "rarity_permille": 20,
+            "document_id": 5224463785825170432,
+            "image": "catalog_export/Swiss_Watch/models/Helicopter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inception",
+            "rarity_permille": 20,
+            "document_id": 5237967734234439342,
+            "image": "catalog_export/Swiss_Watch/models/Inception.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Outer Space",
+            "rarity_permille": 20,
+            "document_id": 5224615466890193456,
+            "image": "catalog_export/Swiss_Watch/models/Outer_Space.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "El Dorado",
+            "rarity_permille": 20,
+            "document_id": 5202114133226447431,
+            "image": "catalog_export/Swiss_Watch/models/El_Dorado.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ball Pit",
+            "rarity_permille": 20,
+            "document_id": 5201778318323505922,
+            "image": "catalog_export/Swiss_Watch/models/Ball_Pit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patriot",
+            "rarity_permille": 20,
+            "document_id": 5202214034165752724,
+            "image": "catalog_export/Swiss_Watch/models/Patriot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sovereign",
+            "rarity_permille": 20,
+            "document_id": 5199603750611740715,
+            "image": "catalog_export/Swiss_Watch/models/Sovereign.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Top Gun",
+            "rarity_permille": 20,
+            "document_id": 5199758326484724370,
+            "image": "catalog_export/Swiss_Watch/models/Top_Gun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chromatic",
+            "rarity_permille": 20,
+            "document_id": 5201822380392997391,
+            "image": "catalog_export/Swiss_Watch/models/Chromatic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Timeless",
+            "rarity_permille": 20,
+            "document_id": 5201876501275893211,
+            "image": "catalog_export/Swiss_Watch/models/Timeless.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Clock",
+            "rarity_permille": 20,
+            "document_id": 5201731640618935921,
+            "image": "catalog_export/Swiss_Watch/models/Copper_Clock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Galactic Year",
+            "rarity_permille": 20,
+            "document_id": 5202180911377965860,
+            "image": "catalog_export/Swiss_Watch/models/Galactic_Year.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rockefeller",
+            "rarity_permille": 20,
+            "document_id": 5201807090309424256,
+            "image": "catalog_export/Swiss_Watch/models/Rockefeller.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Infinite Loop",
+            "rarity_permille": 20,
+            "document_id": 5201706180052808172,
+            "image": "catalog_export/Swiss_Watch/models/Infinite_Loop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Platinum",
+            "rarity_permille": 20,
+            "document_id": 5201861438825587401,
+            "image": "catalog_export/Swiss_Watch/models/Platinum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Age",
+            "rarity_permille": 25,
+            "document_id": 5197604937256690646,
+            "image": "catalog_export/Swiss_Watch/models/Bronze_Age.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond Ring",
+            "rarity_permille": 25,
+            "document_id": 5197355850628358781,
+            "image": "catalog_export/Swiss_Watch/models/Diamond_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gameboy",
+            "rarity_permille": 25,
+            "document_id": 5235895897845425593,
+            "image": "catalog_export/Swiss_Watch/models/Gameboy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pip-Boy",
+            "rarity_permille": 25,
+            "document_id": 5238145344017031412,
+            "image": "catalog_export/Swiss_Watch/models/Pip-Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Day-Date",
+            "rarity_permille": 25,
+            "document_id": 5197489273787410935,
+            "image": "catalog_export/Swiss_Watch/models/Day-Date.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patrician",
+            "rarity_permille": 25,
+            "document_id": 5197402116016072864,
+            "image": "catalog_export/Swiss_Watch/models/Patrician.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zenith",
+            "rarity_permille": 25,
+            "document_id": 5199698295726828658,
+            "image": "catalog_export/Swiss_Watch/models/Zenith.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Daytona",
+            "rarity_permille": 25,
+            "document_id": 5197524775987078855,
+            "image": "catalog_export/Swiss_Watch/models/Blue_Daytona.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Full Tint",
+            "rarity_permille": 25,
+            "document_id": 5197320279709214654,
+            "image": "catalog_export/Swiss_Watch/models/Full_Tint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amazon",
+            "rarity_permille": 25,
+            "document_id": 5197232297304157073,
+            "image": "catalog_export/Swiss_Watch/models/Amazon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tachymeter",
+            "rarity_permille": 25,
+            "document_id": 5197239152071960003,
+            "image": "catalog_export/Swiss_Watch/models/Tachymeter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Bezel",
+            "rarity_permille": 30,
+            "document_id": 5197493517215098908,
+            "image": "catalog_export/Swiss_Watch/models/Blue_Bezel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Purple",
+            "rarity_permille": 30,
+            "document_id": 5197360712531341409,
+            "image": "catalog_export/Swiss_Watch/models/Royal_Purple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Band",
+            "rarity_permille": 30,
+            "document_id": 5197261911103662531,
+            "image": "catalog_export/Swiss_Watch/models/Gold_Band.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Original",
+            "rarity_permille": 30,
+            "document_id": 5197202357087136304,
+            "image": "catalog_export/Swiss_Watch/models/The_Original.tgs",
+            "downloaded": true
+        }
+    ]
+}

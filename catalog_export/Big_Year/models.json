@@ -1,0 +1,392 @@
+{
+    "collection": "Big Year",
+    "gift_id": 6028283532500009446,
+    "models_count": 55,
+    "models": [
+        {
+            "name": "Creator",
+            "rarity_permille": 5,
+            "document_id": 5269214935572832527,
+            "image": "catalog_export/Big_Year/models/Creator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Game Boy",
+            "rarity_permille": 5,
+            "document_id": 5269765966992010354,
+            "image": "catalog_export/Big_Year/models/Game_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jelly Year",
+            "rarity_permille": 5,
+            "document_id": 5242301854452309662,
+            "image": "catalog_export/Big_Year/models/Jelly_Year.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Nether",
+            "rarity_permille": 5,
+            "document_id": 5278571453107692238,
+            "image": "catalog_export/Big_Year/models/The_Nether.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Mine",
+            "rarity_permille": 5,
+            "document_id": 5424892317343440628,
+            "image": "catalog_export/Big_Year/models/Gold_Mine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King of Pop",
+            "rarity_permille": 6,
+            "document_id": 5409363695581032614,
+            "image": "catalog_export/Big_Year/models/King_of_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sir Chaplin",
+            "rarity_permille": 6,
+            "document_id": 5413802492741840337,
+            "image": "catalog_export/Big_Year/models/Sir_Chaplin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Balloons",
+            "rarity_permille": 6,
+            "document_id": 5422399144662692061,
+            "image": "catalog_export/Big_Year/models/Balloons.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Hobbit",
+            "rarity_permille": 6,
+            "document_id": 5242259360045890062,
+            "image": "catalog_export/Big_Year/models/The_Hobbit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheshire Cat",
+            "rarity_permille": 6,
+            "document_id": 5240005971094302764,
+            "image": "catalog_export/Big_Year/models/Cheshire_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sherlock",
+            "rarity_permille": 12,
+            "document_id": 5384362411778140991,
+            "image": "catalog_export/Big_Year/models/Sherlock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toon Family",
+            "rarity_permille": 12,
+            "document_id": 5352878544856837559,
+            "image": "catalog_export/Big_Year/models/Toon_Family.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Original Cola",
+            "rarity_permille": 12,
+            "document_id": 5242708759653942483,
+            "image": "catalog_export/Big_Year/models/Original_Cola.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frida Kahlo",
+            "rarity_permille": 12,
+            "document_id": 5242289201478658590,
+            "image": "catalog_export/Big_Year/models/Frida_Kahlo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sputnik-1",
+            "rarity_permille": 12,
+            "document_id": 5395354749212059463,
+            "image": "catalog_export/Big_Year/models/Sputnik-1.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 12,
+            "document_id": 5240235013110262802,
+            "image": "catalog_export/Big_Year/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zombie Film",
+            "rarity_permille": 12,
+            "document_id": 5424928197500232907,
+            "image": "catalog_export/Big_Year/models/Zombie_Film.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Da Vinci",
+            "rarity_permille": 18,
+            "document_id": 5393297150639631921,
+            "image": "catalog_export/Big_Year/models/Da_Vinci.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Big Brother",
+            "rarity_permille": 18,
+            "document_id": 5323781520110939107,
+            "image": "catalog_export/Big_Year/models/Big_Brother.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "A New Hope",
+            "rarity_permille": 18,
+            "document_id": 5393549381184025994,
+            "image": "catalog_export/Big_Year/models/A_New_Hope.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "AC/DC",
+            "rarity_permille": 18,
+            "document_id": 5402177721373586332,
+            "image": "catalog_export/Big_Year/models/AC_DC.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Website",
+            "rarity_permille": 18,
+            "document_id": 5384521643395670364,
+            "image": "catalog_export/Big_Year/models/First_Website.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Salvador Dali",
+            "rarity_permille": 18,
+            "document_id": 5404453942371316707,
+            "image": "catalog_export/Big_Year/models/Salvador_Dali.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "War and Peace",
+            "rarity_permille": 18,
+            "document_id": 5370691225932293240,
+            "image": "catalog_export/Big_Year/models/War_and_Peace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Van Gogh",
+            "rarity_permille": 18,
+            "document_id": 5242681396417295897,
+            "image": "catalog_export/Big_Year/models/Van_Gogh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mauveine",
+            "rarity_permille": 18,
+            "document_id": 5422482887935028809,
+            "image": "catalog_export/Big_Year/models/Mauveine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Flight",
+            "rarity_permille": 18,
+            "document_id": 5424616378579591628,
+            "image": "catalog_export/Big_Year/models/First_Flight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Einstein",
+            "rarity_permille": 18,
+            "document_id": 5375065774677322123,
+            "image": "catalog_export/Big_Year/models/Einstein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Qing Dynasty",
+            "rarity_permille": 18,
+            "document_id": 5242650403933286673,
+            "image": "catalog_export/Big_Year/models/Qing_Dynasty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Covid-19",
+            "rarity_permille": 18,
+            "document_id": 5404445107623590641,
+            "image": "catalog_export/Big_Year/models/Covid-19.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "YouTubes",
+            "rarity_permille": 21,
+            "document_id": 5413468550444643228,
+            "image": "catalog_export/Big_Year/models/YouTubes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wizard Boy",
+            "rarity_permille": 23,
+            "document_id": 5370554916555219702,
+            "image": "catalog_export/Big_Year/models/Wizard_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nostradamus",
+            "rarity_permille": 23,
+            "document_id": 5417911440709285239,
+            "image": "catalog_export/Big_Year/models/Nostradamus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fallout",
+            "rarity_permille": 23,
+            "document_id": 5242373185269168609,
+            "image": "catalog_export/Big_Year/models/Fallout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bikini Bottom",
+            "rarity_permille": 23,
+            "document_id": 5341410565564690025,
+            "image": "catalog_export/Big_Year/models/Bikini_Bottom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spider Sense",
+            "rarity_permille": 23,
+            "document_id": 5399879488668462676,
+            "image": "catalog_export/Big_Year/models/Spider_Sense.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Periodic Table",
+            "rarity_permille": 23,
+            "document_id": 5411298432318994826,
+            "image": "catalog_export/Big_Year/models/Periodic_Table.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nuclein",
+            "rarity_permille": 23,
+            "document_id": 5242335015894804953,
+            "image": "catalog_export/Big_Year/models/Nuclein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Christmas Carol",
+            "rarity_permille": 23,
+            "document_id": 5424754844030236267,
+            "image": "catalog_export/Big_Year/models/Christmas_Carol.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frankenstein",
+            "rarity_permille": 23,
+            "document_id": 5359357176605341749,
+            "image": "catalog_export/Big_Year/models/Frankenstein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Columbus",
+            "rarity_permille": 23,
+            "document_id": 5242561785873067831,
+            "image": "catalog_export/Big_Year/models/Columbus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Industrial",
+            "rarity_permille": 23,
+            "document_id": 5359415622520304430,
+            "image": "catalog_export/Big_Year/models/Industrial.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Picasso",
+            "rarity_permille": 23,
+            "document_id": 5242310577530894343,
+            "image": "catalog_export/Big_Year/models/Picasso.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Bat",
+            "rarity_permille": 23,
+            "document_id": 5413496910113700978,
+            "image": "catalog_export/Big_Year/models/Night_Bat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pavel Durov",
+            "rarity_permille": 23,
+            "document_id": 5416082957167262772,
+            "image": "catalog_export/Big_Year/models/Pavel_Durov.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steve Jobs",
+            "rarity_permille": 23,
+            "document_id": 5375573903668176692,
+            "image": "catalog_export/Big_Year/models/Steve_Jobs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matrix",
+            "rarity_permille": 29,
+            "document_id": 5408986507258128677,
+            "image": "catalog_export/Big_Year/models/Matrix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pokeball",
+            "rarity_permille": 29,
+            "document_id": 5240390971962717341,
+            "image": "catalog_export/Big_Year/models/Pokeball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Freddy",
+            "rarity_permille": 29,
+            "document_id": 5413581426480150245,
+            "image": "catalog_export/Big_Year/models/Freddy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Retrowave",
+            "rarity_permille": 29,
+            "document_id": 5418110121601431788,
+            "image": "catalog_export/Big_Year/models/Retrowave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Walking Dead",
+            "rarity_permille": 29,
+            "document_id": 5413835503860479146,
+            "image": "catalog_export/Big_Year/models/Walking_Dead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "2048",
+            "rarity_permille": 29,
+            "document_id": 5425135313708150003,
+            "image": "catalog_export/Big_Year/models/2048.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyberpunk",
+            "rarity_permille": 29,
+            "document_id": 5242639271378054041,
+            "image": "catalog_export/Big_Year/models/Cyberpunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bitcoin",
+            "rarity_permille": 29,
+            "document_id": 5242586065323193199,
+            "image": "catalog_export/Big_Year/models/Bitcoin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emo Music",
+            "rarity_permille": 29,
+            "document_id": 5242674863772037368,
+            "image": "catalog_export/Big_Year/models/Emo_Music.tgs",
+            "downloaded": true
+        }
+    ]
+}

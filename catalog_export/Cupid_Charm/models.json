@@ -1,0 +1,357 @@
+{
+    "collection": "Cupid Charm",
+    "gift_id": 5868561433997870501,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Ice Glass",
+            "rarity_permille": 5,
+            "document_id": 5345964094186878280,
+            "image": "catalog_export/Cupid_Charm/models/Ice_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Prism",
+            "rarity_permille": 5,
+            "document_id": 5429391342830645304,
+            "image": "catalog_export/Cupid_Charm/models/Moon_Prism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dryad Heart",
+            "rarity_permille": 5,
+            "document_id": 5344049659759325753,
+            "image": "catalog_export/Cupid_Charm/models/Dryad_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cogwheel",
+            "rarity_permille": 5,
+            "document_id": 5427112948579459120,
+            "image": "catalog_export/Cupid_Charm/models/Cogwheel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Antique",
+            "rarity_permille": 5,
+            "document_id": 5350569553258640171,
+            "image": "catalog_export/Cupid_Charm/models/Antique.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sorceress",
+            "rarity_permille": 10,
+            "document_id": 5352652719771382311,
+            "image": "catalog_export/Cupid_Charm/models/Sorceress.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gothic Core",
+            "rarity_permille": 10,
+            "document_id": 5346151178667323877,
+            "image": "catalog_export/Cupid_Charm/models/Gothic_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Lace",
+            "rarity_permille": 10,
+            "document_id": 5344062428697096635,
+            "image": "catalog_export/Cupid_Charm/models/Golden_Lace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Love",
+            "rarity_permille": 10,
+            "document_id": 5346334771339358996,
+            "image": "catalog_export/Cupid_Charm/models/Pepe_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Faerie",
+            "rarity_permille": 10,
+            "document_id": 5346179168969189268,
+            "image": "catalog_export/Cupid_Charm/models/Faerie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jewels",
+            "rarity_permille": 15,
+            "document_id": 5420245557866163740,
+            "image": "catalog_export/Cupid_Charm/models/Jewels.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blossom",
+            "rarity_permille": 15,
+            "document_id": 5422347948652523397,
+            "image": null,
+            "downloaded": false
+        },
+        {
+            "name": "Cursed Room",
+            "rarity_permille": 15,
+            "document_id": 5345844058440887649,
+            "image": "catalog_export/Cupid_Charm/models/Cursed_Room.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Titanic",
+            "rarity_permille": 15,
+            "document_id": 5346197182062031289,
+            "image": "catalog_export/Cupid_Charm/models/Titanic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Puzzle",
+            "rarity_permille": 15,
+            "document_id": 5427110122490981673,
+            "image": "catalog_export/Cupid_Charm/models/Puzzle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lockpicking",
+            "rarity_permille": 15,
+            "document_id": 5345890671720952940,
+            "image": "catalog_export/Cupid_Charm/models/Lockpicking.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mistress",
+            "rarity_permille": 15,
+            "document_id": 5348586004217364789,
+            "image": "catalog_export/Cupid_Charm/models/Mistress.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Web Locket",
+            "rarity_permille": 20,
+            "document_id": 5418313973634197401,
+            "image": "catalog_export/Cupid_Charm/models/Web_Locket.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ribbons",
+            "rarity_permille": 20,
+            "document_id": 5422853380403914480,
+            "image": "catalog_export/Cupid_Charm/models/Ribbons.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid Pay",
+            "rarity_permille": 20,
+            "document_id": 5424669533094833569,
+            "image": "catalog_export/Cupid_Charm/models/Cupid_Pay.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Filigree",
+            "rarity_permille": 20,
+            "document_id": 5413694852271469863,
+            "image": "catalog_export/Cupid_Charm/models/Filigree.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Surgery",
+            "rarity_permille": 20,
+            "document_id": 5424965280247866208,
+            "image": "catalog_export/Cupid_Charm/models/Surgery.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comics",
+            "rarity_permille": 20,
+            "document_id": 5422406819769247702,
+            "image": "catalog_export/Cupid_Charm/models/Comics.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moulin Rouge",
+            "rarity_permille": 20,
+            "document_id": 5404402024806641977,
+            "image": "catalog_export/Cupid_Charm/models/Moulin_Rouge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vault",
+            "rarity_permille": 20,
+            "document_id": 5345813886295635226,
+            "image": "catalog_export/Cupid_Charm/models/Vault.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burning Love",
+            "rarity_permille": 20,
+            "document_id": 5357468103959669856,
+            "image": "catalog_export/Cupid_Charm/models/Burning_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Glow",
+            "rarity_permille": 20,
+            "document_id": 5343892756014068192,
+            "image": "catalog_export/Cupid_Charm/models/Purple_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Broken Heart",
+            "rarity_permille": 20,
+            "document_id": 5278309679145969175,
+            "image": "catalog_export/Cupid_Charm/models/Broken_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Clear",
+            "rarity_permille": 25,
+            "document_id": 5364263313452591056,
+            "image": "catalog_export/Cupid_Charm/models/Crystal_Clear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlight",
+            "rarity_permille": 25,
+            "document_id": 5364231788392641533,
+            "image": "catalog_export/Cupid_Charm/models/Starlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lindon",
+            "rarity_permille": 25,
+            "document_id": 5343697906232747600,
+            "image": "catalog_export/Cupid_Charm/models/Lindon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lorien",
+            "rarity_permille": 25,
+            "document_id": 5314340602173744144,
+            "image": "catalog_export/Cupid_Charm/models/Lorien.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Whisper",
+            "rarity_permille": 25,
+            "document_id": 5316769758366951079,
+            "image": "catalog_export/Cupid_Charm/models/Ruby_Whisper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Red",
+            "rarity_permille": 25,
+            "document_id": 5345778654678906543,
+            "image": "catalog_export/Cupid_Charm/models/Ruby_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gift Wrap",
+            "rarity_permille": 25,
+            "document_id": 5346238125985264049,
+            "image": "catalog_export/Cupid_Charm/models/Gift_Wrap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snow Queen",
+            "rarity_permille": 25,
+            "document_id": 5344041336112705410,
+            "image": "catalog_export/Cupid_Charm/models/Snow_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheetah",
+            "rarity_permille": 25,
+            "document_id": 5411513395432157508,
+            "image": "catalog_export/Cupid_Charm/models/Cheetah.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 25,
+            "document_id": 5345834759836692213,
+            "image": "catalog_export/Cupid_Charm/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Padlock",
+            "rarity_permille": 25,
+            "document_id": 5348261871625467094,
+            "image": "catalog_export/Cupid_Charm/models/Padlock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Gem",
+            "rarity_permille": 25,
+            "document_id": 5345962801401724852,
+            "image": "catalog_export/Cupid_Charm/models/Azure_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Claws",
+            "rarity_permille": 30,
+            "document_id": 5363892782328997199,
+            "image": "catalog_export/Cupid_Charm/models/White_Claws.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Grasp",
+            "rarity_permille": 30,
+            "document_id": 5341320517280364702,
+            "image": "catalog_export/Cupid_Charm/models/Golden_Grasp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gemstones",
+            "rarity_permille": 30,
+            "document_id": 5299038819109068909,
+            "image": "catalog_export/Cupid_Charm/models/Gemstones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Glass",
+            "rarity_permille": 30,
+            "document_id": 5343852915897429540,
+            "image": "catalog_export/Cupid_Charm/models/Pink_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Gem",
+            "rarity_permille": 30,
+            "document_id": 5343959654424673392,
+            "image": "catalog_export/Cupid_Charm/models/Blood_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Zebra",
+            "rarity_permille": 30,
+            "document_id": 5343701660034167520,
+            "image": "catalog_export/Cupid_Charm/models/Pink_Zebra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 30,
+            "document_id": 5429385248272053065,
+            "image": "catalog_export/Cupid_Charm/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubbles",
+            "rarity_permille": 30,
+            "document_id": 5359684654976757645,
+            "image": "catalog_export/Cupid_Charm/models/Bubbles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glamour",
+            "rarity_permille": 30,
+            "document_id": 5363944416425832306,
+            "image": "catalog_export/Cupid_Charm/models/Glamour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Touch",
+            "rarity_permille": 30,
+            "document_id": 5366260224137129473,
+            "image": "catalog_export/Cupid_Charm/models/Soft_Touch.tgs",
+            "downloaded": true
+        }
+    ]
+}

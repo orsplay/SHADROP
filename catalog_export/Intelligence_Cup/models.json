@@ -1,0 +1,28 @@
+{
+    "collection": "Intelligence Cup",
+    "gift_id": 6046499901846586791,
+    "models_count": 3,
+    "models": [
+        {
+            "name": "Gold",
+            "rarity_permille": 167,
+            "document_id": 5449505439182007199,
+            "image": "catalog_export/Intelligence_Cup/models/Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 333,
+            "document_id": 5454082031778572181,
+            "image": "catalog_export/Intelligence_Cup/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 500,
+            "document_id": 5456486294341328415,
+            "image": "catalog_export/Intelligence_Cup/models/Bronze.tgs",
+            "downloaded": true
+        }
+    ]
+}

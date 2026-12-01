@@ -1,0 +1,707 @@
+{
+    "collection": "Witch Hat",
+    "gift_id": 5821384757304362229,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Arctic",
+            "rarity_permille": 5,
+            "document_id": 5240096277076662697,
+            "image": "catalog_export/Witch_Hat/models/Arctic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daphnaie",
+            "rarity_permille": 5,
+            "document_id": 5237989887675752984,
+            "image": "catalog_export/Witch_Hat/models/Daphnaie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultraviolet",
+            "rarity_permille": 5,
+            "document_id": 5240144110127442193,
+            "image": "catalog_export/Witch_Hat/models/Ultraviolet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alchemy",
+            "rarity_permille": 5,
+            "document_id": 5238175683666012392,
+            "image": "catalog_export/Witch_Hat/models/Alchemy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Merlin",
+            "rarity_permille": 5,
+            "document_id": 5237759080428234293,
+            "image": "catalog_export/Witch_Hat/models/Merlin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom",
+            "rarity_permille": 5,
+            "document_id": 5238015713314103930,
+            "image": "catalog_export/Witch_Hat/models/Phantom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Side",
+            "rarity_permille": 5,
+            "document_id": 5237875323718101234,
+            "image": "catalog_export/Witch_Hat/models/Dark_Side.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banished",
+            "rarity_permille": 5,
+            "document_id": 5237759398255813712,
+            "image": "catalog_export/Witch_Hat/models/Banished.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sorting Cat",
+            "rarity_permille": 5,
+            "document_id": 5238113032978065893,
+            "image": "catalog_export/Witch_Hat/models/Sorting_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patchwork",
+            "rarity_permille": 5,
+            "document_id": 5237784248936589887,
+            "image": "catalog_export/Witch_Hat/models/Patchwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Magic",
+            "rarity_permille": 5,
+            "document_id": 5237687238510274429,
+            "image": "catalog_export/Witch_Hat/models/Black_Magic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sylvester",
+            "rarity_permille": 5,
+            "document_id": 5240453343477786440,
+            "image": "catalog_export/Witch_Hat/models/Sylvester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bouquet",
+            "rarity_permille": 5,
+            "document_id": 5238099353507227370,
+            "image": "catalog_export/Witch_Hat/models/Bouquet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Halftone",
+            "rarity_permille": 5,
+            "document_id": 5240437503638397967,
+            "image": "catalog_export/Witch_Hat/models/Halftone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Observer",
+            "rarity_permille": 5,
+            "document_id": 5240230924301396508,
+            "image": "catalog_export/Witch_Hat/models/Observer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sorcière",
+            "rarity_permille": 5,
+            "document_id": 5238186386724513389,
+            "image": "catalog_export/Witch_Hat/models/Sorcière.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cthulhu",
+            "rarity_permille": 5,
+            "document_id": 5238124118288656488,
+            "image": "catalog_export/Witch_Hat/models/Cthulhu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mordor",
+            "rarity_permille": 5,
+            "document_id": 5237713764228294598,
+            "image": "catalog_export/Witch_Hat/models/Mordor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Confetti",
+            "rarity_permille": 5,
+            "document_id": 5240156058726457495,
+            "image": "catalog_export/Witch_Hat/models/Confetti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Dot",
+            "rarity_permille": 5,
+            "document_id": 5237877007345280122,
+            "image": "catalog_export/Witch_Hat/models/Polka_Dot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Flag",
+            "rarity_permille": 5,
+            "document_id": 5237827898689217109,
+            "image": "catalog_export/Witch_Hat/models/Green_Flag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fae Touched",
+            "rarity_permille": 5,
+            "document_id": 5237812973677865656,
+            "image": "catalog_export/Witch_Hat/models/Fae_Touched.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 5,
+            "document_id": 5237694402515723239,
+            "image": "catalog_export/Witch_Hat/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radagast",
+            "rarity_permille": 5,
+            "document_id": 5238011199303479097,
+            "image": "catalog_export/Witch_Hat/models/Radagast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "DJ Witch",
+            "rarity_permille": 5,
+            "document_id": 5238203373320168769,
+            "image": "catalog_export/Witch_Hat/models/DJ_Witch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spyglass",
+            "rarity_permille": 5,
+            "document_id": 5237924788856448379,
+            "image": "catalog_export/Witch_Hat/models/Spyglass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jumpscare",
+            "rarity_permille": 5,
+            "document_id": 5237868670813760736,
+            "image": "catalog_export/Witch_Hat/models/Jumpscare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hatroulette",
+            "rarity_permille": 5,
+            "document_id": 5240197071369168000,
+            "image": "catalog_export/Witch_Hat/models/Hatroulette.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candelabra",
+            "rarity_permille": 5,
+            "document_id": 5237781392783338535,
+            "image": "catalog_export/Witch_Hat/models/Candelabra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Illusion",
+            "rarity_permille": 5,
+            "document_id": 5237763972395983389,
+            "image": "catalog_export/Witch_Hat/models/Illusion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holiday",
+            "rarity_permille": 5,
+            "document_id": 5237907617577200615,
+            "image": "catalog_export/Witch_Hat/models/Holiday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mine Time",
+            "rarity_permille": 5,
+            "document_id": 5238109790277758554,
+            "image": "catalog_export/Witch_Hat/models/Mine_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bat Swarm",
+            "rarity_permille": 5,
+            "document_id": 5240397242614964095,
+            "image": "catalog_export/Witch_Hat/models/Bat_Swarm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Necromancy",
+            "rarity_permille": 5,
+            "document_id": 5238102703581719218,
+            "image": "catalog_export/Witch_Hat/models/Necromancy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherub",
+            "rarity_permille": 5,
+            "document_id": 5240442657599156581,
+            "image": "catalog_export/Witch_Hat/models/Cherub.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobweb",
+            "rarity_permille": 5,
+            "document_id": 5237997700221265825,
+            "image": "catalog_export/Witch_Hat/models/Cobweb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Familiar",
+            "rarity_permille": 5,
+            "document_id": 5238009717539759405,
+            "image": "catalog_export/Witch_Hat/models/Cat_Familiar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cone of Cold",
+            "rarity_permille": 5,
+            "document_id": 5237749476881360298,
+            "image": "catalog_export/Witch_Hat/models/Cone_of_Cold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Circus",
+            "rarity_permille": 5,
+            "document_id": 5240419451890853923,
+            "image": "catalog_export/Witch_Hat/models/Circus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obi-Wan",
+            "rarity_permille": 5,
+            "document_id": 5238199834267117999,
+            "image": "catalog_export/Witch_Hat/models/Obi-Wan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Flag",
+            "rarity_permille": 5,
+            "document_id": 5237835165773882325,
+            "image": "catalog_export/Witch_Hat/models/Red_Flag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arts Major",
+            "rarity_permille": 5,
+            "document_id": 5240144208911691872,
+            "image": "catalog_export/Witch_Hat/models/Arts_Major.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sneak Attack",
+            "rarity_permille": 5,
+            "document_id": 5238171358633944239,
+            "image": "catalog_export/Witch_Hat/models/Sneak_Attack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Freyja",
+            "rarity_permille": 5,
+            "document_id": 5238098683492327313,
+            "image": "catalog_export/Witch_Hat/models/Freyja.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hat Shot",
+            "rarity_permille": 5,
+            "document_id": 5237998915697009111,
+            "image": "catalog_export/Witch_Hat/models/Hat_Shot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Christmas",
+            "rarity_permille": 5,
+            "document_id": 5240410904905938059,
+            "image": "catalog_export/Witch_Hat/models/Christmas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hex Taxi",
+            "rarity_permille": 10,
+            "document_id": 5238245945036008697,
+            "image": "catalog_export/Witch_Hat/models/Hex_Taxi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nebula Mist",
+            "rarity_permille": 10,
+            "document_id": 5240248825725086090,
+            "image": "catalog_export/Witch_Hat/models/Nebula_Mist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Techno",
+            "rarity_permille": 10,
+            "document_id": 5238203240176183164,
+            "image": "catalog_export/Witch_Hat/models/Techno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypnosis",
+            "rarity_permille": 10,
+            "document_id": 5238191553570168442,
+            "image": "catalog_export/Witch_Hat/models/Hypnosis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Downtown",
+            "rarity_permille": 10,
+            "document_id": 5238158851689177535,
+            "image": "catalog_export/Witch_Hat/models/Downtown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Canvas",
+            "rarity_permille": 10,
+            "document_id": 5240424283729061388,
+            "image": "catalog_export/Witch_Hat/models/Canvas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinstripe",
+            "rarity_permille": 10,
+            "document_id": 5238114317173285869,
+            "image": "catalog_export/Witch_Hat/models/Pinstripe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Striped",
+            "rarity_permille": 10,
+            "document_id": 5240182489955199915,
+            "image": "catalog_export/Witch_Hat/models/Striped.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spellcaster",
+            "rarity_permille": 15,
+            "document_id": 5240489318123857883,
+            "image": "catalog_export/Witch_Hat/models/Spellcaster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aeromancy",
+            "rarity_permille": 15,
+            "document_id": 5237969920372795440,
+            "image": "catalog_export/Witch_Hat/models/Aeromancy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Folklore",
+            "rarity_permille": 15,
+            "document_id": 5238034078594262506,
+            "image": "catalog_export/Witch_Hat/models/Folklore.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beetroot",
+            "rarity_permille": 15,
+            "document_id": 5239962239737293090,
+            "image": "catalog_export/Witch_Hat/models/Beetroot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Wizard",
+            "rarity_permille": 15,
+            "document_id": 5238127927924646746,
+            "image": "catalog_export/Witch_Hat/models/Little_Wizard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seaside",
+            "rarity_permille": 15,
+            "document_id": 5240317643986067640,
+            "image": "catalog_export/Witch_Hat/models/Seaside.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witch Hazel",
+            "rarity_permille": 15,
+            "document_id": 5240161646478910571,
+            "image": "catalog_export/Witch_Hat/models/Witch_Hazel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harvest",
+            "rarity_permille": 15,
+            "document_id": 5240335253351981996,
+            "image": "catalog_export/Witch_Hat/models/Harvest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Junk Mage",
+            "rarity_permille": 15,
+            "document_id": 5237861141736088478,
+            "image": "catalog_export/Witch_Hat/models/Junk_Mage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ethereal",
+            "rarity_permille": 15,
+            "document_id": 5238194315234142984,
+            "image": "catalog_export/Witch_Hat/models/Ethereal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Ochre",
+            "rarity_permille": 15,
+            "document_id": 5237785206714294774,
+            "image": "catalog_export/Witch_Hat/models/Old_Ochre.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Wizard",
+            "rarity_permille": 15,
+            "document_id": 5237969409271685566,
+            "image": "catalog_export/Witch_Hat/models/Mad_Wizard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Morgana",
+            "rarity_permille": 15,
+            "document_id": 5240287540560289958,
+            "image": "catalog_export/Witch_Hat/models/Morgana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild Magic",
+            "rarity_permille": 15,
+            "document_id": 5238105443770854923,
+            "image": "catalog_export/Witch_Hat/models/Wild_Magic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Martian Night",
+            "rarity_permille": 15,
+            "document_id": 5240057819939496719,
+            "image": "catalog_export/Witch_Hat/models/Martian_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smoke Veil",
+            "rarity_permille": 15,
+            "document_id": 5240000477831128777,
+            "image": "catalog_export/Witch_Hat/models/Smoke_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Manacost",
+            "rarity_permille": 15,
+            "document_id": 5238171448828257519,
+            "image": "catalog_export/Witch_Hat/models/Manacost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Picasso",
+            "rarity_permille": 15,
+            "document_id": 5240362943006142019,
+            "image": "catalog_export/Witch_Hat/models/Picasso.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luminous",
+            "rarity_permille": 15,
+            "document_id": 5239992416177514016,
+            "image": "catalog_export/Witch_Hat/models/Luminous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Young Witch",
+            "rarity_permille": 15,
+            "document_id": 5238065973021405392,
+            "image": "catalog_export/Witch_Hat/models/Young_Witch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat’s Grasp",
+            "rarity_permille": 15,
+            "document_id": 5238082250947453017,
+            "image": "catalog_export/Witch_Hat/models/Cat’s_Grasp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ectoplasm",
+            "rarity_permille": 15,
+            "document_id": 5237746676562681871,
+            "image": "catalog_export/Witch_Hat/models/Ectoplasm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sand Cloak",
+            "rarity_permille": 15,
+            "document_id": 5237958714803118197,
+            "image": "catalog_export/Witch_Hat/models/Sand_Cloak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sanctuary",
+            "rarity_permille": 15,
+            "document_id": 5237889020368804767,
+            "image": "catalog_export/Witch_Hat/models/Sanctuary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Morrigan",
+            "rarity_permille": 15,
+            "document_id": 5237888200030053807,
+            "image": "catalog_export/Witch_Hat/models/Morrigan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Spray",
+            "rarity_permille": 15,
+            "document_id": 5237860016454656448,
+            "image": "catalog_export/Witch_Hat/models/Color_Spray.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Mage",
+            "rarity_permille": 15,
+            "document_id": 5240383923921380790,
+            "image": "catalog_export/Witch_Hat/models/Blood_Mage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ember Touch",
+            "rarity_permille": 15,
+            "document_id": 5237976457313018963,
+            "image": "catalog_export/Witch_Hat/models/Ember_Touch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragonfruit",
+            "rarity_permille": 15,
+            "document_id": 5238173445988050538,
+            "image": "catalog_export/Witch_Hat/models/Dragonfruit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Incense",
+            "rarity_permille": 15,
+            "document_id": 5238006638048208414,
+            "image": "catalog_export/Witch_Hat/models/Incense.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lorendale",
+            "rarity_permille": 15,
+            "document_id": 5240488076878307352,
+            "image": "catalog_export/Witch_Hat/models/Lorendale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hallowed",
+            "rarity_permille": 15,
+            "document_id": 5237845392091014064,
+            "image": "catalog_export/Witch_Hat/models/Hallowed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Guava",
+            "rarity_permille": 15,
+            "document_id": 5240044093224021936,
+            "image": "catalog_export/Witch_Hat/models/Guava.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Aid",
+            "rarity_permille": 15,
+            "document_id": 5238048818922021719,
+            "image": "catalog_export/Witch_Hat/models/Lemon_Aid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic",
+            "rarity_permille": 15,
+            "document_id": 5238221764370131936,
+            "image": "catalog_export/Witch_Hat/models/Classic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Narnia",
+            "rarity_permille": 15,
+            "document_id": 5237801222647341001,
+            "image": "catalog_export/Witch_Hat/models/Narnia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midnight",
+            "rarity_permille": 15,
+            "document_id": 5240493591616313308,
+            "image": "catalog_export/Witch_Hat/models/Midnight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hobbit",
+            "rarity_permille": 15,
+            "document_id": 5240447936113960034,
+            "image": "catalog_export/Witch_Hat/models/Hobbit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ube Tea",
+            "rarity_permille": 15,
+            "document_id": 5240007839405073719,
+            "image": "catalog_export/Witch_Hat/models/Ube_Tea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pyromancy",
+            "rarity_permille": 15,
+            "document_id": 5240077220306773349,
+            "image": "catalog_export/Witch_Hat/models/Pyromancy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baba Yaga",
+            "rarity_permille": 15,
+            "document_id": 5237939924321200916,
+            "image": "catalog_export/Witch_Hat/models/Baba_Yaga.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maleficar",
+            "rarity_permille": 15,
+            "document_id": 5237803292821581477,
+            "image": "catalog_export/Witch_Hat/models/Maleficar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Pixie",
+            "rarity_permille": 15,
+            "document_id": 5238028757129782670,
+            "image": "catalog_export/Witch_Hat/models/Pink_Pixie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vintage",
+            "rarity_permille": 15,
+            "document_id": 5240328557497966999,
+            "image": "catalog_export/Witch_Hat/models/Vintage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight",
+            "rarity_permille": 15,
+            "document_id": 5238026012645681974,
+            "image": "catalog_export/Witch_Hat/models/Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchard",
+            "rarity_permille": 15,
+            "document_id": 5238004481974626510,
+            "image": "catalog_export/Witch_Hat/models/Orchard.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,357 @@
+{
+    "collection": "Spring Basket",
+    "gift_id": 5773725897517433693,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Meme God",
+            "rarity_permille": 1,
+            "document_id": 5397988534827123177,
+            "image": "catalog_export/Spring_Basket/models/Meme_God.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bondage",
+            "rarity_permille": 2,
+            "document_id": 5393523495416138776,
+            "image": "catalog_export/Spring_Basket/models/Bondage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rabbit Habit",
+            "rarity_permille": 2,
+            "document_id": 5395861499518419014,
+            "image": "catalog_export/Spring_Basket/models/Rabbit_Habit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bastet",
+            "rarity_permille": 5,
+            "document_id": 5397597628378677105,
+            "image": "catalog_export/Spring_Basket/models/Bastet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Shark",
+            "rarity_permille": 5,
+            "document_id": 5359561496789551517,
+            "image": "catalog_export/Spring_Basket/models/Blue_Shark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ritual Goat",
+            "rarity_permille": 5,
+            "document_id": 5377323969697317057,
+            "image": "catalog_export/Spring_Basket/models/Ritual_Goat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Bat",
+            "rarity_permille": 10,
+            "document_id": 5368696643120036418,
+            "image": "catalog_export/Spring_Basket/models/Candy_Bat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Fox",
+            "rarity_permille": 10,
+            "document_id": 5397945593744098207,
+            "image": "catalog_export/Spring_Basket/models/Fire_Fox.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dom Pingouin",
+            "rarity_permille": 10,
+            "document_id": 5381982020643618937,
+            "image": "catalog_export/Spring_Basket/models/Dom_Pingouin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pudel Lux",
+            "rarity_permille": 10,
+            "document_id": 5373167798564452035,
+            "image": "catalog_export/Spring_Basket/models/Pudel_Lux.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wonderland",
+            "rarity_permille": 10,
+            "document_id": 5397569766925831446,
+            "image": "catalog_export/Spring_Basket/models/Wonderland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beer Festival",
+            "rarity_permille": 15,
+            "document_id": 5386424614555516507,
+            "image": "catalog_export/Spring_Basket/models/Beer_Festival.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midas Bunny",
+            "rarity_permille": 15,
+            "document_id": 5388888216386437345,
+            "image": "catalog_export/Spring_Basket/models/Midas_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheems",
+            "rarity_permille": 15,
+            "document_id": 5359573634367127784,
+            "image": "catalog_export/Spring_Basket/models/Cheems.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cash Bunny",
+            "rarity_permille": 15,
+            "document_id": 5373034182131872196,
+            "image": "catalog_export/Spring_Basket/models/Cash_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Litter Box",
+            "rarity_permille": 15,
+            "document_id": 5391160679287782419,
+            "image": "catalog_export/Spring_Basket/models/Litter_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strong Doge",
+            "rarity_permille": 15,
+            "document_id": 5398027318381806641,
+            "image": "catalog_export/Spring_Basket/models/Strong_Doge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Hoard",
+            "rarity_permille": 15,
+            "document_id": 5377372928029524251,
+            "image": "catalog_export/Spring_Basket/models/Dragon_Hoard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kinder Hippo",
+            "rarity_permille": 15,
+            "document_id": 5359335109063378262,
+            "image": "catalog_export/Spring_Basket/models/Kinder_Hippo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Claw Machine",
+            "rarity_permille": 15,
+            "document_id": 5382357134497318137,
+            "image": "catalog_export/Spring_Basket/models/Claw_Machine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magician",
+            "rarity_permille": 20,
+            "document_id": 5389082525001874826,
+            "image": "catalog_export/Spring_Basket/models/Magician.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hamster",
+            "rarity_permille": 20,
+            "document_id": 5390896719187706871,
+            "image": "catalog_export/Spring_Basket/models/Hamster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Dragon",
+            "rarity_permille": 20,
+            "document_id": 5393116933811895965,
+            "image": "catalog_export/Spring_Basket/models/Crystal_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Retriever",
+            "rarity_permille": 20,
+            "document_id": 5388750034403625075,
+            "image": "catalog_export/Spring_Basket/models/Gold_Retriever.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meme Snake",
+            "rarity_permille": 20,
+            "document_id": 5384342564734272657,
+            "image": "catalog_export/Spring_Basket/models/Meme_Snake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nocturne",
+            "rarity_permille": 25,
+            "document_id": 5395693944254269001,
+            "image": "catalog_export/Spring_Basket/models/Nocturne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bear Market",
+            "rarity_permille": 25,
+            "document_id": 5359672912536177173,
+            "image": "catalog_export/Spring_Basket/models/Bear_Market.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bull Market",
+            "rarity_permille": 25,
+            "document_id": 5352670372086968199,
+            "image": "catalog_export/Spring_Basket/models/Bull_Market.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Triceratops",
+            "rarity_permille": 25,
+            "document_id": 5391162440224372449,
+            "image": "catalog_export/Spring_Basket/models/Triceratops.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dalmatian Pup",
+            "rarity_permille": 25,
+            "document_id": 5391313232231173775,
+            "image": "catalog_export/Spring_Basket/models/Dalmatian_Pup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daisy Skunk",
+            "rarity_permille": 25,
+            "document_id": 5393248510135008902,
+            "image": "catalog_export/Spring_Basket/models/Daisy_Skunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trojan Horse",
+            "rarity_permille": 25,
+            "document_id": 5393568764371437133,
+            "image": "catalog_export/Spring_Basket/models/Trojan_Horse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marmot",
+            "rarity_permille": 25,
+            "document_id": 5386680839419493267,
+            "image": "catalog_export/Spring_Basket/models/Marmot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eggsclusive",
+            "rarity_permille": 25,
+            "document_id": 5398098112327745152,
+            "image": "catalog_export/Spring_Basket/models/Eggsclusive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monkey Boss",
+            "rarity_permille": 25,
+            "document_id": 5350571876835949657,
+            "image": "catalog_export/Spring_Basket/models/Monkey_Boss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sushi Neko",
+            "rarity_permille": 25,
+            "document_id": 5352989913358823083,
+            "image": "catalog_export/Spring_Basket/models/Sushi_Neko.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trash Pigeon",
+            "rarity_permille": 30,
+            "document_id": 5395331869921279168,
+            "image": "catalog_export/Spring_Basket/models/Trash_Pigeon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Balloon Dog",
+            "rarity_permille": 30,
+            "document_id": 5397846856740928345,
+            "image": "catalog_export/Spring_Basket/models/Balloon_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chihuahua",
+            "rarity_permille": 30,
+            "document_id": 5350755563997262428,
+            "image": "catalog_export/Spring_Basket/models/Chihuahua.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Penguin",
+            "rarity_permille": 30,
+            "document_id": 5397904619756092358,
+            "image": "catalog_export/Spring_Basket/models/Penguin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Capybara",
+            "rarity_permille": 30,
+            "document_id": 5397616676558635042,
+            "image": "catalog_export/Spring_Basket/models/Capybara.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Bunny",
+            "rarity_permille": 30,
+            "document_id": 5393363494999458796,
+            "image": "catalog_export/Spring_Basket/models/Choco_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Knitty Kitty",
+            "rarity_permille": 30,
+            "document_id": 5350574681449592029,
+            "image": "catalog_export/Spring_Basket/models/Knitty_Kitty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baby Dragon",
+            "rarity_permille": 30,
+            "document_id": 5395418727044908719,
+            "image": "catalog_export/Spring_Basket/models/Baby_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Frog",
+            "rarity_permille": 30,
+            "document_id": 5350474368193429006,
+            "image": "catalog_export/Spring_Basket/models/Moon_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Usagi-Chan",
+            "rarity_permille": 30,
+            "document_id": 5386704573408773039,
+            "image": "catalog_export/Spring_Basket/models/Usagi-Chan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trash Bandit",
+            "rarity_permille": 30,
+            "document_id": 5382061322919770761,
+            "image": "catalog_export/Spring_Basket/models/Trash_Bandit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Panda",
+            "rarity_permille": 30,
+            "document_id": 5398074086280690944,
+            "image": "catalog_export/Spring_Basket/models/Red_Panda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cute Unicorn",
+            "rarity_permille": 30,
+            "document_id": 5350603260161982227,
+            "image": "catalog_export/Spring_Basket/models/Cute_Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovely Lamb",
+            "rarity_permille": 30,
+            "document_id": 5350799248109633181,
+            "image": "catalog_export/Spring_Basket/models/Lovely_Lamb.tgs",
+            "downloaded": true
+        }
+    ]
+}

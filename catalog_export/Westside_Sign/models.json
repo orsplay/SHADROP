@@ -1,0 +1,357 @@
+{
+    "collection": "Westside Sign",
+    "gift_id": 6014697240977737490,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Champion",
+            "rarity_permille": 5,
+            "document_id": 5433821434092750176,
+            "image": "catalog_export/Westside_Sign/models/Champion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gospel Vibe",
+            "rarity_permille": 5,
+            "document_id": 5436070682695859299,
+            "image": "catalog_export/Westside_Sign/models/Gospel_Vibe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snoopy",
+            "rarity_permille": 5,
+            "document_id": 5433670629201049689,
+            "image": "catalog_export/Westside_Sign/models/Snoopy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire",
+            "rarity_permille": 5,
+            "document_id": 5433918594842918188,
+            "image": "catalog_export/Westside_Sign/models/Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal",
+            "rarity_permille": 10,
+            "document_id": 5433626580016467284,
+            "image": "catalog_export/Westside_Sign/models/Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fresh Smoke",
+            "rarity_permille": 10,
+            "document_id": 5384591376484693202,
+            "image": "catalog_export/Westside_Sign/models/Fresh_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheeky Puppy",
+            "rarity_permille": 10,
+            "document_id": 5409171744902639680,
+            "image": "catalog_export/Westside_Sign/models/Cheeky_Puppy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gin and Juice",
+            "rarity_permille": 10,
+            "document_id": 5373141354450811088,
+            "image": "catalog_export/Westside_Sign/models/Gin_and_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 10,
+            "document_id": 5436293097577283896,
+            "image": "catalog_export/Westside_Sign/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Bone",
+            "rarity_permille": 10,
+            "document_id": 5413404984928664668,
+            "image": "catalog_export/Westside_Sign/models/Sugar_Bone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bible Of Love",
+            "rarity_permille": 15,
+            "document_id": 5413776568319244691,
+            "image": "catalog_export/Westside_Sign/models/Bible_Of_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Real Dog",
+            "rarity_permille": 15,
+            "document_id": 5386433689821413338,
+            "image": "catalog_export/Westside_Sign/models/Real_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doggfather",
+            "rarity_permille": 15,
+            "document_id": 5433924715171315795,
+            "image": "catalog_export/Westside_Sign/models/Doggfather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "DeVille",
+            "rarity_permille": 15,
+            "document_id": 5433872716002261957,
+            "image": "catalog_export/Westside_Sign/models/DeVille.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Most Wanted",
+            "rarity_permille": 15,
+            "document_id": 5380010188273119773,
+            "image": "catalog_export/Westside_Sign/models/Most_Wanted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Four-Twenty",
+            "rarity_permille": 15,
+            "document_id": 5413825045615114514,
+            "image": "catalog_export/Westside_Sign/models/Four-Twenty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yippie Yo",
+            "rarity_permille": 20,
+            "document_id": 5408831566312931780,
+            "image": "catalog_export/Westside_Sign/models/Yippie_Yo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Organic Height",
+            "rarity_permille": 20,
+            "document_id": 5372955008704738627,
+            "image": "catalog_export/Westside_Sign/models/Organic_Height.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shadow Flex",
+            "rarity_permille": 20,
+            "document_id": 5435929124868750193,
+            "image": "catalog_export/Westside_Sign/models/Shadow_Flex.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "All In",
+            "rarity_permille": 20,
+            "document_id": 5409031832048006943,
+            "image": "catalog_export/Westside_Sign/models/All_In.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Drop It",
+            "rarity_permille": 20,
+            "document_id": 5373219372531740922,
+            "image": "catalog_export/Westside_Sign/models/Drop_It.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Double Cup",
+            "rarity_permille": 20,
+            "document_id": 5375557269259841935,
+            "image": "catalog_export/Westside_Sign/models/Double_Cup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Legal Crime",
+            "rarity_permille": 20,
+            "document_id": 5433906444380437652,
+            "image": "catalog_export/Westside_Sign/models/Legal_Crime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dogg",
+            "rarity_permille": 20,
+            "document_id": 5433682882742747487,
+            "image": "catalog_export/Westside_Sign/models/Dogg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Big Fan",
+            "rarity_permille": 20,
+            "document_id": 5435874973921082448,
+            "image": "catalog_export/Westside_Sign/models/Big_Fan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Still D.R.E.",
+            "rarity_permille": 20,
+            "document_id": 5433681761756281616,
+            "image": "catalog_export/Westside_Sign/models/Still_D.R.E.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby",
+            "rarity_permille": 20,
+            "document_id": 5433642883712321243,
+            "image": "catalog_export/Westside_Sign/models/Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild Power",
+            "rarity_permille": 25,
+            "document_id": 5413494118384958377,
+            "image": "catalog_export/Westside_Sign/models/Wild_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chill Out",
+            "rarity_permille": 25,
+            "document_id": 5413482268570188417,
+            "image": "catalog_export/Westside_Sign/models/Chill_Out.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Daddy",
+            "rarity_permille": 25,
+            "document_id": 5413350760966554214,
+            "image": "catalog_export/Westside_Sign/models/Sugar_Daddy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Legacy",
+            "rarity_permille": 25,
+            "document_id": 5413451125762323709,
+            "image": "catalog_export/Westside_Sign/models/Legacy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Woofee",
+            "rarity_permille": 25,
+            "document_id": 5413853190535802886,
+            "image": "catalog_export/Westside_Sign/models/Woofee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Signature",
+            "rarity_permille": 25,
+            "document_id": 5413462103698731716,
+            "image": "catalog_export/Westside_Sign/models/Signature.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Hard Way",
+            "rarity_permille": 25,
+            "document_id": 5436268195356900894,
+            "image": "catalog_export/Westside_Sign/models/The_Hard_Way.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doggystyle",
+            "rarity_permille": 25,
+            "document_id": 5375277963241617168,
+            "image": "catalog_export/Westside_Sign/models/Doggystyle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tru Tank Doggs",
+            "rarity_permille": 25,
+            "document_id": 5433986077369074055,
+            "image": "catalog_export/Westside_Sign/models/Tru_Tank_Doggs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "God Bless",
+            "rarity_permille": 25,
+            "document_id": 5435911695891461269,
+            "image": "catalog_export/Westside_Sign/models/God_Bless.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Groupie Luv",
+            "rarity_permille": 25,
+            "document_id": 5433929817592463735,
+            "image": "catalog_export/Westside_Sign/models/Groupie_Luv.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chow Wow",
+            "rarity_permille": 25,
+            "document_id": 5411595712775354653,
+            "image": "catalog_export/Westside_Sign/models/Chow_Wow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yap Yap",
+            "rarity_permille": 25,
+            "document_id": 5411568611531716075,
+            "image": "catalog_export/Westside_Sign/models/Yap_Yap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bow Wizzle",
+            "rarity_permille": 25,
+            "document_id": 5413861758995561034,
+            "image": "catalog_export/Westside_Sign/models/Bow_Wizzle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barcs A Locks",
+            "rarity_permille": 25,
+            "document_id": 5411542446590951258,
+            "image": "catalog_export/Westside_Sign/models/Barcs_A_Locks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Masterpiece",
+            "rarity_permille": 25,
+            "document_id": 5433771084191137478,
+            "image": "catalog_export/Westside_Sign/models/Masterpiece.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Ruby",
+            "rarity_permille": 30,
+            "document_id": 5433972595466731352,
+            "image": "catalog_export/Westside_Sign/models/Gold_Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Swag Droid",
+            "rarity_permille": 30,
+            "document_id": 5415746648343085575,
+            "image": "catalog_export/Westside_Sign/models/Swag_Droid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Undead",
+            "rarity_permille": 30,
+            "document_id": 5434057567099714376,
+            "image": "catalog_export/Westside_Sign/models/Undead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paisley",
+            "rarity_permille": 30,
+            "document_id": 5413743643099957649,
+            "image": "catalog_export/Westside_Sign/models/Paisley.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duality",
+            "rarity_permille": 30,
+            "document_id": 5413641392813538180,
+            "image": "catalog_export/Westside_Sign/models/Duality.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Slime",
+            "rarity_permille": 30,
+            "document_id": 5435853894221593291,
+            "image": "catalog_export/Westside_Sign/models/Green_Slime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 30,
+            "document_id": 5436175604451931630,
+            "image": "catalog_export/Westside_Sign/models/Emerald.tgs",
+            "downloaded": true
+        }
+    ]
+}

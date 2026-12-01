@@ -1,0 +1,707 @@
+{
+    "collection": "Hypno Lollipop",
+    "gift_id": 5825895989088617224,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Graffiti",
+            "rarity_permille": 5,
+            "document_id": 5233501067030849046,
+            "image": "catalog_export/Hypno_Lollipop/models/Graffiti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kawaii Dog",
+            "rarity_permille": 5,
+            "document_id": 5229145003825061525,
+            "image": "catalog_export/Hypno_Lollipop/models/Kawaii_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Reward",
+            "rarity_permille": 5,
+            "document_id": 5238076405496964933,
+            "image": "catalog_export/Hypno_Lollipop/models/Reward.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Compact Disc",
+            "rarity_permille": 5,
+            "document_id": 5238177487552274387,
+            "image": "catalog_export/Hypno_Lollipop/models/Compact_Disc.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tamagotchi",
+            "rarity_permille": 5,
+            "document_id": 5228965955228426097,
+            "image": "catalog_export/Hypno_Lollipop/models/Tamagotchi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saturn",
+            "rarity_permille": 7,
+            "document_id": 5233351610758883054,
+            "image": "catalog_export/Hypno_Lollipop/models/Saturn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 7,
+            "document_id": 5231123497689833338,
+            "image": "catalog_export/Hypno_Lollipop/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amphibian",
+            "rarity_permille": 7,
+            "document_id": 5229218245902362422,
+            "image": "catalog_export/Hypno_Lollipop/models/Amphibian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ginger Man",
+            "rarity_permille": 7,
+            "document_id": 5233491532203451543,
+            "image": "catalog_export/Hypno_Lollipop/models/Ginger_Man.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tricky Treat",
+            "rarity_permille": 7,
+            "document_id": 5229148938015108619,
+            "image": "catalog_export/Hypno_Lollipop/models/Tricky_Treat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Candy",
+            "rarity_permille": 7,
+            "document_id": 5229163115702149553,
+            "image": "catalog_export/Hypno_Lollipop/models/Moon_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shirtless",
+            "rarity_permille": 7,
+            "document_id": 5228874180367251211,
+            "image": "catalog_export/Hypno_Lollipop/models/Shirtless.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hale-Pop",
+            "rarity_permille": 7,
+            "document_id": 5233657850517020848,
+            "image": "catalog_export/Hypno_Lollipop/models/Hale-Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flashing",
+            "rarity_permille": 7,
+            "document_id": 5233639515301637001,
+            "image": "catalog_export/Hypno_Lollipop/models/Flashing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radiation",
+            "rarity_permille": 7,
+            "document_id": 5233656600681540298,
+            "image": "catalog_export/Hypno_Lollipop/models/Radiation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Donut",
+            "rarity_permille": 8,
+            "document_id": 5231255138437458130,
+            "image": "catalog_export/Hypno_Lollipop/models/Choco_Donut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "No Disturb",
+            "rarity_permille": 8,
+            "document_id": 5231332001172191963,
+            "image": "catalog_export/Hypno_Lollipop/models/No_Disturb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ketchum",
+            "rarity_permille": 8,
+            "document_id": 5228860251788307284,
+            "image": "catalog_export/Hypno_Lollipop/models/Ketchum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucipop",
+            "rarity_permille": 8,
+            "document_id": 5228954388881497488,
+            "image": "catalog_export/Hypno_Lollipop/models/Lucipop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweetheart",
+            "rarity_permille": 8,
+            "document_id": 5228743347073477734,
+            "image": "catalog_export/Hypno_Lollipop/models/Sweetheart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pangea",
+            "rarity_permille": 8,
+            "document_id": 5233508694892766706,
+            "image": "catalog_export/Hypno_Lollipop/models/Pangea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frozen",
+            "rarity_permille": 8,
+            "document_id": 5235792908824636614,
+            "image": "catalog_export/Hypno_Lollipop/models/Frozen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic Vinyl",
+            "rarity_permille": 8,
+            "document_id": 5237833907348465033,
+            "image": "catalog_export/Hypno_Lollipop/models/Classic_Vinyl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marksman",
+            "rarity_permille": 8,
+            "document_id": 5228945846191546668,
+            "image": "catalog_export/Hypno_Lollipop/models/Marksman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mac Loader",
+            "rarity_permille": 8,
+            "document_id": 5228865311259779241,
+            "image": "catalog_export/Hypno_Lollipop/models/Mac_Loader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Webby",
+            "rarity_permille": 8,
+            "document_id": 5233397712937839777,
+            "image": "catalog_export/Hypno_Lollipop/models/Webby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Day Night",
+            "rarity_permille": 8,
+            "document_id": 5229172276867391092,
+            "image": "catalog_export/Hypno_Lollipop/models/Day_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beach Ball",
+            "rarity_permille": 8,
+            "document_id": 5229126088789091538,
+            "image": "catalog_export/Hypno_Lollipop/models/Beach_Ball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bomb Pop",
+            "rarity_permille": 8,
+            "document_id": 5231257324575811724,
+            "image": "catalog_export/Hypno_Lollipop/models/Bomb_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teddy Bear",
+            "rarity_permille": 8,
+            "document_id": 5231106051532677824,
+            "image": "catalog_export/Hypno_Lollipop/models/Teddy_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rollin Donut",
+            "rarity_permille": 8,
+            "document_id": 5233723430372665776,
+            "image": "catalog_export/Hypno_Lollipop/models/Rollin_Donut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strabismus",
+            "rarity_permille": 8,
+            "document_id": 5235794455012861100,
+            "image": "catalog_export/Hypno_Lollipop/models/Strabismus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grand Slam",
+            "rarity_permille": 8,
+            "document_id": 5235642911386788472,
+            "image": "catalog_export/Hypno_Lollipop/models/Grand_Slam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fragile Orb",
+            "rarity_permille": 8,
+            "document_id": 5235668522276776135,
+            "image": "catalog_export/Hypno_Lollipop/models/Fragile_Orb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Bauble",
+            "rarity_permille": 8,
+            "document_id": 5228757026544312236,
+            "image": "catalog_export/Hypno_Lollipop/models/Ice_Bauble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snake Eyes",
+            "rarity_permille": 9,
+            "document_id": 5233566213094794162,
+            "image": "catalog_export/Hypno_Lollipop/models/Snake_Eyes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spiraling",
+            "rarity_permille": 9,
+            "document_id": 5233481095432922502,
+            "image": "catalog_export/Hypno_Lollipop/models/Spiraling.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hysteria",
+            "rarity_permille": 9,
+            "document_id": 5233489122726797078,
+            "image": "catalog_export/Hypno_Lollipop/models/Hysteria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aperture",
+            "rarity_permille": 9,
+            "document_id": 5233263658418595320,
+            "image": "catalog_export/Hypno_Lollipop/models/Aperture.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Petal",
+            "rarity_permille": 9,
+            "document_id": 5233218183304865073,
+            "image": "catalog_export/Hypno_Lollipop/models/Orange_Petal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monster Eye",
+            "rarity_permille": 9,
+            "document_id": 5233455080816011252,
+            "image": "catalog_export/Hypno_Lollipop/models/Monster_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Maze",
+            "rarity_permille": 9,
+            "document_id": 5233195514467476829,
+            "image": "catalog_export/Hypno_Lollipop/models/The_Maze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Beat",
+            "rarity_permille": 9,
+            "document_id": 5228771676677756996,
+            "image": "catalog_export/Hypno_Lollipop/models/Blue_Beat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Treat Time",
+            "rarity_permille": 9,
+            "document_id": 5228998876152751189,
+            "image": "catalog_export/Hypno_Lollipop/models/Treat_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodshot",
+            "rarity_permille": 9,
+            "document_id": 5229149084043994103,
+            "image": "catalog_export/Hypno_Lollipop/models/Bloodshot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lime Wedge",
+            "rarity_permille": 9,
+            "document_id": 5228975305372230915,
+            "image": "catalog_export/Hypno_Lollipop/models/Lime_Wedge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Zest",
+            "rarity_permille": 9,
+            "document_id": 5228946464666836799,
+            "image": "catalog_export/Hypno_Lollipop/models/Lemon_Zest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 9,
+            "document_id": 5233628125048369467,
+            "image": "catalog_export/Hypno_Lollipop/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Peel",
+            "rarity_permille": 9,
+            "document_id": 5229242061496020692,
+            "image": "catalog_export/Hypno_Lollipop/models/Orange_Peel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Bloom",
+            "rarity_permille": 9,
+            "document_id": 5233646155321074920,
+            "image": "catalog_export/Hypno_Lollipop/models/White_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sickly Sweet",
+            "rarity_permille": 9,
+            "document_id": 5228990595455806342,
+            "image": "catalog_export/Hypno_Lollipop/models/Sickly_Sweet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Drop",
+            "rarity_permille": 9,
+            "document_id": 5228945481119326046,
+            "image": "catalog_export/Hypno_Lollipop/models/Lemon_Drop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Blur",
+            "rarity_permille": 9,
+            "document_id": 5228809506749702083,
+            "image": "catalog_export/Hypno_Lollipop/models/Pink_Blur.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 9,
+            "document_id": 5228972268830351571,
+            "image": "catalog_export/Hypno_Lollipop/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Island Ice",
+            "rarity_permille": 9,
+            "document_id": 5228823770336091866,
+            "image": "catalog_export/Hypno_Lollipop/models/Island_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypno Yellow",
+            "rarity_permille": 9,
+            "document_id": 5228686146699031018,
+            "image": "catalog_export/Hypno_Lollipop/models/Hypno_Yellow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Manic Melon",
+            "rarity_permille": 9,
+            "document_id": 5228782774873250900,
+            "image": "catalog_export/Hypno_Lollipop/models/Manic_Melon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Cherry",
+            "rarity_permille": 9,
+            "document_id": 5226672030375505870,
+            "image": "catalog_export/Hypno_Lollipop/models/Dark_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seventies",
+            "rarity_permille": 9,
+            "document_id": 5228980755685727472,
+            "image": "catalog_export/Hypno_Lollipop/models/Seventies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Spin",
+            "rarity_permille": 9,
+            "document_id": 5228893078223347217,
+            "image": "catalog_export/Hypno_Lollipop/models/Orange_Spin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Expired",
+            "rarity_permille": 13,
+            "document_id": 5228985273991326191,
+            "image": "catalog_export/Hypno_Lollipop/models/Expired.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Greenwich",
+            "rarity_permille": 13,
+            "document_id": 5228929233258047558,
+            "image": "catalog_export/Hypno_Lollipop/models/Greenwich.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Coating",
+            "rarity_permille": 13,
+            "document_id": 5226563926048665423,
+            "image": "catalog_export/Hypno_Lollipop/models/Mint_Coating.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flower Sky",
+            "rarity_permille": 13,
+            "document_id": 5229147825618576931,
+            "image": "catalog_export/Hypno_Lollipop/models/Flower_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Windmill",
+            "rarity_permille": 13,
+            "document_id": 5228903721152306860,
+            "image": "catalog_export/Hypno_Lollipop/models/Windmill.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Clouds",
+            "rarity_permille": 13,
+            "document_id": 5228914196577543478,
+            "image": "catalog_export/Hypno_Lollipop/models/Pink_Clouds.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Citrus",
+            "rarity_permille": 13,
+            "document_id": 5226440651897335754,
+            "image": "catalog_export/Hypno_Lollipop/models/Secret_Citrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Swap",
+            "rarity_permille": 13,
+            "document_id": 5229186467439338820,
+            "image": "catalog_export/Hypno_Lollipop/models/Color_Swap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grape Medley",
+            "rarity_permille": 13,
+            "document_id": 5228838630922940236,
+            "image": "catalog_export/Hypno_Lollipop/models/Grape_Medley.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Pop",
+            "rarity_permille": 13,
+            "document_id": 5228922923951087166,
+            "image": "catalog_export/Hypno_Lollipop/models/Rainbow_Pop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Wheel",
+            "rarity_permille": 13,
+            "document_id": 5228712298754893878,
+            "image": "catalog_export/Hypno_Lollipop/models/Red_Wheel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flytrap",
+            "rarity_permille": 13,
+            "document_id": 5228751571935845887,
+            "image": "catalog_export/Hypno_Lollipop/models/Flytrap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Berries",
+            "rarity_permille": 13,
+            "document_id": 5229223180819784714,
+            "image": "catalog_export/Hypno_Lollipop/models/Red_Berries.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pacific",
+            "rarity_permille": 13,
+            "document_id": 5229139845569338269,
+            "image": "catalog_export/Hypno_Lollipop/models/Pacific.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Goblin",
+            "rarity_permille": 13,
+            "document_id": 5229140575713779034,
+            "image": "catalog_export/Hypno_Lollipop/models/Green_Goblin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldberry",
+            "rarity_permille": 13,
+            "document_id": 5229011919968431549,
+            "image": "catalog_export/Hypno_Lollipop/models/Goldberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightfall",
+            "rarity_permille": 13,
+            "document_id": 5228708660917594271,
+            "image": "catalog_export/Hypno_Lollipop/models/Nightfall.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Side",
+            "rarity_permille": 13,
+            "document_id": 5228894070360793934,
+            "image": "catalog_export/Hypno_Lollipop/models/Dark_Side.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Fresh",
+            "rarity_permille": 13,
+            "document_id": 5228855338345718417,
+            "image": "catalog_export/Hypno_Lollipop/models/Citrus_Fresh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Treat",
+            "rarity_permille": 13,
+            "document_id": 5228842075486708167,
+            "image": "catalog_export/Hypno_Lollipop/models/Neon_Treat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cinematic",
+            "rarity_permille": 13,
+            "document_id": 5229200344478670470,
+            "image": "catalog_export/Hypno_Lollipop/models/Cinematic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Petal",
+            "rarity_permille": 13,
+            "document_id": 5226875246753114962,
+            "image": "catalog_export/Hypno_Lollipop/models/Purple_Petal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 13,
+            "document_id": 5229061934862590888,
+            "image": "catalog_export/Hypno_Lollipop/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glowing Pink",
+            "rarity_permille": 13,
+            "document_id": 5228793417802213024,
+            "image": "catalog_export/Hypno_Lollipop/models/Glowing_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Budding",
+            "rarity_permille": 13,
+            "document_id": 5229001680766393230,
+            "image": "catalog_export/Hypno_Lollipop/models/Budding.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beach Treat",
+            "rarity_permille": 13,
+            "document_id": 5228818440281677843,
+            "image": "catalog_export/Hypno_Lollipop/models/Beach_Treat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Buzz",
+            "rarity_permille": 13,
+            "document_id": 5228836126957003298,
+            "image": "catalog_export/Hypno_Lollipop/models/Sugar_Buzz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Going Green",
+            "rarity_permille": 13,
+            "document_id": 5228897089722803385,
+            "image": "catalog_export/Hypno_Lollipop/models/Going_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inside Out",
+            "rarity_permille": 13,
+            "document_id": 5229122395117215121,
+            "image": "catalog_export/Hypno_Lollipop/models/Inside_Out.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Verdant",
+            "rarity_permille": 13,
+            "document_id": 5228994602660293066,
+            "image": "catalog_export/Hypno_Lollipop/models/Verdant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Summer Bliss",
+            "rarity_permille": 13,
+            "document_id": 5228763838362445141,
+            "image": "catalog_export/Hypno_Lollipop/models/Summer_Bliss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Mist",
+            "rarity_permille": 13,
+            "document_id": 5228747199659138046,
+            "image": "catalog_export/Hypno_Lollipop/models/Green_Mist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Cherry",
+            "rarity_permille": 13,
+            "document_id": 5229099876603682719,
+            "image": "catalog_export/Hypno_Lollipop/models/Choco_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla Mint",
+            "rarity_permille": 13,
+            "document_id": 5228706294390613011,
+            "image": "catalog_export/Hypno_Lollipop/models/Vanilla_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Swirl",
+            "rarity_permille": 13,
+            "document_id": 5228902999597804537,
+            "image": "catalog_export/Hypno_Lollipop/models/Berry_Swirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scary Movie",
+            "rarity_permille": 13,
+            "document_id": 5228925573945909383,
+            "image": "catalog_export/Hypno_Lollipop/models/Scary_Movie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moving Mauve",
+            "rarity_permille": 13,
+            "document_id": 5229241936941966618,
+            "image": "catalog_export/Hypno_Lollipop/models/Moving_Mauve.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Umbrella Corp",
+            "rarity_permille": 13,
+            "document_id": 5229045124360594449,
+            "image": "catalog_export/Hypno_Lollipop/models/Umbrella_Corp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Carrot",
+            "rarity_permille": 13,
+            "document_id": 5228721605949021660,
+            "image": "catalog_export/Hypno_Lollipop/models/Candy_Carrot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunrays",
+            "rarity_permille": 13,
+            "document_id": 5229005404503041176,
+            "image": "catalog_export/Hypno_Lollipop/models/Sunrays.tgs",
+            "downloaded": true
+        }
+    ]
+}

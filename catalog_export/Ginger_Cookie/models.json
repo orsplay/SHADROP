@@ -1,0 +1,707 @@
+{
+    "collection": "Ginger Cookie",
+    "gift_id": 5983484377902875708,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Universe",
+            "rarity_permille": 1,
+            "document_id": 5238055841193550145,
+            "image": "catalog_export/Ginger_Cookie/models/Universe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pun-Cake",
+            "rarity_permille": 2,
+            "document_id": 5235813361458896989,
+            "image": "catalog_export/Ginger_Cookie/models/Pun-Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brand New",
+            "rarity_permille": 2,
+            "document_id": 5242749454469064200,
+            "image": "catalog_export/Ginger_Cookie/models/Brand_New.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Star",
+            "rarity_permille": 2,
+            "document_id": 5237833911643432743,
+            "image": "catalog_export/Ginger_Cookie/models/Sugar_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 2,
+            "document_id": 5242672540194728685,
+            "image": "catalog_export/Ginger_Cookie/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tied Up",
+            "rarity_permille": 2,
+            "document_id": 5224502419055999584,
+            "image": "catalog_export/Ginger_Cookie/models/Tied_Up.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hello Cookie",
+            "rarity_permille": 2,
+            "document_id": 5253998905825193382,
+            "image": "catalog_export/Ginger_Cookie/models/Hello_Cookie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frostbite",
+            "rarity_permille": 2,
+            "document_id": 5233513711414567459,
+            "image": "catalog_export/Ginger_Cookie/models/Frostbite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pika Pika",
+            "rarity_permille": 2,
+            "document_id": 5206401163422884058,
+            "image": "catalog_export/Ginger_Cookie/models/Pika_Pika.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Boy",
+            "rarity_permille": 2,
+            "document_id": 5213359624622727757,
+            "image": "catalog_export/Ginger_Cookie/models/Golden_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Gold",
+            "rarity_permille": 2,
+            "document_id": 5242316178168246889,
+            "image": "catalog_export/Ginger_Cookie/models/Rose_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Platinum",
+            "rarity_permille": 2,
+            "document_id": 5242677741400125029,
+            "image": "catalog_export/Ginger_Cookie/models/Platinum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Gold",
+            "rarity_permille": 2,
+            "document_id": 5244510910751464692,
+            "image": "catalog_export/Ginger_Cookie/models/White_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sprinkles",
+            "rarity_permille": 3,
+            "document_id": 5242556447228714422,
+            "image": "catalog_export/Ginger_Cookie/models/Sprinkles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paprika",
+            "rarity_permille": 3,
+            "document_id": 5474127232559508781,
+            "image": "catalog_export/Ginger_Cookie/models/Paprika.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dracula",
+            "rarity_permille": 3,
+            "document_id": 5237774641094747738,
+            "image": "catalog_export/Ginger_Cookie/models/Dracula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cookie Claus",
+            "rarity_permille": 3,
+            "document_id": 5472128286060474084,
+            "image": "catalog_export/Ginger_Cookie/models/Cookie_Claus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Headless",
+            "rarity_permille": 3,
+            "document_id": 5224659047923346370,
+            "image": "catalog_export/Ginger_Cookie/models/Headless.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beach Party",
+            "rarity_permille": 3,
+            "document_id": 5237740607773894083,
+            "image": "catalog_export/Ginger_Cookie/models/Beach_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shortbread",
+            "rarity_permille": 3,
+            "document_id": 5238004898586454368,
+            "image": "catalog_export/Ginger_Cookie/models/Shortbread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lebkuchen",
+            "rarity_permille": 6,
+            "document_id": 5238212925327436647,
+            "image": "catalog_export/Ginger_Cookie/models/Lebkuchen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amaretto",
+            "rarity_permille": 6,
+            "document_id": 5188415403755333526,
+            "image": "catalog_export/Ginger_Cookie/models/Amaretto.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Galleta",
+            "rarity_permille": 6,
+            "document_id": 5188580180175644902,
+            "image": "catalog_export/Ginger_Cookie/models/Galleta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shanker",
+            "rarity_permille": 6,
+            "document_id": 5242446818188488182,
+            "image": "catalog_export/Ginger_Cookie/models/Shanker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cop Cake",
+            "rarity_permille": 6,
+            "document_id": 5192769856348378792,
+            "image": "catalog_export/Ginger_Cookie/models/Cop_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Le Biscuit",
+            "rarity_permille": 6,
+            "document_id": 5472334002109050566,
+            "image": "catalog_export/Ginger_Cookie/models/Le_Biscuit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pepe Pryanik",
+            "rarity_permille": 6,
+            "document_id": 5240047116880995733,
+            "image": "catalog_export/Ginger_Cookie/models/Pepe_Pryanik.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bone Appétit",
+            "rarity_permille": 6,
+            "document_id": 5224632659644275221,
+            "image": "catalog_export/Ginger_Cookie/models/Bone_Appétit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 6,
+            "document_id": 5246725687947061611,
+            "image": "catalog_export/Ginger_Cookie/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 6,
+            "document_id": 5247194483627419999,
+            "image": "catalog_export/Ginger_Cookie/models/Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Beard",
+            "rarity_permille": 6,
+            "document_id": 5228955110436006781,
+            "image": "catalog_export/Ginger_Cookie/models/Black_Beard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eve",
+            "rarity_permille": 6,
+            "document_id": 5233736740476313727,
+            "image": "catalog_export/Ginger_Cookie/models/Eve.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jolly Roger",
+            "rarity_permille": 6,
+            "document_id": 5226522758787132941,
+            "image": "catalog_export/Ginger_Cookie/models/Jolly_Roger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Adam",
+            "rarity_permille": 6,
+            "document_id": 5228741959799038249,
+            "image": "catalog_export/Ginger_Cookie/models/Adam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crunched",
+            "rarity_permille": 7,
+            "document_id": 5242373344182955464,
+            "image": "catalog_export/Ginger_Cookie/models/Crunched.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Cane",
+            "rarity_permille": 7,
+            "document_id": 5226599501262774938,
+            "image": "catalog_export/Ginger_Cookie/models/Candy_Cane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa Claus",
+            "rarity_permille": 7,
+            "document_id": 5233565401345973300,
+            "image": "catalog_export/Ginger_Cookie/models/Santa_Claus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coffee Break",
+            "rarity_permille": 7,
+            "document_id": 5233433734828551096,
+            "image": "catalog_export/Ginger_Cookie/models/Coffee_Break.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hazel Bezel",
+            "rarity_permille": 7,
+            "document_id": 5233385034194378279,
+            "image": "catalog_export/Ginger_Cookie/models/Hazel_Bezel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ginger Geek",
+            "rarity_permille": 7,
+            "document_id": 5233339589145420807,
+            "image": "catalog_export/Ginger_Cookie/models/Ginger_Geek.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Button",
+            "rarity_permille": 7,
+            "document_id": 5224231041547397614,
+            "image": "catalog_export/Ginger_Cookie/models/Berry_Button.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melonius",
+            "rarity_permille": 7,
+            "document_id": 5474579647234597097,
+            "image": "catalog_export/Ginger_Cookie/models/Melonius.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Reel Cookie",
+            "rarity_permille": 8,
+            "document_id": 5249072960588767047,
+            "image": "catalog_export/Ginger_Cookie/models/Reel_Cookie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Scarf",
+            "rarity_permille": 8,
+            "document_id": 5233722919271555132,
+            "image": "catalog_export/Ginger_Cookie/models/Red_Scarf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Herb Garden",
+            "rarity_permille": 8,
+            "document_id": 5233730237895828637,
+            "image": "catalog_export/Ginger_Cookie/models/Herb_Garden.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweetheart",
+            "rarity_permille": 9,
+            "document_id": 5237832197951480548,
+            "image": "catalog_export/Ginger_Cookie/models/Sweetheart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dandy Candy",
+            "rarity_permille": 9,
+            "document_id": 5238122567805463463,
+            "image": "catalog_export/Ginger_Cookie/models/Dandy_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bavarian",
+            "rarity_permille": 9,
+            "document_id": 5237835182953752693,
+            "image": "catalog_export/Ginger_Cookie/models/Bavarian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lil Ginger",
+            "rarity_permille": 9,
+            "document_id": 5238193404701074913,
+            "image": "catalog_export/Ginger_Cookie/models/Lil_Ginger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Swirl",
+            "rarity_permille": 9,
+            "document_id": 5197413540629079525,
+            "image": "catalog_export/Ginger_Cookie/models/Choco_Swirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Fringe",
+            "rarity_permille": 9,
+            "document_id": 5199574257071317469,
+            "image": "catalog_export/Ginger_Cookie/models/Mint_Fringe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cooking...",
+            "rarity_permille": 11,
+            "document_id": 5224532956273471322,
+            "image": "catalog_export/Ginger_Cookie/models/Cooking.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Madagascar",
+            "rarity_permille": 12,
+            "document_id": 5224259353971812419,
+            "image": "catalog_export/Ginger_Cookie/models/Madagascar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toblerone",
+            "rarity_permille": 12,
+            "document_id": 5399860169905559156,
+            "image": "catalog_export/Ginger_Cookie/models/Toblerone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Glazed",
+            "rarity_permille": 12,
+            "document_id": 5235797775022579870,
+            "image": "catalog_export/Ginger_Cookie/models/Choco_Glazed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Sundae",
+            "rarity_permille": 12,
+            "document_id": 5224476954194894349,
+            "image": "catalog_export/Ginger_Cookie/models/Royal_Sundae.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Velvet",
+            "rarity_permille": 12,
+            "document_id": 5224597737265196634,
+            "image": "catalog_export/Ginger_Cookie/models/Red_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Almond",
+            "rarity_permille": 12,
+            "document_id": 5233603218533016664,
+            "image": "catalog_export/Ginger_Cookie/models/Dark_Almond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brownie",
+            "rarity_permille": 12,
+            "document_id": 5233340035822019626,
+            "image": "catalog_export/Ginger_Cookie/models/Brownie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bio Glow",
+            "rarity_permille": 12,
+            "document_id": 5400273521853098004,
+            "image": "catalog_export/Ginger_Cookie/models/Bio_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cocoa Powder",
+            "rarity_permille": 12,
+            "document_id": 5399950192420085050,
+            "image": "catalog_export/Ginger_Cookie/models/Cocoa_Powder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 12,
+            "document_id": 5474530199276121425,
+            "image": "catalog_export/Ginger_Cookie/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raspberry",
+            "rarity_permille": 12,
+            "document_id": 5224738487638453504,
+            "image": "catalog_export/Ginger_Cookie/models/Raspberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Molasses",
+            "rarity_permille": 12,
+            "document_id": 5400132724235198106,
+            "image": "catalog_export/Ginger_Cookie/models/Pink_Molasses.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eskimo",
+            "rarity_permille": 13,
+            "document_id": 5398042071594459382,
+            "image": "catalog_export/Ginger_Cookie/models/Eskimo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matrix",
+            "rarity_permille": 14,
+            "document_id": 5397620048107952218,
+            "image": "catalog_export/Ginger_Cookie/models/Matrix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Template",
+            "rarity_permille": 15,
+            "document_id": 5400216566291783665,
+            "image": "catalog_export/Ginger_Cookie/models/Template.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Johnny Ash",
+            "rarity_permille": 15,
+            "document_id": 5398113114648501741,
+            "image": "catalog_export/Ginger_Cookie/models/Johnny_Ash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marshmallow",
+            "rarity_permille": 15,
+            "document_id": 5471898269086931730,
+            "image": "catalog_export/Ginger_Cookie/models/Marshmallow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Opposite",
+            "rarity_permille": 15,
+            "document_id": 5447371463206134576,
+            "image": "catalog_export/Ginger_Cookie/models/Opposite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Waffle",
+            "rarity_permille": 15,
+            "document_id": 5213168167865574641,
+            "image": "catalog_export/Ginger_Cookie/models/Waffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Faint Blush",
+            "rarity_permille": 15,
+            "document_id": 5188253277329841666,
+            "image": "catalog_export/Ginger_Cookie/models/Faint_Blush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glowberry",
+            "rarity_permille": 15,
+            "document_id": 5224321442019044937,
+            "image": "catalog_export/Ginger_Cookie/models/Glowberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosty",
+            "rarity_permille": 15,
+            "document_id": 5188303738900606259,
+            "image": "catalog_export/Ginger_Cookie/models/Frosty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icing Sugar",
+            "rarity_permille": 16,
+            "document_id": 5188638578845968381,
+            "image": "catalog_export/Ginger_Cookie/models/Icing_Sugar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frozen Dough",
+            "rarity_permille": 16,
+            "document_id": 5400357110506611578,
+            "image": "catalog_export/Ginger_Cookie/models/Frozen_Dough.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gentleman",
+            "rarity_permille": 16,
+            "document_id": 5400068823711766770,
+            "image": "catalog_export/Ginger_Cookie/models/Gentleman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Banana Bread",
+            "rarity_permille": 16,
+            "document_id": 5447117162487506508,
+            "image": "catalog_export/Ginger_Cookie/models/Banana_Bread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Periwinkle",
+            "rarity_permille": 16,
+            "document_id": 5397865531258723243,
+            "image": "catalog_export/Ginger_Cookie/models/Periwinkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Dust",
+            "rarity_permille": 16,
+            "document_id": 5224610093886107314,
+            "image": "catalog_export/Ginger_Cookie/models/Moon_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cardamom",
+            "rarity_permille": 16,
+            "document_id": 5399970546270100768,
+            "image": "catalog_export/Ginger_Cookie/models/Cardamom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champagne",
+            "rarity_permille": 16,
+            "document_id": 5449402308427273630,
+            "image": "catalog_export/Ginger_Cookie/models/Champagne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cinnamon",
+            "rarity_permille": 17,
+            "document_id": 5400366495010151628,
+            "image": "catalog_export/Ginger_Cookie/models/Cinnamon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pistachio",
+            "rarity_permille": 17,
+            "document_id": 5213170461378110177,
+            "image": "catalog_export/Ginger_Cookie/models/Pistachio.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Water",
+            "rarity_permille": 17,
+            "document_id": 5240417768263671867,
+            "image": "catalog_export/Ginger_Cookie/models/Rose_Water.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Latte",
+            "rarity_permille": 17,
+            "document_id": 5240211446624707644,
+            "image": "catalog_export/Ginger_Cookie/models/Ice_Latte.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowman",
+            "rarity_permille": 17,
+            "document_id": 5447664607608990247,
+            "image": "catalog_export/Ginger_Cookie/models/Snowman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rubber Duck",
+            "rarity_permille": 17,
+            "document_id": 5238036625509868890,
+            "image": "catalog_export/Ginger_Cookie/models/Rubber_Duck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla",
+            "rarity_permille": 17,
+            "document_id": 5447458221545513740,
+            "image": "catalog_export/Ginger_Cookie/models/Vanilla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheesecake",
+            "rarity_permille": 17,
+            "document_id": 5235737469386773956,
+            "image": "catalog_export/Ginger_Cookie/models/Cheesecake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunspot",
+            "rarity_permille": 17,
+            "document_id": 5472351817633392823,
+            "image": "catalog_export/Ginger_Cookie/models/Sunspot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bordeaux",
+            "rarity_permille": 17,
+            "document_id": 5472323195971334482,
+            "image": "catalog_export/Ginger_Cookie/models/Bordeaux.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mr. Biscuit",
+            "rarity_permille": 17,
+            "document_id": 5233426137031401422,
+            "image": "catalog_export/Ginger_Cookie/models/Mr._Biscuit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Truffle",
+            "rarity_permille": 17,
+            "document_id": 5233233915770070611,
+            "image": "catalog_export/Ginger_Cookie/models/Truffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Bar",
+            "rarity_permille": 17,
+            "document_id": 5233260175200119619,
+            "image": "catalog_export/Ginger_Cookie/models/Candy_Bar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marzipan",
+            "rarity_permille": 17,
+            "document_id": 5233220700155700562,
+            "image": "catalog_export/Ginger_Cookie/models/Marzipan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hulking",
+            "rarity_permille": 17,
+            "document_id": 5400281347283508058,
+            "image": "catalog_export/Ginger_Cookie/models/Hulking.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ginger Grape",
+            "rarity_permille": 17,
+            "document_id": 5400309260275966117,
+            "image": "catalog_export/Ginger_Cookie/models/Ginger_Grape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 17,
+            "document_id": 5397932644417692303,
+            "image": "catalog_export/Ginger_Cookie/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toffee",
+            "rarity_permille": 17,
+            "document_id": 5449633515106752995,
+            "image": "catalog_export/Ginger_Cookie/models/Toffee.tgs",
+            "downloaded": true
+        }
+    ]
+}

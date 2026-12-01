@@ -1,0 +1,707 @@
+{
+    "collection": "Cookie Heart",
+    "gift_id": 6001538689543439169,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Lucky Charm",
+            "rarity_permille": 1,
+            "document_id": 5230961341199573831,
+            "image": "catalog_export/Cookie_Heart/models/Lucky_Charm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Superstar",
+            "rarity_permille": 1,
+            "document_id": 5233575842411474061,
+            "image": "catalog_export/Cookie_Heart/models/Superstar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Kitty",
+            "rarity_permille": 1,
+            "document_id": 5235770686663845681,
+            "image": "catalog_export/Cookie_Heart/models/Sugar_Kitty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Pawder",
+            "rarity_permille": 1,
+            "document_id": 5235503861820582102,
+            "image": "catalog_export/Cookie_Heart/models/Dark_Pawder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yamete Kudasai",
+            "rarity_permille": 1,
+            "document_id": 5235670287508335894,
+            "image": "catalog_export/Cookie_Heart/models/Yamete_Kudasai.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Rose",
+            "rarity_permille": 2,
+            "document_id": 5228901058272587435,
+            "image": "catalog_export/Cookie_Heart/models/Red_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spades",
+            "rarity_permille": 2,
+            "document_id": 5228758572732541242,
+            "image": "catalog_export/Cookie_Heart/models/Spades.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodlust",
+            "rarity_permille": 2,
+            "document_id": 5228829637261422288,
+            "image": "catalog_export/Cookie_Heart/models/Bloodlust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Heart",
+            "rarity_permille": 2,
+            "document_id": 5226498556646416535,
+            "image": "catalog_export/Cookie_Heart/models/Cold_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angry Ghost",
+            "rarity_permille": 2,
+            "document_id": 5233588985011400437,
+            "image": "catalog_export/Cookie_Heart/models/Angry_Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Energy Bar",
+            "rarity_permille": 5,
+            "document_id": 5228919990488426045,
+            "image": "catalog_export/Cookie_Heart/models/Energy_Bar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Story",
+            "rarity_permille": 5,
+            "document_id": 5238172810332889511,
+            "image": "catalog_export/Cookie_Heart/models/Love_Story.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baking Hot",
+            "rarity_permille": 5,
+            "document_id": 5226443525230451922,
+            "image": "catalog_export/Cookie_Heart/models/Baking_Hot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Star",
+            "rarity_permille": 5,
+            "document_id": 5237970702056842596,
+            "image": "catalog_export/Cookie_Heart/models/Little_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lattice Pie",
+            "rarity_permille": 5,
+            "document_id": 5233659723122764232,
+            "image": "catalog_export/Cookie_Heart/models/Lattice_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ma Chérie",
+            "rarity_permille": 5,
+            "document_id": 5235984691999299660,
+            "image": "catalog_export/Cookie_Heart/models/Ma_Chérie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry",
+            "rarity_permille": 5,
+            "document_id": 5233731195673537166,
+            "image": "catalog_export/Cookie_Heart/models/Blueberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Bar",
+            "rarity_permille": 5,
+            "document_id": 5222185511833068409,
+            "image": "catalog_export/Cookie_Heart/models/Gold_Bar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightmare",
+            "rarity_permille": 5,
+            "document_id": 5229231766459408750,
+            "image": "catalog_export/Cookie_Heart/models/Nightmare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 5,
+            "document_id": 5222158745596880725,
+            "image": "catalog_export/Cookie_Heart/models/Strawberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid’s Arrow",
+            "rarity_permille": 5,
+            "document_id": 5235683893964728624,
+            "image": "catalog_export/Cookie_Heart/models/Cupid’s_Arrow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Daisies",
+            "rarity_permille": 5,
+            "document_id": 5233420892876334278,
+            "image": "catalog_export/Cookie_Heart/models/Little_Daisies.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hearty Crust",
+            "rarity_permille": 5,
+            "document_id": 5224498463391116509,
+            "image": "catalog_export/Cookie_Heart/models/Hearty_Crust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stardust",
+            "rarity_permille": 5,
+            "document_id": 5228980218814818099,
+            "image": "catalog_export/Cookie_Heart/models/Stardust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 5,
+            "document_id": 5226947299124473264,
+            "image": "catalog_export/Cookie_Heart/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Apple",
+            "rarity_permille": 10,
+            "document_id": 5231342931863952020,
+            "image": "catalog_export/Cookie_Heart/models/Red_Apple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Affection",
+            "rarity_permille": 10,
+            "document_id": 5235580664425769633,
+            "image": "catalog_export/Cookie_Heart/models/Affection.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Broken Code",
+            "rarity_permille": 10,
+            "document_id": 5228832983040944062,
+            "image": "catalog_export/Cookie_Heart/models/Broken_Code.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fairy Lights",
+            "rarity_permille": 10,
+            "document_id": 5231151019840267285,
+            "image": "catalog_export/Cookie_Heart/models/Fairy_Lights.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 10,
+            "document_id": 5237702812061688677,
+            "image": "catalog_export/Cookie_Heart/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheesecake",
+            "rarity_permille": 10,
+            "document_id": 5240046416801324721,
+            "image": "catalog_export/Cookie_Heart/models/Cheesecake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Late Fall",
+            "rarity_permille": 10,
+            "document_id": 5231422934219780509,
+            "image": "catalog_export/Cookie_Heart/models/Late_Fall.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fairy Tale",
+            "rarity_permille": 10,
+            "document_id": 5233446237478351628,
+            "image": "catalog_export/Cookie_Heart/models/Fairy_Tale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carefree",
+            "rarity_permille": 10,
+            "document_id": 5233465779579543431,
+            "image": "catalog_export/Cookie_Heart/models/Carefree.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nyam Cat",
+            "rarity_permille": 10,
+            "document_id": 5235978593145746862,
+            "image": "catalog_export/Cookie_Heart/models/Nyam_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kawaii Frog",
+            "rarity_permille": 10,
+            "document_id": 5235478607412882069,
+            "image": "catalog_export/Cookie_Heart/models/Kawaii_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixel Beat",
+            "rarity_permille": 10,
+            "document_id": 5235967413345872280,
+            "image": "catalog_export/Cookie_Heart/models/Pixel_Beat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Last Bites",
+            "rarity_permille": 10,
+            "document_id": 5229233776504104299,
+            "image": "catalog_export/Cookie_Heart/models/Last_Bites.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telecake",
+            "rarity_permille": 10,
+            "document_id": 5231482775999113369,
+            "image": "catalog_export/Cookie_Heart/models/Telecake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oatmeal Star",
+            "rarity_permille": 10,
+            "document_id": 5233428718306749090,
+            "image": "catalog_export/Cookie_Heart/models/Oatmeal_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caramel Bow",
+            "rarity_permille": 10,
+            "document_id": 5233669588662642725,
+            "image": "catalog_export/Cookie_Heart/models/Caramel_Bow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kawaii Bunny",
+            "rarity_permille": 10,
+            "document_id": 5235662505027592597,
+            "image": "catalog_export/Cookie_Heart/models/Kawaii_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baked Logo",
+            "rarity_permille": 10,
+            "document_id": 5231026233860448908,
+            "image": "catalog_export/Cookie_Heart/models/Baked_Logo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fly Agaric",
+            "rarity_permille": 10,
+            "document_id": 5228854058445466186,
+            "image": "catalog_export/Cookie_Heart/models/Fly_Agaric.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soap Opera",
+            "rarity_permille": 10,
+            "document_id": 5228812650665765276,
+            "image": "catalog_export/Cookie_Heart/models/Soap_Opera.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mermaid",
+            "rarity_permille": 10,
+            "document_id": 5235465164165241169,
+            "image": "catalog_export/Cookie_Heart/models/Mermaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honeymoon",
+            "rarity_permille": 10,
+            "document_id": 5231306742469515854,
+            "image": "catalog_export/Cookie_Heart/models/Honeymoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strawberry",
+            "rarity_permille": 10,
+            "document_id": 5222034371933920311,
+            "image": "catalog_export/Cookie_Heart/models/Strawberry_48.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fried Egg",
+            "rarity_permille": 10,
+            "document_id": 5240500798571439059,
+            "image": "catalog_export/Cookie_Heart/models/Fried_Egg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Graveyard",
+            "rarity_permille": 10,
+            "document_id": 5231471329911268326,
+            "image": "catalog_export/Cookie_Heart/models/Graveyard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wink Wink",
+            "rarity_permille": 10,
+            "document_id": 5222039985456180334,
+            "image": "catalog_export/Cookie_Heart/models/Wink_Wink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquorice",
+            "rarity_permille": 10,
+            "document_id": 5222244155316530227,
+            "image": "catalog_export/Cookie_Heart/models/Liquorice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sprinkles",
+            "rarity_permille": 10,
+            "document_id": 5222265681692613407,
+            "image": "catalog_export/Cookie_Heart/models/Sprinkles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doughnut",
+            "rarity_permille": 10,
+            "document_id": 5224303635084631110,
+            "image": "catalog_export/Cookie_Heart/models/Doughnut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Crunch",
+            "rarity_permille": 10,
+            "document_id": 5222001085937377404,
+            "image": "catalog_export/Cookie_Heart/models/Choco_Crunch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Medovik",
+            "rarity_permille": 10,
+            "document_id": 5222349480799526326,
+            "image": "catalog_export/Cookie_Heart/models/Medovik.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 10,
+            "document_id": 5222402716919160138,
+            "image": "catalog_export/Cookie_Heart/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Crush",
+            "rarity_permille": 10,
+            "document_id": 5222421954077678193,
+            "image": "catalog_export/Cookie_Heart/models/First_Crush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Infinity Gems",
+            "rarity_permille": 10,
+            "document_id": 5222282019748210562,
+            "image": "catalog_export/Cookie_Heart/models/Infinity_Gems.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Fudge",
+            "rarity_permille": 10,
+            "document_id": 5222190322196438995,
+            "image": "catalog_export/Cookie_Heart/models/Choco_Fudge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Chips",
+            "rarity_permille": 10,
+            "document_id": 5222398400477032465,
+            "image": "catalog_export/Cookie_Heart/models/Choco_Chips.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Umbrella",
+            "rarity_permille": 10,
+            "document_id": 5224225556874155892,
+            "image": "catalog_export/Cookie_Heart/models/The_Umbrella.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "For You",
+            "rarity_permille": 10,
+            "document_id": 5224700279609386507,
+            "image": "catalog_export/Cookie_Heart/models/For_You.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Triangle",
+            "rarity_permille": 10,
+            "document_id": 5222263426834786717,
+            "image": "catalog_export/Cookie_Heart/models/The_Triangle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Star",
+            "rarity_permille": 10,
+            "document_id": 5222165909602334145,
+            "image": "catalog_export/Cookie_Heart/models/The_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Circle",
+            "rarity_permille": 10,
+            "document_id": 5221991748678475720,
+            "image": "catalog_export/Cookie_Heart/models/The_Circle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toasted",
+            "rarity_permille": 10,
+            "document_id": 5222357838805883984,
+            "image": "catalog_export/Cookie_Heart/models/Toasted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Squid",
+            "rarity_permille": 10,
+            "document_id": 5228974180090800954,
+            "image": "catalog_export/Cookie_Heart/models/Squid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Yogurt",
+            "rarity_permille": 15,
+            "document_id": 5222102060618506508,
+            "image": "catalog_export/Cookie_Heart/models/Pink_Yogurt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chilled",
+            "rarity_permille": 15,
+            "document_id": 5222298791595499016,
+            "image": "catalog_export/Cookie_Heart/models/Chilled.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla",
+            "rarity_permille": 15,
+            "document_id": 5222056078698634350,
+            "image": "catalog_export/Cookie_Heart/models/Vanilla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midsummer",
+            "rarity_permille": 15,
+            "document_id": 5222084223619326297,
+            "image": "catalog_export/Cookie_Heart/models/Midsummer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Glaze",
+            "rarity_permille": 15,
+            "document_id": 5222249468191071530,
+            "image": "catalog_export/Cookie_Heart/models/Citrus_Glaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunlight",
+            "rarity_permille": 15,
+            "document_id": 5222465762744103541,
+            "image": "catalog_export/Cookie_Heart/models/Sunlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Velvet",
+            "rarity_permille": 15,
+            "document_id": 5222347011193333572,
+            "image": "catalog_export/Cookie_Heart/models/Red_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winterfell",
+            "rarity_permille": 15,
+            "document_id": 5221968680409131814,
+            "image": "catalog_export/Cookie_Heart/models/Winterfell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Druid Snack",
+            "rarity_permille": 15,
+            "document_id": 5222375710164804211,
+            "image": "catalog_export/Cookie_Heart/models/Druid_Snack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultra Pink",
+            "rarity_permille": 15,
+            "document_id": 5222217410555175038,
+            "image": "catalog_export/Cookie_Heart/models/Ultra_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadow",
+            "rarity_permille": 15,
+            "document_id": 5224647215288443556,
+            "image": "catalog_export/Cookie_Heart/models/Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hearth",
+            "rarity_permille": 15,
+            "document_id": 5221931266949014137,
+            "image": "catalog_export/Cookie_Heart/models/Hearth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosaria",
+            "rarity_permille": 15,
+            "document_id": 5222450631574315192,
+            "image": "catalog_export/Cookie_Heart/models/Rosaria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Cream",
+            "rarity_permille": 15,
+            "document_id": 5222171806592429273,
+            "image": "catalog_export/Cookie_Heart/models/Mint_Cream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Heart",
+            "rarity_permille": 15,
+            "document_id": 5222092908043202549,
+            "image": "catalog_export/Cookie_Heart/models/Black_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Manga",
+            "rarity_permille": 15,
+            "document_id": 5226894501091504138,
+            "image": "catalog_export/Cookie_Heart/models/Manga.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Blues",
+            "rarity_permille": 15,
+            "document_id": 5222136020924919332,
+            "image": "catalog_export/Cookie_Heart/models/Red_Blues.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toffee",
+            "rarity_permille": 15,
+            "document_id": 5224633913774728270,
+            "image": "catalog_export/Cookie_Heart/models/Toffee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Schnecken",
+            "rarity_permille": 15,
+            "document_id": 5222411366983294312,
+            "image": "catalog_export/Cookie_Heart/models/Schnecken.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elven Bakery",
+            "rarity_permille": 15,
+            "document_id": 5224330336896311370,
+            "image": "catalog_export/Cookie_Heart/models/Elven_Bakery.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 15,
+            "document_id": 5224556230701242893,
+            "image": "catalog_export/Cookie_Heart/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 15,
+            "document_id": 5202004727524516482,
+            "image": "catalog_export/Cookie_Heart/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shiny Gem",
+            "rarity_permille": 15,
+            "document_id": 5222265917915815199,
+            "image": "catalog_export/Cookie_Heart/models/Shiny_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rubycake",
+            "rarity_permille": 15,
+            "document_id": 5222004826853891505,
+            "image": "catalog_export/Cookie_Heart/models/Rubycake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grinch",
+            "rarity_permille": 15,
+            "document_id": 5222211547924815312,
+            "image": "catalog_export/Cookie_Heart/models/Grinch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crayola",
+            "rarity_permille": 15,
+            "document_id": 5222425587620012601,
+            "image": "catalog_export/Cookie_Heart/models/Crayola.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spicy Maple",
+            "rarity_permille": 15,
+            "document_id": 5222442947877821641,
+            "image": "catalog_export/Cookie_Heart/models/Spicy_Maple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Changeling",
+            "rarity_permille": 15,
+            "document_id": 5222378935685243589,
+            "image": "catalog_export/Cookie_Heart/models/Changeling.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Candy",
+            "rarity_permille": 15,
+            "document_id": 5221929823840002869,
+            "image": "catalog_export/Cookie_Heart/models/Neon_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Rink",
+            "rarity_permille": 15,
+            "document_id": 5221980981195463531,
+            "image": "catalog_export/Cookie_Heart/models/Ice_Rink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Mint",
+            "rarity_permille": 15,
+            "document_id": 5222448926472297045,
+            "image": "catalog_export/Cookie_Heart/models/Cold_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Rainbow",
+            "rarity_permille": 15,
+            "document_id": 5222196055977778464,
+            "image": "catalog_export/Cookie_Heart/models/Dark_Rainbow.tgs",
+            "downloaded": true
+        }
+    ]
+}

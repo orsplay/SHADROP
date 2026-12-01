@@ -1,0 +1,896 @@
+{
+    "collection": "Resistance Dog",
+    "gift_id": 5832279504491381684,
+    "models_count": 127,
+    "models": [
+        {
+            "name": "Imposter",
+            "rarity_permille": 1,
+            "document_id": 5354859048766318860,
+            "image": "catalog_export/Resistance_Dog/models/Imposter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chosen One",
+            "rarity_permille": 2,
+            "document_id": 5357314773627219765,
+            "image": "catalog_export/Resistance_Dog/models/Chosen_One.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mastermind",
+            "rarity_permille": 3,
+            "document_id": 5355073711231771902,
+            "image": "catalog_export/Resistance_Dog/models/Mastermind.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Loki",
+            "rarity_permille": 4,
+            "document_id": 5355267255343032869,
+            "image": "catalog_export/Resistance_Dog/models/Loki.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cosa Nostra",
+            "rarity_permille": 4,
+            "document_id": 5355030417961431450,
+            "image": "catalog_export/Resistance_Dog/models/Cosa_Nostra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chinese Dragon",
+            "rarity_permille": 3,
+            "document_id": 5355169660801165400,
+            "image": "catalog_export/Resistance_Dog/models/Chinese_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Encrypted",
+            "rarity_permille": 3,
+            "document_id": 5357379176661825142,
+            "image": "catalog_export/Resistance_Dog/models/Encrypted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Salvador",
+            "rarity_permille": 4,
+            "document_id": 5354844445877512790,
+            "image": "catalog_export/Resistance_Dog/models/Salvador.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kamina",
+            "rarity_permille": 5,
+            "document_id": 5355088979840510638,
+            "image": "catalog_export/Resistance_Dog/models/Kamina.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Adamant",
+            "rarity_permille": 5,
+            "document_id": 5355101899102135586,
+            "image": "catalog_export/Resistance_Dog/models/Adamant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ken Dog",
+            "rarity_permille": 4,
+            "document_id": 5355013401301004650,
+            "image": "catalog_export/Resistance_Dog/models/Ken_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rambo",
+            "rarity_permille": 5,
+            "document_id": 5354866448994971470,
+            "image": "catalog_export/Resistance_Dog/models/Rambo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dominant",
+            "rarity_permille": 5,
+            "document_id": 5354986295762395425,
+            "image": "catalog_export/Resistance_Dog/models/Dominant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "ACAB",
+            "rarity_permille": 6,
+            "document_id": 5357059429231540279,
+            "image": "catalog_export/Resistance_Dog/models/ACAB.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silverhand",
+            "rarity_permille": 6,
+            "document_id": 5355326538776619203,
+            "image": "catalog_export/Resistance_Dog/models/Silverhand.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Airbender",
+            "rarity_permille": 5,
+            "document_id": 5357143361482436654,
+            "image": "catalog_export/Resistance_Dog/models/Airbender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "VPN",
+            "rarity_permille": 6,
+            "document_id": 5354965585430097815,
+            "image": "catalog_export/Resistance_Dog/models/VPN.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Che Guevara",
+            "rarity_permille": 6,
+            "document_id": 5355007912332799759,
+            "image": "catalog_export/Resistance_Dog/models/Che_Guevara.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kratos",
+            "rarity_permille": 8,
+            "document_id": 5357043108355814049,
+            "image": "catalog_export/Resistance_Dog/models/Kratos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zorro",
+            "rarity_permille": 8,
+            "document_id": 5355050247825437123,
+            "image": "catalog_export/Resistance_Dog/models/Zorro.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anonymous",
+            "rarity_permille": 9,
+            "document_id": 5355183967337230350,
+            "image": "catalog_export/Resistance_Dog/models/Anonymous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Asterix",
+            "rarity_permille": 8,
+            "document_id": 5357096748202373407,
+            "image": "catalog_export/Resistance_Dog/models/Asterix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fighter",
+            "rarity_permille": 6,
+            "document_id": 5357217900639858299,
+            "image": "catalog_export/Resistance_Dog/models/Fighter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plush Pepe",
+            "rarity_permille": 12,
+            "document_id": 5357086328611715651,
+            "image": "catalog_export/Resistance_Dog/models/Plush_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Squid Guard",
+            "rarity_permille": 9,
+            "document_id": 5357055928833190225,
+            "image": "catalog_export/Resistance_Dog/models/Squid_Guard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Guerrilla",
+            "rarity_permille": 11,
+            "document_id": 5354828842261327216,
+            "image": "catalog_export/Resistance_Dog/models/Guerrilla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Watcher",
+            "rarity_permille": 8,
+            "document_id": 5355030027119409430,
+            "image": "catalog_export/Resistance_Dog/models/The_Watcher.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Genius",
+            "rarity_permille": 8,
+            "document_id": 5357332309978689277,
+            "image": "catalog_export/Resistance_Dog/models/Genius.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blackbird",
+            "rarity_permille": 8,
+            "document_id": 5357227177769218818,
+            "image": "catalog_export/Resistance_Dog/models/Blackbird.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Take Flight",
+            "rarity_permille": 6,
+            "document_id": 5357313901748859218,
+            "image": "catalog_export/Resistance_Dog/models/Take_Flight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aviator",
+            "rarity_permille": 6,
+            "document_id": 5355162647119572852,
+            "image": "catalog_export/Resistance_Dog/models/Aviator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Future Savior",
+            "rarity_permille": 7,
+            "document_id": 5355312060441864685,
+            "image": "catalog_export/Resistance_Dog/models/Future_Savior.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eight Mile",
+            "rarity_permille": 7,
+            "document_id": 5354935902911112449,
+            "image": "catalog_export/Resistance_Dog/models/Eight_Mile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peacekeeper",
+            "rarity_permille": 7,
+            "document_id": 5354901165215626902,
+            "image": "catalog_export/Resistance_Dog/models/Peacekeeper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plague Doctor",
+            "rarity_permille": 8,
+            "document_id": 5355149216756840268,
+            "image": "catalog_export/Resistance_Dog/models/Plague_Doctor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valhalla",
+            "rarity_permille": 8,
+            "document_id": 5357282080336162346,
+            "image": "catalog_export/Resistance_Dog/models/Valhalla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Titan Slayer",
+            "rarity_permille": 7,
+            "document_id": 5354888048385501580,
+            "image": "catalog_export/Resistance_Dog/models/Titan_Slayer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Assassin",
+            "rarity_permille": 9,
+            "document_id": 5354793254162311355,
+            "image": "catalog_export/Resistance_Dog/models/Assassin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hologram",
+            "rarity_permille": 11,
+            "document_id": 5355053159813260283,
+            "image": "catalog_export/Resistance_Dog/models/Hologram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rorschach",
+            "rarity_permille": 7,
+            "document_id": 5357590330138995820,
+            "image": "catalog_export/Resistance_Dog/models/Rorschach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stencil",
+            "rarity_permille": 8,
+            "document_id": 5355093072944344639,
+            "image": "catalog_export/Resistance_Dog/models/Stencil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lightpaw",
+            "rarity_permille": 9,
+            "document_id": 5357395415933167404,
+            "image": "catalog_export/Resistance_Dog/models/Lightpaw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Raven",
+            "rarity_permille": 10,
+            "document_id": 5355317725503727227,
+            "image": "catalog_export/Resistance_Dog/models/Dark_Raven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dogfather",
+            "rarity_permille": 12,
+            "document_id": 5355015140762756378,
+            "image": "catalog_export/Resistance_Dog/models/Dogfather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arrakis",
+            "rarity_permille": 8,
+            "document_id": 5354955475077079806,
+            "image": "catalog_export/Resistance_Dog/models/Arrakis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Creeper",
+            "rarity_permille": 11,
+            "document_id": 5355018108585162576,
+            "image": "catalog_export/Resistance_Dog/models/Creeper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cocoon",
+            "rarity_permille": 11,
+            "document_id": 5355044655778015208,
+            "image": "catalog_export/Resistance_Dog/models/Cocoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spartacus",
+            "rarity_permille": 8,
+            "document_id": 5357390377936531918,
+            "image": "catalog_export/Resistance_Dog/models/Spartacus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Road Devil",
+            "rarity_permille": 9,
+            "document_id": 5357106970224539502,
+            "image": "catalog_export/Resistance_Dog/models/Road_Devil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frankenstein",
+            "rarity_permille": 8,
+            "document_id": 5357260085808638714,
+            "image": "catalog_export/Resistance_Dog/models/Frankenstein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Renegade",
+            "rarity_permille": 8,
+            "document_id": 5357048627388785136,
+            "image": "catalog_export/Resistance_Dog/models/Renegade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Turtle Ninja",
+            "rarity_permille": 11,
+            "document_id": 5357122792884056113,
+            "image": "catalog_export/Resistance_Dog/models/Turtle_Ninja.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shiny Armor",
+            "rarity_permille": 8,
+            "document_id": 5357592950069046773,
+            "image": "catalog_export/Resistance_Dog/models/Shiny_Armor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nishikigoi",
+            "rarity_permille": 7,
+            "document_id": 5355121484153007880,
+            "image": "catalog_export/Resistance_Dog/models/Nishikigoi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pharaoh",
+            "rarity_permille": 12,
+            "document_id": 5357096151201917931,
+            "image": "catalog_export/Resistance_Dog/models/Pharaoh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiger",
+            "rarity_permille": 8,
+            "document_id": 5357449446621752219,
+            "image": "catalog_export/Resistance_Dog/models/Tiger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Proxy Server",
+            "rarity_permille": 13,
+            "document_id": 5354920458208715174,
+            "image": "catalog_export/Resistance_Dog/models/Proxy_Server.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sheikh",
+            "rarity_permille": 15,
+            "document_id": 5357376612566344881,
+            "image": "catalog_export/Resistance_Dog/models/Sheikh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prometheus",
+            "rarity_permille": 8,
+            "document_id": 5354807732497067045,
+            "image": "catalog_export/Resistance_Dog/models/Prometheus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Supernova",
+            "rarity_permille": 14,
+            "document_id": 5357404585688345151,
+            "image": "catalog_export/Resistance_Dog/models/Supernova.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Samurai Onna",
+            "rarity_permille": 12,
+            "document_id": 5355328785044516553,
+            "image": "catalog_export/Resistance_Dog/models/Samurai_Onna.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Reforged",
+            "rarity_permille": 8,
+            "document_id": 5355268960445049489,
+            "image": "catalog_export/Resistance_Dog/models/Reforged.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyber Pilot",
+            "rarity_permille": 8,
+            "document_id": 5357515632067782421,
+            "image": "catalog_export/Resistance_Dog/models/Cyber_Pilot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyberpunk",
+            "rarity_permille": 10,
+            "document_id": 5355249255135095965,
+            "image": "catalog_export/Resistance_Dog/models/Cyberpunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rawhide",
+            "rarity_permille": 12,
+            "document_id": 5357084924157407908,
+            "image": "catalog_export/Resistance_Dog/models/Rawhide.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Legionnaire",
+            "rarity_permille": 9,
+            "document_id": 5357438644779003637,
+            "image": "catalog_export/Resistance_Dog/models/Legionnaire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hacker",
+            "rarity_permille": 13,
+            "document_id": 5357276200525931486,
+            "image": "catalog_export/Resistance_Dog/models/Hacker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Dog",
+            "rarity_permille": 9,
+            "document_id": 5357369272467239195,
+            "image": "catalog_export/Resistance_Dog/models/Mad_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dracula",
+            "rarity_permille": 17,
+            "document_id": 5357565114386001511,
+            "image": "catalog_export/Resistance_Dog/models/Dracula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solid Oak",
+            "rarity_permille": 9,
+            "document_id": 5355282755880004923,
+            "image": "catalog_export/Resistance_Dog/models/Solid_Oak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Agent D",
+            "rarity_permille": 13,
+            "document_id": 5355204183748291382,
+            "image": "catalog_export/Resistance_Dog/models/Agent_D.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dropout",
+            "rarity_permille": 12,
+            "document_id": 5354807272935566608,
+            "image": "catalog_export/Resistance_Dog/models/Dropout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "To The Moon",
+            "rarity_permille": 16,
+            "document_id": 5355311759794155669,
+            "image": "catalog_export/Resistance_Dog/models/To_The_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Spirit",
+            "rarity_permille": 15,
+            "document_id": 5354951171519852160,
+            "image": "catalog_export/Resistance_Dog/models/Crypto_Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Streamer",
+            "rarity_permille": 12,
+            "document_id": 5357041691016606173,
+            "image": "catalog_export/Resistance_Dog/models/Streamer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Squire",
+            "rarity_permille": 10,
+            "document_id": 5355029756536462980,
+            "image": "catalog_export/Resistance_Dog/models/Squire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Digital Rain",
+            "rarity_permille": 12,
+            "document_id": 5355131624570790905,
+            "image": "catalog_export/Resistance_Dog/models/Digital_Rain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prophet",
+            "rarity_permille": 12,
+            "document_id": 5357215121796014398,
+            "image": "catalog_export/Resistance_Dog/models/Prophet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gopnik",
+            "rarity_permille": 13,
+            "document_id": 5355182635897366929,
+            "image": "catalog_export/Resistance_Dog/models/Gopnik.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Netrunner",
+            "rarity_permille": 15,
+            "document_id": 5357501694898906594,
+            "image": "catalog_export/Resistance_Dog/models/Netrunner.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uncontrolled",
+            "rarity_permille": 11,
+            "document_id": 5354997157734688764,
+            "image": "catalog_export/Resistance_Dog/models/Uncontrolled.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Breaker",
+            "rarity_permille": 11,
+            "document_id": 5354893807936646005,
+            "image": "catalog_export/Resistance_Dog/models/Breaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vandal",
+            "rarity_permille": 11,
+            "document_id": 5355161972809710006,
+            "image": "catalog_export/Resistance_Dog/models/Vandal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caesar",
+            "rarity_permille": 15,
+            "document_id": 5357245255286564449,
+            "image": "catalog_export/Resistance_Dog/models/Caesar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bruce Lee",
+            "rarity_permille": 10,
+            "document_id": 5357285722468429167,
+            "image": "catalog_export/Resistance_Dog/models/Bruce_Lee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Rider",
+            "rarity_permille": 13,
+            "document_id": 5357303967489505070,
+            "image": "catalog_export/Resistance_Dog/models/Ghost_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shinobi",
+            "rarity_permille": 15,
+            "document_id": 5354986123963705521,
+            "image": "catalog_export/Resistance_Dog/models/Shinobi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Privateer",
+            "rarity_permille": 12,
+            "document_id": 5357191963332357893,
+            "image": "catalog_export/Resistance_Dog/models/Privateer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Desert Camo",
+            "rarity_permille": 10,
+            "document_id": 5357462872689520339,
+            "image": "catalog_export/Resistance_Dog/models/Desert_Camo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "French Rebel",
+            "rarity_permille": 8,
+            "document_id": 5357574988515814370,
+            "image": "catalog_export/Resistance_Dog/models/French_Rebel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raincoat",
+            "rarity_permille": 12,
+            "document_id": 5357557314725392174,
+            "image": "catalog_export/Resistance_Dog/models/Raincoat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Geisha",
+            "rarity_permille": 17,
+            "document_id": 5354977052992775800,
+            "image": "catalog_export/Resistance_Dog/models/Geisha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wolf Shaman",
+            "rarity_permille": 13,
+            "document_id": 5355013792143025232,
+            "image": "catalog_export/Resistance_Dog/models/Wolf_Shaman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leader",
+            "rarity_permille": 11,
+            "document_id": 5354896634025125858,
+            "image": "catalog_export/Resistance_Dog/models/Leader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultras",
+            "rarity_permille": 17,
+            "document_id": 5357432825098317047,
+            "image": "catalog_export/Resistance_Dog/models/Ultras.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Druid",
+            "rarity_permille": 14,
+            "document_id": 5357483205064698209,
+            "image": "catalog_export/Resistance_Dog/models/Druid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yin Yang",
+            "rarity_permille": null,
+            "document_id": 5355146274704240046,
+            "image": "catalog_export/Resistance_Dog/models/Yin_Yang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Designer Dog",
+            "rarity_permille": null,
+            "document_id": 5355145986941431593,
+            "image": "catalog_export/Resistance_Dog/models/Designer_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Satoshi",
+            "rarity_permille": null,
+            "document_id": 5354824946725992400,
+            "image": "catalog_export/Resistance_Dog/models/Satoshi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Guard Dog",
+            "rarity_permille": null,
+            "document_id": 5355143113608307989,
+            "image": "catalog_export/Resistance_Dog/models/Guard_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aura",
+            "rarity_permille": null,
+            "document_id": 5386618463609465755,
+            "image": "catalog_export/Resistance_Dog/models/Aura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Walker",
+            "rarity_permille": null,
+            "document_id": 5355176601468313787,
+            "image": "catalog_export/Resistance_Dog/models/Ice_Walker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electric Purple",
+            "rarity_permille": null,
+            "document_id": 5355262337605478884,
+            "image": "catalog_export/Resistance_Dog/models/Electric_Purple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome",
+            "rarity_permille": null,
+            "document_id": 5366474955322074354,
+            "image": "catalog_export/Resistance_Dog/models/Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grim Reaper",
+            "rarity_permille": null,
+            "document_id": 5357131163775314933,
+            "image": "catalog_export/Resistance_Dog/models/Grim_Reaper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Short Circuit",
+            "rarity_permille": null,
+            "document_id": 5357147295672477943,
+            "image": "catalog_export/Resistance_Dog/models/Short_Circuit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Graffiti",
+            "rarity_permille": null,
+            "document_id": 5354859461083180748,
+            "image": "catalog_export/Resistance_Dog/models/Graffiti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anubis",
+            "rarity_permille": null,
+            "document_id": 5357515709377193172,
+            "image": "catalog_export/Resistance_Dog/models/Anubis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Diamond",
+            "rarity_permille": null,
+            "document_id": 5354825161474354460,
+            "image": "catalog_export/Resistance_Dog/models/Black_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velour",
+            "rarity_permille": null,
+            "document_id": 5354808114749156664,
+            "image": "catalog_export/Resistance_Dog/models/Velour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Justice",
+            "rarity_permille": null,
+            "document_id": 5384460654860082877,
+            "image": "catalog_export/Resistance_Dog/models/Justice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inferno",
+            "rarity_permille": null,
+            "document_id": 5355012649681725675,
+            "image": "catalog_export/Resistance_Dog/models/Inferno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": null,
+            "document_id": 5355116935782641033,
+            "image": "catalog_export/Resistance_Dog/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angelic",
+            "rarity_permille": null,
+            "document_id": 5357566179537888870,
+            "image": "catalog_export/Resistance_Dog/models/Angelic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monument",
+            "rarity_permille": null,
+            "document_id": 5355339904714844352,
+            "image": "catalog_export/Resistance_Dog/models/Monument.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The King",
+            "rarity_permille": null,
+            "document_id": 5357386499581061292,
+            "image": "catalog_export/Resistance_Dog/models/The_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Volcano",
+            "rarity_permille": null,
+            "document_id": 5357076909748431343,
+            "image": "catalog_export/Resistance_Dog/models/Volcano.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebel",
+            "rarity_permille": null,
+            "document_id": 5357542849275539413,
+            "image": "catalog_export/Resistance_Dog/models/Rebel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby",
+            "rarity_permille": null,
+            "document_id": 5357080358607170901,
+            "image": "catalog_export/Resistance_Dog/models/Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shadow Step",
+            "rarity_permille": null,
+            "document_id": 5386365322532006835,
+            "image": "catalog_export/Resistance_Dog/models/Shadow_Step.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Cloud",
+            "rarity_permille": null,
+            "document_id": 5355278521042252542,
+            "image": "catalog_export/Resistance_Dog/models/Pink_Cloud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Outline",
+            "rarity_permille": null,
+            "document_id": 5355335055696769653,
+            "image": "catalog_export/Resistance_Dog/models/Outline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violent Pink",
+            "rarity_permille": null,
+            "document_id": 5355132148556802634,
+            "image": "catalog_export/Resistance_Dog/models/Violent_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": null,
+            "document_id": 5357292177804277462,
+            "image": "catalog_export/Resistance_Dog/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Titanium",
+            "rarity_permille": null,
+            "document_id": 5366502009321073055,
+            "image": "catalog_export/Resistance_Dog/models/Titanium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal",
+            "rarity_permille": null,
+            "document_id": 5357424574466142830,
+            "image": "catalog_export/Resistance_Dog/models/Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Resisted",
+            "rarity_permille": null,
+            "document_id": 5355308688892542226,
+            "image": "catalog_export/Resistance_Dog/models/Resisted.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,357 @@
+{
+    "collection": "Pool Float",
+    "gift_id": 5832644211639321671,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Luxury Yacht",
+            "rarity_permille": 5,
+            "document_id": 5278234487153530919,
+            "image": "catalog_export/Pool_Float/models/Luxury_Yacht.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baywatch",
+            "rarity_permille": 5,
+            "document_id": 5258496256275159951,
+            "image": "catalog_export/Pool_Float/models/Baywatch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nessie",
+            "rarity_permille": 5,
+            "document_id": 5278684561071446079,
+            "image": "catalog_export/Pool_Float/models/Nessie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Going Merry",
+            "rarity_permille": 10,
+            "document_id": 5278683903941449463,
+            "image": "catalog_export/Pool_Float/models/Going_Merry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pool King",
+            "rarity_permille": 10,
+            "document_id": 5280647227981730471,
+            "image": "catalog_export/Pool_Float/models/Pool_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gzhel",
+            "rarity_permille": 10,
+            "document_id": 5280961284580349280,
+            "image": "catalog_export/Pool_Float/models/Gzhel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Khokhloma",
+            "rarity_permille": 10,
+            "document_id": 5235564485283979495,
+            "image": "catalog_export/Pool_Float/models/Khokhloma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pool Pepe",
+            "rarity_permille": 10,
+            "document_id": 5197672265164034568,
+            "image": "catalog_export/Pool_Float/models/Pool_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stretching",
+            "rarity_permille": 10,
+            "document_id": 5275999197194149730,
+            "image": "catalog_export/Pool_Float/models/Stretching.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kitsune",
+            "rarity_permille": 10,
+            "document_id": 5217440543633609019,
+            "image": "catalog_export/Pool_Float/models/Kitsune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skibidi",
+            "rarity_permille": 15,
+            "document_id": 5278227065450042906,
+            "image": "catalog_export/Pool_Float/models/Skibidi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Slick Track",
+            "rarity_permille": 15,
+            "document_id": 5278759602740040411,
+            "image": "catalog_export/Pool_Float/models/Slick_Track.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Safari",
+            "rarity_permille": 15,
+            "document_id": 5229082104029024712,
+            "image": "catalog_export/Pool_Float/models/Safari.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anubis",
+            "rarity_permille": 15,
+            "document_id": 5233252044827038778,
+            "image": "catalog_export/Pool_Float/models/Anubis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peach Shake",
+            "rarity_permille": 15,
+            "document_id": 5272009314310067598,
+            "image": "catalog_export/Pool_Float/models/Peach_Shake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Homer",
+            "rarity_permille": 15,
+            "document_id": 5271931223214690462,
+            "image": "catalog_export/Pool_Float/models/Homer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Los Muertos",
+            "rarity_permille": 15,
+            "document_id": 5280658231687945555,
+            "image": "catalog_export/Pool_Float/models/Los_Muertos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hong Long",
+            "rarity_permille": 15,
+            "document_id": 5244507878504568401,
+            "image": "catalog_export/Pool_Float/models/Hong_Long.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Whale",
+            "rarity_permille": 15,
+            "document_id": 5217434513499528722,
+            "image": "catalog_export/Pool_Float/models/Crypto_Whale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cash Flow",
+            "rarity_permille": 15,
+            "document_id": 5217822452125567382,
+            "image": "catalog_export/Pool_Float/models/Cash_Flow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Water Tank",
+            "rarity_permille": 15,
+            "document_id": 5197255550257110756,
+            "image": "catalog_export/Pool_Float/models/Water_Tank.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Water Scooter",
+            "rarity_permille": 15,
+            "document_id": 5280717643970548569,
+            "image": "catalog_export/Pool_Float/models/Water_Scooter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stonks",
+            "rarity_permille": 20,
+            "document_id": 5278395028736088983,
+            "image": "catalog_export/Pool_Float/models/Stonks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Motorboat",
+            "rarity_permille": 20,
+            "document_id": 5424607853069505560,
+            "image": "catalog_export/Pool_Float/models/Motorboat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pool Party",
+            "rarity_permille": 20,
+            "document_id": 5280864703650763155,
+            "image": "catalog_export/Pool_Float/models/Pool_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leonardo",
+            "rarity_permille": 20,
+            "document_id": 5280608513146527034,
+            "image": "catalog_export/Pool_Float/models/Leonardo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bald Eagle",
+            "rarity_permille": 20,
+            "document_id": 5424957957328634848,
+            "image": "catalog_export/Pool_Float/models/Bald_Eagle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco",
+            "rarity_permille": 20,
+            "document_id": 5213092898563722066,
+            "image": "catalog_export/Pool_Float/models/Disco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pigeon",
+            "rarity_permille": 20,
+            "document_id": 5258391506317776960,
+            "image": "catalog_export/Pool_Float/models/Pigeon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toucan",
+            "rarity_permille": 25,
+            "document_id": 5327846483318312067,
+            "image": "catalog_export/Pool_Float/models/Toucan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Duck Boss",
+            "rarity_permille": 25,
+            "document_id": 5402485258211859739,
+            "image": "catalog_export/Pool_Float/models/Duck_Boss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Peacock",
+            "rarity_permille": 25,
+            "document_id": 5404501938630854922,
+            "image": "catalog_export/Pool_Float/models/Royal_Peacock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rescue Mission",
+            "rarity_permille": 25,
+            "document_id": 5281010019574256598,
+            "image": "catalog_export/Pool_Float/models/Rescue_Mission.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mojito",
+            "rarity_permille": 25,
+            "document_id": 5276016974063770668,
+            "image": "catalog_export/Pool_Float/models/Mojito.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pelican Decoy",
+            "rarity_permille": 25,
+            "document_id": 5278230978165248592,
+            "image": "catalog_export/Pool_Float/models/Pelican_Decoy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Giant Panda",
+            "rarity_permille": 25,
+            "document_id": 5215181528274867542,
+            "image": "catalog_export/Pool_Float/models/Giant_Panda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Palm Beach",
+            "rarity_permille": 30,
+            "document_id": 5334871980367717282,
+            "image": "catalog_export/Pool_Float/models/Palm_Beach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lizard",
+            "rarity_permille": 30,
+            "document_id": 5363793864937209930,
+            "image": "catalog_export/Pool_Float/models/Lizard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sebastian",
+            "rarity_permille": 30,
+            "document_id": 5231043117376900268,
+            "image": "catalog_export/Pool_Float/models/Sebastian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Swan",
+            "rarity_permille": 30,
+            "document_id": 5278638334338440172,
+            "image": "catalog_export/Pool_Float/models/Dark_Swan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Private Jet",
+            "rarity_permille": 30,
+            "document_id": 5213217156262566499,
+            "image": "catalog_export/Pool_Float/models/Private_Jet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alpaca",
+            "rarity_permille": 30,
+            "document_id": 5231044612025520227,
+            "image": "catalog_export/Pool_Float/models/Alpaca.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Balloon Dog",
+            "rarity_permille": 30,
+            "document_id": 5242207266387561176,
+            "image": "catalog_export/Pool_Float/models/Balloon_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Show Seal",
+            "rarity_permille": 30,
+            "document_id": 5425048237541199984,
+            "image": "catalog_export/Pool_Float/models/Show_Seal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 30,
+            "document_id": 5321370613233778489,
+            "image": "catalog_export/Pool_Float/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Cobra",
+            "rarity_permille": 30,
+            "document_id": 5420570072710155956,
+            "image": "catalog_export/Pool_Float/models/Golden_Cobra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucky Dragon",
+            "rarity_permille": 30,
+            "document_id": 5422762992817179632,
+            "image": "catalog_export/Pool_Float/models/Lucky_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Giraffe",
+            "rarity_permille": 30,
+            "document_id": 5404565817679447930,
+            "image": "catalog_export/Pool_Float/models/Giraffe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quacky",
+            "rarity_permille": 30,
+            "document_id": 5420158155281699536,
+            "image": "catalog_export/Pool_Float/models/Quacky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Air Bunny",
+            "rarity_permille": 30,
+            "document_id": 5402513196974117959,
+            "image": "catalog_export/Pool_Float/models/Air_Bunny.tgs",
+            "downloaded": true
+        }
+    ]
+}

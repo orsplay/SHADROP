@@ -1,0 +1,427 @@
+{
+    "collection": "Liberty Figure",
+    "gift_id": 5999298447486747746,
+    "models_count": 60,
+    "models": [
+        {
+            "name": "Marilyn",
+            "rarity_permille": 5,
+            "document_id": 5283065152835458743,
+            "image": "catalog_export/Liberty_Figure/models/Marilyn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Homeland",
+            "rarity_permille": 5,
+            "document_id": 5309952013180639684,
+            "image": "catalog_export/Liberty_Figure/models/Homeland.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "iFather",
+            "rarity_permille": 5,
+            "document_id": 5280767985282229276,
+            "image": "catalog_export/Liberty_Figure/models/iFather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baywatch",
+            "rarity_permille": 5,
+            "document_id": 5291906686611661221,
+            "image": "catalog_export/Liberty_Figure/models/Baywatch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "MAGA",
+            "rarity_permille": 5,
+            "document_id": 5312127379756324819,
+            "image": "catalog_export/Liberty_Figure/models/MAGA.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebel Royal",
+            "rarity_permille": 5,
+            "document_id": 5282849493937597536,
+            "image": "catalog_export/Liberty_Figure/models/Rebel_Royal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astronaut",
+            "rarity_permille": 10,
+            "document_id": 5350345437570180991,
+            "image": "catalog_export/Liberty_Figure/models/Astronaut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uncle Sam",
+            "rarity_permille": 10,
+            "document_id": 5332770951085991320,
+            "image": "catalog_export/Liberty_Figure/models/Uncle_Sam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Justice",
+            "rarity_permille": 10,
+            "document_id": 5352573967251053924,
+            "image": "catalog_export/Liberty_Figure/models/Justice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jacqueline",
+            "rarity_permille": 10,
+            "document_id": 5352816040197789863,
+            "image": "catalog_export/Liberty_Figure/models/Jacqueline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miss USA",
+            "rarity_permille": 10,
+            "document_id": 5305448246049545835,
+            "image": "catalog_export/Liberty_Figure/models/Miss_USA.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jester",
+            "rarity_permille": 10,
+            "document_id": 5350579861180161342,
+            "image": "catalog_export/Liberty_Figure/models/Jester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King of Rock",
+            "rarity_permille": 10,
+            "document_id": 5310130889978583274,
+            "image": "catalog_export/Liberty_Figure/models/King_of_Rock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burger Queen",
+            "rarity_permille": 10,
+            "document_id": 5350823020753624781,
+            "image": "catalog_export/Liberty_Figure/models/Burger_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Psycho",
+            "rarity_permille": 10,
+            "document_id": 5312080689166851707,
+            "image": "catalog_export/Liberty_Figure/models/Psycho.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Excelsior",
+            "rarity_permille": 10,
+            "document_id": 5282978600654512213,
+            "image": "catalog_export/Liberty_Figure/models/Excelsior.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warhol",
+            "rarity_permille": 10,
+            "document_id": 5291955619174064961,
+            "image": "catalog_export/Liberty_Figure/models/Warhol.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oppenheimer",
+            "rarity_permille": 10,
+            "document_id": 5312055615147778823,
+            "image": "catalog_export/Liberty_Figure/models/Oppenheimer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonwalker",
+            "rarity_permille": 10,
+            "document_id": 5282842140953583216,
+            "image": "catalog_export/Liberty_Figure/models/Moonwalker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Columbia",
+            "rarity_permille": 15,
+            "document_id": 5328215850505774753,
+            "image": "catalog_export/Liberty_Figure/models/Columbia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Street Beats",
+            "rarity_permille": 15,
+            "document_id": 5314262785956292128,
+            "image": "catalog_export/Liberty_Figure/models/Street_Beats.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Block Lady",
+            "rarity_permille": 15,
+            "document_id": 5316629905641873387,
+            "image": "catalog_export/Liberty_Figure/models/Block_Lady.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 15,
+            "document_id": 5307519008696738417,
+            "image": "catalog_export/Liberty_Figure/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Independence",
+            "rarity_permille": 15,
+            "document_id": 5350388851099607746,
+            "image": "catalog_export/Liberty_Figure/models/Independence.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin",
+            "rarity_permille": 15,
+            "document_id": 5352583751186558229,
+            "image": "catalog_export/Liberty_Figure/models/Pumpkin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rebellion",
+            "rarity_permille": 15,
+            "document_id": 5282870762615645383,
+            "image": "catalog_export/Liberty_Figure/models/Rebellion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hippie",
+            "rarity_permille": 15,
+            "document_id": 5330341043273507610,
+            "image": "catalog_export/Liberty_Figure/models/Hippie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Earhart",
+            "rarity_permille": 15,
+            "document_id": 5285350749746800626,
+            "image": "catalog_export/Liberty_Figure/models/Earhart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Washington",
+            "rarity_permille": 15,
+            "document_id": 5282816053322229033,
+            "image": "catalog_export/Liberty_Figure/models/Washington.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Edison",
+            "rarity_permille": 15,
+            "document_id": 5305532397343775871,
+            "image": "catalog_export/Liberty_Figure/models/Edison.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ford",
+            "rarity_permille": 15,
+            "document_id": 5319170507646477883,
+            "image": "catalog_export/Liberty_Figure/models/Ford.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tesla",
+            "rarity_permille": 15,
+            "document_id": 5319251326046086752,
+            "image": "catalog_export/Liberty_Figure/models/Tesla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jordan",
+            "rarity_permille": 15,
+            "document_id": 5305246893687741878,
+            "image": "catalog_export/Liberty_Figure/models/Jordan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lincoln",
+            "rarity_permille": 15,
+            "document_id": 5285032282216770197,
+            "image": "catalog_export/Liberty_Figure/models/Lincoln.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ali",
+            "rarity_permille": 15,
+            "document_id": 5307706647227966064,
+            "image": "catalog_export/Liberty_Figure/models/Ali.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quarterback",
+            "rarity_permille": 20,
+            "document_id": 5314345507026410626,
+            "image": "catalog_export/Liberty_Figure/models/Quarterback.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deputy",
+            "rarity_permille": 20,
+            "document_id": 5323630221298014770,
+            "image": "catalog_export/Liberty_Figure/models/Deputy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cowboy",
+            "rarity_permille": 20,
+            "document_id": 5282883995409884984,
+            "image": "catalog_export/Liberty_Figure/models/Cowboy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chieftain",
+            "rarity_permille": 20,
+            "document_id": 5316787865949085807,
+            "image": "catalog_export/Liberty_Figure/models/Chieftain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 20,
+            "document_id": 5287693392413761650,
+            "image": "catalog_export/Liberty_Figure/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Girl Scout",
+            "rarity_permille": 20,
+            "document_id": 5282771909648357919,
+            "image": "catalog_export/Liberty_Figure/models/Girl_Scout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Rush",
+            "rarity_permille": 20,
+            "document_id": 5305591143906453529,
+            "image": "catalog_export/Liberty_Figure/models/Gold_Rush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Treant",
+            "rarity_permille": 20,
+            "document_id": 5352827628019554732,
+            "image": "catalog_export/Liberty_Figure/models/Treant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gearhead",
+            "rarity_permille": 20,
+            "document_id": 5318895088573652224,
+            "image": "catalog_export/Liberty_Figure/models/Gearhead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Columbus",
+            "rarity_permille": 20,
+            "document_id": 5305721294300422158,
+            "image": "catalog_export/Liberty_Figure/models/Columbus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plushie",
+            "rarity_permille": 20,
+            "document_id": 5195115217729656580,
+            "image": "catalog_export/Liberty_Figure/models/Plushie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Porcelain",
+            "rarity_permille": 20,
+            "document_id": 5352935139640910457,
+            "image": "catalog_export/Liberty_Figure/models/Red_Porcelain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hula Girl",
+            "rarity_permille": 25,
+            "document_id": 5318924504804667812,
+            "image": "catalog_export/Liberty_Figure/models/Hula_Girl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pitcher",
+            "rarity_permille": 25,
+            "document_id": 5289999510678840486,
+            "image": "catalog_export/Liberty_Figure/models/Pitcher.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Settler",
+            "rarity_permille": 25,
+            "document_id": 5318828559530237559,
+            "image": "catalog_export/Liberty_Figure/models/Settler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "West Egg",
+            "rarity_permille": 25,
+            "document_id": 5287529346137890448,
+            "image": "catalog_export/Liberty_Figure/models/West_Egg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Quartz",
+            "rarity_permille": 25,
+            "document_id": 5287649420538585059,
+            "image": "catalog_export/Liberty_Figure/models/Rose_Quartz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Opal",
+            "rarity_permille": 25,
+            "document_id": 5289691926595940804,
+            "image": "catalog_export/Liberty_Figure/models/Fire_Opal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peridot",
+            "rarity_permille": 30,
+            "document_id": 5350775806178141079,
+            "image": "catalog_export/Liberty_Figure/models/Peridot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 30,
+            "document_id": 5287346036933699345,
+            "image": "catalog_export/Liberty_Figure/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Queen",
+            "rarity_permille": 30,
+            "document_id": 5323433520385792658,
+            "image": "catalog_export/Liberty_Figure/models/Ice_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Torch",
+            "rarity_permille": 30,
+            "document_id": 5287764487007418007,
+            "image": "catalog_export/Liberty_Figure/models/Golden_Torch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Flame",
+            "rarity_permille": 30,
+            "document_id": 5273759676691946625,
+            "image": "catalog_export/Liberty_Figure/models/Ruby_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquamarine",
+            "rarity_permille": 30,
+            "document_id": 5278678230289655713,
+            "image": "catalog_export/Liberty_Figure/models/Aquamarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carrara",
+            "rarity_permille": 30,
+            "document_id": 5289529594012019195,
+            "image": "catalog_export/Liberty_Figure/models/Carrara.tgs",
+            "downloaded": true
+        }
+    ]
+}

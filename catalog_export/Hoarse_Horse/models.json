@@ -1,0 +1,826 @@
+{
+    "collection": "Hoarse Horse",
+    "gift_id": 5956308547863052791,
+    "models_count": 117,
+    "models": [
+        {
+            "name": "Deadline",
+            "rarity_permille": 6,
+            "document_id": 5422745520890226807,
+            "image": "catalog_export/Hoarse_Horse/models/Deadline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apocalypse",
+            "rarity_permille": 7,
+            "document_id": 5431463733270459349,
+            "image": "catalog_export/Hoarse_Horse/models/Apocalypse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gym Legend",
+            "rarity_permille": 5,
+            "document_id": 5195146502271443618,
+            "image": "catalog_export/Hoarse_Horse/models/Gym_Legend.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Void",
+            "rarity_permille": 6,
+            "document_id": 5195143551628914864,
+            "image": "catalog_export/Hoarse_Horse/models/Void.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dymkovo",
+            "rarity_permille": 10,
+            "document_id": 5454085467752411897,
+            "image": "catalog_export/Hoarse_Horse/models/Dymkovo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minehorse",
+            "rarity_permille": 14,
+            "document_id": 5210898449448348243,
+            "image": "catalog_export/Hoarse_Horse/models/Minehorse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dynamics",
+            "rarity_permille": 10,
+            "document_id": 5458553273122334473,
+            "image": "catalog_export/Hoarse_Horse/models/Dynamics.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 12,
+            "document_id": 5188182496268826663,
+            "image": "catalog_export/Hoarse_Horse/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodstone",
+            "rarity_permille": 9,
+            "document_id": 5190683412775612721,
+            "image": "catalog_export/Hoarse_Horse/models/Bloodstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal",
+            "rarity_permille": 11,
+            "document_id": 5190764647787051341,
+            "image": "catalog_export/Hoarse_Horse/models/Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midas Stripes",
+            "rarity_permille": 10,
+            "document_id": 5208437665115975885,
+            "image": "catalog_export/Hoarse_Horse/models/Midas_Stripes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellfire",
+            "rarity_permille": 12,
+            "document_id": 5210753855079362389,
+            "image": "catalog_export/Hoarse_Horse/models/Hellfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meme Legend",
+            "rarity_permille": 13,
+            "document_id": 5422725802695371510,
+            "image": "catalog_export/Hoarse_Horse/models/Meme_Legend.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Automaton",
+            "rarity_permille": 14,
+            "document_id": 5381809573411729029,
+            "image": "catalog_export/Hoarse_Horse/models/Automaton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Rush",
+            "rarity_permille": 15,
+            "document_id": 5386850898649589401,
+            "image": "catalog_export/Hoarse_Horse/models/Gold_Rush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Longma",
+            "rarity_permille": 17,
+            "document_id": 5431884348007688059,
+            "image": "catalog_export/Hoarse_Horse/models/Red_Longma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shou",
+            "rarity_permille": 13,
+            "document_id": 5363911263573287642,
+            "image": "catalog_export/Hoarse_Horse/models/Shou.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scandi",
+            "rarity_permille": 13,
+            "document_id": 5379820256229370397,
+            "image": "catalog_export/Hoarse_Horse/models/Scandi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mahogany",
+            "rarity_permille": 12,
+            "document_id": 5458920866488296476,
+            "image": "catalog_export/Hoarse_Horse/models/Mahogany.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kintsugi",
+            "rarity_permille": 13,
+            "document_id": 5391340397899327373,
+            "image": "catalog_export/Hoarse_Horse/models/Kintsugi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Origami",
+            "rarity_permille": 14,
+            "document_id": 5438154497748677471,
+            "image": "catalog_export/Hoarse_Horse/models/Origami.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Terrazzo",
+            "rarity_permille": 17,
+            "document_id": 5210948155104863257,
+            "image": "catalog_export/Hoarse_Horse/models/Terrazzo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dynasty",
+            "rarity_permille": 15,
+            "document_id": 5211051633751933623,
+            "image": "catalog_export/Hoarse_Horse/models/Dynasty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Treasure",
+            "rarity_permille": 16,
+            "document_id": 5411449005282475612,
+            "image": "catalog_export/Hoarse_Horse/models/Sweet_Treasure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Antique",
+            "rarity_permille": 19,
+            "document_id": 5431790150784952401,
+            "image": "catalog_export/Hoarse_Horse/models/Antique.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chromium",
+            "rarity_permille": 17,
+            "document_id": 5210928935126216948,
+            "image": "catalog_export/Hoarse_Horse/models/Chromium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champagne",
+            "rarity_permille": 19,
+            "document_id": 5210751643171204311,
+            "image": "catalog_export/Hoarse_Horse/models/Champagne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Porcelain",
+            "rarity_permille": 15,
+            "document_id": 5384331140121275230,
+            "image": "catalog_export/Hoarse_Horse/models/Porcelain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 20,
+            "document_id": 5363961274172484038,
+            "image": "catalog_export/Hoarse_Horse/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twinkle Pony",
+            "rarity_permille": 21,
+            "document_id": 5211053918674527990,
+            "image": "catalog_export/Hoarse_Horse/models/Twinkle_Pony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Protein",
+            "rarity_permille": 21,
+            "document_id": 5211068766376471143,
+            "image": "catalog_export/Hoarse_Horse/models/Protein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holly Jolly",
+            "rarity_permille": 24,
+            "document_id": 5377379714077861726,
+            "image": "catalog_export/Hoarse_Horse/models/Holly_Jolly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ceramic",
+            "rarity_permille": 16,
+            "document_id": 5364102342373318567,
+            "image": "catalog_export/Hoarse_Horse/models/Ceramic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Akhal-Teke",
+            "rarity_permille": 22,
+            "document_id": 5411567490545261037,
+            "image": "catalog_export/Hoarse_Horse/models/Akhal-Teke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Troy",
+            "rarity_permille": 25,
+            "document_id": 5438595058314030832,
+            "image": "catalog_export/Hoarse_Horse/models/Troy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cavalry",
+            "rarity_permille": 24,
+            "document_id": 5363798580811312246,
+            "image": "catalog_export/Hoarse_Horse/models/Cavalry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eco",
+            "rarity_permille": 23,
+            "document_id": 5364058409152848960,
+            "image": "catalog_export/Hoarse_Horse/models/Eco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carnival",
+            "rarity_permille": 25,
+            "document_id": 5208485768749690044,
+            "image": "catalog_export/Hoarse_Horse/models/Carnival.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Expressionism",
+            "rarity_permille": 28,
+            "document_id": 5440609569774546717,
+            "image": "catalog_export/Hoarse_Horse/models/Expressionism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gzhel",
+            "rarity_permille": 26,
+            "document_id": 5334711370065686562,
+            "image": "catalog_export/Hoarse_Horse/models/Gzhel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "My Pony",
+            "rarity_permille": 37,
+            "document_id": 5208804859049982629,
+            "image": "catalog_export/Hoarse_Horse/models/My_Pony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carousel",
+            "rarity_permille": 26,
+            "document_id": 5435879075614862156,
+            "image": "catalog_export/Hoarse_Horse/models/Carousel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Metal Hoof",
+            "rarity_permille": 28,
+            "document_id": 5391073186509006883,
+            "image": "catalog_export/Hoarse_Horse/models/Metal_Hoof.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rawhide",
+            "rarity_permille": 24,
+            "document_id": 5438569198315941839,
+            "image": "catalog_export/Hoarse_Horse/models/Rawhide.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brick Steed",
+            "rarity_permille": 24,
+            "document_id": 5208567970128769126,
+            "image": "catalog_export/Hoarse_Horse/models/Brick_Steed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Totem",
+            "rarity_permille": 27,
+            "document_id": 5208747598545987742,
+            "image": "catalog_export/Hoarse_Horse/models/Totem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Incitatus",
+            "rarity_permille": 31,
+            "document_id": 5413553178480259269,
+            "image": "catalog_export/Hoarse_Horse/models/Incitatus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Charger",
+            "rarity_permille": 37,
+            "document_id": 5454108746475156135,
+            "image": "catalog_export/Hoarse_Horse/models/Charger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Detective",
+            "rarity_permille": 36,
+            "document_id": 5379975742635418950,
+            "image": "catalog_export/Hoarse_Horse/models/Detective.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Qilin",
+            "rarity_permille": null,
+            "document_id": 5192722822161541368,
+            "image": "catalog_export/Hoarse_Horse/models/Qilin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Conquest",
+            "rarity_permille": null,
+            "document_id": 5192801647696326433,
+            "image": "catalog_export/Hoarse_Horse/models/Conquest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "War",
+            "rarity_permille": null,
+            "document_id": 5201765317457521887,
+            "image": "catalog_export/Hoarse_Horse/models/War.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Mare",
+            "rarity_permille": null,
+            "document_id": 5188501779842639167,
+            "image": "catalog_export/Hoarse_Horse/models/Night_Mare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Death",
+            "rarity_permille": null,
+            "document_id": 5204054547911192438,
+            "image": "catalog_export/Hoarse_Horse/models/Death.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Famine",
+            "rarity_permille": null,
+            "document_id": 5192758131087682659,
+            "image": "catalog_export/Hoarse_Horse/models/Famine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astral Strider",
+            "rarity_permille": null,
+            "document_id": 5474183737149269014,
+            "image": "catalog_export/Hoarse_Horse/models/Astral_Strider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Steed",
+            "rarity_permille": null,
+            "document_id": 5192660051214513763,
+            "image": "catalog_export/Hoarse_Horse/models/Dark_Steed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sleipnir",
+            "rarity_permille": null,
+            "document_id": 5474283689628183019,
+            "image": "catalog_export/Hoarse_Horse/models/Sleipnir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jersey Devil",
+            "rarity_permille": null,
+            "document_id": 5211105393857572414,
+            "image": "catalog_export/Hoarse_Horse/models/Jersey_Devil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amber Sunstone",
+            "rarity_permille": null,
+            "document_id": 5195057781132011309,
+            "image": "catalog_export/Hoarse_Horse/models/Amber_Sunstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cream Wing",
+            "rarity_permille": null,
+            "document_id": 5208492885510500133,
+            "image": "catalog_export/Hoarse_Horse/models/Cream_Wing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Borealis",
+            "rarity_permille": null,
+            "document_id": 5474671117153121027,
+            "image": "catalog_export/Hoarse_Horse/models/Borealis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": null,
+            "document_id": 5188502041835644385,
+            "image": "catalog_export/Hoarse_Horse/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Great Khan",
+            "rarity_permille": null,
+            "document_id": 5199727587403806081,
+            "image": "catalog_export/Hoarse_Horse/models/Great_Khan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prisoner",
+            "rarity_permille": null,
+            "document_id": 5190732255143701626,
+            "image": "catalog_export/Hoarse_Horse/models/Prisoner.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hyrule Gold",
+            "rarity_permille": null,
+            "document_id": 5195375969489166113,
+            "image": "catalog_export/Hoarse_Horse/models/Hyrule_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Urban Rebel",
+            "rarity_permille": null,
+            "document_id": 5474172162212409696,
+            "image": "catalog_export/Hoarse_Horse/models/Urban_Rebel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kelpie",
+            "rarity_permille": null,
+            "document_id": 5194953078419271961,
+            "image": "catalog_export/Hoarse_Horse/models/Kelpie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Griffin",
+            "rarity_permille": null,
+            "document_id": 5195169566245829215,
+            "image": "catalog_export/Hoarse_Horse/models/Griffin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Mane",
+            "rarity_permille": null,
+            "document_id": 5474365787928047350,
+            "image": "catalog_export/Hoarse_Horse/models/Bronze_Mane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Areion",
+            "rarity_permille": null,
+            "document_id": 5474257159615197198,
+            "image": "catalog_export/Hoarse_Horse/models/Areion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arabian",
+            "rarity_permille": null,
+            "document_id": 5195083306122653575,
+            "image": "catalog_export/Hoarse_Horse/models/Arabian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yin-Yang",
+            "rarity_permille": null,
+            "document_id": 5192974876612276425,
+            "image": "catalog_export/Hoarse_Horse/models/Yin-Yang.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silverglow",
+            "rarity_permille": null,
+            "document_id": 5474628369343627640,
+            "image": "catalog_export/Hoarse_Horse/models/Silverglow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tziminchac",
+            "rarity_permille": null,
+            "document_id": 5195445294556294295,
+            "image": "catalog_export/Hoarse_Horse/models/Tziminchac.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prismatic",
+            "rarity_permille": null,
+            "document_id": 5192922374932048925,
+            "image": "catalog_export/Hoarse_Horse/models/Prismatic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Draco Flame",
+            "rarity_permille": null,
+            "document_id": 5208539309812002521,
+            "image": "catalog_export/Hoarse_Horse/models/Draco_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightbreaker",
+            "rarity_permille": null,
+            "document_id": 5197274989279096717,
+            "image": "catalog_export/Hoarse_Horse/models/Nightbreaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doom Knight",
+            "rarity_permille": null,
+            "document_id": 5192818891990021194,
+            "image": "catalog_export/Hoarse_Horse/models/Doom_Knight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Argymak",
+            "rarity_permille": null,
+            "document_id": 5190831228370068125,
+            "image": "catalog_export/Hoarse_Horse/models/Argymak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lamassu",
+            "rarity_permille": null,
+            "document_id": 5210793312943909616,
+            "image": "catalog_export/Hoarse_Horse/models/Lamassu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gaussian Splat",
+            "rarity_permille": null,
+            "document_id": 5188526853861712544,
+            "image": "catalog_export/Hoarse_Horse/models/Gaussian_Splat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Metallic Soul",
+            "rarity_permille": null,
+            "document_id": 5474563768740525063,
+            "image": "catalog_export/Hoarse_Horse/models/Metallic_Soul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lich King",
+            "rarity_permille": null,
+            "document_id": 5199576258526102252,
+            "image": "catalog_export/Hoarse_Horse/models/Lich_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Templar",
+            "rarity_permille": null,
+            "document_id": 5199813396555410823,
+            "image": "catalog_export/Hoarse_Horse/models/Templar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Ghost",
+            "rarity_permille": null,
+            "document_id": 5193021812014886102,
+            "image": "catalog_export/Hoarse_Horse/models/Neon_Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crusader",
+            "rarity_permille": null,
+            "document_id": 5193207500630962518,
+            "image": "catalog_export/Hoarse_Horse/models/Crusader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Pearl",
+            "rarity_permille": null,
+            "document_id": 5199612851647457124,
+            "image": "catalog_export/Hoarse_Horse/models/Red_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lightning Star",
+            "rarity_permille": null,
+            "document_id": 5197298487045173460,
+            "image": "catalog_export/Hoarse_Horse/models/Lightning_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Dream",
+            "rarity_permille": null,
+            "document_id": 5199968560838914819,
+            "image": "catalog_export/Hoarse_Horse/models/Golden_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Guard",
+            "rarity_permille": null,
+            "document_id": 5199529512102047510,
+            "image": "catalog_export/Hoarse_Horse/models/Violet_Guard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maharaja",
+            "rarity_permille": null,
+            "document_id": 5199895692423773444,
+            "image": "catalog_export/Hoarse_Horse/models/Maharaja.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Samurai",
+            "rarity_permille": null,
+            "document_id": 5208650601004574538,
+            "image": "catalog_export/Hoarse_Horse/models/Samurai.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Buzzy Forest",
+            "rarity_permille": null,
+            "document_id": 5190735102707019179,
+            "image": "catalog_export/Hoarse_Horse/models/Buzzy_Forest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Voidborn Steed",
+            "rarity_permille": null,
+            "document_id": 5190851852803030639,
+            "image": "catalog_export/Hoarse_Horse/models/Voidborn_Steed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Topaz",
+            "rarity_permille": null,
+            "document_id": 5195162788787433497,
+            "image": "catalog_export/Hoarse_Horse/models/Royal_Topaz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Techno Horse",
+            "rarity_permille": null,
+            "document_id": 5208906778623912912,
+            "image": "catalog_export/Hoarse_Horse/models/Techno_Horse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Cyborg",
+            "rarity_permille": null,
+            "document_id": 5192652552201612758,
+            "image": "catalog_export/Hoarse_Horse/models/Dark_Cyborg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glam Rock",
+            "rarity_permille": null,
+            "document_id": 5202078484997910679,
+            "image": "catalog_export/Hoarse_Horse/models/Glam_Rock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stained Glass",
+            "rarity_permille": null,
+            "document_id": 5190483245824782823,
+            "image": "catalog_export/Hoarse_Horse/models/Stained_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Horse Patrol",
+            "rarity_permille": null,
+            "document_id": 5195136752695684151,
+            "image": "catalog_export/Hoarse_Horse/models/Horse_Patrol.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vice City",
+            "rarity_permille": null,
+            "document_id": 5194925551973870967,
+            "image": "catalog_export/Hoarse_Horse/models/Vice_City.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Art Deco",
+            "rarity_permille": null,
+            "document_id": 5195294262031332220,
+            "image": "catalog_export/Hoarse_Horse/models/Art_Deco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Sky",
+            "rarity_permille": null,
+            "document_id": 5193144055374062041,
+            "image": "catalog_export/Hoarse_Horse/models/Golden_Sky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plague Doctor",
+            "rarity_permille": null,
+            "document_id": 5208528181551747816,
+            "image": "catalog_export/Hoarse_Horse/models/Plague_Doctor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cog Steed",
+            "rarity_permille": null,
+            "document_id": 5190712627143160486,
+            "image": "catalog_export/Hoarse_Horse/models/Cog_Steed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Order",
+            "rarity_permille": null,
+            "document_id": 5192828693105387789,
+            "image": "catalog_export/Hoarse_Horse/models/Secret_Order.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steppe Master",
+            "rarity_permille": null,
+            "document_id": 5474411525034783592,
+            "image": "catalog_export/Hoarse_Horse/models/Steppe_Master.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldstrike",
+            "rarity_permille": null,
+            "document_id": 5192862850980294211,
+            "image": "catalog_export/Hoarse_Horse/models/Goldstrike.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Romany Rose",
+            "rarity_permille": null,
+            "document_id": 5195344362824838278,
+            "image": "catalog_export/Hoarse_Horse/models/Romany_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sparkle Horse",
+            "rarity_permille": null,
+            "document_id": 5197423277319957581,
+            "image": "catalog_export/Hoarse_Horse/models/Sparkle_Horse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Timber Troy",
+            "rarity_permille": null,
+            "document_id": 5190564635455040030,
+            "image": "catalog_export/Hoarse_Horse/models/Timber_Troy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Roach",
+            "rarity_permille": null,
+            "document_id": 5197545585103645406,
+            "image": "catalog_export/Hoarse_Horse/models/Roach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prairie Wind",
+            "rarity_permille": null,
+            "document_id": 5199861070692397631,
+            "image": "catalog_export/Hoarse_Horse/models/Prairie_Wind.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heavy Metal",
+            "rarity_permille": null,
+            "document_id": 5208757146258285440,
+            "image": "catalog_export/Hoarse_Horse/models/Heavy_Metal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elden Mount",
+            "rarity_permille": null,
+            "document_id": 5190940887475073648,
+            "image": "catalog_export/Hoarse_Horse/models/Elden_Mount.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sheriff",
+            "rarity_permille": null,
+            "document_id": 5199863879601010672,
+            "image": "catalog_export/Hoarse_Horse/models/Sheriff.tgs",
+            "downloaded": true
+        }
+    ]
+}

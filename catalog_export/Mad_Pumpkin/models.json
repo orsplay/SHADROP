@@ -1,0 +1,357 @@
+{
+    "collection": "Mad Pumpkin",
+    "gift_id": 5841632504448025405,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Creepy Po",
+            "rarity_permille": 5,
+            "document_id": 5445084895632186989,
+            "image": "catalog_export/Mad_Pumpkin/models/Creepy_Po.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oh-Laa-Laa",
+            "rarity_permille": 5,
+            "document_id": 5445114462187056485,
+            "image": "catalog_export/Mad_Pumpkin/models/Oh-Laa-Laa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Dipsy",
+            "rarity_permille": 5,
+            "document_id": 5444886880459973250,
+            "image": "catalog_export/Mad_Pumpkin/models/Dark_Dipsy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kinky-Winky",
+            "rarity_permille": 5,
+            "document_id": 5442890094329489945,
+            "image": "catalog_export/Mad_Pumpkin/models/Kinky-Winky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco Ball",
+            "rarity_permille": 10,
+            "document_id": 5447128518381037161,
+            "image": "catalog_export/Mad_Pumpkin/models/Disco_Ball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Johnny Bravo",
+            "rarity_permille": 10,
+            "document_id": 5445108079865651899,
+            "image": "catalog_export/Mad_Pumpkin/models/Johnny_Bravo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Joker",
+            "rarity_permille": 10,
+            "document_id": 5408970456965342725,
+            "image": "catalog_export/Mad_Pumpkin/models/The_Joker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jigsaw",
+            "rarity_permille": 10,
+            "document_id": 5447419506710307698,
+            "image": "catalog_export/Mad_Pumpkin/models/Jigsaw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mummy Troll",
+            "rarity_permille": 10,
+            "document_id": 5442861348113376335,
+            "image": "catalog_export/Mad_Pumpkin/models/Mummy_Troll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frostbite",
+            "rarity_permille": 10,
+            "document_id": 5443155729466810581,
+            "image": "catalog_export/Mad_Pumpkin/models/Frostbite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Mask",
+            "rarity_permille": 10,
+            "document_id": 5402372781608297144,
+            "image": "catalog_export/Mad_Pumpkin/models/The_Mask.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Laugh Potion",
+            "rarity_permille": 10,
+            "document_id": 5442812003234112700,
+            "image": "catalog_export/Mad_Pumpkin/models/Laugh_Potion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Khinkali Boi",
+            "rarity_permille": 10,
+            "document_id": 5222323775420261629,
+            "image": "catalog_export/Mad_Pumpkin/models/Khinkali_Boi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heat Stroke",
+            "rarity_permille": 15,
+            "document_id": 5438564134549479307,
+            "image": "catalog_export/Mad_Pumpkin/models/Heat_Stroke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Don Lemon",
+            "rarity_permille": 15,
+            "document_id": 5440368454605496641,
+            "image": "catalog_export/Mad_Pumpkin/models/Don_Lemon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cheshire Cat",
+            "rarity_permille": 20,
+            "document_id": 5449851635020882305,
+            "image": "catalog_export/Mad_Pumpkin/models/Cheshire_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Krusty",
+            "rarity_permille": 20,
+            "document_id": 5420346227604611353,
+            "image": "catalog_export/Mad_Pumpkin/models/Krusty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solaris",
+            "rarity_permille": 20,
+            "document_id": 5422495717002338278,
+            "image": "catalog_export/Mad_Pumpkin/models/Solaris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bee Movie",
+            "rarity_permille": 20,
+            "document_id": 5424753070208738822,
+            "image": "catalog_export/Mad_Pumpkin/models/Bee_Movie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Robotic",
+            "rarity_permille": 20,
+            "document_id": 5420163373666951426,
+            "image": "catalog_export/Mad_Pumpkin/models/Robotic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mandarin",
+            "rarity_permille": 20,
+            "document_id": 5222008241352895610,
+            "image": "catalog_export/Mad_Pumpkin/models/Mandarin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Squashbuckler",
+            "rarity_permille": 20,
+            "document_id": 5447650369792402387,
+            "image": "catalog_export/Mad_Pumpkin/models/Squashbuckler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uranus",
+            "rarity_permille": 20,
+            "document_id": 5422825025029824591,
+            "image": "catalog_export/Mad_Pumpkin/models/Uranus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chuckle-ate",
+            "rarity_permille": 20,
+            "document_id": 5431631662196745687,
+            "image": "catalog_export/Mad_Pumpkin/models/Chuckle-ate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pump King",
+            "rarity_permille": 20,
+            "document_id": 5206535385445850575,
+            "image": "catalog_export/Mad_Pumpkin/models/Pump_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daredevil",
+            "rarity_permille": 20,
+            "document_id": 5431583979469823029,
+            "image": "catalog_export/Mad_Pumpkin/models/Daredevil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Demon",
+            "rarity_permille": 20,
+            "document_id": 5431778601617872880,
+            "image": "catalog_export/Mad_Pumpkin/models/Red_Demon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Imp",
+            "rarity_permille": 20,
+            "document_id": 5402271437559979875,
+            "image": "catalog_export/Mad_Pumpkin/models/Purple_Imp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Mocker",
+            "rarity_permille": 20,
+            "document_id": 5433639546522723955,
+            "image": "catalog_export/Mad_Pumpkin/models/The_Mocker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spotlight",
+            "rarity_permille": 20,
+            "document_id": 5222253471100596398,
+            "image": "catalog_export/Mad_Pumpkin/models/Spotlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Le Mime",
+            "rarity_permille": 20,
+            "document_id": 5413587894700891813,
+            "image": "catalog_export/Mad_Pumpkin/models/Le_Mime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Ritual",
+            "rarity_permille": 20,
+            "document_id": 5447607196781143624,
+            "image": "catalog_export/Mad_Pumpkin/models/Dark_Ritual.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Humor",
+            "rarity_permille": 20,
+            "document_id": 5447550683601459665,
+            "image": "catalog_export/Mad_Pumpkin/models/Dark_Humor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Sketchy",
+            "rarity_permille": 20,
+            "document_id": 5409059186694709485,
+            "image": "catalog_export/Mad_Pumpkin/models/Little_Sketchy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shamrock",
+            "rarity_permille": 30,
+            "document_id": 5438114614682347576,
+            "image": "catalog_export/Mad_Pumpkin/models/Shamrock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ornament",
+            "rarity_permille": 30,
+            "document_id": 5434079368353699769,
+            "image": "catalog_export/Mad_Pumpkin/models/Ornament.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 30,
+            "document_id": 5433727120905891436,
+            "image": "catalog_export/Mad_Pumpkin/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flat Joke",
+            "rarity_permille": 30,
+            "document_id": 5429190737793148892,
+            "image": "catalog_export/Mad_Pumpkin/models/Flat_Joke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evil Grin",
+            "rarity_permille": 30,
+            "document_id": 5429637942672908957,
+            "image": "catalog_export/Mad_Pumpkin/models/Evil_Grin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Surfer",
+            "rarity_permille": 30,
+            "document_id": 5434099490275484023,
+            "image": "catalog_export/Mad_Pumpkin/models/Silver_Surfer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unripe",
+            "rarity_permille": 30,
+            "document_id": 5402437511060414701,
+            "image": "catalog_export/Mad_Pumpkin/models/Unripe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Boy",
+            "rarity_permille": 30,
+            "document_id": 5204387450826284930,
+            "image": "catalog_export/Mad_Pumpkin/models/Golden_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cucurbita",
+            "rarity_permille": 30,
+            "document_id": 5206492860974653199,
+            "image": "catalog_export/Mad_Pumpkin/models/Cucurbita.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hollow Gold",
+            "rarity_permille": 30,
+            "document_id": 5206422840122828411,
+            "image": "catalog_export/Mad_Pumpkin/models/Hollow_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Grins",
+            "rarity_permille": 30,
+            "document_id": 5224420286396393021,
+            "image": "catalog_export/Mad_Pumpkin/models/Green_Grins.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copperfield",
+            "rarity_permille": 30,
+            "document_id": 5424862067888773996,
+            "image": "catalog_export/Mad_Pumpkin/models/Copperfield.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Let It Snow",
+            "rarity_permille": 30,
+            "document_id": 5436132693433672122,
+            "image": "catalog_export/Mad_Pumpkin/models/Let_It_Snow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ha-Harvest",
+            "rarity_permille": 30,
+            "document_id": 5422719532043100722,
+            "image": "catalog_export/Mad_Pumpkin/models/Ha-Harvest.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plutonium",
+            "rarity_permille": 30,
+            "document_id": 5411381853468780140,
+            "image": "catalog_export/Mad_Pumpkin/models/Plutonium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Joke-O’-Lantern",
+            "rarity_permille": 30,
+            "document_id": 5221990558972536235,
+            "image": "catalog_export/Mad_Pumpkin/models/Joke-O’-Lantern.tgs",
+            "downloaded": true
+        }
+    ]
+}

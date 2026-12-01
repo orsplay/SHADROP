@@ -1,0 +1,357 @@
+{
+    "collection": "Snow Globe",
+    "gift_id": 5981132629905245483,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Pepe Frost",
+            "rarity_permille": 5,
+            "document_id": 5334735683875533189,
+            "image": "catalog_export/Snow_Globe/models/Pepe_Frost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry Duck",
+            "rarity_permille": 5,
+            "document_id": 5336981140022518801,
+            "image": "catalog_export/Snow_Globe/models/Cherry_Duck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Musk",
+            "rarity_permille": 5,
+            "document_id": 5337199174037302668,
+            "image": "catalog_export/Snow_Globe/models/Musk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smurf Cabin",
+            "rarity_permille": 10,
+            "document_id": 5337003624176312742,
+            "image": "catalog_export/Snow_Globe/models/Smurf_Cabin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bag End",
+            "rarity_permille": 10,
+            "document_id": 5334770705038861198,
+            "image": "catalog_export/Snow_Globe/models/Bag_End.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ginger House",
+            "rarity_permille": 10,
+            "document_id": 5334955276963440351,
+            "image": "catalog_export/Snow_Globe/models/Ginger_House.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Gift",
+            "rarity_permille": 10,
+            "document_id": 5336873898984106585,
+            "image": "catalog_export/Snow_Globe/models/Secret_Gift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Cat",
+            "rarity_permille": 10,
+            "document_id": 5334517825954405712,
+            "image": "catalog_export/Snow_Globe/models/Party_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "House of Cards",
+            "rarity_permille": 10,
+            "document_id": 5334797290886424319,
+            "image": "catalog_export/Snow_Globe/models/House_of_Cards.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Piggy Bank",
+            "rarity_permille": 10,
+            "document_id": 5337060055751616891,
+            "image": "catalog_export/Snow_Globe/models/Piggy_Bank.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fish Tank",
+            "rarity_permille": 10,
+            "document_id": 5337282702561272491,
+            "image": "catalog_export/Snow_Globe/models/Fish_Tank.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Autumn",
+            "rarity_permille": 15,
+            "document_id": 5334862797727624913,
+            "image": "catalog_export/Snow_Globe/models/Autumn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pyramid",
+            "rarity_permille": 15,
+            "document_id": 5334523576915615883,
+            "image": "catalog_export/Snow_Globe/models/Pyramid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild West",
+            "rarity_permille": 15,
+            "document_id": 5336907081901432601,
+            "image": "catalog_export/Snow_Globe/models/Wild_West.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bikini Bottom",
+            "rarity_permille": 15,
+            "document_id": 5336906283037517100,
+            "image": "catalog_export/Snow_Globe/models/Bikini_Bottom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter",
+            "rarity_permille": 15,
+            "document_id": 5337253475308823174,
+            "image": "catalog_export/Snow_Globe/models/Winter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring",
+            "rarity_permille": 15,
+            "document_id": 5334785376647142701,
+            "image": "catalog_export/Snow_Globe/models/Spring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Summer",
+            "rarity_permille": 15,
+            "document_id": 5337298288997588756,
+            "image": "catalog_export/Snow_Globe/models/Summer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bedrock",
+            "rarity_permille": 15,
+            "document_id": 5336954008714109639,
+            "image": "catalog_export/Snow_Globe/models/Bedrock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Frost",
+            "rarity_permille": 15,
+            "document_id": 5337017217747805348,
+            "image": "catalog_export/Snow_Globe/models/Silver_Frost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Temple",
+            "rarity_permille": 15,
+            "document_id": 5336915555871911162,
+            "image": "catalog_export/Snow_Globe/models/Bronze_Temple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nether House",
+            "rarity_permille": 15,
+            "document_id": 5337321078094064156,
+            "image": "catalog_export/Snow_Globe/models/Nether_House.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crimson Cabin",
+            "rarity_permille": 15,
+            "document_id": 5337041003276691619,
+            "image": "catalog_export/Snow_Globe/models/Crimson_Cabin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ender Estate",
+            "rarity_permille": 15,
+            "document_id": 5337035355394697092,
+            "image": "catalog_export/Snow_Globe/models/Ender_Estate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Town",
+            "rarity_permille": 15,
+            "document_id": 5337180808757143920,
+            "image": "catalog_export/Snow_Globe/models/Happy_Town.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minehouse",
+            "rarity_permille": 15,
+            "document_id": 5337003057240635264,
+            "image": "catalog_export/Snow_Globe/models/Minehouse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dracula",
+            "rarity_permille": 15,
+            "document_id": 5334695190923863444,
+            "image": "catalog_export/Snow_Globe/models/Dracula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baobab",
+            "rarity_permille": 15,
+            "document_id": 5336908567960118287,
+            "image": "catalog_export/Snow_Globe/models/Baobab.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apocalypse",
+            "rarity_permille": 20,
+            "document_id": 5336976720501171302,
+            "image": "catalog_export/Snow_Globe/models/Apocalypse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sky Terrace",
+            "rarity_permille": 30,
+            "document_id": 5335035219189722649,
+            "image": "catalog_export/Snow_Globe/models/Sky_Terrace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadow",
+            "rarity_permille": 30,
+            "document_id": 5335066503731503787,
+            "image": "catalog_export/Snow_Globe/models/Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 30,
+            "document_id": 5334597596381996733,
+            "image": "catalog_export/Snow_Globe/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Pink",
+            "rarity_permille": 30,
+            "document_id": 5334994202252044485,
+            "image": "catalog_export/Snow_Globe/models/Rose_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caramel",
+            "rarity_permille": 30,
+            "document_id": 5334579660598568548,
+            "image": "catalog_export/Snow_Globe/models/Caramel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 30,
+            "document_id": 5334743741234178039,
+            "image": "catalog_export/Snow_Globe/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Oasis",
+            "rarity_permille": 30,
+            "document_id": 5336847484935234575,
+            "image": "catalog_export/Snow_Globe/models/Ocean_Oasis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Dreams",
+            "rarity_permille": 30,
+            "document_id": 5334962282055100148,
+            "image": "catalog_export/Snow_Globe/models/Pink_Dreams.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavender",
+            "rarity_permille": 30,
+            "document_id": 5337256700829261534,
+            "image": "catalog_export/Snow_Globe/models/Lavender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Tale",
+            "rarity_permille": 30,
+            "document_id": 5336959042415779693,
+            "image": "catalog_export/Snow_Globe/models/Orange_Tale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Garnet Dawn",
+            "rarity_permille": 30,
+            "document_id": 5334698218875810217,
+            "image": "catalog_export/Snow_Globe/models/Garnet_Dawn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inversion",
+            "rarity_permille": 30,
+            "document_id": 5334565362652441983,
+            "image": "catalog_export/Snow_Globe/models/Inversion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Day",
+            "rarity_permille": 30,
+            "document_id": 5337277716104241219,
+            "image": "catalog_export/Snow_Globe/models/White_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Snow",
+            "rarity_permille": 30,
+            "document_id": 5337057122288951420,
+            "image": "catalog_export/Snow_Globe/models/Night_Snow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lost Color",
+            "rarity_permille": 30,
+            "document_id": 5334723318664685455,
+            "image": "catalog_export/Snow_Globe/models/Lost_Color.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midas Manor",
+            "rarity_permille": 30,
+            "document_id": 5334835039353986984,
+            "image": "catalog_export/Snow_Globe/models/Midas_Manor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Waffle",
+            "rarity_permille": 30,
+            "document_id": 5334992625999047056,
+            "image": "catalog_export/Snow_Globe/models/Choco_Waffle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Villa",
+            "rarity_permille": 30,
+            "document_id": 5334815617511875992,
+            "image": "catalog_export/Snow_Globe/models/Green_Villa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 30,
+            "document_id": 5334642337056321530,
+            "image": "catalog_export/Snow_Globe/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mango Lodge",
+            "rarity_permille": 30,
+            "document_id": 5334914685227526166,
+            "image": "catalog_export/Snow_Globe/models/Mango_Lodge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Whisper",
+            "rarity_permille": 30,
+            "document_id": 5334953554681556547,
+            "image": "catalog_export/Snow_Globe/models/Sea_Whisper.tgs",
+            "downloaded": true
+        }
+    ]
+}

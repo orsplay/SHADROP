@@ -1,0 +1,357 @@
+{
+    "collection": "Genie Lamp",
+    "gift_id": 5933531623327795414,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Aladdin",
+            "rarity_permille": 2,
+            "document_id": 5224176620016787553,
+            "image": "catalog_export/Genie_Lamp/models/Aladdin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cat Spirit",
+            "rarity_permille": 5,
+            "document_id": 5229207903621114648,
+            "image": "catalog_export/Genie_Lamp/models/Cat_Spirit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tea Time",
+            "rarity_permille": 5,
+            "document_id": 5238152641166469530,
+            "image": "catalog_export/Genie_Lamp/models/Tea_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snow Globe",
+            "rarity_permille": 5,
+            "document_id": 5228703949338466908,
+            "image": "catalog_export/Genie_Lamp/models/Snow_Globe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Lamp",
+            "rarity_permille": 5,
+            "document_id": 5224730980035619358,
+            "image": "catalog_export/Genie_Lamp/models/Lava_Lamp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Lamp",
+            "rarity_permille": 5,
+            "document_id": 5235549865215291571,
+            "image": "catalog_export/Genie_Lamp/models/Lava_Lamp_6.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Travel",
+            "rarity_permille": 5,
+            "document_id": 5239957304819868154,
+            "image": "catalog_export/Genie_Lamp/models/Space_Travel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lightning",
+            "rarity_permille": 5,
+            "document_id": 5240043131151343362,
+            "image": "catalog_export/Genie_Lamp/models/Lightning.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Herbal Wind",
+            "rarity_permille": 10,
+            "document_id": 5220167384010088132,
+            "image": "catalog_export/Genie_Lamp/models/Herbal_Wind.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lost Souls",
+            "rarity_permille": 10,
+            "document_id": 5235750891159576916,
+            "image": "catalog_export/Genie_Lamp/models/Lost_Souls.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldfish",
+            "rarity_permille": 10,
+            "document_id": 5224249454072194535,
+            "image": "catalog_export/Genie_Lamp/models/Goldfish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Dust",
+            "rarity_permille": 10,
+            "document_id": 5235921521620311957,
+            "image": "catalog_export/Genie_Lamp/models/Star_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thunder",
+            "rarity_permille": 10,
+            "document_id": 5240184714748259864,
+            "image": "catalog_export/Genie_Lamp/models/Thunder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Cat",
+            "rarity_permille": 10,
+            "document_id": 5240195546655777700,
+            "image": "catalog_export/Genie_Lamp/models/Liquid_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arctic Winds",
+            "rarity_permille": 10,
+            "document_id": 5238226123761933770,
+            "image": "catalog_export/Genie_Lamp/models/Arctic_Winds.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Desire",
+            "rarity_permille": 10,
+            "document_id": 5235472852156704653,
+            "image": "catalog_export/Genie_Lamp/models/Sweet_Desire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witch’s Secret",
+            "rarity_permille": 13,
+            "document_id": 5228883019409943411,
+            "image": "catalog_export/Genie_Lamp/models/Witch’s_Secret.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monstrous",
+            "rarity_permille": 15,
+            "document_id": 5238146022621866113,
+            "image": "catalog_export/Genie_Lamp/models/Monstrous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Piggy Bank",
+            "rarity_permille": 15,
+            "document_id": 5237824969521523226,
+            "image": "catalog_export/Genie_Lamp/models/Piggy_Bank.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inflated",
+            "rarity_permille": 15,
+            "document_id": 5235458464016262756,
+            "image": "catalog_export/Genie_Lamp/models/Inflated.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flammable",
+            "rarity_permille": 15,
+            "document_id": 5237957799975084688,
+            "image": "catalog_export/Genie_Lamp/models/Flammable.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "To The Moon",
+            "rarity_permille": 15,
+            "document_id": 5222179193936176933,
+            "image": "catalog_export/Genie_Lamp/models/To_The_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Thirst",
+            "rarity_permille": 20,
+            "document_id": 5228836234331189631,
+            "image": "catalog_export/Genie_Lamp/models/Love_Thirst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night’s Wish",
+            "rarity_permille": 20,
+            "document_id": 5229176193877569604,
+            "image": "catalog_export/Genie_Lamp/models/Night’s_Wish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crypto Dream",
+            "rarity_permille": 20,
+            "document_id": 5231365360183174106,
+            "image": "catalog_export/Genie_Lamp/models/Crypto_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meowgical",
+            "rarity_permille": 20,
+            "document_id": 5231103792379880791,
+            "image": "catalog_export/Genie_Lamp/models/Meowgical.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astral Planes",
+            "rarity_permille": 20,
+            "document_id": 5240378937464351043,
+            "image": "catalog_export/Genie_Lamp/models/Astral_Planes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Neon",
+            "rarity_permille": 20,
+            "document_id": 5228988800159476198,
+            "image": "catalog_export/Genie_Lamp/models/Blue_Neon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Power",
+            "rarity_permille": 20,
+            "document_id": 5228781112720910656,
+            "image": "catalog_export/Genie_Lamp/models/Star_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlight",
+            "rarity_permille": 30,
+            "document_id": 5217921360927419102,
+            "image": "catalog_export/Genie_Lamp/models/Moonlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Lantern",
+            "rarity_permille": 30,
+            "document_id": 5229219362593859109,
+            "image": "catalog_export/Genie_Lamp/models/Jade_Lantern.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Sprite",
+            "rarity_permille": 30,
+            "document_id": 5217843737983477439,
+            "image": "catalog_export/Genie_Lamp/models/White_Sprite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Devil",
+            "rarity_permille": 30,
+            "document_id": 5231078662526233884,
+            "image": "catalog_export/Genie_Lamp/models/Red_Devil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Enigma",
+            "rarity_permille": 30,
+            "document_id": 5217506943827994087,
+            "image": "catalog_export/Genie_Lamp/models/Enigma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arabian Night",
+            "rarity_permille": 30,
+            "document_id": 5228682027825391859,
+            "image": "catalog_export/Genie_Lamp/models/Arabian_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Silver",
+            "rarity_permille": 30,
+            "document_id": 5228771096857175580,
+            "image": "catalog_export/Genie_Lamp/models/Dark_Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Dust",
+            "rarity_permille": 30,
+            "document_id": 5228823035896685509,
+            "image": "catalog_export/Genie_Lamp/models/Bronze_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Rays",
+            "rarity_permille": 30,
+            "document_id": 5228936002126506228,
+            "image": "catalog_export/Genie_Lamp/models/Sunset_Rays.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Sketch",
+            "rarity_permille": 30,
+            "document_id": 5217909115975658518,
+            "image": "catalog_export/Genie_Lamp/models/Red_Sketch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunshine",
+            "rarity_permille": 30,
+            "document_id": 5217473408723347059,
+            "image": "catalog_export/Genie_Lamp/models/Sunshine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eternal Smoke",
+            "rarity_permille": 30,
+            "document_id": 5217501888651487145,
+            "image": "catalog_export/Genie_Lamp/models/Eternal_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Aura",
+            "rarity_permille": 30,
+            "document_id": 5217595875420826544,
+            "image": "catalog_export/Genie_Lamp/models/Mystic_Aura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lime Art",
+            "rarity_permille": 30,
+            "document_id": 5217946215903161106,
+            "image": "catalog_export/Genie_Lamp/models/Lime_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueprint",
+            "rarity_permille": 30,
+            "document_id": 5217739589321520744,
+            "image": "catalog_export/Genie_Lamp/models/Blueprint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Pot",
+            "rarity_permille": 30,
+            "document_id": 5231074071206192943,
+            "image": "catalog_export/Genie_Lamp/models/Copper_Pot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Persian Dawn",
+            "rarity_permille": 35,
+            "document_id": 5231371420382026954,
+            "image": "catalog_export/Genie_Lamp/models/Persian_Dawn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome",
+            "rarity_permille": 35,
+            "document_id": 5404574875765466314,
+            "image": "catalog_export/Genie_Lamp/models/Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Flame",
+            "rarity_permille": 35,
+            "document_id": 5228897991665936286,
+            "image": "catalog_export/Genie_Lamp/models/Golden_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sahara",
+            "rarity_permille": 35,
+            "document_id": 5237926816081012816,
+            "image": "catalog_export/Genie_Lamp/models/Sahara.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Tarnish",
+            "rarity_permille": 35,
+            "document_id": 5229092484964972009,
+            "image": "catalog_export/Genie_Lamp/models/Gold_Tarnish.tgs",
+            "downloaded": true
+        }
+    ]
+}

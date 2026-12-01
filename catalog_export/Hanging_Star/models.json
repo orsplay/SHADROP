@@ -1,0 +1,707 @@
+{
+    "collection": "Hanging Star",
+    "gift_id": 5915733223018594841,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Shamrock",
+            "rarity_permille": 1,
+            "document_id": 5237866347236451852,
+            "image": "catalog_export/Hanging_Star/models/Shamrock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowflake",
+            "rarity_permille": 1,
+            "document_id": 5237977788752882314,
+            "image": "catalog_export/Hanging_Star/models/Snowflake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sparkles",
+            "rarity_permille": 1,
+            "document_id": 5235963827048182278,
+            "image": "catalog_export/Hanging_Star/models/Sparkles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucifer",
+            "rarity_permille": 2,
+            "document_id": 5237705590905530859,
+            "image": "catalog_export/Hanging_Star/models/Lucifer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bombastic",
+            "rarity_permille": 2,
+            "document_id": 5235595009616539742,
+            "image": "catalog_export/Hanging_Star/models/Bombastic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "You Tried...",
+            "rarity_permille": 3,
+            "document_id": 5238048548339082765,
+            "image": "catalog_export/Hanging_Star/models/You_Tried.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Insane",
+            "rarity_permille": 3,
+            "document_id": 5235611583895334491,
+            "image": "catalog_export/Hanging_Star/models/Insane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Short Circuit",
+            "rarity_permille": 3,
+            "document_id": 5235800682715445501,
+            "image": "catalog_export/Hanging_Star/models/Short_Circuit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skeleton",
+            "rarity_permille": 3,
+            "document_id": 5235578534121992476,
+            "image": "catalog_export/Hanging_Star/models/Skeleton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "This Is Fine",
+            "rarity_permille": 3,
+            "document_id": 5235769136180655422,
+            "image": "catalog_export/Hanging_Star/models/This_Is_Fine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iridium",
+            "rarity_permille": 4,
+            "document_id": 5237719158707217853,
+            "image": "catalog_export/Hanging_Star/models/Iridium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spotlight",
+            "rarity_permille": 4,
+            "document_id": 5235972343968328810,
+            "image": "catalog_export/Hanging_Star/models/Spotlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora",
+            "rarity_permille": 4,
+            "document_id": 5235930171684447761,
+            "image": "catalog_export/Hanging_Star/models/Aurora.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honolulu",
+            "rarity_permille": 4,
+            "document_id": 5237930458213277302,
+            "image": "catalog_export/Hanging_Star/models/Honolulu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Star",
+            "rarity_permille": 4,
+            "document_id": 5235821122464804004,
+            "image": "catalog_export/Hanging_Star/models/Gold_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chromie",
+            "rarity_permille": 4,
+            "document_id": 5235532118410422954,
+            "image": "catalog_export/Hanging_Star/models/Chromie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champion",
+            "rarity_permille": 4,
+            "document_id": 5238069718232883291,
+            "image": "catalog_export/Hanging_Star/models/Champion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patrick",
+            "rarity_permille": 6,
+            "document_id": 5237742321465842123,
+            "image": "catalog_export/Hanging_Star/models/Patrick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comrade",
+            "rarity_permille": 6,
+            "document_id": 5237890536492259776,
+            "image": "catalog_export/Hanging_Star/models/Comrade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Advice Dog",
+            "rarity_permille": 6,
+            "document_id": 5237893882271784349,
+            "image": "catalog_export/Hanging_Star/models/Advice_Dog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Commando",
+            "rarity_permille": 6,
+            "document_id": 5238239236297089028,
+            "image": "catalog_export/Hanging_Star/models/Commando.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magma",
+            "rarity_permille": 6,
+            "document_id": 5237973717123887475,
+            "image": "catalog_export/Hanging_Star/models/Magma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "United States",
+            "rarity_permille": 6,
+            "document_id": 5237940486961914643,
+            "image": "catalog_export/Hanging_Star/models/United_States.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flame Boy",
+            "rarity_permille": 6,
+            "document_id": 5238087276059189040,
+            "image": "catalog_export/Hanging_Star/models/Flame_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sheriff",
+            "rarity_permille": 6,
+            "document_id": 5238137084794922169,
+            "image": "catalog_export/Hanging_Star/models/Sheriff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zero Gravity",
+            "rarity_permille": 6,
+            "document_id": 5235792865874962236,
+            "image": "catalog_export/Hanging_Star/models/Zero_Gravity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Europe",
+            "rarity_permille": 6,
+            "document_id": 5235449934211213512,
+            "image": "catalog_export/Hanging_Star/models/Europe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Petit Louis",
+            "rarity_permille": 8,
+            "document_id": 5235745415076279433,
+            "image": "catalog_export/Hanging_Star/models/Petit_Louis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 8,
+            "document_id": 5238202973888208910,
+            "image": "catalog_export/Hanging_Star/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Explicit",
+            "rarity_permille": 8,
+            "document_id": 5235746699271500530,
+            "image": "catalog_export/Hanging_Star/models/Explicit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Circus",
+            "rarity_permille": 8,
+            "document_id": 5235809246880229166,
+            "image": "catalog_export/Hanging_Star/models/Circus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Forza Juve",
+            "rarity_permille": 8,
+            "document_id": 5235906399040466171,
+            "image": "catalog_export/Hanging_Star/models/Forza_Juve.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Venice",
+            "rarity_permille": 8,
+            "document_id": 5238206564480868424,
+            "image": "catalog_export/Hanging_Star/models/Venice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Catalan",
+            "rarity_permille": 8,
+            "document_id": 5238248315857951975,
+            "image": "catalog_export/Hanging_Star/models/Catalan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Astro Bot",
+            "rarity_permille": 8,
+            "document_id": 5235573908442213175,
+            "image": "catalog_export/Hanging_Star/models/Astro_Bot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rock Star",
+            "rarity_permille": 8,
+            "document_id": 5235730889496882803,
+            "image": "catalog_export/Hanging_Star/models/Rock_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minion",
+            "rarity_permille": 8,
+            "document_id": 5237724896783526039,
+            "image": "catalog_export/Hanging_Star/models/Minion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Hole",
+            "rarity_permille": 8,
+            "document_id": 5235739226028403452,
+            "image": "catalog_export/Hanging_Star/models/Black_Hole.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gingerbread",
+            "rarity_permille": 8,
+            "document_id": 5238183298643026602,
+            "image": "catalog_export/Hanging_Star/models/Gingerbread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Super Star",
+            "rarity_permille": 8,
+            "document_id": 5235499880385899438,
+            "image": "catalog_export/Hanging_Star/models/Super_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Christmas",
+            "rarity_permille": 8,
+            "document_id": 5235697023679752492,
+            "image": "catalog_export/Hanging_Star/models/Christmas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Premium",
+            "rarity_permille": 11,
+            "document_id": 5235482455703581029,
+            "image": "catalog_export/Hanging_Star/models/Premium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Playlist",
+            "rarity_permille": 11,
+            "document_id": 5235447498964757659,
+            "image": "catalog_export/Hanging_Star/models/Playlist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cucumber",
+            "rarity_permille": 11,
+            "document_id": 5238185892803275392,
+            "image": "catalog_export/Hanging_Star/models/Cucumber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Connecting",
+            "rarity_permille": 11,
+            "document_id": 5238231629910009014,
+            "image": "catalog_export/Hanging_Star/models/Connecting.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Like Button",
+            "rarity_permille": 11,
+            "document_id": 5238233304947252246,
+            "image": "catalog_export/Hanging_Star/models/Like_Button.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowman",
+            "rarity_permille": 11,
+            "document_id": 5235953635090786219,
+            "image": "catalog_export/Hanging_Star/models/Snowman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Telegram",
+            "rarity_permille": 11,
+            "document_id": 5235646313000888316,
+            "image": "catalog_export/Hanging_Star/models/Telegram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Play Button",
+            "rarity_permille": 11,
+            "document_id": 5237891292406505758,
+            "image": "catalog_export/Hanging_Star/models/Play_Button.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gray Sage",
+            "rarity_permille": 11,
+            "document_id": 5235509939199307516,
+            "image": "catalog_export/Hanging_Star/models/Gray_Sage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seeing Stars",
+            "rarity_permille": 11,
+            "document_id": 5235567324257348878,
+            "image": "catalog_export/Hanging_Star/models/Seeing_Stars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pretty Angel",
+            "rarity_permille": 11,
+            "document_id": 5238074928028214573,
+            "image": "catalog_export/Hanging_Star/models/Pretty_Angel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hollywood",
+            "rarity_permille": 11,
+            "document_id": 5235855727016308389,
+            "image": "catalog_export/Hanging_Star/models/Hollywood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Surf Sand",
+            "rarity_permille": 11,
+            "document_id": 5237870655088647289,
+            "image": "catalog_export/Hanging_Star/models/Surf_Sand.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Switch",
+            "rarity_permille": 11,
+            "document_id": 5235724855067831210,
+            "image": "catalog_export/Hanging_Star/models/Switch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweden",
+            "rarity_permille": 11,
+            "document_id": 5235983420688985303,
+            "image": "catalog_export/Hanging_Star/models/Sweden.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Cherry",
+            "rarity_permille": 11,
+            "document_id": 5229062342884486520,
+            "image": "catalog_export/Hanging_Star/models/Sour_Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tarnished",
+            "rarity_permille": 11,
+            "document_id": 5235867366377679635,
+            "image": "catalog_export/Hanging_Star/models/Tarnished.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lilac Split",
+            "rarity_permille": 11,
+            "document_id": 5237696481279898152,
+            "image": "catalog_export/Hanging_Star/models/Lilac_Split.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beach Ball",
+            "rarity_permille": 11,
+            "document_id": 5238035384264322613,
+            "image": "catalog_export/Hanging_Star/models/Beach_Ball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Lagoon",
+            "rarity_permille": 14,
+            "document_id": 5235655521410771320,
+            "image": "catalog_export/Hanging_Star/models/Azure_Lagoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultraviolet",
+            "rarity_permille": 14,
+            "document_id": 5235897641602148426,
+            "image": "catalog_export/Hanging_Star/models/Ultraviolet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Verified",
+            "rarity_permille": 14,
+            "document_id": 5238112899834075988,
+            "image": "catalog_export/Hanging_Star/models/Verified.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scarlet Joy",
+            "rarity_permille": 14,
+            "document_id": 5237990935647771291,
+            "image": "catalog_export/Hanging_Star/models/Scarlet_Joy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eclipse",
+            "rarity_permille": 14,
+            "document_id": 5237995866270229387,
+            "image": "catalog_export/Hanging_Star/models/Eclipse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Spring",
+            "rarity_permille": 14,
+            "document_id": 5235748576172207919,
+            "image": "catalog_export/Hanging_Star/models/Hot_Spring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bright Geode",
+            "rarity_permille": 14,
+            "document_id": 5237721482284522354,
+            "image": "catalog_export/Hanging_Star/models/Bright_Geode.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cosmic Blue",
+            "rarity_permille": 14,
+            "document_id": 5235816771662934718,
+            "image": "catalog_export/Hanging_Star/models/Cosmic_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinkman",
+            "rarity_permille": 14,
+            "document_id": 5237875117559671014,
+            "image": "catalog_export/Hanging_Star/models/Pinkman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar Flair",
+            "rarity_permille": 14,
+            "document_id": 5235579891331662791,
+            "image": "catalog_export/Hanging_Star/models/Solar_Flair.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Greench",
+            "rarity_permille": 14,
+            "document_id": 5235578697330747947,
+            "image": "catalog_export/Hanging_Star/models/Greench.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Glass",
+            "rarity_permille": 14,
+            "document_id": 5235698325054843062,
+            "image": "catalog_export/Hanging_Star/models/Sea_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Point",
+            "rarity_permille": 14,
+            "document_id": 5235444604156798981,
+            "image": "catalog_export/Hanging_Star/models/Color_Point.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starline",
+            "rarity_permille": 14,
+            "document_id": 5235795258171747715,
+            "image": "catalog_export/Hanging_Star/models/Starline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Dwarf",
+            "rarity_permille": 14,
+            "document_id": 5235680621199649139,
+            "image": "catalog_export/Hanging_Star/models/Red_Dwarf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystalline",
+            "rarity_permille": 14,
+            "document_id": 5238181945728326467,
+            "image": "catalog_export/Hanging_Star/models/Crystalline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Pants",
+            "rarity_permille": 14,
+            "document_id": 5238061257147309886,
+            "image": "catalog_export/Hanging_Star/models/Purple_Pants.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thread",
+            "rarity_permille": 14,
+            "document_id": 5238193786953162955,
+            "image": "catalog_export/Hanging_Star/models/Thread.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poached Egg",
+            "rarity_permille": 14,
+            "document_id": 5237834517233819228,
+            "image": "catalog_export/Hanging_Star/models/Poached_Egg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harlequin",
+            "rarity_permille": 14,
+            "document_id": 5235873375036926724,
+            "image": "catalog_export/Hanging_Star/models/Harlequin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spotty",
+            "rarity_permille": 14,
+            "document_id": 5235454577070859356,
+            "image": "catalog_export/Hanging_Star/models/Spotty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Dot",
+            "rarity_permille": 14,
+            "document_id": 5235602448499896152,
+            "image": "catalog_export/Hanging_Star/models/Polka_Dot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbows",
+            "rarity_permille": 14,
+            "document_id": 5237837558070665553,
+            "image": "catalog_export/Hanging_Star/models/Rainbows.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pajamas",
+            "rarity_permille": 14,
+            "document_id": 5237966767866797956,
+            "image": "catalog_export/Hanging_Star/models/Pajamas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Samurai",
+            "rarity_permille": 14,
+            "document_id": 5235733625391047911,
+            "image": "catalog_export/Hanging_Star/models/Samurai.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peacock",
+            "rarity_permille": 14,
+            "document_id": 5237981190366979904,
+            "image": "catalog_export/Hanging_Star/models/Peacock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Suit",
+            "rarity_permille": 14,
+            "document_id": 5237707532230750933,
+            "image": "catalog_export/Hanging_Star/models/Purple_Suit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Costume",
+            "rarity_permille": 14,
+            "document_id": 5238106968484240569,
+            "image": "catalog_export/Hanging_Star/models/Red_Costume.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fusion",
+            "rarity_permille": 14,
+            "document_id": 5235481369076856385,
+            "image": "catalog_export/Hanging_Star/models/Fusion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flicker",
+            "rarity_permille": 14,
+            "document_id": 5235860674818631448,
+            "image": "catalog_export/Hanging_Star/models/Flicker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Wink",
+            "rarity_permille": 14,
+            "document_id": 5237955845764963005,
+            "image": "catalog_export/Hanging_Star/models/Pink_Wink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Сarambola",
+            "rarity_permille": 15,
+            "document_id": 5238014192895679702,
+            "image": "catalog_export/Hanging_Star/models/Сarambola.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropicana",
+            "rarity_permille": 15,
+            "document_id": 5238035590422748656,
+            "image": "catalog_export/Hanging_Star/models/Tropicana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milkshake",
+            "rarity_permille": 15,
+            "document_id": 5238216228157290752,
+            "image": "catalog_export/Hanging_Star/models/Milkshake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eggshell",
+            "rarity_permille": 15,
+            "document_id": 5235930266173728969,
+            "image": "catalog_export/Hanging_Star/models/Eggshell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honeydew",
+            "rarity_permille": 15,
+            "document_id": 5237948325277229439,
+            "image": "catalog_export/Hanging_Star/models/Honeydew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Gum",
+            "rarity_permille": 15,
+            "document_id": 5237688956497190984,
+            "image": "catalog_export/Hanging_Star/models/Bubble_Gum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Passionfruit",
+            "rarity_permille": 15,
+            "document_id": 5235470038953126677,
+            "image": "catalog_export/Hanging_Star/models/Passionfruit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glacier",
+            "rarity_permille": 15,
+            "document_id": 5235912025447623537,
+            "image": "catalog_export/Hanging_Star/models/Glacier.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Limonello",
+            "rarity_permille": 15,
+            "document_id": 5235574866219924094,
+            "image": "catalog_export/Hanging_Star/models/Limonello.tgs",
+            "downloaded": true
+        }
+    ]
+}

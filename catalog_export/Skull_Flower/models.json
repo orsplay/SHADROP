@@ -1,0 +1,357 @@
+{
+    "collection": "Skull Flower",
+    "gift_id": 5839038009193792264,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Black Cat",
+            "rarity_permille": 5,
+            "document_id": 5434078015439003994,
+            "image": "catalog_export/Skull_Flower/models/Black_Cat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tim Burton",
+            "rarity_permille": 5,
+            "document_id": 5431562319949752002,
+            "image": "catalog_export/Skull_Flower/models/Tim_Burton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Rider",
+            "rarity_permille": 5,
+            "document_id": 5438599387641045680,
+            "image": "catalog_export/Skull_Flower/models/Ghost_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 5,
+            "document_id": 5433652405654807371,
+            "image": "catalog_export/Skull_Flower/models/Leopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sand Goldbud",
+            "rarity_permille": 10,
+            "document_id": 5434059010208719024,
+            "image": "catalog_export/Skull_Flower/models/Sand_Goldbud.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chromium",
+            "rarity_permille": 10,
+            "document_id": 5434092051392127629,
+            "image": "catalog_export/Skull_Flower/models/Chromium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Puff",
+            "rarity_permille": 10,
+            "document_id": 5433732317816316598,
+            "image": "catalog_export/Skull_Flower/models/Soft_Puff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Calavera",
+            "rarity_permille": 10,
+            "document_id": 5438636453208810772,
+            "image": "catalog_export/Skull_Flower/models/Calavera.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Bull",
+            "rarity_permille": 10,
+            "document_id": 5433746151905976406,
+            "image": "catalog_export/Skull_Flower/models/Blue_Bull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess",
+            "rarity_permille": 10,
+            "document_id": 5433824230116450446,
+            "image": "catalog_export/Skull_Flower/models/Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobweb",
+            "rarity_permille": 10,
+            "document_id": 5431637761050307864,
+            "image": "catalog_export/Skull_Flower/models/Cobweb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Health Risk",
+            "rarity_permille": 10,
+            "document_id": 5433852495296225148,
+            "image": "catalog_export/Skull_Flower/models/Health_Risk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cocoon",
+            "rarity_permille": 10,
+            "document_id": 5438563571908765361,
+            "image": "catalog_export/Skull_Flower/models/Cocoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pamplona",
+            "rarity_permille": 10,
+            "document_id": 5433858624214557424,
+            "image": "catalog_export/Skull_Flower/models/Pamplona.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glowing Goth",
+            "rarity_permille": 15,
+            "document_id": 5431647248633062486,
+            "image": "catalog_export/Skull_Flower/models/Glowing_Goth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Technicolor",
+            "rarity_permille": 15,
+            "document_id": 5438154811281272733,
+            "image": "catalog_export/Skull_Flower/models/Technicolor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Joyful Duck",
+            "rarity_permille": 15,
+            "document_id": 5433828181486362172,
+            "image": "catalog_export/Skull_Flower/models/Joyful_Duck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Carnival",
+            "rarity_permille": 15,
+            "document_id": 5431565579829928199,
+            "image": "catalog_export/Skull_Flower/models/Dark_Carnival.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Graffiti",
+            "rarity_permille": 15,
+            "document_id": 5434023885966169691,
+            "image": "catalog_export/Skull_Flower/models/Graffiti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jack Sparrow",
+            "rarity_permille": 15,
+            "document_id": 5434079729130957685,
+            "image": "catalog_export/Skull_Flower/models/Jack_Sparrow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset",
+            "rarity_permille": 20,
+            "document_id": 5415627093633424937,
+            "image": "catalog_export/Skull_Flower/models/Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Twist",
+            "rarity_permille": 20,
+            "document_id": 5413524840286020032,
+            "image": "catalog_export/Skull_Flower/models/Citrus_Twist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luau Lily",
+            "rarity_permille": 20,
+            "document_id": 5413567265972969035,
+            "image": "catalog_export/Skull_Flower/models/Luau_Lily.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hypercolor",
+            "rarity_permille": 20,
+            "document_id": 5440876922898769174,
+            "image": "catalog_export/Skull_Flower/models/Hypercolor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Pink",
+            "rarity_permille": 20,
+            "document_id": 5413661484670543222,
+            "image": "catalog_export/Skull_Flower/models/Neon_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Green",
+            "rarity_permille": 20,
+            "document_id": 5413409455989613521,
+            "image": "catalog_export/Skull_Flower/models/Neon_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marigold",
+            "rarity_permille": 20,
+            "document_id": 5413381998263689139,
+            "image": "catalog_export/Skull_Flower/models/Marigold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sun Dazzle",
+            "rarity_permille": 20,
+            "document_id": 5438527356744525383,
+            "image": "catalog_export/Skull_Flower/models/Sun_Dazzle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Sprout",
+            "rarity_permille": 20,
+            "document_id": 5413668403862856937,
+            "image": "catalog_export/Skull_Flower/models/Secret_Sprout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vector",
+            "rarity_permille": 20,
+            "document_id": 5411550340740833010,
+            "image": "catalog_export/Skull_Flower/models/Vector.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Newspaper",
+            "rarity_permille": 20,
+            "document_id": 5413646490939713401,
+            "image": "catalog_export/Skull_Flower/models/Newspaper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daisy",
+            "rarity_permille": 30,
+            "document_id": 5438397820530878072,
+            "image": "catalog_export/Skull_Flower/models/Daisy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Rose",
+            "rarity_permille": 30,
+            "document_id": 5411168522443186264,
+            "image": "catalog_export/Skull_Flower/models/White_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peony",
+            "rarity_permille": 30,
+            "document_id": 5411565416076041775,
+            "image": "catalog_export/Skull_Flower/models/Peony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carnation",
+            "rarity_permille": 30,
+            "document_id": 5411217588149578194,
+            "image": "catalog_export/Skull_Flower/models/Carnation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Azure",
+            "rarity_permille": 30,
+            "document_id": 5409175567423529883,
+            "image": "catalog_export/Skull_Flower/models/Royal_Azure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azalea",
+            "rarity_permille": 30,
+            "document_id": 5409344497077216704,
+            "image": "catalog_export/Skull_Flower/models/Azalea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poinsettia",
+            "rarity_permille": 30,
+            "document_id": 5411619983635539063,
+            "image": "catalog_export/Skull_Flower/models/Poinsettia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Early Green",
+            "rarity_permille": 30,
+            "document_id": 5411391414065977781,
+            "image": "catalog_export/Skull_Flower/models/Early_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Dahlia",
+            "rarity_permille": 30,
+            "document_id": 5411635995273619584,
+            "image": "catalog_export/Skull_Flower/models/Black_Dahlia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Iris",
+            "rarity_permille": 30,
+            "document_id": 5409179085001745433,
+            "image": "catalog_export/Skull_Flower/models/Blue_Iris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunburst",
+            "rarity_permille": 30,
+            "document_id": 5411354511706974413,
+            "image": "catalog_export/Skull_Flower/models/Sunburst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frozen Violet",
+            "rarity_permille": 30,
+            "document_id": 5411330674638480898,
+            "image": "catalog_export/Skull_Flower/models/Frozen_Violet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Caprice",
+            "rarity_permille": 30,
+            "document_id": 5411438126130291567,
+            "image": "catalog_export/Skull_Flower/models/Pink_Caprice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic",
+            "rarity_permille": 30,
+            "document_id": 5411464905251383286,
+            "image": "catalog_export/Skull_Flower/models/Mystic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightshade",
+            "rarity_permille": 30,
+            "document_id": 5413348003597540258,
+            "image": "catalog_export/Skull_Flower/models/Nightshade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dewdrop",
+            "rarity_permille": 30,
+            "document_id": 5408924187282660100,
+            "image": "catalog_export/Skull_Flower/models/Dewdrop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silversage",
+            "rarity_permille": 30,
+            "document_id": 5416123085046703907,
+            "image": "catalog_export/Skull_Flower/models/Silversage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gothic",
+            "rarity_permille": 30,
+            "document_id": 5415612117082463016,
+            "image": "catalog_export/Skull_Flower/models/Gothic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wreath",
+            "rarity_permille": 30,
+            "document_id": 5411413004866576979,
+            "image": "catalog_export/Skull_Flower/models/Wreath.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,392 @@
+{
+    "collection": "Vintage Cigar",
+    "gift_id": 5857140566201991735,
+    "models_count": 55,
+    "models": [
+        {
+            "name": "Short Fuse",
+            "rarity_permille": 3,
+            "document_id": 5429269365759435574,
+            "image": "catalog_export/Vintage_Cigar/models/Short_Fuse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Super Swirls",
+            "rarity_permille": 3,
+            "document_id": 5429605386820803851,
+            "image": "catalog_export/Vintage_Cigar/models/Super_Swirls.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "El Classico",
+            "rarity_permille": 3,
+            "document_id": 5426856766665154421,
+            "image": "catalog_export/Vintage_Cigar/models/El_Classico.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Shocker",
+            "rarity_permille": 3,
+            "document_id": 5427277540316177618,
+            "image": "catalog_export/Vintage_Cigar/models/The_Shocker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saturn V",
+            "rarity_permille": 3,
+            "document_id": 5429272947762161421,
+            "image": "catalog_export/Vintage_Cigar/models/Saturn_V.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spectral Smoke",
+            "rarity_permille": 3,
+            "document_id": 5426918614194218658,
+            "image": "catalog_export/Vintage_Cigar/models/Spectral_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Cold",
+            "rarity_permille": 3,
+            "document_id": 5429190342656156088,
+            "image": "catalog_export/Vintage_Cigar/models/Ice_Cold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Far Out",
+            "rarity_permille": 4,
+            "document_id": 5429472380273585177,
+            "image": "catalog_export/Vintage_Cigar/models/Far_Out.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jazz Cigarette",
+            "rarity_permille": 5,
+            "document_id": 5427001764761068721,
+            "image": "catalog_export/Vintage_Cigar/models/Jazz_Cigarette.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Plume",
+            "rarity_permille": 5,
+            "document_id": 5429640648502306892,
+            "image": "catalog_export/Vintage_Cigar/models/Pink_Plume.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oil Baron",
+            "rarity_permille": 5,
+            "document_id": 5426897912451851256,
+            "image": "catalog_export/Vintage_Cigar/models/Oil_Baron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Psychonaut",
+            "rarity_permille": 5,
+            "document_id": 5429433515114522812,
+            "image": "catalog_export/Vintage_Cigar/models/Psychonaut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ashtray",
+            "rarity_permille": 10,
+            "document_id": 5426867027342025513,
+            "image": "catalog_export/Vintage_Cigar/models/Ashtray.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gray Matter",
+            "rarity_permille": 10,
+            "document_id": 5429599622974694135,
+            "image": "catalog_export/Vintage_Cigar/models/Gray_Matter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Centurion",
+            "rarity_permille": 10,
+            "document_id": 5429649393055720320,
+            "image": "catalog_export/Vintage_Cigar/models/Centurion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Road",
+            "rarity_permille": 10,
+            "document_id": 5429152349375454998,
+            "image": "catalog_export/Vintage_Cigar/models/Rainbow_Road.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Clouds",
+            "rarity_permille": 10,
+            "document_id": 5427220606229701464,
+            "image": "catalog_export/Vintage_Cigar/models/Dark_Clouds.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thermal",
+            "rarity_permille": 10,
+            "document_id": 5429624838727690024,
+            "image": "catalog_export/Vintage_Cigar/models/Thermal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Fox",
+            "rarity_permille": 10,
+            "document_id": 5429631783689807001,
+            "image": "catalog_export/Vintage_Cigar/models/Silver_Fox.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Gentleman",
+            "rarity_permille": 10,
+            "document_id": 5426839204543881501,
+            "image": "catalog_export/Vintage_Cigar/models/The_Gentleman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "High Tide",
+            "rarity_permille": 15,
+            "document_id": 5429188401330937877,
+            "image": "catalog_export/Vintage_Cigar/models/High_Tide.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mellow Yellow",
+            "rarity_permille": 20,
+            "document_id": 5429523748082441581,
+            "image": "catalog_export/Vintage_Cigar/models/Mellow_Yellow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobalt",
+            "rarity_permille": 20,
+            "document_id": 5429451068645860401,
+            "image": "catalog_export/Vintage_Cigar/models/Cobalt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Gas",
+            "rarity_permille": 20,
+            "document_id": 5427378716860768448,
+            "image": "catalog_export/Vintage_Cigar/models/Green_Gas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pickle Rick",
+            "rarity_permille": 20,
+            "document_id": 5429520273453901166,
+            "image": "catalog_export/Vintage_Cigar/models/Pickle_Rick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Panther",
+            "rarity_permille": 20,
+            "document_id": 5429168026006086400,
+            "image": "catalog_export/Vintage_Cigar/models/Pink_Panther.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Plume",
+            "rarity_permille": 20,
+            "document_id": 5429265105151879015,
+            "image": "catalog_export/Vintage_Cigar/models/Black_Plume.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Long Draw",
+            "rarity_permille": 20,
+            "document_id": 5429528223438367408,
+            "image": "catalog_export/Vintage_Cigar/models/Long_Draw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Orange",
+            "rarity_permille": 20,
+            "document_id": 5429601160572988542,
+            "image": "catalog_export/Vintage_Cigar/models/Sunset_Orange.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Foundry",
+            "rarity_permille": 20,
+            "document_id": 5427007713290775577,
+            "image": "catalog_export/Vintage_Cigar/models/Foundry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cool Blue",
+            "rarity_permille": 20,
+            "document_id": 5429281103905055004,
+            "image": "catalog_export/Vintage_Cigar/models/Cool_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seeing Red",
+            "rarity_permille": 20,
+            "document_id": 5429483341030128553,
+            "image": "catalog_export/Vintage_Cigar/models/Seeing_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Haze",
+            "rarity_permille": 20,
+            "document_id": 5427381070502847183,
+            "image": "catalog_export/Vintage_Cigar/models/Purple_Haze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Goblin",
+            "rarity_permille": 20,
+            "document_id": 5429405662251607935,
+            "image": "catalog_export/Vintage_Cigar/models/Green_Goblin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Hour",
+            "rarity_permille": 20,
+            "document_id": 5427256847163745021,
+            "image": "catalog_export/Vintage_Cigar/models/Golden_Hour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warm Glow",
+            "rarity_permille": 20,
+            "document_id": 5426987385210560596,
+            "image": "catalog_export/Vintage_Cigar/models/Warm_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Santa",
+            "rarity_permille": 20,
+            "document_id": 5426935794063401878,
+            "image": "catalog_export/Vintage_Cigar/models/Secret_Santa.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Bullet",
+            "rarity_permille": 20,
+            "document_id": 5426868564940320318,
+            "image": "catalog_export/Vintage_Cigar/models/Silver_Bullet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearl Puff",
+            "rarity_permille": 20,
+            "document_id": 5429526363717526130,
+            "image": "catalog_export/Vintage_Cigar/models/Pearl_Puff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saturation",
+            "rarity_permille": 30,
+            "document_id": 5429524723040018703,
+            "image": "catalog_export/Vintage_Cigar/models/Saturation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Ghoul",
+            "rarity_permille": 30,
+            "document_id": 5429339326481719309,
+            "image": "catalog_export/Vintage_Cigar/models/Blue_Ghoul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vaporwave",
+            "rarity_permille": 30,
+            "document_id": 5429495925284296642,
+            "image": "catalog_export/Vintage_Cigar/models/Vaporwave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquaviolet",
+            "rarity_permille": 30,
+            "document_id": 5427079263150956097,
+            "image": "catalog_export/Vintage_Cigar/models/Aquaviolet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stained Glass",
+            "rarity_permille": 30,
+            "document_id": 5429615784936627979,
+            "image": "catalog_export/Vintage_Cigar/models/Stained_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Ghost",
+            "rarity_permille": 30,
+            "document_id": 5429289706724551163,
+            "image": "catalog_export/Vintage_Cigar/models/Pink_Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mirror Finish",
+            "rarity_permille": 30,
+            "document_id": 5429259985550861359,
+            "image": "catalog_export/Vintage_Cigar/models/Mirror_Finish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Subtle Purple",
+            "rarity_permille": 30,
+            "document_id": 5429634188871492860,
+            "image": "catalog_export/Vintage_Cigar/models/Subtle_Purple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Hue",
+            "rarity_permille": 30,
+            "document_id": 5426871476928142193,
+            "image": "catalog_export/Vintage_Cigar/models/Blue_Hue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rudolph",
+            "rarity_permille": 30,
+            "document_id": 5429601121918281198,
+            "image": "catalog_export/Vintage_Cigar/models/Rudolph.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Tint",
+            "rarity_permille": 30,
+            "document_id": 5429115193613377895,
+            "image": "catalog_export/Vintage_Cigar/models/Pink_Tint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Patron",
+            "rarity_permille": 30,
+            "document_id": 5429317426443477425,
+            "image": "catalog_export/Vintage_Cigar/models/Purple_Patron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Desert Night",
+            "rarity_permille": 30,
+            "document_id": 5429649689408463436,
+            "image": "catalog_export/Vintage_Cigar/models/Desert_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Wrapper",
+            "rarity_permille": 30,
+            "document_id": 5429338557682574446,
+            "image": "catalog_export/Vintage_Cigar/models/Rose_Wrapper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Devil",
+            "rarity_permille": 40,
+            "document_id": 5429554723386585967,
+            "image": "catalog_export/Vintage_Cigar/models/Red_Devil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Premium Blend",
+            "rarity_permille": 40,
+            "document_id": 5429436762109798599,
+            "image": "catalog_export/Vintage_Cigar/models/Premium_Blend.tgs",
+            "downloaded": true
+        }
+    ]
+}

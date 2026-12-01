@@ -1,0 +1,357 @@
+{
+    "collection": "Valentine Box",
+    "gift_id": 5868595669182186720,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Toncoin",
+            "rarity_permille": 5,
+            "document_id": 5420506777777105912,
+            "image": "catalog_export/Valentine_Box/models/Toncoin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Minnie",
+            "rarity_permille": 5,
+            "document_id": 5426967748620083730,
+            "image": "catalog_export/Valentine_Box/models/Minnie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hitman",
+            "rarity_permille": 5,
+            "document_id": 5429495856564828709,
+            "image": "catalog_export/Valentine_Box/models/Hitman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inbox",
+            "rarity_permille": 10,
+            "document_id": 5427005278044319824,
+            "image": "catalog_export/Valentine_Box/models/Inbox.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Resistance",
+            "rarity_permille": 10,
+            "document_id": 5424652005333299914,
+            "image": "catalog_export/Valentine_Box/models/Resistance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kitten",
+            "rarity_permille": 10,
+            "document_id": 5407081504578760751,
+            "image": "catalog_export/Valentine_Box/models/Kitten.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Traveler",
+            "rarity_permille": 10,
+            "document_id": 5415833307898209192,
+            "image": "catalog_export/Valentine_Box/models/Traveler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Bear",
+            "rarity_permille": 10,
+            "document_id": 5427183609381415406,
+            "image": "catalog_export/Valentine_Box/models/Golden_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Froggie",
+            "rarity_permille": 10,
+            "document_id": 5429135873880911129,
+            "image": "catalog_export/Valentine_Box/models/Froggie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chess Set",
+            "rarity_permille": 10,
+            "document_id": 5429624834432725128,
+            "image": "catalog_export/Valentine_Box/models/Chess_Set.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pizza",
+            "rarity_permille": 10,
+            "document_id": 5424814896262966368,
+            "image": "catalog_export/Valentine_Box/models/Pizza.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clockwork",
+            "rarity_permille": 10,
+            "document_id": 5426976342849650008,
+            "image": "catalog_export/Valentine_Box/models/Clockwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampire",
+            "rarity_permille": 10,
+            "document_id": 5424960310970706738,
+            "image": "catalog_export/Valentine_Box/models/Vampire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Molten Core",
+            "rarity_permille": 10,
+            "document_id": 5429373802184208757,
+            "image": "catalog_export/Valentine_Box/models/Molten_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snow Queen",
+            "rarity_permille": 15,
+            "document_id": 5429571164521394297,
+            "image": "catalog_export/Valentine_Box/models/Snow_Queen.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nikola Tesla",
+            "rarity_permille": 15,
+            "document_id": 5427376736880849896,
+            "image": "catalog_export/Valentine_Box/models/Nikola_Tesla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gothic",
+            "rarity_permille": 15,
+            "document_id": 5424888756815561276,
+            "image": "catalog_export/Valentine_Box/models/Gothic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fuse Box",
+            "rarity_permille": 15,
+            "document_id": 5424827300128521850,
+            "image": "catalog_export/Valentine_Box/models/Fuse_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kiss Emoji",
+            "rarity_permille": 15,
+            "document_id": 5424621365036607236,
+            "image": "catalog_export/Valentine_Box/models/Kiss_Emoji.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crime Scene",
+            "rarity_permille": 20,
+            "document_id": 5411453463458507201,
+            "image": "catalog_export/Valentine_Box/models/Crime_Scene.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiffany",
+            "rarity_permille": 20,
+            "document_id": 5427277261143306020,
+            "image": "catalog_export/Valentine_Box/models/Tiffany.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Aid",
+            "rarity_permille": 20,
+            "document_id": 5427001438343557705,
+            "image": "catalog_export/Valentine_Box/models/First_Aid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flash Tattoo",
+            "rarity_permille": 20,
+            "document_id": 5420451226670101448,
+            "image": "catalog_export/Valentine_Box/models/Flash_Tattoo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 20,
+            "document_id": 5406962108782900255,
+            "image": "catalog_export/Valentine_Box/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Knitting Kit",
+            "rarity_permille": 20,
+            "document_id": 5420319585922476907,
+            "image": "catalog_export/Valentine_Box/models/Knitting_Kit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hollywood",
+            "rarity_permille": 20,
+            "document_id": 5411559218438237384,
+            "image": "catalog_export/Valentine_Box/models/Hollywood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry",
+            "rarity_permille": 20,
+            "document_id": 5427228302811099309,
+            "image": "catalog_export/Valentine_Box/models/Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Infinity",
+            "rarity_permille": 20,
+            "document_id": 5390906447288627018,
+            "image": "catalog_export/Valentine_Box/models/Infinity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Summer",
+            "rarity_permille": 25,
+            "document_id": 5334901035821460525,
+            "image": "catalog_export/Valentine_Box/models/Summer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Top Brass",
+            "rarity_permille": 25,
+            "document_id": 5323337356068019529,
+            "image": "catalog_export/Valentine_Box/models/Top_Brass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clear Case",
+            "rarity_permille": 25,
+            "document_id": 5366183395762134553,
+            "image": "catalog_export/Valentine_Box/models/Clear_Case.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Dots",
+            "rarity_permille": 25,
+            "document_id": 5325970922639749198,
+            "image": "catalog_export/Valentine_Box/models/Polka_Dots.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlight",
+            "rarity_permille": 25,
+            "document_id": 5323317942815844442,
+            "image": "catalog_export/Valentine_Box/models/Moonlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Art Deco",
+            "rarity_permille": 25,
+            "document_id": 5316880087486853731,
+            "image": "catalog_export/Valentine_Box/models/Art_Deco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tartan",
+            "rarity_permille": 25,
+            "document_id": 5368448767672476798,
+            "image": "catalog_export/Valentine_Box/models/Tartan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vibrant",
+            "rarity_permille": 25,
+            "document_id": 5429178952402891855,
+            "image": "catalog_export/Valentine_Box/models/Vibrant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Art",
+            "rarity_permille": 30,
+            "document_id": 5316652883716888689,
+            "image": "catalog_export/Valentine_Box/models/Pop_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Dust",
+            "rarity_permille": 30,
+            "document_id": 5318800698077370507,
+            "image": "catalog_export/Valentine_Box/models/Gold_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Outline",
+            "rarity_permille": 30,
+            "document_id": 5316566005118428729,
+            "image": "catalog_export/Valentine_Box/models/Outline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "White Gold",
+            "rarity_permille": 30,
+            "document_id": 5316749288552818403,
+            "image": "catalog_export/Valentine_Box/models/White_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prestige",
+            "rarity_permille": 30,
+            "document_id": 5323786042711498990,
+            "image": "catalog_export/Valentine_Box/models/Prestige.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Velvet",
+            "rarity_permille": 30,
+            "document_id": 5316565043045756839,
+            "image": "catalog_export/Valentine_Box/models/Red_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Suede",
+            "rarity_permille": 30,
+            "document_id": 5319257648237927651,
+            "image": "catalog_export/Valentine_Box/models/Blue_Suede.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Apple",
+            "rarity_permille": 30,
+            "document_id": 5366225714074903033,
+            "image": "catalog_export/Valentine_Box/models/Green_Apple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Christmas",
+            "rarity_permille": 30,
+            "document_id": 5366590111985198011,
+            "image": "catalog_export/Valentine_Box/models/Christmas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Mint",
+            "rarity_permille": 30,
+            "document_id": 5319246734726027980,
+            "image": "catalog_export/Valentine_Box/models/Choco_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavender",
+            "rarity_permille": 30,
+            "document_id": 5335041154834523327,
+            "image": "catalog_export/Valentine_Box/models/Lavender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snow White",
+            "rarity_permille": 30,
+            "document_id": 5325863243514667847,
+            "image": "catalog_export/Valentine_Box/models/Snow_White.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Blue",
+            "rarity_permille": 30,
+            "document_id": 5319139901709508617,
+            "image": "catalog_export/Valentine_Box/models/Silver_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Redshift",
+            "rarity_permille": 30,
+            "document_id": 5318971375782748377,
+            "image": "catalog_export/Valentine_Box/models/Redshift.tgs",
+            "downloaded": true
+        }
+    ]
+}

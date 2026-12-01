@@ -1,0 +1,357 @@
+{
+    "collection": "Vice Cream",
+    "gift_id": 5898012527257715797,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Tralashark",
+            "rarity_permille": 5,
+            "document_id": 5273795900446119823,
+            "image": "catalog_export/Vice_Cream/models/Tralashark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Dragon",
+            "rarity_permille": 5,
+            "document_id": 5305567916723311050,
+            "image": "catalog_export/Vice_Cream/models/Red_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Leaf",
+            "rarity_permille": 5,
+            "document_id": 5307542725506140163,
+            "image": "catalog_export/Vice_Cream/models/Gold_Leaf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Lord",
+            "rarity_permille": 5,
+            "document_id": 5417861851016889404,
+            "image": "catalog_export/Vice_Cream/models/Dark_Lord.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal",
+            "rarity_permille": 10,
+            "document_id": 5424839974577019568,
+            "image": "catalog_export/Vice_Cream/models/Royal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frappuccino",
+            "rarity_permille": 10,
+            "document_id": 5321226452656491610,
+            "image": "catalog_export/Vice_Cream/models/Frappuccino.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Punk Rock",
+            "rarity_permille": 10,
+            "document_id": 5310273972519086006,
+            "image": "catalog_export/Vice_Cream/models/Punk_Rock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Glazed",
+            "rarity_permille": 15,
+            "document_id": 5296455821482300321,
+            "image": "catalog_export/Vice_Cream/models/Love_Glazed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rock Solid",
+            "rarity_permille": 15,
+            "document_id": 5312211754388858078,
+            "image": "catalog_export/Vice_Cream/models/Rock_Solid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Viceroy",
+            "rarity_permille": 15,
+            "document_id": 5312379734854767894,
+            "image": "catalog_export/Vice_Cream/models/Viceroy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Raspberry",
+            "rarity_permille": 15,
+            "document_id": 5312430806310885228,
+            "image": "catalog_export/Vice_Cream/models/Raspberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sundae Drive",
+            "rarity_permille": 15,
+            "document_id": 5233335130969379299,
+            "image": "catalog_export/Vice_Cream/models/Sundae_Drive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumblebee",
+            "rarity_permille": 15,
+            "document_id": 5258106230295006404,
+            "image": "catalog_export/Vice_Cream/models/Bumblebee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sub-Zero",
+            "rarity_permille": 15,
+            "document_id": 5217756919514569019,
+            "image": "catalog_export/Vice_Cream/models/Sub-Zero.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mega Scoop",
+            "rarity_permille": 15,
+            "document_id": 5312071081325006054,
+            "image": "catalog_export/Vice_Cream/models/Mega_Scoop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal",
+            "rarity_permille": 15,
+            "document_id": 5337248016405400878,
+            "image": "catalog_export/Vice_Cream/models/Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Taiyaki",
+            "rarity_permille": 20,
+            "document_id": 5280938190541197895,
+            "image": "catalog_export/Vice_Cream/models/Taiyaki.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chilly Bones",
+            "rarity_permille": 20,
+            "document_id": 5273999864148040888,
+            "image": "catalog_export/Vice_Cream/models/Chilly_Bones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Queen’s Gambit",
+            "rarity_permille": 20,
+            "document_id": 5256055903102212804,
+            "image": "catalog_export/Vice_Cream/models/Queen’s_Gambit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gelato Rose",
+            "rarity_permille": 20,
+            "document_id": 5285409595093717924,
+            "image": "catalog_export/Vice_Cream/models/Gelato_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Buddy",
+            "rarity_permille": 20,
+            "document_id": 5274107431603964075,
+            "image": "catalog_export/Vice_Cream/models/Star_Buddy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Porcelain",
+            "rarity_permille": 20,
+            "document_id": 5291809933883378442,
+            "image": "catalog_export/Vice_Cream/models/Porcelain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champion Cup",
+            "rarity_permille": 20,
+            "document_id": 5301268083229366271,
+            "image": "catalog_export/Vice_Cream/models/Champion_Cup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gummy Bear",
+            "rarity_permille": 20,
+            "document_id": 5307696541169914544,
+            "image": "catalog_export/Vice_Cream/models/Gummy_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Choco Cone",
+            "rarity_permille": 20,
+            "document_id": 5314538278043549587,
+            "image": "catalog_export/Vice_Cream/models/Choco_Cone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla",
+            "rarity_permille": 20,
+            "document_id": 5312450447196329696,
+            "image": "catalog_export/Vice_Cream/models/Vanilla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cavendish",
+            "rarity_permille": 20,
+            "document_id": 5312532601330768034,
+            "image": "catalog_export/Vice_Cream/models/Cavendish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wafflesaurus",
+            "rarity_permille": 20,
+            "document_id": 5310202255155173780,
+            "image": "catalog_export/Vice_Cream/models/Wafflesaurus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stay Chill",
+            "rarity_permille": 20,
+            "document_id": 5256040557184061991,
+            "image": "catalog_export/Vice_Cream/models/Stay_Chill.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ube Cream",
+            "rarity_permille": 20,
+            "document_id": 5337024845609733623,
+            "image": "catalog_export/Vice_Cream/models/Ube_Cream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vintage Bunny",
+            "rarity_permille": 20,
+            "document_id": 5447311041606225259,
+            "image": "catalog_export/Vice_Cream/models/Vintage_Bunny.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bite Me",
+            "rarity_permille": 20,
+            "document_id": 5395568733072686904,
+            "image": "catalog_export/Vice_Cream/models/Bite_Me.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scoopzilla",
+            "rarity_permille": 20,
+            "document_id": 5339169842471669012,
+            "image": "catalog_export/Vice_Cream/models/Scoopzilla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla Brick",
+            "rarity_permille": 20,
+            "document_id": 5220060624008024803,
+            "image": "catalog_export/Vice_Cream/models/Vanilla_Brick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sushi",
+            "rarity_permille": 25,
+            "document_id": 5312069827194558254,
+            "image": "catalog_export/Vice_Cream/models/Sushi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iceman",
+            "rarity_permille": 25,
+            "document_id": 5273855355678393099,
+            "image": "catalog_export/Vice_Cream/models/Iceman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Paws",
+            "rarity_permille": 25,
+            "document_id": 5219991011178087916,
+            "image": "catalog_export/Vice_Cream/models/Cold_Paws.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Sparkle",
+            "rarity_permille": 25,
+            "document_id": 5361628041778856075,
+            "image": "catalog_export/Vice_Cream/models/Dark_Sparkle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mermaid",
+            "rarity_permille": 25,
+            "document_id": 5447423853217222638,
+            "image": "catalog_export/Vice_Cream/models/Mermaid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bamboo Ice",
+            "rarity_permille": 30,
+            "document_id": 5300817416605957590,
+            "image": "catalog_export/Vice_Cream/models/Bamboo_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin Spice",
+            "rarity_permille": 30,
+            "document_id": 5366521989508925196,
+            "image": "catalog_export/Vice_Cream/models/Pumpkin_Spice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Shake",
+            "rarity_permille": 30,
+            "document_id": 5307771380975047665,
+            "image": "catalog_export/Vice_Cream/models/Berry_Shake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry On Top",
+            "rarity_permille": 30,
+            "document_id": 5310175304235388868,
+            "image": "catalog_export/Vice_Cream/models/Cherry_On_Top.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Circus",
+            "rarity_permille": 30,
+            "document_id": 5215435154683631300,
+            "image": "catalog_export/Vice_Cream/models/Circus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicone",
+            "rarity_permille": 30,
+            "document_id": 5413486215645137008,
+            "image": "catalog_export/Vice_Cream/models/Unicone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Birthday",
+            "rarity_permille": 30,
+            "document_id": 5249171057641823601,
+            "image": "catalog_export/Vice_Cream/models/Birthday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pine Cone",
+            "rarity_permille": 30,
+            "document_id": 5316499862622081462,
+            "image": "catalog_export/Vice_Cream/models/Pine_Cone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic",
+            "rarity_permille": 30,
+            "document_id": 5215419044261303613,
+            "image": "catalog_export/Vice_Cream/models/Classic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco Funk",
+            "rarity_permille": 30,
+            "document_id": 5283120304510505539,
+            "image": "catalog_export/Vice_Cream/models/Disco_Funk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dreamland",
+            "rarity_permille": 30,
+            "document_id": 5309783959700277625,
+            "image": "catalog_export/Vice_Cream/models/Dreamland.tgs",
+            "downloaded": true
+        }
+    ]
+}

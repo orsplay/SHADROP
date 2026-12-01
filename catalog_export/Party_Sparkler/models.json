@@ -1,0 +1,707 @@
+{
+    "collection": "Party Sparkler",
+    "gift_id": 6003643167683903930,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Power Line",
+            "rarity_permille": 2,
+            "document_id": 5231445405488668971,
+            "image": "catalog_export/Party_Sparkler/models/Power_Line.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Premium",
+            "rarity_permille": 2,
+            "document_id": 5229182507479491058,
+            "image": "catalog_export/Party_Sparkler/models/Premium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bitcoin",
+            "rarity_permille": 2,
+            "document_id": 5238035878185559174,
+            "image": "catalog_export/Party_Sparkler/models/Bitcoin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Time",
+            "rarity_permille": 2,
+            "document_id": 5229093386908102423,
+            "image": "catalog_export/Party_Sparkler/models/Star_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Chemist",
+            "rarity_permille": 2,
+            "document_id": 5237797739428865561,
+            "image": "catalog_export/Party_Sparkler/models/Mad_Chemist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tri-Nitro",
+            "rarity_permille": 4,
+            "document_id": 5229090865762296713,
+            "image": "catalog_export/Party_Sparkler/models/Tri-Nitro.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uranium",
+            "rarity_permille": 4,
+            "document_id": 5229066929909557765,
+            "image": "catalog_export/Party_Sparkler/models/Uranium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "La Bomba",
+            "rarity_permille": 4,
+            "document_id": 5238129946559274004,
+            "image": "catalog_export/Party_Sparkler/models/La_Bomba.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumble",
+            "rarity_permille": 4,
+            "document_id": 5228945511184100169,
+            "image": "catalog_export/Party_Sparkler/models/Bumble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Superpower",
+            "rarity_permille": 4,
+            "document_id": 5228937612739242664,
+            "image": "catalog_export/Party_Sparkler/models/Superpower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dryad Wand",
+            "rarity_permille": 4,
+            "document_id": 5237879446886704076,
+            "image": "catalog_export/Party_Sparkler/models/Dryad_Wand.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Hard",
+            "rarity_permille": 4,
+            "document_id": 5238133434072719828,
+            "image": "catalog_export/Party_Sparkler/models/Party_Hard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fortune",
+            "rarity_permille": 7,
+            "document_id": 5240337589814190375,
+            "image": "catalog_export/Party_Sparkler/models/Fortune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pika Pika",
+            "rarity_permille": 7,
+            "document_id": 5238175567701892686,
+            "image": "catalog_export/Party_Sparkler/models/Pika_Pika.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Windy Day",
+            "rarity_permille": 7,
+            "document_id": 5228780356806665333,
+            "image": "catalog_export/Party_Sparkler/models/Windy_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Privacy",
+            "rarity_permille": 7,
+            "document_id": 5229239720738843204,
+            "image": "catalog_export/Party_Sparkler/models/Privacy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Druidic",
+            "rarity_permille": 7,
+            "document_id": 5231493384568331704,
+            "image": "catalog_export/Party_Sparkler/models/Druidic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peppermint",
+            "rarity_permille": 8,
+            "document_id": 5229119805251938370,
+            "image": "catalog_export/Party_Sparkler/models/Peppermint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spearmint",
+            "rarity_permille": 8,
+            "document_id": 5229127046566797276,
+            "image": "catalog_export/Party_Sparkler/models/Spearmint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neo Tokyo",
+            "rarity_permille": 9,
+            "document_id": 5228907066931834081,
+            "image": "catalog_export/Party_Sparkler/models/Neo_Tokyo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candy Goth",
+            "rarity_permille": 9,
+            "document_id": 5228933953427103104,
+            "image": "catalog_export/Party_Sparkler/models/Candy_Goth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midas Party",
+            "rarity_permille": 9,
+            "document_id": 5230971614761345481,
+            "image": "catalog_export/Party_Sparkler/models/Midas_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Running Hot",
+            "rarity_permille": 9,
+            "document_id": 5237737450972930244,
+            "image": "catalog_export/Party_Sparkler/models/Running_Hot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shimmer",
+            "rarity_permille": 9,
+            "document_id": 5228828791152862870,
+            "image": "catalog_export/Party_Sparkler/models/Shimmer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chosen One",
+            "rarity_permille": 9,
+            "document_id": 5237972656266962336,
+            "image": "catalog_export/Party_Sparkler/models/Chosen_One.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chrome",
+            "rarity_permille": 9,
+            "document_id": 5228905353239881621,
+            "image": "catalog_export/Party_Sparkler/models/Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lord Vader",
+            "rarity_permille": 9,
+            "document_id": 5238117791801827446,
+            "image": "catalog_export/Party_Sparkler/models/Lord_Vader.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dynamite",
+            "rarity_permille": 9,
+            "document_id": 5228927038529759217,
+            "image": "catalog_export/Party_Sparkler/models/Dynamite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Timebomb",
+            "rarity_permille": 9,
+            "document_id": 5228715945182128651,
+            "image": "catalog_export/Party_Sparkler/models/Timebomb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Assault",
+            "rarity_permille": 9,
+            "document_id": 5228932931224887532,
+            "image": "catalog_export/Party_Sparkler/models/Assault.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Gun",
+            "rarity_permille": 9,
+            "document_id": 5229074656555724118,
+            "image": "catalog_export/Party_Sparkler/models/Golden_Gun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carapace",
+            "rarity_permille": 9,
+            "document_id": 5231111604925391807,
+            "image": "catalog_export/Party_Sparkler/models/Carapace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "4th of July",
+            "rarity_permille": 9,
+            "document_id": 5228799684159499469,
+            "image": "catalog_export/Party_Sparkler/models/4th_of_July.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Sparks",
+            "rarity_permille": 9,
+            "document_id": 5228800805145961740,
+            "image": "catalog_export/Party_Sparkler/models/Blue_Sparks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sparkly Eve",
+            "rarity_permille": 9,
+            "document_id": 5229224980411082276,
+            "image": "catalog_export/Party_Sparkler/models/Sparkly_Eve.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holographic",
+            "rarity_permille": 9,
+            "document_id": 5229128090243851077,
+            "image": "catalog_export/Party_Sparkler/models/Holographic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Punk Caster",
+            "rarity_permille": 9,
+            "document_id": 5228853444265140125,
+            "image": "catalog_export/Party_Sparkler/models/Punk_Caster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Al Capone",
+            "rarity_permille": 9,
+            "document_id": 5228939665733606965,
+            "image": "catalog_export/Party_Sparkler/models/Al_Capone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Safety First",
+            "rarity_permille": 9,
+            "document_id": 5231035562529414169,
+            "image": "catalog_export/Party_Sparkler/models/Safety_First.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kenobi",
+            "rarity_permille": 9,
+            "document_id": 5237818591495086665,
+            "image": "catalog_export/Party_Sparkler/models/Kenobi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yoshi Green",
+            "rarity_permille": 9,
+            "document_id": 5229166852323697872,
+            "image": "catalog_export/Party_Sparkler/models/Yoshi_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glenda",
+            "rarity_permille": 9,
+            "document_id": 5228744399340463502,
+            "image": "catalog_export/Party_Sparkler/models/Glenda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Le Pepe",
+            "rarity_permille": 9,
+            "document_id": 5229100374819890007,
+            "image": "catalog_export/Party_Sparkler/models/Le_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Franky",
+            "rarity_permille": 9,
+            "document_id": 5237781860934769103,
+            "image": "catalog_export/Party_Sparkler/models/Franky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Birthday",
+            "rarity_permille": 9,
+            "document_id": 5238134258706440526,
+            "image": "catalog_export/Party_Sparkler/models/Birthday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry",
+            "rarity_permille": 9,
+            "document_id": 5238205044062446276,
+            "image": "catalog_export/Party_Sparkler/models/Blueberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal",
+            "rarity_permille": 9,
+            "document_id": 5228989281195816670,
+            "image": "catalog_export/Party_Sparkler/models/Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid Caster",
+            "rarity_permille": 9,
+            "document_id": 5229198149750385170,
+            "image": "catalog_export/Party_Sparkler/models/Cupid_Caster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sonic Blue",
+            "rarity_permille": 9,
+            "document_id": 5229160066275371261,
+            "image": "catalog_export/Party_Sparkler/models/Sonic_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lady Serenity",
+            "rarity_permille": 9,
+            "document_id": 5228700814012345237,
+            "image": "catalog_export/Party_Sparkler/models/Lady_Serenity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sailor Moon",
+            "rarity_permille": 9,
+            "document_id": 5231080681160859073,
+            "image": "catalog_export/Party_Sparkler/models/Sailor_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 9,
+            "document_id": 5231008100508526630,
+            "image": "catalog_export/Party_Sparkler/models/Bronze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Airsoft",
+            "rarity_permille": 11,
+            "document_id": 5228794418529594003,
+            "image": "catalog_export/Party_Sparkler/models/Airsoft.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marksman",
+            "rarity_permille": 11,
+            "document_id": 5229050424350239146,
+            "image": "catalog_export/Party_Sparkler/models/Marksman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iris Shine",
+            "rarity_permille": 11,
+            "document_id": 5228764126125256916,
+            "image": "catalog_export/Party_Sparkler/models/Iris_Shine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobalt",
+            "rarity_permille": 11,
+            "document_id": 5228955239285026787,
+            "image": "catalog_export/Party_Sparkler/models/Cobalt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teal Polish",
+            "rarity_permille": 11,
+            "document_id": 5229017481951078270,
+            "image": "catalog_export/Party_Sparkler/models/Teal_Polish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patina Chrome",
+            "rarity_permille": 11,
+            "document_id": 5229070778200252828,
+            "image": "catalog_export/Party_Sparkler/models/Patina_Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper",
+            "rarity_permille": 11,
+            "document_id": 5229017181303367371,
+            "image": "catalog_export/Party_Sparkler/models/Copper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polychrome",
+            "rarity_permille": 11,
+            "document_id": 5229133317219052678,
+            "image": "catalog_export/Party_Sparkler/models/Polychrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Shine",
+            "rarity_permille": 11,
+            "document_id": 5229136976531189327,
+            "image": "catalog_export/Party_Sparkler/models/Ruby_Shine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Shine",
+            "rarity_permille": 11,
+            "document_id": 5228705139044410248,
+            "image": "catalog_export/Party_Sparkler/models/Green_Shine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellfire",
+            "rarity_permille": 13,
+            "document_id": 5229050256846514487,
+            "image": "catalog_export/Party_Sparkler/models/Hellfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luminous",
+            "rarity_permille": 13,
+            "document_id": 5228943767427377403,
+            "image": "catalog_export/Party_Sparkler/models/Luminous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phosphor",
+            "rarity_permille": 13,
+            "document_id": 5229187687210048867,
+            "image": "catalog_export/Party_Sparkler/models/Phosphor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Handle",
+            "rarity_permille": 13,
+            "document_id": 5228828202742343354,
+            "image": "catalog_export/Party_Sparkler/models/Hot_Handle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lime Time",
+            "rarity_permille": 13,
+            "document_id": 5229229168004196863,
+            "image": "catalog_export/Party_Sparkler/models/Lime_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azurite",
+            "rarity_permille": 13,
+            "document_id": 5228752375094732483,
+            "image": "catalog_export/Party_Sparkler/models/Azurite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Punk Pink",
+            "rarity_permille": 13,
+            "document_id": 5228778054704195353,
+            "image": "catalog_export/Party_Sparkler/models/Punk_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Pocky",
+            "rarity_permille": 13,
+            "document_id": 5229083852080701793,
+            "image": "catalog_export/Party_Sparkler/models/Pink_Pocky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inverted",
+            "rarity_permille": 13,
+            "document_id": 5228931110158754674,
+            "image": "catalog_export/Party_Sparkler/models/Inverted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Classic",
+            "rarity_permille": 13,
+            "document_id": 5229063953497221967,
+            "image": "catalog_export/Party_Sparkler/models/Classic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burnt End",
+            "rarity_permille": 13,
+            "document_id": 5228769305855811539,
+            "image": "catalog_export/Party_Sparkler/models/Burnt_End.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Powder",
+            "rarity_permille": 13,
+            "document_id": 5231446629554347265,
+            "image": "catalog_export/Party_Sparkler/models/Mint_Powder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Core",
+            "rarity_permille": 13,
+            "document_id": 5228725303915863994,
+            "image": "catalog_export/Party_Sparkler/models/Hot_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ninja Turtle",
+            "rarity_permille": 13,
+            "document_id": 5229182747997663434,
+            "image": "catalog_export/Party_Sparkler/models/Ninja_Turtle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bright Flare",
+            "rarity_permille": 13,
+            "document_id": 5228784961011607179,
+            "image": "catalog_export/Party_Sparkler/models/Bright_Flare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 13,
+            "document_id": 5231183648706814003,
+            "image": "catalog_export/Party_Sparkler/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Molten Core",
+            "rarity_permille": 13,
+            "document_id": 5229086768363497583,
+            "image": "catalog_export/Party_Sparkler/models/Molten_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mai Tai",
+            "rarity_permille": 13,
+            "document_id": 5228764126125256920,
+            "image": "catalog_export/Party_Sparkler/models/Mai_Tai.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sour Gummy",
+            "rarity_permille": 13,
+            "document_id": 5229117202501754532,
+            "image": "catalog_export/Party_Sparkler/models/Sour_Gummy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Hot",
+            "rarity_permille": 13,
+            "document_id": 5228796454344090980,
+            "image": "catalog_export/Party_Sparkler/models/Red_Hot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Stripe",
+            "rarity_permille": 13,
+            "document_id": 5228971890873230942,
+            "image": "catalog_export/Party_Sparkler/models/Green_Stripe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iridescent",
+            "rarity_permille": 13,
+            "document_id": 5228788336855903155,
+            "image": "catalog_export/Party_Sparkler/models/Iridescent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Rave",
+            "rarity_permille": 13,
+            "document_id": 5231045754486810326,
+            "image": "catalog_export/Party_Sparkler/models/Violet_Rave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anemone",
+            "rarity_permille": 13,
+            "document_id": 5229228004068057251,
+            "image": "catalog_export/Party_Sparkler/models/Anemone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Stick",
+            "rarity_permille": 13,
+            "document_id": 5228910502905669072,
+            "image": "catalog_export/Party_Sparkler/models/Mint_Stick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueshift",
+            "rarity_permille": 13,
+            "document_id": 5228825295049483553,
+            "image": "catalog_export/Party_Sparkler/models/Blueshift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tutti Frutti",
+            "rarity_permille": 13,
+            "document_id": 5229105429996399076,
+            "image": "catalog_export/Party_Sparkler/models/Tutti_Frutti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cool Hue",
+            "rarity_permille": 13,
+            "document_id": 5228845253762508868,
+            "image": "catalog_export/Party_Sparkler/models/Cool_Hue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Light",
+            "rarity_permille": 14,
+            "document_id": 5231128114779676424,
+            "image": "catalog_export/Party_Sparkler/models/Green_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Burst",
+            "rarity_permille": 14,
+            "document_id": 5231056981531320962,
+            "image": "catalog_export/Party_Sparkler/models/Red_Burst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Fairy",
+            "rarity_permille": 14,
+            "document_id": 5229144166306440820,
+            "image": "catalog_export/Party_Sparkler/models/Little_Fairy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Pink",
+            "rarity_permille": 14,
+            "document_id": 5228990359232604138,
+            "image": "catalog_export/Party_Sparkler/models/Neon_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubblegum",
+            "rarity_permille": 14,
+            "document_id": 5228918547379412666,
+            "image": "catalog_export/Party_Sparkler/models/Bubblegum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 14,
+            "document_id": 5228848891599807458,
+            "image": "catalog_export/Party_Sparkler/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Rain",
+            "rarity_permille": 14,
+            "document_id": 5228904258023221056,
+            "image": "catalog_export/Party_Sparkler/models/Purple_Rain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Indigo Dance",
+            "rarity_permille": 14,
+            "document_id": 5228991437269395471,
+            "image": "catalog_export/Party_Sparkler/models/Indigo_Dance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyan Sizzle",
+            "rarity_permille": 14,
+            "document_id": 5228750472424221990,
+            "image": "catalog_export/Party_Sparkler/models/Cyan_Sizzle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seafoam",
+            "rarity_permille": 14,
+            "document_id": 5229202333048530925,
+            "image": "catalog_export/Party_Sparkler/models/Seafoam.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,357 @@
+{
+    "collection": "Moon Pendant",
+    "gift_id": 5998981470310368313,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Starry Night",
+            "rarity_permille": 5,
+            "document_id": 5465178191456923865,
+            "image": "catalog_export/Moon_Pendant/models/Starry_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Tree",
+            "rarity_permille": 5,
+            "document_id": 5213073545441082026,
+            "image": "catalog_export/Moon_Pendant/models/Silver_Tree.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 5,
+            "document_id": 5465235524975361155,
+            "image": "catalog_export/Moon_Pendant/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess",
+            "rarity_permille": 5,
+            "document_id": 5199635331506272373,
+            "image": "catalog_export/Moon_Pendant/models/Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Vines",
+            "rarity_permille": 5,
+            "document_id": 5213390256329489006,
+            "image": "catalog_export/Moon_Pendant/models/Jade_Vines.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosethorn",
+            "rarity_permille": 10,
+            "document_id": 5465540609387295047,
+            "image": "catalog_export/Moon_Pendant/models/Rosethorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azurite",
+            "rarity_permille": 10,
+            "document_id": 5199907387619704050,
+            "image": "catalog_export/Moon_Pendant/models/Azurite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harmony",
+            "rarity_permille": 10,
+            "document_id": 5215511579331691419,
+            "image": "catalog_export/Moon_Pendant/models/Harmony.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlit Silver",
+            "rarity_permille": 15,
+            "document_id": 5350352386827253496,
+            "image": "catalog_export/Moon_Pendant/models/Starlit_Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Serenity",
+            "rarity_permille": 15,
+            "document_id": 5465129022671320095,
+            "image": "catalog_export/Moon_Pendant/models/Serenity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosewood",
+            "rarity_permille": 15,
+            "document_id": 5215344492218972795,
+            "image": "catalog_export/Moon_Pendant/models/Rosewood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Tears",
+            "rarity_permille": 15,
+            "document_id": 5350329640680453016,
+            "image": "catalog_export/Moon_Pendant/models/Moon_Tears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosted Green",
+            "rarity_permille": 15,
+            "document_id": 5467562353572739838,
+            "image": "catalog_export/Moon_Pendant/models/Frosted_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight Wish",
+            "rarity_permille": 15,
+            "document_id": 5307632778085429481,
+            "image": "catalog_export/Moon_Pendant/models/Twilight_Wish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eternal Rose",
+            "rarity_permille": 15,
+            "document_id": 5310089769961678676,
+            "image": "catalog_export/Moon_Pendant/models/Eternal_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Lace",
+            "rarity_permille": 15,
+            "document_id": 5276393758659734894,
+            "image": "catalog_export/Moon_Pendant/models/Silver_Lace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sovereign",
+            "rarity_permille": 15,
+            "document_id": 5275998153517066195,
+            "image": "catalog_export/Moon_Pendant/models/Sovereign.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shiny Sparks",
+            "rarity_permille": 15,
+            "document_id": 5310249499795419485,
+            "image": "catalog_export/Moon_Pendant/models/Shiny_Sparks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Calm Sunset",
+            "rarity_permille": 20,
+            "document_id": 5292276749583807471,
+            "image": "catalog_export/Moon_Pendant/models/Calm_Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lunar Orbit",
+            "rarity_permille": 20,
+            "document_id": 5291767121649367588,
+            "image": "catalog_export/Moon_Pendant/models/Lunar_Orbit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stained Glass",
+            "rarity_permille": 20,
+            "document_id": 5274150570255479488,
+            "image": "catalog_export/Moon_Pendant/models/Stained_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearl Rose",
+            "rarity_permille": 20,
+            "document_id": 5273994383769762458,
+            "image": "catalog_export/Moon_Pendant/models/Pearl_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Palace",
+            "rarity_permille": 20,
+            "document_id": 5291985430542058406,
+            "image": "catalog_export/Moon_Pendant/models/Golden_Palace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eclipse",
+            "rarity_permille": 20,
+            "document_id": 5199484518024641681,
+            "image": "catalog_export/Moon_Pendant/models/Eclipse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sand Dune",
+            "rarity_permille": 20,
+            "document_id": 5204179991020992700,
+            "image": "catalog_export/Moon_Pendant/models/Sand_Dune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Purple",
+            "rarity_permille": 20,
+            "document_id": 5465639088692427940,
+            "image": "catalog_export/Moon_Pendant/models/Royal_Purple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Precious Pearl",
+            "rarity_permille": 20,
+            "document_id": 5465465619258307033,
+            "image": "catalog_export/Moon_Pendant/models/Precious_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dawn Mirror",
+            "rarity_permille": 20,
+            "document_id": 5467881641441524882,
+            "image": "catalog_export/Moon_Pendant/models/Dawn_Mirror.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mirage",
+            "rarity_permille": 20,
+            "document_id": 5310100155192604151,
+            "image": "catalog_export/Moon_Pendant/models/Mirage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carved Gold",
+            "rarity_permille": 20,
+            "document_id": 5350592844866286505,
+            "image": "catalog_export/Moon_Pendant/models/Carved_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Jewel",
+            "rarity_permille": 20,
+            "document_id": 5291946058576852810,
+            "image": "catalog_export/Moon_Pendant/models/Sea_Jewel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gratitude",
+            "rarity_permille": 25,
+            "document_id": 5217709661989403988,
+            "image": "catalog_export/Moon_Pendant/models/Gratitude.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphires",
+            "rarity_permille": 25,
+            "document_id": 5350763784564667896,
+            "image": "catalog_export/Moon_Pendant/models/Sapphires.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Star",
+            "rarity_permille": 25,
+            "document_id": 5217780305611486983,
+            "image": "catalog_export/Moon_Pendant/models/Little_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond Tear",
+            "rarity_permille": 25,
+            "document_id": 5199580381694688759,
+            "image": "catalog_export/Moon_Pendant/models/Diamond_Tear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Circle Glare",
+            "rarity_permille": 25,
+            "document_id": 5199470718294720164,
+            "image": "catalog_export/Moon_Pendant/models/Circle_Glare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glass Rainbow",
+            "rarity_permille": 25,
+            "document_id": 5199699725950942990,
+            "image": "catalog_export/Moon_Pendant/models/Glass_Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Blue",
+            "rarity_permille": 25,
+            "document_id": 5465308049793120765,
+            "image": "catalog_export/Moon_Pendant/models/Silver_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Rose",
+            "rarity_permille": 30,
+            "document_id": 5217891858797066356,
+            "image": "catalog_export/Moon_Pendant/models/Sunset_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Alloy",
+            "rarity_permille": 30,
+            "document_id": 5215517965948058327,
+            "image": "catalog_export/Moon_Pendant/models/Copper_Alloy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Desert Night",
+            "rarity_permille": 30,
+            "document_id": 5215355951191716488,
+            "image": "catalog_export/Moon_Pendant/models/Desert_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 30,
+            "document_id": 5217870426910259784,
+            "image": "catalog_export/Moon_Pendant/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Core",
+            "rarity_permille": 30,
+            "document_id": 5217903420849028522,
+            "image": "catalog_export/Moon_Pendant/models/Ruby_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Moon",
+            "rarity_permille": 30,
+            "document_id": 5199935223302749803,
+            "image": "catalog_export/Moon_Pendant/models/Silver_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 30,
+            "document_id": 5465454576897389164,
+            "image": "catalog_export/Moon_Pendant/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Moon",
+            "rarity_permille": 30,
+            "document_id": 5204291943638529197,
+            "image": "catalog_export/Moon_Pendant/models/Golden_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Titanium",
+            "rarity_permille": 30,
+            "document_id": 5201805342257738735,
+            "image": "catalog_export/Moon_Pendant/models/Titanium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stellar Grace",
+            "rarity_permille": 30,
+            "document_id": 5210984889960134992,
+            "image": "catalog_export/Moon_Pendant/models/Stellar_Grace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frozen Light",
+            "rarity_permille": 30,
+            "document_id": 5215295366383043452,
+            "image": "catalog_export/Moon_Pendant/models/Frozen_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Gold",
+            "rarity_permille": 30,
+            "document_id": 5215500609985218004,
+            "image": "catalog_export/Moon_Pendant/models/Liquid_Gold.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,707 @@
+{
+    "collection": "Jester Hat",
+    "gift_id": 5933590374185435592,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Pepe Hop",
+            "rarity_permille": 2,
+            "document_id": 5235995261913818709,
+            "image": "catalog_export/Jester_Hat/models/Pepe_Hop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thumbs Up",
+            "rarity_permille": 2,
+            "document_id": 5235770673778943234,
+            "image": "catalog_export/Jester_Hat/models/Thumbs_Up.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jester Box",
+            "rarity_permille": 2,
+            "document_id": 5235667371225541258,
+            "image": "catalog_export/Jester_Hat/models/Jester_Box.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mind Blown",
+            "rarity_permille": 2,
+            "document_id": 5237970465833639231,
+            "image": "catalog_export/Jester_Hat/models/Mind_Blown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellscape",
+            "rarity_permille": 2,
+            "document_id": 5237839752798952333,
+            "image": "catalog_export/Jester_Hat/models/Hellscape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Evil Eye",
+            "rarity_permille": 5,
+            "document_id": 5237742991480740799,
+            "image": "catalog_export/Jester_Hat/models/Evil_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Confetti",
+            "rarity_permille": 5,
+            "document_id": 5233724594308802484,
+            "image": "catalog_export/Jester_Hat/models/Confetti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harley-Bee",
+            "rarity_permille": 5,
+            "document_id": 5238032412146949468,
+            "image": "catalog_export/Jester_Hat/models/Harley-Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wanna Play?",
+            "rarity_permille": 5,
+            "document_id": 5445404746141687301,
+            "image": "catalog_export/Jester_Hat/models/Wanna_Play.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beholder",
+            "rarity_permille": 5,
+            "document_id": 5228769962985809162,
+            "image": "catalog_export/Jester_Hat/models/Beholder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meowscarade",
+            "rarity_permille": 5,
+            "document_id": 5229085613017295588,
+            "image": "catalog_export/Jester_Hat/models/Meowscarade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leprechaun",
+            "rarity_permille": 5,
+            "document_id": 5230992977928676690,
+            "image": "catalog_export/Jester_Hat/models/Leprechaun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Breather",
+            "rarity_permille": 5,
+            "document_id": 5233186911647985253,
+            "image": "catalog_export/Jester_Hat/models/Fire_Breather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comeback",
+            "rarity_permille": 5,
+            "document_id": 5229067075938444471,
+            "image": "catalog_export/Jester_Hat/models/Comeback.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellfire",
+            "rarity_permille": 5,
+            "document_id": 5233184656790159439,
+            "image": "catalog_export/Jester_Hat/models/Hellfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Take It Off",
+            "rarity_permille": 5,
+            "document_id": 5235762294297751289,
+            "image": "catalog_export/Jester_Hat/models/Take_It_Off.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witch’s Flame",
+            "rarity_permille": 5,
+            "document_id": 5233449746466627768,
+            "image": "catalog_export/Jester_Hat/models/Witch’s_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flirty",
+            "rarity_permille": 5,
+            "document_id": 5447395158540705847,
+            "image": "catalog_export/Jester_Hat/models/Flirty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquarium",
+            "rarity_permille": 5,
+            "document_id": 5235516012283061825,
+            "image": "catalog_export/Jester_Hat/models/Aquarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystery Mask",
+            "rarity_permille": 5,
+            "document_id": 5447178073713697645,
+            "image": "catalog_export/Jester_Hat/models/Mystery_Mask.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Holidays",
+            "rarity_permille": 5,
+            "document_id": 5235862315496139205,
+            "image": "catalog_export/Jester_Hat/models/Holidays.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Сourt Jester",
+            "rarity_permille": 5,
+            "document_id": 5235585968710379591,
+            "image": "catalog_export/Jester_Hat/models/Сourt_Jester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost",
+            "rarity_permille": 5,
+            "document_id": 5238172651419100730,
+            "image": "catalog_export/Jester_Hat/models/Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honk!",
+            "rarity_permille": 7,
+            "document_id": 5447587929557852628,
+            "image": "catalog_export/Jester_Hat/models/Honk!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Night",
+            "rarity_permille": 8,
+            "document_id": 5210804089016841106,
+            "image": "catalog_export/Jester_Hat/models/Neon_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Great Again",
+            "rarity_permille": 8,
+            "document_id": 5197588023675481775,
+            "image": "catalog_export/Jester_Hat/models/Great_Again.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twinkle Boom",
+            "rarity_permille": 8,
+            "document_id": 5406741849975053638,
+            "image": "catalog_export/Jester_Hat/models/Twinkle_Boom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kitty Bells",
+            "rarity_permille": 8,
+            "document_id": 5190592058821208398,
+            "image": "catalog_export/Jester_Hat/models/Kitty_Bells.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sparkler",
+            "rarity_permille": 8,
+            "document_id": 5406577369907485682,
+            "image": "catalog_export/Jester_Hat/models/Sparkler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gamer Clown",
+            "rarity_permille": 8,
+            "document_id": 5213292395499648899,
+            "image": "catalog_export/Jester_Hat/models/Gamer_Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovely Twist",
+            "rarity_permille": 8,
+            "document_id": 5240320306865792032,
+            "image": "catalog_export/Jester_Hat/models/Lovely_Twist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Trick",
+            "rarity_permille": 8,
+            "document_id": 5429338098121075993,
+            "image": "catalog_export/Jester_Hat/models/Magic_Trick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fable",
+            "rarity_permille": 8,
+            "document_id": 5429608341758304584,
+            "image": "catalog_export/Jester_Hat/models/Fable.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King of Jokes",
+            "rarity_permille": 8,
+            "document_id": 5447302748024367601,
+            "image": "catalog_export/Jester_Hat/models/King_of_Jokes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Tassels",
+            "rarity_permille": 8,
+            "document_id": 5228872672833726912,
+            "image": "catalog_export/Jester_Hat/models/Green_Tassels.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ripe Banana",
+            "rarity_permille": 8,
+            "document_id": 5228993649177555478,
+            "image": "catalog_export/Jester_Hat/models/Ripe_Banana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Jaguar",
+            "rarity_permille": 8,
+            "document_id": 5231120027356259481,
+            "image": "catalog_export/Jester_Hat/models/Blue_Jaguar.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leopard",
+            "rarity_permille": 8,
+            "document_id": 5233278574840014255,
+            "image": "catalog_export/Jester_Hat/models/Leopard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring Meadow",
+            "rarity_permille": 8,
+            "document_id": 5235643113250255861,
+            "image": "catalog_export/Jester_Hat/models/Spring_Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon White",
+            "rarity_permille": 8,
+            "document_id": 5211113691734370652,
+            "image": "catalog_export/Jester_Hat/models/Neon_White.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Xmas Prank",
+            "rarity_permille": 8,
+            "document_id": 5237727825951223709,
+            "image": "catalog_export/Jester_Hat/models/Xmas_Prank.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Boy",
+            "rarity_permille": 8,
+            "document_id": 5231334711296550496,
+            "image": "catalog_export/Jester_Hat/models/Golden_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Kissed",
+            "rarity_permille": 8,
+            "document_id": 5228813711522687934,
+            "image": "catalog_export/Jester_Hat/models/Star_Kissed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heartwarming",
+            "rarity_permille": 8,
+            "document_id": 5228792743492348772,
+            "image": "catalog_export/Jester_Hat/models/Heartwarming.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dashed Prank",
+            "rarity_permille": 10,
+            "document_id": 5226834934190074055,
+            "image": "catalog_export/Jester_Hat/models/Dashed_Prank.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twinkling Stars",
+            "rarity_permille": 10,
+            "document_id": 5409096269442344623,
+            "image": "catalog_export/Jester_Hat/models/Twinkling_Stars.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Funny Mood",
+            "rarity_permille": 10,
+            "document_id": 5235579058108001759,
+            "image": "catalog_export/Jester_Hat/models/Funny_Mood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dotted Joke",
+            "rarity_permille": 10,
+            "document_id": 5229071216286918149,
+            "image": "catalog_export/Jester_Hat/models/Dotted_Joke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Art",
+            "rarity_permille": 10,
+            "document_id": 5447266661709145333,
+            "image": "catalog_export/Jester_Hat/models/Pop_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow Joy",
+            "rarity_permille": 10,
+            "document_id": 5235646265756249230,
+            "image": "catalog_export/Jester_Hat/models/Rainbow_Joy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lemon Spin",
+            "rarity_permille": 10,
+            "document_id": 5433614017237112908,
+            "image": "catalog_export/Jester_Hat/models/Lemon_Spin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comedian",
+            "rarity_permille": 10,
+            "document_id": 5407025455255545701,
+            "image": "catalog_export/Jester_Hat/models/Comedian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinky Circus",
+            "rarity_permille": 10,
+            "document_id": 5431603203743444327,
+            "image": "catalog_export/Jester_Hat/models/Pinky_Circus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phosphorus",
+            "rarity_permille": 10,
+            "document_id": 5434121789745685535,
+            "image": "catalog_export/Jester_Hat/models/Phosphorus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Bounce",
+            "rarity_permille": 10,
+            "document_id": 5433704967464577979,
+            "image": "catalog_export/Jester_Hat/models/Night_Bounce.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prankster",
+            "rarity_permille": 13,
+            "document_id": 5429589074535017549,
+            "image": "catalog_export/Jester_Hat/models/Prankster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "So Cute!",
+            "rarity_permille": 13,
+            "document_id": 5424838905130147149,
+            "image": "catalog_export/Jester_Hat/models/So_Cute!.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comic",
+            "rarity_permille": 13,
+            "document_id": 5434118753203815001,
+            "image": "catalog_export/Jester_Hat/models/Comic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Harley Quinn",
+            "rarity_permille": 13,
+            "document_id": 5436150483188210082,
+            "image": "catalog_export/Jester_Hat/models/Harley_Quinn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Funster",
+            "rarity_permille": 13,
+            "document_id": 5422407464014341861,
+            "image": "catalog_export/Jester_Hat/models/Funster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sandy Beach",
+            "rarity_permille": 13,
+            "document_id": 5226887349970956437,
+            "image": "catalog_export/Jester_Hat/models/Sandy_Beach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Buffoon",
+            "rarity_permille": 13,
+            "document_id": 5422668331737970125,
+            "image": "catalog_export/Jester_Hat/models/Blue_Buffoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Joker",
+            "rarity_permille": 13,
+            "document_id": 5449746455566767041,
+            "image": "catalog_export/Jester_Hat/models/Azure_Joker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Forest Stream",
+            "rarity_permille": 13,
+            "document_id": 5427263478593249554,
+            "image": "catalog_export/Jester_Hat/models/Forest_Stream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gingle Frost",
+            "rarity_permille": 13,
+            "document_id": 5226961841883739230,
+            "image": "catalog_export/Jester_Hat/models/Gingle_Frost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Madcap",
+            "rarity_permille": 13,
+            "document_id": 5226660515568184116,
+            "image": "catalog_export/Jester_Hat/models/Madcap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dagonet",
+            "rarity_permille": 13,
+            "document_id": 5436047949433952400,
+            "image": "catalog_export/Jester_Hat/models/Dagonet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropic Vibe",
+            "rarity_permille": 13,
+            "document_id": 5424692262061761323,
+            "image": "catalog_export/Jester_Hat/models/Tropic_Vibe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gecko",
+            "rarity_permille": 13,
+            "document_id": 5226521113814657695,
+            "image": "catalog_export/Jester_Hat/models/Gecko.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arlequin",
+            "rarity_permille": 13,
+            "document_id": 5413825204528900979,
+            "image": "catalog_export/Jester_Hat/models/Arlequin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Time",
+            "rarity_permille": 13,
+            "document_id": 5226718506216614333,
+            "image": "catalog_export/Jester_Hat/models/Party_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora",
+            "rarity_permille": 13,
+            "document_id": 5436209423024417671,
+            "image": "catalog_export/Jester_Hat/models/Aurora.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stardust",
+            "rarity_permille": 13,
+            "document_id": 5228786992531141136,
+            "image": "catalog_export/Jester_Hat/models/Stardust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Whimsy Bells",
+            "rarity_permille": 13,
+            "document_id": 5411344856620491000,
+            "image": "catalog_export/Jester_Hat/models/Whimsy_Bells.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumble Hat",
+            "rarity_permille": 13,
+            "document_id": 5228767583573927004,
+            "image": "catalog_export/Jester_Hat/models/Bumble_Hat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Froggy",
+            "rarity_permille": 13,
+            "document_id": 5226452763705109859,
+            "image": "catalog_export/Jester_Hat/models/Froggy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carousel",
+            "rarity_permille": 13,
+            "document_id": 5229095594521289477,
+            "image": "catalog_export/Jester_Hat/models/Carousel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carnival",
+            "rarity_permille": 13,
+            "document_id": 5422553428477897106,
+            "image": "catalog_export/Jester_Hat/models/Carnival.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inverse",
+            "rarity_permille": 13,
+            "document_id": 5429418873571013294,
+            "image": "catalog_export/Jester_Hat/models/Inverse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlit",
+            "rarity_permille": 13,
+            "document_id": 5226910590038994086,
+            "image": "catalog_export/Jester_Hat/models/Moonlit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jungle Bells",
+            "rarity_permille": 13,
+            "document_id": 5226490649611626844,
+            "image": "catalog_export/Jester_Hat/models/Jungle_Bells.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chuckle Crown",
+            "rarity_permille": 15,
+            "document_id": 5413681774096049636,
+            "image": "catalog_export/Jester_Hat/models/Chuckle_Crown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Midday",
+            "rarity_permille": 15,
+            "document_id": 5427342639135485318,
+            "image": "catalog_export/Jester_Hat/models/Hot_Midday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Motley Fool",
+            "rarity_permille": 15,
+            "document_id": 5413864155587310378,
+            "image": "catalog_export/Jester_Hat/models/Motley_Fool.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jolly Orange",
+            "rarity_permille": 15,
+            "document_id": 5429551832873595198,
+            "image": "catalog_export/Jester_Hat/models/Jolly_Orange.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plum Swirl",
+            "rarity_permille": 15,
+            "document_id": 5422845417534548066,
+            "image": "catalog_export/Jester_Hat/models/Plum_Swirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pierrot",
+            "rarity_permille": 15,
+            "document_id": 5433936973007971756,
+            "image": "catalog_export/Jester_Hat/models/Pierrot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rigoletto",
+            "rarity_permille": 15,
+            "document_id": 5429340009381521248,
+            "image": "catalog_export/Jester_Hat/models/Rigoletto.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bleached",
+            "rarity_permille": 15,
+            "document_id": 5436059640334937207,
+            "image": "catalog_export/Jester_Hat/models/Bleached.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketchy",
+            "rarity_permille": 15,
+            "document_id": 5429279600666501838,
+            "image": "catalog_export/Jester_Hat/models/Sketchy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Dust",
+            "rarity_permille": 15,
+            "document_id": 5226665394651031464,
+            "image": "catalog_export/Jester_Hat/models/Sugar_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Triboulet",
+            "rarity_permille": 15,
+            "document_id": 5226474315851001459,
+            "image": "catalog_export/Jester_Hat/models/Triboulet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Drink",
+            "rarity_permille": 15,
+            "document_id": 5226467980774239021,
+            "image": "catalog_export/Jester_Hat/models/Party_Drink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Joy Dance",
+            "rarity_permille": 15,
+            "document_id": 5436241295976718744,
+            "image": "catalog_export/Jester_Hat/models/Joy_Dance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trickster",
+            "rarity_permille": 15,
+            "document_id": 5427259918065360633,
+            "image": "catalog_export/Jester_Hat/models/Trickster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Trick Tones",
+            "rarity_permille": 15,
+            "document_id": 5427055232808935709,
+            "image": "catalog_export/Jester_Hat/models/Trick_Tones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marshmallow",
+            "rarity_permille": 15,
+            "document_id": 5427211964755500418,
+            "image": "catalog_export/Jester_Hat/models/Marshmallow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Court Jester",
+            "rarity_permille": 15,
+            "document_id": 5429201531045964321,
+            "image": "catalog_export/Jester_Hat/models/Court_Jester.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witty Whisper",
+            "rarity_permille": 15,
+            "document_id": 5436020152405618507,
+            "image": "catalog_export/Jester_Hat/models/Witty_Whisper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fancy",
+            "rarity_permille": 15,
+            "document_id": 5427300853398661384,
+            "image": "catalog_export/Jester_Hat/models/Fancy.tgs",
+            "downloaded": true
+        }
+    ]
+}

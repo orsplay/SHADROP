@@ -1,0 +1,357 @@
+{
+    "collection": "Money Pot",
+    "gift_id": 5963238670868677492,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Skibidi Toilet",
+            "rarity_permille": 1,
+            "document_id": 5190496246690774820,
+            "image": "catalog_export/Money_Pot/models/Skibidi_Toilet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "TON Holder",
+            "rarity_permille": 4,
+            "document_id": 5472235522803929208,
+            "image": "catalog_export/Money_Pot/models/TON_Holder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sauron",
+            "rarity_permille": 5,
+            "document_id": 5458538592924108115,
+            "image": "catalog_export/Money_Pot/models/Sauron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ammunition",
+            "rarity_permille": 5,
+            "document_id": 5454054956304726528,
+            "image": "catalog_export/Money_Pot/models/Ammunition.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witch Doctor",
+            "rarity_permille": 5,
+            "document_id": 5190459181123010371,
+            "image": "catalog_export/Money_Pot/models/Witch_Doctor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Potato Sack",
+            "rarity_permille": 10,
+            "document_id": 5442639375613591968,
+            "image": "catalog_export/Money_Pot/models/Potato_Sack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kitsune",
+            "rarity_permille": 10,
+            "document_id": 5449563704708337377,
+            "image": "catalog_export/Money_Pot/models/Kitsune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Viking Loot",
+            "rarity_permille": 10,
+            "document_id": 5458563722777755613,
+            "image": "catalog_export/Money_Pot/models/Viking_Loot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Miner",
+            "rarity_permille": 10,
+            "document_id": 5460617945505891761,
+            "image": "catalog_export/Money_Pot/models/Gold_Miner.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mouse Hunt",
+            "rarity_permille": 10,
+            "document_id": 5467516053825288509,
+            "image": "catalog_export/Money_Pot/models/Mouse_Hunt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Conspiracy",
+            "rarity_permille": 10,
+            "document_id": 5188561475593074479,
+            "image": "catalog_export/Money_Pot/models/Conspiracy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Sauna",
+            "rarity_permille": 10,
+            "document_id": 5418269177125310175,
+            "image": "catalog_export/Money_Pot/models/Hot_Sauna.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obelix",
+            "rarity_permille": 10,
+            "document_id": 5458799898734398592,
+            "image": "catalog_export/Money_Pot/models/Obelix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Caustic",
+            "rarity_permille": 10,
+            "document_id": 5467647260781216755,
+            "image": "catalog_export/Money_Pot/models/Caustic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hercules",
+            "rarity_permille": 10,
+            "document_id": 5194956866580416512,
+            "image": "catalog_export/Money_Pot/models/Hercules.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scavenger",
+            "rarity_permille": 15,
+            "document_id": 5422341287158251650,
+            "image": "catalog_export/Money_Pot/models/Scavenger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cowboy",
+            "rarity_permille": 15,
+            "document_id": 5204082301989848170,
+            "image": "catalog_export/Money_Pot/models/Cowboy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Super Pixel",
+            "rarity_permille": 15,
+            "document_id": 5458719058859951103,
+            "image": "catalog_export/Money_Pot/models/Super_Pixel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tortilla Chips",
+            "rarity_permille": 15,
+            "document_id": 5199815264866176903,
+            "image": "catalog_export/Money_Pot/models/Tortilla_Chips.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Straw Hat",
+            "rarity_permille": 15,
+            "document_id": 5442625554408835484,
+            "image": "catalog_export/Money_Pot/models/Straw_Hat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pax Romana",
+            "rarity_permille": 15,
+            "document_id": 5431821568470713928,
+            "image": "catalog_export/Money_Pot/models/Pax_Romana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowballs",
+            "rarity_permille": 20,
+            "document_id": 5458528074549202801,
+            "image": "catalog_export/Money_Pot/models/Snowballs.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Potion",
+            "rarity_permille": 20,
+            "document_id": 5458573867490510635,
+            "image": "catalog_export/Money_Pot/models/Love_Potion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bank Heist",
+            "rarity_permille": 20,
+            "document_id": 5458387212506794304,
+            "image": "catalog_export/Money_Pot/models/Bank_Heist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Moon",
+            "rarity_permille": 20,
+            "document_id": 5197284429617203990,
+            "image": "catalog_export/Money_Pot/models/Blood_Moon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pumpkin",
+            "rarity_permille": 20,
+            "document_id": 5442664793230052582,
+            "image": "catalog_export/Money_Pot/models/Pumpkin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fishing Net",
+            "rarity_permille": 20,
+            "document_id": 5461125662179887218,
+            "image": "catalog_export/Money_Pot/models/Fishing_Net.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elizabeth II",
+            "rarity_permille": 20,
+            "document_id": 5194941391813249513,
+            "image": "catalog_export/Money_Pot/models/Elizabeth_II.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Leprechaun",
+            "rarity_permille": 25,
+            "document_id": 5463187864957262269,
+            "image": "catalog_export/Money_Pot/models/Leprechaun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mailbox",
+            "rarity_permille": 25,
+            "document_id": 5449603892717324889,
+            "image": "catalog_export/Money_Pot/models/Mailbox.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toy Bucket",
+            "rarity_permille": 30,
+            "document_id": 5471937327519532136,
+            "image": "catalog_export/Money_Pot/models/Toy_Bucket.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tennis Set",
+            "rarity_permille": 30,
+            "document_id": 5195456886673016291,
+            "image": "catalog_export/Money_Pot/models/Tennis_Set.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champagne",
+            "rarity_permille": 30,
+            "document_id": 5460725220904043744,
+            "image": "catalog_export/Money_Pot/models/Champagne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doctor Jones",
+            "rarity_permille": 30,
+            "document_id": 5456213027047113364,
+            "image": "catalog_export/Money_Pot/models/Doctor_Jones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snake Charmer",
+            "rarity_permille": 30,
+            "document_id": 5442918681631819871,
+            "image": "catalog_export/Money_Pot/models/Snake_Charmer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "College Party",
+            "rarity_permille": 30,
+            "document_id": 5440478989883834277,
+            "image": "catalog_export/Money_Pot/models/College_Party.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Uzbek Pilaf",
+            "rarity_permille": 30,
+            "document_id": 5442681062566169418,
+            "image": "catalog_export/Money_Pot/models/Uzbek_Pilaf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Metal Soul",
+            "rarity_permille": 30,
+            "document_id": 5438285451301522865,
+            "image": "catalog_export/Money_Pot/models/Metal_Soul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Porridge",
+            "rarity_permille": 30,
+            "document_id": 5422829607759939426,
+            "image": "catalog_export/Money_Pot/models/Porridge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elf Cup",
+            "rarity_permille": 30,
+            "document_id": 5417994956348358829,
+            "image": "catalog_export/Money_Pot/models/Elf_Cup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Witch Brew",
+            "rarity_permille": 30,
+            "document_id": 5422511599791409269,
+            "image": "catalog_export/Money_Pot/models/Witch_Brew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Broadside",
+            "rarity_permille": 30,
+            "document_id": 5461117454497386616,
+            "image": "catalog_export/Money_Pot/models/Broadside.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apiary",
+            "rarity_permille": 30,
+            "document_id": 5463288646364854144,
+            "image": "catalog_export/Money_Pot/models/Apiary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dim Sum",
+            "rarity_permille": 30,
+            "document_id": 5449737762552973618,
+            "image": "catalog_export/Money_Pot/models/Dim_Sum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucky Duck",
+            "rarity_permille": 30,
+            "document_id": 5418294861029734881,
+            "image": "catalog_export/Money_Pot/models/Lucky_Duck.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fungi Soup",
+            "rarity_permille": 30,
+            "document_id": 5447534233876725714,
+            "image": "catalog_export/Money_Pot/models/Fungi_Soup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aquarium",
+            "rarity_permille": 30,
+            "document_id": 5449876734809769493,
+            "image": "catalog_export/Money_Pot/models/Aquarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shogun",
+            "rarity_permille": 30,
+            "document_id": 5449536289932084547,
+            "image": "catalog_export/Money_Pot/models/Shogun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Donut Crime",
+            "rarity_permille": 30,
+            "document_id": 5449605911351952240,
+            "image": "catalog_export/Money_Pot/models/Donut_Crime.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Hood",
+            "rarity_permille": 30,
+            "document_id": 5460709655942561170,
+            "image": "catalog_export/Money_Pot/models/Red_Hood.tgs",
+            "downloaded": true
+        }
+    ]
+}

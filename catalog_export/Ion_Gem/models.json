@@ -1,0 +1,399 @@
+{
+    "collection": "Ion Gem",
+    "gift_id": 5843762284240831056,
+    "models_count": 56,
+    "models": [
+        {
+            "name": "Sunbeam",
+            "rarity_permille": 1,
+            "document_id": 5429575923345156888,
+            "image": "catalog_export/Ion_Gem/models/Sunbeam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elements",
+            "rarity_permille": 1,
+            "document_id": 5422735870098693542,
+            "image": "catalog_export/Ion_Gem/models/Elements.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kryptonite",
+            "rarity_permille": 1,
+            "document_id": 5438149700270185933,
+            "image": "catalog_export/Ion_Gem/models/Kryptonite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Floyd",
+            "rarity_permille": 1,
+            "document_id": 5217817276689966912,
+            "image": "catalog_export/Ion_Gem/models/Pink_Floyd.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jamaica",
+            "rarity_permille": 5,
+            "document_id": 5422545882220355931,
+            "image": "catalog_export/Ion_Gem/models/Jamaica.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Clear",
+            "rarity_permille": 5,
+            "document_id": 5429132356302693828,
+            "image": "catalog_export/Ion_Gem/models/Crystal_Clear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Energon",
+            "rarity_permille": 5,
+            "document_id": 5436293020267866049,
+            "image": "catalog_export/Ion_Gem/models/Energon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solid Waste",
+            "rarity_permille": 6,
+            "document_id": 5422420782707924088,
+            "image": "catalog_export/Ion_Gem/models/Solid_Waste.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cryst-mas",
+            "rarity_permille": 10,
+            "document_id": 5429194440054958265,
+            "image": "catalog_export/Ion_Gem/models/Cryst-mas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prismatic",
+            "rarity_permille": 10,
+            "document_id": 5422497460759063985,
+            "image": "catalog_export/Ion_Gem/models/Prismatic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saltwater",
+            "rarity_permille": 10,
+            "document_id": 5425108706385747035,
+            "image": "catalog_export/Ion_Gem/models/Saltwater.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King Midas",
+            "rarity_permille": 15,
+            "document_id": 5438283591580672691,
+            "image": "catalog_export/Ion_Gem/models/King_Midas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anime Battle",
+            "rarity_permille": 15,
+            "document_id": 5217638240978233667,
+            "image": "catalog_export/Ion_Gem/models/Anime_Battle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noir Manga",
+            "rarity_permille": 15,
+            "document_id": 5217542428847792279,
+            "image": "catalog_export/Ion_Gem/models/Noir_Manga.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Botanica",
+            "rarity_permille": 15,
+            "document_id": 5429313191605726156,
+            "image": "catalog_export/Ion_Gem/models/Botanica.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Girl Power",
+            "rarity_permille": 15,
+            "document_id": 5438207098213129289,
+            "image": "catalog_export/Ion_Gem/models/Girl_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireworks",
+            "rarity_permille": 15,
+            "document_id": 5429500173006956213,
+            "image": "catalog_export/Ion_Gem/models/Fireworks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchestra",
+            "rarity_permille": 15,
+            "document_id": 5429547847143944015,
+            "image": "catalog_export/Ion_Gem/models/Orchestra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gradient",
+            "rarity_permille": 20,
+            "document_id": 5429186661869182710,
+            "image": "catalog_export/Ion_Gem/models/Gradient.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cartoon",
+            "rarity_permille": 20,
+            "document_id": 5422784935805084536,
+            "image": "catalog_export/Ion_Gem/models/Cartoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbie",
+            "rarity_permille": 20,
+            "document_id": 5422819613371033669,
+            "image": "catalog_export/Ion_Gem/models/Barbie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paper Plane",
+            "rarity_permille": 20,
+            "document_id": 5422413292284962935,
+            "image": "catalog_export/Ion_Gem/models/Paper_Plane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultraviolet",
+            "rarity_permille": 20,
+            "document_id": 5429110297350663181,
+            "image": "catalog_export/Ion_Gem/models/Ultraviolet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Live Wire",
+            "rarity_permille": 20,
+            "document_id": 5226463608497532507,
+            "image": "catalog_export/Ion_Gem/models/Live_Wire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Halloween",
+            "rarity_permille": 20,
+            "document_id": 5425011618650022601,
+            "image": "catalog_export/Ion_Gem/models/Halloween.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Tooth",
+            "rarity_permille": 20,
+            "document_id": 5422543584412854547,
+            "image": "catalog_export/Ion_Gem/models/Sweet_Tooth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Zircon",
+            "rarity_permille": 20,
+            "document_id": 5429467849083087909,
+            "image": "catalog_export/Ion_Gem/models/Blue_Zircon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Redwood",
+            "rarity_permille": 20,
+            "document_id": 5438502871135970265,
+            "image": "catalog_export/Ion_Gem/models/Redwood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Stones",
+            "rarity_permille": 20,
+            "document_id": 5422431232363354607,
+            "image": "catalog_export/Ion_Gem/models/Love_Stones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiberium",
+            "rarity_permille": 20,
+            "document_id": 5397692014579964474,
+            "image": "catalog_export/Ion_Gem/models/Tiberium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Crystal",
+            "rarity_permille": 20,
+            "document_id": 5422695733629315195,
+            "image": "catalog_export/Ion_Gem/models/Ice_Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Time Stone",
+            "rarity_permille": 20,
+            "document_id": 5397783664887095934,
+            "image": "catalog_export/Ion_Gem/models/Time_Stone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire",
+            "rarity_permille": 20,
+            "document_id": 5400294945149968145,
+            "image": "catalog_export/Ion_Gem/models/Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronzite",
+            "rarity_permille": 20,
+            "document_id": 5397639182187259500,
+            "image": "catalog_export/Ion_Gem/models/Bronzite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Garnet",
+            "rarity_permille": 20,
+            "document_id": 5397857993591117394,
+            "image": "catalog_export/Ion_Gem/models/Garnet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 20,
+            "document_id": 5395618967010174223,
+            "image": "catalog_export/Ion_Gem/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shocking Pink",
+            "rarity_permille": 20,
+            "document_id": 5397700067643646629,
+            "image": "catalog_export/Ion_Gem/models/Shocking_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightstone",
+            "rarity_permille": 20,
+            "document_id": 5397641110627573689,
+            "image": "catalog_export/Ion_Gem/models/Nightstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugilite",
+            "rarity_permille": 20,
+            "document_id": 5400066800782172167,
+            "image": "catalog_export/Ion_Gem/models/Sugilite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chaos Emerald",
+            "rarity_permille": 20,
+            "document_id": 5400290499858817167,
+            "image": "catalog_export/Ion_Gem/models/Chaos_Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cupid Quartz",
+            "rarity_permille": 20,
+            "document_id": 5425019074713247302,
+            "image": "catalog_export/Ion_Gem/models/Cupid_Quartz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Martini",
+            "rarity_permille": 20,
+            "document_id": 5422432022637339434,
+            "image": "catalog_export/Ion_Gem/models/Martini.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess Cut",
+            "rarity_permille": 20,
+            "document_id": 5404333485718529979,
+            "image": "catalog_export/Ion_Gem/models/Princess_Cut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Gram",
+            "rarity_permille": 20,
+            "document_id": 5422572364988700508,
+            "image": "catalog_export/Ion_Gem/models/Gold_Gram.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lustrous",
+            "rarity_permille": 20,
+            "document_id": 5411317261455615567,
+            "image": "catalog_export/Ion_Gem/models/Lustrous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sakura",
+            "rarity_permille": 20,
+            "document_id": 5406830493805076862,
+            "image": "catalog_export/Ion_Gem/models/Sakura.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar Flare",
+            "rarity_permille": 20,
+            "document_id": 5407042081073947107,
+            "image": "catalog_export/Ion_Gem/models/Solar_Flare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Sapphire",
+            "rarity_permille": 20,
+            "document_id": 5409268733854114222,
+            "image": "catalog_export/Ion_Gem/models/Pink_Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Gold",
+            "rarity_permille": 30,
+            "document_id": 5395768736814751033,
+            "image": "catalog_export/Ion_Gem/models/Honey_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solarium",
+            "rarity_permille": 30,
+            "document_id": 5395855894586089595,
+            "image": "catalog_export/Ion_Gem/models/Solarium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Limestone",
+            "rarity_permille": 30,
+            "document_id": 5395720130669864225,
+            "image": "catalog_export/Ion_Gem/models/Limestone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Drain",
+            "rarity_permille": 30,
+            "document_id": 5395410966038994672,
+            "image": "catalog_export/Ion_Gem/models/Color_Drain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Forge",
+            "rarity_permille": 30,
+            "document_id": 5395638260003267794,
+            "image": "catalog_export/Ion_Gem/models/Star_Forge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Gem",
+            "rarity_permille": 30,
+            "document_id": 5395716278084199392,
+            "image": "catalog_export/Ion_Gem/models/Blood_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 30,
+            "document_id": 5398047985764426100,
+            "image": "catalog_export/Ion_Gem/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Himalaya",
+            "rarity_permille": 30,
+            "document_id": 5395503758807425293,
+            "image": "catalog_export/Ion_Gem/models/Himalaya.tgs",
+            "downloaded": true
+        }
+    ]
+}

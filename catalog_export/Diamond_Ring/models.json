@@ -1,0 +1,707 @@
+{
+    "collection": "Diamond Ring",
+    "gift_id": 5868503709637411929,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Ocean Gem",
+            "rarity_permille": 5,
+            "document_id": 5271941677165080677,
+            "image": "catalog_export/Diamond_Ring/models/Ocean_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Velvet",
+            "rarity_permille": 5,
+            "document_id": 5271556908224900708,
+            "image": "catalog_export/Diamond_Ring/models/Red_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snake Eye",
+            "rarity_permille": 5,
+            "document_id": 5269356471925106761,
+            "image": "catalog_export/Diamond_Ring/models/Snake_Eye.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Orange",
+            "rarity_permille": 5,
+            "document_id": 5271514826135333566,
+            "image": "catalog_export/Diamond_Ring/models/Blood_Orange.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Band",
+            "rarity_permille": 5,
+            "document_id": 5271753385798823681,
+            "image": "catalog_export/Diamond_Ring/models/Blood_Band.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Diamond",
+            "rarity_permille": 5,
+            "document_id": 5271493497327740935,
+            "image": "catalog_export/Diamond_Ring/models/Pink_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Line Art",
+            "rarity_permille": 5,
+            "document_id": 5269583559730946185,
+            "image": "catalog_export/Diamond_Ring/models/Line_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Freehand",
+            "rarity_permille": 5,
+            "document_id": 5271964509211223318,
+            "image": "catalog_export/Diamond_Ring/models/Freehand.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Graffiti",
+            "rarity_permille": 5,
+            "document_id": 5271823617104045958,
+            "image": "catalog_export/Diamond_Ring/models/Graffiti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire",
+            "rarity_permille": 5,
+            "document_id": 5271904117676074677,
+            "image": "catalog_export/Diamond_Ring/models/Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Agate",
+            "rarity_permille": 5,
+            "document_id": 5271616350572276289,
+            "image": "catalog_export/Diamond_Ring/models/Ocean_Agate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Blocks",
+            "rarity_permille": 5,
+            "document_id": 5271911419120476966,
+            "image": "catalog_export/Diamond_Ring/models/Color_Blocks.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 5,
+            "document_id": 5271693221896939780,
+            "image": "catalog_export/Diamond_Ring/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 5,
+            "document_id": 5271864930394467247,
+            "image": "catalog_export/Diamond_Ring/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vice City",
+            "rarity_permille": 5,
+            "document_id": 5271980250266364895,
+            "image": "catalog_export/Diamond_Ring/models/Vice_City.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Lover",
+            "rarity_permille": 5,
+            "document_id": 5271919420644555437,
+            "image": "catalog_export/Diamond_Ring/models/Pink_Lover.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 5,
+            "document_id": 5271780341013573950,
+            "image": "catalog_export/Diamond_Ring/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Desire",
+            "rarity_permille": 5,
+            "document_id": 5271490967592000782,
+            "image": "catalog_export/Diamond_Ring/models/Cold_Desire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orion",
+            "rarity_permille": 5,
+            "document_id": 5231396438566528786,
+            "image": "catalog_export/Diamond_Ring/models/Orion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midnight",
+            "rarity_permille": 5,
+            "document_id": 5272005126716943503,
+            "image": "catalog_export/Diamond_Ring/models/Midnight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Purple",
+            "rarity_permille": 5,
+            "document_id": 5271566082275041400,
+            "image": "catalog_export/Diamond_Ring/models/Royal_Purple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Couture",
+            "rarity_permille": 5,
+            "document_id": 5271977707645723235,
+            "image": "catalog_export/Diamond_Ring/models/Couture.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sketch",
+            "rarity_permille": 5,
+            "document_id": 5271790378352144897,
+            "image": "catalog_export/Diamond_Ring/models/Sketch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frostband",
+            "rarity_permille": 5,
+            "document_id": 5272017010891449963,
+            "image": "catalog_export/Diamond_Ring/models/Frostband.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pure Love",
+            "rarity_permille": 5,
+            "document_id": 5271475694688299521,
+            "image": "catalog_export/Diamond_Ring/models/Pure_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireball",
+            "rarity_permille": 5,
+            "document_id": 5271500188886788156,
+            "image": "catalog_export/Diamond_Ring/models/Fireball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Spray",
+            "rarity_permille": 5,
+            "document_id": 5271971127755827781,
+            "image": "catalog_export/Diamond_Ring/models/Color_Spray.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nocturne",
+            "rarity_permille": 5,
+            "document_id": 5271826408832790722,
+            "image": "catalog_export/Diamond_Ring/models/Nocturne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldfinger",
+            "rarity_permille": 5,
+            "document_id": 5271879151031183417,
+            "image": "catalog_export/Diamond_Ring/models/Goldfinger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inferno",
+            "rarity_permille": 5,
+            "document_id": 5271514413818471941,
+            "image": "catalog_export/Diamond_Ring/models/Inferno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doodle",
+            "rarity_permille": 5,
+            "document_id": 5271677936108333188,
+            "image": "catalog_export/Diamond_Ring/models/Doodle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Whirlpool",
+            "rarity_permille": 5,
+            "document_id": 5271983230973666384,
+            "image": "catalog_export/Diamond_Ring/models/Whirlpool.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tesla",
+            "rarity_permille": 5,
+            "document_id": 5271593823468808419,
+            "image": "catalog_export/Diamond_Ring/models/Tesla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Hole",
+            "rarity_permille": 5,
+            "document_id": 5271733560229782997,
+            "image": "catalog_export/Diamond_Ring/models/Black_Hole.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 5,
+            "document_id": 5271495142300214809,
+            "image": "catalog_export/Diamond_Ring/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Smoke",
+            "rarity_permille": 5,
+            "document_id": 5271897512016374365,
+            "image": "catalog_export/Diamond_Ring/models/Silver_Smoke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iron Feather",
+            "rarity_permille": 5,
+            "document_id": 5269412057391855531,
+            "image": "catalog_export/Diamond_Ring/models/Iron_Feather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Manhattan",
+            "rarity_permille": 5,
+            "document_id": 5271817178948069786,
+            "image": "catalog_export/Diamond_Ring/models/Manhattan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Fusion",
+            "rarity_permille": 5,
+            "document_id": 5271516544122249832,
+            "image": "catalog_export/Diamond_Ring/models/Cold_Fusion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firestorm",
+            "rarity_permille": 5,
+            "document_id": 5272018454000462285,
+            "image": "catalog_export/Diamond_Ring/models/Firestorm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodstone",
+            "rarity_permille": 5,
+            "document_id": 5271855859423535092,
+            "image": "catalog_export/Diamond_Ring/models/Bloodstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Burst",
+            "rarity_permille": 5,
+            "document_id": 5271875358575060597,
+            "image": "catalog_export/Diamond_Ring/models/Bubble_Burst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Thorn",
+            "rarity_permille": 5,
+            "document_id": 5271533479178299084,
+            "image": "catalog_export/Diamond_Ring/models/Black_Thorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvet Rose",
+            "rarity_permille": 5,
+            "document_id": 5269379780712622538,
+            "image": "catalog_export/Diamond_Ring/models/Velvet_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobalt Rose",
+            "rarity_permille": 5,
+            "document_id": 5271486552365623721,
+            "image": "catalog_export/Diamond_Ring/models/Cobalt_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Marigold",
+            "rarity_permille": 5,
+            "document_id": 5271711496982787384,
+            "image": "catalog_export/Diamond_Ring/models/Marigold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Star",
+            "rarity_permille": 5,
+            "document_id": 5269556226559079886,
+            "image": "catalog_export/Diamond_Ring/models/Silver_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "El Dorado",
+            "rarity_permille": 10,
+            "document_id": 5269475665857505185,
+            "image": "catalog_export/Diamond_Ring/models/El_Dorado.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eclipse",
+            "rarity_permille": 10,
+            "document_id": 5271817011444343371,
+            "image": "catalog_export/Diamond_Ring/models/Eclipse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset",
+            "rarity_permille": 10,
+            "document_id": 5271977196544616700,
+            "image": "catalog_export/Diamond_Ring/models/Sunset.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight",
+            "rarity_permille": 10,
+            "document_id": 5271544474294577815,
+            "image": "catalog_export/Diamond_Ring/models/Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steampunk",
+            "rarity_permille": 10,
+            "document_id": 5271927160175618993,
+            "image": "catalog_export/Diamond_Ring/models/Steampunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Lake",
+            "rarity_permille": 10,
+            "document_id": 5271895184144098152,
+            "image": "catalog_export/Diamond_Ring/models/Silver_Lake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Orchid",
+            "rarity_permille": 15,
+            "document_id": 5271995815227845168,
+            "image": "catalog_export/Diamond_Ring/models/Dark_Orchid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flamingo",
+            "rarity_permille": 15,
+            "document_id": 5271792263842785351,
+            "image": "catalog_export/Diamond_Ring/models/Flamingo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elven Tears",
+            "rarity_permille": 15,
+            "document_id": 5271635201183737877,
+            "image": "catalog_export/Diamond_Ring/models/Elven_Tears.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Rose",
+            "rarity_permille": 15,
+            "document_id": 5271506339279957860,
+            "image": "catalog_export/Diamond_Ring/models/Copper_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Steel",
+            "rarity_permille": 15,
+            "document_id": 5289913486778862764,
+            "image": "catalog_export/Diamond_Ring/models/Space_Steel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bondi Blue",
+            "rarity_permille": 15,
+            "document_id": 5271538749103171110,
+            "image": "catalog_export/Diamond_Ring/models/Bondi_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vintage Glam",
+            "rarity_permille": 15,
+            "document_id": 5271612485101711868,
+            "image": "catalog_export/Diamond_Ring/models/Vintage_Glam.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quick Silver",
+            "rarity_permille": 15,
+            "document_id": 5271514379458732047,
+            "image": "catalog_export/Diamond_Ring/models/Quick_Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Velvet",
+            "rarity_permille": 15,
+            "document_id": 5271828826899375829,
+            "image": "catalog_export/Diamond_Ring/models/Black_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honeydew",
+            "rarity_permille": 15,
+            "document_id": 5271815336407102746,
+            "image": "catalog_export/Diamond_Ring/models/Honeydew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dorodango",
+            "rarity_permille": 15,
+            "document_id": 5271679813009043773,
+            "image": "catalog_export/Diamond_Ring/models/Dorodango.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champagne",
+            "rarity_permille": 15,
+            "document_id": 5271617213860702828,
+            "image": "catalog_export/Diamond_Ring/models/Champagne.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora",
+            "rarity_permille": 15,
+            "document_id": 5271583549907041807,
+            "image": "catalog_export/Diamond_Ring/models/Aurora.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightshade",
+            "rarity_permille": 15,
+            "document_id": 5271960471941968270,
+            "image": "catalog_export/Diamond_Ring/models/Nightshade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbie Gem",
+            "rarity_permille": 15,
+            "document_id": 5271646853430013278,
+            "image": "catalog_export/Diamond_Ring/models/Barbie_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Forest Lake",
+            "rarity_permille": 15,
+            "document_id": 5271766584233322889,
+            "image": "catalog_export/Diamond_Ring/models/Forest_Lake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Heart",
+            "rarity_permille": 15,
+            "document_id": 5271772807640941250,
+            "image": "catalog_export/Diamond_Ring/models/Bronze_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arabian Night",
+            "rarity_permille": 15,
+            "document_id": 5271556238210002758,
+            "image": "catalog_export/Diamond_Ring/models/Arabian_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Chrome",
+            "rarity_permille": 15,
+            "document_id": 5271699788901936689,
+            "image": "catalog_export/Diamond_Ring/models/Neon_Chrome.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Amber",
+            "rarity_permille": 15,
+            "document_id": 5271794840823163764,
+            "image": "catalog_export/Diamond_Ring/models/Black_Amber.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prismatic",
+            "rarity_permille": 15,
+            "document_id": 5271655980235515781,
+            "image": "catalog_export/Diamond_Ring/models/Prismatic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Acid Green",
+            "rarity_permille": 15,
+            "document_id": 5271954175519909815,
+            "image": "catalog_export/Diamond_Ring/models/Acid_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Wedding",
+            "rarity_permille": 15,
+            "document_id": 5271534140603262380,
+            "image": "catalog_export/Diamond_Ring/models/Red_Wedding.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Canary",
+            "rarity_permille": 15,
+            "document_id": 5271681410736875806,
+            "image": "catalog_export/Diamond_Ring/models/Canary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Water Lily",
+            "rarity_permille": 15,
+            "document_id": 5271482755614533046,
+            "image": "catalog_export/Diamond_Ring/models/Water_Lily.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Chaos",
+            "rarity_permille": 15,
+            "document_id": 5271793161490950760,
+            "image": "catalog_export/Diamond_Ring/models/Color_Chaos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glamour",
+            "rarity_permille": 15,
+            "document_id": 5271958530616748235,
+            "image": "catalog_export/Diamond_Ring/models/Glamour.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mikado Yellow",
+            "rarity_permille": 15,
+            "document_id": 5271845684646012094,
+            "image": "catalog_export/Diamond_Ring/models/Mikado_Yellow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sovereign",
+            "rarity_permille": 15,
+            "document_id": 5271697864756587142,
+            "image": "catalog_export/Diamond_Ring/models/Sovereign.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scrapyard",
+            "rarity_permille": 15,
+            "document_id": 5271999483129916338,
+            "image": "catalog_export/Diamond_Ring/models/Scrapyard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Candy",
+            "rarity_permille": 15,
+            "document_id": 5271509423066474965,
+            "image": "catalog_export/Diamond_Ring/models/Mint_Candy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miami Beach",
+            "rarity_permille": 15,
+            "document_id": 5271683704249410312,
+            "image": "catalog_export/Diamond_Ring/models/Miami_Beach.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Pink",
+            "rarity_permille": 15,
+            "document_id": 5269647997125289926,
+            "image": "catalog_export/Diamond_Ring/models/Hot_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunrise",
+            "rarity_permille": 15,
+            "document_id": 5271657298790474449,
+            "image": "catalog_export/Diamond_Ring/models/Sunrise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Eyes",
+            "rarity_permille": 15,
+            "document_id": 5271742068559997159,
+            "image": "catalog_export/Diamond_Ring/models/Dragon_Eyes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ultramarine",
+            "rarity_permille": 15,
+            "document_id": 5271752522510395826,
+            "image": "catalog_export/Diamond_Ring/models/Ultramarine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peridot",
+            "rarity_permille": 15,
+            "document_id": 5271763839749222257,
+            "image": "catalog_export/Diamond_Ring/models/Peridot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus Shift",
+            "rarity_permille": 15,
+            "document_id": 5271975049060969090,
+            "image": "catalog_export/Diamond_Ring/models/Citrus_Shift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Pearl",
+            "rarity_permille": 15,
+            "document_id": 5271772335194531904,
+            "image": "catalog_export/Diamond_Ring/models/Blue_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess Cut",
+            "rarity_permille": 15,
+            "document_id": 5271952607856848942,
+            "image": "catalog_export/Diamond_Ring/models/Princess_Cut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amethyst",
+            "rarity_permille": 15,
+            "document_id": 5271710071053640514,
+            "image": "catalog_export/Diamond_Ring/models/Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Quartz",
+            "rarity_permille": 15,
+            "document_id": 5271545827209274799,
+            "image": "catalog_export/Diamond_Ring/models/Rose_Quartz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Light",
+            "rarity_permille": 15,
+            "document_id": 5271904199280453525,
+            "image": "catalog_export/Diamond_Ring/models/Red_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azurite",
+            "rarity_permille": 15,
+            "document_id": 5271906991009195924,
+            "image": "catalog_export/Diamond_Ring/models/Azurite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 15,
+            "document_id": 5271583360928476891,
+            "image": "catalog_export/Diamond_Ring/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Topaz",
+            "rarity_permille": 15,
+            "document_id": 5271628269106520000,
+            "image": "catalog_export/Diamond_Ring/models/Topaz.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clam Shell",
+            "rarity_permille": 15,
+            "document_id": 5271922220963227022,
+            "image": "catalog_export/Diamond_Ring/models/Clam_Shell.tgs",
+            "downloaded": true
+        }
+    ]
+}

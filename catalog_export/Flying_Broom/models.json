@@ -1,0 +1,357 @@
+{
+    "collection": "Flying Broom",
+    "gift_id": 5837063436634161765,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Butterflight",
+            "rarity_permille": 15,
+            "document_id": 5429487846450817448,
+            "image": "catalog_export/Flying_Broom/models/Butterflight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emergency",
+            "rarity_permille": 15,
+            "document_id": 5411525425635548965,
+            "image": "catalog_export/Flying_Broom/models/Emergency.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hulk Juice",
+            "rarity_permille": 15,
+            "document_id": 5431633221269870125,
+            "image": "catalog_export/Flying_Broom/models/Hulk_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ravenclaw",
+            "rarity_permille": 15,
+            "document_id": 5429396277748065627,
+            "image": "catalog_export/Flying_Broom/models/Ravenclaw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Slytherin",
+            "rarity_permille": 15,
+            "document_id": 5434146842289922202,
+            "image": "catalog_export/Flying_Broom/models/Slytherin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sub-Zero",
+            "rarity_permille": 15,
+            "document_id": 5411286930396570448,
+            "image": "catalog_export/Flying_Broom/models/Sub-Zero.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gryffindor",
+            "rarity_permille": 15,
+            "document_id": 5429514024276486023,
+            "image": "catalog_export/Flying_Broom/models/Gryffindor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unreliable",
+            "rarity_permille": 15,
+            "document_id": 5411609529685141126,
+            "image": "catalog_export/Flying_Broom/models/Unreliable.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hufflepuff",
+            "rarity_permille": 15,
+            "document_id": 5429279132515070482,
+            "image": "catalog_export/Flying_Broom/models/Hufflepuff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bunsen Burner",
+            "rarity_permille": 15,
+            "document_id": 5206521950788150667,
+            "image": "catalog_export/Flying_Broom/models/Bunsen_Burner.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lightspeed",
+            "rarity_permille": 15,
+            "document_id": 5433966917519955740,
+            "image": "catalog_export/Flying_Broom/models/Lightspeed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Visionary",
+            "rarity_permille": 15,
+            "document_id": 5438575292874513323,
+            "image": "catalog_export/Flying_Broom/models/Visionary.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Flight",
+            "rarity_permille": 15,
+            "document_id": 5204439140757691587,
+            "image": "catalog_export/Flying_Broom/models/Fire_Flight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zippy Hearts",
+            "rarity_permille": 15,
+            "document_id": 5433996926456454735,
+            "image": "catalog_export/Flying_Broom/models/Zippy_Hearts.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thunder",
+            "rarity_permille": 15,
+            "document_id": 5429183857255541911,
+            "image": "catalog_export/Flying_Broom/models/Thunder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emoji Engine",
+            "rarity_permille": 15,
+            "document_id": 5433881391836193846,
+            "image": "catalog_export/Flying_Broom/models/Emoji_Engine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Graveyard",
+            "rarity_permille": 20,
+            "document_id": 5429383105083368725,
+            "image": "catalog_export/Flying_Broom/models/Graveyard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scribbler",
+            "rarity_permille": 20,
+            "document_id": 5409056790102958043,
+            "image": "catalog_export/Flying_Broom/models/Scribbler.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Slime Time",
+            "rarity_permille": 20,
+            "document_id": 5433757482029703546,
+            "image": "catalog_export/Flying_Broom/models/Slime_Time.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Dragon",
+            "rarity_permille": 20,
+            "document_id": 5413387276778499149,
+            "image": "catalog_export/Flying_Broom/models/Green_Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Berry Blaster",
+            "rarity_permille": 20,
+            "document_id": 5433947461318106559,
+            "image": "catalog_export/Flying_Broom/models/Berry_Blaster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Santa’s Stick",
+            "rarity_permille": 20,
+            "document_id": 5411580070504456630,
+            "image": "catalog_export/Flying_Broom/models/Santa’s_Stick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bunny Broom",
+            "rarity_permille": 20,
+            "document_id": 5411309410255395183,
+            "image": "catalog_export/Flying_Broom/models/Bunny_Broom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "RGB Branch",
+            "rarity_permille": 20,
+            "document_id": 5438457829813935651,
+            "image": "catalog_export/Flying_Broom/models/RGB_Branch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vineyard",
+            "rarity_permille": 20,
+            "document_id": 5411603027104654699,
+            "image": "catalog_export/Flying_Broom/models/Vineyard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sleep Sweeper",
+            "rarity_permille": 20,
+            "document_id": 5435884186625926363,
+            "image": "catalog_export/Flying_Broom/models/Sleep_Sweeper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Broom",
+            "rarity_permille": 20,
+            "document_id": 5429311679777236694,
+            "image": "catalog_export/Flying_Broom/models/Bubble_Broom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chroma",
+            "rarity_permille": 20,
+            "document_id": 5429261106537324864,
+            "image": "catalog_export/Flying_Broom/models/Chroma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Finish Line",
+            "rarity_permille": 20,
+            "document_id": 5429253302581749072,
+            "image": "catalog_export/Flying_Broom/models/Finish_Line.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pop Art",
+            "rarity_permille": 20,
+            "document_id": 5436149873302853480,
+            "image": "catalog_export/Flying_Broom/models/Pop_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Rotation",
+            "rarity_permille": 20,
+            "document_id": 5429515321356608940,
+            "image": "catalog_export/Flying_Broom/models/Red_Rotation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Sprint",
+            "rarity_permille": 20,
+            "document_id": 5411487011448053789,
+            "image": "catalog_export/Flying_Broom/models/Mint_Sprint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zig-Zag",
+            "rarity_permille": 20,
+            "document_id": 5436112459842739580,
+            "image": "catalog_export/Flying_Broom/models/Zig-Zag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glitch Witch",
+            "rarity_permille": 20,
+            "document_id": 5438287164993462807,
+            "image": "catalog_export/Flying_Broom/models/Glitch_Witch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Plume",
+            "rarity_permille": 25,
+            "document_id": 5431563273432488421,
+            "image": "catalog_export/Flying_Broom/models/Pink_Plume.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rosy Rocket",
+            "rarity_permille": 25,
+            "document_id": 5429219831901611513,
+            "image": "catalog_export/Flying_Broom/models/Rosy_Rocket.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nimbus",
+            "rarity_permille": 25,
+            "document_id": 5220085393084409031,
+            "image": "catalog_export/Flying_Broom/models/Nimbus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Colorless",
+            "rarity_permille": 25,
+            "document_id": 5434081812190091491,
+            "image": "catalog_export/Flying_Broom/models/Colorless.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dusk Duster",
+            "rarity_permille": 25,
+            "document_id": 5411603731479292085,
+            "image": "catalog_export/Flying_Broom/models/Dusk_Duster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warm Oak",
+            "rarity_permille": 25,
+            "document_id": 5435889765788447088,
+            "image": "catalog_export/Flying_Broom/models/Warm_Oak.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stealth Sweep",
+            "rarity_permille": 25,
+            "document_id": 5411578824963941343,
+            "image": "catalog_export/Flying_Broom/models/Stealth_Sweep.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Dash",
+            "rarity_permille": 25,
+            "document_id": 5411136323073367992,
+            "image": "catalog_export/Flying_Broom/models/Bronze_Dash.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Machine",
+            "rarity_permille": 25,
+            "document_id": 5438369198868816881,
+            "image": "catalog_export/Flying_Broom/models/Green_Machine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tokyo Torch",
+            "rarity_permille": 25,
+            "document_id": 5411481161702600612,
+            "image": "catalog_export/Flying_Broom/models/Tokyo_Torch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hextech",
+            "rarity_permille": 25,
+            "document_id": 5429582249831981357,
+            "image": "catalog_export/Flying_Broom/models/Hextech.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Mop",
+            "rarity_permille": 25,
+            "document_id": 5411463560926619985,
+            "image": "catalog_export/Flying_Broom/models/Magic_Mop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Shift",
+            "rarity_permille": 25,
+            "document_id": 5440510613728025037,
+            "image": "catalog_export/Flying_Broom/models/Color_Shift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Yellowtail",
+            "rarity_permille": 25,
+            "document_id": 5436020251189863148,
+            "image": "catalog_export/Flying_Broom/models/Yellowtail.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pearl Whirl",
+            "rarity_permille": 25,
+            "document_id": 5440793772331915488,
+            "image": "catalog_export/Flying_Broom/models/Pearl_Whirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Pine",
+            "rarity_permille": 25,
+            "document_id": 5435992235118188538,
+            "image": "catalog_export/Flying_Broom/models/Dark_Pine.tgs",
+            "downloaded": true
+        }
+    ]
+}

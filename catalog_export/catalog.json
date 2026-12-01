@@ -1,0 +1,1039 @@
+{
+    "collections_count": 151,
+    "models_count": 8059,
+    "downloaded_count": 8057,
+    "failed_collections": 26,
+    "collections": [
+        {
+            "collection": "Gift_5170145012310081615",
+            "gift_id": 5170145012310081615,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5170145012310081615"
+        },
+        {
+            "collection": "Gift_5170233102089322756",
+            "gift_id": 5170233102089322756,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5170233102089322756"
+        },
+        {
+            "collection": "Gift_5170250947678437525",
+            "gift_id": 5170250947678437525,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5170250947678437525"
+        },
+        {
+            "collection": "Gift_5168103777563050263",
+            "gift_id": 5168103777563050263,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5168103777563050263"
+        },
+        {
+            "collection": "Gift_5170144170496491616",
+            "gift_id": 5170144170496491616,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5170144170496491616"
+        },
+        {
+            "collection": "Gift_5170314324215857265",
+            "gift_id": 5170314324215857265,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5170314324215857265"
+        },
+        {
+            "collection": "Gift_5170564780938756245",
+            "gift_id": 5170564780938756245,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5170564780938756245"
+        },
+        {
+            "collection": "Gift_5168043875654172773",
+            "gift_id": 5168043875654172773,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5168043875654172773"
+        },
+        {
+            "collection": "Gift_5170690322832818290",
+            "gift_id": 5170690322832818290,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5170690322832818290"
+        },
+        {
+            "collection": "Gift_5170521118301225164",
+            "gift_id": 5170521118301225164,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5170521118301225164"
+        },
+        {
+            "collection": "Gift_6028601630662853006",
+            "gift_id": 6028601630662853006,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_6028601630662853006"
+        },
+        {
+            "collection": "Chill Flame",
+            "gift_id": 5999277561060787166,
+            "models_count": 52,
+            "downloaded": 52,
+            "folder": "Chill_Flame"
+        },
+        {
+            "collection": "Vice Cream",
+            "gift_id": 5898012527257715797,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Vice_Cream"
+        },
+        {
+            "collection": "Myth Mask",
+            "gift_id": 5775966332847654507,
+            "models_count": 134,
+            "downloaded": 134,
+            "folder": "Myth_Mask"
+        },
+        {
+            "collection": "Snoop Dogg",
+            "gift_id": 6014591077976114307,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Snoop_Dogg"
+        },
+        {
+            "collection": "Liberty Figure",
+            "gift_id": 5999298447486747746,
+            "models_count": 60,
+            "downloaded": 60,
+            "folder": "Liberty_Figure"
+        },
+        {
+            "collection": "Instant Ramen",
+            "gift_id": 6005564615793050414,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Instant_Ramen"
+        },
+        {
+            "collection": "Lol Pop",
+            "gift_id": 5170594532177215681,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Lol_Pop"
+        },
+        {
+            "collection": "Mirage Lamp",
+            "gift_id": 5913351908466098791,
+            "models_count": 52,
+            "downloaded": 52,
+            "folder": "Mirage_Lamp"
+        },
+        {
+            "collection": "Ice Cream",
+            "gift_id": 5900177027566142759,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Ice_Cream"
+        },
+        {
+            "collection": "Pool Float",
+            "gift_id": 5832644211639321671,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Pool_Float"
+        },
+        {
+            "collection": "Mood Pack",
+            "gift_id": 5886756255493523118,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Mood_Pack"
+        },
+        {
+            "collection": "Swag Bag",
+            "gift_id": 6012607142387778152,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Swag_Bag"
+        },
+        {
+            "collection": "Lunar Snake",
+            "gift_id": 6028426950047957932,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Lunar_Snake"
+        },
+        {
+            "collection": "Happy Brownie",
+            "gift_id": 6006064678835323371,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Happy_Brownie"
+        },
+        {
+            "collection": "Whip Cupcake",
+            "gift_id": 5933543975653737112,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Whip_Cupcake"
+        },
+        {
+            "collection": "Xmas Stocking",
+            "gift_id": 6003767644426076664,
+            "models_count": 65,
+            "downloaded": 65,
+            "folder": "Xmas_Stocking"
+        },
+        {
+            "collection": "Candy Cane",
+            "gift_id": 6003373314888696650,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Candy_Cane"
+        },
+        {
+            "collection": "Clover Pin",
+            "gift_id": 5960747083030856414,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Clover_Pin"
+        },
+        {
+            "collection": "Fresh Socks",
+            "gift_id": 5895603153683874485,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Fresh_Socks"
+        },
+        {
+            "collection": "Snake Box",
+            "gift_id": 6023679164349940429,
+            "models_count": 70,
+            "downloaded": 70,
+            "folder": "Snake_Box"
+        },
+        {
+            "collection": "B-Day Candle",
+            "gift_id": 5782984811920491178,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "B-Day_Candle"
+        },
+        {
+            "collection": "Pet Snake",
+            "gift_id": 6023917088358269866,
+            "models_count": 60,
+            "downloaded": 60,
+            "folder": "Pet_Snake"
+        },
+        {
+            "collection": "Mousse Cake",
+            "gift_id": 5935877878062253519,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Mousse_Cake"
+        },
+        {
+            "collection": "Spring Basket",
+            "gift_id": 5773725897517433693,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Spring_Basket"
+        },
+        {
+            "collection": "Faith Amulet",
+            "gift_id": 6003456431095808759,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Faith_Amulet"
+        },
+        {
+            "collection": "Cookie Heart",
+            "gift_id": 6001538689543439169,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Cookie_Heart"
+        },
+        {
+            "collection": "Light Sword",
+            "gift_id": 5897581235231785485,
+            "models_count": 52,
+            "downloaded": 52,
+            "folder": "Light_Sword"
+        },
+        {
+            "collection": "Jester Hat",
+            "gift_id": 5933590374185435592,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Jester_Hat"
+        },
+        {
+            "collection": "Pretty Posy",
+            "gift_id": 5933737850477478635,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Pretty_Posy"
+        },
+        {
+            "collection": "Party Sparkler",
+            "gift_id": 6003643167683903930,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Party_Sparkler"
+        },
+        {
+            "collection": "Snoop Cigar",
+            "gift_id": 6012435906336654262,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Snoop_Cigar"
+        },
+        {
+            "collection": "Input Key",
+            "gift_id": 5870972044522291836,
+            "models_count": 60,
+            "downloaded": 60,
+            "folder": "Input_Key"
+        },
+        {
+            "collection": "Homemade Cake",
+            "gift_id": 5783075783622787539,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Homemade_Cake"
+        },
+        {
+            "collection": "Victory Medal",
+            "gift_id": 5830340739074097859,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Victory_Medal"
+        },
+        {
+            "collection": "Timeless Book",
+            "gift_id": 5886387158889005864,
+            "models_count": 52,
+            "downloaded": 52,
+            "folder": "Timeless_Book"
+        },
+        {
+            "collection": "Ginger Cookie",
+            "gift_id": 5983484377902875708,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Ginger_Cookie"
+        },
+        {
+            "collection": "Stellar Rocket",
+            "gift_id": 6042113507581755979,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Stellar_Rocket"
+        },
+        {
+            "collection": "Restless Jar",
+            "gift_id": 5870784783948186838,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Restless_Jar"
+        },
+        {
+            "collection": "Moon Pendant",
+            "gift_id": 5998981470310368313,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Moon_Pendant"
+        },
+        {
+            "collection": "Spy Agaric",
+            "gift_id": 5821261908354794038,
+            "models_count": 80,
+            "downloaded": 80,
+            "folder": "Spy_Agaric"
+        },
+        {
+            "collection": "Lush Bouquet",
+            "gift_id": 5871002671934079382,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Lush_Bouquet"
+        },
+        {
+            "collection": "Desk Calendar",
+            "gift_id": 5782988952268964995,
+            "models_count": 157,
+            "downloaded": 157,
+            "folder": "Desk_Calendar"
+        },
+        {
+            "collection": "Jolly Chimp",
+            "gift_id": 6005880141270483700,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Jolly_Chimp"
+        },
+        {
+            "collection": "Tama Gadget",
+            "gift_id": 6023752243218481939,
+            "models_count": 90,
+            "downloaded": 90,
+            "folder": "Tama_Gadget"
+        },
+        {
+            "collection": "Evil Eye",
+            "gift_id": 5825480571261813595,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Evil_Eye"
+        },
+        {
+            "collection": "Joyful Bundle",
+            "gift_id": 5870862540036113469,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Joyful_Bundle"
+        },
+        {
+            "collection": "UFC Strike",
+            "gift_id": 5882260270843168924,
+            "models_count": 45,
+            "downloaded": 45,
+            "folder": "UFC_Strike"
+        },
+        {
+            "collection": "Lucky Locket",
+            "gift_id": 5872744075014177223,
+            "models_count": 51,
+            "downloaded": 51,
+            "folder": "Lucky_Locket"
+        },
+        {
+            "collection": "Spiced Wine",
+            "gift_id": 5913442287462908725,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Spiced_Wine"
+        },
+        {
+            "collection": "Jelly Bunny",
+            "gift_id": 5915502858152706668,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Jelly_Bunny"
+        },
+        {
+            "collection": "Easter Egg",
+            "gift_id": 5773668482394620318,
+            "models_count": 62,
+            "downloaded": 62,
+            "folder": "Easter_Egg"
+        },
+        {
+            "collection": "Big Year",
+            "gift_id": 6028283532500009446,
+            "models_count": 55,
+            "downloaded": 55,
+            "folder": "Big_Year"
+        },
+        {
+            "collection": "Holiday Drink",
+            "gift_id": 6003735372041814769,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Holiday_Drink"
+        },
+        {
+            "collection": "Money Pot",
+            "gift_id": 5963238670868677492,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Money_Pot"
+        },
+        {
+            "collection": "Hypno Lollipop",
+            "gift_id": 5825895989088617224,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Hypno_Lollipop"
+        },
+        {
+            "collection": "Jack-in-the-Box",
+            "gift_id": 6005659564635063386,
+            "models_count": 58,
+            "downloaded": 58,
+            "folder": "Jack-in-the-Box"
+        },
+        {
+            "collection": "Winter Wreath",
+            "gift_id": 5983259145522906006,
+            "models_count": 70,
+            "downloaded": 70,
+            "folder": "Winter_Wreath"
+        },
+        {
+            "collection": "Star Notepad",
+            "gift_id": 5936017773737018241,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Star_Notepad"
+        },
+        {
+            "collection": "Fine Pen",
+            "gift_id": 5882129648002794519,
+            "models_count": 55,
+            "downloaded": 55,
+            "folder": "Fine_Pen"
+        },
+        {
+            "collection": "Sakura Flower",
+            "gift_id": 5167939598143193218,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Sakura_Flower"
+        },
+        {
+            "collection": "Hoarse Horse",
+            "gift_id": 5956308547863052791,
+            "models_count": 117,
+            "downloaded": 117,
+            "folder": "Hoarse_Horse"
+        },
+        {
+            "collection": "Santa Hat",
+            "gift_id": 5983471780763796287,
+            "models_count": 70,
+            "downloaded": 70,
+            "folder": "Santa_Hat"
+        },
+        {
+            "collection": "Hex Pot",
+            "gift_id": 5825801628657124140,
+            "models_count": 80,
+            "downloaded": 80,
+            "folder": "Hex_Pot"
+        },
+        {
+            "collection": "Bow Tie",
+            "gift_id": 5895544372761461960,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Bow_Tie"
+        },
+        {
+            "collection": "Snow Globe",
+            "gift_id": 5981132629905245483,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Snow_Globe"
+        },
+        {
+            "collection": "Witch Hat",
+            "gift_id": 5821384757304362229,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Witch_Hat"
+        },
+        {
+            "collection": "Surge Board",
+            "gift_id": 5832497899283415733,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Surge_Board"
+        },
+        {
+            "collection": "Bunny Muffin",
+            "gift_id": 5935936766358847989,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Bunny_Muffin"
+        },
+        {
+            "collection": "Berry Box",
+            "gift_id": 5882252952218894938,
+            "models_count": 70,
+            "downloaded": 70,
+            "folder": "Berry_Box"
+        },
+        {
+            "collection": "Eternal Candle",
+            "gift_id": 5821205665758053411,
+            "models_count": 80,
+            "downloaded": 80,
+            "folder": "Eternal_Candle"
+        },
+        {
+            "collection": "Hanging Star",
+            "gift_id": 5915733223018594841,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Hanging_Star"
+        },
+        {
+            "collection": "Top Hat",
+            "gift_id": 5897593557492957738,
+            "models_count": 70,
+            "downloaded": 70,
+            "folder": "Top_Hat"
+        },
+        {
+            "collection": "Jingle Bells",
+            "gift_id": 6001473264306619020,
+            "models_count": 151,
+            "downloaded": 151,
+            "folder": "Jingle_Bells"
+        },
+        {
+            "collection": "Crystal Ball",
+            "gift_id": 5841336413697606412,
+            "models_count": 55,
+            "downloaded": 55,
+            "folder": "Crystal_Ball"
+        },
+        {
+            "collection": "Khabib’s Papakha",
+            "gift_id": 5839094187366024301,
+            "models_count": 56,
+            "downloaded": 56,
+            "folder": "Khabib’s_Papakha"
+        },
+        {
+            "collection": "Valentine Box",
+            "gift_id": 5868595669182186720,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Valentine_Box"
+        },
+        {
+            "collection": "Sky Stilettos",
+            "gift_id": 5870947077877400011,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Sky_Stilettos"
+        },
+        {
+            "collection": "Love Potion",
+            "gift_id": 5868348541058942091,
+            "models_count": 70,
+            "downloaded": 70,
+            "folder": "Love_Potion"
+        },
+        {
+            "collection": "Snow Mittens",
+            "gift_id": 5980789805615678057,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Snow_Mittens"
+        },
+        {
+            "collection": "Cupid Charm",
+            "gift_id": 5868561433997870501,
+            "models_count": 50,
+            "downloaded": 49,
+            "folder": "Cupid_Charm"
+        },
+        {
+            "collection": "Diamond Ring",
+            "gift_id": 5868503709637411929,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Diamond_Ring"
+        },
+        {
+            "collection": "Eternal Rose",
+            "gift_id": 5882125812596999035,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Eternal_Rose"
+        },
+        {
+            "collection": "Trapped Heart",
+            "gift_id": 5841391256135008713,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Trapped_Heart"
+        },
+        {
+            "collection": "Ionic Dryer",
+            "gift_id": 5933937398953018107,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Ionic_Dryer"
+        },
+        {
+            "collection": "Mad Pumpkin",
+            "gift_id": 5841632504448025405,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Mad_Pumpkin"
+        },
+        {
+            "collection": "Skull Flower",
+            "gift_id": 5839038009193792264,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Skull_Flower"
+        },
+        {
+            "collection": "Rare Bird",
+            "gift_id": 5999116401002939514,
+            "models_count": 51,
+            "downloaded": 51,
+            "folder": "Rare_Bird"
+        },
+        {
+            "collection": "Toy Bear",
+            "gift_id": 5868220813026526561,
+            "models_count": 70,
+            "downloaded": 70,
+            "folder": "Toy_Bear"
+        },
+        {
+            "collection": "Flying Broom",
+            "gift_id": 5837063436634161765,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Flying_Broom"
+        },
+        {
+            "collection": "Love Candle",
+            "gift_id": 5915550639663874519,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Love_Candle"
+        },
+        {
+            "collection": "Record Player",
+            "gift_id": 5856973938650776169,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Record_Player"
+        },
+        {
+            "collection": "Sleigh Bell",
+            "gift_id": 5981026247860290310,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Sleigh_Bell"
+        },
+        {
+            "collection": "Vintage Cigar",
+            "gift_id": 5857140566201991735,
+            "models_count": 55,
+            "downloaded": 55,
+            "folder": "Vintage_Cigar"
+        },
+        {
+            "collection": "Signet Ring",
+            "gift_id": 5936085638515261992,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Signet_Ring"
+        },
+        {
+            "collection": "Voodoo Doll",
+            "gift_id": 5836780359634649414,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Voodoo_Doll"
+        },
+        {
+            "collection": "Bling Binky",
+            "gift_id": 5902339509239940491,
+            "models_count": 50,
+            "downloaded": 49,
+            "folder": "Bling_Binky"
+        },
+        {
+            "collection": "Electric Skull",
+            "gift_id": 5846192273657692751,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Electric_Skull"
+        },
+        {
+            "collection": "Neko Helmet",
+            "gift_id": 5933793770951673155,
+            "models_count": 60,
+            "downloaded": 60,
+            "folder": "Neko_Helmet"
+        },
+        {
+            "collection": "Ion Gem",
+            "gift_id": 5843762284240831056,
+            "models_count": 56,
+            "downloaded": 56,
+            "folder": "Ion_Gem"
+        },
+        {
+            "collection": "Sharp Tongue",
+            "gift_id": 5841689550203650524,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Sharp_Tongue"
+        },
+        {
+            "collection": "Low Rider",
+            "gift_id": 6014675319464657779,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Low_Rider"
+        },
+        {
+            "collection": "Swiss Watch",
+            "gift_id": 5936043693864651359,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Swiss_Watch"
+        },
+        {
+            "collection": "Kissed Frog",
+            "gift_id": 5845776576658015084,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Kissed_Frog"
+        },
+        {
+            "collection": "Astral Shard",
+            "gift_id": 5933629604416717361,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Astral_Shard"
+        },
+        {
+            "collection": "Bonded Ring",
+            "gift_id": 5870661333703197240,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Bonded_Ring"
+        },
+        {
+            "collection": "Resistance Dog",
+            "gift_id": 5832279504491381684,
+            "models_count": 127,
+            "downloaded": 127,
+            "folder": "Resistance_Dog"
+        },
+        {
+            "collection": "Westside Sign",
+            "gift_id": 6014697240977737490,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Westside_Sign"
+        },
+        {
+            "collection": "Gem Signet",
+            "gift_id": 5859442703032386168,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Gem_Signet"
+        },
+        {
+            "collection": "Genie Lamp",
+            "gift_id": 5933531623327795414,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Genie_Lamp"
+        },
+        {
+            "collection": "Loot Bag",
+            "gift_id": 5868659926187901653,
+            "models_count": 80,
+            "downloaded": 80,
+            "folder": "Loot_Bag"
+        },
+        {
+            "collection": "Scared Cat",
+            "gift_id": 5837059369300132790,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Scared_Cat"
+        },
+        {
+            "collection": "Perfume Bottle",
+            "gift_id": 5913517067138499193,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Perfume_Bottle"
+        },
+        {
+            "collection": "Nail Bracelet",
+            "gift_id": 5870720080265871962,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Nail_Bracelet"
+        },
+        {
+            "collection": "Mini Oscar",
+            "gift_id": 5879737836550226478,
+            "models_count": 100,
+            "downloaded": 100,
+            "folder": "Mini_Oscar"
+        },
+        {
+            "collection": "Durov’s Glasses",
+            "gift_id": 5834651202612102354,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Durov’s_Glasses"
+        },
+        {
+            "collection": "Artisan Brick",
+            "gift_id": 6005797617768858105,
+            "models_count": 60,
+            "downloaded": 60,
+            "folder": "Artisan_Brick"
+        },
+        {
+            "collection": "Magic Potion",
+            "gift_id": 5846226946928673709,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Magic_Potion"
+        },
+        {
+            "collection": "Mighty Arm",
+            "gift_id": 5895518353849582541,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Mighty_Arm"
+        },
+        {
+            "collection": "Heroic Helmet",
+            "gift_id": 5895328365971244193,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Heroic_Helmet"
+        },
+        {
+            "collection": "Durov’s Cap",
+            "gift_id": 5915521180483191380,
+            "models_count": 55,
+            "downloaded": 55,
+            "folder": "Durov’s_Cap"
+        },
+        {
+            "collection": "Precious Peach",
+            "gift_id": 5933671725160989227,
+            "models_count": 80,
+            "downloaded": 80,
+            "folder": "Precious_Peach"
+        },
+        {
+            "collection": "Heart Locket",
+            "gift_id": 5868455043362980631,
+            "models_count": 60,
+            "downloaded": 60,
+            "folder": "Heart_Locket"
+        },
+        {
+            "collection": "Intelligence Cup",
+            "gift_id": 6046499901846586791,
+            "models_count": 3,
+            "downloaded": 3,
+            "folder": "Intelligence_Cup"
+        },
+        {
+            "collection": "Algorithm Cup",
+            "gift_id": 6050827940390765935,
+            "models_count": 3,
+            "downloaded": 3,
+            "folder": "Algorithm_Cup"
+        },
+        {
+            "collection": "Plush Pepe",
+            "gift_id": 5936013938331222567,
+            "models_count": 50,
+            "downloaded": 50,
+            "folder": "Plush_Pepe"
+        },
+        {
+            "collection": "Telegram Pin",
+            "gift_id": 5818708013426410448,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Telegram_Pin"
+        },
+        {
+            "collection": "Gift_5775955135867913556",
+            "gift_id": 5775955135867913556,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5775955135867913556"
+        },
+        {
+            "collection": "Gift_5776227780391864916",
+            "gift_id": 5776227780391864916,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5776227780391864916"
+        },
+        {
+            "collection": "Gift_6003477390536213997",
+            "gift_id": 6003477390536213997,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_6003477390536213997"
+        },
+        {
+            "collection": "Gift_6001425315291727333",
+            "gift_id": 6001425315291727333,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_6001425315291727333"
+        },
+        {
+            "collection": "Gift_6001229799790478558",
+            "gift_id": 6001229799790478558,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_6001229799790478558"
+        },
+        {
+            "collection": "Gift_5884080014126745057",
+            "gift_id": 5884080014126745057,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5884080014126745057"
+        },
+        {
+            "collection": "Gift_5834918435477259676",
+            "gift_id": 5834918435477259676,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5834918435477259676"
+        },
+        {
+            "collection": "Gift_5832371318007268701",
+            "gift_id": 5832371318007268701,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5832371318007268701"
+        },
+        {
+            "collection": "Gift_5897607679345427347",
+            "gift_id": 5897607679345427347,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5897607679345427347"
+        },
+        {
+            "collection": "Gift_5830323722413671504",
+            "gift_id": 5830323722413671504,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5830323722413671504"
+        },
+        {
+            "collection": "Gift_5832325860073407546",
+            "gift_id": 5832325860073407546,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5832325860073407546"
+        },
+        {
+            "collection": "Gift_5807641025165919973",
+            "gift_id": 5807641025165919973,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5807641025165919973"
+        },
+        {
+            "collection": "Gift_5773791997064119815",
+            "gift_id": 5773791997064119815,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5773791997064119815"
+        },
+        {
+            "collection": "Gift_5933770397739647689",
+            "gift_id": 5933770397739647689,
+            "error": "RPCError 400: STARGIFT_UPGRADE_UNAVAILABLE (caused by GetStarGiftUpgradeAttributesRequest)",
+            "folder": "Gift_5933770397739647689"
+        }
+    ]
+}

@@ -1,0 +1,357 @@
+{
+    "collection": "Faith Amulet",
+    "gift_id": 6003456431095808759,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Ruby Drop",
+            "rarity_permille": 5,
+            "document_id": 5377566059823924116,
+            "image": "catalog_export/Faith_Amulet/models/Ruby_Drop.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ocean Glass",
+            "rarity_permille": 5,
+            "document_id": 5357319038529733672,
+            "image": "catalog_export/Faith_Amulet/models/Ocean_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Night",
+            "rarity_permille": 5,
+            "document_id": 5366049465796952129,
+            "image": "catalog_export/Faith_Amulet/models/Gold_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Lace",
+            "rarity_permille": 5,
+            "document_id": 5303543724406501226,
+            "image": "catalog_export/Faith_Amulet/models/Golden_Lace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lightwoven",
+            "rarity_permille": 10,
+            "document_id": 5332404117929230678,
+            "image": "catalog_export/Faith_Amulet/models/Lightwoven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eternal Light",
+            "rarity_permille": 10,
+            "document_id": 5332289480957134755,
+            "image": "catalog_export/Faith_Amulet/models/Eternal_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Secret Bloom",
+            "rarity_permille": 10,
+            "document_id": 5359664837997659378,
+            "image": "catalog_export/Faith_Amulet/models/Secret_Bloom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Miracle",
+            "rarity_permille": 10,
+            "document_id": 5370610407532693976,
+            "image": "catalog_export/Faith_Amulet/models/Miracle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Night",
+            "rarity_permille": 10,
+            "document_id": 5300760456749683399,
+            "image": "catalog_export/Faith_Amulet/models/Dark_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlight",
+            "rarity_permille": 15,
+            "document_id": 5359408733392766437,
+            "image": "catalog_export/Faith_Amulet/models/Moonlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Obsidian",
+            "rarity_permille": 15,
+            "document_id": 5361897258918904665,
+            "image": "catalog_export/Faith_Amulet/models/Obsidian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter",
+            "rarity_permille": 15,
+            "document_id": 5371036872015382959,
+            "image": "catalog_export/Faith_Amulet/models/Winter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Midnight",
+            "rarity_permille": 15,
+            "document_id": 5377441016146067867,
+            "image": "catalog_export/Faith_Amulet/models/Midnight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Princess",
+            "rarity_permille": 15,
+            "document_id": 5373250820282289331,
+            "image": "catalog_export/Faith_Amulet/models/Princess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starry Eve",
+            "rarity_permille": 15,
+            "document_id": 5301087917941229139,
+            "image": "catalog_export/Faith_Amulet/models/Starry_Eve.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Whisper",
+            "rarity_permille": 15,
+            "document_id": 5372925588178764496,
+            "image": "catalog_export/Faith_Amulet/models/Soft_Whisper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Gem",
+            "rarity_permille": 15,
+            "document_id": 5301148936541601376,
+            "image": "catalog_export/Faith_Amulet/models/Sunset_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moon Gem",
+            "rarity_permille": 20,
+            "document_id": 5372975242295674790,
+            "image": "catalog_export/Faith_Amulet/models/Moon_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 20,
+            "document_id": 5373227039048371114,
+            "image": "catalog_export/Faith_Amulet/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Serenity",
+            "rarity_permille": 20,
+            "document_id": 5303012445541921649,
+            "image": "catalog_export/Faith_Amulet/models/Serenity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ethereal",
+            "rarity_permille": 20,
+            "document_id": 5332686095417114362,
+            "image": "catalog_export/Faith_Amulet/models/Ethereal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starlace",
+            "rarity_permille": 20,
+            "document_id": 5363876152215637939,
+            "image": "catalog_export/Faith_Amulet/models/Starlace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radiance",
+            "rarity_permille": 20,
+            "document_id": 5373041719799477658,
+            "image": "catalog_export/Faith_Amulet/models/Radiance.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stained Glass",
+            "rarity_permille": 20,
+            "document_id": 5310098974076599227,
+            "image": "catalog_export/Faith_Amulet/models/Stained_Glass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cool Breeze",
+            "rarity_permille": 20,
+            "document_id": 5303154750693343453,
+            "image": "catalog_export/Faith_Amulet/models/Cool_Breeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunny Mosaic",
+            "rarity_permille": 20,
+            "document_id": 5303136613046453034,
+            "image": "catalog_export/Faith_Amulet/models/Sunny_Mosaic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Dunes",
+            "rarity_permille": 20,
+            "document_id": 5377825952589975594,
+            "image": "catalog_export/Faith_Amulet/models/Purple_Dunes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lilac Dream",
+            "rarity_permille": 25,
+            "document_id": 5332504542854545693,
+            "image": "catalog_export/Faith_Amulet/models/Lilac_Dream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight Rose",
+            "rarity_permille": 25,
+            "document_id": 5359430169574541321,
+            "image": "catalog_export/Faith_Amulet/models/Twilight_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Celestial Gem",
+            "rarity_permille": 25,
+            "document_id": 5361909701439160830,
+            "image": "catalog_export/Faith_Amulet/models/Celestial_Gem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvet Dusk",
+            "rarity_permille": 25,
+            "document_id": 5332651426441101127,
+            "image": "catalog_export/Faith_Amulet/models/Velvet_Dusk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosty Night",
+            "rarity_permille": 25,
+            "document_id": 5377488144822205237,
+            "image": "catalog_export/Faith_Amulet/models/Frosty_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunrise",
+            "rarity_permille": 25,
+            "document_id": 5359306779459093549,
+            "image": "catalog_export/Faith_Amulet/models/Sunrise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Green",
+            "rarity_permille": 25,
+            "document_id": 5332306613581676702,
+            "image": "catalog_export/Faith_Amulet/models/Royal_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Luminous",
+            "rarity_permille": 25,
+            "document_id": 5300807091504579084,
+            "image": "catalog_export/Faith_Amulet/models/Luminous.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Greenstone",
+            "rarity_permille": 25,
+            "document_id": 5379557442885552212,
+            "image": "catalog_export/Faith_Amulet/models/Greenstone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Gold",
+            "rarity_permille": 25,
+            "document_id": 5310065632245484943,
+            "image": "catalog_export/Faith_Amulet/models/Silver_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Morning Dew",
+            "rarity_permille": 25,
+            "document_id": 5305685852230286836,
+            "image": "catalog_export/Faith_Amulet/models/Morning_Dew.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Glow",
+            "rarity_permille": 25,
+            "document_id": 5332740516947721595,
+            "image": "catalog_export/Faith_Amulet/models/Azure_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora",
+            "rarity_permille": 25,
+            "document_id": 5377400716467933295,
+            "image": "catalog_export/Faith_Amulet/models/Aurora.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shiny Silk",
+            "rarity_permille": 25,
+            "document_id": 5332752620165563101,
+            "image": "catalog_export/Faith_Amulet/models/Shiny_Silk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Charm",
+            "rarity_permille": 25,
+            "document_id": 5300807211763665265,
+            "image": "catalog_export/Faith_Amulet/models/Silver_Charm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lavender",
+            "rarity_permille": 25,
+            "document_id": 5373224217254856522,
+            "image": "catalog_export/Faith_Amulet/models/Lavender.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Pearl",
+            "rarity_permille": 30,
+            "document_id": 5305295740350791920,
+            "image": "catalog_export/Faith_Amulet/models/Rose_Pearl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Tide",
+            "rarity_permille": 30,
+            "document_id": 5334981094011865509,
+            "image": "catalog_export/Faith_Amulet/models/Mystic_Tide.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lunar Veil",
+            "rarity_permille": 30,
+            "document_id": 5305480793311706201,
+            "image": "catalog_export/Faith_Amulet/models/Lunar_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Gold",
+            "rarity_permille": 30,
+            "document_id": 5305256196586896388,
+            "image": "catalog_export/Faith_Amulet/models/Rose_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Leaf",
+            "rarity_permille": 30,
+            "document_id": 5359819735993190208,
+            "image": "catalog_export/Faith_Amulet/models/Crystal_Leaf.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Constellation",
+            "rarity_permille": 30,
+            "document_id": 5305677142036609732,
+            "image": "catalog_export/Faith_Amulet/models/Constellation.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze Tower",
+            "rarity_permille": 30,
+            "document_id": 5372976453476449440,
+            "image": "catalog_export/Faith_Amulet/models/Bronze_Tower.tgs",
+            "downloaded": true
+        }
+    ]
+}

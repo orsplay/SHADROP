@@ -1,0 +1,357 @@
+{
+    "collection": "Heroic Helmet",
+    "gift_id": 5895328365971244193,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Cyberpunk",
+            "rarity_permille": 10,
+            "document_id": 5411295743669462575,
+            "image": "catalog_export/Heroic_Helmet/models/Cyberpunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Equalizer",
+            "rarity_permille": 10,
+            "document_id": 5395484594663352398,
+            "image": "catalog_export/Heroic_Helmet/models/Equalizer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pickelhaube",
+            "rarity_permille": 10,
+            "document_id": 5408929199509498288,
+            "image": "catalog_export/Heroic_Helmet/models/Pickelhaube.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hard Rock",
+            "rarity_permille": 10,
+            "document_id": 5395542044145905491,
+            "image": "catalog_export/Heroic_Helmet/models/Hard_Rock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dynamo",
+            "rarity_permille": 10,
+            "document_id": 5411291534601514317,
+            "image": "catalog_export/Heroic_Helmet/models/Dynamo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Punk Skull",
+            "rarity_permille": 10,
+            "document_id": 5393529873442566208,
+            "image": "catalog_export/Heroic_Helmet/models/Punk_Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frozen Aegis",
+            "rarity_permille": 10,
+            "document_id": 5395349651085882587,
+            "image": "catalog_export/Heroic_Helmet/models/Frozen_Aegis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King Leonidas",
+            "rarity_permille": 15,
+            "document_id": 5386497779323398447,
+            "image": "catalog_export/Heroic_Helmet/models/King_Leonidas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Maya Warrior",
+            "rarity_permille": 15,
+            "document_id": 5379753082940844919,
+            "image": "catalog_export/Heroic_Helmet/models/Maya_Warrior.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn",
+            "rarity_permille": 15,
+            "document_id": 5409382322854192408,
+            "image": "catalog_export/Heroic_Helmet/models/Unicorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bounty Hunter",
+            "rarity_permille": 15,
+            "document_id": 5386352390385464142,
+            "image": "catalog_export/Heroic_Helmet/models/Bounty_Hunter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nekonidas",
+            "rarity_permille": 15,
+            "document_id": 5404411224626588379,
+            "image": "catalog_export/Heroic_Helmet/models/Nekonidas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Legion",
+            "rarity_permille": 15,
+            "document_id": 5343989732080642044,
+            "image": "catalog_export/Heroic_Helmet/models/Neon_Legion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inferno",
+            "rarity_permille": 15,
+            "document_id": 5337267210614239026,
+            "image": "catalog_export/Heroic_Helmet/models/Inferno.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chainsaw",
+            "rarity_permille": 15,
+            "document_id": 5393294328846118126,
+            "image": "catalog_export/Heroic_Helmet/models/Chainsaw.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Frog",
+            "rarity_permille": 20,
+            "document_id": 5411380577863497021,
+            "image": "catalog_export/Heroic_Helmet/models/Happy_Frog.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pancake",
+            "rarity_permille": 20,
+            "document_id": 5411475135863484887,
+            "image": "catalog_export/Heroic_Helmet/models/Pancake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quackus",
+            "rarity_permille": 20,
+            "document_id": 5409300714180604197,
+            "image": "catalog_export/Heroic_Helmet/models/Quackus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skeleton",
+            "rarity_permille": 20,
+            "document_id": 5346007838428784049,
+            "image": "catalog_export/Heroic_Helmet/models/Skeleton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steampunk",
+            "rarity_permille": 20,
+            "document_id": 5339423992866434296,
+            "image": "catalog_export/Heroic_Helmet/models/Steampunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Atlantis",
+            "rarity_permille": 20,
+            "document_id": 5373186855334340740,
+            "image": "catalog_export/Heroic_Helmet/models/Atlantis.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "King Midas",
+            "rarity_permille": 20,
+            "document_id": 5339280979045411010,
+            "image": "catalog_export/Heroic_Helmet/models/King_Midas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Parrot",
+            "rarity_permille": 20,
+            "document_id": 5379767827563570942,
+            "image": "catalog_export/Heroic_Helmet/models/Blue_Parrot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Biker Warrior",
+            "rarity_permille": 20,
+            "document_id": 5389076821285299579,
+            "image": "catalog_export/Heroic_Helmet/models/Biker_Warrior.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ladybug",
+            "rarity_permille": 20,
+            "document_id": 5411613330731200812,
+            "image": "catalog_export/Heroic_Helmet/models/Ladybug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Galea Alba",
+            "rarity_permille": 20,
+            "document_id": 5402253695050084597,
+            "image": "catalog_export/Heroic_Helmet/models/Galea_Alba.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Giraffe",
+            "rarity_permille": 20,
+            "document_id": 5397615005816353485,
+            "image": "catalog_export/Heroic_Helmet/models/Giraffe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 20,
+            "document_id": 5400311927450659528,
+            "image": "catalog_export/Heroic_Helmet/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Thorn",
+            "rarity_permille": 20,
+            "document_id": 5406725898466518222,
+            "image": "catalog_export/Heroic_Helmet/models/Black_Thorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pale Guard",
+            "rarity_permille": 20,
+            "document_id": 5348511284671310112,
+            "image": "catalog_export/Heroic_Helmet/models/Pale_Guard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Praetorian",
+            "rarity_permille": 20,
+            "document_id": 5402355202307157780,
+            "image": "catalog_export/Heroic_Helmet/models/Praetorian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Son of Ares",
+            "rarity_permille": 20,
+            "document_id": 5348503794248346122,
+            "image": "catalog_export/Heroic_Helmet/models/Son_of_Ares.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mythic Green",
+            "rarity_permille": 25,
+            "document_id": 5402482234554869958,
+            "image": "catalog_export/Heroic_Helmet/models/Mythic_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gladiator",
+            "rarity_permille": 25,
+            "document_id": 5402110887387494885,
+            "image": "catalog_export/Heroic_Helmet/models/Gladiator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spartan",
+            "rarity_permille": 25,
+            "document_id": 5402255876893474792,
+            "image": "catalog_export/Heroic_Helmet/models/Spartan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phoenix",
+            "rarity_permille": 25,
+            "document_id": 5400236576544420147,
+            "image": "catalog_export/Heroic_Helmet/models/Phoenix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hippotigris",
+            "rarity_permille": 25,
+            "document_id": 5339057889854118693,
+            "image": "catalog_export/Heroic_Helmet/models/Hippotigris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aphrodite",
+            "rarity_permille": 25,
+            "document_id": 5406941570249287220,
+            "image": "catalog_export/Heroic_Helmet/models/Aphrodite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Milk Legend",
+            "rarity_permille": 25,
+            "document_id": 5337087294434210640,
+            "image": "catalog_export/Heroic_Helmet/models/Milk_Legend.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Centurion",
+            "rarity_permille": 25,
+            "document_id": 5348047441088245270,
+            "image": "catalog_export/Heroic_Helmet/models/Centurion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chieftain",
+            "rarity_permille": 25,
+            "document_id": 5346243456039676101,
+            "image": "catalog_export/Heroic_Helmet/models/Chieftain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liberty",
+            "rarity_permille": 25,
+            "document_id": 5373167472146934855,
+            "image": "catalog_export/Heroic_Helmet/models/Liberty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hard Hat",
+            "rarity_permille": 25,
+            "document_id": 5395389250684365004,
+            "image": "catalog_export/Heroic_Helmet/models/Hard_Hat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old Leather",
+            "rarity_permille": 25,
+            "document_id": 5341288605673348600,
+            "image": "catalog_export/Heroic_Helmet/models/Old_Leather.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bengal Tiger",
+            "rarity_permille": 25,
+            "document_id": 5397778824458955272,
+            "image": "catalog_export/Heroic_Helmet/models/Bengal_Tiger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mercurial",
+            "rarity_permille": 25,
+            "document_id": 5337005767364994592,
+            "image": "catalog_export/Heroic_Helmet/models/Mercurial.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ancient Gold",
+            "rarity_permille": 30,
+            "document_id": 5391017124300877229,
+            "image": "catalog_export/Heroic_Helmet/models/Ancient_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Athena",
+            "rarity_permille": 30,
+            "document_id": 5406725481854692967,
+            "image": "catalog_export/Heroic_Helmet/models/Athena.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aegean Sea",
+            "rarity_permille": 30,
+            "document_id": 5402369384289170152,
+            "image": "catalog_export/Heroic_Helmet/models/Aegean_Sea.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Desert Camo",
+            "rarity_permille": 30,
+            "document_id": 5336803152282806599,
+            "image": "catalog_export/Heroic_Helmet/models/Desert_Camo.tgs",
+            "downloaded": true
+        }
+    ]
+}

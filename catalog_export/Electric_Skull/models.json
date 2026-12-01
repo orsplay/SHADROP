@@ -1,0 +1,357 @@
+{
+    "collection": "Electric Skull",
+    "gift_id": 5846192273657692751,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Calavera",
+            "rarity_permille": 3,
+            "document_id": 5314634785958690954,
+            "image": "catalog_export/Electric_Skull/models/Calavera.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightmare",
+            "rarity_permille": 3,
+            "document_id": 5278527605786565637,
+            "image": "catalog_export/Electric_Skull/models/Nightmare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Terminator",
+            "rarity_permille": 3,
+            "document_id": 5348530173937479425,
+            "image": "catalog_export/Electric_Skull/models/Terminator.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bad Fortune",
+            "rarity_permille": 3,
+            "document_id": 5330524966658008870,
+            "image": "catalog_export/Electric_Skull/models/Bad_Fortune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Clockwork",
+            "rarity_permille": 5,
+            "document_id": 5287431940574568539,
+            "image": "catalog_export/Electric_Skull/models/Clockwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Creeper Berry",
+            "rarity_permille": 5,
+            "document_id": 5278245770032605608,
+            "image": "catalog_export/Electric_Skull/models/Creeper_Berry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Soul",
+            "rarity_permille": 5,
+            "document_id": 5298619540106666142,
+            "image": "catalog_export/Electric_Skull/models/Party_Soul.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starman",
+            "rarity_permille": 5,
+            "document_id": 5321194403610515191,
+            "image": "catalog_export/Electric_Skull/models/Starman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smiley",
+            "rarity_permille": 5,
+            "document_id": 5273871496165484467,
+            "image": "catalog_export/Electric_Skull/models/Smiley.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Divinity",
+            "rarity_permille": 5,
+            "document_id": 5323558761632129571,
+            "image": "catalog_export/Electric_Skull/models/Divinity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sleepy Hollow",
+            "rarity_permille": 5,
+            "document_id": 5323553375743143488,
+            "image": "catalog_export/Electric_Skull/models/Sleepy_Hollow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cobweb",
+            "rarity_permille": 5,
+            "document_id": 5325634777024323234,
+            "image": "catalog_export/Electric_Skull/models/Cobweb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fiesta",
+            "rarity_permille": 5,
+            "document_id": 5330336052521497060,
+            "image": "catalog_export/Electric_Skull/models/Fiesta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Half Alive",
+            "rarity_permille": 8,
+            "document_id": 5244996778926829082,
+            "image": "catalog_export/Electric_Skull/models/Half_Alive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Void Totem",
+            "rarity_permille": 10,
+            "document_id": 5255733076180371174,
+            "image": "catalog_export/Electric_Skull/models/Void_Totem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hellfire",
+            "rarity_permille": 10,
+            "document_id": 5316600283252415491,
+            "image": "catalog_export/Electric_Skull/models/Hellfire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starborn",
+            "rarity_permille": 10,
+            "document_id": 5257996365031565228,
+            "image": "catalog_export/Electric_Skull/models/Starborn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dead Apple",
+            "rarity_permille": 10,
+            "document_id": 5301271733951558054,
+            "image": "catalog_export/Electric_Skull/models/Dead_Apple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wild Desire",
+            "rarity_permille": 10,
+            "document_id": 5262882165208674816,
+            "image": "catalog_export/Electric_Skull/models/Wild_Desire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twisted Heart",
+            "rarity_permille": 10,
+            "document_id": 5251472417083124709,
+            "image": "catalog_export/Electric_Skull/models/Twisted_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ink Skull",
+            "rarity_permille": 10,
+            "document_id": 5289911579813376959,
+            "image": "catalog_export/Electric_Skull/models/Ink_Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gentleman",
+            "rarity_permille": 10,
+            "document_id": 5330537898804537169,
+            "image": "catalog_export/Electric_Skull/models/Gentleman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cute Monster",
+            "rarity_permille": 15,
+            "document_id": 5262738507142556943,
+            "image": "catalog_export/Electric_Skull/models/Cute_Monster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cactus",
+            "rarity_permille": 15,
+            "document_id": 5328050670358520186,
+            "image": "catalog_export/Electric_Skull/models/Cactus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dead Kitty",
+            "rarity_permille": 15,
+            "document_id": 5269299701047388200,
+            "image": "catalog_export/Electric_Skull/models/Dead_Kitty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy End",
+            "rarity_permille": 15,
+            "document_id": 5244807400933845703,
+            "image": "catalog_export/Electric_Skull/models/Happy_End.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Dead",
+            "rarity_permille": 15,
+            "document_id": 5323335608016334602,
+            "image": "catalog_export/Electric_Skull/models/Polka_Dead.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom",
+            "rarity_permille": 20,
+            "document_id": 5240299313065650157,
+            "image": "catalog_export/Electric_Skull/models/Phantom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sunset Veil",
+            "rarity_permille": 20,
+            "document_id": 5238131694610966953,
+            "image": "catalog_export/Electric_Skull/models/Sunset_Veil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubblegum",
+            "rarity_permille": 20,
+            "document_id": 5314311168762867991,
+            "image": "catalog_export/Electric_Skull/models/Bubblegum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nightfall",
+            "rarity_permille": 20,
+            "document_id": 5237900977557761551,
+            "image": "catalog_export/Electric_Skull/models/Nightfall.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chromatic",
+            "rarity_permille": 30,
+            "document_id": 5231299565579168844,
+            "image": "catalog_export/Electric_Skull/models/Chromatic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deadly Sweet",
+            "rarity_permille": 30,
+            "document_id": 5229217713326418154,
+            "image": "catalog_export/Electric_Skull/models/Deadly_Sweet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Corpse Mint",
+            "rarity_permille": 30,
+            "document_id": 5228799916087730081,
+            "image": "catalog_export/Electric_Skull/models/Corpse_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radiant",
+            "rarity_permille": 30,
+            "document_id": 5231272060608605715,
+            "image": "catalog_export/Electric_Skull/models/Radiant.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Death",
+            "rarity_permille": 30,
+            "document_id": 5235554624039049914,
+            "image": "catalog_export/Electric_Skull/models/Red_Death.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frost Wraith",
+            "rarity_permille": 30,
+            "document_id": 5240178444096006253,
+            "image": "catalog_export/Electric_Skull/models/Frost_Wraith.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Solar Stone",
+            "rarity_permille": 40,
+            "document_id": 5226710341483783844,
+            "image": "catalog_export/Electric_Skull/models/Solar_Stone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diablo",
+            "rarity_permille": 40,
+            "document_id": 5240403152489965214,
+            "image": "catalog_export/Electric_Skull/models/Diablo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Indigo Husk",
+            "rarity_permille": 40,
+            "document_id": 5226438096391792510,
+            "image": "catalog_export/Electric_Skull/models/Indigo_Husk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tangerine",
+            "rarity_permille": 40,
+            "document_id": 5224384659642672434,
+            "image": "catalog_export/Electric_Skull/models/Tangerine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Neon Green",
+            "rarity_permille": 40,
+            "document_id": 5224684109057514315,
+            "image": "catalog_export/Electric_Skull/models/Neon_Green.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Metal Shade",
+            "rarity_permille": 40,
+            "document_id": 5226757899656653098,
+            "image": "catalog_export/Electric_Skull/models/Metal_Shade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bone White",
+            "rarity_permille": 40,
+            "document_id": 5226539835577100016,
+            "image": "catalog_export/Electric_Skull/models/Bone_White.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Eyes",
+            "rarity_permille": 40,
+            "document_id": 5235588562870625501,
+            "image": "catalog_export/Electric_Skull/models/Ruby_Eyes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zombie",
+            "rarity_permille": 40,
+            "document_id": 5235865523836705972,
+            "image": "catalog_export/Electric_Skull/models/Zombie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Herbal Glow",
+            "rarity_permille": 40,
+            "document_id": 5235755701522954119,
+            "image": "catalog_export/Electric_Skull/models/Herbal_Glow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brass Fossil",
+            "rarity_permille": 40,
+            "document_id": 5237829565136530213,
+            "image": "catalog_export/Electric_Skull/models/Brass_Fossil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deadman",
+            "rarity_permille": 40,
+            "document_id": 5235583627953203318,
+            "image": "catalog_export/Electric_Skull/models/Deadman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Quartz",
+            "rarity_permille": 40,
+            "document_id": 5224628618080051805,
+            "image": "catalog_export/Electric_Skull/models/Rose_Quartz.tgs",
+            "downloaded": true
+        }
+    ]
+}

@@ -1,0 +1,497 @@
+{
+    "collection": "Toy Bear",
+    "gift_id": 5868220813026526561,
+    "models_count": 70,
+    "models": [
+        {
+            "name": "Golden Cub",
+            "rarity_permille": 4,
+            "document_id": 5289491536306795560,
+            "image": "catalog_export/Toy_Bear/models/Golden_Cub.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deadpool",
+            "rarity_permille": 5,
+            "document_id": 5289822678285316783,
+            "image": "catalog_export/Toy_Bear/models/Deadpool.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lunaris",
+            "rarity_permille": 5,
+            "document_id": 5289502784826143212,
+            "image": "catalog_export/Toy_Bear/models/Lunaris.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Knight",
+            "rarity_permille": 5,
+            "document_id": 5289689641673321924,
+            "image": "catalog_export/Toy_Bear/models/Dark_Knight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ursa Major",
+            "rarity_permille": 5,
+            "document_id": 5289564550750821915,
+            "image": "catalog_export/Toy_Bear/models/Ursa_Major.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueprint",
+            "rarity_permille": 5,
+            "document_id": 5289965541782483823,
+            "image": "catalog_export/Toy_Bear/models/Blueprint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matrix",
+            "rarity_permille": 5,
+            "document_id": 5291861125598568669,
+            "image": "catalog_export/Toy_Bear/models/Matrix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond",
+            "rarity_permille": 5,
+            "document_id": 5289966344941371055,
+            "image": "catalog_export/Toy_Bear/models/Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wall Street",
+            "rarity_permille": 8,
+            "document_id": 5290028574722516921,
+            "image": "catalog_export/Toy_Bear/models/Wall_Street.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chocolate",
+            "rarity_permille": 8,
+            "document_id": 5289496496994026370,
+            "image": "catalog_export/Toy_Bear/models/Chocolate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon Ruby",
+            "rarity_permille": 8,
+            "document_id": 5289988730310909330,
+            "image": "catalog_export/Toy_Bear/models/Dragon_Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper",
+            "rarity_permille": 8,
+            "document_id": 5291845521982384640,
+            "image": "catalog_export/Toy_Bear/models/Copper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lapis Lazuli",
+            "rarity_permille": 8,
+            "document_id": 5289779904706017103,
+            "image": "catalog_export/Toy_Bear/models/Lapis_Lazuli.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rilakkuma",
+            "rarity_permille": 10,
+            "document_id": 5291911724608281408,
+            "image": "catalog_export/Toy_Bear/models/Rilakkuma.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiger",
+            "rarity_permille": 10,
+            "document_id": 5289586644062594847,
+            "image": "catalog_export/Toy_Bear/models/Tiger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pooh",
+            "rarity_permille": 10,
+            "document_id": 5289646107884809543,
+            "image": "catalog_export/Toy_Bear/models/Pooh.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Devil",
+            "rarity_permille": 10,
+            "document_id": 5289501668134645372,
+            "image": "catalog_export/Toy_Bear/models/The_Devil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winnie",
+            "rarity_permille": 10,
+            "document_id": 5292014241182671398,
+            "image": "catalog_export/Toy_Bear/models/Winnie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kumamon",
+            "rarity_permille": 10,
+            "document_id": 5289514583101304075,
+            "image": "catalog_export/Toy_Bear/models/Kumamon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fazbear",
+            "rarity_permille": 10,
+            "document_id": 5289486768893096202,
+            "image": "catalog_export/Toy_Bear/models/Fazbear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angel",
+            "rarity_permille": 10,
+            "document_id": 5291918480591838810,
+            "image": "catalog_export/Toy_Bear/models/Angel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teddy-800",
+            "rarity_permille": 12,
+            "document_id": 5289492700242932149,
+            "image": "catalog_export/Toy_Bear/models/Teddy-800.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bumblebear",
+            "rarity_permille": 12,
+            "document_id": 5289659460938132899,
+            "image": "catalog_export/Toy_Bear/models/Bumblebear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bearly Visible",
+            "rarity_permille": 12,
+            "document_id": 5289771907476910242,
+            "image": "catalog_export/Toy_Bear/models/Bearly_Visible.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Checkmate",
+            "rarity_permille": 12,
+            "document_id": 5291760391435606609,
+            "image": "catalog_export/Toy_Bear/models/Checkmate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Little Pepe",
+            "rarity_permille": 13,
+            "document_id": 5292015198960377484,
+            "image": "catalog_export/Toy_Bear/models/Little_Pepe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cuddle",
+            "rarity_permille": 13,
+            "document_id": 5289490977961048457,
+            "image": "catalog_export/Toy_Bear/models/Cuddle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Alter Ego",
+            "rarity_permille": 13,
+            "document_id": 5290033535409747184,
+            "image": "catalog_export/Toy_Bear/models/Alter_Ego.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tricolor",
+            "rarity_permille": 13,
+            "document_id": 5291976600089289958,
+            "image": "catalog_export/Toy_Bear/models/Tricolor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Froggo",
+            "rarity_permille": 15,
+            "document_id": 5291826297708772072,
+            "image": "catalog_export/Toy_Bear/models/Froggo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Panda Cow",
+            "rarity_permille": 15,
+            "document_id": 5289537818874378057,
+            "image": "catalog_export/Toy_Bear/models/Panda_Cow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toady Bear",
+            "rarity_permille": 15,
+            "document_id": 5289945084853247809,
+            "image": "catalog_export/Toy_Bear/models/Toady_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cowboy",
+            "rarity_permille": 15,
+            "document_id": 5289810222880158635,
+            "image": "catalog_export/Toy_Bear/models/Cowboy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Panda",
+            "rarity_permille": 15,
+            "document_id": 5289617194164970152,
+            "image": "catalog_export/Toy_Bear/models/Panda.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zebra",
+            "rarity_permille": 15,
+            "document_id": 5289634279544876303,
+            "image": "catalog_export/Toy_Bear/models/Zebra.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cozy Boy",
+            "rarity_permille": 15,
+            "document_id": 5291963208381259469,
+            "image": "catalog_export/Toy_Bear/models/Cozy_Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Los Muertos",
+            "rarity_permille": 15,
+            "document_id": 5292228663129955786,
+            "image": "catalog_export/Toy_Bear/models/Los_Muertos.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wizard",
+            "rarity_permille": 15,
+            "document_id": 5289667857599197149,
+            "image": "catalog_export/Toy_Bear/models/Wizard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pajamas",
+            "rarity_permille": 15,
+            "document_id": 5289635623869639736,
+            "image": "catalog_export/Toy_Bear/models/Pajamas.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Watermelon",
+            "rarity_permille": 15,
+            "document_id": 5292260918334348761,
+            "image": "catalog_export/Toy_Bear/models/Watermelon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Macchiato",
+            "rarity_permille": 15,
+            "document_id": 5289883310338635430,
+            "image": "catalog_export/Toy_Bear/models/Macchiato.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Contractor",
+            "rarity_permille": 15,
+            "document_id": 5292130862429657522,
+            "image": "catalog_export/Toy_Bear/models/Contractor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matroskin",
+            "rarity_permille": 15,
+            "document_id": 5289817485669854174,
+            "image": "catalog_export/Toy_Bear/models/Matroskin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polygon",
+            "rarity_permille": 15,
+            "document_id": 5289903814512500267,
+            "image": "catalog_export/Toy_Bear/models/Polygon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Graduate",
+            "rarity_permille": 15,
+            "document_id": 5289742950807400777,
+            "image": "catalog_export/Toy_Bear/models/Graduate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Switch",
+            "rarity_permille": 15,
+            "document_id": 5289757175739086448,
+            "image": "catalog_export/Toy_Bear/models/Color_Switch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tuxedo",
+            "rarity_permille": 15,
+            "document_id": 5289575975363833589,
+            "image": "catalog_export/Toy_Bear/models/Tuxedo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowman",
+            "rarity_permille": 15,
+            "document_id": 5292169607329635488,
+            "image": "catalog_export/Toy_Bear/models/Snowman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nurse",
+            "rarity_permille": 18,
+            "document_id": 5289889967537940803,
+            "image": "catalog_export/Toy_Bear/models/Nurse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Heart",
+            "rarity_permille": 20,
+            "document_id": 5289678285779792958,
+            "image": "catalog_export/Toy_Bear/models/Purple_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blueberry",
+            "rarity_permille": 20,
+            "document_id": 5289944814270308338,
+            "image": "catalog_export/Toy_Bear/models/Blueberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "El Rojo",
+            "rarity_permille": 20,
+            "document_id": 5289711352733003396,
+            "image": "catalog_export/Toy_Bear/models/El_Rojo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cotton",
+            "rarity_permille": 20,
+            "document_id": 5292128504492613411,
+            "image": "catalog_export/Toy_Bear/models/Cotton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Viola Pansy",
+            "rarity_permille": 20,
+            "document_id": 5289642603191497153,
+            "image": "catalog_export/Toy_Bear/models/Viola_Pansy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noir Et Rose",
+            "rarity_permille": 20,
+            "document_id": 5289530684933698407,
+            "image": "catalog_export/Toy_Bear/models/Noir_Et_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Citrus",
+            "rarity_permille": 20,
+            "document_id": 5289776485912042583,
+            "image": "catalog_export/Toy_Bear/models/Citrus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Night Cub",
+            "rarity_permille": 20,
+            "document_id": 5289762007577293191,
+            "image": "catalog_export/Toy_Bear/models/Night_Cub.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Doodle",
+            "rarity_permille": 20,
+            "document_id": 5292185704867061200,
+            "image": "catalog_export/Toy_Bear/models/Pink_Doodle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polar Bear",
+            "rarity_permille": 20,
+            "document_id": 5289849083744252350,
+            "image": "catalog_export/Toy_Bear/models/Polar_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skittles",
+            "rarity_permille": 20,
+            "document_id": 5291880547440682410,
+            "image": "catalog_export/Toy_Bear/models/Skittles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Circus Bear",
+            "rarity_permille": 20,
+            "document_id": 5289938290214990367,
+            "image": "catalog_export/Toy_Bear/models/Circus_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cherry",
+            "rarity_permille": 22,
+            "document_id": 5289823404134787928,
+            "image": "catalog_export/Toy_Bear/models/Cherry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carrot",
+            "rarity_permille": 22,
+            "document_id": 5289632527198221058,
+            "image": "catalog_export/Toy_Bear/models/Carrot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Velvet",
+            "rarity_permille": 22,
+            "document_id": 5289848405139414095,
+            "image": "catalog_export/Toy_Bear/models/Red_Velvet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pineapple",
+            "rarity_permille": 22,
+            "document_id": 5289938560797928786,
+            "image": "catalog_export/Toy_Bear/models/Pineapple.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Dandy",
+            "rarity_permille": 22,
+            "document_id": 5292121808638598344,
+            "image": "catalog_export/Toy_Bear/models/Blue_Dandy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peanut",
+            "rarity_permille": 22,
+            "document_id": 5292173971016409163,
+            "image": "catalog_export/Toy_Bear/models/Peanut.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Coral Reef",
+            "rarity_permille": 22,
+            "document_id": 5289736229183582474,
+            "image": "catalog_export/Toy_Bear/models/Coral_Reef.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Malibu",
+            "rarity_permille": 22,
+            "document_id": 5289517855866385645,
+            "image": "catalog_export/Toy_Bear/models/Malibu.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Cactus",
+            "rarity_permille": 22,
+            "document_id": 5289716309125262266,
+            "image": "catalog_export/Toy_Bear/models/Pink_Cactus.tgs",
+            "downloaded": true
+        }
+    ]
+}

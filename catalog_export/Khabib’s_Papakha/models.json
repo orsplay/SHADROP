@@ -1,0 +1,399 @@
+{
+    "collection": "Khabib’s Papakha",
+    "gift_id": 5839094187366024301,
+    "models_count": 56,
+    "models": [
+        {
+            "name": "Legendary Item",
+            "rarity_permille": 1,
+            "document_id": 5251607489509626104,
+            "image": "catalog_export/Khabib’s_Papakha/models/Legendary_Item.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champion Belt",
+            "rarity_permille": 2,
+            "document_id": 5257975555915023774,
+            "image": "catalog_export/Khabib’s_Papakha/models/Champion_Belt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ring King",
+            "rarity_permille": 2,
+            "document_id": 5247173129050033079,
+            "image": "catalog_export/Khabib’s_Papakha/models/Ring_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Diamond",
+            "rarity_permille": 2,
+            "document_id": 5249206546956586657,
+            "image": "catalog_export/Khabib’s_Papakha/models/Black_Diamond.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Eagle",
+            "rarity_permille": 2,
+            "document_id": 5255899600652371472,
+            "image": "catalog_export/Khabib’s_Papakha/models/The_Eagle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fireball",
+            "rarity_permille": 3,
+            "document_id": 5264768991586453254,
+            "image": "catalog_export/Khabib’s_Papakha/models/Fireball.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Modesty",
+            "rarity_permille": 3,
+            "document_id": 5260592754366383558,
+            "image": "catalog_export/Khabib’s_Papakha/models/Modesty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Headgear",
+            "rarity_permille": 3,
+            "document_id": 5244805932055036609,
+            "image": "catalog_export/Khabib’s_Papakha/models/Headgear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Steel Chin",
+            "rarity_permille": 5,
+            "document_id": 5249488520149503036,
+            "image": "catalog_export/Khabib’s_Papakha/models/Steel_Chin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unbreakable",
+            "rarity_permille": 5,
+            "document_id": 5258347543032529443,
+            "image": "catalog_export/Khabib’s_Papakha/models/Unbreakable.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Champion",
+            "rarity_permille": 5,
+            "document_id": 5258240486677709733,
+            "image": "catalog_export/Khabib’s_Papakha/models/Champion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dagger",
+            "rarity_permille": 5,
+            "document_id": 5256137035034429480,
+            "image": "catalog_export/Khabib’s_Papakha/models/Dagger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Black",
+            "rarity_permille": 5,
+            "document_id": 5255838483267752599,
+            "image": "catalog_export/Khabib’s_Papakha/models/Jade_Black.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "29-0 Record",
+            "rarity_permille": 5,
+            "document_id": 5249425439964824365,
+            "image": "catalog_export/Khabib’s_Papakha/models/29-0_Record.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Knockout",
+            "rarity_permille": 5,
+            "document_id": 5257974976094440574,
+            "image": "catalog_export/Khabib’s_Papakha/models/Knockout.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Precious",
+            "rarity_permille": 10,
+            "document_id": 5249413195013063001,
+            "image": "catalog_export/Khabib’s_Papakha/models/Precious.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Monument",
+            "rarity_permille": 10,
+            "document_id": 5249411988127253213,
+            "image": "catalog_export/Khabib’s_Papakha/models/Monument.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby",
+            "rarity_permille": 10,
+            "document_id": 5251352166588780311,
+            "image": "catalog_export/Khabib’s_Papakha/models/Ruby.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring Flowers",
+            "rarity_permille": 10,
+            "document_id": 5255929858696972059,
+            "image": "catalog_export/Khabib’s_Papakha/models/Spring_Flowers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Madridista",
+            "rarity_permille": 10,
+            "document_id": 5255960370144645871,
+            "image": "catalog_export/Khabib’s_Papakha/models/Madridista.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fighting Ring",
+            "rarity_permille": 10,
+            "document_id": 5262888418681063461,
+            "image": "catalog_export/Khabib’s_Papakha/models/Fighting_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodstones",
+            "rarity_permille": 10,
+            "document_id": 5258165264620488888,
+            "image": "catalog_export/Khabib’s_Papakha/models/Bloodstones.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Strelka",
+            "rarity_permille": 10,
+            "document_id": 5246973692243641630,
+            "image": "catalog_export/Khabib’s_Papakha/models/Strelka.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flying High",
+            "rarity_permille": 15,
+            "document_id": 5253641461466956315,
+            "image": "catalog_export/Khabib’s_Papakha/models/Flying_High.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald",
+            "rarity_permille": 15,
+            "document_id": 5253650206020371866,
+            "image": "catalog_export/Khabib’s_Papakha/models/Emerald.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hat Toss",
+            "rarity_permille": 15,
+            "document_id": 5253596652073159426,
+            "image": "catalog_export/Khabib’s_Papakha/models/Hat_Toss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pile Of Hats",
+            "rarity_permille": 15,
+            "document_id": 5247229363056837900,
+            "image": "catalog_export/Khabib’s_Papakha/models/Pile_Of_Hats.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Signature",
+            "rarity_permille": 15,
+            "document_id": 5246773959084511449,
+            "image": "catalog_export/Khabib’s_Papakha/models/Signature.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Summer",
+            "rarity_permille": 20,
+            "document_id": 5246800089665538348,
+            "image": "catalog_export/Khabib’s_Papakha/models/Summer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Wool",
+            "rarity_permille": 20,
+            "document_id": 5253576770669546623,
+            "image": "catalog_export/Khabib’s_Papakha/models/Golden_Wool.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rage Mode",
+            "rarity_permille": 20,
+            "document_id": 5255974058205414664,
+            "image": "catalog_export/Khabib’s_Papakha/models/Rage_Mode.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sapphire",
+            "rarity_permille": 20,
+            "document_id": 5258251997190063727,
+            "image": "catalog_export/Khabib’s_Papakha/models/Sapphire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Highland Bard",
+            "rarity_permille": 20,
+            "document_id": 5249051472867395667,
+            "image": "catalog_export/Khabib’s_Papakha/models/Highland_Bard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Titan Relics",
+            "rarity_permille": 25,
+            "document_id": 5256260008538052668,
+            "image": "catalog_export/Khabib’s_Papakha/models/Titan_Relics.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Autumn",
+            "rarity_permille": 25,
+            "document_id": 5256183433566127270,
+            "image": "catalog_export/Khabib’s_Papakha/models/Autumn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Breakfast",
+            "rarity_permille": 29,
+            "document_id": 5246852084539624514,
+            "image": "catalog_export/Khabib’s_Papakha/models/Breakfast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Papakha Swag",
+            "rarity_permille": 29,
+            "document_id": 5264818817502056429,
+            "image": "catalog_export/Khabib’s_Papakha/models/Papakha_Swag.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter",
+            "rarity_permille": 29,
+            "document_id": 5247036531910149160,
+            "image": "catalog_export/Khabib’s_Papakha/models/Winter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Boom Fists",
+            "rarity_permille": 29,
+            "document_id": 5258278441303705626,
+            "image": "catalog_export/Khabib’s_Papakha/models/Boom_Fists.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Buffalo",
+            "rarity_permille": 29,
+            "document_id": 5246822827222404355,
+            "image": "catalog_export/Khabib’s_Papakha/models/Buffalo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chokha",
+            "rarity_permille": 29,
+            "document_id": 5246783652825695645,
+            "image": "catalog_export/Khabib’s_Papakha/models/Chokha.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Feared Beard",
+            "rarity_permille": 29,
+            "document_id": 5246776553244756760,
+            "image": "catalog_export/Khabib’s_Papakha/models/Feared_Beard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tradition",
+            "rarity_permille": 29,
+            "document_id": 5256072000639634109,
+            "image": "catalog_export/Khabib’s_Papakha/models/Tradition.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winged K",
+            "rarity_permille": 29,
+            "document_id": 5246905732976117171,
+            "image": "catalog_export/Khabib’s_Papakha/models/Winged_K.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honor",
+            "rarity_permille": 29,
+            "document_id": 5253513879463427048,
+            "image": "catalog_export/Khabib’s_Papakha/models/Honor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stealth",
+            "rarity_permille": 29,
+            "document_id": 5244588164328231561,
+            "image": "catalog_export/Khabib’s_Papakha/models/Stealth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vineyard Crown",
+            "rarity_permille": 29,
+            "document_id": 5253488801149387420,
+            "image": "catalog_export/Khabib’s_Papakha/models/Vineyard_Crown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eagles MMA",
+            "rarity_permille": 29,
+            "document_id": 5253562124831067064,
+            "image": "catalog_export/Khabib’s_Papakha/models/Eagles_MMA.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Family Table",
+            "rarity_permille": 29,
+            "document_id": 5251512570732381560,
+            "image": "catalog_export/Khabib’s_Papakha/models/Family_Table.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thunder",
+            "rarity_permille": 29,
+            "document_id": 5249237887332944207,
+            "image": "catalog_export/Khabib’s_Papakha/models/Thunder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dagestan",
+            "rarity_permille": 29,
+            "document_id": 5253999120573563727,
+            "image": "catalog_export/Khabib’s_Papakha/models/Dagestan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Carpet",
+            "rarity_permille": 29,
+            "document_id": 5249165560083678659,
+            "image": "catalog_export/Khabib’s_Papakha/models/Magic_Carpet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brown Fur",
+            "rarity_permille": 29,
+            "document_id": 5255992208737208521,
+            "image": "catalog_export/Khabib’s_Papakha/models/Brown_Fur.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wise Elder",
+            "rarity_permille": 40,
+            "document_id": 5253770735687602000,
+            "image": "catalog_export/Khabib’s_Papakha/models/Wise_Elder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Wings",
+            "rarity_permille": 40,
+            "document_id": 5249485264564290781,
+            "image": "catalog_export/Khabib’s_Papakha/models/Silver_Wings.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Long Curls",
+            "rarity_permille": 40,
+            "document_id": 5249394980056762147,
+            "image": "catalog_export/Khabib’s_Papakha/models/Long_Curls.tgs",
+            "downloaded": true
+        }
+    ]
+}

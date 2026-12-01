@@ -1,0 +1,707 @@
+{
+    "collection": "Jelly Bunny",
+    "gift_id": 5915502858152706668,
+    "models_count": 100,
+    "models": [
+        {
+            "name": "Violet Swirl",
+            "rarity_permille": 5,
+            "document_id": 5397815520659527725,
+            "image": "catalog_export/Jelly_Bunny/models/Violet_Swirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pinkie Pie",
+            "rarity_permille": 5,
+            "document_id": 5399907448905557929,
+            "image": "catalog_export/Jelly_Bunny/models/Pinkie_Pie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soft Flavor",
+            "rarity_permille": 5,
+            "document_id": 5397789098020726470,
+            "image": "catalog_export/Jelly_Bunny/models/Soft_Flavor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Juicy Blue",
+            "rarity_permille": 5,
+            "document_id": 5397774963283352843,
+            "image": "catalog_export/Jelly_Bunny/models/Juicy_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Light Wobble",
+            "rarity_permille": 5,
+            "document_id": 5397830175087945499,
+            "image": "catalog_export/Jelly_Bunny/models/Light_Wobble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Sponge",
+            "rarity_permille": 5,
+            "document_id": 5397822787744195646,
+            "image": "catalog_export/Jelly_Bunny/models/Red_Sponge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Burnt Cream",
+            "rarity_permille": 5,
+            "document_id": 5397631958052266503,
+            "image": "catalog_export/Jelly_Bunny/models/Burnt_Cream.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winter",
+            "rarity_permille": 5,
+            "document_id": 5397621366662913788,
+            "image": "catalog_export/Jelly_Bunny/models/Winter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tropic Twist",
+            "rarity_permille": 5,
+            "document_id": 5399932613118942477,
+            "image": "catalog_export/Jelly_Bunny/models/Tropic_Twist.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grass Gel",
+            "rarity_permille": 5,
+            "document_id": 5399888430790367487,
+            "image": "catalog_export/Jelly_Bunny/models/Grass_Gel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Matcha Magic",
+            "rarity_permille": 5,
+            "document_id": 5397815666688415850,
+            "image": "catalog_export/Jelly_Bunny/models/Matcha_Magic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Squishy",
+            "rarity_permille": 5,
+            "document_id": 5398120493402316643,
+            "image": "catalog_export/Jelly_Bunny/models/Squishy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Mint",
+            "rarity_permille": 5,
+            "document_id": 5399998682600855451,
+            "image": "catalog_export/Jelly_Bunny/models/Magic_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chilly",
+            "rarity_permille": 5,
+            "document_id": 5399841714431092888,
+            "image": "catalog_export/Jelly_Bunny/models/Chilly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Swirl",
+            "rarity_permille": 5,
+            "document_id": 5397611771705972924,
+            "image": "catalog_export/Jelly_Bunny/models/Blue_Swirl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring Day",
+            "rarity_permille": 5,
+            "document_id": 5400074978399904312,
+            "image": "catalog_export/Jelly_Bunny/models/Spring_Day.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mint Fudge",
+            "rarity_permille": 5,
+            "document_id": 5397733065877381224,
+            "image": "catalog_export/Jelly_Bunny/models/Mint_Fudge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Light Creme",
+            "rarity_permille": 5,
+            "document_id": 5398025265387431133,
+            "image": "catalog_export/Jelly_Bunny/models/Light_Creme.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smoothy",
+            "rarity_permille": 5,
+            "document_id": 5398060926500891448,
+            "image": "catalog_export/Jelly_Bunny/models/Smoothy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violetta",
+            "rarity_permille": 5,
+            "document_id": 5397726687850944310,
+            "image": "catalog_export/Jelly_Bunny/models/Violetta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kiwi Kuddle",
+            "rarity_permille": 5,
+            "document_id": 5400054624549887960,
+            "image": "catalog_export/Jelly_Bunny/models/Kiwi_Kuddle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vanilla",
+            "rarity_permille": 5,
+            "document_id": 5397754562188696203,
+            "image": "catalog_export/Jelly_Bunny/models/Vanilla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Auburn",
+            "rarity_permille": 5,
+            "document_id": 5397715254648003389,
+            "image": "catalog_export/Jelly_Bunny/models/Auburn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbie",
+            "rarity_permille": 5,
+            "document_id": 5400224658010170322,
+            "image": "catalog_export/Jelly_Bunny/models/Barbie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skyberry",
+            "rarity_permille": 5,
+            "document_id": 5399991033264102233,
+            "image": "catalog_export/Jelly_Bunny/models/Skyberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Melt",
+            "rarity_permille": 5,
+            "document_id": 5399830934063178713,
+            "image": "catalog_export/Jelly_Bunny/models/Green_Melt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Artificial",
+            "rarity_permille": 5,
+            "document_id": 5398071230127429611,
+            "image": "catalog_export/Jelly_Bunny/models/Artificial.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Melted Ice",
+            "rarity_permille": 5,
+            "document_id": 5398095041426120690,
+            "image": "catalog_export/Jelly_Bunny/models/Melted_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Juicy Mint",
+            "rarity_permille": 5,
+            "document_id": 5398015348307943469,
+            "image": "catalog_export/Jelly_Bunny/models/Juicy_Mint.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lime Gelight",
+            "rarity_permille": 5,
+            "document_id": 5397838017698225838,
+            "image": "catalog_export/Jelly_Bunny/models/Lime_Gelight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pudding",
+            "rarity_permille": 5,
+            "document_id": 5400077332041980853,
+            "image": "catalog_export/Jelly_Bunny/models/Pudding.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Glaze",
+            "rarity_permille": 5,
+            "document_id": 5397672433824065046,
+            "image": "catalog_export/Jelly_Bunny/models/Blue_Glaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grape Glaze",
+            "rarity_permille": 5,
+            "document_id": 5397732705100125478,
+            "image": "catalog_export/Jelly_Bunny/models/Grape_Glaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noble",
+            "rarity_permille": 5,
+            "document_id": 5397845327732564212,
+            "image": "catalog_export/Jelly_Bunny/models/Noble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sticky Red",
+            "rarity_permille": 5,
+            "document_id": 5397781710676975041,
+            "image": "catalog_export/Jelly_Bunny/models/Sticky_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tender Pink",
+            "rarity_permille": 5,
+            "document_id": 5397724789475400162,
+            "image": "catalog_export/Jelly_Bunny/models/Tender_Pink.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Joy",
+            "rarity_permille": 5,
+            "document_id": 5397581762769478074,
+            "image": "catalog_export/Jelly_Bunny/models/Violet_Joy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ballet Slipper",
+            "rarity_permille": 5,
+            "document_id": 5397565128361138811,
+            "image": "catalog_export/Jelly_Bunny/models/Ballet_Slipper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pomegranate",
+            "rarity_permille": 5,
+            "document_id": 5400020754437790268,
+            "image": "catalog_export/Jelly_Bunny/models/Pomegranate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gentle Touch",
+            "rarity_permille": 5,
+            "document_id": 5397969121574935782,
+            "image": "catalog_export/Jelly_Bunny/models/Gentle_Touch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firefruit",
+            "rarity_permille": 5,
+            "document_id": 5397781036367111190,
+            "image": "catalog_export/Jelly_Bunny/models/Firefruit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Guava Gel",
+            "rarity_permille": 5,
+            "document_id": 5397969314848464913,
+            "image": "catalog_export/Jelly_Bunny/models/Guava_Gel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Joy",
+            "rarity_permille": 5,
+            "document_id": 5397616929961697202,
+            "image": "catalog_export/Jelly_Bunny/models/Violet_Joy_43.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seaweed",
+            "rarity_permille": 5,
+            "document_id": 5398022439298949270,
+            "image": "catalog_export/Jelly_Bunny/models/Seaweed.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Avocado Awe",
+            "rarity_permille": 5,
+            "document_id": 5397596107960245223,
+            "image": "catalog_export/Jelly_Bunny/models/Avocado_Awe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Dive",
+            "rarity_permille": 5,
+            "document_id": 5399926329581790028,
+            "image": "catalog_export/Jelly_Bunny/models/Deep_Dive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Wobble",
+            "rarity_permille": 5,
+            "document_id": 5400065778579956370,
+            "image": "catalog_export/Jelly_Bunny/models/Violet_Wobble.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Indigo Fruit",
+            "rarity_permille": 5,
+            "document_id": 5397624497694070610,
+            "image": "catalog_export/Jelly_Bunny/models/Indigo_Fruit.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orchid",
+            "rarity_permille": 5,
+            "document_id": 5397798959265636903,
+            "image": "catalog_export/Jelly_Bunny/models/Orchid.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frosted",
+            "rarity_permille": 5,
+            "document_id": 5397663800939797014,
+            "image": "catalog_export/Jelly_Bunny/models/Frosted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cycloppy",
+            "rarity_permille": 10,
+            "document_id": 5429215502574575538,
+            "image": "catalog_export/Jelly_Bunny/models/Cycloppy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Outline",
+            "rarity_permille": 10,
+            "document_id": 5424780038308388924,
+            "image": "catalog_export/Jelly_Bunny/models/Outline.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampire",
+            "rarity_permille": 10,
+            "document_id": 5429476284398854211,
+            "image": "catalog_export/Jelly_Bunny/models/Vampire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quicksilver",
+            "rarity_permille": 10,
+            "document_id": 5424603708426052934,
+            "image": "catalog_export/Jelly_Bunny/models/Quicksilver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thug Life",
+            "rarity_permille": 10,
+            "document_id": 5429266775894153991,
+            "image": "catalog_export/Jelly_Bunny/models/Thug_Life.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Kill",
+            "rarity_permille": 10,
+            "document_id": 5427061494871253803,
+            "image": "catalog_export/Jelly_Bunny/models/Sugar_Kill.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Engineer",
+            "rarity_permille": 15,
+            "document_id": 5429390075815288218,
+            "image": "catalog_export/Jelly_Bunny/models/Engineer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dr. Jelly",
+            "rarity_permille": 15,
+            "document_id": 5429098559205041830,
+            "image": "catalog_export/Jelly_Bunny/models/Dr._Jelly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Gel",
+            "rarity_permille": 15,
+            "document_id": 5429091498278807586,
+            "image": "catalog_export/Jelly_Bunny/models/Space_Gel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snowman",
+            "rarity_permille": 15,
+            "document_id": 5429261067882620393,
+            "image": "catalog_export/Jelly_Bunny/models/Snowman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spreadable",
+            "rarity_permille": 15,
+            "document_id": 5429421699659490584,
+            "image": "catalog_export/Jelly_Bunny/models/Spreadable.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jingle Jells",
+            "rarity_permille": 15,
+            "document_id": 5429278793212650375,
+            "image": "catalog_export/Jelly_Bunny/models/Jingle_Jells.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pirate",
+            "rarity_permille": 15,
+            "document_id": 5429272316401969580,
+            "image": "catalog_export/Jelly_Bunny/models/Pirate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ninjell",
+            "rarity_permille": 15,
+            "document_id": 5429374652587729204,
+            "image": "catalog_export/Jelly_Bunny/models/Ninjell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jellien",
+            "rarity_permille": 15,
+            "document_id": 5429605691763484376,
+            "image": "catalog_export/Jelly_Bunny/models/Jellien.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sad Clown",
+            "rarity_permille": 15,
+            "document_id": 5429368003978358710,
+            "image": "catalog_export/Jelly_Bunny/models/Sad_Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mutated",
+            "rarity_permille": 15,
+            "document_id": 5429158486883721784,
+            "image": "catalog_export/Jelly_Bunny/models/Mutated.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gelatin Girl",
+            "rarity_permille": 15,
+            "document_id": 5429496067018219471,
+            "image": "catalog_export/Jelly_Bunny/models/Gelatin_Girl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kawaii",
+            "rarity_permille": 15,
+            "document_id": 5429600606522206517,
+            "image": "catalog_export/Jelly_Bunny/models/Kawaii.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jelly Tune",
+            "rarity_permille": 15,
+            "document_id": 5429220841218925224,
+            "image": "catalog_export/Jelly_Bunny/models/Jelly_Tune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost",
+            "rarity_permille": 15,
+            "document_id": 5429633372827708367,
+            "image": "catalog_export/Jelly_Bunny/models/Ghost.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mummy",
+            "rarity_permille": 15,
+            "document_id": 5429553881572990722,
+            "image": "catalog_export/Jelly_Bunny/models/Mummy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sir Wobbleton",
+            "rarity_permille": 15,
+            "document_id": 5429283852684124412,
+            "image": "catalog_export/Jelly_Bunny/models/Sir_Wobbleton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snail Gel",
+            "rarity_permille": 15,
+            "document_id": 5429427991786578506,
+            "image": "catalog_export/Jelly_Bunny/models/Snail_Gel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jevil",
+            "rarity_permille": 15,
+            "document_id": 5429127172277167531,
+            "image": "catalog_export/Jelly_Bunny/models/Jevil.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diver",
+            "rarity_permille": 15,
+            "document_id": 5429137617637633038,
+            "image": "catalog_export/Jelly_Bunny/models/Diver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Metal",
+            "rarity_permille": 15,
+            "document_id": 5424844063385870983,
+            "image": "catalog_export/Jelly_Bunny/models/Liquid_Metal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Commando",
+            "rarity_permille": 15,
+            "document_id": 5418306693664629158,
+            "image": "catalog_export/Jelly_Bunny/models/Commando.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meat Jelly",
+            "rarity_permille": 15,
+            "document_id": 5426924807537060521,
+            "image": "catalog_export/Jelly_Bunny/models/Meat_Jelly.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Reindeer",
+            "rarity_permille": 15,
+            "document_id": 5427021169423313422,
+            "image": "catalog_export/Jelly_Bunny/models/Reindeer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zombie",
+            "rarity_permille": 15,
+            "document_id": 5417832920117173947,
+            "image": "catalog_export/Jelly_Bunny/models/Zombie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mushroom",
+            "rarity_permille": 15,
+            "document_id": 5415782567154573691,
+            "image": "catalog_export/Jelly_Bunny/models/Mushroom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "First Bite",
+            "rarity_permille": 15,
+            "document_id": 5415804106415561729,
+            "image": "catalog_export/Jelly_Bunny/models/First_Bite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stiches",
+            "rarity_permille": 15,
+            "document_id": 5418218895943164473,
+            "image": "catalog_export/Jelly_Bunny/models/Stiches.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pale Squish",
+            "rarity_permille": 15,
+            "document_id": 5416014323589865034,
+            "image": "catalog_export/Jelly_Bunny/models/Pale_Squish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fruity",
+            "rarity_permille": 15,
+            "document_id": 5427387512953792566,
+            "image": "catalog_export/Jelly_Bunny/models/Fruity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jaxy-Boy",
+            "rarity_permille": 15,
+            "document_id": 5424941052337349419,
+            "image": "catalog_export/Jelly_Bunny/models/Jaxy-Boy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Radioactive",
+            "rarity_permille": 15,
+            "document_id": 5424676847424137451,
+            "image": "catalog_export/Jelly_Bunny/models/Radioactive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Majestic",
+            "rarity_permille": 15,
+            "document_id": 5426970871061309365,
+            "image": "catalog_export/Jelly_Bunny/models/Majestic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dad Joke",
+            "rarity_permille": 15,
+            "document_id": 5427242072476246112,
+            "image": "catalog_export/Jelly_Bunny/models/Dad_Joke.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Corporate",
+            "rarity_permille": 15,
+            "document_id": 5427100682152860879,
+            "image": "catalog_export/Jelly_Bunny/models/Corporate.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jellyfish",
+            "rarity_permille": 15,
+            "document_id": 5427145074934834751,
+            "image": "catalog_export/Jelly_Bunny/models/Jellyfish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Party Hard",
+            "rarity_permille": 15,
+            "document_id": 5424876808216535590,
+            "image": "catalog_export/Jelly_Bunny/models/Party_Hard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tortoise",
+            "rarity_permille": 15,
+            "document_id": 5424833978802659798,
+            "image": "catalog_export/Jelly_Bunny/models/Tortoise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chili Pepper",
+            "rarity_permille": 20,
+            "document_id": 5415699768775042117,
+            "image": "catalog_export/Jelly_Bunny/models/Chili_Pepper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Hot",
+            "rarity_permille": 20,
+            "document_id": 5415757012099161940,
+            "image": "catalog_export/Jelly_Bunny/models/Red_Hot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ballistics Gel",
+            "rarity_permille": 20,
+            "document_id": 5415855817821805736,
+            "image": "catalog_export/Jelly_Bunny/models/Ballistics_Gel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spooky",
+            "rarity_permille": 20,
+            "document_id": 5424795087873793395,
+            "image": "catalog_export/Jelly_Bunny/models/Spooky.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electric",
+            "rarity_permille": 20,
+            "document_id": 5415991225255747545,
+            "image": "catalog_export/Jelly_Bunny/models/Electric.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smelly",
+            "rarity_permille": 20,
+            "document_id": 5425120882618031408,
+            "image": "catalog_export/Jelly_Bunny/models/Smelly.tgs",
+            "downloaded": true
+        }
+    ]
+}

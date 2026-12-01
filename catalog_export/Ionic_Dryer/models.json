@@ -1,0 +1,357 @@
+{
+    "collection": "Ionic Dryer",
+    "gift_id": 5933937398953018107,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Beholder",
+            "rarity_permille": 5,
+            "document_id": 5312470977139995726,
+            "image": "catalog_export/Ionic_Dryer/models/Beholder.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Air Force One",
+            "rarity_permille": 5,
+            "document_id": 5253523826607682228,
+            "image": "catalog_export/Ionic_Dryer/models/Air_Force_One.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Arc Reactor",
+            "rarity_permille": 5,
+            "document_id": 5217978917784156068,
+            "image": "catalog_export/Ionic_Dryer/models/Arc_Reactor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Simpsonic",
+            "rarity_permille": 5,
+            "document_id": 5217498431202820674,
+            "image": "catalog_export/Ionic_Dryer/models/Simpsonic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 10,
+            "document_id": 5211098431715574097,
+            "image": "catalog_export/Ionic_Dryer/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Rush",
+            "rarity_permille": 10,
+            "document_id": 5211030296354389814,
+            "image": "catalog_export/Ionic_Dryer/models/Gold_Rush.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rough Sketch",
+            "rarity_permille": 10,
+            "document_id": 5312054511341172807,
+            "image": "catalog_export/Ionic_Dryer/models/Rough_Sketch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gunslinger",
+            "rarity_permille": 10,
+            "document_id": 5217756253794634085,
+            "image": "catalog_export/Ionic_Dryer/models/Gunslinger.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pigeon Gun",
+            "rarity_permille": 10,
+            "document_id": 5312271712132297517,
+            "image": "catalog_export/Ionic_Dryer/models/Pigeon_Gun.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tyson",
+            "rarity_permille": 10,
+            "document_id": 5217679111887028528,
+            "image": "catalog_export/Ionic_Dryer/models/Tyson.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Satellite",
+            "rarity_permille": 10,
+            "document_id": 5312509911018534142,
+            "image": "catalog_export/Ionic_Dryer/models/Satellite.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Plumbus",
+            "rarity_permille": 10,
+            "document_id": 5312515644799874928,
+            "image": "catalog_export/Ionic_Dryer/models/Plumbus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Voxel",
+            "rarity_permille": 15,
+            "document_id": 5312516688476926299,
+            "image": "catalog_export/Ionic_Dryer/models/Pink_Voxel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Square Dryer",
+            "rarity_permille": 15,
+            "document_id": 5312023325583635691,
+            "image": "catalog_export/Ionic_Dryer/models/Square_Dryer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Scorchwing",
+            "rarity_permille": 15,
+            "document_id": 5211174349557498229,
+            "image": "catalog_export/Ionic_Dryer/models/Scorchwing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dried Flowers",
+            "rarity_permille": 15,
+            "document_id": 5203946288965514193,
+            "image": "catalog_export/Ionic_Dryer/models/Dried_Flowers.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Popcorn",
+            "rarity_permille": 15,
+            "document_id": 5210793497627491338,
+            "image": "catalog_export/Ionic_Dryer/models/Popcorn.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noir Vape",
+            "rarity_permille": 20,
+            "document_id": 5217534650662027307,
+            "image": "catalog_export/Ionic_Dryer/models/Noir_Vape.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cooling Kiss",
+            "rarity_permille": 20,
+            "document_id": 5201862641416439911,
+            "image": "catalog_export/Ionic_Dryer/models/Cooling_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Taser",
+            "rarity_permille": 20,
+            "document_id": 5213383650669786987,
+            "image": "catalog_export/Ionic_Dryer/models/Taser.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ace Machine",
+            "rarity_permille": 20,
+            "document_id": 5211147858199215701,
+            "image": "catalog_export/Ionic_Dryer/models/Ace_Machine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Splatter",
+            "rarity_permille": 20,
+            "document_id": 5204467345807934346,
+            "image": "catalog_export/Ionic_Dryer/models/Splatter.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Blower",
+            "rarity_permille": 20,
+            "document_id": 5201834586690061826,
+            "image": "catalog_export/Ionic_Dryer/models/Bubble_Blower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shooting Star",
+            "rarity_permille": 20,
+            "document_id": 5211174895018344863,
+            "image": "catalog_export/Ionic_Dryer/models/Shooting_Star.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angel Blast",
+            "rarity_permille": 20,
+            "document_id": 5202035277626900181,
+            "image": "catalog_export/Ionic_Dryer/models/Angel_Blast.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cyber Prism",
+            "rarity_permille": 20,
+            "document_id": 5217693122070345781,
+            "image": "catalog_export/Ionic_Dryer/models/Cyber_Prism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saguaro",
+            "rarity_permille": 20,
+            "document_id": 5213025385972791122,
+            "image": "catalog_export/Ionic_Dryer/models/Saguaro.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Beetlejuice",
+            "rarity_permille": 20,
+            "document_id": 5210866039625121635,
+            "image": "catalog_export/Ionic_Dryer/models/Beetlejuice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sugar Breeze",
+            "rarity_permille": 20,
+            "document_id": 5210930116242210981,
+            "image": "catalog_export/Ionic_Dryer/models/Sugar_Breeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vortex",
+            "rarity_permille": 20,
+            "document_id": 5204323163755807104,
+            "image": "catalog_export/Ionic_Dryer/models/Vortex.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fan-tom",
+            "rarity_permille": 20,
+            "document_id": 5312319674032094445,
+            "image": "catalog_export/Ionic_Dryer/models/Fan-tom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glimmer",
+            "rarity_permille": 25,
+            "document_id": 5312049743927472901,
+            "image": "catalog_export/Ionic_Dryer/models/Glimmer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flamethrower",
+            "rarity_permille": 25,
+            "document_id": 5213265457464767783,
+            "image": "catalog_export/Ionic_Dryer/models/Flamethrower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wet Styling",
+            "rarity_permille": 25,
+            "document_id": 5213167867217870507,
+            "image": "catalog_export/Ionic_Dryer/models/Wet_Styling.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Volcano",
+            "rarity_permille": 25,
+            "document_id": 5210667861244148147,
+            "image": "catalog_export/Ionic_Dryer/models/Volcano.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Velvet XXL",
+            "rarity_permille": 25,
+            "document_id": 5314281159826369721,
+            "image": "catalog_export/Ionic_Dryer/models/Velvet_XXL.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Polka Dot",
+            "rarity_permille": 30,
+            "document_id": 5213166076216506816,
+            "image": "catalog_export/Ionic_Dryer/models/Polka_Dot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dry Wood",
+            "rarity_permille": 30,
+            "document_id": 5312358358802525993,
+            "image": "catalog_export/Ionic_Dryer/models/Dry_Wood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Savannah",
+            "rarity_permille": 30,
+            "document_id": 5215270537177104305,
+            "image": "catalog_export/Ionic_Dryer/models/Savannah.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Bot",
+            "rarity_permille": 30,
+            "document_id": 5312022526719716979,
+            "image": "catalog_export/Ionic_Dryer/models/Hot_Bot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Catwalk",
+            "rarity_permille": 30,
+            "document_id": 5213079111718696858,
+            "image": "catalog_export/Ionic_Dryer/models/Catwalk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sound Wave",
+            "rarity_permille": 30,
+            "document_id": 5312522263344475912,
+            "image": "catalog_export/Ionic_Dryer/models/Sound_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Music Player",
+            "rarity_permille": 30,
+            "document_id": 5211077102907982407,
+            "image": "catalog_export/Ionic_Dryer/models/Music_Player.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rad-Dry 9000",
+            "rarity_permille": 30,
+            "document_id": 5204073737825058774,
+            "image": "catalog_export/Ionic_Dryer/models/Rad-Dry_9000.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Burst",
+            "rarity_permille": 30,
+            "document_id": 5201799724440517877,
+            "image": "catalog_export/Ionic_Dryer/models/Love_Burst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiger Wave",
+            "rarity_permille": 30,
+            "document_id": 5210820551626490744,
+            "image": "catalog_export/Ionic_Dryer/models/Tiger_Wave.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Air Purrifier",
+            "rarity_permille": 30,
+            "document_id": 5213231338244569816,
+            "image": "catalog_export/Ionic_Dryer/models/Air_Purrifier.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Turbo Heat",
+            "rarity_permille": 30,
+            "document_id": 5217900156673881714,
+            "image": "catalog_export/Ionic_Dryer/models/Turbo_Heat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Barbiecore",
+            "rarity_permille": 30,
+            "document_id": 5312374417685246867,
+            "image": "catalog_export/Ionic_Dryer/models/Barbiecore.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zephyrus",
+            "rarity_permille": 30,
+            "document_id": 5312186079074352037,
+            "image": "catalog_export/Ionic_Dryer/models/Zephyrus.tgs",
+            "downloaded": true
+        }
+    ]
+}

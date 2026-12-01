@@ -1,0 +1,357 @@
+{
+    "collection": "Trapped Heart",
+    "gift_id": 5841391256135008713,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "PXL PNK",
+            "rarity_permille": 6,
+            "document_id": 5429335581270240097,
+            "image": "catalog_export/Trapped_Heart/models/PXL_PNK.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jinx",
+            "rarity_permille": 6,
+            "document_id": 5406668264300371905,
+            "image": "catalog_export/Trapped_Heart/models/Jinx.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stardust",
+            "rarity_permille": 6,
+            "document_id": 5420381772753948836,
+            "image": "catalog_export/Trapped_Heart/models/Stardust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Comic Book",
+            "rarity_permille": 6,
+            "document_id": 5433878063236538256,
+            "image": "catalog_export/Trapped_Heart/models/Comic_Book.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jack-o-Love",
+            "rarity_permille": 6,
+            "document_id": 5422871891712960418,
+            "image": "catalog_export/Trapped_Heart/models/Jack-o-Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zap Core",
+            "rarity_permille": 10,
+            "document_id": 5433894255263242787,
+            "image": "catalog_export/Trapped_Heart/models/Zap_Core.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Premium",
+            "rarity_permille": 10,
+            "document_id": 5426992792574387212,
+            "image": "catalog_export/Trapped_Heart/models/Premium.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goldie",
+            "rarity_permille": 10,
+            "document_id": 5404631453369651700,
+            "image": "catalog_export/Trapped_Heart/models/Goldie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cozy Season",
+            "rarity_permille": 10,
+            "document_id": 5427282234715434860,
+            "image": "catalog_export/Trapped_Heart/models/Cozy_Season.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Bomb",
+            "rarity_permille": 10,
+            "document_id": 5433812904287692618,
+            "image": "catalog_export/Trapped_Heart/models/Love_Bomb.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Glitch",
+            "rarity_permille": 10,
+            "document_id": 5435874574489120031,
+            "image": "catalog_export/Trapped_Heart/models/Glitch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iron Pulse",
+            "rarity_permille": 10,
+            "document_id": 5431359314025536280,
+            "image": "catalog_export/Trapped_Heart/models/Iron_Pulse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Magic Kiss",
+            "rarity_permille": 10,
+            "document_id": 5422809880975141811,
+            "image": "catalog_export/Trapped_Heart/models/Magic_Kiss.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Love Potion",
+            "rarity_permille": 20,
+            "document_id": 5436229484816657104,
+            "image": "catalog_export/Trapped_Heart/models/Love_Potion.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mystic Mark",
+            "rarity_permille": 20,
+            "document_id": 5433884183564937859,
+            "image": "catalog_export/Trapped_Heart/models/Mystic_Mark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tattoo",
+            "rarity_permille": 20,
+            "document_id": 5433986648599714618,
+            "image": "catalog_export/Trapped_Heart/models/Tattoo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire and Ice",
+            "rarity_permille": 20,
+            "document_id": 5420488781864136855,
+            "image": "catalog_export/Trapped_Heart/models/Fire_and_Ice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Feline Fury",
+            "rarity_permille": 20,
+            "document_id": 5433596291907083078,
+            "image": "catalog_export/Trapped_Heart/models/Feline_Fury.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweet Wrap",
+            "rarity_permille": 20,
+            "document_id": 5427081908850815085,
+            "image": "catalog_export/Trapped_Heart/models/Sweet_Wrap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Toxic Love",
+            "rarity_permille": 20,
+            "document_id": 5431783394801378383,
+            "image": "catalog_export/Trapped_Heart/models/Toxic_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vampie",
+            "rarity_permille": 20,
+            "document_id": 5425011103253946714,
+            "image": "catalog_export/Trapped_Heart/models/Vampie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sweetheart",
+            "rarity_permille": 20,
+            "document_id": 5413495797717162241,
+            "image": "catalog_export/Trapped_Heart/models/Sweetheart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodvine",
+            "rarity_permille": 20,
+            "document_id": 5407041831965846165,
+            "image": "catalog_export/Trapped_Heart/models/Bloodvine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Luxe",
+            "rarity_permille": 20,
+            "document_id": 5402510413835302585,
+            "image": "catalog_export/Trapped_Heart/models/Silver_Luxe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 20,
+            "document_id": 5399853946497952040,
+            "image": "catalog_export/Trapped_Heart/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crime Scene",
+            "rarity_permille": 26,
+            "document_id": 5431854107142939974,
+            "image": "catalog_export/Trapped_Heart/models/Crime_Scene.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patched Up",
+            "rarity_permille": 26,
+            "document_id": 5431690275615430674,
+            "image": "catalog_export/Trapped_Heart/models/Patched_Up.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phantom",
+            "rarity_permille": 26,
+            "document_id": 5397890918810408993,
+            "image": "catalog_export/Trapped_Heart/models/Phantom.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Whisper",
+            "rarity_permille": 26,
+            "document_id": 5397729144572239666,
+            "image": "catalog_export/Trapped_Heart/models/Blue_Whisper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sandy Red",
+            "rarity_permille": 26,
+            "document_id": 5395578246425242394,
+            "image": "catalog_export/Trapped_Heart/models/Sandy_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Violet Shadow",
+            "rarity_permille": 26,
+            "document_id": 5397797421667345830,
+            "image": "catalog_export/Trapped_Heart/models/Violet_Shadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heartworm",
+            "rarity_permille": 26,
+            "document_id": 5433874395334467238,
+            "image": "catalog_export/Trapped_Heart/models/Heartworm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Haze",
+            "rarity_permille": 26,
+            "document_id": 5395542370563418680,
+            "image": "catalog_export/Trapped_Heart/models/Purple_Haze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Twilight",
+            "rarity_permille": 26,
+            "document_id": 5397605337844966674,
+            "image": "catalog_export/Trapped_Heart/models/Pink_Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meadow",
+            "rarity_permille": 26,
+            "document_id": 5395597784231471158,
+            "image": "catalog_export/Trapped_Heart/models/Meadow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Grey Ember",
+            "rarity_permille": 26,
+            "document_id": 5393319677743098489,
+            "image": "catalog_export/Trapped_Heart/models/Grey_Ember.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Abyss Heart",
+            "rarity_permille": 26,
+            "document_id": 5399863421195802452,
+            "image": "catalog_export/Trapped_Heart/models/Abyss_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bandaged",
+            "rarity_permille": 26,
+            "document_id": 5433627877096579974,
+            "image": "catalog_export/Trapped_Heart/models/Bandaged.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Undead Beat",
+            "rarity_permille": 26,
+            "document_id": 5404614509723679116,
+            "image": "catalog_export/Trapped_Heart/models/Undead_Beat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blood Stains",
+            "rarity_permille": 26,
+            "document_id": 5415736005414118123,
+            "image": "catalog_export/Trapped_Heart/models/Blood_Stains.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold-Hearted",
+            "rarity_permille": 26,
+            "document_id": 5411601687074858818,
+            "image": "catalog_export/Trapped_Heart/models/Cold-Hearted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Orange Blaze",
+            "rarity_permille": 26,
+            "document_id": 5395603492243007577,
+            "image": "catalog_export/Trapped_Heart/models/Orange_Blaze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Empty Silent",
+            "rarity_permille": 26,
+            "document_id": 5407014954060502408,
+            "image": "catalog_export/Trapped_Heart/models/Empty_Silent.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Faded Relic",
+            "rarity_permille": 26,
+            "document_id": 5429370082742527793,
+            "image": "catalog_export/Trapped_Heart/models/Faded_Relic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bejeweled",
+            "rarity_permille": 26,
+            "document_id": 5402332748218133219,
+            "image": "catalog_export/Trapped_Heart/models/Bejeweled.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Patchwork",
+            "rarity_permille": 26,
+            "document_id": 5404320596521674310,
+            "image": "catalog_export/Trapped_Heart/models/Patchwork.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mended Love",
+            "rarity_permille": 26,
+            "document_id": 5404839110743447604,
+            "image": "catalog_export/Trapped_Heart/models/Mended_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Valentine",
+            "rarity_permille": 26,
+            "document_id": 5427053759635153537,
+            "image": "catalog_export/Trapped_Heart/models/Valentine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Colorful Beats",
+            "rarity_permille": 26,
+            "document_id": 5399874253103326889,
+            "image": "catalog_export/Trapped_Heart/models/Colorful_Beats.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lovesick",
+            "rarity_permille": 26,
+            "document_id": 5433734722997999958,
+            "image": "catalog_export/Trapped_Heart/models/Lovesick.tgs",
+            "downloaded": true
+        }
+    ]
+}

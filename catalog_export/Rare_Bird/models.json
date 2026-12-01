@@ -1,0 +1,364 @@
+{
+    "collection": "Rare Bird",
+    "gift_id": 5999116401002939514,
+    "models_count": 51,
+    "models": [
+        {
+            "name": "Fiscal Hawk",
+            "rarity_permille": 5,
+            "document_id": 5447576247246819879,
+            "image": "catalog_export/Rare_Bird/models/Fiscal_Hawk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frozen Gold",
+            "rarity_permille": 5,
+            "document_id": 5276174973025682771,
+            "image": "catalog_export/Rare_Bird/models/Frozen_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Thunderbird",
+            "rarity_permille": 5,
+            "document_id": 5440883464133971362,
+            "image": "catalog_export/Rare_Bird/models/Thunderbird.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Zombie Rider",
+            "rarity_permille": 5,
+            "document_id": 5449495599411926452,
+            "image": "catalog_export/Rare_Bird/models/Zombie_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Pavo",
+            "rarity_permille": 5,
+            "document_id": 5278256077954125942,
+            "image": "catalog_export/Rare_Bird/models/Royal_Pavo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wave Glider",
+            "rarity_permille": 10,
+            "document_id": 5440783275431859397,
+            "image": "catalog_export/Rare_Bird/models/Wave_Glider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Prince",
+            "rarity_permille": 10,
+            "document_id": 5210696285337716633,
+            "image": "catalog_export/Rare_Bird/models/Dark_Prince.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Knight",
+            "rarity_permille": 10,
+            "document_id": 5386759175328007869,
+            "image": "catalog_export/Rare_Bird/models/Dark_Knight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Chick",
+            "rarity_permille": 10,
+            "document_id": 5269395792350709951,
+            "image": "catalog_export/Rare_Bird/models/Hot_Chick.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Dodo",
+            "rarity_permille": 10,
+            "document_id": 5440444166289000199,
+            "image": "catalog_export/Rare_Bird/models/Ruby_Dodo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lucifer",
+            "rarity_permille": 10,
+            "document_id": 5443014665560952466,
+            "image": "catalog_export/Rare_Bird/models/Lucifer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rose Fairy",
+            "rarity_permille": 10,
+            "document_id": 5434061071793037256,
+            "image": "catalog_export/Rare_Bird/models/Rose_Fairy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dragon",
+            "rarity_permille": 15,
+            "document_id": 5440594133662076416,
+            "image": "catalog_export/Rare_Bird/models/Dragon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Golden Falcon",
+            "rarity_permille": 15,
+            "document_id": 5440632195662252208,
+            "image": "catalog_export/Rare_Bird/models/Golden_Falcon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Manticore",
+            "rarity_permille": 15,
+            "document_id": 5440469759999115855,
+            "image": "catalog_export/Rare_Bird/models/Manticore.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Hawk",
+            "rarity_permille": 15,
+            "document_id": 5193147006016587186,
+            "image": "catalog_export/Rare_Bird/models/Black_Hawk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Aurora Moth",
+            "rarity_permille": 15,
+            "document_id": 5359598768515748307,
+            "image": "catalog_export/Rare_Bird/models/Aurora_Moth.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Treasure",
+            "rarity_permille": 15,
+            "document_id": 5210806356759575218,
+            "image": "catalog_export/Rare_Bird/models/Treasure.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sphinx",
+            "rarity_permille": 15,
+            "document_id": 5449689950977040907,
+            "image": "catalog_export/Rare_Bird/models/Sphinx.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gargoyle",
+            "rarity_permille": 15,
+            "document_id": 5386622114331659622,
+            "image": "catalog_export/Rare_Bird/models/Gargoyle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Winged Victory",
+            "rarity_permille": 15,
+            "document_id": 5440353151637034705,
+            "image": "catalog_export/Rare_Bird/models/Winged_Victory.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Apex Drone",
+            "rarity_permille": 15,
+            "document_id": 5210895752208875825,
+            "image": "catalog_export/Rare_Bird/models/Apex_Drone.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gilded Heron",
+            "rarity_permille": 15,
+            "document_id": 5359639673784276518,
+            "image": "catalog_export/Rare_Bird/models/Gilded_Heron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fire Rooster",
+            "rarity_permille": 15,
+            "document_id": 5454214497159906604,
+            "image": "catalog_export/Rare_Bird/models/Fire_Rooster.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Shadow Raven",
+            "rarity_permille": 15,
+            "document_id": 5269647017872757747,
+            "image": "catalog_export/Rare_Bird/models/Shadow_Raven.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hippogriff",
+            "rarity_permille": 20,
+            "document_id": 5386732739804302722,
+            "image": "catalog_export/Rare_Bird/models/Hippogriff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Icarus",
+            "rarity_permille": 20,
+            "document_id": 5386392453840407594,
+            "image": "catalog_export/Rare_Bird/models/Icarus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Battlewing",
+            "rarity_permille": 20,
+            "document_id": 5310179594907716907,
+            "image": "catalog_export/Rare_Bird/models/Battlewing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Necromancer",
+            "rarity_permille": 20,
+            "document_id": 5204114917971491659,
+            "image": "catalog_export/Rare_Bird/models/Necromancer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Diamond Owl",
+            "rarity_permille": 20,
+            "document_id": 5204175339571415101,
+            "image": "catalog_export/Rare_Bird/models/Diamond_Owl.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prehistoric",
+            "rarity_permille": 20,
+            "document_id": 5440377156209252208,
+            "image": "catalog_export/Rare_Bird/models/Prehistoric.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Swift",
+            "rarity_permille": 20,
+            "document_id": 5440365791725788001,
+            "image": "catalog_export/Rare_Bird/models/Crystal_Swift.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bat King",
+            "rarity_permille": 20,
+            "document_id": 5440394958848695752,
+            "image": "catalog_export/Rare_Bird/models/Bat_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Wings",
+            "rarity_permille": 25,
+            "document_id": 5440419332788098279,
+            "image": "catalog_export/Rare_Bird/models/Silver_Wings.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Emperor",
+            "rarity_permille": 25,
+            "document_id": 5440420488134300506,
+            "image": "catalog_export/Rare_Bird/models/The_Emperor.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Garnet Koel",
+            "rarity_permille": 25,
+            "document_id": 5449496256541922885,
+            "image": "catalog_export/Rare_Bird/models/Garnet_Koel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Kakapo",
+            "rarity_permille": 25,
+            "document_id": 5442852835488203015,
+            "image": "catalog_export/Rare_Bird/models/Kakapo.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pegasus",
+            "rarity_permille": 25,
+            "document_id": 5440406688404377417,
+            "image": "catalog_export/Rare_Bird/models/Pegasus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chickadee",
+            "rarity_permille": 25,
+            "document_id": 5440729274808048469,
+            "image": "catalog_export/Rare_Bird/models/Chickadee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver Spike",
+            "rarity_permille": 25,
+            "document_id": 5440528450727219275,
+            "image": "catalog_export/Rare_Bird/models/Silver_Spike.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Vulture",
+            "rarity_permille": 30,
+            "document_id": 5310034278984225001,
+            "image": "catalog_export/Rare_Bird/models/Red_Vulture.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Copper Quack",
+            "rarity_permille": 30,
+            "document_id": 5438166716930626734,
+            "image": "catalog_export/Rare_Bird/models/Copper_Quack.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pigeon",
+            "rarity_permille": 30,
+            "document_id": 5440387154893113345,
+            "image": "catalog_export/Rare_Bird/models/Pigeon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pelican",
+            "rarity_permille": 35,
+            "document_id": 5440594442899720369,
+            "image": "catalog_export/Rare_Bird/models/Pelican.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal Swan",
+            "rarity_permille": 35,
+            "document_id": 5359814195485381427,
+            "image": "catalog_export/Rare_Bird/models/Crystal_Swan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amber Toucan",
+            "rarity_permille": 35,
+            "document_id": 5440774436389163198,
+            "image": "catalog_export/Rare_Bird/models/Amber_Toucan.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Phoenix",
+            "rarity_permille": 35,
+            "document_id": 5359640893554990559,
+            "image": "catalog_export/Rare_Bird/models/Phoenix.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Azure Spark",
+            "rarity_permille": 35,
+            "document_id": 5449789405239744154,
+            "image": "catalog_export/Rare_Bird/models/Azure_Spark.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Noble Puffin",
+            "rarity_permille": 35,
+            "document_id": 5386823324959541291,
+            "image": "catalog_export/Rare_Bird/models/Noble_Puffin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Jay",
+            "rarity_permille": 35,
+            "document_id": 5447175479553462425,
+            "image": "catalog_export/Rare_Bird/models/Jade_Jay.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paradise",
+            "rarity_permille": 40,
+            "document_id": 5447646096299955801,
+            "image": "catalog_export/Rare_Bird/models/Paradise.tgs",
+            "downloaded": true
+        }
+    ]
+}

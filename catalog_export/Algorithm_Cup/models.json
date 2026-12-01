@@ -1,0 +1,28 @@
+{
+    "collection": "Algorithm Cup",
+    "gift_id": 6050827940390765935,
+    "models_count": 3,
+    "models": [
+        {
+            "name": "Gold",
+            "rarity_permille": 170,
+            "document_id": 5472164797577471030,
+            "image": "catalog_export/Algorithm_Cup/models/Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 330,
+            "document_id": 5472053484910060353,
+            "image": "catalog_export/Algorithm_Cup/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bronze",
+            "rarity_permille": 500,
+            "document_id": 5472326636240150535,
+            "image": "catalog_export/Algorithm_Cup/models/Bronze.tgs",
+            "downloaded": true
+        }
+    ]
+}

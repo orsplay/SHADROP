@@ -1,0 +1,371 @@
+{
+    "collection": "Chill Flame",
+    "gift_id": 5999277561060787166,
+    "models_count": 52,
+    "models": [
+        {
+            "name": "Satis-fire",
+            "rarity_permille": 1,
+            "document_id": 5280789644802299649,
+            "image": "catalog_export/Chill_Flame/models/Satis-fire.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eye of Sauron",
+            "rarity_permille": 1,
+            "document_id": 5276032161068127596,
+            "image": "catalog_export/Chill_Flame/models/Eye_of_Sauron.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skyrim",
+            "rarity_permille": 2,
+            "document_id": 5276241880026223503,
+            "image": "catalog_export/Chill_Flame/models/Skyrim.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Souls",
+            "rarity_permille": 2,
+            "document_id": 5276118966652146138,
+            "image": "catalog_export/Chill_Flame/models/Dark_Souls.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baba Yaga",
+            "rarity_permille": 2,
+            "document_id": 5273980429421026385,
+            "image": "catalog_export/Chill_Flame/models/Baba_Yaga.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Molotov",
+            "rarity_permille": 5,
+            "document_id": 5276348244891308847,
+            "image": "catalog_export/Chill_Flame/models/Molotov.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Match",
+            "rarity_permille": 5,
+            "document_id": 5276223506156131377,
+            "image": "catalog_export/Chill_Flame/models/The_Match.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sochi",
+            "rarity_permille": 5,
+            "document_id": 5276429471312810654,
+            "image": "catalog_export/Chill_Flame/models/Sochi.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Rider",
+            "rarity_permille": 5,
+            "document_id": 5276499741272742315,
+            "image": "catalog_export/Chill_Flame/models/Ghost_Rider.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Revolt",
+            "rarity_permille": 5,
+            "document_id": 5296491800423340716,
+            "image": "catalog_export/Chill_Flame/models/Revolt.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Terraria",
+            "rarity_permille": 5,
+            "document_id": 5406994802073963441,
+            "image": "catalog_export/Chill_Flame/models/Terraria.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Firebrand",
+            "rarity_permille": 5,
+            "document_id": 5406991404754833492,
+            "image": "catalog_export/Chill_Flame/models/Firebrand.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flamethrower",
+            "rarity_permille": 5,
+            "document_id": 5276287488283936922,
+            "image": "catalog_export/Chill_Flame/models/Flamethrower.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Camelot",
+            "rarity_permille": 10,
+            "document_id": 5237814034534796119,
+            "image": "catalog_export/Chill_Flame/models/Camelot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Victory",
+            "rarity_permille": 10,
+            "document_id": 5276173456902231479,
+            "image": "catalog_export/Chill_Flame/models/Victory.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pixel Art",
+            "rarity_permille": 10,
+            "document_id": 5274212383424811752,
+            "image": "catalog_export/Chill_Flame/models/Pixel_Art.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Triumph",
+            "rarity_permille": 10,
+            "document_id": 5276428706808631243,
+            "image": "catalog_export/Chill_Flame/models/Triumph.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Signal Flare",
+            "rarity_permille": 10,
+            "document_id": 5296586092135357074,
+            "image": "catalog_export/Chill_Flame/models/Signal_Flare.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Desk Lamp",
+            "rarity_permille": 10,
+            "document_id": 5285018731594946665,
+            "image": "catalog_export/Chill_Flame/models/Desk_Lamp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Medieval",
+            "rarity_permille": 10,
+            "document_id": 5298701668471314155,
+            "image": "catalog_export/Chill_Flame/models/Medieval.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sea Horse",
+            "rarity_permille": 15,
+            "document_id": 5305481188448703682,
+            "image": "catalog_export/Chill_Flame/models/Sea_Horse.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Relic",
+            "rarity_permille": 15,
+            "document_id": 5305492411198246152,
+            "image": "catalog_export/Chill_Flame/models/Dark_Relic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Elder Wand",
+            "rarity_permille": 15,
+            "document_id": 5276128441350002594,
+            "image": "catalog_export/Chill_Flame/models/Elder_Wand.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Flashlight",
+            "rarity_permille": 20,
+            "document_id": 5407066875920158647,
+            "image": "catalog_export/Chill_Flame/models/Flashlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bubble Prism",
+            "rarity_permille": 20,
+            "document_id": 5407068207360021216,
+            "image": "catalog_export/Chill_Flame/models/Bubble_Prism.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Carousel",
+            "rarity_permille": 20,
+            "document_id": 5274137208612230399,
+            "image": "catalog_export/Chill_Flame/models/Carousel.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghost Light",
+            "rarity_permille": 27,
+            "document_id": 5406820396336975599,
+            "image": "catalog_export/Chill_Flame/models/Ghost_Light.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prometheus",
+            "rarity_permille": 30,
+            "document_id": 5276281617063647334,
+            "image": "catalog_export/Chill_Flame/models/Prometheus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Los Angeles",
+            "rarity_permille": 30,
+            "document_id": 5276267684189738716,
+            "image": "catalog_export/Chill_Flame/models/Los_Angeles.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lava Lamp",
+            "rarity_permille": 30,
+            "document_id": 5283153856795023922,
+            "image": "catalog_export/Chill_Flame/models/Lava_Lamp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bull Run",
+            "rarity_permille": 30,
+            "document_id": 5276011261757265100,
+            "image": "catalog_export/Chill_Flame/models/Bull_Run.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bear Market",
+            "rarity_permille": 30,
+            "document_id": 5276251908774858442,
+            "image": "catalog_export/Chill_Flame/models/Bear_Market.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Balinese",
+            "rarity_permille": 30,
+            "document_id": 5296571721174783118,
+            "image": "catalog_export/Chill_Flame/models/Balinese.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bowl of Hygeia",
+            "rarity_permille": 30,
+            "document_id": 5237988929898058878,
+            "image": "catalog_export/Chill_Flame/models/Bowl_of_Hygeia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spaceship",
+            "rarity_permille": 30,
+            "document_id": 5406837657810560848,
+            "image": "catalog_export/Chill_Flame/models/Spaceship.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lego",
+            "rarity_permille": 30,
+            "document_id": 5406821792201346592,
+            "image": "catalog_export/Chill_Flame/models/Lego.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Iron Rose",
+            "rarity_permille": 30,
+            "document_id": 5276066666835383944,
+            "image": "catalog_export/Chill_Flame/models/Iron_Rose.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oil Lamp",
+            "rarity_permille": 30,
+            "document_id": 5407119983190771543,
+            "image": "catalog_export/Chill_Flame/models/Oil_Lamp.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spark Plug",
+            "rarity_permille": 30,
+            "document_id": 5406696873077544322,
+            "image": "catalog_export/Chill_Flame/models/Spark_Plug.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Druid Flame",
+            "rarity_permille": 30,
+            "document_id": 5276158222653231249,
+            "image": "catalog_export/Chill_Flame/models/Druid_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royal Goblet",
+            "rarity_permille": 30,
+            "document_id": 5273982890437287735,
+            "image": "catalog_export/Chill_Flame/models/Royal_Goblet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Birthday Cake",
+            "rarity_permille": 30,
+            "document_id": 5276466648549727467,
+            "image": "catalog_export/Chill_Flame/models/Birthday_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oracle",
+            "rarity_permille": 30,
+            "document_id": 5276072671199661405,
+            "image": "catalog_export/Chill_Flame/models/Oracle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tribal Totem",
+            "rarity_permille": 30,
+            "document_id": 5276230983694194133,
+            "image": "catalog_export/Chill_Flame/models/Tribal_Totem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Olympia",
+            "rarity_permille": 30,
+            "document_id": 5276441157918821357,
+            "image": "catalog_export/Chill_Flame/models/Olympia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Paper Lantern",
+            "rarity_permille": 30,
+            "document_id": 5274266018976407063,
+            "image": "catalog_export/Chill_Flame/models/Paper_Lantern.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eternal Flame",
+            "rarity_permille": 30,
+            "document_id": 5273929740216996160,
+            "image": "catalog_export/Chill_Flame/models/Eternal_Flame.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spring Grove",
+            "rarity_permille": 30,
+            "document_id": 5280714405565207979,
+            "image": "catalog_export/Chill_Flame/models/Spring_Grove.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dungeon",
+            "rarity_permille": 30,
+            "document_id": 5276251646781865711,
+            "image": "catalog_export/Chill_Flame/models/Dungeon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tiki Torch",
+            "rarity_permille": 30,
+            "document_id": 5276314804275943422,
+            "image": "catalog_export/Chill_Flame/models/Tiki_Torch.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ionic Column",
+            "rarity_permille": 30,
+            "document_id": 5276226478273503818,
+            "image": "catalog_export/Chill_Flame/models/Ionic_Column.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Candelabra",
+            "rarity_permille": 30,
+            "document_id": 5276430313126398871,
+            "image": "catalog_export/Chill_Flame/models/Candelabra.tgs",
+            "downloaded": true
+        }
+    ]
+}

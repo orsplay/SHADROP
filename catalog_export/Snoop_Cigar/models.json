@@ -1,0 +1,357 @@
+{
+    "collection": "Snoop Cigar",
+    "gift_id": 6012435906336654262,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Snoop Graffiti",
+            "rarity_permille": 5,
+            "document_id": 5411112683573376101,
+            "image": "catalog_export/Snoop_Cigar/models/Snoop_Graffiti.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Infinity Stoned",
+            "rarity_permille": 5,
+            "document_id": 5393298452014727316,
+            "image": "catalog_export/Snoop_Cigar/models/Infinity_Stoned.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cartoon Roll",
+            "rarity_permille": 5,
+            "document_id": 5408916172873691610,
+            "image": "catalog_export/Snoop_Cigar/models/Cartoon_Roll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crystal",
+            "rarity_permille": 10,
+            "document_id": 5400025186844049438,
+            "image": "catalog_export/Snoop_Cigar/models/Crystal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rap Battle",
+            "rarity_permille": 10,
+            "document_id": 5431859501621869522,
+            "image": "catalog_export/Snoop_Cigar/models/Rap_Battle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "California",
+            "rarity_permille": 10,
+            "document_id": 5400329927658599481,
+            "image": "catalog_export/Snoop_Cigar/models/California.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snoop’s Pipe",
+            "rarity_permille": 10,
+            "document_id": 5431782999664392737,
+            "image": "catalog_export/Snoop_Cigar/models/Snoop’s_Pipe.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Highway",
+            "rarity_permille": 10,
+            "document_id": 5411312124674734565,
+            "image": "catalog_export/Snoop_Cigar/models/Highway.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Charmed Roll",
+            "rarity_permille": 10,
+            "document_id": 5431711797696561839,
+            "image": "catalog_export/Snoop_Cigar/models/Charmed_Roll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hyperdrive",
+            "rarity_permille": 10,
+            "document_id": 5386589244946935140,
+            "image": "catalog_export/Snoop_Cigar/models/Hyperdrive.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gilded Copper",
+            "rarity_permille": 10,
+            "document_id": 5433996003038489981,
+            "image": "catalog_export/Snoop_Cigar/models/Gilded_Copper.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Soul Plane",
+            "rarity_permille": 10,
+            "document_id": 5375331607383143705,
+            "image": "catalog_export/Snoop_Cigar/models/Soul_Plane.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smoke Sway",
+            "rarity_permille": 10,
+            "document_id": 5375172989945936083,
+            "image": "catalog_export/Snoop_Cigar/models/Smoke_Sway.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snoop Doggy",
+            "rarity_permille": 15,
+            "document_id": 5381867289182238559,
+            "image": "catalog_export/Snoop_Cigar/models/Snoop_Doggy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Meteor Impact",
+            "rarity_permille": 15,
+            "document_id": 5408889020090449272,
+            "image": "catalog_export/Snoop_Cigar/models/Meteor_Impact.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Stargazer",
+            "rarity_permille": 15,
+            "document_id": 5379699730857099075,
+            "image": "catalog_export/Snoop_Cigar/models/Stargazer.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smoke Nukem",
+            "rarity_permille": 15,
+            "document_id": 5373294392725500121,
+            "image": "catalog_export/Snoop_Cigar/models/Smoke_Nukem.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Surprise",
+            "rarity_permille": 15,
+            "document_id": 5408901045998876103,
+            "image": "catalog_export/Snoop_Cigar/models/Surprise.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Record Label",
+            "rarity_permille": 15,
+            "document_id": 5413520712822455289,
+            "image": "catalog_export/Snoop_Cigar/models/Record_Label.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Doggystyle",
+            "rarity_permille": 15,
+            "document_id": 5413728224167361650,
+            "image": "catalog_export/Snoop_Cigar/models/Doggystyle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Space Wrap",
+            "rarity_permille": 20,
+            "document_id": 5409045167921457478,
+            "image": "catalog_export/Snoop_Cigar/models/Space_Wrap.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Happy Face",
+            "rarity_permille": 20,
+            "document_id": 5406897100157907700,
+            "image": "catalog_export/Snoop_Cigar/models/Happy_Face.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baked Beats",
+            "rarity_permille": 20,
+            "document_id": 5408968644489144895,
+            "image": "catalog_export/Snoop_Cigar/models/Baked_Beats.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snooperman",
+            "rarity_permille": 20,
+            "document_id": 5398124157009427658,
+            "image": "catalog_export/Snoop_Cigar/models/Snooperman.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Triple Shot",
+            "rarity_permille": 20,
+            "document_id": 5373351880862758526,
+            "image": "catalog_export/Snoop_Cigar/models/Triple_Shot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Stuff",
+            "rarity_permille": 20,
+            "document_id": 5380019538416927027,
+            "image": "catalog_export/Snoop_Cigar/models/Hot_Stuff.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Funk Dunk",
+            "rarity_permille": 25,
+            "document_id": 5408981125664113079,
+            "image": "catalog_export/Snoop_Cigar/models/Funk_Dunk.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Debut Album",
+            "rarity_permille": 25,
+            "document_id": 5375410175219890381,
+            "image": "catalog_export/Snoop_Cigar/models/Debut_Album.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Rod",
+            "rarity_permille": 25,
+            "document_id": 5375216455014970508,
+            "image": "catalog_export/Snoop_Cigar/models/Hot_Rod.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Eurotrip",
+            "rarity_permille": 25,
+            "document_id": 5406878240956516179,
+            "image": "catalog_export/Snoop_Cigar/models/Eurotrip.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angel Dust",
+            "rarity_permille": 25,
+            "document_id": 5382283157980609305,
+            "image": "catalog_export/Snoop_Cigar/models/Angel_Dust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "America",
+            "rarity_permille": 25,
+            "document_id": 5377336017080582158,
+            "image": "catalog_export/Snoop_Cigar/models/America.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cabbage Roll",
+            "rarity_permille": 25,
+            "document_id": 5395436319230951358,
+            "image": "catalog_export/Snoop_Cigar/models/Cabbage_Roll.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Smoke Dogg",
+            "rarity_permille": 25,
+            "document_id": 5393588353717270143,
+            "image": "catalog_export/Snoop_Cigar/models/Smoke_Dogg.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vinyl Vibes",
+            "rarity_permille": 25,
+            "document_id": 5386808030580993831,
+            "image": "catalog_export/Snoop_Cigar/models/Vinyl_Vibes.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mushizzle",
+            "rarity_permille": 25,
+            "document_id": 5384188439832854551,
+            "image": "catalog_export/Snoop_Cigar/models/Mushizzle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Royalty",
+            "rarity_permille": 25,
+            "document_id": 5375364429523220047,
+            "image": "catalog_export/Snoop_Cigar/models/Royalty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ice Prince",
+            "rarity_permille": 25,
+            "document_id": 5400315268935219754,
+            "image": "catalog_export/Snoop_Cigar/models/Ice_Prince.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bandana",
+            "rarity_permille": 30,
+            "document_id": 5375090870171236228,
+            "image": "catalog_export/Snoop_Cigar/models/Bandana.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Puff Puff Pass",
+            "rarity_permille": 30,
+            "document_id": 5373298352685349318,
+            "image": "catalog_export/Snoop_Cigar/models/Puff_Puff_Pass.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ruby Doobie",
+            "rarity_permille": 30,
+            "document_id": 5375249015162042488,
+            "image": "catalog_export/Snoop_Cigar/models/Ruby_Doobie.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lion King",
+            "rarity_permille": 30,
+            "document_id": 5431645010955107365,
+            "image": "catalog_export/Snoop_Cigar/models/Lion_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dolla Rolla",
+            "rarity_permille": 30,
+            "document_id": 5375495529104961800,
+            "image": "catalog_export/Snoop_Cigar/models/Dolla_Rolla.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Old School",
+            "rarity_permille": 30,
+            "document_id": 5375396074842255955,
+            "image": "catalog_export/Snoop_Cigar/models/Old_School.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Snoop Ring",
+            "rarity_permille": 30,
+            "document_id": 5384369305200654013,
+            "image": "catalog_export/Snoop_Cigar/models/Snoop_Ring.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rasta",
+            "rarity_permille": 30,
+            "document_id": 5395567895554059386,
+            "image": "catalog_export/Snoop_Cigar/models/Rasta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mirage",
+            "rarity_permille": 30,
+            "document_id": 5409100551524743623,
+            "image": "catalog_export/Snoop_Cigar/models/Mirage.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Jade Fade",
+            "rarity_permille": 30,
+            "document_id": 5406869818525647234,
+            "image": "catalog_export/Snoop_Cigar/models/Jade_Fade.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The King",
+            "rarity_permille": 30,
+            "document_id": 5373020661574826232,
+            "image": "catalog_export/Snoop_Cigar/models/The_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Herbalist",
+            "rarity_permille": 30,
+            "document_id": 5409250669221675447,
+            "image": "catalog_export/Snoop_Cigar/models/Herbalist.tgs",
+            "downloaded": true
+        }
+    ]
+}

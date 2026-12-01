@@ -1,0 +1,392 @@
+{
+    "collection": "Crystal Ball",
+    "gift_id": 5841336413697606412,
+    "models_count": 55,
+    "models": [
+        {
+            "name": "Druid Circle",
+            "rarity_permille": 5,
+            "document_id": 5433715365580395597,
+            "image": "catalog_export/Crystal_Ball/models/Druid_Circle.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Honey Cake",
+            "rarity_permille": 5,
+            "document_id": 5442813691156257029,
+            "image": "catalog_export/Crystal_Ball/models/Honey_Cake.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Sanguine",
+            "rarity_permille": 5,
+            "document_id": 5431537928830478344,
+            "image": "catalog_export/Crystal_Ball/models/Sanguine.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wednesday",
+            "rarity_permille": 5,
+            "document_id": 5429549642440272453,
+            "image": "catalog_export/Crystal_Ball/models/Wednesday.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Femme Fatale",
+            "rarity_permille": 5,
+            "document_id": 5417905221596635111,
+            "image": "catalog_export/Crystal_Ball/models/Femme_Fatale.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Broken Heart",
+            "rarity_permille": 5,
+            "document_id": 5426983786027966710,
+            "image": "catalog_export/Crystal_Ball/models/Broken_Heart.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Seeker",
+            "rarity_permille": 5,
+            "document_id": 5447353789415713771,
+            "image": "catalog_export/Crystal_Ball/models/The_Seeker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Lich King",
+            "rarity_permille": 5,
+            "document_id": 5447449644495821410,
+            "image": "catalog_export/Crystal_Ball/models/The_Lich_King.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Disco",
+            "rarity_permille": 5,
+            "document_id": 5435931714734025521,
+            "image": "catalog_export/Crystal_Ball/models/Disco.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Billiard",
+            "rarity_permille": 10,
+            "document_id": 5449731869857831768,
+            "image": "catalog_export/Crystal_Ball/models/Billiard.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Original Sin",
+            "rarity_permille": 10,
+            "document_id": 5201889712595297817,
+            "image": "catalog_export/Crystal_Ball/models/Original_Sin.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Baller",
+            "rarity_permille": 10,
+            "document_id": 5447444112577947820,
+            "image": "catalog_export/Crystal_Ball/models/Baller.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "World Cup",
+            "rarity_permille": 10,
+            "document_id": 5447559123212202582,
+            "image": "catalog_export/Crystal_Ball/models/World_Cup.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Incubus",
+            "rarity_permille": 10,
+            "document_id": 5440474205290260712,
+            "image": "catalog_export/Crystal_Ball/models/Incubus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Daisy",
+            "rarity_permille": 10,
+            "document_id": 5188287271995992741,
+            "image": "catalog_export/Crystal_Ball/models/Daisy.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Oculus",
+            "rarity_permille": 10,
+            "document_id": 5470048873349146838,
+            "image": "catalog_export/Crystal_Ball/models/Oculus.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bozo Clown",
+            "rarity_permille": 10,
+            "document_id": 5422584455321640713,
+            "image": "catalog_export/Crystal_Ball/models/Bozo_Clown.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Skullberry",
+            "rarity_permille": 10,
+            "document_id": 5447304719414357982,
+            "image": "catalog_export/Crystal_Ball/models/Skullberry.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Samhain",
+            "rarity_permille": 10,
+            "document_id": 5447250306473685531,
+            "image": "catalog_export/Crystal_Ball/models/Samhain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Nebula",
+            "rarity_permille": 10,
+            "document_id": 5195101538258807427,
+            "image": "catalog_export/Crystal_Ball/models/Nebula.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tim Burton",
+            "rarity_permille": 15,
+            "document_id": 5440551896953677223,
+            "image": "catalog_export/Crystal_Ball/models/Tim_Burton.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Panther",
+            "rarity_permille": 15,
+            "document_id": 5431579289365534738,
+            "image": "catalog_export/Crystal_Ball/models/Pink_Panther.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poor Kitty",
+            "rarity_permille": 15,
+            "document_id": 5429299400465739393,
+            "image": "catalog_export/Crystal_Ball/models/Poor_Kitty.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Teddy Bear",
+            "rarity_permille": 20,
+            "document_id": 5208781026276437486,
+            "image": "catalog_export/Crystal_Ball/models/Teddy_Bear.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Amanita",
+            "rarity_permille": 20,
+            "document_id": 5213152877782002887,
+            "image": "catalog_export/Crystal_Ball/models/Amanita.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vitamin C",
+            "rarity_permille": 20,
+            "document_id": 5429177208646165175,
+            "image": "catalog_export/Crystal_Ball/models/Vitamin_C.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Chess",
+            "rarity_permille": 20,
+            "document_id": 5447264922247391459,
+            "image": "catalog_export/Crystal_Ball/models/Pink_Chess.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Crash Test",
+            "rarity_permille": 20,
+            "document_id": 5442783372982120130,
+            "image": "catalog_export/Crystal_Ball/models/Crash_Test.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cartoon",
+            "rarity_permille": 20,
+            "document_id": 5431354001150990241,
+            "image": "catalog_export/Crystal_Ball/models/Cartoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fortune",
+            "rarity_permille": 20,
+            "document_id": 5438223882945322743,
+            "image": "catalog_export/Crystal_Ball/models/Fortune.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Frankenstein",
+            "rarity_permille": 20,
+            "document_id": 5429257017728459986,
+            "image": "catalog_export/Crystal_Ball/models/Frankenstein.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hot Head",
+            "rarity_permille": 20,
+            "document_id": 5424907147865513527,
+            "image": "catalog_export/Crystal_Ball/models/Hot_Head.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warhol",
+            "rarity_permille": 20,
+            "document_id": 5429389684973268067,
+            "image": "catalog_export/Crystal_Ball/models/Warhol.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Past Tell",
+            "rarity_permille": 20,
+            "document_id": 5440399730557343479,
+            "image": "catalog_export/Crystal_Ball/models/Past_Tell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rainbow",
+            "rarity_permille": 20,
+            "document_id": 5429143089425967879,
+            "image": "catalog_export/Crystal_Ball/models/Rainbow.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spice Storm",
+            "rarity_permille": 20,
+            "document_id": 5438375972032239787,
+            "image": "catalog_export/Crystal_Ball/models/Spice_Storm.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Opacity",
+            "rarity_permille": 20,
+            "document_id": 5438343613748636648,
+            "image": "catalog_export/Crystal_Ball/models/Opacity.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Inkwell",
+            "rarity_permille": 20,
+            "document_id": 5429508947625141129,
+            "image": "catalog_export/Crystal_Ball/models/Inkwell.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Electric Shock",
+            "rarity_permille": 20,
+            "document_id": 5438132790983942059,
+            "image": "catalog_export/Crystal_Ball/models/Electric_Shock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Martian",
+            "rarity_permille": 30,
+            "document_id": 5404425020061538014,
+            "image": "catalog_export/Crystal_Ball/models/Martian.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Silver",
+            "rarity_permille": 30,
+            "document_id": 5406966798887180595,
+            "image": "catalog_export/Crystal_Ball/models/Silver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Death Wish",
+            "rarity_permille": 30,
+            "document_id": 5397697610922350735,
+            "image": "catalog_export/Crystal_Ball/models/Death_Wish.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Prophet",
+            "rarity_permille": 30,
+            "document_id": 5406699200949809539,
+            "image": "catalog_export/Crystal_Ball/models/Prophet.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Futuristic",
+            "rarity_permille": 30,
+            "document_id": 5402614360633797302,
+            "image": "catalog_export/Crystal_Ball/models/Futuristic.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Peridot",
+            "rarity_permille": 30,
+            "document_id": 5413854101068865164,
+            "image": "catalog_export/Crystal_Ball/models/Peridot.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Ghosted",
+            "rarity_permille": 30,
+            "document_id": 5397946104845205633,
+            "image": "catalog_export/Crystal_Ball/models/Ghosted.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Seeing Red",
+            "rarity_permille": 30,
+            "document_id": 5400344135410410935,
+            "image": "catalog_export/Crystal_Ball/models/Seeing_Red.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Skull",
+            "rarity_permille": 30,
+            "document_id": 5418124677245593507,
+            "image": "catalog_export/Crystal_Ball/models/Red_Skull.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Brain Freeze",
+            "rarity_permille": 30,
+            "document_id": 5429292214985450885,
+            "image": "catalog_export/Crystal_Ball/models/Brain_Freeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Refreshing",
+            "rarity_permille": 30,
+            "document_id": 5442688136377292372,
+            "image": "catalog_export/Crystal_Ball/models/Refreshing.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fuschia",
+            "rarity_permille": 30,
+            "document_id": 5393194930417986029,
+            "image": "catalog_export/Crystal_Ball/models/Fuschia.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deathquik",
+            "rarity_permille": 30,
+            "document_id": 5415856578031019101,
+            "image": "catalog_export/Crystal_Ball/models/Deathquik.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Lady Death",
+            "rarity_permille": 30,
+            "document_id": 5413706727856038311,
+            "image": "catalog_export/Crystal_Ball/models/Lady_Death.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warlock",
+            "rarity_permille": 30,
+            "document_id": 5449444558020565509,
+            "image": "catalog_export/Crystal_Ball/models/Warlock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fatal Error",
+            "rarity_permille": 30,
+            "document_id": 5424663606039960482,
+            "image": "catalog_export/Crystal_Ball/models/Fatal_Error.tgs",
+            "downloaded": true
+        }
+    ]
+}

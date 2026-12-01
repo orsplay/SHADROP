@@ -1,0 +1,357 @@
+{
+    "collection": "Magic Potion",
+    "gift_id": 5846226946928673709,
+    "models_count": 50,
+    "models": [
+        {
+            "name": "Error Elixir",
+            "rarity_permille": 10,
+            "document_id": 5424860955492248164,
+            "image": "catalog_export/Magic_Potion/models/Error_Elixir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Spooky Juice",
+            "rarity_permille": 10,
+            "document_id": 5431763908534756670,
+            "image": "catalog_export/Magic_Potion/models/Spooky_Juice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Gold Medal",
+            "rarity_permille": 10,
+            "document_id": 5427320597363318882,
+            "image": "catalog_export/Magic_Potion/models/Gold_Medal.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fish Sauce",
+            "rarity_permille": 10,
+            "document_id": 5408907243636682055,
+            "image": "catalog_export/Magic_Potion/models/Fish_Sauce.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Deep Freeze",
+            "rarity_permille": 10,
+            "document_id": 5431583146246168918,
+            "image": "catalog_export/Magic_Potion/models/Deep_Freeze.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Goth Sweat",
+            "rarity_permille": 10,
+            "document_id": 5431382708712397658,
+            "image": "catalog_export/Magic_Potion/models/Goth_Sweat.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Overcharge",
+            "rarity_permille": 10,
+            "document_id": 5431508491124631167,
+            "image": "catalog_export/Magic_Potion/models/Overcharge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "On Pause",
+            "rarity_permille": 15,
+            "document_id": 5433800951393704886,
+            "image": "catalog_export/Magic_Potion/models/On_Pause.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Verdant Vial",
+            "rarity_permille": 15,
+            "document_id": 5431742176000240420,
+            "image": "catalog_export/Magic_Potion/models/Verdant_Vial.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Tainted Love",
+            "rarity_permille": 15,
+            "document_id": 5431739526005416104,
+            "image": "catalog_export/Magic_Potion/models/Tainted_Love.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Unicorn Blood",
+            "rarity_permille": 15,
+            "document_id": 5431462242916789350,
+            "image": "catalog_export/Magic_Potion/models/Unicorn_Blood.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Vulnerability",
+            "rarity_permille": 15,
+            "document_id": 5431485233876721301,
+            "image": "catalog_export/Magic_Potion/models/Vulnerability.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Anaglyph",
+            "rarity_permille": 15,
+            "document_id": 5431344874345489231,
+            "image": "catalog_export/Magic_Potion/models/Anaglyph.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Emerald Elixir",
+            "rarity_permille": 15,
+            "document_id": 5431829192037656134,
+            "image": "catalog_export/Magic_Potion/models/Emerald_Elixir.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Queen Bee",
+            "rarity_permille": 15,
+            "document_id": 5409272126878279484,
+            "image": "catalog_export/Magic_Potion/models/Queen_Bee.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Star Power",
+            "rarity_permille": 15,
+            "document_id": 5413786648607486834,
+            "image": "catalog_export/Magic_Potion/models/Star_Power.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Moonlight",
+            "rarity_permille": 15,
+            "document_id": 5411281724896209749,
+            "image": "catalog_export/Magic_Potion/models/Moonlight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "False Flight",
+            "rarity_permille": 15,
+            "document_id": 5431874482467790298,
+            "image": "catalog_export/Magic_Potion/models/False_Flight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Bloodlust",
+            "rarity_permille": 15,
+            "document_id": 5431619361410410411,
+            "image": "catalog_export/Magic_Potion/models/Bloodlust.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Heartbreaker",
+            "rarity_permille": 20,
+            "document_id": 5427307248604964056,
+            "image": "catalog_export/Magic_Potion/models/Heartbreaker.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Fool’s Gold",
+            "rarity_permille": 20,
+            "document_id": 5397890880155707973,
+            "image": "catalog_export/Magic_Potion/models/Fool’s_Gold.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Poison Toad",
+            "rarity_permille": 20,
+            "document_id": 5411405475788944497,
+            "image": "catalog_export/Magic_Potion/models/Poison_Toad.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Supernova",
+            "rarity_permille": 20,
+            "document_id": 5431881397365138866,
+            "image": "catalog_export/Magic_Potion/models/Supernova.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Chromatica",
+            "rarity_permille": 20,
+            "document_id": 5393328860383177726,
+            "image": "catalog_export/Magic_Potion/models/Chromatica.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Hemlock",
+            "rarity_permille": 20,
+            "document_id": 5413887945411159101,
+            "image": "catalog_export/Magic_Potion/models/Hemlock.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Rewind",
+            "rarity_permille": 20,
+            "document_id": 5431432045001726415,
+            "image": "catalog_export/Magic_Potion/models/Rewind.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Starsurge",
+            "rarity_permille": 20,
+            "document_id": 5427161219716898320,
+            "image": "catalog_export/Magic_Potion/models/Starsurge.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mummify",
+            "rarity_permille": 20,
+            "document_id": 5431819902023391834,
+            "image": "catalog_export/Magic_Potion/models/Mummify.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Red Rum",
+            "rarity_permille": 20,
+            "document_id": 5395575463286429068,
+            "image": "catalog_export/Magic_Potion/models/Red_Rum.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Quicksilver",
+            "rarity_permille": 20,
+            "document_id": 5395813365819926654,
+            "image": "catalog_export/Magic_Potion/models/Quicksilver.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Color Drain",
+            "rarity_permille": 20,
+            "document_id": 5398015150739447811,
+            "image": "catalog_export/Magic_Potion/models/Color_Drain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Secret",
+            "rarity_permille": 25,
+            "document_id": 5397996523466284889,
+            "image": "catalog_export/Magic_Potion/models/Dark_Secret.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Cold Night",
+            "rarity_permille": 25,
+            "document_id": 5398032266184119813,
+            "image": "catalog_export/Magic_Potion/models/Cold_Night.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Angry Amethyst",
+            "rarity_permille": 25,
+            "document_id": 5397828302482201462,
+            "image": "catalog_export/Magic_Potion/models/Angry_Amethyst.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Twilight",
+            "rarity_permille": 25,
+            "document_id": 5395610514514535868,
+            "image": "catalog_export/Magic_Potion/models/Twilight.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dark Side",
+            "rarity_permille": 25,
+            "document_id": 5397669796714144829,
+            "image": "catalog_export/Magic_Potion/models/Dark_Side.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Liquid Death",
+            "rarity_permille": 25,
+            "document_id": 5397968069307949381,
+            "image": "catalog_export/Magic_Potion/models/Liquid_Death.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Dimensional",
+            "rarity_permille": 25,
+            "document_id": 5398095363548668030,
+            "image": "catalog_export/Magic_Potion/models/Dimensional.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Purple Rain",
+            "rarity_permille": 25,
+            "document_id": 5398120441862710563,
+            "image": "catalog_export/Magic_Potion/models/Purple_Rain.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Agent Orange",
+            "rarity_permille": 25,
+            "document_id": 5395568466784709288,
+            "image": "catalog_export/Magic_Potion/models/Agent_Orange.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Saltwater",
+            "rarity_permille": 25,
+            "document_id": 5393244494340580496,
+            "image": "catalog_export/Magic_Potion/models/Saltwater.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Blue Lagoon",
+            "rarity_permille": 25,
+            "document_id": 5398115043088820666,
+            "image": "catalog_export/Magic_Potion/models/Blue_Lagoon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Turning Blue",
+            "rarity_permille": 25,
+            "document_id": 5397567387513938549,
+            "image": "catalog_export/Magic_Potion/models/Turning_Blue.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Wicked Melon",
+            "rarity_permille": 25,
+            "document_id": 5431504123142890731,
+            "image": "catalog_export/Magic_Potion/models/Wicked_Melon.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Pink Poultice",
+            "rarity_permille": 30,
+            "document_id": 5395624997144255311,
+            "image": "catalog_export/Magic_Potion/models/Pink_Poultice.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Black Bile",
+            "rarity_permille": 30,
+            "document_id": 5395753717314117426,
+            "image": "catalog_export/Magic_Potion/models/Black_Bile.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Mad Magenta",
+            "rarity_permille": 30,
+            "document_id": 5395390766807802294,
+            "image": "catalog_export/Magic_Potion/models/Mad_Magenta.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "The Blues",
+            "rarity_permille": 30,
+            "document_id": 5395387494042723296,
+            "image": "catalog_export/Magic_Potion/models/The_Blues.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Warm Embrace",
+            "rarity_permille": 30,
+            "document_id": 5397788754423343216,
+            "image": "catalog_export/Magic_Potion/models/Warm_Embrace.tgs",
+            "downloaded": true
+        },
+        {
+            "name": "Green Goo",
+            "rarity_permille": 35,
+            "document_id": 5397741020156814438,
+            "image": "catalog_export/Magic_Potion/models/Green_Goo.tgs",
+            "downloaded": true
+        }
+    ]
+}
