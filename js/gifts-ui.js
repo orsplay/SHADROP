@@ -1,25 +1,80 @@
-
 (function () {
     "use strict";
 
     const PAGE_SIZE = 48;
 
+    const STAR_ICON = "assets/icons/telegram-star.png";
+
+    const RARITY_COLORS = {
+        common: "#9299A8",
+        rare: "#429BFF",
+        epic: "#A855F7",
+        mythic: "#FF4FC3",
+        legendary: "#FF4141",
+        exotic: "#FFCD00",
+        unknown: "#9299A8"
+    };
+
+    const SORT_VALUES = {
+        default: "default",
+        asc: "price_asc",
+        desc: "price_desc",
+        rarity: "rarity"
+    };
+
+    const SORT_LABELS = {
+        default: "Цена",
+        asc: "Дешёвые",
+        desc: "Дорогие",
+        rarity: "Редкие"
+    };
+
+
+    /* ===== СОЗДАНИЕ ЭЛЕМЕНТОВ ===== */
+
+    function createElement(tag, className, text) {
+
+        const element = document.createElement(tag);
+
+        if (className) {
+            element.className = className;
+        }
+
+        if (text !== undefined) {
+            element.textContent = text;
+        }
+
+        return element;
+    }
+
+
+    /* ===== СТАРЫЙ ДИЗАЙН КАРТОЧЕК ===== */
+
     function createGiftCard(gift) {
 
-        const card = document.createElement("article");
+        const card = createElement(
+            "article",
+            "upgrade-item"
+        );
 
-        card.className = "sd-gift-card";
         card.dataset.rarity = gift.rarity;
 
-        const rarity = document.createElement("span");
-        rarity.className = "sd-gift-rarity";
+        card.style.setProperty(
+            "--rarity-color",
+            RARITY_COLORS[gift.rarity] ||
+            RARITY_COLORS.unknown
+        );
 
-        const visual = document.createElement("div");
-        visual.className = "sd-gift-visual";
+        const rarity = createElement(
+            "span",
+            "upgrade-item-rarity"
+        );
 
-        const image = document.createElement("img");
+        const image = createElement(
+            "img",
+            "upgrade-item-image"
+        );
 
-        image.className = "sd-gift-image";
         image.loading = "lazy";
         image.decoding = "async";
         image.draggable = false;
@@ -29,40 +84,47 @@
             image.src = gift.image;
         }
 
-        visual.append(image);
+        const info = createElement(
+            "div",
+            "upgrade-item-info"
+        );
 
-        const info = document.createElement("div");
-        info.className = "sd-gift-info";
+        const collection = createElement(
+            "small",
+            "",
+            gift.collection
+        );
 
-        const collection = document.createElement("span");
+        const name = createElement(
+            "span",
+            "upgrade-item-name",
+            gift.name
+        );
 
-        collection.className = "sd-gift-collection";
-        collection.textContent = gift.collection;
-
-        const name = document.createElement("span");
-
-        name.className = "sd-gift-name";
-        name.textContent = gift.name;
         name.title = gift.name;
 
-        const price = document.createElement("div");
+        const price = createElement(
+            "div",
+            "upgrade-item-price"
+        );
 
-        price.className = "sd-gift-price";
+        const value = createElement(
+            "b",
+            "",
+            gift.price == null
+                ? "—"
+                : gift.price.toLocaleString("ru-RU")
+        );
 
-        if (gift.price === null) {
+        price.append(value);
 
-            price.classList.add("is-unknown");
-            price.textContent = "Нет цены";
-
-        } else {
-
-            price.textContent =
-                gift.price.toLocaleString("ru-RU");
+        if (gift.price != null) {
 
             const star = document.createElement("img");
 
-            star.src = "/assets/icons/telegram-star.png";
+            star.src = STAR_ICON;
             star.alt = "Звёзды";
+            star.draggable = false;
 
             price.append(star);
         }
@@ -71,57 +133,212 @@
 
         if (gift.image_fallback) {
 
-            const fallback = document.createElement("span");
-
-            fallback.className = "sd-gift-fallback";
-            fallback.textContent = "Базовое изображение";
+            const fallback = createElement(
+                "small",
+                "",
+                "Базовое изображение"
+            );
 
             info.append(fallback);
         }
 
-        card.append(rarity, visual, info);
+        card.append(rarity, image, info);
 
         return card;
     }
 
 
+    /* ===== ВОССТАНОВЛЕНИЕ ФИЛЬТРОВ ===== */
+
+    function restoreFilters(dialog, page) {
+
+        const inventory = page.querySelector(
+            '[data-upgrade-sheet="inventory"]'
+        );
+
+        const oldFilters = dialog.querySelector(
+            ".sd-gifts-filters"
+        );
+
+        if (!inventory || !oldFilters) return;
+
+        const selectors = [
+            ".upgrade-filter-row",
+            ".upgrade-sort-menu",
+            ".upgrade-collection-menu",
+            ".upgrade-price-menu"
+        ];
+
+        const fragment = document.createDocumentFragment();
+
+        selectors.forEach(selector => {
+
+            const element = inventory.querySelector(selector);
+
+            if (element) {
+                fragment.append(element.cloneNode(true));
+            }
+        });
+
+        oldFilters.replaceWith(fragment);
+    }
+
+
+    /* ===== ИНИЦИАЛИЗАЦИЯ КАТАЛОГА ===== */
+
     function initGiftBrowser(dialog) {
 
         if (dialog.dataset.initialized) return;
 
+        const page = dialog.closest(".upgrade-page");
+
+        if (!page) return;
+
+        const open = page.querySelector(
+            "[data-gift-browser-open]"
+        );
+
+        const grid = dialog.querySelector(
+            "[data-gift-grid]"
+        );
+
+        const search = dialog.querySelector(
+            "[data-gift-search]"
+        );
+
+        const more = dialog.querySelector(
+            "[data-gift-more]"
+        );
+
+        const close = dialog.querySelector(
+            "[data-gift-browser-close]"
+        );
+
+        if (!open || !grid || !search || !more || !close) {
+            return;
+        }
+
         dialog.dataset.initialized = "true";
 
-        const grid = dialog.querySelector("[data-gift-grid]");
-        const search = dialog.querySelector("[data-gift-search]");
-        const collection = dialog.querySelector("[data-gift-collection]");
-        const sort = dialog.querySelector("[data-gift-sort]");
-        const type = dialog.querySelector("[data-gift-type]");
-        const count = dialog.querySelector("[data-gift-count]");
-        const more = dialog.querySelector("[data-gift-more]");
+        restoreFilters(dialog, page);
+
+        grid.className = "upgrade-items upgrade-catalog";
+
+        more.className = "upgrade-sheet-done";
+
+        more.style.width = "100%";
+        more.style.marginTop = "10px";
+
+        const counter = dialog.querySelector(
+            "[data-gift-count]"
+        );
+
+        counter?.remove();
+
+        const collectionList = dialog.querySelector(
+            ".upgrade-collection-list"
+        );
+
+        const collectionSearch = dialog.querySelector(
+            ".upgrade-collection-search-input"
+        );
+
+        const collectionEmpty = dialog.querySelector(
+            ".upgrade-collection-empty"
+        );
+
+        const collectionLabel = dialog.querySelector(
+            ".upgrade-collection-label"
+        );
+
+        const sortLabel = dialog.querySelector(
+            ".upgrade-sort-label"
+        );
+
+        const minInput = dialog.querySelector(
+            ".upgrade-price-min"
+        );
+
+        const maxInput = dialog.querySelector(
+            ".upgrade-price-max"
+        );
+
+        const priceError = dialog.querySelector(
+            ".upgrade-price-error"
+        );
 
         let offset = 0;
         let ready = false;
         let loading = false;
 
+        let selectedCollection = "all";
+        let selectedSort = "default";
+
+        let minPrice = null;
+        let maxPrice = null;
+
+        let activeMenu = null;
+        let collections = [];
+
+
+        /* ===== СООБЩЕНИЯ ===== */
+
+        function showMessage(title, description = "") {
+
+            const empty = createElement(
+                "div",
+                "upgrade-catalog-empty"
+            );
+
+            empty.append(
+                createElement("h3", "", title)
+            );
+
+            if (description) {
+
+                empty.append(
+                    createElement("p", "", description)
+                );
+            }
+
+            grid.replaceChildren(empty);
+
+            more.hidden = true;
+        }
+
+
+        /* ===== ОТРИСОВКА ПОДАРКОВ ===== */
 
         function render(reset = true) {
 
             if (!ready) return;
 
             if (reset) {
+
                 offset = 0;
+
                 grid.replaceChildren();
+
+                const body = dialog.querySelector(
+                    ".upgrade-sheet-body"
+                );
+
+                if (body) {
+                    body.scrollTop = 0;
+                }
             }
 
             const result = window.ShadropGifts.filter({
 
                 search: search.value,
 
-                collection: collection.value,
+                collection: selectedCollection,
 
-                sort: sort.value,
+                sort: SORT_VALUES[selectedSort],
 
-                type: type.value,
+                minPrice,
+
+                maxPrice,
 
                 offset,
 
@@ -132,29 +349,455 @@
                 document.createDocumentFragment();
 
             result.items.forEach(gift => {
-                fragment.append(createGiftCard(gift));
+
+                fragment.append(
+                    createGiftCard(gift)
+                );
             });
 
             grid.append(fragment);
 
             offset += result.items.length;
 
-            count.textContent =
-                `Показано ${offset.toLocaleString("ru-RU")} из ${result.total.toLocaleString("ru-RU")}`;
-
             more.hidden = !result.hasMore;
 
             if (result.total === 0) {
 
-                const empty = document.createElement("div");
-
-                empty.className = "sd-gifts-empty";
-                empty.textContent = "Подарки не найдены";
-
-                grid.append(empty);
+                showMessage(
+                    "Ничего не найдено",
+                    "Попробуйте изменить параметры поиска"
+                );
             }
         }
 
+
+        /* ===== КАРТОЧКИ КОЛЛЕКЦИЙ ===== */
+
+        function createCollectionOption(item) {
+
+            const button = createElement(
+                "button",
+                "upgrade-collection-option"
+            );
+
+            button.type = "button";
+
+            button.dataset.collectionValue = item.value;
+
+            const active =
+                selectedCollection === item.value;
+
+            button.classList.toggle("is-active", active);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
+
+            const icon = createElement(
+                "span",
+                "upgrade-collection-icon"
+            );
+
+            if (item.image) {
+
+                const image = document.createElement("img");
+
+                image.src = item.image;
+                image.alt = "";
+                image.loading = "lazy";
+                image.draggable = false;
+
+                icon.append(image);
+
+            } else {
+
+                icon.innerHTML = `
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+
+                        <rect x="3" y="3"
+                              width="8" height="8" rx="2"/>
+
+                        <rect x="13" y="3"
+                              width="8" height="8" rx="2"/>
+
+                        <rect x="3" y="13"
+                              width="8" height="8" rx="2"/>
+
+                        <rect x="13" y="13"
+                              width="8" height="8" rx="2"/>
+
+                    </svg>
+                `;
+            }
+
+            const info = createElement(
+                "span",
+                "upgrade-collection-info"
+            );
+
+            const name = createElement(
+                "span",
+                "upgrade-collection-name",
+                item.name
+            );
+
+            const check = createElement(
+                "span",
+                "upgrade-collection-check",
+                "✓"
+            );
+
+            info.append(name);
+
+            button.append(icon, info, check);
+
+            return button;
+        }
+
+
+        /* ===== СПИСОК КОЛЛЕКЦИЙ ===== */
+
+        function renderCollections() {
+
+            if (!collectionList) return;
+
+            const query =
+                collectionSearch?.value
+                    .trim()
+                    .toLowerCase() || "";
+
+            const options = [
+
+                {
+                    value: "all",
+                    name: "Все коллекции",
+                    image: null
+                },
+
+                ...collections.map(item => ({
+
+                    value: item.name,
+
+                    name: item.name,
+
+                    image: item.image
+                }))
+            ];
+
+            const filtered = options.filter(item =>
+
+                item.name.toLowerCase().includes(query)
+            );
+
+            const fragment =
+                document.createDocumentFragment();
+
+            filtered.forEach(item => {
+
+                fragment.append(
+                    createCollectionOption(item)
+                );
+            });
+
+            collectionList.replaceChildren(fragment);
+
+            if (collectionEmpty) {
+
+                collectionEmpty.hidden =
+                    filtered.length !== 0;
+            }
+        }
+
+
+        /* ===== СИНХРОНИЗАЦИЯ ФИЛЬТРОВ ===== */
+
+        function syncFilters() {
+
+            if (collectionLabel) {
+
+                collectionLabel.textContent =
+                    selectedCollection === "all"
+                        ? "Коллекции"
+                        : selectedCollection;
+            }
+
+            if (sortLabel) {
+
+                sortLabel.textContent =
+                    SORT_LABELS[selectedSort];
+            }
+
+            dialog.querySelector(
+                ".upgrade-collection-button"
+            )?.classList.toggle(
+                "is-active",
+                selectedCollection !== "all"
+            );
+
+            dialog.querySelector(
+                ".upgrade-sort-button"
+            )?.classList.toggle(
+                "is-active",
+                selectedSort !== "default"
+            );
+
+            dialog.querySelector(
+                ".upgrade-filter-toggle"
+            )?.classList.toggle(
+                "is-active",
+                minPrice !== null ||
+                maxPrice !== null
+            );
+
+            dialog.querySelectorAll(
+                "[data-sort-value]"
+            ).forEach(option => {
+
+                const active =
+                    option.dataset.sortValue === selectedSort;
+
+                option.classList.toggle(
+                    "is-active",
+                    active
+                );
+
+                option.setAttribute(
+                    "aria-pressed",
+                    String(active)
+                );
+            });
+        }
+
+
+        /* ===== ВЫПАДАЮЩИЕ МЕНЮ ===== */
+
+        function closeMenus() {
+
+            dialog.querySelectorAll(
+                "[data-upgrade-dropdown]"
+            ).forEach(menu => {
+
+                menu.hidden = true;
+            });
+
+            dialog.querySelectorAll(
+                "[data-upgrade-menu]"
+            ).forEach(button => {
+
+                button.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+            });
+
+            activeMenu = null;
+        }
+
+
+        function positionMenu(menu, button) {
+
+            const row = dialog.querySelector(
+                ".upgrade-filter-row"
+            );
+
+            if (!row) return;
+
+            const dialogRect =
+                dialog.getBoundingClientRect();
+
+            const rowRect =
+                row.getBoundingClientRect();
+
+            const buttonRect =
+                button.getBoundingClientRect();
+
+            const top =
+                rowRect.bottom - dialogRect.top + 7;
+
+            const height = Math.max(
+                60,
+                Math.min(
+                    340,
+                    dialogRect.bottom - rowRect.bottom - 20
+                )
+            );
+
+            menu.style.setProperty(
+                "--dropdown-top",
+                `${top}px`
+            );
+
+            menu.style.setProperty(
+                "--dropdown-height",
+                `${height}px`
+            );
+
+            menu.style.maxHeight = `${height}px`;
+
+            if (menu.dataset.upgradeDropdown === "sort") {
+
+                const width =
+                    menu.getBoundingClientRect().width;
+
+                const left = Math.max(
+                    10,
+                    Math.min(
+                        buttonRect.left - dialogRect.left,
+                        dialogRect.width - width - 10
+                    )
+                );
+
+                menu.style.setProperty(
+                    "--dropdown-left",
+                    `${left}px`
+                );
+
+                menu.style.overflowY = "auto";
+            }
+        }
+
+
+        function openMenu(type) {
+
+            const wasOpen = activeMenu === type;
+
+            closeMenus();
+
+            if (wasOpen) return;
+
+            const menu = dialog.querySelector(
+                `[data-upgrade-dropdown="${type}"]`
+            );
+
+            const button = dialog.querySelector(
+                `[data-upgrade-menu="${type}"]`
+            );
+
+            if (!menu || !button) return;
+
+            if (type === "collections") {
+
+                if (collectionSearch) {
+                    collectionSearch.value = "";
+                }
+
+                renderCollections();
+            }
+
+            if (type === "price") {
+
+                if (minInput) {
+                    minInput.value = minPrice ?? "";
+                }
+
+                if (maxInput) {
+                    maxInput.value = maxPrice ?? "";
+                }
+
+                if (priceError) {
+                    priceError.hidden = true;
+                }
+            }
+
+            menu.hidden = false;
+
+            activeMenu = type;
+
+            button.setAttribute(
+                "aria-expanded",
+                "true"
+            );
+
+            positionMenu(menu, button);
+        }
+
+
+        /* ===== ФИЛЬТР СТОИМОСТИ ===== */
+
+        function readPrice(input) {
+
+            const value = input?.value.trim();
+
+            if (!value) return null;
+
+            return Number(value);
+        }
+
+
+        function applyPrice() {
+
+            const min = readPrice(minInput);
+            const max = readPrice(maxInput);
+
+            const invalid =
+
+                minInput?.validity.badInput ||
+
+                maxInput?.validity.badInput ||
+
+                (
+                    min !== null &&
+                    (!Number.isFinite(min) || min < 0)
+                ) ||
+
+                (
+                    max !== null &&
+                    (!Number.isFinite(max) || max < 0)
+                ) ||
+
+                (
+                    min !== null &&
+                    max !== null &&
+                    min > max
+                );
+
+            if (invalid) {
+
+                if (priceError) {
+                    priceError.hidden = false;
+                }
+
+                return;
+            }
+
+            minPrice = min;
+            maxPrice = max;
+
+            if (priceError) {
+                priceError.hidden = true;
+            }
+
+            closeMenus();
+
+            syncFilters();
+
+            render();
+        }
+
+
+        function resetPrice() {
+
+            minPrice = null;
+            maxPrice = null;
+
+            if (minInput) minInput.value = "";
+            if (maxInput) maxInput.value = "";
+
+            if (priceError) {
+                priceError.hidden = true;
+            }
+
+            syncFilters();
+
+            render();
+        }
+
+
+        /* ===== ЗАГРУЗКА КАТАЛОГА ===== */
 
         async function loadCatalog() {
 
@@ -162,38 +805,34 @@
 
             loading = true;
 
-            count.textContent = "Загрузка подарков...";
+            showMessage("Загрузка подарков...");
 
             try {
 
                 await window.ShadropGifts.load();
 
-                collection.replaceChildren(
-                    new Option("Все коллекции", "all")
-                );
-
-                window.ShadropGifts
-                    .getCollections()
-                    .forEach(item => {
-
-                        const option = new Option(
-                            `${item.name} (${item.count})`,
-                            item.name
-                        );
-
-                        collection.append(option);
-                    });
+                collections =
+                    window.ShadropGifts.getCollections();
 
                 ready = true;
 
                 render();
 
+                renderCollections();
+
+                syncFilters();
+
             } catch (error) {
 
-                console.error("[SHADROP Gifts]", error);
+                console.error(
+                    "[SHADROP Gifts]",
+                    error
+                );
 
-                count.textContent =
-                    "Не удалось загрузить подарки. Откройте каталог повторно.";
+                showMessage(
+                    "Не удалось загрузить подарки",
+                    "Попробуйте открыть окно повторно"
+                );
 
             } finally {
 
@@ -202,23 +841,123 @@
         }
 
 
-        search.addEventListener("input", () => render());
+        /* ===== ОБРАБОТЧИКИ ===== */
 
-        collection.addEventListener("change", () => render());
-
-        sort.addEventListener("change", () => render());
-
-        type.addEventListener("change", () => render());
-
-        more.addEventListener("click", () => render(false));
-
-        dialog
-            .querySelector("[data-gift-browser-close]")
-            .addEventListener("click", () => dialog.close());
-
-        const open = dialog.parentElement.querySelector(
-            "[data-gift-browser-open]"
+        search.addEventListener(
+            "input",
+            () => render()
         );
+
+        collectionSearch?.addEventListener(
+            "input",
+            renderCollections
+        );
+
+        more.addEventListener(
+            "click",
+            () => render(false)
+        );
+
+        dialog.addEventListener("click", event => {
+
+            const target = event.target;
+
+            if (!(target instanceof Element)) return;
+
+            const menuButton = target.closest(
+                "[data-upgrade-menu]"
+            );
+
+            if (menuButton) {
+
+                openMenu(
+                    menuButton.dataset.upgradeMenu
+                );
+
+                return;
+            }
+
+            const collectionOption = target.closest(
+                "[data-collection-value]"
+            );
+
+            if (collectionOption) {
+
+                selectedCollection =
+                    collectionOption.dataset.collectionValue;
+
+                closeMenus();
+
+                syncFilters();
+
+                render();
+
+                return;
+            }
+
+            const sortOption = target.closest(
+                "[data-sort-value]"
+            );
+
+            if (sortOption) {
+
+                const value = sortOption.dataset.sortValue;
+
+                if (Object.hasOwn(SORT_VALUES, value)) {
+                    selectedSort = value;
+                }
+
+                closeMenus();
+
+                syncFilters();
+
+                render();
+
+                return;
+            }
+
+            if (target.closest(".upgrade-price-apply")) {
+
+                applyPrice();
+
+                return;
+            }
+
+            if (target.closest(".upgrade-price-reset")) {
+
+                resetPrice();
+
+                return;
+            }
+
+            if (
+                activeMenu &&
+                !target.closest("[data-upgrade-dropdown]")
+            ) {
+
+                closeMenus();
+            }
+        });
+
+
+        [minInput, maxInput].forEach(input => {
+
+            input?.addEventListener(
+                "keydown",
+                event => {
+
+                    if (event.key === "Enter") {
+
+                        event.preventDefault();
+
+                        applyPrice();
+                    }
+                }
+            );
+        });
+
+
+        /* ===== ОТКРЫТИЕ И ЗАКРЫТИЕ ===== */
 
         open.addEventListener("click", () => {
 
@@ -228,18 +967,47 @@
 
             loadCatalog();
         });
+
+        close.addEventListener("click", () => {
+
+            closeMenus();
+
+            dialog.close();
+        });
+
+        dialog.addEventListener(
+            "close",
+            closeMenus
+        );
+
+        dialog.addEventListener("cancel", event => {
+
+            if (activeMenu) {
+
+                event.preventDefault();
+
+                closeMenus();
+            }
+        });
+
+        closeMenus();
+
+        syncFilters();
     }
 
 
+    /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
+
     function init() {
 
-        document
-            .querySelectorAll("[data-gift-browser]")
-            .forEach(initGiftBrowser);
+        document.querySelectorAll(
+            "[data-gift-browser]"
+        ).forEach(initGiftBrowser);
     }
 
 
     window.ShadropGiftsUI = Object.freeze({
+
         createGiftCard
     });
 
@@ -247,7 +1015,9 @@
     const observer = new MutationObserver(init);
 
     observer.observe(document.body, {
+
         childList: true,
+
         subtree: true
     });
 
