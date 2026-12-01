@@ -1283,4 +1283,115 @@
 
   </dialog>
 
+<!-- ===== ОБЩИЙ КАТАЛОГ ПОДАРКОВ ===== -->
+
+<button
+    class="sd-gifts-more"
+    type="button"
+    data-gift-browser-open>
+
+    КАТАЛОГ ПОДАРКОВ
+
+</button>
+
+<dialog
+    class="upgrade-sheet"
+    data-gift-browser
+    aria-labelledby="giftBrowserTitle">
+
+    <div class="upgrade-sheet-handle"></div>
+
+    <div class="upgrade-sheet-header">
+
+        <h2 id="giftBrowserTitle">
+            Каталог подарков
+        </h2>
+
+        <button
+            class="upgrade-sheet-close"
+            type="button"
+            data-gift-browser-close
+            aria-label="Закрыть">
+
+            ✕
+
+        </button>
+
+    </div>
+
+    <!-- ===== ПОИСК ===== -->
+
+    <div class="upgrade-search">
+
+        <input
+            class="upgrade-search-input"
+            data-gift-search
+            type="search"
+            placeholder="Поиск подарков"
+            autocomplete="off"
+        >
+
+    </div>
+
+    <!-- ===== ФИЛЬТРЫ ===== -->
+
+    <div class="sd-gifts-filters">
+
+        <select data-gift-collection>
+            <option value="all">
+                Все коллекции
+            </option>
+        </select>
+
+        <select data-gift-sort>
+            <option value="default">По умолчанию</option>
+            <option value="price_asc">Сначала дешёвые</option>
+            <option value="price_desc">Сначала дорогие</option>
+            <option value="name">По названию</option>
+            <option value="rarity">По категории цены</option>
+        </select>
+
+        <select data-gift-type>
+            <option value="all">Все подарки</option>
+            <option value="regular">Обычные</option>
+            <option value="base">Базовые</option>
+            <option value="nft">NFT</option>
+        </select>
+
+    </div>
+
+    <!-- ===== КОЛИЧЕСТВО ===== -->
+
+    <div
+        class="sd-gifts-count"
+        data-gift-count
+        aria-live="polite">
+
+        Загрузка каталога...
+
+    </div>
+
+    <!-- ===== КАРТОЧКИ ===== -->
+
+    <div class="upgrade-sheet-body">
+
+        <div
+            class="sd-gifts-grid"
+            data-gift-grid>
+        </div>
+
+        <button
+            class="sd-gifts-more"
+            type="button"
+            data-gift-more
+            hidden>
+
+            ЗАГРУЗИТЬ ЕЩЁ
+
+        </button>
+
+    </div>
+
+</dialog>
+
 </section>
