@@ -395,3 +395,13 @@
     });
 
 })();
+
+window.ShadropGifts.load()
+    .then(() => {
+        const stats = window.ShadropGifts.getStats();
+
+        alert("Загружено подарков: " + stats.total);
+    })
+    .catch(error => {
+        alert("Ошибка каталога: " + error.message);
+    });
