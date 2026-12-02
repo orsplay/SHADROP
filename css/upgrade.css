@@ -1931,3 +1931,110 @@
 .upgrade-page [data-gift-grid] .upgrade-item[data-rarity="mythic"] {
   --rarity-color: #FF4FC3;
 }
+
+
+/* ===== GIFT CARD DESIGN ===== */
+
+.upgrade-page .upgrade-catalog .upgrade-item {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #191D26;
+    border-radius: 12px;
+}
+
+/* Цветное свечение за подарком */
+
+.upgrade-page .upgrade-catalog .upgrade-item::before {
+    content: "";
+    position: absolute;
+    top: 18%;
+    left: 8%;
+    width: 84%;
+    height: 58%;
+
+    background: radial-gradient(
+        ellipse at center,
+        color-mix(in srgb, var(--rarity-color) 45%, transparent) 0%,
+        color-mix(in srgb, var(--rarity-color) 18%, transparent) 40%,
+        transparent 75%
+    );
+
+    filter: blur(9px);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Изображение подарка */
+
+.upgrade-page .upgrade-catalog .upgrade-item-image {
+    position: relative;
+    object-fit: contain;
+    background: transparent;
+    filter: none !important;
+    box-shadow: none !important;
+}
+
+/* Цена */
+
+.upgrade-page .upgrade-catalog .upgrade-item-price,
+.upgrade-page .upgrade-catalog .upgrade-item-price b {
+    font-family: "Unbounded", sans-serif;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+/* Название коллекции */
+
+.upgrade-page .upgrade-catalog .upgrade-item-info small {
+    font-family: "Onest", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    color: #858995;
+    text-transform: none !important;
+}
+
+/* Название модели */
+
+.upgrade-page .upgrade-catalog .upgrade-item-name {
+    font-family: "Science Gothic", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Отступы между надписями */
+
+.upgrade-page .upgrade-catalog .upgrade-item-info {
+    gap: 3px;
+    text-align: center;
+}
+
+/* Цветовые категории */
+
+.upgrade-item[data-rarity="common"] {
+    --rarity-color: #9299A8;
+}
+
+.upgrade-item[data-rarity="rare"] {
+    --rarity-color: #429BFF;
+}
+
+.upgrade-item[data-rarity="epic"] {
+    --rarity-color: #A855F7;
+}
+
+.upgrade-item[data-rarity="mythic"] {
+    --rarity-color: #FF4FC3;
+}
+
+.upgrade-item[data-rarity="legendary"] {
+    --rarity-color: #FF4141;
+}
+
+.upgrade-item[data-rarity="exotic"] {
+    --rarity-color: #FFCD00;
+}

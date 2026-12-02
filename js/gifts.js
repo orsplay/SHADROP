@@ -258,11 +258,18 @@
 
             // Базовые изображения не попадают в сетку.
 
-            visibleGifts = gifts.filter(gift =>
+visibleGifts = gifts.filter(gift => {
 
-                gift.type === "regular" ||
-                gift.type === "nft"
-            );
+    if (gift.type === "nft") {
+        return true;
+    }
+
+    return (
+        gift.type === "regular" &&
+        gift.price !== null &&
+        gift.price <= 100
+    );
+});
 
             giftsById = new Map(
 
