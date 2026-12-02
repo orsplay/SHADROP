@@ -2,6 +2,7 @@
     "use strict";
 
     const PAGE_SIZE = 48;
+
     const STAR_ICON = "assets/icons/telegram-star.png";
 
     const SORT_VALUES = {
@@ -49,16 +50,11 @@
         const isRegular = gift.type === "regular";
 
         card.dataset.type = gift.type;
-
-        card.dataset.rarity = isRegular
-            ? "none"
-            : gift.rarity;
+        card.dataset.rarity = gift.rarity;
 
         card.style.setProperty(
             "--rarity-color",
-            isRegular
-                ? "transparent"
-                : gift.rarity_color || "#9299A8"
+            gift.rarity_color || "#9299A8"
         );
 
         const rarity = createElement(
@@ -75,12 +71,6 @@
         image.decoding = "async";
         image.draggable = false;
         image.alt = gift.name;
-
-        // Обычные подарки без свечения.
-
-        if (isRegular) {
-            image.style.filter = "none";
-        }
 
         if (gift.image) {
             image.src = gift.image;
@@ -131,8 +121,6 @@
             price.append(star);
         }
 
-        // Название коллекции только у NFT.
-
         if (!isRegular && gift.collection) {
             info.append(collection);
         }
@@ -177,14 +165,18 @@
             ".upgrade-price-menu"
         ];
 
-        const fragment = document.createDocumentFragment();
+        const fragment =
+            document.createDocumentFragment();
 
         selectors.forEach(selector => {
 
-            const element = inventory.querySelector(selector);
+            const element =
+                inventory.querySelector(selector);
 
             if (element) {
-                fragment.append(element.cloneNode(true));
+                fragment.append(
+                    element.cloneNode(true)
+                );
             }
         });
 

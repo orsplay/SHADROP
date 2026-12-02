@@ -6,6 +6,20 @@
         document.baseURI
     ).href;
 
+    const ALLOWED_REGULAR_GIFTS = new Set([
+        "5170145012310081615", // Heart
+        "5170233102089322756", // Teddy Bear
+        "5170250947678437525", // Gift Box
+        "5168103777563050263", // Rose
+        "5170144170496491616", // Birthday Cake
+        "5170314324215857265", // Bouquet
+        "5170564780938756245", // Rocket
+        "5168043875654172773", // Trophy
+        "5170690322832818290", // Diamond Ring
+        "5170521118301225164", // Diamond
+        "6028601630662853006"  // Champagne
+    ]);
+
     const RARITIES = Object.freeze({
         none: {
             name: "",
@@ -68,9 +82,8 @@
 
     function getRarity(price, type = "nft") {
 
-        if (type !== "nft") {
-            return "none";
-        }
+        if (type === "regular") return "common";
+        if (type === "base") return "none";
 
         if (
             typeof price !== "number" ||
@@ -157,13 +170,11 @@
     }
 
 
-    /* ===== ФОРМИРОВАНИЕ КОЛЛЕКЦИЙ ===== */
+    /* ===== КОЛЛЕКЦИИ ===== */
 
     function buildCollections() {
 
         const result = new Map();
-
-        // Коллекции создаются только из NFT.
 
         for (const gift of gifts) {
 
@@ -174,11 +185,8 @@
             if (!result.has(gift.collection)) {
 
                 result.set(gift.collection, {
-
                     name: gift.collection,
-
                     count: 0,
-
                     image: gift.image
                 });
             }
@@ -204,17 +212,14 @@
             );
 
             if (collection && gift.image) {
-
                 collection.image = gift.image;
             }
         }
 
         return Array.from(result.values())
-
             .sort((a, b) =>
                 a.name.localeCompare(b.name)
             )
-
             .map(item => Object.freeze(item));
     }
 
@@ -256,23 +261,21 @@
 
             gifts = data.gifts.map(normalizeGift);
 
-            // Базовые изображения не попадают в сетку.
+            visibleGifts = gifts.filter(gift => {
 
-visibleGifts = gifts.filter(gift => {
+                if (gift.type === "nft") {
+                    return true;
+                }
 
-    if (gift.type === "nft") {
-        return true;
-    }
-
-    return (
-        gift.type === "regular" &&
-        gift.price !== null &&
-        gift.price <= 100
-    );
-});
+                return (
+                    gift.type === "regular" &&
+                    ALLOWED_REGULAR_GIFTS.has(
+                        String(gift.gift_id)
+                    )
+                );
+            });
 
             giftsById = new Map(
-
                 gifts.map(gift => [
                     gift.id,
                     gift
@@ -284,11 +287,8 @@ visibleGifts = gifts.filter(gift => {
             loaded = true;
 
             document.dispatchEvent(
-
                 new CustomEvent("gifts:loaded", {
-
                     detail: {
-
                         total: visibleGifts.length
                     }
                 })
@@ -407,12 +407,10 @@ visibleGifts = gifts.filter(gift => {
         function comparePrice(a, b, descending) {
 
             if (a.price === null) {
-
                 return b.price === null ? 0 : 1;
             }
 
             if (b.price === null) {
-
                 return -1;
             }
 
@@ -420,7 +418,6 @@ visibleGifts = gifts.filter(gift => {
                 ? b.price - a.price
                 : a.price - b.price;
         }
-
 
         const rarityOrder = {
             none: 0,
@@ -433,43 +430,35 @@ visibleGifts = gifts.filter(gift => {
             exotic: 6
         };
 
-
         switch (sort) {
 
             case "price_asc":
 
                 result.sort((a, b) =>
-
                     comparePrice(a, b, false)
                 );
 
                 break;
 
-
             case "price_desc":
 
                 result.sort((a, b) =>
-
                     comparePrice(a, b, true)
                 );
 
                 break;
 
-
             case "name":
 
                 result.sort((a, b) =>
-
                     a.name.localeCompare(b.name)
                 );
 
                 break;
 
-
             case "rarity":
 
                 result.sort((a, b) =>
-
                     rarityOrder[b.rarity] -
                     rarityOrder[a.rarity]
                 );
@@ -477,13 +466,9 @@ visibleGifts = gifts.filter(gift => {
                 break;
         }
 
-
-        /* ===== ПОСТРАНИЧНАЯ ЗАГРУЗКА ===== */
-
         const total = result.length;
 
         return {
-
             items: result.slice(
                 offset,
                 offset + limit
@@ -505,7 +490,6 @@ visibleGifts = gifts.filter(gift => {
     function getStats() {
 
         return {
-
             total: gifts.length,
 
             visible: visibleGifts.length,
