@@ -1,0 +1,260 @@
+{
+    "source": "telegram_market",
+    "collection": "Plush Pepe",
+    "gift_id": "5936013938331222567",
+    "updated_at": "2026-12-02T20:26:32.441680+00:00",
+    "models_count": 50,
+    "listings_count": 117,
+    "models": {
+        "Gucci Leap": {
+            "floor_stars": 1583243.0,
+            "floor_ton": 25555.0,
+            "listings": 1
+        },
+        "Louis Vuittoad": {
+            "floor_stars": 1239025.0,
+            "floor_ton": 19999.0,
+            "listings": 3
+        },
+        "Emerald Plush": {
+            "floor_stars": 1665828.0,
+            "floor_ton": 26888.0,
+            "listings": 2
+        },
+        "Steel Frog": {
+            "floor_stars": 805407.0,
+            "floor_ton": 13000.0,
+            "listings": 3
+        },
+        "Midas Pepe": {
+            "floor_stars": 6195434.0,
+            "floor_ton": 100000.0,
+            "listings": 1
+        },
+        "Magnate": {
+            "floor_stars": 1858630.0,
+            "floor_ton": 30000.0,
+            "listings": 1
+        },
+        "Puppy Pug": {
+            "floor_stars": 1376749.0,
+            "floor_ton": 22222.0,
+            "listings": 1
+        },
+        "Fifty Shades": {
+            "floor_stars": 860422.0,
+            "floor_ton": 13888.0,
+            "listings": 4
+        },
+        "Donatello": {
+            "floor_stars": 1486904.0,
+            "floor_ton": 24000.0,
+            "listings": 3
+        },
+        "Cozy Galaxy": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Ninja Mike": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Toading...": {
+            "floor_stars": 991269.0,
+            "floor_ton": 16000.0,
+            "listings": 2
+        },
+        "Leonardo": {
+            "floor_stars": 1239087.0,
+            "floor_ton": 20000.0,
+            "listings": 1
+        },
+        "Raphael": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Kung Fu Pepe": {
+            "floor_stars": 488696.0,
+            "floor_ton": 7888.0,
+            "listings": 8
+        },
+        "Amalgam": {
+            "floor_stars": 1789737.0,
+            "floor_ton": 28888.0,
+            "listings": 1
+        },
+        "Santa Pepe": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "X-Ray": {
+            "floor_stars": 1047028.0,
+            "floor_ton": 16900.0,
+            "listings": 6
+        },
+        "Emo Boi": {
+            "floor_stars": 1177133.0,
+            "floor_ton": 19000.0,
+            "listings": 3
+        },
+        "Marble": {
+            "floor_stars": 619481.0,
+            "floor_ton": 9999.0,
+            "listings": 2
+        },
+        "Pink Galaxy": {
+            "floor_stars": 1703744.0,
+            "floor_ton": 27500.0,
+            "listings": 9
+        },
+        "Princess": {
+            "floor_stars": 894869.0,
+            "floor_ton": 14444.0,
+            "listings": 5
+        },
+        "Frozen": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Pink Latex": {
+            "floor_stars": 526612.0,
+            "floor_ton": 8500.0,
+            "listings": 3
+        },
+        "Sketchy": {
+            "floor_stars": 6195434.0,
+            "floor_ton": 100000.0,
+            "listings": 2
+        },
+        "Red Pepple": {
+            "floor_stars": 517319.0,
+            "floor_ton": 8350.0,
+            "listings": 3
+        },
+        "Milano": {
+            "floor_stars": 550650.0,
+            "floor_ton": 8888.0,
+            "listings": 2
+        },
+        "Christmas": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Two Face": {
+            "floor_stars": 1548859.0,
+            "floor_ton": 25000.0,
+            "listings": 3
+        },
+        "Birmingham": {
+            "floor_stars": 6195434.0,
+            "floor_ton": 100000.0,
+            "listings": 1
+        },
+        "Pepe La Rana": {
+            "floor_stars": 611895.0,
+            "floor_ton": 9876.54,
+            "listings": 5
+        },
+        "Barcelona": {
+            "floor_stars": 481757.0,
+            "floor_ton": 7776.0,
+            "listings": 2
+        },
+        "Stripes": {
+            "floor_stars": 805397.0,
+            "floor_ton": 12999.84,
+            "listings": 2
+        },
+        "Yellow Purp": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Sunset": {
+            "floor_stars": 921695.0,
+            "floor_ton": 14877.0,
+            "listings": 1
+        },
+        "Bavaria": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Gummy Frog": {
+            "floor_stars": 588566.0,
+            "floor_ton": 9500.0,
+            "listings": 11
+        },
+        "Yellow Hug": {
+            "floor_stars": 474942.0,
+            "floor_ton": 7666.0,
+            "listings": 1
+        },
+        "Pumpkin": {
+            "floor_stars": 550650.0,
+            "floor_ton": 8888.0,
+            "listings": 4
+        },
+        "Hue Jester": {
+            "floor_stars": 2973808.0,
+            "floor_ton": 48000.0,
+            "listings": 1
+        },
+        "Red Menace": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Polka Dots": {
+            "floor_stars": 666009.0,
+            "floor_ton": 10750.0,
+            "listings": 2
+        },
+        "Poison Dart": {
+            "floor_stars": 867361.0,
+            "floor_ton": 14000.0,
+            "listings": 2
+        },
+        "Spectrum": {
+            "floor_stars": null,
+            "floor_ton": null,
+            "listings": 0
+        },
+        "Eggplant": {
+            "floor_stars": 892081.0,
+            "floor_ton": 14399.0,
+            "listings": 1
+        },
+        "Tropical": {
+            "floor_stars": 557527.0,
+            "floor_ton": 8999.0,
+            "listings": 2
+        },
+        "Pepemint": {
+            "floor_stars": 495635.0,
+            "floor_ton": 8000.0,
+            "listings": 1
+        },
+        "Aqua Plush": {
+            "floor_stars": 550650.0,
+            "floor_ton": 8888.0,
+            "listings": 5
+        },
+        "Hothead": {
+            "floor_stars": 526612.0,
+            "floor_ton": 8500.0,
+            "listings": 1
+        },
+        "Cold Heart": {
+            "floor_stars": 588566.0,
+            "floor_ton": 9500.0,
+            "listings": 6
+        }
+    }
+}
