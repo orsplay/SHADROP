@@ -2,18 +2,7 @@
     "use strict";
 
     const PAGE_SIZE = 48;
-
     const STAR_ICON = "assets/icons/telegram-star.png";
-
-    const RARITY_COLORS = {
-        common: "#9299A8",
-        rare: "#429BFF",
-        epic: "#A855F7",
-        mythic: "#FF4FC3",
-        legendary: "#FF4141",
-        exotic: "#FFCD00",
-        unknown: "#9299A8"
-    };
 
     const SORT_VALUES = {
         default: "default",
@@ -48,7 +37,7 @@
     }
 
 
-    /* ===== СТАРЫЙ ДИЗАЙН КАРТОЧЕК ===== */
+    /* ===== КАРТОЧКИ ПОДАРКОВ ===== */
 
     function createGiftCard(gift) {
 
@@ -57,12 +46,19 @@
             "upgrade-item"
         );
 
-        card.dataset.rarity = gift.rarity;
+        const isRegular = gift.type === "regular";
+
+        card.dataset.type = gift.type;
+
+        card.dataset.rarity = isRegular
+            ? "none"
+            : gift.rarity;
 
         card.style.setProperty(
             "--rarity-color",
-            RARITY_COLORS[gift.rarity] ||
-            RARITY_COLORS.unknown
+            isRegular
+                ? "transparent"
+                : gift.rarity_color || "#9299A8"
         );
 
         const rarity = createElement(
@@ -79,6 +75,12 @@
         image.decoding = "async";
         image.draggable = false;
         image.alt = gift.name;
+
+        // Обычные подарки без свечения.
+
+        if (isRegular) {
+            image.style.filter = "none";
+        }
 
         if (gift.image) {
             image.src = gift.image;
@@ -129,7 +131,13 @@
             price.append(star);
         }
 
-        info.append(collection, name, price);
+        // Название коллекции только у NFT.
+
+        if (!isRegular && gift.collection) {
+            info.append(collection);
+        }
+
+        info.append(name, price);
 
         if (gift.image_fallback) {
 
@@ -387,7 +395,10 @@
             const active =
                 selectedCollection === item.value;
 
-            button.classList.toggle("is-active", active);
+            button.classList.toggle(
+                "is-active",
+                active
+            );
 
             button.setAttribute(
                 "aria-pressed",

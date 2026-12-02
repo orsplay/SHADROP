@@ -1,13 +1,16 @@
-
 (function () {
     "use strict";
 
-const CATALOG_URL = new URL(
-    "catalog_export/gifts.json",
-    document.baseURI
-).href;
+    const CATALOG_URL = new URL(
+        "catalog_export/gifts.json",
+        document.baseURI
+    ).href;
 
     const RARITIES = Object.freeze({
+        none: {
+            name: "",
+            color: "transparent"
+        },
         common: {
             name: "Обычная",
             color: "#9299A8",
@@ -53,11 +56,22 @@ const CATALOG_URL = new URL(
     Object.values(RARITIES).forEach(Object.freeze);
 
     let gifts = [];
+    let visibleGifts = [];
+    let collections = [];
     let giftsById = new Map();
+
     let loadingPromise = null;
     let loaded = false;
 
-    function getRarity(price) {
+
+    /* ===== РЕДКОСТЬ ===== */
+
+    function getRarity(price, type = "nft") {
+
+        if (type !== "nft") {
+            return "none";
+        }
+
         if (
             typeof price !== "number" ||
             !Number.isFinite(price) ||
@@ -75,8 +89,10 @@ const CATALOG_URL = new URL(
         return "exotic";
     }
 
-    function getRarityInfo(price) {
-        const key = getRarity(price);
+
+    function getRarityInfo(price, type = "nft") {
+
+        const key = getRarity(price, type);
 
         return {
             key,
@@ -84,7 +100,13 @@ const CATALOG_URL = new URL(
         };
     }
 
+
+    /* ===== ОБРАБОТКА ПОДАРКОВ ===== */
+
     function normalizeGift(gift) {
+
+        const type = gift.type || "regular";
+
         const price =
             typeof gift.price === "number" &&
             Number.isFinite(gift.price) &&
@@ -92,19 +114,25 @@ const CATALOG_URL = new URL(
                 ? gift.price
                 : null;
 
-        const rarity = getRarity(price);
+        const rarity = getRarity(price, type);
+
+        const name = gift.name || "Gift";
+
+        const collection =
+            type === "regular"
+                ? ""
+                : gift.collection || name;
 
         return Object.freeze({
             ...gift,
 
             id: String(gift.id),
 
-            name: gift.name || "Unknown",
+            name,
 
-            collection:
-                gift.collection || "Unknown",
+            collection,
 
-            type: gift.type || "regular",
+            type,
 
             price,
 
@@ -116,21 +144,87 @@ const CATALOG_URL = new URL(
             rarity_name:
                 RARITIES[rarity].name,
 
-image: gift.image
-    ? new URL(
-        gift.image.replace(/^\/+/, ""),
-        document.baseURI
-    ).href + "?v=2"
-    : null,
+            image: gift.image
+                ? new URL(
+                    gift.image.replace(/^\/+/, ""),
+                    document.baseURI
+                ).href + "?v=2"
+                : null,
 
             image_fallback:
                 Boolean(gift.image_fallback)
         });
     }
 
+
+    /* ===== ФОРМИРОВАНИЕ КОЛЛЕКЦИЙ ===== */
+
+    function buildCollections() {
+
+        const result = new Map();
+
+        // Коллекции создаются только из NFT.
+
+        for (const gift of gifts) {
+
+            if (gift.type !== "nft") continue;
+
+            if (!gift.collection) continue;
+
+            if (!result.has(gift.collection)) {
+
+                result.set(gift.collection, {
+
+                    name: gift.collection,
+
+                    count: 0,
+
+                    image: gift.image
+                });
+            }
+
+            const collection =
+                result.get(gift.collection);
+
+            collection.count++;
+
+            if (!collection.image && gift.image) {
+                collection.image = gift.image;
+            }
+        }
+
+        // Базовые подарки используются как иконки.
+
+        for (const gift of gifts) {
+
+            if (gift.type !== "base") continue;
+
+            const collection = result.get(
+                gift.collection
+            );
+
+            if (collection && gift.image) {
+
+                collection.image = gift.image;
+            }
+        }
+
+        return Array.from(result.values())
+
+            .sort((a, b) =>
+                a.name.localeCompare(b.name)
+            )
+
+            .map(item => Object.freeze(item));
+    }
+
+
+    /* ===== ЗАГРУЗКА ===== */
+
     async function load() {
+
         if (loaded) {
-            return gifts.slice();
+            return visibleGifts.slice();
         }
 
         if (loadingPromise) {
@@ -138,23 +232,23 @@ image: gift.image
         }
 
         loadingPromise = (async () => {
+
             const response = await fetch(
                 CATALOG_URL,
                 { cache: "no-cache" }
             );
 
-if (!response.ok) {
-    const url = new URL(response.url || CATALOG_URL);
+            if (!response.ok) {
 
-    throw new Error(
-        "HTTP " + response.status +
-        " | " + url.origin + url.pathname
-    );
-}
+                throw new Error(
+                    "HTTP " + response.status
+                );
+            }
 
             const data = await response.json();
 
             if (!Array.isArray(data.gifts)) {
+
                 throw new Error(
                     "Некорректная структура gifts.json"
                 );
@@ -162,74 +256,76 @@ if (!response.ok) {
 
             gifts = data.gifts.map(normalizeGift);
 
-            giftsById = new Map(
-                gifts.map(gift => [gift.id, gift])
+            // Базовые изображения не попадают в сетку.
+
+            visibleGifts = gifts.filter(gift =>
+
+                gift.type === "regular" ||
+                gift.type === "nft"
             );
+
+            giftsById = new Map(
+
+                gifts.map(gift => [
+                    gift.id,
+                    gift
+                ])
+            );
+
+            collections = buildCollections();
 
             loaded = true;
 
-            console.log(
-                `[SHADROP Gifts] Загружено: ${gifts.length}`
-            );
-
             document.dispatchEvent(
+
                 new CustomEvent("gifts:loaded", {
+
                     detail: {
-                        total: gifts.length
+
+                        total: visibleGifts.length
                     }
                 })
             );
 
-            return gifts.slice();
+            return visibleGifts.slice();
+
         })();
 
         try {
+
             return await loadingPromise;
+
         } finally {
+
             loadingPromise = null;
         }
     }
 
+
+    /* ===== ПОЛУЧЕНИЕ ПОДАРКОВ ===== */
+
     function getAll() {
-        return gifts.slice();
+
+        return visibleGifts.slice();
     }
 
+
     function getById(id) {
+
         return giftsById.get(String(id)) || null;
     }
 
+
     function getCollections() {
-        const collections = new Map();
 
-        for (const gift of gifts) {
-            if (!collections.has(gift.collection)) {
-                collections.set(gift.collection, {
-                    name: gift.collection,
-                    count: 0,
-                    image: gift.image
-                });
-            }
-
-            const collection =
-                collections.get(gift.collection);
-
-            collection.count++;
-
-            if (
-                gift.type === "base" ||
-                gift.type === "regular"
-            ) {
-                collection.image = gift.image;
-            }
-        }
-
-        return Array.from(collections.values())
-            .sort((a, b) =>
-                a.name.localeCompare(b.name)
-            );
+        return collections.slice();
     }
 
+
+    /* ===== ПОИСК И ФИЛЬТРАЦИЯ ===== */
+
     function filter(options = {}) {
+
         const {
             search = "",
             collection = "all",
@@ -244,7 +340,8 @@ if (!response.ok) {
 
         const query = search.trim().toLowerCase();
 
-        let result = gifts.filter(gift => {
+        let result = visibleGifts.filter(gift => {
+
             if (
                 query &&
                 !gift.name.toLowerCase().includes(query) &&
@@ -297,12 +394,18 @@ if (!response.ok) {
             return true;
         });
 
+
+        /* ===== СОРТИРОВКА ===== */
+
         function comparePrice(a, b, descending) {
+
             if (a.price === null) {
+
                 return b.price === null ? 0 : 1;
             }
 
             if (b.price === null) {
+
                 return -1;
             }
 
@@ -311,35 +414,69 @@ if (!response.ok) {
                 : a.price - b.price;
         }
 
+
+        const rarityOrder = {
+            none: 0,
+            unknown: 0,
+            common: 1,
+            rare: 2,
+            epic: 3,
+            mythic: 4,
+            legendary: 5,
+            exotic: 6
+        };
+
+
         switch (sort) {
+
             case "price_asc":
+
                 result.sort((a, b) =>
+
                     comparePrice(a, b, false)
                 );
+
                 break;
+
 
             case "price_desc":
+
                 result.sort((a, b) =>
+
                     comparePrice(a, b, true)
                 );
+
                 break;
+
 
             case "name":
+
                 result.sort((a, b) =>
+
                     a.name.localeCompare(b.name)
                 );
+
                 break;
 
+
             case "rarity":
+
                 result.sort((a, b) =>
-                    comparePrice(a, b, true)
+
+                    rarityOrder[b.rarity] -
+                    rarityOrder[a.rarity]
                 );
+
                 break;
         }
+
+
+        /* ===== ПОСТРАНИЧНАЯ ЗАГРУЗКА ===== */
 
         const total = result.length;
 
         return {
+
             items: result.slice(
                 offset,
                 offset + limit
@@ -355,9 +492,16 @@ if (!response.ok) {
         };
     }
 
+
+    /* ===== СТАТИСТИКА ===== */
+
     function getStats() {
+
         return {
+
             total: gifts.length,
+
+            visible: visibleGifts.length,
 
             regular: gifts.filter(
                 gift => gift.type === "regular"
@@ -371,13 +515,13 @@ if (!response.ok) {
                 gift => gift.type === "nft"
             ).length,
 
-            collections: getCollections().length,
+            collections: collections.length,
 
-            withPrice: gifts.filter(
+            withPrice: visibleGifts.filter(
                 gift => gift.price !== null
             ).length,
 
-            withoutPrice: gifts.filter(
+            withoutPrice: visibleGifts.filter(
                 gift => gift.price === null
             ).length,
 
@@ -387,14 +531,25 @@ if (!response.ok) {
         };
     }
 
+
+    /* ===== ПУБЛИЧНЫЕ ФУНКЦИИ ===== */
+
     window.ShadropGifts = Object.freeze({
+
         load,
+
         getAll,
+
         getById,
+
         getCollections,
+
         getRarity,
+
         getRarityInfo,
+
         getStats,
+
         filter,
 
         isLoaded: () => loaded,
