@@ -1792,14 +1792,18 @@
 }
 
 .upgrade-page [data-gift-grid] .upgrade-item {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 3px;
-  padding: 9px 7px 10px;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  padding: 9px 6px 10px;
   border: none;
-  border-radius: 12px;
-  background: #222630;
+  border-radius: 14px;
+  background: #191D26;
+  overflow: hidden;
   font-family: "Science Gothic", sans-serif;
 }
 
@@ -1807,15 +1811,35 @@
   display: none;
 }
 
-/* Место для процента: значение пока отсутствует */
+/* Зарезервированное место, без расчёта вероятности */
 .upgrade-page [data-gift-grid] .upgrade-item::before {
   content: "—%";
   display: block;
   position: static;
   order: -2;
   color: #65D900;
-  font: 600 12px/16px "Unbounded", sans-serif;
+  font: 600 11px/15px "Unbounded", sans-serif;
   text-align: center;
+  pointer-events: none;
+}
+
+/* Рассеянный ореол за подарком, без прямоугольного фона изображения */
+.upgrade-page [data-gift-grid] .upgrade-item::after {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: -1;
+  top: 21px;
+  left: 50%;
+  width: 96%;
+  height: 91px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    color-mix(in srgb, var(--rarity-color) 38%, transparent) 0%,
+    color-mix(in srgb, var(--rarity-color) 16%, transparent) 43%,
+    transparent 74%
+  );
   pointer-events: none;
 }
 
@@ -1825,26 +1849,23 @@
 
 .upgrade-page [data-gift-grid] .upgrade-item-image {
   order: -1;
+  display: block;
   width: 100%;
-  height: 88px;
-  margin: 0;
+  height: 82px;
+  margin: 3px 0 4px;
   object-fit: contain;
-  background: radial-gradient(
-    ellipse 48% 24% at 50% 83%,
-    color-mix(in srgb, var(--rarity-color) 85%, transparent) 0%,
-    color-mix(in srgb, var(--rarity-color) 35%, transparent) 48%,
-    transparent 100%
-  );
-  filter: none;
+  background: none;
+  filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--rarity-color) 32%, transparent));
 }
 
 .upgrade-page [data-gift-grid] .upgrade-item-price {
   order: 0;
-  margin: 2px 0 0;
-  min-height: 18px;
-  gap: 4px;
+  margin: 0 0 2px;
+  min-height: 16px;
+  max-width: 100%;
+  gap: 3px;
   color: #FFFFFF;
-  font: 600 12px/18px "Unbounded", sans-serif;
+  font: 600 12px/16px "Unbounded", sans-serif;
 }
 
 .upgrade-page [data-gift-grid] .upgrade-item-price b {
@@ -1856,21 +1877,22 @@
 }
 
 .upgrade-page [data-gift-grid] .upgrade-item-price img {
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   flex-shrink: 0;
 }
 
 .upgrade-page [data-gift-grid] .upgrade-item-info small {
   order: 1;
-  color: #9299A8;
-  font: 500 10px/13px "Onest", sans-serif;
+  color: #858995;
+  font: 500 9px/12px "Onest", sans-serif;
   text-align: center;
   text-transform: uppercase;
 }
 
 .upgrade-page [data-gift-grid] .upgrade-item-name {
   order: 2;
+  margin-top: 1px;
   color: #FFFFFF;
   font: 600 10px/14px "Science Gothic", sans-serif;
   text-align: center;
@@ -1886,10 +1908,14 @@
 
 @media (max-width: 360px) {
   .upgrade-page [data-gift-grid] .upgrade-item {
-    padding: 7px 5px 8px;
+    padding: 8px 5px 9px;
+    border-radius: 12px;
   }
   .upgrade-page [data-gift-grid] .upgrade-item-image {
-    height: 76px;
+    height: 72px;
+  }
+  .upgrade-page [data-gift-grid] .upgrade-item::after {
+    height: 81px;
   }
   .upgrade-page [data-gift-grid] .upgrade-item-price {
     font-size: 11px;
@@ -1899,11 +1925,9 @@
 .upgrade-page [data-gift-grid] .upgrade-item[data-rarity="exotic"] {
   --rarity-color: #FFCD00;
 }
-
 .upgrade-page [data-gift-grid] .upgrade-item[data-rarity="legendary"] {
   --rarity-color: #FF4141;
 }
-
 .upgrade-page [data-gift-grid] .upgrade-item[data-rarity="mythic"] {
   --rarity-color: #FF4FC3;
 }
