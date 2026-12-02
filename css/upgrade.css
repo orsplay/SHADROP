@@ -1784,3 +1784,105 @@
 .upgrade-page [data-gift-count] {
   display: none !important;
 }
+
+
+/* Карточки каталога подарков */
+.upgrade-page [data-gift-grid].upgrade-items {
+  gap: 6px;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 8px;
+  border: none;
+  border-radius: 12px;
+  background: #1B1B20;
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    color-mix(in srgb, var(--rarity-color) 60%, #1B1B20) 0%,
+    color-mix(in srgb, var(--rarity-color) 22%, #1B1B20) 38%,
+    #1B1B20 80%
+  );
+  font-family: "Science Gothic", sans-serif;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-rarity {
+  display: none;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-info {
+  display: contents;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-price {
+  order: -1;
+  margin: 0;
+  min-height: 18px;
+  gap: 4px;
+  font: 600 14px/18px "Science Gothic", sans-serif;
+  color: #FFFFFF;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-price b {
+  font: inherit;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-price img {
+  width: 13px;
+  height: 13px;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-image {
+  order: 0;
+  height: 80px;
+  margin: 2px 0 3px;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-info small {
+  order: 1;
+  color: #9299A8;
+  font: 500 9px/12px "Science Gothic", sans-serif;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-name {
+  order: 2;
+  color: #FFFFFF;
+  font: 600 10px/14px "Science Gothic", sans-serif;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item-info small:not(:first-child) {
+  order: 3;
+  white-space: normal;
+  text-transform: none;
+  font-size: 8px;
+}
+
+@media (max-width: 360px) {
+  .upgrade-page [data-gift-grid] .upgrade-item {
+    padding: 6px;
+  }
+  .upgrade-page [data-gift-grid] .upgrade-item-image {
+    height: 72px;
+  }
+  .upgrade-page [data-gift-grid] .upgrade-item-price {
+    font-size: 13px;
+  }
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item[data-rarity="exotic"] {
+  --rarity-color: #FFCD00;
+}
+
+.upgrade-page [data-gift-grid] .upgrade-item[data-rarity="legendary"] {
+  --rarity-color: #FF4141;
+}
+.upgrade-page [data-gift-grid] .upgrade-item[data-rarity="mythic"] {
+  --rarity-color: #FF4FC3;
+}
