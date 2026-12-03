@@ -1708,3 +1708,31 @@
         transition: none;
     }
 }
+
+/* ===== МИНИМАЛЬНАЯ ЦЕНА КОЛЛЕКЦИИ ===== */
+
+[data-gift-browser] .upgrade-collection-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+[data-gift-browser] .upgrade-collection-meta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    font-family: "Onest", sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+
+    color: #9299A8;
+}
+
+[data-gift-browser] .upgrade-collection-meta img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+}
