@@ -6,7 +6,7 @@
     "use strict";
 
     const PAGE_SIZE = 48;
-    const STAR_RATE = 0.017066;
+    const STAR_RATE = 0.016;
     const STAR_ICON = "assets/icons/telegram-star.png";
 
     const MARKET_URL = new URL(
@@ -720,6 +720,28 @@
             if (selectedSort === "asc") {
                 result.sort((a, b) => a.price - b.price);
             }
+
+            if (selectedSort === "default") {
+
+    const priority = gift =>
+        gift.type === "regular" && gift.price <= 100
+            ? 0
+            : 1;
+
+    result.sort((a, b) => {
+        const difference = priority(a) - priority(b);
+
+        if (difference !== 0) {
+            return difference;
+        }
+
+        if (priority(a) === 0) {
+            return a.price - b.price;
+        }
+
+        return 0;
+    });
+}
 
             if (selectedSort === "desc") {
                 result.sort((a, b) => b.price - a.price);
