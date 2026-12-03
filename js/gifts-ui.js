@@ -6,7 +6,7 @@
     "use strict";
 
     const PAGE_SIZE = 48;
-    const STAR_RATE = 0.016;
+    const UPGRADE_DISPLAY_MARKUP = 1.10;
     const STAR_ICON = "assets/icons/telegram-star.png";
 
     const MARKET_URL = new URL(
@@ -70,28 +70,20 @@
 
     /* ===== TON → STARS ===== */
 
-    function tonToStars(ton) {
-        if (
-            typeof ton !== "number" ||
-            !Number.isFinite(ton) ||
-            ton <= 0
-        ) {
-            return null;
-        }
+function tonToStars(ton) {
 
-        const nanos = Math.round(ton * 1e9);
-
-        if (!Number.isSafeInteger(nanos)) {
-            return null;
-        }
-
-        return Math.max(
-            1,
-            Math.ceil(
-                nanos / Math.round(STAR_RATE * 1e9)
-            )
-        );
+    if (
+        typeof ton !== "number" ||
+        !Number.isFinite(ton) ||
+        ton <= 0
+    ) {
+        return null;
     }
+
+    return window.ShadropBalance.tonToStars(
+        ton * UPGRADE_DISPLAY_MARKUP
+    );
+}
 
     /* ===== ЗАГРУЗКА РЫНОЧНЫХ ЦЕН ===== */
 

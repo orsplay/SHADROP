@@ -115,7 +115,14 @@ function showNotice(message) {
 }
 
 balanceButton?.addEventListener('click', () => {
-  showNotice('Баланс: 0 ₽');
+
+    const balance =
+        window.ShadropBalance.getDemoBalance();
+
+    showNotice(
+        `Тестовый баланс: ${balance} ⭐`
+    );
+
 });
 
 depositButton?.addEventListener('click', () => {
