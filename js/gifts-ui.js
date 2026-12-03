@@ -1,8 +1,12 @@
+/* =========================================
+   SHADROP — GIFTS UI
+   ========================================= */
 
 (function () {
     "use strict";
 
     const PAGE_SIZE = 48;
+    const STAR_RATE = 0.017066;
     const STAR_ICON = "assets/icons/telegram-star.png";
 
     const MARKET_URL = new URL(
@@ -21,13 +25,12 @@
         default: "Цена",
         asc: "Дешёвые",
         desc: "Дорогие",
-        rarity: "Редкие"
+        rarity: "Категория цены"
     };
 
     /* ===== СОЗДАНИЕ ЭЛЕМЕНТОВ ===== */
 
     function createElement(tag, className, text) {
-
         const element = document.createElement(tag);
 
         if (className) {
@@ -43,129 +46,229 @@
 
     /* ===== TELEGRAM MARKET ===== */
 
-    async function loadMarketSnapshot() {
-
-        try {
-
-            const response = await fetch(
-                MARKET_URL,
-                { cache: "no-store" }
-            );
-
-            if (!response.ok) {
-                throw new Error(
-                    "HTTP " + response.status
-                );
-            }
-
-            const data = await response.json();
-
-            if (
-                data.source !== "telegram_market" ||
-                !data.collections ||
-                typeof data.collections !== "object" ||
-                Array.isArray(data.collections)
-            ) {
-                throw new Error(
-                    "Некорректная структура market_prices.json"
-                );
-            }
-
-            return data;
-
-        } catch (error) {
-
-            console.warn(
-                "[SHADROP Market]",
-                error
-            );
-
-            return null;
-        }
+    function isRecord(value) {
+        return value !== null &&
+            typeof value === "object" &&
+            !Array.isArray(value);
     }
 
-    function getMarketCollection(gift, snapshot) {
+    function normalizeName(value) {
+        return String(value ?? "")
+            .normalize("NFKC")
+            .replace(/[’‘]/g, "'")
+            .replace(/\s+/g, " ")
+            .trim()
+            .toLowerCase();
+    }
 
+    function modelKey(collection, model) {
+        return JSON.stringify([
+            normalizeName(collection),
+            normalizeName(model)
+        ]);
+    }
+
+    /* ===== TON → STARS ===== */
+
+    function tonToStars(ton) {
         if (
-            gift.type !== "nft" ||
-            !snapshot
+            typeof ton !== "number" ||
+            !Number.isFinite(ton) ||
+            ton <= 0
         ) {
             return null;
         }
 
-        const collection =
-            snapshot.collections?.[String(gift.gift_id)];
+        const nanos = Math.round(ton * 1e9);
 
-        if (
-            !collection?.complete ||
-            !collection.models
-        ) {
+        if (!Number.isSafeInteger(nanos)) {
             return null;
         }
 
-        return collection;
+        return Math.max(
+            1,
+            Math.ceil(
+                nanos / Math.round(STAR_RATE * 1e9)
+            )
+        );
+    }
+
+    /* ===== ЗАГРУЗКА РЫНОЧНЫХ ЦЕН ===== */
+
+    async function loadMarketSnapshot() {
+        const response = await fetch(
+            MARKET_URL,
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error(
+                "market_prices.json: HTTP " +
+                response.status
+            );
+        }
+
+        const data = await response.json();
+
+        if (
+            !isRecord(data) ||
+            !Object.values(data).every(models =>
+                isRecord(models) &&
+                Object.values(models).every(model =>
+                    isRecord(model) &&
+                    Object.hasOwn(model, "floor_ton")
+                )
+            )
+        ) {
+            throw new Error(
+                "Некорректная структура market_prices.json"
+            );
+        }
+
+        return data;
     }
 
     function getMarketModel(gift, snapshot) {
-
-        const collection = getMarketCollection(
-            gift,
-            snapshot
-        );
-
-        if (!collection) return null;
-
-        if (
-            !Object.hasOwn(
-                collection.models,
-                gift.name
-            )
-        ) {
+        if (gift.type !== "nft" || !snapshot) {
             return null;
         }
 
-        return collection.models[gift.name];
+        return Object.hasOwn(snapshot, gift.collection) &&
+            Object.hasOwn(
+                snapshot[gift.collection],
+                gift.name
+            )
+            ? snapshot[gift.collection][gift.name]
+            : null;
     }
 
     function getMarketPrice(gift, snapshot) {
-
-        const model = getMarketModel(
-            gift,
-            snapshot
+        return tonToStars(
+            getMarketModel(gift, snapshot)?.floor_ton
         );
-
-        const price = model?.floor_stars;
-
-        return (
-            typeof price === "number" &&
-            Number.isFinite(price) &&
-            price > 0
-        ) ? price : null;
     }
 
-    /* ===== НАЛИЧИЕ ===== */
+    /* ===== ОБЪЕДИНЕНИЕ КАТАЛОГОВ ===== */
 
-    function getMarketStatus(gift, snapshot) {
+    function buildReferenceCatalog(snapshot, metadata) {
+        const byName = new Map();
 
-        if (gift.type === "regular") {
-            return 0;
+        for (const gift of metadata) {
+            if (gift.type !== "nft") continue;
+
+            const key = modelKey(
+                gift.collection,
+                gift.name
+            );
+
+            if (!byName.has(key)) {
+                byName.set(key, gift);
+            }
         }
 
-        const model = getMarketModel(
-            gift,
-            snapshot
-        );
+        const items = [];
+        const groups = new Map();
+        const seen = new Set();
 
-        if (!model) return 1;
+        let withoutImage = 0;
 
-        if (model.listings > 0) return 0;
+        for (const [collection, models] of
+            Object.entries(snapshot)) {
 
-        if (model.listings === 0) return 2;
+            for (const [name, model] of
+                Object.entries(models)) {
 
-        return 1;
+                const price = tonToStars(
+                    model.floor_ton
+                );
+
+                if (price === null) continue;
+
+                const key = modelKey(collection, name);
+
+                if (seen.has(key)) continue;
+
+                seen.add(key);
+
+                const original = byName.get(key);
+
+                const rarity =
+                    window.ShadropGifts.getRarityInfo(
+                        price,
+                        "nft"
+                    );
+
+                const gift = {
+                    ...original,
+
+                    id: original?.id ?? "market:" + key,
+
+                    type: "nft",
+
+                    collection,
+
+                    name,
+
+                    price,
+
+                    image: original?.image ?? null,
+
+                    rarity: rarity.key,
+
+                    rarity_color: rarity.color,
+
+                    rarity_name: rarity.name
+                };
+
+                if (!gift.image) {
+                    withoutImage++;
+                }
+
+                items.push(gift);
+
+                if (!groups.has(collection)) {
+                    groups.set(collection, {
+                        name: collection,
+                        image: null
+                    });
+                }
+
+                if (
+                    !groups.get(collection).image &&
+                    gift.image
+                ) {
+                    groups.get(collection).image =
+                        gift.image;
+                }
+            }
+        }
+
+        /* ===== ОБЫЧНЫЕ ПОДАРКИ ===== */
+
+        for (const gift of metadata) {
+            if (
+                gift.type === "regular" &&
+                Number.isFinite(gift.price) &&
+                gift.price > 0
+            ) {
+                items.push(gift);
+            }
+        }
+
+        return {
+            items,
+
+            collections: [...groups.values()].sort(
+                (a, b) => a.name.localeCompare(b.name)
+            ),
+
+            withoutImage
+        };
     }
 
-    /* ===== КАРТОЧКИ ПОДАРКОВ ===== */
+    /* =========================================
+       КАРТОЧКИ ПОДАРКОВ
+       ========================================= */
 
     function createGiftCard(
         gift,
@@ -178,20 +281,17 @@
             "upgrade-item"
         );
 
-        const isRegular =
-            gift.type === "regular";
+        const isRegular = gift.type === "regular";
 
         const useMarket =
-            showMarket &&
-            gift.type === "nft";
+            showMarket && gift.type === "nft";
 
         const marketModel = useMarket
             ? getMarketModel(gift, snapshot)
             : null;
 
         const unavailable =
-            useMarket &&
-            marketModel?.listings === 0;
+            useMarket && marketModel?.listings === 0;
 
         const displayPrice = useMarket
             ? getMarketPrice(gift, snapshot)
@@ -205,10 +305,14 @@
             gift.rarity_color || "#9299A8"
         );
 
+        /* ===== РЕДКОСТЬ ===== */
+
         const rarity = createElement(
             "span",
             "upgrade-item-rarity"
         );
+
+        /* ===== ИЗОБРАЖЕНИЕ ===== */
 
         const image = createElement(
             "img",
@@ -223,6 +327,8 @@
         if (gift.image) {
             image.src = gift.image;
         }
+
+        /* ===== ИНФОРМАЦИЯ ===== */
 
         const info = createElement(
             "div",
@@ -255,13 +361,10 @@
         if (unavailable) {
 
             value.textContent = "Нет в наличии";
-
             value.style.color = "#FF4141";
             value.style.fontSize = "9px";
             value.style.fontWeight = "600";
-            value.style.fontFamily =
-                '"Onest", sans-serif';
-
+            value.style.fontFamily = '"Onest", sans-serif';
             value.style.whiteSpace = "nowrap";
 
             price.append(value);
@@ -274,20 +377,14 @@
                 });
 
             if (useMarket) {
-
                 value.style.fontSize =
                     "clamp(8px, 2.5vw, 11px)";
 
-                const marketCollection =
-                    getMarketCollection(
-                        gift,
-                        snapshot
-                    );
-
                 price.title =
-                    "Справочная цена объявления Telegram Market. " +
-                    "Обновлено: " +
-                    (marketCollection?.updated_at || "—");
+                    "Справочная цена из сохранённой базы, " +
+                    "не подтверждение наличия. " +
+                    marketModel.floor_ton +
+                    " TON · 100 звёзд = 1,7066 TON";
             }
 
             const star = document.createElement("img");
@@ -308,29 +405,22 @@
                 Number.isFinite(tonPrice) &&
                 tonPrice > 0
             ) {
-
                 value.textContent =
                     tonPrice.toLocaleString("ru-RU", {
                         maximumFractionDigits: 3
                     }) + " TON";
-
             } else {
-
                 value.textContent = "Нет данных";
             }
 
             value.style.color = "#9299A8";
             value.style.fontSize = "9px";
             value.style.fontWeight = "600";
-            value.style.fontFamily =
-                '"Onest", sans-serif';
-
+            value.style.fontFamily = '"Onest", sans-serif';
             value.style.whiteSpace = "nowrap";
 
             price.append(value);
         }
-
-        /* ===== НАЗВАНИЯ ===== */
 
         if (!isRegular && gift.collection) {
             info.append(collection);
@@ -339,37 +429,29 @@
         info.append(name, price);
 
         if (gift.image_fallback) {
-
-            const fallback = createElement(
-                "small",
-                "",
-                "Базовое изображение"
+            info.append(
+                createElement(
+                    "small",
+                    "",
+                    "Базовое изображение"
+                )
             );
-
-            info.append(fallback);
         }
 
-        /* ===== НЕТ В НАЛИЧИИ ===== */
+        /* ===== НАЛИЧИЕ ===== */
 
         if (unavailable) {
-
-            card.dataset.availability =
-                "unavailable";
+            card.dataset.availability = "unavailable";
 
             card.style.setProperty(
                 "--rarity-color",
                 "#454955"
             );
 
-            image.style.filter =
-                "grayscale(100%)";
-
+            image.style.filter = "grayscale(100%)";
             image.style.opacity = "0.35";
-
             rarity.style.opacity = "0.35";
-
             name.style.opacity = "0.45";
-
             collection.style.opacity = "0.45";
 
             price.title =
@@ -377,21 +459,52 @@
 
         } else if (useMarket && marketModel?.listings > 0) {
 
-            card.dataset.availability =
-                "available";
+            card.dataset.availability = "available";
 
         } else if (useMarket) {
 
-            card.dataset.availability =
-                "unknown";
+            card.dataset.availability = "unknown";
         }
 
-        card.append(rarity, image, info);
+        /* ===== ЗАГЛУШКА ИЗОБРАЖЕНИЯ ===== */
+
+        function imagePlaceholder() {
+            const placeholder = createElement(
+                "div",
+                "upgrade-item-image",
+                "Нет изображения"
+            );
+
+            placeholder.style.cssText =
+                "display:grid;" +
+                "place-items:center;" +
+                "font:10px Onest,sans-serif;" +
+                "color:#858A98;" +
+                "text-align:center";
+
+            return placeholder;
+        }
+
+        card.append(
+            rarity,
+            gift.image ? image : imagePlaceholder(),
+            info
+        );
+
+        if (gift.image) {
+            image.addEventListener(
+                "error",
+                () => image.replaceWith(imagePlaceholder()),
+                { once: true }
+            );
+        }
 
         return card;
     }
 
-    /* ===== ВОССТАНОВЛЕНИЕ ФИЛЬТРОВ ===== */
+    /* =========================================
+       ВОССТАНОВЛЕНИЕ ФИЛЬТРОВ
+       ========================================= */
 
     function restoreFilters(dialog, page) {
 
@@ -416,7 +529,6 @@
             document.createDocumentFragment();
 
         selectors.forEach(selector => {
-
             const element =
                 inventory.querySelector(selector);
 
@@ -428,9 +540,19 @@
         });
 
         oldFilters.replaceWith(fragment);
+
+        const rarityOption = dialog.querySelector(
+            '[data-sort-value="rarity"] span'
+        );
+
+        if (rarityOption) {
+            rarityOption.textContent = "По категории цены";
+        }
     }
 
-    /* ===== ИНИЦИАЛИЗАЦИЯ КАТАЛОГА ===== */
+    /* =========================================
+       ИНИЦИАЛИЗАЦИЯ КАТАЛОГА
+       ========================================= */
 
     function initGiftBrowser(dialog) {
 
@@ -468,12 +590,9 @@
 
         restoreFilters(dialog, page);
 
-        grid.className =
-            "upgrade-items upgrade-catalog";
+        grid.className = "upgrade-items upgrade-catalog";
 
-        more.className =
-            "upgrade-sheet-done";
-
+        more.className = "upgrade-sheet-done";
         more.style.width = "100%";
         more.style.marginTop = "10px";
 
@@ -530,11 +649,12 @@
 
         let marketSnapshot = null;
         let sortedItems = [];
+        let referenceItems = [];
 
         const marketNote = createElement(
             "p",
             "upgrade-status",
-            "Справочные цены Telegram Market"
+            "Справочный каталог Telegram Market"
         );
 
         marketNote.style.margin = "0";
@@ -555,7 +675,6 @@
             );
 
             if (description) {
-
                 empty.append(
                     createElement("p", "", description)
                 );
@@ -566,43 +685,67 @@
             more.hidden = true;
         }
 
-        /* ===== СОРТИРОВКА НАЛИЧИЯ ===== */
+        /* =========================================
+           ПОИСК И СОРТИРОВКА
+           ========================================= */
 
         function buildSortedItems() {
 
-            const result = window.ShadropGifts.filter({
+            const query = normalizeName(search.value);
 
-                search: search.value,
+            const result = referenceItems.filter(gift =>
 
-                collection: selectedCollection,
+                (
+                    !query ||
+                    normalizeName(gift.name).includes(query) ||
+                    normalizeName(gift.collection).includes(query)
+                ) &&
 
-                sort: SORT_VALUES[selectedSort],
+                (
+                    selectedCollection === "all" ||
+                    gift.collection === selectedCollection
+                ) &&
 
-                minPrice,
+                (
+                    minPrice === null ||
+                    gift.price >= minPrice
+                ) &&
 
-                maxPrice,
-
-                offset: 0,
-
-                limit: Number.MAX_SAFE_INTEGER
-            });
-
-            return result.items.slice().sort(
-                (a, b) => {
-
-                    const statusA = getMarketStatus(
-                        a,
-                        marketSnapshot
-                    );
-
-                    const statusB = getMarketStatus(
-                        b,
-                        marketSnapshot
-                    );
-
-                    return statusA - statusB;
-                }
+                (
+                    maxPrice === null ||
+                    gift.price <= maxPrice
+                )
             );
+
+            if (selectedSort === "asc") {
+                result.sort((a, b) => a.price - b.price);
+            }
+
+            if (selectedSort === "desc") {
+                result.sort((a, b) => b.price - a.price);
+            }
+
+            if (selectedSort === "rarity") {
+
+                const order = {
+                    none: 0,
+                    unknown: 0,
+                    common: 1,
+                    rare: 2,
+                    epic: 3,
+                    mythic: 4,
+                    legendary: 5,
+                    exotic: 6
+                };
+
+                result.sort(
+                    (a, b) =>
+                        (order[b.rarity] ?? 0) -
+                        (order[a.rarity] ?? 0)
+                );
+            }
+
+            return result;
         }
 
         /* ===== ОТРИСОВКА ===== */
@@ -612,7 +755,6 @@
             if (!ready) return;
 
             if (reset) {
-
                 offset = 0;
 
                 grid.replaceChildren();
@@ -637,7 +779,6 @@
                 document.createDocumentFragment();
 
             items.forEach(gift => {
-
                 fragment.append(
                     createGiftCard(
                         gift,
@@ -651,11 +792,9 @@
 
             offset += items.length;
 
-            more.hidden =
-                offset >= sortedItems.length;
+            more.hidden = offset >= sortedItems.length;
 
             if (sortedItems.length === 0) {
-
                 showMessage(
                     "Ничего не найдено",
                     "Попробуйте изменить параметры поиска"
@@ -663,7 +802,9 @@
             }
         }
 
-        /* ===== КАРТОЧКИ КОЛЛЕКЦИЙ ===== */
+        /* =========================================
+           КАРТОЧКИ КОЛЛЕКЦИЙ
+           ========================================= */
 
         function createCollectionOption(item) {
 
@@ -673,17 +814,12 @@
             );
 
             button.type = "button";
-
-            button.dataset.collectionValue =
-                item.value;
+            button.dataset.collectionValue = item.value;
 
             const active =
                 selectedCollection === item.value;
 
-            button.classList.toggle(
-                "is-active",
-                active
-            );
+            button.classList.toggle("is-active", active);
 
             button.setAttribute(
                 "aria-pressed",
@@ -697,8 +833,7 @@
 
             if (item.image) {
 
-                const image =
-                    document.createElement("img");
+                const image = document.createElement("img");
 
                 image.src = item.image;
                 image.alt = "";
@@ -775,17 +910,13 @@
                 },
 
                 ...collections.map(item => ({
-
                     value: item.name,
-
                     name: item.name,
-
                     image: item.image
                 }))
             ];
 
             const filtered = options.filter(item =>
-
                 item.name.toLowerCase().includes(query)
             );
 
@@ -793,7 +924,6 @@
                 document.createDocumentFragment();
 
             filtered.forEach(item => {
-
                 fragment.append(
                     createCollectionOption(item)
                 );
@@ -802,7 +932,6 @@
             collectionList.replaceChildren(fragment);
 
             if (collectionEmpty) {
-
                 collectionEmpty.hidden =
                     filtered.length !== 0;
             }
@@ -813,7 +942,6 @@
         function syncFilters() {
 
             if (collectionLabel) {
-
                 collectionLabel.textContent =
                     selectedCollection === "all"
                         ? "Коллекции"
@@ -821,7 +949,6 @@
             }
 
             if (sortLabel) {
-
                 sortLabel.textContent =
                     SORT_LABELS[selectedSort];
             }
@@ -867,21 +994,21 @@
             });
         }
 
-        /* ===== ВЫПАДАЮЩИЕ МЕНЮ ===== */
+        /* =========================================
+           ВЫПАДАЮЩИЕ МЕНЮ
+           ========================================= */
 
         function closeMenus() {
 
             dialog.querySelectorAll(
                 "[data-upgrade-dropdown]"
             ).forEach(menu => {
-
                 menu.hidden = true;
             });
 
             dialog.querySelectorAll(
                 "[data-upgrade-menu]"
             ).forEach(button => {
-
                 button.setAttribute(
                     "aria-expanded",
                     "false"
@@ -899,17 +1026,11 @@
 
             if (!row) return;
 
-            const dialogRect =
-                dialog.getBoundingClientRect();
+            const dialogRect = dialog.getBoundingClientRect();
+            const rowRect = row.getBoundingClientRect();
+            const buttonRect = button.getBoundingClientRect();
 
-            const rowRect =
-                row.getBoundingClientRect();
-
-            const buttonRect =
-                button.getBoundingClientRect();
-
-            const top =
-                rowRect.bottom - dialogRect.top + 7;
+            const top = rowRect.bottom - dialogRect.top + 7;
 
             const height = Math.max(
                 60,
@@ -929,8 +1050,7 @@
                 `${height}px`
             );
 
-            menu.style.maxHeight =
-                `${height}px`;
+            menu.style.maxHeight = `${height}px`;
 
             if (menu.dataset.upgradeDropdown === "sort") {
 
@@ -956,8 +1076,7 @@
 
         function openMenu(type) {
 
-            const wasOpen =
-                activeMenu === type;
+            const wasOpen = activeMenu === type;
 
             closeMenus();
 
@@ -974,7 +1093,6 @@
             if (!menu || !button) return;
 
             if (type === "collections") {
-
                 if (collectionSearch) {
                     collectionSearch.value = "";
                 }
@@ -1009,12 +1127,13 @@
             positionMenu(menu, button);
         }
 
-        /* ===== ФИЛЬТР СТОИМОСТИ ===== */
+        /* =========================================
+           ФИЛЬТР СТОИМОСТИ
+           ========================================= */
 
         function readPrice(input) {
 
-            const value =
-                input?.value.trim();
+            const value = input?.value.trim();
 
             if (!value) return null;
 
@@ -1027,9 +1146,7 @@
             const max = readPrice(maxInput);
 
             const invalid =
-
                 minInput?.validity.badInput ||
-
                 maxInput?.validity.badInput ||
 
                 (
@@ -1049,7 +1166,6 @@
                 );
 
             if (invalid) {
-
                 if (priceError) {
                     priceError.hidden = false;
                 }
@@ -1065,9 +1181,7 @@
             }
 
             closeMenus();
-
             syncFilters();
-
             render();
         }
 
@@ -1077,7 +1191,6 @@
             maxPrice = null;
 
             if (minInput) minInput.value = "";
-
             if (maxInput) maxInput.value = "";
 
             if (priceError) {
@@ -1085,11 +1198,12 @@
             }
 
             syncFilters();
-
             render();
         }
 
-        /* ===== ОБНОВЛЕНИЕ КАТАЛОГА ===== */
+        /* =========================================
+           ЗАГРУЗКА КАТАЛОГА
+           ========================================= */
 
         async function loadCatalog() {
 
@@ -1098,62 +1212,62 @@
             loading = true;
 
             if (!ready) {
-
-                showMessage(
-                    "Загрузка подарков..."
-                );
+                showMessage("Загрузка подарков...");
             }
 
             try {
 
-                await window.ShadropGifts.load();
+                const [metadata, freshSnapshot] =
+                    await Promise.all([
 
-                const freshSnapshot =
-                    await loadMarketSnapshot();
+                        window.ShadropGifts.load(),
 
-                if (freshSnapshot) {
+                        loadMarketSnapshot()
+                    ]);
 
-                    marketSnapshot =
-                        freshSnapshot;
+                const result = buildReferenceCatalog(
+                    freshSnapshot,
+                    metadata
+                );
 
-                    const count = Object.values(
-                        freshSnapshot.collections
-                    ).filter(
-                        item => item?.complete
-                    ).length;
+                marketSnapshot = freshSnapshot;
 
-                    marketNote.textContent =
-                        `Telegram Market · ${count} коллекций`;
+                referenceItems = result.items;
 
-                    marketNote.title =
-                        "Последнее сохранение базы: " +
-                        (freshSnapshot.updated_at || "—") +
-                        ". Фильтры используют исходные цены каталога.";
+                collections = result.collections;
 
-                    console.log(
-                        "[SHADROP Market]",
-                        "Коллекций:", count,
-                        "Обновлено:",
-                        freshSnapshot.updated_at
-                    );
-
-                } else {
-
-                    marketNote.textContent =
-                        marketSnapshot
-                            ? "Показаны последние сохранённые цены"
-                            : "Справочные цены недоступны";
+                if (
+                    selectedCollection !== "all" &&
+                    !collections.some(
+                        item => item.name === selectedCollection
+                    )
+                ) {
+                    selectedCollection = "all";
                 }
 
-                collections =
-                    window.ShadropGifts.getCollections();
+                const nftCount = referenceItems.filter(
+                    gift => gift.type === "nft"
+                ).length;
+
+                marketNote.textContent =
+                    `Справочный каталог · ` +
+                    `${collections.length} коллекций · ` +
+                    `${nftCount} NFT`;
+
+                marketNote.title =
+                    "Цены из сохранённого файла; " +
+                    "наличие и актуальность не гарантированы.";
+
+                console.log("[SHADROP Market]", {
+                    collections: collections.length,
+                    nft: nftCount,
+                    withoutImage: result.withoutImage
+                });
 
                 ready = true;
 
                 render();
-
                 renderCollections();
-
                 syncFilters();
 
             } catch (error) {
@@ -1167,8 +1281,16 @@
 
                     showMessage(
                         "Не удалось загрузить подарки",
-                        "Попробуйте открыть окно повторно"
+                        "Проверьте market_prices.json и " +
+                        "catalog_export/gifts.json, затем " +
+                        "откройте окно повторно"
                     );
+
+                } else {
+
+                    marketNote.textContent =
+                        "Не удалось обновить справочные цены; " +
+                        "показана предыдущая копия";
                 }
 
             } finally {
@@ -1177,7 +1299,9 @@
             }
         }
 
-        /* ===== ОБРАБОТЧИКИ ===== */
+        /* =========================================
+           ОБРАБОТЧИКИ
+           ========================================= */
 
         search.addEventListener(
             "input",
@@ -1223,9 +1347,7 @@
                     collectionOption.dataset.collectionValue;
 
                 closeMenus();
-
                 syncFilters();
-
                 render();
 
                 return;
@@ -1237,33 +1359,26 @@
 
             if (sortOption) {
 
-                const value =
-                    sortOption.dataset.sortValue;
+                const value = sortOption.dataset.sortValue;
 
                 if (Object.hasOwn(SORT_VALUES, value)) {
                     selectedSort = value;
                 }
 
                 closeMenus();
-
                 syncFilters();
-
                 render();
 
                 return;
             }
 
             if (target.closest(".upgrade-price-apply")) {
-
                 applyPrice();
-
                 return;
             }
 
             if (target.closest(".upgrade-price-reset")) {
-
                 resetPrice();
-
                 return;
             }
 
@@ -1271,7 +1386,6 @@
                 activeMenu &&
                 !target.closest("[data-upgrade-dropdown]")
             ) {
-
                 closeMenus();
             }
         });
@@ -1283,9 +1397,7 @@
                 event => {
 
                     if (event.key === "Enter") {
-
                         event.preventDefault();
-
                         applyPrice();
                     }
                 }
@@ -1297,7 +1409,6 @@
         open.addEventListener("click", () => {
 
             if (!dialog.open) {
-
                 dialog.showModal();
             }
 
@@ -1319,9 +1430,7 @@
         dialog.addEventListener("cancel", event => {
 
             if (activeMenu) {
-
                 event.preventDefault();
-
                 closeMenus();
             }
         });
@@ -1331,7 +1440,9 @@
         syncFilters();
     }
 
-    /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
+    /* =========================================
+       ИНИЦИАЛИЗАЦИЯ
+       ========================================= */
 
     function init() {
 
@@ -1341,16 +1452,13 @@
     }
 
     window.ShadropGiftsUI = Object.freeze({
-
         createGiftCard
     });
 
     const observer = new MutationObserver(init);
 
     observer.observe(document.body, {
-
         childList: true,
-
         subtree: true
     });
 
