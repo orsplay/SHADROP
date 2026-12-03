@@ -11,9 +11,9 @@
 
     root.dataset.auth = "pending";
 
-    function init() {
+    function showAccessScreen() {
 
-        const telegram = window.Telegram?.WebApp;
+        root.dataset.auth = "denied";
 
         const screen = document.createElement("section");
 
@@ -27,6 +27,7 @@
                 </div>
 
                 <div class="sd-auth-icon">
+
                     <svg
                         viewBox="0 0 24 24"
                         fill="none"
@@ -47,6 +48,7 @@
 
                         <circle cx="12" cy="16" r="1"/>
                     </svg>
+
                 </div>
 
                 <h1 class="sd-auth-title">
@@ -74,36 +76,39 @@
         `;
 
         document.body.appendChild(screen);
+    }
 
-        if (!telegram?.initData) {
+    /* ===== ПРОВЕРКА ЗАПУСКА ===== */
 
-            root.dataset.auth = "denied";
+    function init() {
+
+        const telegram = window.Telegram?.WebApp;
+
+        const isTelegram = Boolean(
+            telegram?.initData
+        );
+
+        if (isTelegram) {
+
+            root.dataset.auth = "granted";
+
+            telegram.ready();
+
+            console.log(
+                "[SHADROP] Telegram Mini App detected"
+            );
+
+            window.dispatchEvent(
+                new Event("resize")
+            );
 
             return;
         }
 
-        telegram.ready();
-
-        const title = screen.querySelector(
-            ".sd-auth-title"
-        );
-
-        const description = screen.querySelector(
-            ".sd-auth-description"
-        );
-
-        title.textContent = "TELEGRAM ПОДКЛЮЧЁН";
-
-        description.textContent =
-            "Серверная авторизация пока недоступна.";
-
-        root.dataset.auth = "denied";
-
-        console.log("[SHADROP]", {
-            telegramConnected: true,
-            serverAuthenticated: false
-        });
+        showAccessScreen();
     }
+
+    /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
 
     if (document.readyState === "loading") {
 
