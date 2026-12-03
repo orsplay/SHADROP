@@ -11,6 +11,9 @@
 
     root.dataset.auth = "pending";
 
+
+    /* ===== ЭКРАН АВТОРИЗАЦИИ ===== */
+
     function createAuthScreen() {
 
         const screen = document.createElement("section");
@@ -45,6 +48,7 @@
                         <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
 
                         <circle cx="12" cy="16" r="1"/>
+
                     </svg>
 
                 </div>
@@ -54,11 +58,12 @@
                 </h1>
 
                 <p class="sd-auth-description">
-                    Проверяем авторизацию Telegram...
+                    Проверяем подключение Telegram...
                 </p>
 
                 <a
                     class="sd-auth-button"
+                    href="https://t.me/${BOT_USERNAME}"
                     hidden
                     rel="noopener noreferrer"
                 >
@@ -76,6 +81,9 @@
 
         return screen;
     }
+
+
+    /* ===== ПРОВЕРКА TELEGRAM ===== */
 
     async function init() {
 
@@ -95,37 +103,81 @@
 
         const telegram = window.Telegram?.WebApp;
 
+
+        /* ===== ДИАГНОСТИКА ===== */
+
+        const diagnostics = {
+
+            available: Boolean(telegram),
+
+            platform: telegram?.platform || "unknown",
+
+            version: telegram?.version || "unknown",
+
+            hasInitData: Boolean(telegram?.initData),
+
+            githubPages:
+                location.hostname.endsWith(".github.io")
+
+        };
+
+        console.log(
+            "[SHADROP TELEGRAM]",
+            diagnostics
+        );
+
+
+        /* ===== ОГРАНИЧЕНИЕ ДОСТУПА ===== */
+
         function denyAccess(message) {
 
             root.dataset.auth = "denied";
 
-            title.textContent = "ДОСТУП ОГРАНИЧЕН";
+            title.textContent =
+                "ДОСТУП ОГРАНИЧЕН";
 
             description.textContent = message;
 
-            if (
-                BOT_USERNAME !== "YOUR_BOT_USERNAME" &&
-                /^[a-zA-Z0-9_]+$/.test(BOT_USERNAME)
-            ) {
-
-                button.href =
-                    `https://t.me/${BOT_USERNAME}`;
-
-                button.hidden = false;
-            }
+            button.hidden = false;
         }
+
+
+        /* ===== НЕТ ДАННЫХ TELEGRAM ===== */
 
         if (!telegram?.initData) {
 
             denyAccess(
-                "SHADROP доступен только внутри Telegram. " +
-                "Открой приложение через нашего бота."
+                "Telegram не передал данные запуска. " +
+                "Платформа: " + diagnostics.platform + ". " +
+                "Открой приложение через кнопку Open app."
             );
 
             return;
         }
 
         telegram.ready();
+
+
+        /* ===== GITHUB PAGES ===== */
+
+        if (diagnostics.githubPages) {
+
+            root.dataset.auth = "denied";
+
+            title.textContent =
+                "TELEGRAM ПОДКЛЮЧЁН";
+
+            description.textContent =
+                "Данные Telegram получены. " +
+                "Сервер авторизации пока не подключён.";
+
+            button.hidden = true;
+
+            return;
+        }
+
+
+        /* ===== СЕРВЕРНАЯ АВТОРИЗАЦИЯ ===== */
 
         try {
 
@@ -173,7 +225,9 @@
                 "[SHADROP AUTH] Авторизация успешна"
             );
 
-            window.dispatchEvent(new Event("resize"));
+            window.dispatchEvent(
+                new Event("resize")
+            );
 
         } catch (error) {
 
@@ -183,11 +237,14 @@
             );
 
             denyAccess(
-                "Не удалось подтвердить авторизацию. " +
-                "Закрой приложение и открой его через Telegram."
+                "Ошибка подключения к серверу: " +
+                error.message
             );
         }
     }
+
+
+    /* ===== ЗАПУСК ===== */
 
     if (document.readyState === "loading") {
 
