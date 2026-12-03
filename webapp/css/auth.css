@@ -1,0 +1,113 @@
+/* ========================================
+   SHADROP — AUTH SCREEN
+   ======================================== */
+
+html:not([data-auth="granted"]) .screen,
+html:not([data-auth="granted"]) .bottom-nav {
+    display: none !important;
+}
+
+.sd-auth-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #0D1017;
+    padding: 24px;
+
+    color: #FFFFFF;
+    font-family: "Onest", sans-serif;
+}
+
+.sd-auth-screen[hidden] {
+    display: none !important;
+}
+
+.sd-auth-content {
+    width: 100%;
+    max-width: 340px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.sd-auth-logo {
+    font-family: "Russo One", sans-serif;
+    font-size: 32px;
+    margin-bottom: 48px;
+}
+
+.sd-auth-logo span {
+    color: #FFCD00;
+}
+
+.sd-auth-icon {
+    width: 90px;
+    height: 90px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    background: #1B1F29;
+
+    color: #FFCD00;
+    margin-bottom: 24px;
+}
+
+.sd-auth-icon svg {
+    width: 42px;
+    height: 42px;
+}
+
+.sd-auth-title {
+    font-family: "Russo One", sans-serif;
+    font-size: 19px;
+    font-weight: 400;
+    margin: 0 0 12px;
+}
+
+.sd-auth-description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #9299A8;
+    margin: 0 0 24px;
+}
+
+.sd-auth-button {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 16px;
+
+    background: #FFCD00;
+    color: #0D1017;
+
+    font-family: "Russo One", sans-serif;
+    font-size: 13px;
+
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sd-auth-button[hidden] {
+    display: none !important;
+}
+
+.sd-auth-footer {
+    margin-top: 40px;
+    color: #555B68;
+    font-size: 11px;
+}
