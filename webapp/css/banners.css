@@ -16,6 +16,7 @@
     isolation: isolate;
 }
 
+
 /* ===== ЛЕНТА БАННЕРОВ ===== */
 
 .sd-banner-track {
@@ -30,35 +31,178 @@
     will-change: transform;
 }
 
+
 /* ===== ОТДЕЛЬНЫЙ БАННЕР ===== */
 
-.sd-banner-slide {
+.sd-banner-carousel .sd-banner-slide {
     position: relative;
 
     flex: 0 0 100%;
 
     width: 100%;
+    min-width: 100%;
     height: 100%;
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
 
     overflow: hidden;
+
+    border: none;
+    border-radius: 20px;
+
+    isolation: isolate;
 }
 
-/* ===== ИЗОБРАЖЕНИЯ ===== */
 
-.sd-banner-slide img {
+/* ===== ФОНОВОЕ ИЗОБРАЖЕНИЕ ===== */
+
+.sd-banner-carousel .sd-banner-slide > img {
+    position: absolute;
+
+    inset: 0;
+
     display: block;
 
     width: 100%;
     height: 100%;
 
+    max-width: none;
+    max-height: none;
+
     object-fit: cover;
     object-position: center;
+
+    transform: none;
+
+    z-index: 0;
 
     user-select: none;
     -webkit-user-drag: none;
 
     pointer-events: none;
 }
+
+
+/* ===== ЗАТЕМНЕНИЕ ПЕРВОГО БАННЕРА ===== */
+
+.sd-banner-carousel .sd-banner::before {
+    display: none;
+}
+
+.sd-banner-carousel .sd-banner::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.65) 0%,
+        rgba(0, 0, 0, 0.25) 55%,
+        transparent 100%
+    );
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+
+/* ===== НАДПИСИ ПОВЕРХ БАННЕРА ===== */
+
+.sd-banner-carousel .sd-banner-copy {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 14px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 10px;
+
+    z-index: 3;
+}
+
+
+/* ===== МАЛЕНЬКИЙ ЗАГОЛОВОК ===== */
+
+.sd-banner-carousel .sd-banner-copy small {
+    display: block;
+
+    margin: 0;
+
+    color: #FFCD00;
+
+    font-family: "Science Gothic", sans-serif;
+    font-size: clamp(11px, 3.5vw, 14px);
+    font-weight: 800;
+
+    line-height: 1.1;
+}
+
+
+/* ===== ОСНОВНОЙ ЗАГОЛОВОК ===== */
+
+.sd-banner-carousel .sd-banner-copy h1 {
+    margin: 0;
+
+    color: #FFFFFF;
+
+    font-family: "Science Gothic", sans-serif;
+    font-size: clamp(21px, 6.3vw, 28px);
+    font-weight: 800;
+
+    line-height: 1.05;
+
+    letter-spacing: -0.5px;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+/* ===== ЖЁЛТАЯ КНОПКА ===== */
+
+.sd-banner-carousel .sd-banner-copy button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-height: 36px;
+
+    margin: 0;
+    padding: 0 18px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: #FFCD00;
+    color: #0D1017;
+
+    font-family: "Science Gothic", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    transition: transform 0.2s ease;
+}
+
+.sd-banner-carousel .sd-banner-copy button:active {
+    transform: scale(0.96);
+}
+
 
 /* ===== ИНДИКАТОРЫ ===== */
 
@@ -101,9 +245,28 @@
     background: #FFCD00;
 }
 
+
+/* ===== АДАПТАЦИЯ ===== */
+
+@media (max-width: 350px) {
+
+    .sd-banner-carousel .sd-banner-copy {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .sd-banner-carousel .sd-banner-copy button {
+        min-height: 30px;
+        font-size: 11px;
+    }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
+
     .sd-banner-track,
     .sd-banner-dot {
         transition: none;
     }
+
 }

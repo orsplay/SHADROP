@@ -36,6 +36,7 @@
 
         dotsContainer.replaceChildren();
 
+
         /* ===== ПЕРЕКЛЮЧЕНИЕ ===== */
 
         function goToSlide(index) {
@@ -65,6 +66,7 @@
             });
         }
 
+
         /* ===== СОЗДАНИЕ ИНДИКАТОРОВ ===== */
 
         slides.forEach((slide, index) => {
@@ -91,9 +93,16 @@
             dotsContainer.hidden = true;
         }
 
+
         /* ===== СВАЙПЫ ===== */
 
         track.addEventListener("pointerdown", event => {
+
+            // Не перехватываем нажатия на кнопки и ссылки.
+
+            if (event.target.closest("button, a")) {
+                return;
+            }
 
             if (pointerId !== null) return;
 
@@ -105,6 +114,7 @@
             track.setPointerCapture(pointerId);
 
         });
+
 
         track.addEventListener("pointerup", event => {
 
@@ -134,15 +144,25 @@
 
         });
 
+
         track.addEventListener("pointercancel", () => {
             pointerId = null;
         });
+
+
+        track.addEventListener("lostpointercapture", () => {
+            pointerId = null;
+        });
+
 
         /* ===== ПЕРВЫЙ БАННЕР ===== */
 
         goToSlide(0);
 
     }
+
+
+    /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
 
     if (document.readyState === "loading") {
 
