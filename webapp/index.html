@@ -32,7 +32,7 @@
 
   <script>
 
-    const version = "1.1.27";
+    const version = "1.1.28";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=${version}">
@@ -43,6 +43,7 @@
       <link rel="stylesheet" href="css/gifts.css?v=${version}">
       <link rel="stylesheet" href="css/upgrade.css?v=${version}">
       <link rel="stylesheet" href="css/auth.css?v=${version}">
+      <link rel="stylesheet" href="css/banners.css?v=${version}">
 
       <script defer src="js/gifts.js?v=${version}"><\/script>
       <script defer src="js/case-config.js?v=${version}"><\/script>
@@ -54,6 +55,7 @@
       <script defer src="js/gifts-ui.js?v=${version}"><\/script>
       <script defer src="js/balance.js?v=${version}"><\/script>
       <script defer src="js/telegram-access.js?v=${version}"><\/script>
+      <script defer src="js/banners.js?v=${version}"><\/script>
     `);
 
   </script>
@@ -131,36 +133,39 @@
 
       <!-- ===== БАННЕР ===== -->
 
-      <div class="sd-banner">
+<div class="sd-banner-carousel" id="bannerCarousel">
 
-        <img
-          class="sd-banner-art"
-          src="assets/icons/banners/weekly.png"
-          alt=""
-          onerror="this.hidden=true"
-        >
+  <div class="sd-banner-track" id="bannerTrack">
 
-        <div class="sd-banner-copy">
+    <div class="sd-banner-slide">
+      <img
+        src="assets/icons/banners/banner-1.webp"
+        alt="Коллекция недели"
+        draggable="false"
+      >
+    </div>
 
-          <small>КОЛЛЕКЦИЯ НЕДЕЛИ</small>
+    <div class="sd-banner-slide">
+      <img
+        src="assets/icons/banners/banner-2.webp"
+        alt="Коллекция подарков"
+        draggable="false"
+      >
+    </div>
 
-          <h1>
-            УНИКАЛЬНЫЙ<br>
-            ДРОП!
-          </h1>
+    <div class="sd-banner-slide">
+      <img
+        src="assets/icons/banners/banner-3.webp"
+        alt="Новости SHADROP"
+        draggable="false"
+      >
+    </div>
 
-          <button
-            type="button"
-            onclick="document.querySelector('.nav-item[data-page=cases]').click()">
+  </div>
 
-            ПЕРЕЙТИ
+  <div class="sd-banner-dots" id="bannerDots"></div>
 
-          </button>
-
-        </div>
-
-      </div>
-
+</div>
 
 <!-- ===== LIVE WINS ===== -->
 

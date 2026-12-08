@@ -1,0 +1,109 @@
+/* ========================================
+   SHADROP — BANNER CAROUSEL
+   ======================================== */
+
+.sd-banner-carousel {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 2.2 / 1;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+    background: #171A23;
+
+    isolation: isolate;
+}
+
+/* ===== ЛЕНТА БАННЕРОВ ===== */
+
+.sd-banner-track {
+    display: flex;
+
+    width: 100%;
+    height: 100%;
+
+    transition: transform 0.35s ease;
+
+    touch-action: pan-y;
+    will-change: transform;
+}
+
+/* ===== ОТДЕЛЬНЫЙ БАННЕР ===== */
+
+.sd-banner-slide {
+    position: relative;
+
+    flex: 0 0 100%;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+}
+
+/* ===== ИЗОБРАЖЕНИЯ ===== */
+
+.sd-banner-slide img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    pointer-events: none;
+}
+
+/* ===== ИНДИКАТОРЫ ===== */
+
+.sd-banner-dots {
+    position: absolute;
+
+    bottom: 10px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    z-index: 5;
+}
+
+.sd-banner-dot {
+    width: 6px;
+    height: 6px;
+
+    padding: 0;
+    border: none;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    cursor: pointer;
+
+    transition:
+        width 0.25s ease,
+        background 0.25s ease;
+}
+
+.sd-banner-dot.is-active {
+    width: 18px;
+
+    background: #FFCD00;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sd-banner-track,
+    .sd-banner-dot {
+        transition: none;
+    }
+}
