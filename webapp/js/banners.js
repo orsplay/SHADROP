@@ -5,6 +5,9 @@
 (function () {
     "use strict";
 
+    // Интервал автоматического переключения
+    const AUTO_SLIDE_DELAY = 5000;
+
     function init() {
 
         const carousel = document.getElementById(
@@ -33,11 +36,12 @@
         let startX = 0;
         let startY = 0;
         let pointerId = null;
+        let autoSlideTimer = null;
 
         dotsContainer.replaceChildren();
 
 
-        /* ===== ПЕРЕКЛЮЧЕНИЕ ===== */
+        /* ===== ПЕРЕКЛЮЧЕНИЕ БАННЕРОВ ===== */
 
         function goToSlide(index) {
 
@@ -67,6 +71,40 @@
         }
 
 
+        /* ===== АВТОМАТИЧЕСКОЕ ПЕРЕЛИСТЫВАНИЕ ===== */
+
+        function startAutoSlide() {
+
+            stopAutoSlide();
+
+            if (slides.length <= 1) return;
+
+            autoSlideTimer = setInterval(() => {
+
+                if (
+                    !document.hidden &&
+                    carousel.offsetWidth > 0 &&
+                    pointerId === null
+                ) {
+
+                    goToSlide(currentIndex + 1);
+
+                }
+
+            }, AUTO_SLIDE_DELAY);
+
+        }
+
+
+        function stopAutoSlide() {
+
+            clearInterval(autoSlideTimer);
+
+            autoSlideTimer = null;
+
+        }
+
+
         /* ===== СОЗДАНИЕ ИНДИКАТОРОВ ===== */
 
         slides.forEach((slide, index) => {
@@ -82,7 +120,11 @@
             );
 
             dot.addEventListener("click", () => {
+
                 goToSlide(index);
+
+                startAutoSlide();
+
             });
 
             dotsContainer.appendChild(dot);
@@ -94,17 +136,21 @@
         }
 
 
-        /* ===== СВАЙПЫ ===== */
+        /* ===== НАЧАЛО СВАЙПА ===== */
 
         track.addEventListener("pointerdown", event => {
 
-            // Не перехватываем нажатия на кнопки и ссылки.
+            // Не перехватываем кнопки и ссылки.
 
             if (event.target.closest("button, a")) {
                 return;
             }
 
             if (pointerId !== null) return;
+
+            if (event.button !== 0) return;
+
+            stopAutoSlide();
 
             pointerId = event.pointerId;
 
@@ -116,6 +162,8 @@
         });
 
 
+        /* ===== ЗАВЕРШЕНИЕ СВАЙПА ===== */
+
         track.addEventListener("pointerup", event => {
 
             if (event.pointerId !== pointerId) return;
@@ -126,38 +174,69 @@
             pointerId = null;
 
             if (
-                Math.abs(differenceX) < 40 ||
-                Math.abs(differenceX) < Math.abs(differenceY)
+                Math.abs(differenceX) >= 40 &&
+                Math.abs(differenceX) > Math.abs(differenceY)
             ) {
-                return;
+
+                if (differenceX < 0) {
+
+                    goToSlide(currentIndex + 1);
+
+                } else {
+
+                    goToSlide(currentIndex - 1);
+
+                }
+
             }
 
-            if (differenceX < 0) {
-
-                goToSlide(currentIndex + 1);
-
-            } else {
-
-                goToSlide(currentIndex - 1);
-
-            }
+            startAutoSlide();
 
         });
 
 
+        /* ===== ОТМЕНА СВАЙПА ===== */
+
         track.addEventListener("pointercancel", () => {
+
             pointerId = null;
+
+            startAutoSlide();
+
         });
 
 
         track.addEventListener("lostpointercapture", () => {
+
             pointerId = null;
+
+            startAutoSlide();
+
+        });
+
+
+        /* ===== ОСТАНОВКА В ФОНОВОМ РЕЖИМЕ ===== */
+
+        document.addEventListener("visibilitychange", () => {
+
+            if (document.hidden) {
+
+                stopAutoSlide();
+
+            } else {
+
+                startAutoSlide();
+
+            }
+
         });
 
 
         /* ===== ПЕРВЫЙ БАННЕР ===== */
 
         goToSlide(0);
+
+        startAutoSlide();
 
     }
 
