@@ -143,7 +143,7 @@
     color: #FFCD00;
 
     font-family: "Science Gothic", sans-serif;
-    font-size: clamp(11px, 3.5vw, 14px);
+    font-size: 11px !important;
     font-weight: 800;
 
     line-height: 1.1;
@@ -152,20 +152,21 @@
 
 /* ===== ОСНОВНОЙ ЗАГОЛОВОК ===== */
 
+/* ===== ОСНОВНОЙ ЗАГОЛОВОК ===== */
+
 .sd-banner-carousel .sd-banner-copy h1 {
     margin: 0;
 
     color: #FFFFFF;
 
-    font-family: "Unbounded", sans-serif;
-    font-size: clamp(21px, 6.3vw, 28px);
+    font-family: "Unbounded", sans-serif !important;
+    font-size: clamp(14px, 4.5vw, 19px) !important;
     font-weight: 800;
 
-    line-height: 1.05;
-
+    line-height: 1.15;
     letter-spacing: -0.5px;
 
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 
