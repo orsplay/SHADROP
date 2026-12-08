@@ -270,3 +270,32 @@
     }
 
 }
+
+/* ===== ИСПРАВЛЕНИЕ ИНДИКАТОРОВ ===== */
+
+.sd-banner-carousel .sd-banner-dots {
+    bottom: 8px;
+    gap: 5px;
+}
+
+.sd-banner-carousel .sd-banner-dots .sd-banner-dot {
+    width: 5px !important;
+    height: 5px !important;
+
+    min-width: 0 !important;
+    min-height: 0 !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    border: none !important;
+    border-radius: 999px !important;
+
+    background: rgba(255, 255, 255, 0.45) !important;
+    box-shadow: none !important;
+}
+
+.sd-banner-carousel .sd-banner-dots .sd-banner-dot.is-active {
+    width: 16px !important;
+    background: #FFCD00 !important;
+}
