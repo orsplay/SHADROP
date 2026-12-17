@@ -1859,22 +1859,11 @@
 .upgrade-page .upgrade-reset { padding: 0; pointer-events: auto; }
 .upgrade-reset.has-choice svg { display: none; }
 .upgrade-reset.has-choice::after { content: "↺"; font: 22px Arial; color: #ffcd00; }
-.upgrade-clear {
-    position: absolute;
-    top: 32%;
-    right: 4px;
-    background: transparent;
-    border: 0;
-    padding: 0;
-    color: #ccc;
-    font: 20px/32px Arial;
-    width: 30px;
-}
+
 .upgrade-page .upgrade-reset:active { transform: translate(-50%, -50%); }
-.upgrade-clear:has(+ .upgrade-clear) { right: calc(50% + 15px); }
 .upgrade-page .upgrade-select-card:has(img) .upgrade-card-description {
     font-size: 10px;
-    color: #ffdc65;
+    color: #ffffff;
 }
 .upgrade-page .upgrade-item[role="button"] { cursor: pointer; }
 .upgrade-page .upgrade-chance { font-size: clamp(8px, calc(var(--upgrade-wheel-size, 180px) * .05), 12px); }
@@ -1887,7 +1876,7 @@
 .upgrade-page .upgrade-wheel-center {
     inset: 10%;
     background: radial-gradient(circle, color-mix(in srgb,var(--prize-color) 25%,#151821), #141720 72%);
-    --rim: var(--result, #ffcd00);
+    --rim: var(--result, var(--prize-color));
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rim) 38%, transparent),
         inset 0 0 10cqi color-mix(in srgb, var(--rim) 19%, transparent),
         0 0 5cqi color-mix(in srgb, var(--rim) 24%, transparent);
@@ -1914,14 +1903,18 @@
     column-gap:6px; row-gap:1px; border-radius:17px;
 }
 .upgrade-selection .upgrade-card-title { grid-column:1/-1; justify-self:start; font-size:clamp(8px,2.4vw,10px); color:#bec2d0; }
-.upgrade-selection .upgrade-select-card:nth-child(2):has(img) { border-color:#ffcd0080; background:linear-gradient(130deg,#171923,#322a17); }
+.upgrade-selection .upgrade-select-card:has(img) {
+    border-color: color-mix(in srgb, var(--rarity-color) 66%, transparent);
+    background: linear-gradient(130deg,#171923,color-mix(in srgb,var(--rarity-color) 18%,#151720));
+}
+.upgrade-selection .upgrade-select-card:has(img)::before {
+    background: linear-gradient(0deg,color-mix(in srgb,var(--rarity-color) 35%,transparent),transparent 95%);
+}
 .upgrade-page .upgrade-selection .upgrade-add { width:100%; max-width:49px; height:100%; max-height:49px; }
 .upgrade-page .upgrade-selection .upgrade-add:not(:has(img)) { width:34px; height:34px; }
 .upgrade-page .upgrade-selection .upgrade-card-description { text-align:left; color:white; font-size:12px; font-weight:700; }
 .upgrade-card-description span,.upgrade-card-description b { display:block; overflow:hidden; text-overflow:ellipsis; }
-.upgrade-card-description b { color:#ffcd00; font:650 12px var(--button); margin-top:3px; }
-.upgrade-page .upgrade-selection .upgrade-clear { top:0; right:1px; height:26px; line-height:26px; font-size:17px; }
-.upgrade-page .upgrade-selection .upgrade-clear:has(+ .upgrade-clear) { right:calc(50% + 6px); }
+.upgrade-card-description b { color:color-mix(in srgb,var(--rarity-color) 78%,white); font:650 12px var(--button); margin-top:3px; }
 .upgrade-page .upgrade-reset { width:29px; height:29px; }
 .upgrade-page .upgrade-filters { margin:2px 0; gap:5px; }
 .upgrade-page .upgrade-factor { font:650 10px var(--button); color:#ffcd00; max-width:58px; overflow:hidden; text-overflow:ellipsis; }
@@ -1931,7 +1924,11 @@
     border:1px solid #ffffff0f; background:linear-gradient(#242836,#171a23); color:white;
     font:600 10px var(--button); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .upgrade-pick img { display:block; width:100%; height:34px; object-fit:contain; }
-.upgrade-pick[aria-pressed=true] { border-color:#ffcd00; background:linear-gradient(#433619,#211d18); color:#ffcd00; }
+.upgrade-pick[aria-pressed=true] {
+    border-color:var(--rarity-color);
+    background:color-mix(in srgb,var(--rarity-color) 18%,#151720);
+    color:color-mix(in srgb,var(--rarity-color) 75%,white);
+}
 .upgrade-page[data-fit] .upgrade-brand { margin:8px 0 0; }
 .upgrade-page[data-fit="short"] .upgrade-brand { margin:0; }
 .upgrade-page[data-fit="short"] .upgrade-selection .upgrade-select-card { height:70px; padding-block:4px; }

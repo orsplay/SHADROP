@@ -32,6 +32,11 @@
     const prompt = find(".upgrade-prompt");
     const filters = find(".upgrade-filters");
 
+    function giftColor(gift) {
+      const color = gift?.rarity_color;
+      return color && color !== "transparent" ? color : "#9299A8";
+    }
+
     function syncPicks(source, target) {
       if (lastBase !== source || (target && ![...picks.children].some(b => b.gift === target))) {
         lastBase = source;
@@ -57,6 +62,7 @@
           const ratio = source ? gift.price / source.price : 0;
           button.append(image, source ? "×" + formatPrice(ratio) : formatPrice(gift.price) + " ★");
           button.addEventListener("click", () => select(source ? 1 : 0, gift));
+          button.style.setProperty("--rarity-color", giftColor(gift));
           button.gift = gift;
           picks.append(button);
         }
@@ -107,7 +113,7 @@
         const image = new Image();
         image.src = gift.image;
         image.alt = gift.name;
-        icon.style.setProperty("--rarity-color", gift.rarity_color || "#ffcd00");
+        card.style.setProperty("--rarity-color", giftColor(gift));
         icon.append(image);
         const price = document.createElement("b");
         price.textContent = formatPrice(gift.price) + " ★";
@@ -116,6 +122,7 @@
         description.replaceChildren(name, price);
         card.title = [gift.collection, description.textContent].filter(Boolean).join(" · ");
       } else {
+        card.style.removeProperty("--rarity-color");
         icon.append(plusIcons[i]);
         description.textContent = descriptions[i];
         card.removeAttribute("title");
@@ -137,7 +144,7 @@
         if (target) prize.src = target.image;
         else prize.removeAttribute("src");
         prize.alt = target?.name || "";
-        wheel.style.setProperty("--prize-color", target?.rarity_color || "#ffcd00");
+        wheel.style.setProperty("--prize-color", target ? giftColor(target) : "#ffcd00");
       }
       filters.hidden = !source;
       summary.hidden = !source || !target;
@@ -153,10 +160,7 @@
       range.setAttribute("aria-valuetext", "×" + range.value);
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
       pointer.style.removeProperty("transform");
-      cards.forEach((card, i) => {
-        card.disabled = spinning;
-        card.parentElement.querySelectorAll(".upgrade-clear")[i].hidden = !gifts[i] || spinning;
-      });
+      cards.forEach(card => { card.disabled = spinning; });
       controls.forEach(button => {
         const active = Number(button.dataset.multiplier) === activeMultiplier;
         button.disabled = !source || spinning;
@@ -175,19 +179,6 @@
       displayGift(cards[i], i);
       update();
     }
-
-    cards.forEach((card, i) => {
-      const clear = document.createElement("button");
-      clear.type = "button";
-      clear.className = "upgrade-clear";
-      clear.setAttribute("aria-label", i ? "Убрать цель" : "Убрать исходный подарок");
-      clear.textContent = "×";
-      clear.hidden = true;
-      clear.addEventListener("click", () => select(i, null));
-      card.parentElement.append(clear);
-    });
-
-
 
     function open(i) {
       if (spinning) return;
