@@ -1,3 +1,14 @@
+/* Keep the upgrade screen aligned with the fixed header when iOS pans the document. */
+.screen > #upgradePageContainer:not([hidden]) {
+    position: fixed;
+    top: calc(var(--header-height, 170px) + 16px);
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    width: calc(100% - 24px);
+    max-width: 376px;
+}
+
 /* fitUpgrade already reserves the space above the fixed navigation. */
 .screen:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
     padding-bottom: 0;

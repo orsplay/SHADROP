@@ -1131,21 +1131,14 @@
         return;
       }
 
-      const nav = document.querySelector(".bottom-nav");
+      // Modal keyboards can temporarily pan or resize the visual viewport.
+      if (page.querySelector("dialog[open]")) return;
       const wheel = page.querySelector(".upgrade-wheel");
-
       if (!wheel) return;
 
       const pageRect = page.getBoundingClientRect();
-
-      const bottom = nav
-        ? nav.getBoundingClientRect().top
-        : window.innerHeight - 90;
-
-      const available = Math.max(
-        0,
-        bottom - pageRect.top - window.scrollY - 8
-      );
+      const bottom = navigation?.getBoundingClientRect().top ?? window.innerHeight - 90;
+      const available = Math.max(0, bottom - pageRect.top - 8);
 
       const fit = available < 470 ? "short" : available < 515 ? "compact" : available < 705 ? "large" : "";
       if (fit) {
@@ -1217,13 +1210,19 @@
        НАБЛЮДЕНИЕ ЗА РАЗМЕРАМИ
     ======================================== */
 
+    const navigation = document.querySelector(".bottom-nav");
+    const header = document.querySelector(".screen .topbar");
     on(window, "resize", fitUpgrade);
-    on(window.visualViewport, "resize", fitUpgrade);
+    page.querySelectorAll("dialog").forEach(dialog => {
+      on(dialog, "close", () => requestAnimationFrame(fitUpgrade));
+    });
 
     if ("ResizeObserver" in window) {
 
       layoutObserver = new ResizeObserver(fitUpgrade);
       layoutObserver.observe(page);
+      if (navigation) layoutObserver.observe(navigation);
+      if (header) layoutObserver.observe(header);
     }
 
     /* ========================================
