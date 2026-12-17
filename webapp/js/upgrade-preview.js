@@ -15,6 +15,7 @@
     const title = browser.querySelector("#giftBrowserTitle");
 
     const gifts = [null, null];
+    const plusIcons = cards.map(card => card.querySelector(".upgrade-add svg"));
     const descriptions = cards.map(card => card.querySelector(".upgrade-card-description").textContent.trim());
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let catalog = [];
@@ -115,7 +116,7 @@
         description.replaceChildren(name, price);
         card.title = [gift.collection, description.textContent].filter(Boolean).join(" · ");
       } else {
-        icon.textContent = "+";
+        icon.append(plusIcons[i]);
         description.textContent = descriptions[i];
         card.removeAttribute("title");
       }

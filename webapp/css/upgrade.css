@@ -1963,12 +1963,11 @@
     font-size:0;
     border-radius:50%;
 }
-.upgrade-selection .upgrade-add:not(:has(img))::before {
-    content:"";
-    width:16px;
-    height:16px;
-    background:linear-gradient(white,white) center/100% 3px no-repeat,
-               linear-gradient(white,white) center/3px 100% no-repeat;
+.upgrade-selection .upgrade-add > svg {
+    display:block;
+    width:20px;
+    height:20px;
+    place-self:center;
 }
 .upgrade-page .upgrade-selection .upgrade-select-card:not(:has(img)) .upgrade-card-description {
     white-space: normal;
@@ -1999,3 +1998,18 @@
     filter:drop-shadow(0 3px 12px #ffcd0036);
 }
 .awaiting-source .upgrade-prompt svg { display:none; }
+
+/* Reserve the multiplier row below the controls while no source is selected.
+   fitUpgrade measures the same total height in both states. */
+.upgrade-page > .upgrade-filters[hidden] {
+    display: flex !important;
+    visibility: hidden;
+    pointer-events: none;
+    order: 2;
+}
+
+.upgrade-page > .upgrade-filters[hidden] ~ .upgrade-picks {
+    visibility: hidden;
+    pointer-events: none;
+    order: 1;
+}
