@@ -741,7 +741,7 @@
 
             "upgrade-status",
 
-            "Справочный каталог Telegram Market"
+            ""
 
         );
 
@@ -1548,8 +1548,6 @@
                 ).length;
 
                 marketNote.textContent =
-
-                    `Справочный каталог · ` +
 
                     `${collections.length} коллекций · ` +
 
