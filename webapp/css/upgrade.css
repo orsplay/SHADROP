@@ -16,7 +16,12 @@
 }
 
 .upgrade-page[data-fit] { gap: 5px; }
-.upgrade-page[data-fit] .upgrade-brand { display: none; }
+.upgrade-page[data-fit] .upgrade-brand { margin: 0; padding: 0; }
+.upgrade-page .sd-live + .upgrade-brand { margin-top: 14px; }
+.upgrade-page[data-fit="short"] .upgrade-brand { margin: 0 0 4px; }
+.upgrade-page[data-fit] .upgrade-brand .topbar-logo { font-size: 17px; line-height: 1.1; }
+.upgrade-page[data-fit="short"] .upgrade-brand .topbar-logo { font-size: 14px; }
+.upgrade-page[data-fit="short"] { gap: 4px; }
 .upgrade-page:is([data-fit="short"], [data-fit="compact"]) .upgrade-select-card {
     height: 103px;
     padding-block: 5px;
@@ -106,7 +111,7 @@
 .upgrade-page .upgrade-wheel {
     position: relative;
     flex-shrink: 0;
-    width: min(100%, var(--upgrade-wheel-size, 210px));
+    width: min(100%, 334px, var(--upgrade-wheel-size, 210px));
     height: auto;
     aspect-ratio: 1;
     margin: 0 auto 5px;
