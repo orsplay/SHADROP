@@ -88,26 +88,36 @@
 
 .upgrade-wheel-ticks {
     fill: none;
-    stroke: #2C3038;
+    stroke: #76633b;
     stroke-width: 5;
-    stroke-dasharray: 2 3;
+    stroke-dasharray: 2 5.265;
 }
 
 .upgrade-wheel-track {
     fill: none;
     stroke: #242730;
-    stroke-width: 17;
+    stroke-width: 15;
 }
 
 .upgrade-wheel-progress {
     fill: none;
     stroke: url(#upgradeGradient);
-    stroke-width: 17;
+    stroke-width: 15;
     stroke-dasharray: 628.32;
     stroke-dashoffset: 0;
+    transform-origin: center;
+    transform: rotate(90deg);
+    transition: stroke-dashoffset .48s ease-out;
+    animation: upgrade-ring-entry .62s ease-out;
+}
+
+@keyframes upgrade-ring-entry {
+    from { stroke-dashoffset: 628.32; }
 }
 
 .upgrade-wheel-center {
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, transparent 37%, #ffbd0010 64%, #ffbd0038 76%, transparent 85%);
     position: absolute;
     inset: 0;
     display: flex;
@@ -119,8 +129,8 @@
 }
 
 .upgrade-percent {
-    font-family: var(--heading);
-    font-size: 20px;
+    font-family: var(--button);
+    font-size: clamp(16px, calc(var(--upgrade-wheel-size, 180px) * .145), 27px);
     font-weight: 700;
     color: #FFFFFF;
 }
@@ -374,6 +384,87 @@
 .upgrade-page .upgrade-range:disabled {
     opacity: .5;
     cursor: default;
+}
+
+/* Gift selection feedback */
+.upgrade-page .upgrade-select-card {
+    isolation: isolate;
+    border-color: #ffffff10;
+    background: linear-gradient(155deg, #1c202b, var(--panel) 70%);
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .16s ease, border-color .2s ease;
+}
+
+.upgrade-select-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, #ffca0059, transparent 95%);
+    transform: translateY(100%);
+    transition: transform .18s ease-out;
+}
+
+.upgrade-page .upgrade-select-card:active {
+    transform: scale(1.025);
+    border-color: #ffcd0066;
+}
+
+.upgrade-select-card:active::before { transform: translateY(0); }
+
+.upgrade-add {
+    background: linear-gradient(#303646, #1d222e);
+    border-color: #ffffff14;
+    box-shadow: inset 0 1px #ffffff12, 0 5px 12px #0003;
+}
+
+.upgrade-add:has(img) {
+    background: none;
+    border: none;
+    box-shadow: none;
+    width: 64px;
+    height: 100%;
+    min-height: 0;
+}
+
+.upgrade-add img {
+    filter: drop-shadow(0 0 9px color-mix(in srgb, var(--rarity-color, #ffcd00) 42%, transparent));
+}
+
+.upgrade-card-description { color: #acb1bf; }
+
+.upgrade-multiplier {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+}
+
+.upgrade-multiplier.is-active {
+    background: #ffcd0024;
+    color: var(--yellow);
+    box-shadow: inset 0 0 0 1px #ffcd0099;
+}
+
+.upgrade-range {
+    background: linear-gradient(to right, var(--yellow) var(--range-progress, 25%), #343946 var(--range-progress, 25%));
+}
+
+.upgrade-submit:enabled {
+    box-shadow: 0 3px 18px #ffcd0033;
+    transition: transform .16s ease;
+}
+
+.upgrade-submit:enabled:active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: reduce) {
+    .upgrade-wheel-progress,
+    .upgrade-page .upgrade-select-card,
+    .upgrade-select-card::before,
+    .upgrade-submit:enabled {
+        transition: none;
+        animation: none;
+    }
 }
 
 .upgrade-status {
