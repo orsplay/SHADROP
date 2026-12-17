@@ -194,6 +194,26 @@
        МОИ ПОДАРКИ
   ======================================== -->
 
+  <dialog class="stake-dialog" aria-labelledby="stake-title">
+    <form class="stake-form">
+      <header><h2 id="stake-title">С баланса</h2>
+        <button type="button" class="upgrade-sheet-close" data-stake-close aria-label="Закрыть">×</button>
+      </header>
+      <div class="stake-wallet">Тестовый баланс <b data-funds></b></div>
+      <button type="button" data-credit>Добавить 1 000 тестовых ★</button>
+      <label for="stake-value">Сумма в звёздах</label>
+      <input id="stake-value" type="number" min="1" step="1" inputmode="numeric" required placeholder="От 1">
+      <div class="stake-options">
+        <button type="button" data-amount="10">10</button>
+        <button type="button" data-amount="25">25</button>
+        <button type="button" data-amount="50">50</button>
+        <button type="button" data-amount="100">100</button>
+      </div>
+      <p>Ставка списывается при вращении. При победе на тестовый баланс зачисляется стоимость цели. Реальные звёзды не используются.</p>
+      <button class="stake-apply" type="submit">Выбрать сумму</button>
+    </form>
+  </dialog>
+
   <dialog
     class="upgrade-sheet"
     data-upgrade-sheet="inventory"
@@ -228,6 +248,12 @@
       </button>
 
     </div>
+
+    <button class="stake-open" type="button">
+      <img src="assets/icons/telegram-star.png" alt=""> С баланса
+      <span data-funds></span> ›
+    </button>
+
 
     <!-- ===== ПОИСК ===== -->
 

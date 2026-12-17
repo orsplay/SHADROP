@@ -33,6 +33,58 @@
     const prompt = find(".upgrade-prompt");
     const filters = find(".upgrade-filters");
 
+    const wallet = window.ShadropBalance;
+    const stakeDialog = find(".stake-dialog");
+    const stakeInput = find("#stake-value");
+    const inventory = find('[data-upgrade-sheet="inventory"]');
+    const sourceTitle = cards[0].querySelector(".upgrade-card-title");
+    const giftTitle = sourceTitle.textContent.trim();
+    const available = () => wallet.getDemoBalance();
+    const insufficient = () => gifts[0]?.type === "balance" && gifts[0].price > available();
+
+    function refreshWallet() {
+      const balance = available();
+      page.querySelectorAll("[data-funds]").forEach(node => {
+        node.textContent = formatPrice(balance) + " ★";
+      });
+      stakeInput.max = balance;
+      page.querySelectorAll("[data-amount]").forEach(button => {
+        button.disabled = Number(button.dataset.amount) > balance;
+      });
+      const apply = find(".stake-apply");
+      apply.disabled = !stakeInput.validity.valid;
+      apply.textContent = !balance || stakeInput.valueAsNumber > balance
+        ? "Недостаточно звёзд" : "Выбрать сумму";
+    }
+    refreshWallet();
+    inventory.addEventListener("toggle", refreshWallet);
+    find(".stake-open").addEventListener("click", () => {
+      inventory.close();
+      stakeInput.value = gifts[0]?.type === "balance" ? gifts[0].price : "";
+      refreshWallet();
+      stakeDialog.showModal();
+    });
+    find("[data-stake-close]").addEventListener("click", () => stakeDialog.close());
+    find("[data-credit]").addEventListener("click", () => {
+      wallet.setDemoBalance(available() + 1000);
+      refreshWallet();
+      if (insufficient() === false && gifts[0]?.type === "balance") update();
+    });
+    stakeInput.addEventListener("input", refreshWallet);
+    find(".stake-options").addEventListener("click", event => {
+      if (!event.target.dataset.amount) return;
+      stakeInput.value = event.target.dataset.amount;
+      refreshWallet();
+    });
+    find(".stake-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const price = stakeInput.valueAsNumber;
+      if (spinning || !Number.isSafeInteger(price) || price < 1 || price > available()) return;
+      select(0, {type:"balance", name:"Звёзды", price, rarity_color:"#ffcd00",
+        image:"assets/icons/telegram-star.png"});
+      stakeDialog.close();
+    });
+
     function giftColor(gift) {
       const color = gift?.rarity_color;
       return color && color !== "transparent" ? color : "#9299A8";
@@ -133,6 +185,7 @@
 
     function update() {
       const [source, target] = gifts;
+      sourceTitle.textContent = source?.type === "balance" ? "С БАЛАНСА" : giftTitle;
       const valid = source && target && target.price > source.price;
       probability = valid ? RTP * source.price / target.price : 0;
       const value = probability * 100;
@@ -171,8 +224,8 @@
         button.setAttribute("aria-pressed", String(active));
       });
       range.disabled = !source || spinning;
-      submit.disabled = !valid || spinning;
-      submit.textContent = spinning ? "ВРАЩЕНИЕ…" : valid ? "УЛУЧШИТЬ" :
+      submit.disabled = !valid || spinning || insufficient();
+      submit.textContent = spinning ? "ВРАЩЕНИЕ…" : insufficient() ? "НЕДОСТАТОЧНО ЗВЁЗД" : valid ? "УЛУЧШИТЬ" :
         source && target ? "ВЫБЕРИ ЦЕЛЬ ДОРОЖЕ" : "УЛУЧШИТЬ";
     }
 
@@ -227,7 +280,10 @@
 
     submit.addEventListener("click", async () => {
       if (spinning || !probability) return;
+      if (insufficient()) { update(); return; }
+      const stake = gifts[0].type === "balance" ? gifts[0].price : 0;
       spinning = true;
+      if (stake) wallet.setDemoBalance(available() - stake);
       update();
       const position = Math.random();
       // Zero degrees points down; the winning arc straddles zero.
@@ -238,11 +294,14 @@
       const spin = pointer.animate({transform: ["translateX(-50%) rotate(0deg)", end]},
         {duration: reduceMotion.matches ? 0 : 2400, easing:"cubic-bezier(.15,.55,.18,1)"});
       await spin.finished.catch(() => {});
+      if (stake && won) wallet.setDemoBalance(available() + gifts[1].price);
+      if (stake) refreshWallet();
       spinning = false;
       update();
       pointer.style.transform = end;
       reveal(won);
-      submit.textContent = "ПОВТОРИТЬ";
+      if (stake) label.textContent += won ? " +" + formatPrice(gifts[1].price) + " ★" : " −" + formatPrice(stake) + " ★";
+      if (!insufficient()) submit.textContent = "ПОВТОРИТЬ";
     });
 
     update();

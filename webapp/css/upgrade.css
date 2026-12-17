@@ -2038,3 +2038,31 @@
 }
 .upgrade-selection [data-gift-browser-open]:disabled:active { transform:none; }
 .upgrade-selection [data-gift-browser-open]:disabled::before { display:none; }
+
+/* Test balance source */
+.upgrade-page .stake-open, .stake-wallet, .stake-form header {
+    display:flex; align-items:center; gap:9px; justify-content:space-between;
+}
+.upgrade-page .stake-open {
+    flex:none; width:100%; padding:11px 14px; border:1px solid #ffcd0040;
+    border-radius:15px; background:#ffcd0010; color:white; font-size:13px;
+}
+.stake-open img { width:21px; height:21px; }
+.stake-open span { margin-left:auto; color:var(--yellow); }
+.stake-dialog {
+    width:min(360px,92vw); max-height:85dvh; padding:20px; margin:auto;
+    color:white; background:#161922; border:1px solid #ffffff15; border-radius:24px;
+}
+.stake-dialog::backdrop { background:#05070bc9; }
+.stake-form { display:grid; gap:12px; font:500 14px var(--body); }
+.stake-form header h2 { font:700 17px var(--heading); margin:0; }
+.stake-form button, .stake-form input {
+    border:none; border-radius:13px; padding:12px; color:white; background:#252936;
+}
+.stake-form [data-stake-close] { padding:0; font-size:22px; }
+.stake-form input { width:100%; font:700 22px var(--button); outline-color:#ffcd00; }
+.stake-options { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.stake-form [data-credit], .stake-wallet b { color:var(--yellow); }
+.stake-form p { font-size:12px; line-height:1.45; color:#b8bfcc; margin:0; }
+.stake-form .stake-apply { background:var(--yellow); color:#111; font-weight:700; }
+.stake-form button:disabled { opacity:.45; }
