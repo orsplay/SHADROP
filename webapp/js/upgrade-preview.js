@@ -30,7 +30,6 @@
     let lastTarget;
     const prompt = find(".upgrade-prompt");
     const filters = find(".upgrade-filters");
-    const placeholders = cards.map(card => card.querySelector(".upgrade-add svg"));
 
     function syncPicks(source, target) {
       if (lastBase !== source || (target && ![...picks.children].some(b => b.gift === target))) {
@@ -116,7 +115,7 @@
         description.replaceChildren(name, price);
         card.title = [gift.collection, description.textContent].filter(Boolean).join(" · ");
       } else {
-        icon.append(placeholders[i]);
+        icon.textContent = "+";
         description.textContent = descriptions[i];
         card.removeAttribute("title");
       }
@@ -139,18 +138,13 @@
         prize.alt = target?.name || "";
         wheel.style.setProperty("--prize-color", target?.rarity_color || "#ffcd00");
       }
-      filters.hidden = picks.hidden = submit.hidden = !source;
-      pointer.hidden = !valid;
+      filters.hidden = !source;
       summary.hidden = !source || !target;
       prompt.hidden = Boolean(source && target);
       prompt.querySelector("span").textContent = source ? "Выберите цель" : "Выберите подарок";
       prize.hidden = !target;
       wheel.classList.toggle("awaiting-source", Boolean(target && !source));
-      if (source) syncPicks(source, target);
-      else {
-        lastBase = null;
-        picks.replaceChildren();
-      }
+      syncPicks(source, target);
       const ratio = valid ? target.price / source.price : 2;
       factor.textContent = valid ? "×" + formatPrice(ratio) : "×2";
       if (document.activeElement !== range) range.value = ratio;
@@ -254,6 +248,8 @@
     return {
       setCatalog(items) {
         catalog = items.filter(g => g.image && g.price > 0);
+        lastBase = undefined;
+        syncPicks(...gifts);
       },
       choose(gift) {
         if (spinning || !gift.image || !(gift.price > 0)) return;

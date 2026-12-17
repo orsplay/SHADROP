@@ -1958,17 +1958,23 @@
     @keyframes upgrade-result-pulse { 30% { filter:drop-shadow(0 0 9px var(--result)); } }
 }
 
-/* Before the first selection */
+/* Center the plus independently of the font baseline. */
 .upgrade-page .upgrade-selection .upgrade-add:not(:has(img)) {
-    display:grid;
-    place-items:center;
-    border-radius:12px;
-    background:#ffcd0010;
-    border:1px solid #ffcd0026;
-    color:var(--yellow);
-    box-shadow:none;
+    font-size:0;
+    border-radius:50%;
 }
-.upgrade-add svg, .upgrade-prompt svg {
+.upgrade-selection .upgrade-add:not(:has(img))::before {
+    content:"";
+    width:16px;
+    height:16px;
+    background:linear-gradient(white,white) center/100% 3px no-repeat,
+               linear-gradient(white,white) center/3px 100% no-repeat;
+}
+.upgrade-page .upgrade-selection .upgrade-select-card:not(:has(img)) .upgrade-card-description {
+    white-space: normal;
+    line-height:1.15;
+}
+.upgrade-prompt svg {
     display:block;
     width:21px;
     height:21px;
@@ -1993,8 +1999,3 @@
     filter:drop-shadow(0 3px 12px #ffcd0036);
 }
 .awaiting-source .upgrade-prompt svg { display:none; }
-.upgrade-page:has(.upgrade-submit[hidden]) .upgrade-selection { margin-top:10px; }
-.upgrade-page .upgrade-select-card:not(:has(img)) .upgrade-card-description {
-    color:#f1f2f6;
-    font-weight:600;
-}
