@@ -130,7 +130,7 @@
 
     </button>
 
-    <div class="upgrade-direction">
+    <button type="button" class="upgrade-direction upgrade-reset" aria-label="Сбросить выбор">
 
       <svg viewBox="0 0 24 24" fill="none">
 
@@ -144,7 +144,7 @@
 
       </svg>
 
-    </div>
+    </button>
 
     <button
       class="upgrade-select-card"
@@ -207,10 +207,11 @@
     <input
       class="upgrade-range"
       type="range"
-      min="0"
-      max="100"
-      value="25"
-      aria-label="Фильтр каталога"
+      min="1.1"
+      max="10"
+      step="0.1"
+      value="2"
+      aria-label="Подобрать цель по множителю"
       disabled
     >
 
@@ -630,7 +631,7 @@
           <h3>ИНВЕНТАРЬ ПУСТ</h3>
 
           <p>
-            Здесь будут отображаться твои подарки
+            В деморежиме можно выбрать любой подарок из каталога. Баланс и инвентарь не изменятся.
           </p>
 
         </div>
@@ -654,8 +655,8 @@
       <button
         class="upgrade-sheet-done"
         type="button"
-        data-upgrade-close>
-        ГОТОВО
+        data-upgrade-demo>
+        ВЫБРАТЬ ДЛЯ ДЕМО
       </button>
 
     </div>

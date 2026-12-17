@@ -1860,3 +1860,29 @@
     height: 12px;
     object-fit: contain;
 }
+/* Upgrade preview */
+.upgrade-page .upgrade-reset { padding: 0; pointer-events: auto; }
+.upgrade-reset.has-choice svg { display: none; }
+.upgrade-reset.has-choice::after { content: "↺"; font: 22px Arial; color: #ffcd00; }
+.upgrade-clear {
+    position: absolute;
+    top: 32%;
+    right: 4px;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    color: #ccc;
+    font: 20px/32px Arial;
+    width: 30px;
+}
+.upgrade-page .upgrade-reset:active { transform: translate(-50%, -50%); }
+.upgrade-clear:has(+ .upgrade-clear) { right: calc(50% + 15px); }
+.upgrade-page .upgrade-select-card:has(img) .upgrade-card-description {
+    font-size: 10px;
+    color: #ffdc65;
+}
+.upgrade-page .upgrade-item[role="button"] { cursor: pointer; }
+.upgrade-page .upgrade-chance { font-size: clamp(8px, calc(var(--upgrade-wheel-size, 180px) * .05), 12px); }
+.upgrade-page .upgrade-wheel-center { text-align: center; }
+.upgrade-page .upgrade-wheel { container-type: inline-size; }
+.upgrade-page .upgrade-percent { font-size: clamp(12px, 13cqi, 27px); }

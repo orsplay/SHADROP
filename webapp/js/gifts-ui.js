@@ -880,15 +880,19 @@
 
             items.forEach(gift => {
 
-                fragment.append(
-
-                    createGiftCard(
-                        gift,
-                        marketSnapshot,
-                        true
-                    )
-
-                );
+                const card = createGiftCard(gift, marketSnapshot, true);
+                if (gift.image && gift.price > 0) {
+                    card.setAttribute("role", "button");
+                    card.tabIndex = 0;
+                    card.addEventListener("click", () => preview.choose(gift));
+                    card.addEventListener("keydown", event => {
+                        if (event.key === "Enter" || event.key === " ") {
+                            event.preventDefault();
+                            card.click();
+                        }
+                    });
+                }
+                fragment.append(card);
             });
 
             grid.append(fragment);
@@ -1563,6 +1567,7 @@
 
                 });
 
+                preview.setCatalog(referenceItems);
                 ready = true;
 
                 render();
@@ -1762,15 +1767,10 @@
            ОТКРЫТИЕ И ЗАКРЫТИЕ КАТАЛОГА
            ========================================= */
 
-        open.addEventListener("click", () => {
-
-            if (!dialog.open) {
-
-                dialog.showModal();
-            }
-
-            loadCatalog();
-        });
+        const preview = window.initUpgradePreview(page, dialog, () => {
+            if (!ready) loadCatalog();
+            else render();
+        }, formatPrice);
 
         close.addEventListener("click", () => {
 
