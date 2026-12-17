@@ -50,48 +50,14 @@
 
   <div class="upgrade-wheel">
 
-    <svg class="upgrade-wheel-svg" viewBox="0 0 240 240">
-
-      <defs>
-        <linearGradient
-          id="upgradeGradient"
-          x1="0%"
-          y1="0%"
-          x2="0%"
-          y2="100%">
-
-          <stop offset="0%" stop-color="#FFCD00"/>
-          <stop offset="100%" stop-color="#FFA600"/>
-
-        </linearGradient>
-      </defs>
-
-      <circle
-        class="upgrade-wheel-ticks"
-        cx="120"
-        cy="120"
-        r="111"
-      />
-
-      <circle
-        class="upgrade-wheel-track"
-        cx="120"
-        cy="120"
-        r="100"
-      />
-
-      <circle
-        class="upgrade-wheel-progress"
-        cx="120"
-        cy="120"
-        r="100"
-        stroke="url(#upgradeGradient)"
-      />
-
-    </svg>
+    <div class="upgrade-wheel-svg" aria-hidden="true"><div class="upgrade-wheel-progress"></div></div>
 
     <div class="upgrade-wheel-center">
       <img class="upgrade-prize" src="assets/icons/games/upgrade.png" alt="">
+      <div class="upgrade-summary" aria-live="polite">
+        <span class="upgrade-percent">—</span>
+        <span class="upgrade-chance">ШАНС</span>
+      </div>
     </div>
 
     <div class="upgrade-pointer">
@@ -108,11 +74,6 @@
   </div>
 
   <!-- ===== ОСНОВНЫЕ КАРТОЧКИ ===== -->
-
-  <div class="upgrade-summary" aria-live="polite">
-    <span class="upgrade-chance">Шанс улучшения</span>
-    <span class="upgrade-percent">—</span>
-  </div>
 
   <div class="upgrade-selection">
 
@@ -134,21 +95,7 @@
 
     </button>
 
-    <button type="button" class="upgrade-direction upgrade-reset" aria-label="Сбросить выбор">
 
-      <svg viewBox="0 0 24 24" fill="none">
-
-        <path
-          d="M4 12H20M13 5L20 12L13 19"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-
-      </svg>
-
-    </button>
 
     <button
       class="upgrade-select-card"
@@ -175,7 +122,7 @@
   <div class="upgrade-filters">
 
     <button
-      class="upgrade-dark-mode"
+      class="upgrade-dark-mode" hidden
       type="button"
       aria-pressed="false">
       DARK MODE

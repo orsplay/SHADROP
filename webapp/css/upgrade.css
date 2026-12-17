@@ -117,40 +117,26 @@
     margin: 0 auto 5px;
 }
 
+@property --half-sector {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
 .upgrade-wheel-svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-.upgrade-wheel-ticks {
-    fill: none;
-    stroke: #76633b;
-    stroke-width: 5;
-    stroke-dasharray: 2 5.265;
-}
-
-.upgrade-wheel-track {
-    fill: none;
-    stroke: #242730;
-    stroke-width: 15;
+    position: absolute;
+    inset: 1%;
+    border-radius: 50%;
+    mask: radial-gradient(closest-side, transparent 86%, #000 87%);
 }
 
 .upgrade-wheel-progress {
-    fill: none;
-    stroke: url(#upgradeGradient);
-    stroke-width: 15;
-    stroke-dasharray: 628.32;
-    stroke-dashoffset: 0;
-    transform-origin: center;
-    transform: rotate(90deg);
-    transition: stroke-dashoffset .48s ease-out;
-    animation: upgrade-ring-entry .62s ease-out;
-}
-
-@keyframes upgrade-ring-entry {
-    from { stroke-dashoffset: 628.32; }
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(#303440 calc(180deg - var(--half-sector)),
+        var(--result, #ffcd00) 0 calc(180deg + var(--half-sector)), #303440 0);
+    mask: repeating-conic-gradient(from -2.25deg, #000 0 4.5deg, transparent 4.5deg 6deg);
+    transition: --half-sector .45s ease-out;
 }
 
 .upgrade-wheel-center {
@@ -1890,26 +1876,33 @@
 /* Compact upgrade layout */
 .upgrade-page .upgrade-wheel { --prize-color:#ffcd00; margin-bottom:0; }
 .upgrade-page .upgrade-wheel-center {
-    inset: 14%;
+    inset: 10%;
     background: radial-gradient(circle, color-mix(in srgb,var(--prize-color) 25%,#151821), #141720 72%);
     box-shadow: inset 0 0 0 1px #ffffff12, 0 3px 12px #0006;
     transition: box-shadow .25s;
 }
-.upgrade-prize { width:82%; height:82%; object-fit:contain; filter:drop-shadow(0 6px 6px #0004); }
-.upgrade-wheel .upgrade-wheel-track { stroke:#292d39; }
-.upgrade-wheel .upgrade-wheel-ticks { stroke:#515563; }
+.upgrade-prize { width:65%; height:60%; object-fit:contain; filter:drop-shadow(0 6px 6px #0004); }
+
+
 .upgrade-wheel .upgrade-pointer { width:clamp(16px,12cqi,31px); height:auto; aspect-ratio:1; }
 .upgrade-wheel .upgrade-pointer path { stroke:#ffce42; stroke-width:1.75; }
-.upgrade-summary { display:flex; align-items:center; justify-content:center; gap:10px; height:29px; }
-.upgrade-summary .upgrade-chance { font:600 14px var(--body); color:#c8cbd7; }
-.upgrade-summary .upgrade-percent { font:750 22px var(--button); color:var(--yellow); }
+.upgrade-wheel .upgrade-summary {
+    display:flex; flex-direction:column; align-items:center; gap:1cqi;
+}
+.upgrade-wheel .upgrade-chance { font:700 clamp(8px,4cqi,14px)/1 var(--body); color:#c8cbd7; }
+.upgrade-wheel .upgrade-percent { font:800 10cqi/1 var(--button); color:var(--yellow); }
+.upgrade-page .upgrade-factor { order:1; }
+.upgrade-page .upgrade-filters .upgrade-multiplier { flex-basis:12%; }
+.upgrade-page .upgrade-selection .upgrade-reset { display:none; }
+.upgrade-page .upgrade-selection .upgrade-select-card:nth-child(2) { padding-left:10px; }
+.upgrade-page .upgrade-filters .upgrade-range { margin-inline:5px; }
 .upgrade-page .upgrade-selection .upgrade-select-card {
     height:80px; min-height:0; max-height:none; padding:7px 10px;
     grid-template-columns:34% minmax(0,1fr); grid-template-rows:16px 1fr;
     column-gap:6px; row-gap:1px; border-radius:17px;
 }
 .upgrade-selection .upgrade-card-title { grid-column:1/-1; justify-self:start; font-size:clamp(8px,2.4vw,10px); color:#bec2d0; }
-.upgrade-selection .upgrade-select-card:nth-child(3):has(img) { border-color:#ffcd0080; background:linear-gradient(130deg,#171923,#322a17); }
+.upgrade-selection .upgrade-select-card:nth-child(2):has(img) { border-color:#ffcd0080; background:linear-gradient(130deg,#171923,#322a17); }
 .upgrade-page .upgrade-selection .upgrade-add { width:100%; max-width:49px; height:100%; max-height:49px; }
 .upgrade-page .upgrade-selection .upgrade-add:not(:has(img)) { width:34px; height:34px; }
 .upgrade-page .upgrade-selection .upgrade-card-description { text-align:left; color:white; font-size:12px; font-weight:700; }
@@ -1922,7 +1915,7 @@
 .upgrade-page .upgrade-factor { font:650 10px var(--button); color:#ffcd00; max-width:58px; overflow:hidden; text-overflow:ellipsis; }
 .upgrade-page .upgrade-multiplier { border-radius:11px; }
 .upgrade-picks { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; min-height:54px; }
-.upgrade-pick { flex:0 0 calc((100% - 30px)/6); min-width:44px; height:54px; padding:2px; border-radius:13px;
+.upgrade-pick { flex:0 0 calc((100% - 30px)/6); min-width:0; height:54px; padding:2px; border-radius:13px;
     border:1px solid #ffffff0f; background:linear-gradient(#242836,#171a23); color:white;
     font:600 10px var(--button); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .upgrade-pick img { display:block; width:100%; height:34px; object-fit:contain; }
@@ -1935,7 +1928,7 @@
 .upgrade-page[data-fit="short"] .upgrade-pick img { height:26px; }
 @media(max-height:630px) {
     .upgrade-page[data-fit="short"] .upgrade-picks { display:none; }
-    .upgrade-page[data-fit="short"] .upgrade-summary { height:23px; }
+
 }
 @media(max-width:360px) {
     .upgrade-page .upgrade-selection .upgrade-card-description,.upgrade-card-description b { font-size:10px; }
@@ -1946,8 +1939,8 @@
 .upgrade-page [data-result=win] { --result:#53ef9e; }
 .upgrade-page [data-result=loss] { --result:#ff5972; }
 .upgrade-wheel[data-result] .upgrade-wheel-center { box-shadow:inset 0 0 30px color-mix(in srgb,var(--result) 45%,transparent),0 0 14px var(--result); }
-.upgrade-wheel[data-result] .upgrade-wheel-progress { stroke:var(--result); }
-.upgrade-summary[data-result] .upgrade-chance { color:var(--result); font-weight:800; }
+
+.upgrade-wheel .upgrade-summary[data-result] .upgrade-chance { color:var(--result); font-weight:800; }
 @media(prefers-reduced-motion:no-preference) {
     .upgrade-wheel[data-result] .upgrade-wheel-svg { animation:upgrade-result-pulse .8s ease-out; }
     @keyframes upgrade-result-pulse { 30% { filter:drop-shadow(0 0 9px var(--result)); } }

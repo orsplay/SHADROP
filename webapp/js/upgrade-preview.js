@@ -13,7 +13,7 @@
     const percent = find(".upgrade-percent");
     const arc = find(".upgrade-wheel-progress");
     const title = browser.querySelector("#giftBrowserTitle");
-    const reset = find(".upgrade-reset");
+
     const gifts = [null, null];
     const descriptions = cards.map(card => card.querySelector(".upgrade-card-description").textContent.trim());
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,14 +30,14 @@
     let lastTarget;
 
     function syncPicks(source, target) {
-      if (lastBase !== source) {
+      if (lastBase !== source || (target && ![...picks.children].some(b => b.gift === target))) {
         lastBase = source;
         picks.replaceChildren();
         const choices = catalog.filter(g => g.image && g.price > (source?.price || 0));
         const pool = new Set();
         for (const x of [1.5, 2, 4, 8, 16, 28, 3, 5, 10, 20, 25, 30]) {
           const desired = x * (source?.price || 10);
-          const gift = choices.reduce((best, g) => {
+          const gift = (pool.size === 5 && target && !pool.has(target) && choices.includes(target)) ? target : choices.reduce((best, g) => {
             if (pool.has(g)) return best;
             return !best || Math.abs(g.price - desired) < Math.abs(best.price - desired) ? g : best;
           }, null);
@@ -126,7 +126,7 @@
       const value = probability * 100;
       percent.textContent = !valid ? "—" : value < .01 ? "<0,01%" :
         value > 99.99 ? ">99,99%" : value.toLocaleString("ru-RU", {maximumFractionDigits: 2}) + "%";
-      label.textContent = "Шанс улучшения";
+      label.textContent = "ШАНС";
       delete wheel.dataset.result;
       delete summary.dataset.result;
       if (lastTarget !== target) {
@@ -141,7 +141,7 @@
       if (document.activeElement !== range) range.value = ratio;
       range.style.setProperty("--range-progress", (range.value - range.min) / (range.max - range.min) * 100 + "%");
       range.setAttribute("aria-valuetext", "×" + range.value);
-      arc.style.strokeDashoffset = String(628.32 * (source || target ? 1 - probability : 0));
+      arc.style.setProperty("--half-sector", probability * 180 + "deg");
       pointer.style.removeProperty("transform");
       cards.forEach((card, i) => {
         card.disabled = spinning;
@@ -154,8 +154,6 @@
         button.setAttribute("aria-pressed", String(active));
       });
       range.disabled = !source || spinning;
-      reset.disabled = !(source || target) || spinning;
-      reset.classList.toggle("has-choice", !reset.disabled);
       submit.disabled = !valid || spinning;
       submit.textContent = spinning ? "ВРАЩЕНИЕ…" : valid ? "УЛУЧШИТЬ · ДЕМО" :
         source && target ? "ВЫБЕРИ ЦЕЛЬ ДОРОЖЕ" : "УЛУЧШИТЬ";
@@ -179,10 +177,7 @@
       card.parentElement.append(clear);
     });
 
-    reset.addEventListener("click", () => {
-      select(0, null);
-      select(1, null);
-    });
+
 
     function open(i) {
       if (spinning) return;
@@ -225,7 +220,9 @@
       spinning = true;
       update();
       const position = Math.random();
+      // Zero degrees points down; the winning arc straddles zero.
       const angle = 1440 + position * 360;
+      const won = Math.min(position, 1 - position) < probability / 2;
       pointer.style.transformOrigin = "50% " + (pointer.offsetHeight + 1 - wheel.clientHeight / 2) + "px";
       const end = "translateX(-50%) rotate(" + angle + "deg)";
       const spin = pointer.animate({transform: ["translateX(-50%) rotate(0deg)", end]},
@@ -234,7 +231,7 @@
       spinning = false;
       update();
       pointer.style.transform = end;
-      reveal(position < probability);
+      reveal(won);
       submit.textContent = "ПОВТОРИТЬ · ДЕМО";
     });
 
