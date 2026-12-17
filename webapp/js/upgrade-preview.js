@@ -28,6 +28,9 @@
     const summary = find(".upgrade-summary");
     let lastBase;
     let lastTarget;
+    const prompt = find(".upgrade-prompt");
+    const filters = find(".upgrade-filters");
+    const placeholders = cards.map(card => card.querySelector(".upgrade-add svg"));
 
     function syncPicks(source, target) {
       if (lastBase !== source || (target && ![...picks.children].some(b => b.gift === target))) {
@@ -113,7 +116,7 @@
         description.replaceChildren(name, price);
         card.title = [gift.collection, description.textContent].filter(Boolean).join(" · ");
       } else {
-        icon.textContent = "+";
+        icon.append(placeholders[i]);
         description.textContent = descriptions[i];
         card.removeAttribute("title");
       }
@@ -126,16 +129,28 @@
       const value = probability * 100;
       percent.textContent = !valid ? "—" : value < .01 ? "<0,01%" :
         value > 99.99 ? ">99,99%" : value.toLocaleString("ru-RU", {maximumFractionDigits: 2}) + "%";
-      label.textContent = "ШАНС";
+      label.textContent = source && target && !valid ? "НУЖНА ЦЕЛЬ ДОРОЖЕ" : "ШАНС";
       delete wheel.dataset.result;
       delete summary.dataset.result;
       if (lastTarget !== target) {
         lastTarget = target;
-        prize.src = target?.image || "assets/icons/games/upgrade.png";
+        if (target) prize.src = target.image;
+        else prize.removeAttribute("src");
         prize.alt = target?.name || "";
         wheel.style.setProperty("--prize-color", target?.rarity_color || "#ffcd00");
       }
-      syncPicks(source, target);
+      filters.hidden = picks.hidden = submit.hidden = !source;
+      pointer.hidden = !valid;
+      summary.hidden = !source || !target;
+      prompt.hidden = Boolean(source && target);
+      prompt.querySelector("span").textContent = source ? "Выберите цель" : "Выберите подарок";
+      prize.hidden = !target;
+      wheel.classList.toggle("awaiting-source", Boolean(target && !source));
+      if (source) syncPicks(source, target);
+      else {
+        lastBase = null;
+        picks.replaceChildren();
+      }
       const ratio = valid ? target.price / source.price : 2;
       factor.textContent = valid ? "×" + formatPrice(ratio) : "×2";
       if (document.activeElement !== range) range.value = ratio;
@@ -239,11 +254,6 @@
     return {
       setCatalog(items) {
         catalog = items.filter(g => g.image && g.price > 0);
-        const base = catalog.find(g => g.type === "regular");
-        if (base && !gifts[0] && !gifts[1]) {
-          select(0, base);
-          autoPick(4, 4);
-        }
       },
       choose(gift) {
         if (spinning || !gift.image || !(gift.price > 0)) return;

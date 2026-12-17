@@ -1957,3 +1957,44 @@
     .upgrade-wheel[data-result] .upgrade-wheel-svg { animation:upgrade-result-pulse .8s ease-out; }
     @keyframes upgrade-result-pulse { 30% { filter:drop-shadow(0 0 9px var(--result)); } }
 }
+
+/* Before the first selection */
+.upgrade-page .upgrade-selection .upgrade-add:not(:has(img)) {
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:#ffcd0010;
+    border:1px solid #ffcd0026;
+    color:var(--yellow);
+    box-shadow:none;
+}
+.upgrade-add svg, .upgrade-prompt svg {
+    display:block;
+    width:21px;
+    height:21px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.75;
+    stroke-linejoin:round;
+    stroke-linecap:round;
+}
+.upgrade-prompt {
+    display:grid;
+    justify-items:center;
+    gap:4cqi;
+    font:600 clamp(10px, 5cqi, 16px)/1.2 var(--body);
+    color:#f8f8fc;
+}
+.upgrade-prompt svg {
+    width:23cqi;
+    height:23cqi;
+    stroke-width:1.45;
+    color:var(--yellow);
+    filter:drop-shadow(0 3px 12px #ffcd0036);
+}
+.awaiting-source .upgrade-prompt svg { display:none; }
+.upgrade-page:has(.upgrade-submit[hidden]) .upgrade-selection { margin-top:10px; }
+.upgrade-page .upgrade-select-card:not(:has(img)) .upgrade-card-description {
+    color:#f1f2f6;
+    font-weight:600;
+}

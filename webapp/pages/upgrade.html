@@ -53,14 +53,15 @@
     <div class="upgrade-wheel-svg" aria-hidden="true"><div class="upgrade-wheel-progress"></div></div>
 
     <div class="upgrade-wheel-center">
-      <img class="upgrade-prize" src="assets/icons/games/upgrade.png" alt="">
-      <div class="upgrade-summary" aria-live="polite">
+      <img class="upgrade-prize" hidden alt="">
+      <div class="upgrade-prompt"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1.5"/><path d="M5 12v8q0 1 1 1h12q1 0 1-1v-8M12 8v13M12 8C1 8 7-3 12 8C17-3 23 8 12 8Z"/></svg><span>Выберите подарок</span></div>
+      <div class="upgrade-summary" hidden aria-live="polite">
         <span class="upgrade-percent">—</span>
         <span class="upgrade-chance">ШАНС</span>
       </div>
     </div>
 
-    <div class="upgrade-pointer">
+    <div class="upgrade-pointer" hidden>
 
       <svg viewBox="0 0 30 30">
         <path
@@ -87,10 +88,10 @@
         МОЙ ПОДАРОК
       </span>
 
-      <span class="upgrade-add">+</span>
+      <span class="upgrade-add"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1.5"/><path d="M5 12v8q0 1 1 1h12q1 0 1-1v-8M12 8v13M12 8C1 8 7-3 12 8C17-3 23 8 12 8Z"/></svg></span>
 
       <span class="upgrade-card-description">
-        Мои подарки
+        Выбрать
       </span>
 
     </button>
@@ -107,10 +108,10 @@
         ХОЧУ ПОЛУЧИТЬ
       </span>
 
-      <span class="upgrade-add">+</span>
+      <span class="upgrade-add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
 
       <span class="upgrade-card-description">
-        Посмотреть подарки
+        Выбрать
       </span>
 
     </button>
@@ -119,7 +120,7 @@
 
   <!-- ===== ПАНЕЛЬ УПРАВЛЕНИЯ ===== -->
 
-  <div class="upgrade-filters">
+  <div class="upgrade-filters" hidden>
 
     <button
       class="upgrade-dark-mode" hidden
@@ -169,10 +170,10 @@
 
   </div>
 
-  <div class="upgrade-picks" aria-label="Быстрый выбор подарка"></div>
+  <div class="upgrade-picks" hidden aria-label="Быстрый выбор подарка"></div>
 
   <button
-    class="upgrade-submit"
+    class="upgrade-submit" hidden
     type="button"
     disabled>
     УЛУЧШИТЬ
