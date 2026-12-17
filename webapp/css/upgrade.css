@@ -2099,3 +2099,15 @@
 .upgrade-page .upgrade-filters { height:32px; }
 .upgrade-page .upgrade-picks { height:54px; }
 .upgrade-page[data-fit="short"] .upgrade-picks { height:44px; }
+
+/* Only the dialog should scroll when a numeric keyboard is visible. */
+html:has(.stake-dialog[open]), body:has(.stake-dialog[open]) {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+.stake-dialog {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 16px;
+}
+.stake-form input { min-width:0; }

@@ -1104,8 +1104,20 @@
        АДАПТАЦИЯ КОЛЕСА
     ======================================== */
 
-    let fixedSize = null;
-    let layoutWidth = 0;
+    // A native keyboard can outlive the dialog that opened it.
+    let stableViewport = null;
+    let closingKeyboard = false;
+    let settleTimer;
+    function settleViewport() {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => {
+        closingKeyboard = false;
+        if (!signal.aborted && page.getClientRects().length && !page.querySelector("dialog[open]")) {
+          if (window.scrollY) window.scrollTo(0, 0);
+          fitUpgrade();
+        }
+      }, 750);
+    }
     function fitUpgrade() {
 
       if (!page.isConnected || signal.aborted) return;
@@ -1138,6 +1150,9 @@
       const wheel = page.querySelector(".upgrade-wheel");
       if (!wheel) return;
 
+      if (closingKeyboard && stableViewport && stableViewport.width === window.innerWidth &&
+          window.innerHeight < stableViewport.height - 30) return;
+      stableViewport = { width: window.innerWidth, height: window.innerHeight };
       const pageRect = page.getBoundingClientRect();
       const bottom = navigation?.getBoundingClientRect().top ?? window.innerHeight - 90;
       const available = Math.max(0, bottom - pageRect.top - 8);
@@ -1160,13 +1175,7 @@
         Math.min(348, pageRect.width, available - otherHeight)
       );
 
-      // Keep the diameter stable when controls change or the keyboard closes.
-      if (layoutWidth !== window.innerWidth) {
-        layoutWidth = window.innerWidth;
-        fixedSize = null;
-      }
-      if (!fixedSize || size < fixedSize - 1) fixedSize = Math.floor(size);
-      const value = `${fixedSize}px`;
+      const value = Math.floor(size) + "px";
 
       if (
         page.style.getPropertyValue(
@@ -1221,8 +1230,17 @@
     const navigation = document.querySelector(".bottom-nav");
     const header = document.querySelector(".screen .topbar");
     on(window, "resize", fitUpgrade);
+    on(window.visualViewport, "resize", () => {
+      if (closingKeyboard) settleViewport();
+    });
     page.querySelectorAll("dialog").forEach(dialog => {
-      on(dialog, "close", () => requestAnimationFrame(fitUpgrade));
+      on(dialog, "focusin", event => {
+        if (event.target.matches("input:not([type=range])")) closingKeyboard = true;
+      });
+      on(dialog, "close", () => {
+        if (closingKeyboard) settleViewport();
+        requestAnimationFrame(fitUpgrade);
+      });
     });
 
     if ("ResizeObserver" in window) {
@@ -1239,6 +1257,7 @@
 
     currentCleanup = () => {
 
+      clearTimeout(settleTimer);
       controller.abort();
       layoutObserver?.disconnect();
 

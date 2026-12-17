@@ -60,7 +60,7 @@
       page.querySelectorAll("[data-amount]").forEach(button => {
         button.disabled = Number(button.dataset.amount) > balance;
       });
-      const apply = find(".stake-apply");
+      const apply = stakeDialog.querySelector(".stake-apply");
       apply.disabled = !stakeInput.validity.valid;
       apply.textContent = !balance || stakeInput.valueAsNumber > balance
         ? "Недостаточно звёзд" : "Выбрать сумму";
@@ -89,6 +89,7 @@
     find("[data-show-gifts]").onclick = () => { rewardDialog.close(); open(1); };
     rewardDialog.querySelector("form").onsubmit = event => {
       event.preventDefault();
+      rewardInput.blur();
       setReward(rewardInput.valueAsNumber);
       rewardDialog.close();
     };
@@ -103,11 +104,12 @@
     };
     creditButton.onclick = () => {
       if (!canCredit()) return;
+      credit.blur();
       wallet.setDemoBalance(available() + Number(credit.value));
       credit.value = "";
       creditButton.disabled = true;
       refreshWallet();
-      update();
+      if (gifts[0]?.type === "balance") update();
     };
     stakeInput.addEventListener("input", refreshWallet);
     find(".stake-options").addEventListener("click", event => {
@@ -120,6 +122,7 @@
       const price = stakeInput.valueAsNumber;
       if (spinning || !Number.isSafeInteger(price) || price < 1 || price > available()) return;
 
+      stakeInput.blur();
       select(0, {type:"balance", name:"Звёзды", price, rarity_color:"#ffcd00",
         image:"assets/icons/telegram-star.png"});
       stakeDialog.close();
