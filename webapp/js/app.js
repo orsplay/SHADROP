@@ -606,7 +606,11 @@ function updateHeaderSpacing() {
 
   if (!header) return;
 
-  const height = header.getBoundingClientRect().bottom;
+  // WKWebView may pan the visual viewport while the keyboard is open.
+  // Read the fixed CSS inset, never a transient screen coordinate.
+  const inset = parseFloat(getComputedStyle(header).top);
+  if (!Number.isFinite(inset) || !header.offsetHeight) return;
+  const height = Math.max(0, inset) + header.offsetHeight;
 
   document.documentElement.style.setProperty(
     '--header-height',

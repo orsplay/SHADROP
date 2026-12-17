@@ -2120,3 +2120,23 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .upgrade-page dialog input:not([type=range]) {
     -webkit-text-size-adjust: 100%;
 }
+
+/* Keep controls below Telegram's title bar in the visible viewport. */
+.upgrade-page .stake-dialog[open] {
+    position:fixed;
+    top:calc(var(--dialog-top, 104px) + var(--dialog-space, calc(100dvh - 112px)) / 2);
+    bottom:auto;
+    margin:0 auto;
+    transform:translateY(-50%);
+    max-height:var(--dialog-space, calc(100dvh - 112px));
+}
+.upgrade-page .upgrade-sheet[open] {
+    height:min(82dvh, 680px, var(--dialog-space, 100dvh));
+    top:calc(var(--dialog-top, 0px) + var(--dialog-space, 100dvh) - min(82dvh, 680px, var(--dialog-space, 100dvh)) + 8px);
+    bottom:auto;
+}
+@media (max-height:600px) {
+    .stake-dialog { padding:12px 16px; }
+    .stake-form { gap:7px; }
+    .stake-form button, .stake-form input { padding-block:8px; }
+}

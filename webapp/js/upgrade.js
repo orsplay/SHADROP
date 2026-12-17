@@ -1130,11 +1130,22 @@
       keyboardBase = null;
       return false;
     }
+    function fitInputDialog() {
+      const dialog = page.querySelector("dialog[open]");
+      if (!dialog) return;
+      const top = Math.max(0, viewport?.offsetTop || 0);
+      const height = Math.min(window.innerHeight, viewport?.height || window.innerHeight);
+      const safe = Math.max(0, parseFloat(getComputedStyle(header).top) || 0);
+      const inset = Math.min(safe, height * .32);
+      dialog.style.setProperty("--dialog-top", (top + inset) + "px");
+      dialog.style.setProperty("--dialog-space", Math.max(1, height - inset - 8) + "px");
+    }
     function scheduleLayout() {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
         if (signal.aborted || !page.getClientRects().length) return;
+        fitInputDialog();
         if (!page.querySelector("dialog[open]") && window.scrollY) {
           window.scrollTo({top:0, left:0, behavior:"instant"});
         }
@@ -1174,9 +1185,11 @@
       if (!wheel) return;
 
       if (keyboardActive()) return;
-      const pageRect = page.getBoundingClientRect();
-      const bottom = navigation?.getBoundingClientRect().top ?? window.innerHeight - 90;
-      const available = Math.max(0, bottom - pageRect.top - 8);
+      const inset = parseFloat(getComputedStyle(page.parentElement).top) || 0;
+      const navSpace = navigation
+        ? navigation.offsetHeight + (parseFloat(getComputedStyle(navigation).bottom) || 0)
+        : 90;
+      const available = Math.max(0, window.innerHeight - navSpace - inset - 8);
 
       const fit = available < 470 ? "short" : available < 515 ? "compact" : available < 705 ? "large" : "";
       if (fit) {
@@ -1193,7 +1206,7 @@
 
       const size = Math.max(
         82,
-        Math.min(348, pageRect.width, available - otherHeight)
+        Math.min(334, page.clientWidth, available - otherHeight)
       );
 
       const value = Math.floor(size) + "px";
@@ -1261,6 +1274,7 @@
           if (event.target.matches(field)) rememberViewport();
         });
       }
+      on(dialog, "toggle", scheduleLayout);
       on(dialog, "focusout", scheduleLayout);
       on(dialog, "close", scheduleLayout);
     });
