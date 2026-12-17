@@ -464,7 +464,11 @@
   border: 1px solid #ffffff06;
   background: radial-gradient(ellipse at 50% 44%, var(--glow), transparent 59%), #15181f;
   color: #faf8fa;
-  font: 800 clamp(12px, 4.35cqi, 21px)/1.2 "Unbounded", sans-serif;
+  /* Override the global button font in main.css. */
+  font-family: "Unbounded", sans-serif !important;
+  font-weight: 800;
+  font-size: clamp(12px, 4.35cqi, 21px);
+  line-height: 1.2;
   cursor: pointer;
   isolation: isolate;
   overflow: hidden;
