@@ -214,7 +214,11 @@
     const actions = {
       close: () => dialog.close(),
       inventory() {
-        show("Инвентарь",state.items.length ? "" : "Инвентарь пока пуст.");
+        show("Инвентарь","");
+        if (!state.items.length) {
+          body.append(profile.querySelector("[data-empty]").cloneNode(true));
+          return;
+        }
         const list = document.createElement("div");
         list.className = "pf-grid";
         for (const gift of state.items) list.append(window.ShadropGiftsUI.createGiftCard(gift));

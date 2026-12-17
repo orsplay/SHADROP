@@ -41,15 +41,6 @@
     </div>
   </div>
 
-  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
-    <defs>
-      <filter id="pf-sprite-alpha" color-interpolation-filters="sRGB">
-        <feComponentTransfer>
-          <feFuncA type="linear" slope="2" intercept="-0.95"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
   <section class="pf-wallet pf-box">
     <div class="pf-row"><strong>Баланс</strong>
       <button data-pf="history" aria-label="История операций"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></svg></button>
@@ -63,7 +54,7 @@
 
   <section class="pf-inventory pf-box">
     <div class="pf-row">
-      <i class="pf-art pf-bag" aria-hidden="true"></i>
+      <i class="pf-art pf-box-icon" aria-hidden="true"></i>
       <div class="pf-caption">
         <h2>Инвентарь</h2>
         <div><span id="inventoryCount">0 подарков</span> · <span id="inventoryValue">0</span> <img class="pf-star" src="assets/icons/telegram-star.png" alt="звёзд"></div>
@@ -71,7 +62,15 @@
       <button class="pf-all" data-pf="inventory" aria-label="Все подарки">Все ›</button>
     </div>
     <div class="pf-grid" data-preview></div>
-    <div data-empty class="pf-empty">Здесь появятся твои подарки</div>
+    <div data-empty class="pf-empty">
+      <picture>
+        <source media="(prefers-reduced-motion: reduce)" srcset="catalog_export/Resistance_Dog/models/Ghost_Rider.webp">
+        <img width="118" height="118" src="assets/icons/profile/ghost-rider.webp" alt="Resistance Dog — Ghost Rider" title="Ghost Rider">
+      </picture>
+      <strong>Инвентарь пуст</strong>
+      <span>Добавь NFT через бота!</span>
+      <button type="button" data-pf="telegram">Добавить</button>
+    </div>
   </section>
 
   <section class="pf-stats">
@@ -99,7 +98,13 @@
   </section>
 
   <section class="pf-box pf-invite">
-    <i class="pf-art pf-plane" aria-hidden="true"></i>
+    <div class="pf-nfts" aria-hidden="true">
+      <img src="catalog_export/Toy_Bear/models/Alter_Ego.webp" alt="">
+      <img src="catalog_export/Plush_Pepe/base.webp" alt="">
+      <img src="catalog_export/Swiss_Watch/base.webp" alt="">
+      <img src="catalog_export/Durov’s_Cap/base.webp" alt="">
+      <img src="catalog_export/Precious_Peach/base.webp" alt="">
+    </div>
     <h2>Пригласить друзей</h2>
     <div class="pf-actions">
       <button data-pf="share"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19c0-7 5-10 15-10M13 4l6 5-6 5"/></svg>Поделиться</button>

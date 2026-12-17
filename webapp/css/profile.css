@@ -187,12 +187,12 @@
 .pf-box,.pf-modal { border:1px solid #ffffff12; border-radius:18px; background:linear-gradient(125deg,#1c202a,#141720); }
 .pf-row,.pf-actions,.pf-links button { display:flex; align-items:center; gap:9px; }
 .pf-row { justify-content:space-between; }
-.pf-art { display:block; flex:none; width:45px; aspect-ratio:1; background:url('../assets/icons/profile/art.png') 0 0 / 300% 200% no-repeat; }
-.pf-cup { background-position:50% 0; }
-.pf-pad { background-position:100% 0; }
-.pf-gem { background-position:0 100%; }
-.pf-bag { background-position:50% 100%; width:39px; }
-.pf-plane { background-position:100% 100%; width:29%; position:absolute; right:3%; top:50%; transform:translateY(-50%); }
+.pf-art { display:block; flex:none; width:45px; aspect-ratio:1; background:url('../assets/icons/profile/rewards.png') 0 0 / 200% 200% no-repeat; }
+.pf-box-icon { width:39px; }
+.pf-cup { background-position:100% 0; }
+.pf-pad { background-position:0 100%; }
+.pf-gem { background-position:100% 100%; }
+.pf-gift { background:url('../catalog_export/Toy_Bear/models/Blueberry.webp') center / contain no-repeat; }
 .pf-wallet,.pf-invite {
   position:relative; isolation:isolate; overflow:hidden; padding:14px;
   background:radial-gradient(ellipse at 87% 35%,#85520c66,transparent 58%),linear-gradient(125deg,#352919,#18191e 45%,#221e17);
@@ -218,7 +218,17 @@
 .pf-caption { flex:1; }
 .pf-caption div { font-size:12px; font-weight:550; color:#bfc3cf; margin-top:3px; }
 .player-profile .pf-all { color:var(--yellow); height:31px; border-radius:12px; }
-.pf-empty { text-align:center; font-size:13px; color:#b6bcc9; padding:19px 0; background:#0d101755; border-radius:12px; }
+.pf-empty:not([hidden]) { display:grid; justify-items:center; gap:4px; padding:6px 0 12px; color:#a5adbf; font-size:14px; }
+.pf-empty img { display:block; }
+.pf-empty strong { font:800 17px/1.3 var(--heading); color:white; text-transform:uppercase; }
+.pf-empty button { margin-top:10px; height:44px; width:164px; color:#101116; background:var(--yellow); border-radius:24px; font:800 13px var(--heading); text-transform:uppercase; }
+.pf-nfts { display:flex; align-items:center; justify-content:center; position:relative; isolation:isolate; margin:0 auto 12px; max-width:380px; }
+.pf-nfts::before { content:""; position:absolute; inset:-45% -15%; z-index:-1; background:repeating-conic-gradient(#ffce0022 0deg 9deg,transparent 10deg 20deg),radial-gradient(#ffbd0055,transparent 70%); mask-image:radial-gradient(black,transparent 70%); }
+.pf-nfts img { width:24%; margin:0 -2.4%; transform:rotate(-12deg) translateY(8%); filter:drop-shadow(0 4px 4px #0006); }
+.pf-nfts img:nth-child(2) { z-index:1; transform:rotate(-7deg); }
+.pf-nfts img:nth-child(3) { width:30%; z-index:2; transform:rotate(12deg); }
+.pf-nfts img:nth-child(4) { z-index:1; transform:rotate(7deg); }
+.pf-nfts img:last-child { transform:rotate(12deg) translateY(8%); }
 .pf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
 .pf-stats h2 { color:var(--yellow); }
 .pf-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:9px; }
@@ -248,10 +258,10 @@
   .pf-caption div { font-size:10px; }
   .pf-invite .pf-actions button { padding-inline:8px; }
   .pf-invite h2 { font-size:13px; }
-  .pf-plane { width:25%; }
+
 }
 
-.pf-art { filter:url(#pf-sprite-alpha); }
+
 .pf-metric strong { font-size:clamp(16px,5.25vw,21px); }
 .pf-metric strong:has(.pf-star) { font-size:clamp(14px,4.35vw,18px); }
 .pf-metric strong span { max-width:75%; overflow-wrap:anywhere; }
