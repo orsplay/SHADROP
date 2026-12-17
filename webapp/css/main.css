@@ -1140,10 +1140,6 @@ body {
   transform: none;
 }
 
-#bottomNav .nav-item[data-page="profile"]:not(.is-active) {
-  color: #FFFFFF;
-}
-
 /* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
 
 @media (max-width: 350px) {
