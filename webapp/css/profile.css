@@ -197,16 +197,30 @@
   position:relative; isolation:isolate; overflow:hidden; padding:14px;
   border-color:#ffcd0070;
 }
-.pf-wallet strong { font:650 14px var(--body); }
-.pf-wallet button[data-pf=history] { display:grid; place-items:center; width:32px; height:30px; }
-.pf-total { display:flex; align-items:center; gap:8px; margin:0 0 12px; font:800 29px/1.2 var(--button); }
+.pf-wallet {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:10px; padding:14px clamp(12px,4vw,20px); border-color:#ffcd00; background:#171920;
+}
+.pf-funds { min-width:0; color:#9399aa; }
+.pf-funds .pf-row { justify-content:flex-start; gap:3px; }
+.pf-wallet strong { font:600 13px "Onest",sans-serif; }
+.pf-wallet button[data-pf=history] { display:grid; place-items:center; width:26px; height:24px; }
+.pf-wallet button[data-pf=history] svg { width:15px; height:15px; }
+.pf-total { display:flex; align-items:center; gap:5px; font:750 27px/1.2 "Onest",sans-serif; color:white; }
+.pf-total .pf-star { width:22px; height:22px; flex:none; }
 .pf-star { height:1em; width:1em; object-fit:contain; vertical-align:-.1em; }
 .pf-actions button,.player-profile .pf-all {
   display:flex; justify-content:center; align-items:center; gap:6px; height:38px; border-radius:12px; font-weight:650;
   background:#ffffff0e; border:1px solid #ffffff18; padding-inline:12px;
 }
 .pf-actions button:first-child { color:#0e1016; background:var(--yellow); }
-.pf-wallet .pf-actions button { flex:1; font-size:13px; }
+.pf-wallet .pf-actions { gap:5px; margin-left:auto; }
+.pf-wallet .pf-actions button {
+  width:clamp(78px,23vw,110px); height:clamp(36px,10vw,44px);
+  border:none; border-radius:30px; padding:0; text-transform:uppercase;
+  font:750 clamp(8px,2.4vw,12px) var(--heading);
+}
+.pf-wallet [data-pf=withdraw] { background:#505052; }
 .pf-inventory { padding:12px 10px 10px; }
 .pf-inventory .pf-row { margin:0 2px 11px; }
 .pf-caption { flex:1; }
