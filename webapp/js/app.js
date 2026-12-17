@@ -6,6 +6,15 @@ if (tg) {
   tg.ready();
   tg.expand();
 
+  // Keep catalog scrolling inside the Mini App (Bot API 7.7+).
+  if (typeof tg.disableVerticalSwipes === 'function') {
+    try {
+      tg.disableVerticalSwipes();
+    } catch (error) {
+      console.info('Telegram swipe control unavailable:', error);
+    }
+  }
+
   // Полноэкранный режим Telegram
   if (typeof tg.requestFullscreen === 'function') {
     try {
