@@ -716,6 +716,7 @@
         let loading = false;
 
         let selectedCollection = "all";
+        let sourcePrice = 0;
 
         // По умолчанию — дешёвые подарки.
         let selectedSort = "asc";
@@ -787,6 +788,7 @@
             );
 
             const result = referenceItems.filter(gift =>
+                gift.price > sourcePrice &&
 
                 (
                     !query ||
@@ -1081,6 +1083,19 @@
                 collectionSearch?.value
             );
 
+            const eligible = new Map();
+            if (sourcePrice) {
+                for (const gift of referenceItems) {
+                    if (!gift.collection || gift.price <= sourcePrice || !gift.image) continue;
+                    const entry = eligible.get(gift.collection) || { count: 0, minPrice: Infinity };
+                    entry.count++;
+                    entry.minPrice = Math.min(entry.minPrice, gift.price);
+                    eligible.set(gift.collection, entry);
+                }
+            }
+            const available = sourcePrice ? collections
+                .filter(item => eligible.has(item.name))
+                .map(item => ({ ...item, ...eligible.get(item.name) })) : collections;
             const options = [
 
                 {
@@ -1090,7 +1105,7 @@
                     minPrice: null
                 },
 
-                ...collections.map(item => ({
+                ...available.map(item => ({
 
                     value: item.name,
 
@@ -1767,7 +1782,16 @@
            ОТКРЫТИЕ И ЗАКРЫТИЕ КАТАЛОГА
            ========================================= */
 
-        const preview = window.initUpgradePreview(page, dialog, () => {
+        const preview = window.initUpgradePreview(page, dialog, minimum => {
+            if (sourcePrice !== minimum) {
+                sourcePrice = minimum;
+                selectedCollection = "all";
+                search.value = "";
+                if (collectionSearch) collectionSearch.value = "";
+                minPrice = maxPrice = null;
+                syncFilters();
+                renderCollections();
+            }
             if (!ready) loadCatalog();
             else render();
         }, formatPrice, createStar);

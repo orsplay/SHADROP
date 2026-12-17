@@ -22,6 +22,7 @@
     let side = 1;
     let spinning = false;
     let activeMultiplier = null;
+    const RTP = 0.98;
     let probability = 0;
     const prize = find(".upgrade-prize");
     const picks = find(".upgrade-picks");
@@ -133,7 +134,7 @@
     function update() {
       const [source, target] = gifts;
       const valid = source && target && target.price > source.price;
-      probability = valid ? source.price / target.price : 0;
+      probability = valid ? RTP * source.price / target.price : 0;
       const value = probability * 100;
       percent.textContent = !valid ? "—" : value < .01 ? "<0,01%" :
         value > 99.99 ? ">99,99%" : value.toLocaleString("ru-RU", {maximumFractionDigits: 2}) + "%";
@@ -171,12 +172,17 @@
       });
       range.disabled = !source || spinning;
       submit.disabled = !valid || spinning;
-      submit.textContent = spinning ? "ВРАЩЕНИЕ…" : valid ? "УЛУЧШИТЬ · ДЕМО" :
+      submit.textContent = spinning ? "ВРАЩЕНИЕ…" : valid ? "УЛУЧШИТЬ" :
         source && target ? "ВЫБЕРИ ЦЕЛЬ ДОРОЖЕ" : "УЛУЧШИТЬ";
     }
 
     function select(i, gift) {
       if (spinning || (i === 1 && !gifts[0])) return;
+      if (i === 1 && gift.price <= gifts[0].price) return;
+      if (i === 0 && gifts[1] && gifts[1].price <= gift.price) {
+        gifts[1] = null;
+        displayGift(cards[1], 1);
+      }
       activeMultiplier = null;
       gifts[i] = gift;
       displayGift(cards[i], i);
@@ -186,9 +192,9 @@
     function open(i) {
       if (spinning || (i === 1 && !gifts[0])) return;
       side = i;
-      title.textContent = i ? "Хочу получить" : "Мой подарок · Демо";
+      title.textContent = i ? "Хочу получить" : "Мой подарок";
       browser.showModal();
-      showCatalog();
+      showCatalog(i === 1 ? gifts[0].price : 0);
     }
 
     find("[data-upgrade-demo]").addEventListener("click", () => {
@@ -236,7 +242,7 @@
       update();
       pointer.style.transform = end;
       reveal(won);
-      submit.textContent = "ПОВТОРИТЬ · ДЕМО";
+      submit.textContent = "ПОВТОРИТЬ";
     });
 
     update();
@@ -248,6 +254,7 @@
       },
       choose(gift) {
         if (spinning || !gift.image || !(gift.price > 0)) return;
+        if (side === 1 && (!gifts[0] || gift.price <= gifts[0].price)) return;
         select(side, gift);
         browser.close();
       }

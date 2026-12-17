@@ -262,7 +262,7 @@
     const star = root.querySelector("#caseOpenStar");
 
     if (demoMode) {
-      if (label) label.textContent = "Демо-открытие";
+      if (label) label.textContent = "Пробное открытие";
       if (price) price.hidden = true;
       if (star) star.hidden = true;
     } else {
@@ -366,7 +366,7 @@
 
     if (description) {
       description.textContent =
-        "Демонстрация: подарки не добавляются в инвентарь";
+        "Подарки при пробном открытии не добавляются в инвентарь";
     }
 
     if (image) {
