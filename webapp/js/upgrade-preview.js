@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  window.initUpgradePreview = function (page, browser, showCatalog, formatPrice) {
+  window.initUpgradePreview = function (page, browser, showCatalog, formatPrice, createStar) {
     const find = selector => page.querySelector(selector);
     const cards = [...page.querySelectorAll(".upgrade-select-card")];
     const controls = [...page.querySelectorAll(".upgrade-multiplier")];
@@ -60,7 +60,8 @@
           image.alt = "";
           image.src = gift.image;
           const ratio = source ? gift.price / source.price : 0;
-          button.append(image, source ? "×" + formatPrice(ratio) : formatPrice(gift.price) + " ★");
+          button.append(image, source ? "×" + formatPrice(ratio) : formatPrice(gift.price));
+          if (!source) button.append(createStar());
           button.addEventListener("click", () => select(source ? 1 : 0, gift));
           button.style.setProperty("--rarity-color", giftColor(gift));
           button.gift = gift;
@@ -116,11 +117,11 @@
         card.style.setProperty("--rarity-color", giftColor(gift));
         icon.append(image);
         const price = document.createElement("b");
-        price.textContent = formatPrice(gift.price) + " ★";
+        price.append(formatPrice(gift.price), createStar());
         const name = document.createElement("span");
         name.textContent = gift.name;
         description.replaceChildren(name, price);
-        card.title = [gift.collection, description.textContent].filter(Boolean).join(" · ");
+        card.title = [gift.collection, gift.name, formatPrice(gift.price) + " ★"].filter(Boolean).join(" · ");
       } else {
         card.style.removeProperty("--rarity-color");
         icon.append(plusIcons[i]);

@@ -1770,7 +1770,7 @@
         const preview = window.initUpgradePreview(page, dialog, () => {
             if (!ready) loadCatalog();
             else render();
-        }, formatPrice);
+        }, formatPrice, createStar);
 
         loadCatalog();
 
