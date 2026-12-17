@@ -747,7 +747,7 @@
 
         marketNote.style.margin = "0";
 
-        grid.before(marketNote);
+
 
 
         /* ===== СООБЩЕНИЯ ===== */
@@ -1547,19 +1547,7 @@
                     gift => gift.type === "nft"
                 ).length;
 
-                marketNote.textContent =
-
-                    `${collections.length} коллекций · ` +
-
-                    `${nftCount} NFT`;
-
-                marketNote.title =
-
-                    "Справочные цены из сохранённой базы. " +
-
-                    "Оценка NFT включает наценку 10%. " +
-
-                    "Наличие и актуальность не гарантированы.";
+                marketNote.remove();
 
                 console.log("[SHADROP Market]", {
 
@@ -1603,6 +1591,7 @@
 
                 } else {
 
+                    grid.before(marketNote);
                     marketNote.textContent =
 
                         "Не удалось обновить цены. " +
