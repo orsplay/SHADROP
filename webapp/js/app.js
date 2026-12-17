@@ -404,7 +404,7 @@ if (page === 'profile') {
 
     const loaded = await loadPage(
       profileContainer,
-      'pages/profile.html?v=7',
+      'pages/profile.html?v=8',
       'profile'
     );
 

@@ -1271,7 +1271,7 @@
    КАРТОЧКИ ПОДАРКОВ
    ========================================= */
 
-.upgrade-page .upgrade-item {
+:is(.upgrade-page, .pf-grid) .upgrade-item {
     position: relative;
     isolation: isolate;
 
@@ -1302,7 +1302,7 @@
 
 /* ===== СВЕЧЕНИЕ ===== */
 
-.upgrade-page .upgrade-item {
+:is(.upgrade-page, .pf-grid) .upgrade-item {
     background:
         radial-gradient(
             ellipse at 50% 37%,
@@ -1332,15 +1332,15 @@
 
 /* Обычные подарки — Common */
 
-.upgrade-page .upgrade-item[data-type="regular"] {
+:is(.upgrade-page, .pf-grid) .upgrade-item[data-type="regular"] {
     --rarity-color: #9299A8 !important;
 }
 
 
 /* Убираем старые слои свечения */
 
-.upgrade-page .upgrade-item::before,
-.upgrade-page .upgrade-item::after {
+:is(.upgrade-page, .pf-grid) .upgrade-item::before,
+:is(.upgrade-page, .pf-grid) .upgrade-item::after {
     content: none !important;
     display: none !important;
 }
@@ -1348,7 +1348,7 @@
 
 /* ===== ИНДИКАТОР РЕДКОСТИ ===== */
 
-.upgrade-page .upgrade-item-rarity {
+:is(.upgrade-page, .pf-grid) .upgrade-item-rarity {
     position: absolute;
 
     top: 0;
@@ -1373,7 +1373,7 @@
 
 /* ===== ИЗОБРАЖЕНИЕ ПОДАРКА ===== */
 
-.upgrade-page .upgrade-item-image {
+:is(.upgrade-page, .pf-grid) .upgrade-item-image {
     position: relative;
 
     order: -1;
@@ -1404,14 +1404,14 @@
 
 /* ===== ИНФОРМАЦИЯ ===== */
 
-.upgrade-page .upgrade-item-info {
+:is(.upgrade-page, .pf-grid) .upgrade-item-info {
     display: contents;
 }
 
 
 /* ===== ЦЕНА ===== */
 
-.upgrade-page .upgrade-item-price {
+:is(.upgrade-page, .pf-grid) .upgrade-item-price {
     order: 0;
 
     display: flex;
@@ -1447,12 +1447,12 @@
     white-space: nowrap;
 }
 
-.upgrade-page .upgrade-item-price b {
+:is(.upgrade-page, .pf-grid) .upgrade-item-price b {
     font: inherit;
     color: inherit;
 }
 
-.upgrade-page .upgrade-item-price img {
+:is(.upgrade-page, .pf-grid) .upgrade-item-price img {
     display: block;
     width: 12px;
     height: 12px;
@@ -1464,7 +1464,7 @@
 
 /* ===== НАЗВАНИЕ КОЛЛЕКЦИИ ===== */
 
-.upgrade-page .upgrade-item-info small {
+:is(.upgrade-page, .pf-grid) .upgrade-item-info small {
     order: 1;
 
     display: block;
@@ -1492,7 +1492,7 @@
 
 /* ===== НАЗВАНИЕ МОДЕЛИ ===== */
 
-.upgrade-page .upgrade-item-name {
+:is(.upgrade-page, .pf-grid) .upgrade-item-name {
     order: 2;
 
     display: block;
@@ -1520,7 +1520,7 @@
 
 /* ===== ОБЫЧНЫЕ ПОДАРКИ ===== */
 
-.upgrade-page .upgrade-item[data-type="regular"]
+:is(.upgrade-page, .pf-grid) .upgrade-item[data-type="regular"]
 .upgrade-item-info small {
     display: none;
 }
@@ -1528,7 +1528,7 @@
 
 /* ===== РЕЗЕРВНОЕ ИЗОБРАЖЕНИЕ ===== */
 
-.upgrade-page .upgrade-item-info small:not(:first-child) {
+:is(.upgrade-page, .pf-grid) .upgrade-item-info small:not(:first-child) {
     order: 3;
 
     margin-top: 2px;
@@ -1762,24 +1762,24 @@
         gap: 5px;
     }
 
-    .upgrade-page .upgrade-item {
+    :is(.upgrade-page, .pf-grid) .upgrade-item {
         padding: 10px 5px 9px;
         border-radius: 12px;
     }
 
-    .upgrade-page .upgrade-item-image {
+    :is(.upgrade-page, .pf-grid) .upgrade-item-image {
         height: 72px;
     }
 
-    .upgrade-page .upgrade-item-price {
+    :is(.upgrade-page, .pf-grid) .upgrade-item-price {
         font-size: 11px;
     }
 
-    .upgrade-page .upgrade-item-name {
+    :is(.upgrade-page, .pf-grid) .upgrade-item-name {
         font-size: 10px;
     }
 
-    .upgrade-page .upgrade-item-info small {
+    :is(.upgrade-page, .pf-grid) .upgrade-item-info small {
         font-size: 9px;
     }
 }
@@ -1811,7 +1811,7 @@
         gap: 9px;
     }
 
-    .upgrade-page .upgrade-item-image {
+    :is(.upgrade-page, .pf-grid) .upgrade-item-image {
         height: 82px;
     }
 
@@ -1819,7 +1819,7 @@
         gap: 7px;
     }
 
-    .upgrade-page .upgrade-item {
+    :is(.upgrade-page, .pf-grid) .upgrade-item {
         padding: 12px 6px 10px;
     }
 }
@@ -1834,7 +1834,7 @@
         animation: none;
     }
 
-    .upgrade-page .upgrade-item,
+    :is(.upgrade-page, .pf-grid) .upgrade-item,
     .upgrade-page .upgrade-filter-toggle {
         transition: none;
     }
@@ -1877,7 +1877,7 @@
     font-size: 10px;
     color: #ffffff;
 }
-.upgrade-page .upgrade-item[role="button"] { cursor: pointer; }
+:is(.upgrade-page, .pf-grid) .upgrade-item[role="button"] { cursor: pointer; }
 .upgrade-page .upgrade-chance { font-size: clamp(8px, calc(var(--upgrade-wheel-size, 180px) * .05), 12px); }
 .upgrade-page .upgrade-wheel-center { text-align: center; }
 .upgrade-page .upgrade-wheel { container-type: inline-size; }

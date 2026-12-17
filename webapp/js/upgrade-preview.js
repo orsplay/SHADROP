@@ -387,6 +387,9 @@
       update();
       pointer.style.transform = end;
       reveal(won);
+      document.dispatchEvent(new CustomEvent("upgrade:completed", {
+        detail: { won, stake: gifts[0].price, prize: gifts[1].price }
+      }));
       if (stake || (starMode() && won)) label.textContent += won ? " +" + formatPrice(gifts[1].price) + " ★" : " −" + formatPrice(stake) + " ★";
       if (!insufficient()) submit.textContent = "ПОВТОРИТЬ";
     });

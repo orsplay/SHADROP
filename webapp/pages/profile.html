@@ -60,185 +60,86 @@
   </div>
 
 
-  <!-- ===== СТАТИСТИКА ===== -->
 
-  <div class="player-statistics">
-
-    <!-- ПОДАРКИ -->
-
-    <div class="player-stat">
-
-      <div class="player-stat__value">
-
-        <svg viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.7"
-          stroke-linecap="round" stroke-linejoin="round">
-
-          <rect x="3" y="8" width="18" height="4" rx="1"/>
-          <path d="M5 12v9h14v-9M12 8v13"/>
-          <path d="M12 8C3 8 5 0 9 3c2 1 3 5 3 5"/>
-          <path d="M12 8c9 0 7-8 3-5-2 1-3 5-3 5"/>
-
-        </svg>
-
-        <span id="playerGifts">0</span>
-
-      </div>
-
-      <span class="player-stat__label">
-        Подарков
-      </span>
-
+  <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
+    <defs>
+      <filter id="pf-sprite-alpha" color-interpolation-filters="sRGB">
+        <feComponentTransfer>
+          <feFuncA type="linear" slope="2" intercept="-0.95"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <section class="pf-wallet pf-box">
+    <div class="pf-row"><strong>Баланс</strong>
+      <button data-pf="history" aria-label="История операций"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v5l4 2"/></svg></button>
     </div>
-
-
-    <!-- ДОСТИЖЕНИЯ -->
-
-    <div class="player-stat">
-
-      <div class="player-stat__value">
-
-        <svg viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.7"
-          stroke-linecap="round" stroke-linejoin="round">
-
-          <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4
-          1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6
-          l6.2-.9L12 3Z"/>
-
-        </svg>
-
-        <span id="playerAchievements">0</span>
-
-      </div>
-
-      <span class="player-stat__label">
-        Достижений
-      </span>
-
+    <div class="pf-total"><span id="playerBalance">0</span><img class="pf-star" src="assets/icons/telegram-star.png" alt="звёзд"></div>
+    <div class="pf-actions">
+      <button data-pf="deposit">Пополнить</button>
+      <button data-pf="withdraw">Вывести</button>
     </div>
-
-
-    <!-- ИГРЫ -->
-
-    <div class="player-stat">
-
-      <div class="player-stat__value">
-
-        <svg viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="1.7"
-          stroke-linecap="round" stroke-linejoin="round">
-
-          <rect x="3" y="13" width="4" height="8" rx="1"/>
-          <rect x="10" y="3" width="4" height="18" rx="1"/>
-          <rect x="17" y="9" width="4" height="12" rx="1"/>
-
-        </svg>
-
-        <span id="playerGames">0</span>
-
-      </div>
-
-      <span class="player-stat__label">
-        Игр сыграно
-      </span>
-
-    </div>
-
-  </div>
-
-
-  <!-- ===== БАЛАНС ===== -->
-
-  <div class="player-balance">
-
-    <div class="player-balance__info">
-
-      <span class="player-balance__label">
-        Баланс
-      </span>
-
-      <div class="player-balance__value">
-
-        <span id="playerBalance">0</span>
-
-        <img
-          src="assets/icons/telegram-star.png"
-          alt="Stars"
-        >
-
-      </div>
-
-    </div>
-
-
-    <div class="player-actions">
-
-      <button
-        class="player-actions__deposit"
-        type="button">
-
-        ПОПОЛНИТЬ
-
-      </button>
-
-      <button
-        class="player-actions__withdraw"
-        type="button">
-
-        ВЫВЕСТИ
-
-      </button>
-
-    </div>
-
-  </div>
-
-
-  <!-- ===== ЗАГОЛОВОК ИНВЕНТАРЯ ===== -->
-
-  <div class="inventory-heading">
-
-    <h2>МОЙ ИНВЕНТАРЬ</h2>
-
-    <span id="inventoryCount">
-      0 подарков
-    </span>
-
-  </div>
-
-
-  <!-- ===== ИНВЕНТАРЬ ===== -->
-
-  <section class="inventory-card" aria-label="Инвентарь">
-
-    <div class="inventory-empty">
-
-      <img
-        class="inventory-empty__animation"
-        src="assets/icons/Redo.png"
-        alt=""
-        decoding="async"
-      >
-
-      <h2 class="inventory-empty__title">
-        ИНВЕНТАРЬ ПУСТ
-      </h2>
-
-      <p class="inventory-empty__description">
-        Здесь будут твои подарки
-      </p>
-
-      <button
-        class="inventory-empty__button"
-        type="button">
-
-        ДОБАВИТЬ
-
-      </button>
-
-    </div>
-
   </section>
 
+  <section class="pf-inventory pf-box">
+    <div class="pf-row">
+      <i class="pf-art pf-bag" aria-hidden="true"></i>
+      <div class="pf-caption">
+        <h2>Инвентарь</h2>
+        <div><span id="inventoryCount">0 подарков</span> · <span id="inventoryValue">0</span> <img class="pf-star" src="assets/icons/telegram-star.png" alt="звёзд"></div>
+      </div>
+      <button class="pf-all" data-pf="inventory" aria-label="Все подарки">Все ›</button>
+    </div>
+    <div class="pf-grid" data-preview></div>
+    <div data-empty class="pf-empty">Здесь появятся твои подарки</div>
+  </section>
+
+  <section class="pf-stats">
+    <div class="pf-row"><h2>СТАТИСТИКА</h2>
+      <button class="pf-all" data-pf="stats" aria-label="Вся статистика">Все ›</button>
+    </div>
+    <div class="pf-metrics">
+      <div class="pf-box pf-metric">
+        <strong><span id="playerGifts">0</span></strong>
+        <span>Подарки</span><i class="pf-art pf-gift" aria-hidden="true"></i>
+      </div>
+      <div class="pf-box pf-metric">
+        <strong><span id="playerAchievements">0</span></strong>
+        <span>Достижения</span><i class="pf-art pf-cup" aria-hidden="true"></i>
+      </div>
+      <div class="pf-box pf-metric">
+        <strong><span id="playerGames">0</span></strong>
+        <span>Сыграно игр</span><i class="pf-art pf-pad" aria-hidden="true"></i>
+      </div>
+      <div class="pf-box pf-metric">
+        <strong><span id="playerBest">0</span><img class="pf-star" src="assets/icons/telegram-star.png" alt="звёзд"></strong>
+        <span>Лучший выигрыш</span><i class="pf-art pf-gem" aria-hidden="true"></i>
+      </div>
+    </div>
+  </section>
+
+  <section class="pf-box pf-invite">
+    <i class="pf-art pf-plane" aria-hidden="true"></i>
+    <h2>Пригласить друзей</h2>
+    <div class="pf-actions">
+      <button data-pf="share"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19c0-7 5-10 15-10M13 4l6 5-6 5"/></svg>Поделиться</button>
+      <button data-pf="copy" aria-label="Копировать ссылку"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 8V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v12h-4M5 8h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></button>
+    </div>
+    <small role="status"></small>
+  </section>
+  <footer>
+    <div class="pf-box pf-links">
+      <button data-pf="support"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v5q0 4-6 4h-3M3 12h4v6H4q-1 0-1-2zM21 12h-4v6h4"/></svg>Поддержка</button>
+      <button data-pf="fair"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 4v5q0 7-9 11Q3 18 3 11V6Z M8 12l3 3 5-6"/></svg>Честная игра</button>
+      <button data-pf="docs"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6"/></svg>Документы</button>
+      <button data-pf="telegram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l20-8-4 18-7-5-4 3v-6l10-6-7 8"/></svg>Наш Telegram</button>
+    </div>
+    <div class="pf-row pf-legal"><span>© 2026 SHADROP</span><span>18+</span></div>
+  </footer>
+  <dialog class="pf-modal" aria-labelledby="pf-title">
+    <header class="pf-row"><h2 id="pf-title"></h2>
+      <button aria-label="Закрыть" data-pf="close">×</button>
+    </header>
+    <div data-body></div>
+  </dialog>
 </section>
