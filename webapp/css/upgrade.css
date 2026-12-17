@@ -1,3 +1,34 @@
+/* fitUpgrade already reserves the space above the fixed navigation. */
+.screen:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
+    padding-bottom: 0;
+}
+
+.upgrade-page .upgrade-add:not(:has(img)) {
+    width: 38px;
+    height: 38px;
+    font-size: 22px;
+}
+
+.upgrade-page .upgrade-card-description {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.upgrade-page[data-fit] { gap: 5px; }
+.upgrade-page[data-fit] .upgrade-brand { display: none; }
+.upgrade-page[data-fit] .upgrade-select-card {
+    height: 86px;
+    padding-block: 5px;
+    gap: 2px;
+    border-radius: 17px;
+}
+
+.upgrade-page[data-fit="short"] > :is(.sd-live, .sd-live-heading) {
+    display: none;
+}
+
+.upgrade-page[data-fit="short"] .upgrade-filters { margin: 0; }
 /* =========================================
    SHADROP — UPGRADE
    ========================================= */
@@ -73,7 +104,7 @@
 .upgrade-page .upgrade-wheel {
     position: relative;
     flex-shrink: 0;
-    width: clamp(90px, var(--upgrade-wheel-size, 180px), 190px);
+    width: min(100%, var(--upgrade-wheel-size, 210px));
     height: auto;
     aspect-ratio: 1;
     margin: 0 auto 5px;
@@ -206,16 +237,15 @@
 .upgrade-page .upgrade-select-card {
     position: relative;
     display: grid;
-    grid-template-rows: 16px minmax(0, 1fr) 28px;
+    grid-template-rows: 15px minmax(0, 1fr) 14px;
     align-items: center;
     justify-items: center;
     gap: 4px;
     width: 100%;
     min-width: 0;
-    height: 140px;
-    min-height: 140px;
-    max-height: 140px;
-    padding: 11px 11px 9px;
+    height: 96px;
+
+    padding: 8px 6px;
     border: 1px solid #FFFFFF05;
     border-radius: 21px;
     background: var(--panel);
@@ -1647,11 +1677,7 @@
         font-size: 17px;
     }
 
-    .upgrade-page .upgrade-select-card {
-        height: 128px;
-        min-height: 128px;
-        max-height: 128px;
-    }
+
 
     .upgrade-card-title {
         font-size: 9px;

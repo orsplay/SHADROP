@@ -1144,18 +1144,25 @@
 
       const available = Math.max(
         0,
-        bottom - pageRect.top - 10
+        bottom - pageRect.top - window.scrollY - 8
       );
+
+      const fit = available < 408 ? "short" : available < 515 ? "compact" : "";
+      if (fit) {
+        if (page.dataset.fit !== fit) page.dataset.fit = fit;
+      } else {
+        delete page.dataset.fit;
+      }
 
       const wheelHeight =
         wheel.getBoundingClientRect().height;
 
       const otherHeight =
-        pageRect.height - wheelHeight;
+        page.getBoundingClientRect().height - wheelHeight;
 
       const size = Math.max(
-        90,
-        Math.min(190, available - otherHeight)
+        82,
+        Math.min(290, available - otherHeight)
       );
 
       const value = `${Math.floor(size)}px`;
