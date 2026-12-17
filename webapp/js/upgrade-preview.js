@@ -161,7 +161,8 @@
       range.setAttribute("aria-valuetext", "×" + range.value);
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
       pointer.style.removeProperty("transform");
-      cards.forEach(card => { card.disabled = spinning; });
+      cards[0].disabled = spinning;
+      cards[1].disabled = spinning || !source;
       controls.forEach(button => {
         const active = Number(button.dataset.multiplier) === activeMultiplier;
         button.disabled = !source || spinning;
@@ -175,6 +176,7 @@
     }
 
     function select(i, gift) {
+      if (spinning || (i === 1 && !gifts[0])) return;
       activeMultiplier = null;
       gifts[i] = gift;
       displayGift(cards[i], i);
@@ -182,7 +184,7 @@
     }
 
     function open(i) {
-      if (spinning) return;
+      if (spinning || (i === 1 && !gifts[0])) return;
       side = i;
       title.textContent = i ? "Хочу получить" : "Мой подарок · Демо";
       browser.showModal();
@@ -205,7 +207,7 @@
         if (!best || Math.abs(gift.price - desired) < Math.abs(best.price - desired)) best = gift;
       }
       gifts[1] = best;
-      activeMultiplier = best && best.price === desired ? preset : null;
+      activeMultiplier = best ? preset : null;
       displayGift(cards[1], 1);
       range.value = multiplier;
       update();
