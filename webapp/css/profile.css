@@ -218,17 +218,18 @@
 .pf-caption { flex:1; }
 .pf-caption div { font-size:12px; font-weight:550; color:#bfc3cf; margin-top:3px; }
 .player-profile .pf-all { color:var(--yellow); height:31px; border-radius:12px; }
-.pf-empty:not([hidden]) { display:grid; justify-items:center; gap:4px; padding:6px 0 12px; color:#a5adbf; font-size:14px; }
+.pf-empty:not([hidden]) { display:grid; justify-items:center; gap:3px; padding:4px 0 9px; color:#a5adbf; font-size:11px; }
 .pf-empty img { display:block; }
-.pf-empty strong { font:800 17px/1.3 var(--heading); color:white; text-transform:uppercase; }
-.pf-empty button { margin-top:10px; height:44px; width:164px; color:#101116; background:var(--yellow); border-radius:24px; font:800 13px var(--heading); text-transform:uppercase; }
-.pf-nfts { display:flex; align-items:center; justify-content:center; position:relative; isolation:isolate; margin:0 auto 12px; max-width:380px; }
+.pf-empty strong { font:800 13px/1.3 var(--heading); color:white; text-transform:uppercase; }
+.pf-empty button { margin-top:7px; height:36px; width:126px; color:#08090b; background:#ffcd00; box-shadow:0 2px #ad8900; border-radius:24px; font:800 10px var(--heading); text-transform:uppercase; }
+.pf-empty button:active { transform:translateY(2px); box-shadow:none; }
+.pf-nfts { display:flex; align-items:center; justify-content:center; position:relative; isolation:isolate; width:42%; max-width:160px; margin-left:auto; }
 .pf-nfts::before { content:""; position:absolute; inset:-45% -15%; z-index:-1; background:repeating-conic-gradient(#ffce0022 0deg 9deg,transparent 10deg 20deg),radial-gradient(#ffbd0055,transparent 70%); mask-image:radial-gradient(black,transparent 70%); }
-.pf-nfts img { width:24%; margin:0 -2.4%; transform:rotate(-12deg) translateY(8%); filter:drop-shadow(0 4px 4px #0006); }
-.pf-nfts img:nth-child(2) { z-index:1; transform:rotate(-7deg); }
-.pf-nfts img:nth-child(3) { width:30%; z-index:2; transform:rotate(12deg); }
-.pf-nfts img:nth-child(4) { z-index:1; transform:rotate(7deg); }
-.pf-nfts img:last-child { transform:rotate(12deg) translateY(8%); }
+.pf-nfts img { width:24%; margin:0 -2.4%; animation:pf-float 3s ease-in-out infinite alternate; transform:rotate(-12deg) translateY(8%); filter:drop-shadow(0 4px 4px #0006); }
+.pf-nfts img:nth-child(2) { z-index:1; animation-delay:-1s; transform:rotate(-7deg); }
+.pf-nfts img:nth-child(3) { width:30%; animation-delay:-2s; z-index:2; transform:rotate(12deg); }
+.pf-nfts img:nth-child(4) { z-index:1; animation-delay:-3s; transform:rotate(7deg); }
+.pf-nfts img:last-child { animation-delay:-4s; transform:rotate(12deg) translateY(8%); }
 .pf-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
 .pf-stats h2 { color:var(--yellow); }
 .pf-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:9px; }
@@ -237,8 +238,15 @@
 .pf-metric .pf-star { width:16px; }
 .pf-metric>span { font:550 11px var(--body); color:#c7cbd4; }
 .pf-metric .pf-art { position:absolute; right:7px; top:50%; transform:translateY(-50%); width:29%; }
-.pf-invite { background:radial-gradient(ellipse at 90% 60%,#604411,transparent 55%),#191a1f; }
-.pf-invite .pf-actions { margin-top:12px; }
+@keyframes pf-float { from { translate:0 3px; } to { translate:0 -4px; } }
+@media (prefers-reduced-motion:reduce) { .pf-nfts img { animation:none; } }
+.pf-invite { background:radial-gradient(ellipse at 86% 20%,#ffcd001a,transparent 55%),#171a22; }
+.pf-invite header { display:flex; align-items:center; }
+.pf-invite h2 { font-size:clamp(12px,3.7vw,15px); }
+.pf-invite .pf-actions { margin-top:10px; background:#0e1119; padding:4px 4px 4px 12px; border-radius:24px; gap:5px; }
+.pf-invite .pf-actions span { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:#bac1d1; font-size:13px; user-select:text; }
+.pf-invite .pf-actions button { width:38px; border-radius:50%; padding:0; }
+.pf-invite [data-pf="share"] { background:#ffcd00; color:#090b10; }
 .pf-invite small:not(:empty) { display:block; margin-top:8px; overflow-wrap:anywhere; }
 .pf-links { padding:0 14px; }
 .pf-links button { width:100%; min-height:46px; gap:12px; font-size:13px; font-weight:550; }
@@ -257,7 +265,7 @@
   .pf-metric { padding:10px 7px; }
   .pf-caption div { font-size:10px; }
   .pf-invite .pf-actions button { padding-inline:8px; }
-  .pf-invite h2 { font-size:13px; }
+
 
 }
 

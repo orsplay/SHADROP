@@ -191,6 +191,7 @@
   function initProfileButtons(profile) {
     if (profile.dataset.initialized) return;
     profile.dataset.initialized = "true";
+    profile.querySelector("[data-invite-url]").textContent = bot.replace("https://", "");
     const dialog = profile.querySelector(".pf-modal");
     const body = dialog.querySelector("[data-body]");
     function show(title, text, rows = []) {
