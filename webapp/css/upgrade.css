@@ -122,8 +122,9 @@
 .upgrade-page .upgrade-wheel {
     position: relative;
     flex-shrink: 0;
-    width: min(100%, 334px, var(--upgrade-wheel-size, 210px));
-    height: auto;
+    --diameter: min(334px, var(--upgrade-wheel-size, 210px));
+    width: var(--diameter);
+    height: var(--diameter);
     aspect-ratio: 1;
     margin: 0 auto 5px;
 }
@@ -2100,8 +2101,9 @@
 .upgrade-page .upgrade-picks { height:54px; }
 .upgrade-page[data-fit="short"] .upgrade-picks { height:44px; }
 
-/* Only the dialog should scroll when a numeric keyboard is visible. */
-html:has(.stake-dialog[open]), body:has(.stake-dialog[open]) {
+/* Allow scrolling inside catalog and balance dialogs, never behind them. */
+html:has(#upgradePageContainer:not([hidden]) .upgrade-page),
+body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
     overflow: hidden;
     overscroll-behavior: none;
 }
@@ -2111,3 +2113,10 @@ html:has(.stake-dialog[open]), body:has(.stake-dialog[open]) {
     scroll-padding-block: 16px;
 }
 .stake-form input { min-width:0; }
+
+.upgrade-page .upgrade-sheet-body, .upgrade-page .upgrade-sheet {
+    overscroll-behavior-y: contain;
+}
+.upgrade-page dialog input:not([type=range]) {
+    -webkit-text-size-adjust: 100%;
+}

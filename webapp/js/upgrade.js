@@ -1104,19 +1104,42 @@
        АДАПТАЦИЯ КОЛЕСА
     ======================================== */
 
-    // A native keyboard can outlive the dialog that opened it.
-    let stableViewport = null;
-    let closingKeyboard = false;
-    let settleTimer;
-    function settleViewport() {
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(() => {
-        closingKeyboard = false;
-        if (!signal.aborted && page.getClientRects().length && !page.querySelector("dialog[open]")) {
-          if (window.scrollY) window.scrollTo(0, 0);
-          fitUpgrade();
+    // Keep the game geometry while the keyboard pans or shrinks either viewport.
+    const viewport = window.visualViewport;
+    const field = "input:not([type=range]), textarea";
+    let keyboardBase = null;
+    let frame = 0;
+    function rememberViewport() {
+      if (keyboardBase) return;
+      keyboardBase = {
+        width: window.innerWidth,
+        height: window.innerHeight,
+        visible: viewport?.height ?? window.innerHeight
+      };
+    }
+    function keyboardActive() {
+      if (!keyboardBase) return false;
+      const {width, height, visible} = keyboardBase;
+      if (Math.abs(window.innerWidth - width) > 40) {
+        keyboardBase = null;
+        return false;
+      }
+      if (page.querySelector("dialog[open]") ||
+          window.innerHeight < height - 48 ||
+          (viewport && viewport.height < visible - 48)) return true;
+      keyboardBase = null;
+      return false;
+    }
+    function scheduleLayout() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (signal.aborted || !page.getClientRects().length) return;
+        if (!page.querySelector("dialog[open]") && window.scrollY) {
+          window.scrollTo({top:0, left:0, behavior:"instant"});
         }
-      }, 750);
+        fitUpgrade();
+      });
     }
     function fitUpgrade() {
 
@@ -1150,9 +1173,7 @@
       const wheel = page.querySelector(".upgrade-wheel");
       if (!wheel) return;
 
-      if (closingKeyboard && stableViewport && stableViewport.width === window.innerWidth &&
-          window.innerHeight < stableViewport.height - 30) return;
-      stableViewport = { width: window.innerWidth, height: window.innerHeight };
+      if (keyboardActive()) return;
       const pageRect = page.getBoundingClientRect();
       const bottom = navigation?.getBoundingClientRect().top ?? window.innerHeight - 90;
       const available = Math.max(0, bottom - pageRect.top - 8);
@@ -1229,18 +1250,19 @@
 
     const navigation = document.querySelector(".bottom-nav");
     const header = document.querySelector(".screen .topbar");
-    on(window, "resize", fitUpgrade);
-    on(window.visualViewport, "resize", () => {
-      if (closingKeyboard) settleViewport();
-    });
+    on(window, "resize", scheduleLayout);
+    on(window, "scroll", scheduleLayout);
+    on(viewport, "resize", scheduleLayout);
+    on(viewport, "scroll", scheduleLayout);
+    on(page, "upgrade:leave", () => { keyboardBase = null; });
     page.querySelectorAll("dialog").forEach(dialog => {
-      on(dialog, "focusin", event => {
-        if (event.target.matches("input:not([type=range])")) closingKeyboard = true;
-      });
-      on(dialog, "close", () => {
-        if (closingKeyboard) settleViewport();
-        requestAnimationFrame(fitUpgrade);
-      });
+      for (const eventName of ["pointerdown", "focusin"]) {
+        on(dialog, eventName, event => {
+          if (event.target.matches(field)) rememberViewport();
+        });
+      }
+      on(dialog, "focusout", scheduleLayout);
+      on(dialog, "close", scheduleLayout);
     });
 
     if ("ResizeObserver" in window) {
@@ -1257,7 +1279,7 @@
 
     currentCleanup = () => {
 
-      clearTimeout(settleTimer);
+      cancelAnimationFrame(frame);
       controller.abort();
       layoutObserver?.disconnect();
 
