@@ -32,7 +32,7 @@
 
   <script>
 
-    const version = "1.1.36";
+    const version = "1.1.38";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=${version}">
@@ -276,99 +276,29 @@
       </h2>
 
       <div class="sd-games">
+        <button type="button" class="sd-game sd-game--upgrade" onclick="document.querySelector('.nav-item[data-page=upgrade]').click()">
+          <span class="sd-game-badge" title="Пример из макета">251</span>
+          <img class="sd-game-art" src="assets/icons/games/upgrade.png" alt="">
+          АПГРЕЙД
+        </button>
 
+        <button type="button" class="sd-game sd-game--cases" onclick="document.querySelector('.nav-item[data-page=cases]').click()">
+          <span class="sd-game-badge" title="Пример из макета">318</span>
+          <img class="sd-game-art" src="assets/icons/games/cases.png" alt="">
+          КЕЙСЫ
+        </button>
 
-        <!-- ===== АПГРЕЙД ===== -->
+        <button type="button" class="sd-game sd-game--rocket" disabled>
+          <span class="sd-game-badge">Скоро</span>
+          <img class="sd-game-art" src="assets/icons/games/rocket.png" alt="">
+          РАКЕТА
+        </button>
 
-        <article
-          class="sd-game"
-          style="--game-color: #65C92D">
-
-          <h3>АПГРЕЙД</h3>
-
-          <img
-            src="assets/icons/games/upgrade.png"
-            alt=""
-            onerror="this.hidden=true"
-          >
-
-          <button
-            type="button"
-            onclick="document.querySelector('.nav-item[data-page=upgrade]').click()">
-
-            ИГРАТЬ
-
-          </button>
-
-        </article>
-
-
-        <!-- ===== КЕЙСЫ ===== -->
-
-        <article
-          class="sd-game"
-          style="--game-color: #FFCD00">
-
-          <h3>КЕЙСЫ</h3>
-
-          <img
-            src="assets/icons/games/cases.png"
-            alt=""
-            onerror="this.hidden=true"
-          >
-
-          <button
-            type="button"
-            onclick="document.querySelector('.nav-item[data-page=cases]').click()">
-
-            ИГРАТЬ
-
-          </button>
-
-        </article>
-
-
-        <!-- ===== РАКЕТА ===== -->
-
-        <article
-          class="sd-game"
-          style="--game-color: #E6AA32">
-
-          <h3>РАКЕТА</h3>
-
-          <img
-            src="assets/icons/games/rocket.png"
-            alt=""
-            onerror="this.hidden=true"
-          >
-
-          <button type="button" disabled>
-            СКОРО
-          </button>
-
-        </article>
-
-
-        <!-- ===== СЛОТЫ ===== -->
-
-        <article
-          class="sd-game"
-          style="--game-color: #E54A52">
-
-          <h3>СЛОТЫ</h3>
-
-          <img
-            src="assets/icons/games/slots.png"
-            alt=""
-            onerror="this.hidden=true"
-          >
-
-          <button type="button" disabled>
-            СКОРО
-          </button>
-
-        </article>
-
+        <button type="button" class="sd-game sd-game--slots" disabled>
+          <span class="sd-game-badge">Скоро</span>
+          <img class="sd-game-art" src="assets/icons/games/slots.png" alt="">
+          СЛОТЫ
+        </button>
       </div>
 
     </section>

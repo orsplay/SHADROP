@@ -67,8 +67,7 @@
 
 /* ===== СЕТКА НА ФОНЕ ===== */
 
-.sd-banner::before,
-.sd-game::before {
+.sd-banner::before {
   content: "";
 
   position: absolute;
@@ -143,7 +142,7 @@
    КНОПКИ ГЛАВНОЙ СТРАНИЦЫ
 ======================================== */
 
-.sd-home button {
+.sd-home button:not(.sd-game) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -171,7 +170,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.sd-home button:active:not(:disabled) {
+.sd-home button:not(.sd-game):active:not(:disabled) {
   transform: none;
 
   box-shadow: 0 1.5px 0 #B59800;
@@ -180,7 +179,7 @@
 
 /* ===== НЕАКТИВНЫЕ КНОПКИ ===== */
 
-.sd-home button:disabled {
+.sd-home button:not(.sd-game):disabled {
   background: #282B32;
   color: #B8BBC4;
 
@@ -447,108 +446,71 @@
 
 .sd-games {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 15px;
+  padding: 0 3px;
+  container-type: inline-size;
 }
-
-
-/* ========================================
-   КАРТОЧКА ИГРЫ
-======================================== */
 
 .sd-game {
   position: relative;
-
-  isolation: isolate;
-  overflow: hidden;
-
-  min-width: 0;
-
-  aspect-ratio: 1.19;
-  min-height: 132px;
-
-  border: 1px solid
-    color-mix(
-      in srgb,
-      var(--game-color) 65%,
-      #151820
-    );
-
-  border-radius: 18px;
-
-  background:
-    radial-gradient(
-      ellipse at 85% 90%,
-      color-mix(
-        in srgb,
-        var(--game-color) 23%,
-        transparent
-      ),
-      transparent 75%
-    ),
-    #101219;
-
-  padding: 13px 10px;
-
+  width: 100%;
+  aspect-ratio: 83 / 100;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 11%;
+  border-radius: 20px;
+  border: 1px solid #ffffff06;
+  background: radial-gradient(ellipse at 50% 44%, var(--glow), transparent 59%), #15181f;
+  color: #faf8fa;
+  font: 800 clamp(12px, 4.35cqi, 21px)/1.2 var(--heading);
+  cursor: pointer;
+  transition: transform .15s;
 }
 
+.sd-game--upgrade { --glow: #5da7c65c; }
+.sd-game--cases { --glow: #ff6a4066; }
+.sd-game--rocket { --glow: #fb902e55; }
+.sd-game--slots { --glow: #ff369960; }
 
-/* ===== НАЗВАНИЕ ИГРЫ ===== */
-
-.sd-game h3 {
-  font-family: var(--heading);
-  font-size: clamp(12px, 4.05vw, 19px);
-  font-weight: 800;
-  line-height: 1.2;
-
-  margin: 0;
-
-  z-index: 1;
-}
-
-
-/* ===== ИЗОБРАЖЕНИЕ ИГРЫ ===== */
-
-.sd-game img {
+.sd-game-art {
   position: absolute;
-
-  right: 0;
-  bottom: 5%;
-
-  width: 62%;
-  height: 72%;
-
+  width: 87%;
+  aspect-ratio: 1;
+  top: 7%;
+  left: 6.5%;
   object-fit: contain;
-
-  z-index: -1;
-
   pointer-events: none;
 }
 
-
-/* ===== КНОПКА КАРТОЧКИ ===== */
-
-.sd-game button {
-  margin-top: auto;
-  margin-bottom: 2px;
-
-  min-height: 30px;
-  min-width: 78px;
-
-  padding: 7px 13px;
-
-  font-size: 10px;
-  font-weight: 600;
-
+.sd-game-badge {
+  position: absolute;
+  top: 7%;
+  left: 5%;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 4px;
+  border: 1px solid #649a15;
+  background: #102503;
+  border-radius: 8px;
+  font: 600 clamp(7px, 2.3cqi, 11px)/1.1 var(--heading);
 }
 
+.sd-game:enabled .sd-game-badge::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #80ff00;
+}
+
+.sd-game:disabled { opacity: 1; cursor: default; }
+.sd-game:disabled .sd-game-badge { background: #242631; border-color: #494b58; }
+.sd-game:enabled:active { transform: scale(.97); }
+.sd-game:focus-visible { outline: 2px solid var(--yellow); }
 
 /* ========================================
    ЧИСЛОВЫЕ ЗНАЧЕНИЯ
@@ -592,25 +554,6 @@
 
   .sd-games {
     gap: 8px;
-  }
-
-  .sd-game {
-    min-height: 119px;
-
-    padding: 10px 8px;
-  }
-
-  .sd-game h3 {
-    font-size: 12px;
-  }
-
-  .sd-game button {
-    min-height: 28px;
-    min-width: 70px;
-
-    font-size: 10px;
-
-    padding: 6px 11px;
   }
 
   .sd-banner-copy {
