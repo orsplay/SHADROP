@@ -34,9 +34,16 @@
     const filters = find(".upgrade-filters");
 
     const stars = find(".upgrade-stars");
-    let editingStars = false;
+    let session = 0;
     const wallet = window.ShadropBalance;
-    const stakeDialog = find(".stake-dialog");
+    const stakeDialog = find(".stake-dialog:not([data-reward-dialog])");
+    const rewardDialog = find("[data-reward-dialog]");
+    const rewardInput = find("#reward-value");
+    const credit = find("[data-credit-value]");
+    const creditButton = find("[data-credit]");
+    const starMode = () => gifts[1]?.type === "stars";
+    const maxReward = () => Number.MAX_SAFE_INTEGER - available() +
+      (gifts[0]?.type === "balance" ? Math.min(available(), gifts[0].price) : 0);
     const stakeInput = find("#stake-value");
     const inventory = find('[data-upgrade-sheet="inventory"]');
     const sourceTitle = cards[0].querySelector(".upgrade-card-title");
@@ -67,30 +74,52 @@
       stakeDialog.showModal();
     }
     find(".stake-open").addEventListener("click", openStake);
+    function setReward(price, preset = null) {
+      if (!gifts[0] || spinning || !Number.isSafeInteger(price) ||
+          price <= gifts[0].price || price > maxReward()) return;
+      select(1, {type:"stars", name:"Звёзды", price, rarity_color:"#ffcd00",
+        image:"assets/icons/telegram-star.png"}, preset);
+    }
     stars.addEventListener("click", () => {
-      if (spinning) return;
-      if (gifts[0]?.type !== "balance" || !available()) return openStake();
-      editingStars = !editingStars;
-      activeMultiplier = null;
-      update();
+      if (!gifts[0] || spinning) return;
+      if (starMode()) return open(1);
+      setReward(Math.min(maxReward(), gifts[1]?.price || gifts[0].price * 2));
     });
-    find("[data-stake-close]").addEventListener("click", () => stakeDialog.close());
-    find("[data-credit]").addEventListener("click", () => {
-      wallet.setDemoBalance(available() + 1000);
+    rewardDialog.querySelector("[data-stake-close]").onclick = () => rewardDialog.close();
+    find("[data-show-gifts]").onclick = () => { rewardDialog.close(); open(1); };
+    rewardDialog.querySelector("form").onsubmit = event => {
+      event.preventDefault();
+      setReward(rewardInput.valueAsNumber);
+      rewardDialog.close();
+    };
+    stakeDialog.querySelector("[data-stake-close]").onclick = () => stakeDialog.close();
+    function canCredit() {
+      const n = Number(credit.value);
+      return /^[0-9]+$/.test(credit.value) && n > 0 && Number.isSafeInteger(available() + n);
+    }
+    credit.oninput = () => { creditButton.disabled = !canCredit(); };
+    credit.onkeydown = event => {
+      if (event.key === "Enter") { event.preventDefault(); creditButton.click(); }
+    };
+    creditButton.onclick = () => {
+      if (!canCredit()) return;
+      wallet.setDemoBalance(available() + Number(credit.value));
+      credit.value = "";
+      creditButton.disabled = true;
       refreshWallet();
-      if (insufficient() === false && gifts[0]?.type === "balance") update();
-    });
+      update();
+    };
     stakeInput.addEventListener("input", refreshWallet);
     find(".stake-options").addEventListener("click", event => {
       if (!event.target.dataset.amount) return;
       stakeInput.value = event.target.dataset.amount;
       refreshWallet();
     });
-    find(".stake-form").addEventListener("submit", event => {
+    stakeDialog.querySelector("form").addEventListener("submit", event => {
       event.preventDefault();
       const price = stakeInput.valueAsNumber;
       if (spinning || !Number.isSafeInteger(price) || price < 1 || price > available()) return;
-      editingStars = true;
+
       select(0, {type:"balance", name:"Звёзды", price, rarity_color:"#ffcd00",
         image:"assets/icons/telegram-star.png"});
       stakeDialog.close();
@@ -102,7 +131,7 @@
     }
 
     function syncPicks(source, target) {
-      if (lastBase !== source || (target && ![...picks.children].some(b => b.gift === target))) {
+      if (lastBase !== source || (target && !starMode() && ![...picks.children].some(b => b.gift === target))) {
         lastBase = source;
         picks.replaceChildren();
         const choices = catalog.filter(g => g.image && g.price > (source?.price || 0));
@@ -220,16 +249,16 @@
       wheel.classList.toggle("awaiting-source", Boolean(target && !source));
       syncPicks(source, target);
       const ratio = valid ? target.price / source.price : 2;
-      const inStars = editingStars && source?.type === "balance";
-      const limit = Math.min(available(), target ? Math.ceil(target.price) - 1 : Infinity);
+      const inStars = starMode();
+      const limit = inStars ? Math.min(maxReward(), Math.max(source.price * 30, target.price)) : 30;
       stars.disabled = spinning;
       stars.setAttribute("aria-pressed", String(Boolean(inStars)));
-      range.min = inStars ? 1 : 1.1;
+      range.min = inStars ? source.price + 1 : 1.1;
       range.max = inStars ? Math.max(1, limit) : 30;
       range.step = inStars ? 1 : 0.1;
       if (inStars) {
-        range.value = source.price;
-        factor.textContent = formatPrice(source.price) + " ★";
+        range.value = target.price;
+        factor.textContent = formatPrice(target.price) + " ★";
       } else {
         factor.textContent = "×" + formatPrice(ratio);
         if (document.activeElement !== range) range.value = ratio;
@@ -237,7 +266,7 @@
       const span = range.max - range.min;
       const progress = span ? (range.value - range.min) / span : 1;
       range.style.setProperty("--range-progress", progress * 100 + "%");
-      range.setAttribute("aria-label", inStars ? "Ставка в звёздах" : "Подобрать цель по множителю");
+      range.setAttribute("aria-label", inStars ? "Выигрыш в звёздах" : "Подобрать цель по множителю");
       range.setAttribute("aria-valuetext", inStars ? range.value + " звёзд" : "×" + range.value);
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
       pointer.style.removeProperty("transform");
@@ -255,15 +284,14 @@
         source && target ? "ВЫБЕРИ ЦЕЛЬ ДОРОЖЕ" : "УЛУЧШИТЬ";
     }
 
-    function select(i, gift) {
+    function select(i, gift, preset = null) {
       if (spinning || (i === 1 && !gifts[0])) return;
       if (i === 1 && gift.price <= gifts[0].price) return;
       if (i === 0 && gifts[1] && gifts[1].price <= gift.price) {
         gifts[1] = null;
         displayGift(cards[1], 1);
       }
-      activeMultiplier = null;
-      if (i === 0 && gift.type !== "balance") editingStars = false;
+      activeMultiplier = preset;
       gifts[i] = gift;
       displayGift(cards[i], i);
       update();
@@ -281,7 +309,13 @@
       find('[data-upgrade-sheet="inventory"]').close();
       open(0);
     });
-    cards[1].addEventListener("click", () => open(1));
+    cards[1].addEventListener("click", () => {
+      if (!starMode()) return open(1);
+      rewardInput.min = gifts[0].price + 1;
+      rewardInput.max = maxReward();
+      rewardInput.value = gifts[1].price;
+      rewardDialog.showModal();
+    });
 
     function autoPick(multiplier, preset) {
       if (!gifts[0] || spinning) return;
@@ -301,20 +335,35 @@
     }
     controls.forEach(button => button.addEventListener("click", () => {
       const multiplier = Number(button.dataset.multiplier);
-      editingStars = false;
-      autoPick(multiplier, multiplier);
+      if (starMode()) setReward(gifts[0].price * multiplier, multiplier);
+      else autoPick(multiplier, multiplier);
     }));
     range.addEventListener("input", () => {
-      const price = Number(range.value);
-      if (!editingStars) return autoPick(price, null);
-      if (spinning || gifts[0]?.type !== "balance" || price > available() ||
-          !Number.isSafeInteger(price) || price < 1 || price >= gifts[1]?.price) return;
-      select(0, { ...gifts[0], price });
+      if (starMode()) setReward(Number(range.value));
+      else autoPick(Number(range.value), null);
     });
+
+    function leaveUpgrade() {
+      session++;
+      pointer.getAnimations().forEach(animation => animation.cancel());
+      page.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
+      spinning = false;
+      activeMultiplier = null;
+      wallet.setDemoBalance(0);
+      credit.value = stakeInput.value = rewardInput.value = "";
+      creditButton.disabled = true;
+      gifts.fill(null);
+      cards.forEach(displayGift);
+      refreshWallet();
+      update();
+    }
+    page.addEventListener("upgrade:leave", leaveUpgrade);
+    window.addEventListener("pagehide", leaveUpgrade);
 
     submit.addEventListener("click", async () => {
       if (spinning || !probability) return;
       if (insufficient()) { update(); return; }
+      const round = session;
       const stake = gifts[0].type === "balance" ? gifts[0].price : 0;
       spinning = true;
       if (stake) wallet.setDemoBalance(available() - stake);
@@ -328,13 +377,14 @@
       const spin = pointer.animate({transform: ["translateX(-50%) rotate(0deg)", end]},
         {duration: reduceMotion.matches ? 0 : 2400, easing:"cubic-bezier(.15,.55,.18,1)"});
       await spin.finished.catch(() => {});
-      if (stake && won) wallet.setDemoBalance(available() + gifts[1].price);
-      if (stake) refreshWallet();
+      if (round !== session) return;
+      if ((stake || starMode()) && won) wallet.setDemoBalance(available() + gifts[1].price);
+      refreshWallet();
       spinning = false;
       update();
       pointer.style.transform = end;
       reveal(won);
-      if (stake) label.textContent += won ? " +" + formatPrice(gifts[1].price) + " ★" : " −" + formatPrice(stake) + " ★";
+      if (stake || (starMode() && won)) label.textContent += won ? " +" + formatPrice(gifts[1].price) + " ★" : " −" + formatPrice(stake) + " ★";
       if (!insufficient()) submit.textContent = "ПОВТОРИТЬ";
     });
 

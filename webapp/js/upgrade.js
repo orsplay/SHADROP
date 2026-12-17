@@ -1104,6 +1104,8 @@
        АДАПТАЦИЯ КОЛЕСА
     ======================================== */
 
+    let fixedSize = null;
+    let layoutWidth = 0;
     function fitUpgrade() {
 
       if (!page.isConnected || signal.aborted) return;
@@ -1158,7 +1160,13 @@
         Math.min(348, pageRect.width, available - otherHeight)
       );
 
-      const value = `${Math.floor(size)}px`;
+      // Keep the diameter stable when controls change or the keyboard closes.
+      if (layoutWidth !== window.innerWidth) {
+        layoutWidth = window.innerWidth;
+        fixedSize = null;
+      }
+      if (!fixedSize || size < fixedSize - 1) fixedSize = Math.floor(size);
+      const value = `${fixedSize}px`;
 
       if (
         page.style.getPropertyValue(

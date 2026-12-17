@@ -307,6 +307,9 @@ async function loadPage(container, path, key) {
 async function showSelectedPage(page) {
   if (!screen) return;
 
+  if (currentPage === "upgrade" && page !== "upgrade") {
+    document.querySelector(".upgrade-page")?.dispatchEvent(new Event("upgrade:leave"));
+  }
   currentPage = page;
 
 
