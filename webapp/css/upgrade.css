@@ -2077,3 +2077,18 @@
 .stake-form p { font-size:12px; line-height:1.45; color:#b8bfcc; margin:0; }
 .stake-form .stake-apply { background:var(--yellow); color:#111; font-weight:700; }
 .stake-form button:disabled { opacity:.45; }
+
+.upgrade-page .upgrade-stars {
+    flex:0 0 34px;
+    height:32px;
+    padding:5px;
+    border-radius:11px;
+    background:#20232b;
+    border:1px solid transparent;
+    display:grid;
+    place-items:center;
+}
+.upgrade-stars img { width:20px; height:20px; }
+.upgrade-stars[aria-pressed="true"] { background:#ffcd0026; border-color:#ffcd00; }
+.upgrade-stars[aria-pressed="true"] ~ .upgrade-factor { max-width:76px; white-space:nowrap; }
+.upgrade-page .upgrade-filters .upgrade-range { flex:1 1 0; min-width:0; }

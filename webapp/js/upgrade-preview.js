@@ -33,6 +33,8 @@
     const prompt = find(".upgrade-prompt");
     const filters = find(".upgrade-filters");
 
+    const stars = find(".upgrade-stars");
+    let editingStars = false;
     const wallet = window.ShadropBalance;
     const stakeDialog = find(".stake-dialog");
     const stakeInput = find("#stake-value");
@@ -58,11 +60,19 @@
     }
     refreshWallet();
     inventory.addEventListener("toggle", refreshWallet);
-    find(".stake-open").addEventListener("click", () => {
-      inventory.close();
+    function openStake() {
+      if (inventory.open) inventory.close();
       stakeInput.value = gifts[0]?.type === "balance" ? gifts[0].price : "";
       refreshWallet();
       stakeDialog.showModal();
+    }
+    find(".stake-open").addEventListener("click", openStake);
+    stars.addEventListener("click", () => {
+      if (spinning) return;
+      if (gifts[0]?.type !== "balance" || !available()) return openStake();
+      editingStars = !editingStars;
+      activeMultiplier = null;
+      update();
     });
     find("[data-stake-close]").addEventListener("click", () => stakeDialog.close());
     find("[data-credit]").addEventListener("click", () => {
@@ -80,6 +90,7 @@
       event.preventDefault();
       const price = stakeInput.valueAsNumber;
       if (spinning || !Number.isSafeInteger(price) || price < 1 || price > available()) return;
+      editingStars = true;
       select(0, {type:"balance", name:"Звёзды", price, rarity_color:"#ffcd00",
         image:"assets/icons/telegram-star.png"});
       stakeDialog.close();
@@ -209,10 +220,25 @@
       wheel.classList.toggle("awaiting-source", Boolean(target && !source));
       syncPicks(source, target);
       const ratio = valid ? target.price / source.price : 2;
-      factor.textContent = valid ? "×" + formatPrice(ratio) : "×2";
-      if (document.activeElement !== range) range.value = ratio;
-      range.style.setProperty("--range-progress", (range.value - range.min) / (range.max - range.min) * 100 + "%");
-      range.setAttribute("aria-valuetext", "×" + range.value);
+      const inStars = editingStars && source?.type === "balance";
+      const limit = Math.min(available(), target ? Math.ceil(target.price) - 1 : Infinity);
+      stars.disabled = spinning;
+      stars.setAttribute("aria-pressed", String(Boolean(inStars)));
+      range.min = inStars ? 1 : 1.1;
+      range.max = inStars ? Math.max(1, limit) : 30;
+      range.step = inStars ? 1 : 0.1;
+      if (inStars) {
+        range.value = source.price;
+        factor.textContent = formatPrice(source.price) + " ★";
+      } else {
+        factor.textContent = "×" + formatPrice(ratio);
+        if (document.activeElement !== range) range.value = ratio;
+      }
+      const span = range.max - range.min;
+      const progress = span ? (range.value - range.min) / span : 1;
+      range.style.setProperty("--range-progress", progress * 100 + "%");
+      range.setAttribute("aria-label", inStars ? "Ставка в звёздах" : "Подобрать цель по множителю");
+      range.setAttribute("aria-valuetext", inStars ? range.value + " звёзд" : "×" + range.value);
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
       pointer.style.removeProperty("transform");
       cards[0].disabled = spinning;
@@ -223,7 +249,7 @@
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
       });
-      range.disabled = !source || spinning;
+      range.disabled = !source || spinning || (inStars && limit < 1);
       submit.disabled = !valid || spinning || insufficient();
       submit.textContent = spinning ? "ВРАЩЕНИЕ…" : insufficient() ? "НЕДОСТАТОЧНО ЗВЁЗД" : valid ? "УЛУЧШИТЬ" :
         source && target ? "ВЫБЕРИ ЦЕЛЬ ДОРОЖЕ" : "УЛУЧШИТЬ";
@@ -237,6 +263,7 @@
         displayGift(cards[1], 1);
       }
       activeMultiplier = null;
+      if (i === 0 && gift.type !== "balance") editingStars = false;
       gifts[i] = gift;
       displayGift(cards[i], i);
       update();
@@ -274,9 +301,16 @@
     }
     controls.forEach(button => button.addEventListener("click", () => {
       const multiplier = Number(button.dataset.multiplier);
+      editingStars = false;
       autoPick(multiplier, multiplier);
     }));
-    range.addEventListener("input", () => autoPick(Number(range.value), null));
+    range.addEventListener("input", () => {
+      const price = Number(range.value);
+      if (!editingStars) return autoPick(price, null);
+      if (spinning || gifts[0]?.type !== "balance" || price > available() ||
+          !Number.isSafeInteger(price) || price < 1 || price >= gifts[1]?.price) return;
+      select(0, { ...gifts[0], price });
+    });
 
     submit.addEventListener("click", async () => {
       if (spinning || !probability) return;
