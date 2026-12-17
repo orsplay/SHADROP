@@ -464,8 +464,11 @@
   border: 1px solid #ffffff06;
   background: radial-gradient(ellipse at 50% 44%, var(--glow), transparent 59%), #15181f;
   color: #faf8fa;
-  font: 800 clamp(12px, 4.35cqi, 21px)/1.2 var(--heading);
+  font: 800 clamp(12px, 4.35cqi, 21px)/1.2 "Unbounded", sans-serif;
   cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
   transition: transform .15s;
 }
 
@@ -509,7 +512,44 @@
 
 .sd-game:disabled { opacity: 1; cursor: default; }
 .sd-game:disabled .sd-game-badge { background: #242631; border-color: #494b58; }
-.sd-game:enabled:active { transform: scale(.97); }
+.sd-game--slots .sd-game-art {
+  width: 79%;
+  left: 9%;
+  top: 11%;
+}
+
+.sd-game:enabled .sd-game-badge {
+  font: 650 clamp(8.4px, 2.76cqi, 13.2px)/1.1 "Science Gothic", sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 2.4px 5px;
+  gap: 3px;
+  border-radius: 999px;
+}
+
+.sd-game:enabled::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to top, #ffca0099, #ffcf003d 45%, transparent 98%);
+  transform: translateY(100%);
+  transition: transform 210ms ease-out;
+}
+
+.sd-game:enabled:is(:active, .is-pressed) {
+  transform: scale(1.035);
+  border-color: #ffda5366;
+}
+
+.sd-game:enabled:is(:active, .is-pressed)::before {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-game:enabled, .sd-game:enabled::before { transition: none; }
+  .sd-game:enabled:is(:active, .is-pressed) { transform: none; }
+}
 .sd-game:focus-visible { outline: 2px solid var(--yellow); }
 
 /* ========================================

@@ -32,7 +32,7 @@
 
   <script>
 
-    const version = "1.1.38";
+    const version = "1.1.39";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=${version}">
@@ -276,13 +276,13 @@
       </h2>
 
       <div class="sd-games">
-        <button type="button" class="sd-game sd-game--upgrade" onclick="document.querySelector('.nav-item[data-page=upgrade]').click()">
+        <button type="button" class="sd-game sd-game--upgrade" data-game-page="upgrade">
           <span class="sd-game-badge" title="Пример из макета">251</span>
           <img class="sd-game-art" src="assets/icons/games/upgrade.png" alt="">
           АПГРЕЙД
         </button>
 
-        <button type="button" class="sd-game sd-game--cases" onclick="document.querySelector('.nav-item[data-page=cases]').click()">
+        <button type="button" class="sd-game sd-game--cases" data-game-page="cases">
           <span class="sd-game-badge" title="Пример из макета">318</span>
           <img class="sd-game-art" src="assets/icons/games/cases.png" alt="">
           КЕЙСЫ
@@ -296,10 +296,23 @@
 
         <button type="button" class="sd-game sd-game--slots" disabled>
           <span class="sd-game-badge">Скоро</span>
-          <img class="sd-game-art" src="assets/icons/games/slots.png" alt="">
+          <img class="sd-game-art" src="assets/icons/games/slots.png?v=2" alt="">
           СЛОТЫ
         </button>
       </div>
+      <script>
+        document.querySelector('.sd-games').addEventListener('click', function (event) {
+          const card = event.target.closest('[data-game-page]');
+          if (!card || this.querySelector('.is-pressed')) return;
+          const target = document.querySelector('.nav-item[data-page="' + card.dataset.gamePage + '"]');
+          if (!target) return;
+          card.classList.add('is-pressed');
+          setTimeout(() => {
+            card.classList.remove('is-pressed');
+            if (card.getClientRects().length) target.click();
+          }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 210);
+        });
+      </script>
 
     </section>
 
