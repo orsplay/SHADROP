@@ -1772,6 +1772,8 @@
             else render();
         }, formatPrice);
 
+        loadCatalog();
+
         close.addEventListener("click", () => {
 
             closeMenus();

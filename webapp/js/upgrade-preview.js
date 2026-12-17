@@ -22,6 +22,78 @@
     let spinning = false;
     let activeMultiplier = null;
     let probability = 0;
+    const prize = find(".upgrade-prize");
+    const picks = find(".upgrade-picks");
+    const factor = find(".upgrade-factor");
+    const summary = find(".upgrade-summary");
+    let lastBase;
+    let lastTarget;
+
+    function syncPicks(source, target) {
+      if (lastBase !== source) {
+        lastBase = source;
+        picks.replaceChildren();
+        const choices = catalog.filter(g => g.image && g.price > (source?.price || 0));
+        const pool = new Set();
+        for (const x of [1.5, 2, 4, 8, 16, 28, 3, 5, 10, 20, 25, 30]) {
+          const desired = x * (source?.price || 10);
+          const gift = choices.reduce((best, g) => {
+            if (pool.has(g)) return best;
+            return !best || Math.abs(g.price - desired) < Math.abs(best.price - desired) ? g : best;
+          }, null);
+          if (!gift) break;
+          pool.add(gift);
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "upgrade-pick";
+          button.title = gift.name + " · " + formatPrice(gift.price) + " ★";
+          button.setAttribute("aria-label", button.title);
+          const image = new Image();
+          image.alt = "";
+          image.src = gift.image;
+          const ratio = source ? gift.price / source.price : 0;
+          button.append(image, source ? "×" + formatPrice(ratio) : formatPrice(gift.price) + " ★");
+          button.addEventListener("click", () => select(source ? 1 : 0, gift));
+          button.gift = gift;
+          picks.append(button);
+        }
+      }
+      for (const button of picks.children) {
+        button.disabled = spinning;
+        button.setAttribute("aria-pressed", String(button.gift === target));
+      }
+    }
+
+    function reveal(won) {
+      const result = won ? "win" : "loss";
+      wheel.dataset.result = summary.dataset.result = result;
+      label.textContent = won ? "Победа!" : "Неудача";
+      if (reduceMotion.matches) return;
+      prize.animate(won ? [
+        {transform:"scale(.8)"}, {transform:"scale(1.16) translateY(-5%)"},
+        {transform:"scale(.98)"}, {transform:"scale(1)"}
+      ] : [
+        {transform:"translateX(0)"}, {transform:"translateX(-7%) rotate(-6deg)"},
+        {transform:"translateX(6%) rotate(5deg)"}, {transform:"translateX(-3%)"},
+        {transform:"translateX(0)"}
+      ], {duration: won ? 850 : 480, easing:"ease-out"});
+      if (!won) return;
+      for (let i = 0; i < 24; i++) {
+        const bit = document.createElement("i");
+        bit.className = "upgrade-spark";
+        bit.style.background = ["#ffcd00","#55f2aa","#fff"][i % 3];
+        wheel.append(bit);
+        const angle = i * Math.PI / 12;
+        const x = Math.cos(angle) * wheel.clientWidth * .52;
+        const y = Math.sin(angle) * wheel.clientWidth * .46;
+        const burst = bit.animate([
+          {transform:"scale(.3)",opacity:0},
+          {transform:"translate("+x+"px,"+y+"px) rotate(260deg)",opacity:1,offset:.55},
+          {transform:"translate("+x*1.1+"px,"+(y+26)+"px) rotate(480deg)",opacity:0}
+        ], {duration:850 + (i % 4)*85, easing:"ease-out"});
+        burst.onfinish = () => bit.remove();
+      }
+    }
 
     function displayGift(card, i) {
       const gift = gifts[i];
@@ -34,7 +106,11 @@
         image.alt = gift.name;
         icon.style.setProperty("--rarity-color", gift.rarity_color || "#ffcd00");
         icon.append(image);
-        description.textContent = gift.name + " · " + formatPrice(gift.price) + " ★";
+        const price = document.createElement("b");
+        price.textContent = formatPrice(gift.price) + " ★";
+        const name = document.createElement("span");
+        name.textContent = gift.name;
+        description.replaceChildren(name, price);
         card.title = [gift.collection, description.textContent].filter(Boolean).join(" · ");
       } else {
         icon.textContent = "+";
@@ -50,7 +126,21 @@
       const value = probability * 100;
       percent.textContent = !valid ? "—" : value < .01 ? "<0,01%" :
         value > 99.99 ? ">99,99%" : value.toLocaleString("ru-RU", {maximumFractionDigits: 2}) + "%";
-      label.textContent = source || target ? "ДЕМО · ШАНС" : "ШАНС";
+      label.textContent = "Шанс улучшения";
+      delete wheel.dataset.result;
+      delete summary.dataset.result;
+      if (lastTarget !== target) {
+        lastTarget = target;
+        prize.src = target?.image || "assets/icons/games/upgrade.png";
+        prize.alt = target?.name || "";
+        wheel.style.setProperty("--prize-color", target?.rarity_color || "#ffcd00");
+      }
+      syncPicks(source, target);
+      const ratio = valid ? target.price / source.price : 2;
+      factor.textContent = valid ? "×" + formatPrice(ratio) : "×2";
+      if (document.activeElement !== range) range.value = ratio;
+      range.style.setProperty("--range-progress", (range.value - range.min) / (range.max - range.min) * 100 + "%");
+      range.setAttribute("aria-valuetext", "×" + range.value);
       arc.style.strokeDashoffset = String(628.32 * (source || target ? 1 - probability : 0));
       pointer.style.removeProperty("transform");
       cards.forEach((card, i) => {
@@ -118,11 +208,9 @@
         if (!best || Math.abs(gift.price - desired) < Math.abs(best.price - desired)) best = gift;
       }
       gifts[1] = best;
-      activeMultiplier = best ? preset : null;
+      activeMultiplier = best && best.price === desired ? preset : null;
       displayGift(cards[1], 1);
       range.value = multiplier;
-      range.style.setProperty("--range-progress", (multiplier - 1.1) / 8.9 * 100 + "%");
-      range.setAttribute("aria-valuetext", "×" + multiplier);
       update();
       if (!best) submit.textContent = "НЕТ ЦЕЛИ ДОРОЖЕ";
     }
@@ -146,13 +234,20 @@
       spinning = false;
       update();
       pointer.style.transform = end;
-      label.textContent = position < probability ? "ДЕМО · УСПЕХ" : "ДЕМО · НЕУДАЧА";
+      reveal(position < probability);
       submit.textContent = "ПОВТОРИТЬ · ДЕМО";
     });
 
     update();
     return {
-      setCatalog(items) { catalog = items; },
+      setCatalog(items) {
+        catalog = items.filter(g => g.image && g.price > 0);
+        const base = catalog.find(g => g.type === "regular");
+        if (base && !gifts[0] && !gifts[1]) {
+          select(0, base);
+          autoPick(4, 4);
+        }
+      },
       choose(gift) {
         if (spinning || !gift.image || !(gift.price > 0)) return;
         select(side, gift);
