@@ -4,9 +4,9 @@
 }
 
 .upgrade-page .upgrade-add:not(:has(img)) {
-    width: 38px;
-    height: 38px;
-    font-size: 22px;
+    width: 46px;
+    height: 46px;
+    font-size: 26px;
 }
 
 .upgrade-page .upgrade-card-description {
@@ -17,8 +17,8 @@
 
 .upgrade-page[data-fit] { gap: 5px; }
 .upgrade-page[data-fit] .upgrade-brand { display: none; }
-.upgrade-page[data-fit] .upgrade-select-card {
-    height: 86px;
+.upgrade-page:is([data-fit="short"], [data-fit="compact"]) .upgrade-select-card {
+    height: 103px;
     padding-block: 5px;
     gap: 2px;
     border-radius: 17px;
@@ -28,7 +28,9 @@
     display: none;
 }
 
-.upgrade-page[data-fit="short"] .upgrade-filters { margin: 0; }
+.upgrade-page[data-fit] .upgrade-filters { margin: 0; }
+.upgrade-page[data-fit] { padding-bottom: 0; }
+.upgrade-page[data-fit] .upgrade-submit { margin: 2px 0 0; }
 /* =========================================
    SHADROP — UPGRADE
    ========================================= */
@@ -243,7 +245,7 @@
     gap: 4px;
     width: 100%;
     min-width: 0;
-    height: 96px;
+    height: 115px;
 
     padding: 8px 6px;
     border: 1px solid #FFFFFF05;

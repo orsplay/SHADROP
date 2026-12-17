@@ -1147,7 +1147,7 @@
         bottom - pageRect.top - window.scrollY - 8
       );
 
-      const fit = available < 408 ? "short" : available < 515 ? "compact" : "";
+      const fit = available < 470 ? "short" : available < 515 ? "compact" : available < 705 ? "large" : "";
       if (fit) {
         if (page.dataset.fit !== fit) page.dataset.fit = fit;
       } else {
@@ -1162,7 +1162,7 @@
 
       const size = Math.max(
         82,
-        Math.min(290, available - otherHeight)
+        Math.min(348, pageRect.width, available - otherHeight)
       );
 
       const value = `${Math.floor(size)}px`;
