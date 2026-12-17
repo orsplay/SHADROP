@@ -15,13 +15,13 @@
     text-overflow: ellipsis;
 }
 
-.upgrade-page[data-fit] { gap: 5px; }
+.upgrade-page[data-fit] { gap: 7px; }
 .upgrade-page[data-fit] .upgrade-brand { margin: 0; padding: 0; }
 .upgrade-page .sd-live + .upgrade-brand { margin-top: 14px; }
 .upgrade-page[data-fit="short"] .upgrade-brand { margin: 0 0 4px; }
 .upgrade-page[data-fit] .upgrade-brand .topbar-logo { font-size: 17px; line-height: 1.1; }
 .upgrade-page[data-fit="short"] .upgrade-brand .topbar-logo { font-size: 14px; }
-.upgrade-page[data-fit="short"] { gap: 4px; }
+.upgrade-page[data-fit="short"] { gap: 5px; }
 .upgrade-page:is([data-fit="short"], [data-fit="compact"]) .upgrade-select-card {
     height: 103px;
     padding-block: 5px;
@@ -49,7 +49,7 @@
 
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     width: 100%;
     min-width: 0;
     min-height: 0;
@@ -123,19 +123,28 @@
     initial-value: 0deg;
 }
 
+.upgrade-wheel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#505461 0 1.25deg, transparent 1.25deg 4deg);
+    mask: radial-gradient(closest-side, transparent 94%, #000 95%);
+}
+
 .upgrade-wheel-svg {
     position: absolute;
-    inset: 1%;
+    inset: 3.4%;
     border-radius: 50%;
-    mask: radial-gradient(closest-side, transparent 86%, #000 87%);
+    overflow: hidden;
+    mask: radial-gradient(closest-side, transparent 85%, #000 86%);
 }
 
 .upgrade-wheel-progress {
     width: 100%;
     height: 100%;
-    background: conic-gradient(#303440 calc(180deg - var(--half-sector)),
-        var(--result, #ffcd00) 0 calc(180deg + var(--half-sector)), #303440 0);
-    mask: repeating-conic-gradient(from -2.25deg, #000 0 4.5deg, transparent 4.5deg 6deg);
+    background: conic-gradient(#282b36 calc(180deg - var(--half-sector)),
+        var(--result, #ffcd00) 0 calc(180deg + var(--half-sector)), #282b36 0);
     transition: --half-sector .45s ease-out;
 }
 
@@ -1878,7 +1887,10 @@
 .upgrade-page .upgrade-wheel-center {
     inset: 10%;
     background: radial-gradient(circle, color-mix(in srgb,var(--prize-color) 25%,#151821), #141720 72%);
-    box-shadow: inset 0 0 0 1px #ffffff12, 0 3px 12px #0006;
+    --rim: var(--result, #ffcd00);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rim) 38%, transparent),
+        inset 0 0 10cqi color-mix(in srgb, var(--rim) 19%, transparent),
+        0 0 5cqi color-mix(in srgb, var(--rim) 24%, transparent);
     transition: box-shadow .25s;
 }
 .upgrade-prize { width:65%; height:60%; object-fit:contain; filter:drop-shadow(0 6px 6px #0004); }
