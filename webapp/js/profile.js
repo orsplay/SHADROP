@@ -212,6 +212,7 @@
       if (tg?.openTelegramLink) tg.openTelegramLink(url);
       else window.open(url,"_blank","noopener,noreferrer");
     }
+    let toastTimer;
     const actions = {
       close: () => dialog.close(),
       inventory() {
@@ -239,11 +240,13 @@
       telegram: () => telegram(bot),
       share: () => telegram("https://t.me/share/url?url="+encodeURIComponent(bot)+"&text="+encodeURIComponent("Присоединяйся к SHADROP!")),
       async copy() {
-        const note = profile.querySelector(".pf-invite small");
+        const note = profile.querySelector(".pf-toast");
         try {
           await navigator.clipboard.writeText(bot);
           note.textContent = "Ссылка скопирована";
-        } catch { note.textContent = bot; }
+        } catch { note.textContent = "Скопируй ссылку вручную"; }
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { note.textContent = ""; }, 1700);
       }
     };
     profile.addEventListener("click", event => {
