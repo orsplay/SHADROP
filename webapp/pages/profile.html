@@ -30,36 +30,16 @@
   <!-- ===== УРОВЕНЬ ===== -->
 
   <div class="player-level">
-
-    <div class="player-level__badge">
-      <span id="playerLevel">1</span>
+    <div class="player-level__meta">
+      <span class="player-level__badge" id="playerLevel" aria-hidden="true">1</span>
+      <span class="player-level__current">Уровень 1</span>
+      <span class="player-level__xp-total">0/100</span>
     </div>
-
-    <div class="player-level__content">
-
-      <div class="player-level__meta">
-
-        <span class="player-level__current">
-          Уровень 1
-        </span>
-
-        <span class="player-level__xp-total">
-          0/100
-        </span>
-
-      </div>
-
-      <div class="player-level__track">
-
-        <div class="player-level__progress"></div>
-
-      </div>
-
+    <div class="player-level__track" role="progressbar" aria-label="Опыт до следующего уровня"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="player-level__progress"></div>
     </div>
-
   </div>
-
-
 
   <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
     <defs>

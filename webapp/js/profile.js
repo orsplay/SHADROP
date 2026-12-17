@@ -116,6 +116,31 @@
   const history = [];
   let previousBalance = 0;
 
+  const tiers = [[20,"ruby"], [10,"violet"], [7,"gold"], [3,"blue"], [1,"silver"]];
+  let progress = {level:1, xp:0, goal:100};
+
+  function paintLevel(profile) {
+    if (!profile) return;
+    const { level, xp, goal } = progress;
+    const badge = profile.querySelector("#playerLevel");
+    badge.textContent = level;
+    badge.toggleAttribute("data-wide", level >= 100);
+    profile.querySelector(".player-avatar").dataset.tier = tiers.find(([start]) => level >= start)[1];
+    profile.querySelector(".player-level__current").textContent = "Уровень " + level;
+    profile.querySelector(".player-level__xp-total").textContent = amount(xp) + "/" + amount(goal);
+    const track = profile.querySelector(".player-level__track");
+    track.setAttribute("aria-valuemax", goal);
+    track.setAttribute("aria-valuenow", xp);
+    track.firstElementChild.style.width = (xp / goal * 100) + "%";
+  }
+
+  document.addEventListener("profile:level", ({detail}) => {
+    const {level, xp, goal} = detail || {};
+    if (![level,xp,goal].every(Number.isSafeInteger) || level < 1 || goal < 1 || xp < 0) return;
+    progress = {level, xp:Math.min(xp,goal), goal};
+    paintLevel(document.querySelector(".player-profile"));
+  });
+
   function giftCount(n) {
     const form = new Intl.PluralRules("ru").select(n);
     return amount(n) + " " + ({one:"подарок", few:"подарка"}[form] || "подарков");
@@ -304,6 +329,7 @@
     /* ===== КНОПКИ ===== */
 
     initProfileButtons(profile);
+    paintLevel(profile);
     paint(profile);
 
   };
