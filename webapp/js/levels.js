@@ -42,12 +42,24 @@
     "8,22 29,30 50,8 71,30 92,22 80,58 86,66 50,92 14,66 20,58",
     "8,16 30,31 50,8 70,31 92,16 82,78 50,91 18,78"
   ];
+  const outlines=shapes.map(shape=>{
+    const points=shape.split(" ").map(pair=>pair.split(",").map(Number));
+    return points.map(([x,y],i)=>{
+      function inset([a,b]) {
+        const t=Math.min(.43,14/Math.hypot(a-x,b-y));
+        return [x+(a-x)*t,y+(b-y)*t].join(",");
+      }
+      const before=inset(points.at(i-1));
+      const after=inset(points[(i+1)%points.length]);
+      return (i?"L":"M")+before+" Q"+x+","+y+" "+after;
+    }).join(" ")+" Z";
+  });
   function styleBadge(el,n) {
     const i=tier(n);
     el.dataset.rank=frames[i][1];
     el.style.setProperty("--rank",colors[i]);
     el.closest(".lv-summary,.player-level")?.style.setProperty("--rank",colors[i]);
-    el.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100"><polygon points="'+shapes[i]+'"/><text x="50" y="'+([3,8].includes(i)?69:62)+'" font-size="'+(n>=100?29:n>=10?36:41)+'">'+n+'</text></svg>';
+    el.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100"><path d="'+outlines[i]+'"/><text x="50" y="'+([3,8].includes(i)?69:62)+'" font-size="'+(n>=100?29:n>=10?36:41)+'">'+n+'</text></svg>';
   }
 
   const fmt=n=>n.toLocaleString("ru-RU");
@@ -101,8 +113,10 @@
         const card=page.querySelector(".lv-prize.current");
         card?.animate([{filter:"brightness(1.7)",transform:"scale(.92)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:480});
         for(let i=0;card && i<10;i++){
-          const star=document.createElement("i");
-          star.textContent="✦";
+          const star=new Image();
+          star.src="assets/icons/telegram-star.png";
+          star.className="lv-spark";
+          star.alt="";
           card.append(star);
           const angle=i*Math.PI/5;
           star.animate([{opacity:1},{transform:"translate("+Math.cos(angle)*55+"px,"+(Math.sin(angle)*46-28)+"px) scale(.3)",opacity:0}],{duration:650,easing:"ease-out"}).onfinish=()=>star.remove();
@@ -125,7 +139,7 @@
         header.append(badge);
       }
       header.append(title);
-      dialog.querySelector("p").textContent=body;
+      dialog.querySelector("p").replaceChildren(...[].concat(body));
       dialog.showModal();
     }
     dialog.querySelector("button").onclick=()=>dialog.close();
@@ -152,7 +166,7 @@
         card.dataset.index=i;
         card.querySelector(".lv-action").textContent=i<current?"Пройдено":"Закрыто";
         card.setAttribute("aria-label",name+" · уровни "+n+"–"+end+" · "+daily[i]+" звёзд");
-        card.querySelector(".lv-detail").onclick=()=>popup(name,"Уровни "+n+"–"+end+" · "+daily[i]+" ★ в день\nРамка и значок «"+name+"»\n\n"+(i===current?"Твой текущий ранг":i<current?"Ранг пройден":"До открытия ещё "+fmt(threshold(n)-spent)+" ★ оборота"),n);
+        card.querySelector(".lv-detail").onclick=()=>popup(name,["Уровни "+n+"–"+end+" · ",window.ShadropProfileData.price(daily[i])," в день\nРамка и значок «"+name+"»\n\n",(i===current?"Твой текущий ранг":i<current?"Ранг пройден":["До открытия ещё ",window.ShadropProfileData.price(threshold(n)-spent)," оборота"])].flat(),n);
         const action=card.querySelector(".lv-action");
         action.onclick=i===current ? ()=>claim(page) : card.querySelector(".lv-detail").onclick;
         grid.append(card);
@@ -193,7 +207,7 @@
     find("[data-title]").textContent = "Уровень " + level;
     find("[data-next]").textContent = level === cap ? "Максимальный уровень" : "До уровня " + (level+1);
     const left = Math.max(0,goal-xp);
-    find(".lv-xp").textContent = level === cap ? "MAX" : fmt(spent) + " ★";
+    find(".lv-xp").replaceChildren(level === cap ? "MAX" : window.ShadropProfileData.price(spent));
     const points = find("[data-points]");
     points.replaceChildren();
     if (level < cap) points.append("Ещё ",window.ShadropProfileData.price(left));

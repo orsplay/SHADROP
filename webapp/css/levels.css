@@ -56,7 +56,7 @@
 .lv-rule [data-xp-cost] { font-family:var(--font-numbers); }
 
 .lv-xp { margin-left:auto; color:#ffe895; font:650 clamp(9px,2.7vw,12px) var(--font-numbers); }
-.lv-count b .pf-star { width:16px; height:16px; vertical-align:middle; }
+.lv-xp .pf-star,.lv-dialog .pf-star,.lv-count b .pf-star { width:16px; height:16px; vertical-align:middle; }
 .lv-bonus-head { margin:18px 0 10px; }
 .lv-nav { display:flex; gap:6px; }
 .lv-nav button { display:grid; place-items:center; background:#242833; width:32px; height:32px; border-radius:11px; }
@@ -80,7 +80,7 @@
 }
 .player-profile .player-level__badge[data-rank] {width:34px}
 [data-rank] svg {display:block;width:100%;height:100%;overflow:visible}
-[data-rank] polygon {fill:var(--rank);stroke:var(--rank);stroke-width:14;stroke-linejoin:round}
+[data-rank] path {fill:var(--rank);stroke:var(--rank);stroke-width:14;stroke-linejoin:round}
 [data-rank] text {font-family:Onest,sans-serif;font-weight:850;text-anchor:middle;fill:#0c1320}
  .lv-prize {position:relative;min-width:0;display:grid;gap:8px;padding:10px 6px 6px;border-radius:17px;border:1px solid #ffffff12;background:radial-gradient(ellipse at 50% 40%,#303643,#191d27 70%)}
 .lv-prize.current {border-color:#ffcd006b;background:radial-gradient(ellipse at 50% 40%,#483820,#211f1e 74%)}
@@ -93,7 +93,7 @@
 .lv-prize.current .lv-action {background:#ffcd00;color:#171510}
 .lv-prize.current .lv-action:disabled {background:#39cf931a;color:#70e7b6;font-variant-numeric:tabular-nums}
 .lv-prizes {margin-bottom:20px}
-.lv-prize i {position:absolute;left:45%;top:40%;color:#ffdc57;font-size:20px;pointer-events:none;z-index:5}
+.lv-prize .lv-spark {position:absolute;left:45%;top:40%;width:18px;height:18px;pointer-events:none;z-index:5}
 .lv-prizes {touch-action:pan-y}
 .levels-page .lv-info {width:100%;border-radius:14px;min-height:44px;font:700 14px Onest,sans-serif;margin:10px 0 20px;background:#ffcd00;color:#141414}
 .levels-page .lv-info {background:#ffffff0b;color:#ced5e1}
