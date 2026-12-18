@@ -1,16 +1,34 @@
 <section class="history-page">
   <div class="pf-box history-summary">
+    <svg class="history-waves" aria-hidden="true" viewBox="0 0 180 85" fill="none" stroke="currentColor">
+      <defs><path id="balance-wave" d="M-10 74 C56 82 75 -27 131 15 S193 24 212 -36"/></defs>
+      <use href="#balance-wave" transform="translate(0 0)" opacity="0.67"/>
+      <use href="#balance-wave" transform="translate(3 4)" opacity="0.62"/>
+      <use href="#balance-wave" transform="translate(6 8)" opacity="0.58"/>
+      <use href="#balance-wave" transform="translate(9 12)" opacity="0.54"/>
+      <use href="#balance-wave" transform="translate(12 16)" opacity="0.50"/>
+      <use href="#balance-wave" transform="translate(15 20)" opacity="0.46"/>
+      <use href="#balance-wave" transform="translate(18 24)" opacity="0.42"/>
+      <use href="#balance-wave" transform="translate(21 28)" opacity="0.38"/>
+      <use href="#balance-wave" transform="translate(24 32)" opacity="0.33"/>
+      <use href="#balance-wave" transform="translate(27 36)" opacity="0.29"/>
+      <use href="#balance-wave" transform="translate(30 40)" opacity="0.25"/>
+      <use href="#balance-wave" transform="translate(33 44)" opacity="0.21"/>
+      <use href="#balance-wave" transform="translate(36 48)" opacity="0.17"/>
+      <use href="#balance-wave" transform="translate(39 52)" opacity="0.12"/>
+      <use href="#balance-wave" transform="translate(42 56)" opacity="0.08"/>
+    </svg>
     <span>Тестовый баланс</span>
     <strong data-current></strong>
-  </div>
-  <div class="history-totals">
-    <div class="pf-box">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 7v11h11"/></svg>Поступления</span>
-      <b data-plus></b>
-    </div>
-    <div class="pf-box">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>Списания</span>
-      <b data-minus></b>
+    <div class="history-totals">
+      <div>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 7v11h11"/></svg>Поступления</span>
+        <b data-plus></b>
+      </div>
+      <div>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>Списания</span>
+        <b data-minus></b>
+      </div>
     </div>
   </div>
   <p data-period></p>
