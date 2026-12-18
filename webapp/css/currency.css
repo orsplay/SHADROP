@@ -1,0 +1,12 @@
+.wc-options{display:grid;gap:4px}
+.wc-options button{display:grid;grid-template-columns:36px minmax(0,auto) 1fr 18px;align-items:center;gap:10px;text-align:left;background:transparent;padding:10px 12px;border:1px solid transparent;border-radius:16px}
+.wc-options button span{font:650 16px Onest,sans-serif!important}
+.wc-options i{display:grid;place-items:center;width:36px;height:36px}
+.wc-options i img{width:30px;height:30px;object-fit:contain}
+.wc-options b{text-align:right;font:550 13px Unbounded,sans-serif!important;overflow-wrap:anywhere;color:#cfd6e2}
+.wc-options [aria-pressed=true]{background:#ffcd000e;border-color:#ffcd003d}
+.wc-options [aria-pressed=true] b{color:#ffda46}
+.wc-options [aria-pressed=true] em{width:18px;height:18px;background:#ffcd00;border-radius:50%;display:grid;place-items:center}
+.wc-options [aria-pressed=true] em:after{content:"";width:8px;height:4px;border:solid #161819;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.wc-options button:active{background:#ffffff0b}
+@media(max-width:360px){.wc-options button{gap:7px;padding:8px}.wc-options b{font-size:12px!important}}

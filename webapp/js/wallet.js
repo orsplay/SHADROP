@@ -1,48 +1,13 @@
 (() => {
   "use strict";
   const wallet = window.ShadropBalance;
-  // Demo units per 100 stars. Never use these rates for payments.
-  const units = {
-    XTR: ["Звезды", "звёзд", 100, "#ffcd00"],
-    RUB: ["Рубли", "₽", 150, "#ffcd00"],
-    GRAM: ["GRAM", "G", 1, "#39abff"],
-    USD: ["Доллары", "$", 1.5, "#63dfab"]
-  };
-  let code="XTR", saving=false;
-  try {
-    const stored=localStorage.getItem("shadrop.currency"); const saved=stored==="GRAMM"?"GRAM":stored;
-    if(Object.hasOwn(units,saved)) code=saved;
-  } catch {}
-  const number=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:3});
-  const value=(n,c=code)=>number(n*units[c][2]/100);
-  const label=(n,c=code)=>value(n,c)+" "+(c==="GRAM"?c:units[c][1]);
+  const currency=window.ShadropCurrency;
+  const {units,money,value,label,icon}=currency;
+  const deposit=window.ShadropDeposit,withdrawal=window.ShadropWithdrawal;
   const chip=document.querySelector(".balance-chip");
   const coin=chip.querySelector("img");
-  const files={XTR:"telegram-star.png",GRAM:"gramm.png",RUB:"rub.svg?v=60",USD:"usd.svg?v=61"};
-  const icon=(c=code)=>"assets/icons/"+files[c];
-  const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
-  const raw=n=>n===null?null:Number((Number(n)*100/units[code][2]).toFixed(7));
-  const bind=(el,n,prefix="")=>{
-    el.dataset.money=n;
-    el.dataset.prefix=prefix;
-    el.textContent=prefix+value(n);
-    return el;
-  };
-  function updateIcons(root=document){
-    root.querySelectorAll('img[src="assets/icons/telegram-star.png"],img[data-unit]').forEach(img=>{
-      if(img.closest(".wc-options,.wc-methods"))return;
-      img.dataset.unit=code;
-      if(img.getAttribute("src")!==icon())img.src=icon();
-      if(img.alt)img.alt=units[code][0];
-    });
-  }
-  function refreshPrices(){
-    document.querySelectorAll("[data-money]").forEach(el=>bind(el,+el.dataset.money,el.dataset.prefix));
-    updateIcons();
-  }
-  const api={open,render,money,bind,value,label,icon,convert,raw,updateIcons,
-    get name(){return units[code][0]},get code(){return code}};
-  window.ShadropWallet=api;
+  let saving=false;
+  window.ShadropWallet=Object.assign(Object.create(currency),{open,render});
   chip.setAttribute("aria-haspopup","dialog");
   const modal=document.createElement("dialog");
   modal.className="wc";
@@ -51,9 +16,7 @@
     <div class="wc-grip" aria-hidden="true"></div>
     <header><button type="button" class="wc-back" aria-label="Назад" hidden>‹</button><h2 id="wc-title"></h2><button type="button" aria-label="Закрыть" data-close>×</button></header>
     <div class="wc-total"><small>Тестовый баланс</small><strong></strong></div>
-    <section data-list><div class="wc-options"></div>
-      <button class="wc-primary" data-fund>Пополнить баланс</button>
-    </section>
+    ${currency.template}
     <form hidden>
       <div class="wc-tabs"><button type="button" data-tab="in">Пополнить</button><button type="button" data-tab="out">Вывести</button></div>
       <div class="wc-method-title"></div>
@@ -67,14 +30,8 @@
         <div class="wc-field"><input id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><b></b></div>
         <div class="wc-presets"></div>
       </div>
-      <div class="wc-guide" hidden>
-        <div class="accepted"><div><img src="catalog_export/Plush_Pepe/base.webp"><img src="catalog_export/Durov’s_Cap/base.webp"><img src="catalog_export/Loot_Bag/base.webp"></div><section>NFT-подарки<small>Оценка по цене рынка</small></section></div>
-        <div><div><img src="catalog_export/Gift_5170233102089322756/base.webp"><img src="catalog_export/Gift_5170250947678437525/base.webp"><img src="catalog_export/Gift_5168103777563050263/base.webp"></div><section>Обычные подарки за звёзды<small>Не принимаем</small></section></div>
-        <div><div><img src="catalog_export/Bonded_Ring/base.webp"><img src="catalog_export/Swiss_Watch/base.webp"></div><section>Подарки через блокчейн TON<small>Не принимаем на TON-кошелёк</small></section></div>
-        <ol><li>Внеси тестовый NFT кнопкой ниже.</li><li>Подарок появится в инвентаре. Там его можно продать для пополнения баланса.</li></ol>
-      </div>
-
-      <div class="wc-gifts" hidden></div>
+      ${deposit.template}
+      ${withdrawal.template}
       <p role="status"></p>
       <button class="wc-primary" type="submit">Пополнить</button>
       <div class="wc-note"></div>
@@ -84,18 +41,6 @@
   const find=s=>modal.querySelector(s);
   const form=find("form"), input=find("input"), submit=find("[type=submit]");
   const stars=()=>wallet.getDemoBalance();
-  function money(n,prefix=""){
-    const node=document.createElement("span");
-    node.className="sd-number";
-    bind(node,n,prefix);
-    const img=new Image();
-    img.src=icon(); img.dataset.unit=code; img.className="pf-star"; img.alt=api.name;
-    const wrap=document.createElement("span");
-    wrap.className="sd-number";
-    wrap.append(node," ",img);
-    return wrap;
-
-  }
   function render(){
     chip.querySelector(".balance-chip__amount").textContent=value(stars());
     coin.src=icon();
@@ -109,12 +54,8 @@
       balance.nextElementSibling.src=icon();
     }
     find(".wc-total strong").replaceChildren(money(stars()));
-    find(".wc-total").style.setProperty("--tint",units[code][3]);
-    for(const button of find(".wc-options").children){
-      const c=button.dataset.currency;
-      button.setAttribute("aria-pressed",c===code);
-      button.querySelector("b").textContent=value(stars(),c);
-    }
+    find(".wc-total").style.setProperty("--tint",units[currency.code][3]);
+    currency.display(modal,stars());
   }
   let out=false,method="XTR",gift=null,confirming=false;
   const items=()=>ShadropProfileData.state.items;
@@ -123,10 +64,8 @@
     id:"base_"+id,gift_id:id,name,price,type:"regular",collection:"",demoReward:true,
     image:"catalog_export/Gift_"+id+"/base.webp",rarity:"common",rarity_color:"#9299A8"
   }));
-  const demoNFT={id:"nft_5868659926187901653_5289643711293055119",name:"Circus",collection:"Loot Bag",
-    type:"nft",image:"catalog_export/Loot_Bag/models/Circus.webp",price:12244,demoReward:true,rarity:"exotic",rarity_color:"#ffcd00"};
-  catalog.push(demoNFT);
-  const availableGifts=()=>items().filter(g=>g.demoReward && !g.selling && Number.isSafeInteger(g.price) && g.price>0);
+  catalog.push(deposit.nft);
+  const availableGifts=()=>withdrawal.available();
   document.addEventListener("wallet:gifts",({detail})=>{
     const owned=detail.flatMap(row=>{
       const item=catalog.find(g=>g.id===row.id);
@@ -144,7 +83,7 @@
       submit.textContent=!out?"Внести тестовый NFT":confirming?"Подтвердить вывод":"Вывести";
       status.textContent=!out?"":ready?(confirming?"Вывести «"+gift.name+"» из инвентаря?":"Выбран подарок «"+gift.name+"»"):
         availableGifts().length?"Выбери подарок из инвентаря":"";
-      return ready?(out?gift.price:demoNFT.price):0;
+      return ready?(out?gift.price:deposit.nft.price):0;
     }
     const amount=Math.round(Number(text)*100/units[method][2]);
     const syntax=method==="GRAM"?/^\d+(\.\d{1,2})?$/.test(text):/^\d+$/.test(text);
@@ -158,30 +97,6 @@
       method==="GRAM"?"Введи сумму с точностью до 0,01 GRAM":"Введи целое число больше нуля";
     return valid?amount:0;
   }
-  function showGifts(){
-    const grid=find(".wc-gifts");
-    grid.replaceChildren();
-    const list=availableGifts();
-    for(const g of list){
-      const b=document.createElement("button");
-      b.type="button";
-      const img=new Image();
-      img.src=g.image;img.alt="";
-      const name=document.createElement("span");
-      name.textContent=g.name;
-      b.append(img,name,money(g.price));
-      b.setAttribute("aria-pressed",g===gift);
-      b.onclick=()=>{
-        for(const el of grid.children)el.setAttribute("aria-pressed",el===b);
-        gift=g;confirming=false;preview();
-      };
-      grid.append(b);
-    }
-    if(!list.length){
-      grid.textContent="В инвентаре пока нет подарков для вывода.";
-      status.textContent="";
-    }
-  }
   function drawForm(reset=true){
     if(reset){input.value="";gift=null;confirming=false;}
     for(const b of find(".wc-tabs").children)b.setAttribute("aria-pressed",b.dataset.tab===(out?"out":"in"));
@@ -190,15 +105,19 @@
     find(".wc-amount").hidden=isGift();
     modal.toggleAttribute("data-gift",isGift());
     find(".wc-back").hidden=!isGift();
-    find("h2").textContent=isGift()?(out?"Вывод подарка":"Внести подарком"):"Кошелёк";
-    find(".wc-guide").hidden=!isGift()||out;
-    find(".wc-gifts").hidden=!isGift()||!out;
+    find("h2").textContent=isGift()?(out?"Вывод подарка":"Пополнение NFT"):"Кошелёк";
+    find(".wc-deposit").hidden=!isGift()||out;
+    find(".wc-withdrawal").hidden=!isGift()||!out;
     find(".wc-note").textContent=isGift()&&!out?"Тестовый режим · Не отправляй реальные NFT":"Тестовый режим · Без реальных переводов";
     preview();
-    if(isGift()){if(out)showGifts();return;}
+    if(isGift()){
+      if(out)withdrawal.render(find(".wc-withdrawal"),g=>{gift=g;confirming=false;preview();});
+      else deposit.render(find(".wc-deposit"),money);
+      return;
+    }
     find(".wc-field b").textContent=units[method][0];
     input.inputMode=method==="GRAM"?"decimal":"numeric";
-    find(".wc-presets").replaceChildren(...(out?[.25,.5,1]:[100,500,1000]).map(n=>{
+    find(".wc-presets").replaceChildren(...(out?withdrawal:deposit).presets.map(n=>{
       const b=document.createElement("button");
       b.type="button";
       b.textContent=out?(n===1?"Все":n*100+"%"):value(n,method);
@@ -221,38 +140,13 @@
     find(".wc-total").hidden=!fund;
     if(fund){
       out=fund==="withdraw";
-      method=fund==="gift"?"gift":code==="GRAM"?"GRAM":"XTR";
+      method=fund==="gift"?"gift":currency.code==="GRAM"?"GRAM":"XTR";
       drawForm();
     }
     if(!modal.open) modal.showModal();
   }
 
-  for(const [c,[name,sign,,color]] of Object.entries(units)){
-    const b=document.createElement("button");
-    b.dataset.currency=c;
-    b.innerHTML='<i></i><span></span><b></b><em></em>';
-    const icon=b.querySelector("i");
-    icon.style.color=color;
-    const token=new Image();
-    token.src="assets/icons/"+files[c];token.alt="";
-    icon.append(token);
-    const caption=b.querySelector("span");
-    caption.textContent=name;
-    b.onclick=()=>{
-      const filters=[...document.querySelectorAll(".upgrade-price-min,.upgrade-price-max")].map(el=>[el,el.value?raw(el.value):null]);
-      const oldCode=code;
-      const previousRate=units[code][2];
-
-      code=c;
-      for(const [el,n] of filters) if(n!==null) el.value=convert(n);
-      try{localStorage.setItem("shadrop.currency",c);}catch{}
-      render();
-      document.dispatchEvent(new CustomEvent("currency:changed",{detail:{oldCode,previousRate}}));
-      refreshPrices();
-      modal.close();
-    };
-    find(".wc-options").append(b);
-  }
+  currency.mount(modal,render);
   find("[data-close]").onclick=()=>modal.close();
   modal.onclick=e=>{
     if(e.target!==modal) return;
@@ -275,7 +169,7 @@
     origin=null;
   };
   find("[data-fund]").onclick=()=>open(true);
-  find(".wc-back").onclick=()=>{method=code==="GRAM"?"GRAM":"XTR";drawForm();};
+  find(".wc-back").onclick=()=>{method=currency.code==="GRAM"?"GRAM":"XTR";drawForm();};
   input.oninput=()=>{confirming=false;preview();};
   form.onsubmit=async e=>{
     e.preventDefault();
@@ -284,26 +178,11 @@
     if(!n)return;
     if(out&&!confirming){confirming=true;preview();return;}
     const selected=gift;
-    const kind=method==="GRAM"?(out?"gram_out":"gram_in"):(out?"stars_out":"credit");
     saving=true;
     if(selected)selected.selling=true;
     for(const el of form.elements)el.disabled=true;
     try{
-      let message;
-      if(isGift()){
-        if(out){
-          if(selected.walletId)await wallet.operate("gift_out",n,{gift_key:selected.walletId});
-          else publish(items().filter(g=>g!==selected));
-          message="Тестовый вывод выполнен · "+selected.name;
-        }else{
-          if(wallet.local)publish([{...demoNFT},...items()]);
-          else await wallet.operate("gift_in",n,{gift_id:demoNFT.id});
-          message="Loot Bag · Circus добавлен в инвентарь";
-        }
-      }else{
-        await wallet.operate(kind,n);
-        message=(out?"Списано: ":"Зачислено: ")+label(n);
-      }
+      const message=await (out?withdrawal:deposit).submit({method,n,wallet,publish,items,label,selected});
       drawForm();
       status.textContent=message;
     }catch(error){status.textContent=error.message;}
@@ -320,14 +199,5 @@
   modal.oncancel=e=>{if(saving)e.preventDefault();};
 
   document.addEventListener("demo-balance:updated",render);
-  new MutationObserver(records=>{
-    for(const record of records)for(const el of record.addedNodes){
-      if(el.nodeType!==1 || code==="XTR" || el.closest(".wc"))continue;
-      if(el.matches('img[src="assets/icons/telegram-star.png"]')) {
-        el.dataset.unit=code;el.src=icon();if(el.alt)el.alt=api.name;
-      } else if(el.childElementCount)updateIcons(el);
-    }
-  }).observe(document.body,{subtree:true,childList:true});
-  refreshPrices();
   render();
 })();

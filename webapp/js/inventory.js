@@ -6,7 +6,7 @@
     return amount(n) + " " + ({one:"подарок", few:"подарка"}[form] || "подарков");
   }
 
-  function inventoryCard(gift) {
+  function inventoryCard(gift, onSelect) {
     const card = window.ShadropGiftsUI.createGiftCard(gift);
     card.tabIndex = 0;
     card.setAttribute("role","button");
@@ -21,7 +21,7 @@
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
     });
-    card.addEventListener("click", () => card.dispatchEvent(
+    card.addEventListener("click", typeof onSelect==="function" ? onSelect : () => card.dispatchEvent(
       new CustomEvent("inventory:inspect",{bubbles:true,detail:gift})
     ));
     return card;

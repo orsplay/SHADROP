@@ -1,0 +1,15 @@
+.wc-deposit{margin-top:16px}
+.wc-showcase{display:grid;grid-template-columns:46% 1fr;align-items:center;overflow:hidden;border-radius:22px;border:1px solid #ffffff19;background:radial-gradient(ellipse at 18% 32%,#8c385583,transparent 58%),linear-gradient(125deg,#302135,#1d202e)}
+.wc-art{display:grid;place-items:center;min-height:145px;background:radial-gradient(circle,#ffc78247,transparent 70%)}
+.wc-art img{width:88%;max-width:148px;aspect-ratio:1;object-fit:contain;transform:rotate(-9deg);filter:drop-shadow(0 10px 9px #0e071c66)}
+.wc-caption small{font:750 10px Onest,sans-serif!important;letter-spacing:1px;color:#ffbe99}
+.wc-caption h3{margin:8px 0 3px;font:700 clamp(17px,5vw,22px) Unbounded,sans-serif!important}
+.wc-caption span{color:#d0c3d6;font:550 15px Onest,sans-serif!important}
+.wc-quote{grid-column:1/-1;background:#0d0e1866;display:flex;align-items:center;justify-content:space-between;padding:15px;gap:8px;border-top:1px solid #ffffff0f}
+.wc-quote>span{font:550 13px Onest,sans-serif!important;color:#c8cad7}
+.wc-quote strong span{font:650 15px Unbounded,sans-serif!important;white-space:nowrap}
+.wc-quote img{width:19px;height:19px;vertical-align:-3px}
+.wc-explain,.wc-deposit details{margin:14px 3px 0;color:#c1c9d8;font:500 14px/1.45 Onest,sans-serif!important}
+.wc-deposit details{font-size:13px!important}
+.wc-deposit summary{cursor:pointer;color:#f6f7fa;font-weight:650;margin-bottom:5px}
+
