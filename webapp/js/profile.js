@@ -181,6 +181,12 @@
   function initProfileButtons(profile) {
     if (profile.dataset.initialized) return;
     profile.dataset.initialized = "true";
+    const artwork = new Image();
+    artwork.onload = () => {
+      profile.style.setProperty("--profile-art", 'url("' + artwork.src + '")');
+      profile.classList.add("pf-art-ready");
+    };
+    artwork.src = "assets/icons/profile/rewards.png?v=52";
     profile.querySelector("[data-invite-url]").textContent = bot.replace("https://", "");
     const dialog = profile.querySelector(".pf-modal");
     const body = dialog.querySelector("[data-body]");

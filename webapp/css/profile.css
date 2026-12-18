@@ -187,8 +187,14 @@
 .pf-box,.pf-modal { border:1px solid #ffffff12; border-radius:18px; background:linear-gradient(125deg,#1c202a,#141720); }
 .pf-row,.pf-actions,.pf-links button { display:flex; align-items:center; gap:9px; }
 .pf-row { justify-content:space-between; }
-.pf-art { display:block; flex:none; width:45px; aspect-ratio:1; background:url('../assets/icons/profile/rewards.png') 0 0 / 200% 200% no-repeat; }
+.pf-art { display:block; flex:none; width:45px; aspect-ratio:1; background:var(--profile-art,none) 0 0 / 200% 200% no-repeat; }
 .pf-box-icon { width:39px; }
+.player-profile .pf-art svg { width:100%; height:100%; display:block; }
+.player-profile.pf-art-ready .pf-art svg { display:none; }
+.inv-summary .pf-art { width:29px; }
+.inv-summary .pf-art + span { margin-right:auto; }
+.stats-cell .pf-art { position:absolute; width:30px; right:8px; top:8px; }
+.stats-cell:has(.pf-art) { padding-right:40px; }
 .pf-cup { background-position:100% 0; }
 .pf-pad { background-position:0 100%; }
 .pf-gem { background-position:100% 100%; }
