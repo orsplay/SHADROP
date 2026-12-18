@@ -56,7 +56,7 @@
 
 .wc .wc-primary,.pf-wallet .pf-actions button{text-transform:uppercase}
 .wc[data-gift] .wc-method-title,.wc[data-gift] .wc-total{display:none}
-.wc[data-gift] .wc-methods{margin-top:12px}
+.wc[data-gift] .wc-methods{margin-top:6px}
 .wc[data-gift] .wc-methods button{display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 0}
 .wc[data-gift] .wc-methods img{width:20px;height:20px}
 .wc [data-method=gift]:disabled{opacity:.5}
