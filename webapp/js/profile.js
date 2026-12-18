@@ -189,13 +189,14 @@
     for (const [id,value] of Object.entries(values)) profile.querySelector("#"+id).textContent = value;
     const prize = profile.querySelector(".pf-prize");
     prize.hidden = !state.best;
+    profile.querySelector(".pf-game").classList.toggle("has-record", Boolean(state.best));
     profile.querySelector(".pf-game img").hidden = !state.best;
     if (state.best) {
       prize.src = state.bestImage || "assets/icons/telegram-star.png";
       prize.alt = state.bestName || "Звёзды";
       profile.querySelector("#bestGame").textContent = "Апгрейд";
       profile.querySelector("#bestGameInfo").replaceChildren("Рекорд · ", price(state.best));
-    } else if (state.games) profile.querySelector("#bestGameInfo").textContent = "Побед пока нет";
+    }
     profile.querySelector("[data-empty]").hidden = Boolean(state.items.length);
     profile.querySelector("[data-preview]").replaceChildren(...state.items.slice(0,3).map(inventoryCard));
   }
@@ -294,36 +295,84 @@
         if (profile.dataset.page === page && !profile.closest("[hidden]")) profile.showPage(page);
       });
     }
+    document.addEventListener("pointerdown", event => {
+      const menu = content.querySelector(".inv-sort[open]");
+      if (menu && !menu.contains(event.target)) menu.open = false;
+    });
     function inventory() {
       const body = content;
       let query = "", order = "default";
       if (!state.items.length) {
-        body.append(profile.querySelector("[data-empty]").cloneNode(true));
+        const empty = profile.querySelector("[data-empty]").cloneNode(true);
+        empty.querySelector("button").remove();
+        body.append(empty);
         return;
       }
       body.innerHTML = `
         <div class="inv-tools">
           <input type="search" placeholder="Поиск подарков" aria-label="Название или коллекция">
-          <select aria-label="Сортировка">
-            <option value="default">По порядку</option>
-            <option value="desc">Дороже</option><option value="asc">Дешевле</option>
-          </select>
+          <details class="inv-sort">
+            <summary><span>По порядку</span><svg class="pf-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
+            <div class="inv-panel">
+              <div class="inv-options"></div>
+              <div class="inv-range">
+                <input type="number" inputmode="numeric" min="0" placeholder="От" aria-label="Цена от">
+                <input type="number" inputmode="numeric" min="0" placeholder="До" aria-label="Цена до">
+                <img class="pf-star" src="assets/icons/telegram-star.png" alt="звёзд">
+              </div>
+              <button type="button" class="inv-reset">Сбросить фильтры</button>
+            </div>
+          </details>
         </div>
-        <div class="inv-summary"><span></span><button data-pf="telegram">+ Добавить</button></div>
+        <div class="inv-summary"><span></span></div>
         <div class="pf-grid"></div>
         <p hidden>По этим условиям подарков нет</p>
         <button class="inv-more" hidden>Показать ещё</button>`;
-      const input = body.querySelector("input"), sort = body.querySelector("select");
+      const input = body.querySelector("input"), sort = body.querySelector(".inv-sort");
+      const [min,max] = sort.querySelectorAll("input");
+      const options = [
+        ["default","По порядку","M4 6H20M4 12H20M4 18H20"],
+        ["asc","Дешевле","M4 6H12M4 11H10M4 16H8M17 19V5M13 9L17 5L21 9"],
+        ["desc","Дороже","M4 6H12M4 11H10M4 16H8M17 5V19M13 15L17 19L21 15"],
+        ["rarity","По редкости","M3 9L7 4H17L21 9L12 21L3 9ZM3 9H21M7 4L12 21L17 4"]
+      ];
+      const ranks = ["unknown","common","rare","epic","mythic","legendary","exotic"];
+      for (const [value,name,path] of options) {
+        const button = document.createElement("button");
+        button.dataset.sort = value;
+        button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>';
+        button.append(name);
+        button.onclick = () => {
+          order = value;
+          sort.querySelector("summary span").textContent = name;
+          sort.open = false;
+          limit = 30;
+          render();
+        };
+        sort.querySelector(".inv-options").append(button);
+      }
+      sort.onkeydown = e => {
+        if (e.key === "Escape") { sort.open = false; sort.querySelector("summary").focus(); }
+      };
+      sort.querySelector(".inv-reset").onclick = () => {
+        min.value = max.value = "";
+        sort.querySelector("[data-sort=default]").click();
+      };
+      min.oninput = max.oninput = () => { limit = 30; render(); };
       const more = body.querySelector(".inv-more");
       const list = body.querySelector(".pf-grid");
       input.value = query;
-      sort.value = order;
+
       let limit = 30;
       function render() {
         const text = query.trim().toLowerCase();
-        const items = state.items.filter(g => 
+        for (const btn of sort.querySelectorAll("[data-sort]")) btn.setAttribute("aria-pressed",btn.dataset.sort === order);
+        sort.classList.toggle("filtered", Boolean(min.value || max.value || order !== "default"));
+        const items = state.items.filter(g =>
+          (!min.value || g.price >= Number(min.value)) && (!max.value || g.price <= Number(max.value)) &&
           [g.name,g.collection].some(s => (s || "").toLowerCase().includes(text)));
-        if (order !== "default") items.sort((a,b) => order === "desc" ? b.price-a.price : a.price-b.price);
+        if (order === "rarity") items.sort((a,b) => ranks.indexOf(b.rarity)-ranks.indexOf(a.rarity));
+        else if (order !== "default") items.sort((a,b) => order === "desc" ? b.price-a.price : a.price-b.price);
 
         body.querySelector(".inv-summary span").replaceChildren(giftCount(items.length) + " · ", price(items.reduce((n,g) => n + g.price,0)));
         list.replaceChildren(...items.slice(0,limit).map(inventoryCard));
@@ -331,7 +380,7 @@
         more.hidden = limit >= items.length;
       }
       input.oninput = () => { query = input.value; limit = 30; render(); };
-      sort.onchange = () => { order = sort.value; render(); };
+
 
       more.onclick = () => { limit += 30; render(); };
       render();
@@ -342,12 +391,14 @@
       show("Подарок","");
       body.innerHTML = `
         <div class="inv-detail">
-          <img alt=""><h3></h3><span></span><strong></strong>
+          <div class="inv-art"><img alt=""></div><h3></h3><span></span><strong></strong>
           <div class="pf-actions"><button>В апгрейд</button><button>Продать</button><button>Вывести</button></div>
           <small>Для пробного апгрейда используется копия подарка.</small>
           <p role="status"></p>
         </div>`;
       body.querySelector("img").src = gift.image;
+      const tint = gift.rarity_color || gift.rarityColor;
+      if (tint && CSS.supports("color",tint)) body.querySelector(".inv-art").style.setProperty("--tint",tint);
       body.querySelector("h3").textContent = gift.name;
       body.querySelector("span").textContent = [gift.collection, gift.demoReward && "Демо · до перезагрузки"].filter(Boolean).join(" · ");
       body.querySelector("strong").replaceChildren(price(gift.price));
