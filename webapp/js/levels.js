@@ -30,6 +30,85 @@
     progress(profile.querySelector(".pf-home"));
   }
 
+  const received = new Set();
+  const pending = new Set();
+  const gifts = [
+    ["5170145012310081615","Сердце"], ["5170233102089322756","Мишка"],
+    ["5170250947678437525","Подарок"], ["5170144170496491616","Торт"],
+    ["5168043875654172773","Кубок"], ["5170690322832818290","Кольцо"]
+  ];
+
+  function rewardFor(n) {
+    if (n % 3 === 0 || n === cap) {
+      const [id,name] = gifts[n === cap ? 5 : (n / 3 - 1) % gifts.length];
+      return {id:"base_" + id, name, image:"catalog_export/Gift_" + id + "/base.webp"};
+    }
+    const stars = 10 + Math.floor(n / 5) * 5;
+    return {stars, name:"+" + stars, image:"assets/icons/telegram-star.png"};
+  }
+
+  async function claim(n) {
+    if (n < 2 || n > level || pending.has(n) || received.has(n)) return;
+    pending.add(n);
+    const reward = rewardFor(n);
+    const notify = message => {
+      const note = document.querySelector(".levels-page .lv-feedback");
+      if (note) note.textContent = message;
+    };
+    try {
+      if (reward.stars) {
+        await window.ShadropBalance.operate("credit",reward.stars);
+      } else {
+        await window.ShadropGifts.load();
+        const gift = window.ShadropGifts.getById(reward.id);
+        if (!gift) throw new Error("Подарок недоступен. Попробуй позже.");
+        const items = [{...gift,demoReward:true}, ...window.ShadropProfileData.state.items];
+        document.dispatchEvent(new CustomEvent("profile:inventory",{detail:{items}}));
+      }
+      received.add(n);
+      notify(reward.stars ? "Звёзды добавлены на тестовый баланс" : "Подарок добавлен в инвентарь");
+    } catch (error) {
+      notify(error.message);
+    } finally {
+      pending.delete(n);
+      const page = document.querySelector(".levels-page");
+      if (page) rewards(page);
+    }
+  }
+
+  function rewards(page) {
+    const grid = page.querySelector(".lv-prizes");
+    const prev = page.querySelector("[data-prev]");
+    const next = page.querySelector("[data-next-bonus]");
+    let start = Number(grid.dataset.start) || Math.min(cap-2,Math.max(2,level-1));
+    function draw() {
+      grid.dataset.start = start;
+      prev.disabled = start === 2;
+      next.disabled = start === cap-2;
+      grid.replaceChildren();
+      for (let n=start; n<start+3; n++) {
+        const card = page.querySelector("[data-bonus-card]").content.firstElementChild.cloneNode(true);
+        const reward = rewardFor(n);
+        const btn = card.querySelector("button");
+        card.querySelector("small").textContent = "Ур. " + n;
+        card.querySelector("img").src = reward.image;
+        card.querySelector("strong").textContent = reward.name;
+        const taken = received.has(n);
+        btn.disabled = taken || n>level || pending.has(n);
+        btn.textContent = taken ? "Получено" : n>level ? "Закрыто" : pending.has(n) ? "…" : "Забрать";
+        btn.setAttribute("aria-label",btn.textContent + " · уровень " + n + " · " +
+          (reward.stars ? reward.stars + " тестовых звёзд" : reward.name));
+        card.classList.toggle("ready",!btn.disabled);
+        card.classList.toggle("taken",taken);
+        btn.onclick = () => { btn.disabled = true; btn.textContent = "…"; claim(n); };
+        grid.append(card);
+      }
+    }
+    prev.onclick = () => { start = Math.max(2,start-3); draw(); };
+    next.onclick = () => { start = Math.min(cap-2,start+3); draw(); };
+    draw();
+  }
+
   function render(root) {
     const page = root.matches(".levels-page") ? root : root.querySelector(".levels-page");
     const profile = page.closest(".player-profile");
@@ -37,14 +116,20 @@
     find("[data-number]").textContent = level;
     find("[data-title]").textContent = "Уровень " + level;
     find("[data-next]").textContent = level === cap ? "Максимальный уровень" : "До уровня " + (level+1);
-    find("[data-points]").textContent = level === cap ? "MAX" : (goal-xp) + " XP";
+    const left = Math.max(0,(goal-xp)*starsPerXP - remainder);
+    find(".lv-xp").textContent = level === cap ? "MAX" : xp + " / " + goal + " XP";
+    const points = find("[data-points]");
+    points.replaceChildren();
+    if (level < cap) points.append("Ещё ",window.ShadropProfileData.price(left));
+    rewards(page);
     find("[data-unlocked]").textContent = available().length + " / " + frames.length;
-    find("[data-xp-cost]").textContent = starsPerXP;
+
     progress(page);
+    if (level < cap) find(".player-level__progress").style.width = ((xp + remainder/starsPerXP)/goal*100) + "%";
     const grid = find(".lv-grid");
     grid.replaceChildren();
     for (const [start,id,name] of frames) {
-      const button = find("template").content.firstElementChild.cloneNode(true);
+      const button = find("[data-frame-card]").content.firstElementChild.cloneNode(true);
       const avatar = profile.querySelector(".pf-home .player-avatar").cloneNode(true);
       avatar.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
       avatar.setAttribute("aria-hidden","true");
@@ -95,7 +180,7 @@
     remainder += stake % starsPerXP;
     const gained = Math.floor(stake / starsPerXP) + Math.floor(remainder / starsPerXP);
     remainder %= starsPerXP;
-    if (!gained) return;
+    if (!gained) { refresh(level); return; }
     xp += gained;
     level = Math.min(cap,level + Math.floor(xp / goal));
     xp = level === cap ? goal : xp % goal;

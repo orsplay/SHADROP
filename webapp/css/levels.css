@@ -54,3 +54,31 @@
 }
 
 .lv-rule [data-xp-cost] { font-family:var(--font-numbers); }
+
+.lv-xp { margin-left:auto; color:#ffe895; font:650 clamp(9px,2.7vw,12px) var(--font-numbers); }
+.lv-count b .pf-star { width:16px; height:16px; vertical-align:middle; }
+.lv-bonus-head { margin:18px 0 10px; }
+.lv-nav { display:flex; gap:6px; }
+.lv-nav button { display:grid; place-items:center; background:#242833; width:32px; height:32px; border-radius:11px; }
+.lv-nav button:disabled { opacity:.32; }
+.lv-nav svg { width:18px; height:18px; stroke:currentColor; stroke-width:2.4; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.lv-prizes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.lv-prize { display:grid; justify-items:center; gap:7px; padding:10px 7px 7px; border-radius:16px;
+  background:radial-gradient(circle at 50% 40%,#38568655,transparent 58%),#161a24; }
+.lv-prize small { font:600 10px var(--font-numbers); color:#adb7ca; }
+.lv-prize img { width:54px; height:54px; object-fit:contain; filter:drop-shadow(0 4px 5px #0004); }
+.lv-prize strong { font:700 clamp(10px,2.9vw,13px) var(--heading); }
+.lv-prize button { width:100%; min-height:32px; border-radius:10px; color:#a2abbd; background:#ffffff0b; font:650 clamp(9px,2.6vw,11px) var(--body) !important; }
+.lv-prize.ready { border-color:#ffcd0088; background:radial-gradient(circle at 50% 40%,#ffc40033,transparent 60%),#242019; }
+.lv-prize.ready small { color:#ffda50; }
+.lv-prize.ready button { background:#ffcd00; color:#141414; }
+.lv-prize.taken button { color:#7ee4ae; background:#48de8c13; }
+.lv-info { margin:12px 0 20px; font:500 13px/1.45 var(--body); color:#b0bbcd; }
+.lv-info summary { cursor:pointer; padding:6px 0; }
+.lv-feedback { font-size:12px; color:#ffe07b; }
+.lv-feedback:empty { display:none; }
+@media(max-width:350px) {
+  .lv-head { gap:8px; }
+  .lv-head strong { font-size:16px; }
+  .lv-badge { width:44px; }
+}
