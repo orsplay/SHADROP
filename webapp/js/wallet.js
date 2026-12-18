@@ -76,14 +76,15 @@
   const status=find("p");
   const isGift=()=>method==="gift";
   function preview(){
+    submit.hidden=isGift()&&!out;
+    if(submit.hidden){submit.disabled=true;status.textContent="";return 0;}
     const text=input.value.trim().replace(",",".");
     if(isGift()){
-      const ready=!out || availableGifts().includes(gift);
+      const ready=availableGifts().includes(gift);
       submit.disabled=saving||!ready;
-      submit.textContent=!out?"Внести тестовый NFT":confirming?"Подтвердить вывод":"Вывести";
-      status.textContent=!out?"":ready?(confirming?"Вывести «"+gift.name+"» из инвентаря?":"Выбран подарок «"+gift.name+"»"):
-        availableGifts().length?"Выбери подарок из инвентаря":"";
-      return ready?(out?gift.price:deposit.nft.price):0;
+      submit.textContent="Вывести";
+      status.textContent=ready?"Выбран подарок «"+gift.name+"»":"";
+      return ready?gift.price:0;
     }
     const amount=Math.round(Number(text)*100/units[method][2]);
     const syntax=method==="GRAM"?/^\d+(\.\d{1,2})?$/.test(text):/^\d+$/.test(text);
@@ -98,6 +99,7 @@
     return valid?amount:0;
   }
   function drawForm(reset=true){
+    ShadropStories.stop();
     if(reset){input.value="";gift=null;confirming=false;}
     for(const b of find(".wc-tabs").children)b.setAttribute("aria-pressed",b.dataset.tab===(out?"out":"in"));
     for(const b of find(".wc-methods").children)b.setAttribute("aria-pressed",b.dataset.method===method);
@@ -105,14 +107,14 @@
     find(".wc-amount").hidden=isGift();
     modal.toggleAttribute("data-gift",isGift());
     find(".wc-back").hidden=!isGift();
-    find("h2").textContent=isGift()?(out?"Вывод подарка":"Пополнение NFT"):"Кошелёк";
+    find("h2").textContent=isGift()?(out?"Вывод подарка":"Как внести подарок"):"Кошелёк";
     find(".wc-deposit").hidden=!isGift()||out;
     find(".wc-withdrawal").hidden=!isGift()||!out;
     find(".wc-note").textContent=isGift()&&!out?"Тестовый режим · Не отправляй реальные NFT":"Тестовый режим · Без реальных переводов";
     preview();
     if(isGift()){
       if(out)withdrawal.render(find(".wc-withdrawal"),g=>{gift=g;confirming=false;preview();});
-      else deposit.render(find(".wc-deposit"),money);
+      else deposit.render(find(".wc-deposit"));
       return;
     }
     find(".wc-field b").textContent=units[method][0];
@@ -176,7 +178,11 @@
     if(saving)return;
     const n=preview();
     if(!n)return;
-    if(out&&!confirming){confirming=true;preview();return;}
+    if(out && isGift()){
+      const requested=gift;
+      if(!await withdrawal.confirmGift(requested))return;
+      if(!modal.open || gift!==requested || !availableGifts().includes(requested)){drawForm();return;}
+    }else if(out&&!confirming){confirming=true;preview();return;}
     const selected=gift;
     saving=true;
     if(selected)selected.selling=true;
@@ -196,6 +202,7 @@
   };
 
   modal.addEventListener("click",e=>{if(saving){e.preventDefault();e.stopImmediatePropagation();}},true);
+  modal.addEventListener("close",()=>{if(!modal.open)ShadropStories.stop();});
   modal.oncancel=e=>{if(saving)e.preventDefault();};
 
   document.addEventListener("demo-balance:updated",render);

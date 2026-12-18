@@ -21,9 +21,6 @@ router = APIRouter(prefix="/api/balance", tags=["Тестовые звёзды"]
 MAX = 2**53 - 1
 
 
-DEMO_NFT = "nft_5868659926187901653_5289643711293055119"
-DEMO_NFT_PRICE = 12244  # Loot Bag / Circus, demo snapshot 195.89 TON at 0.016
-
 DAILY = ((1, 25), (3, 40), (7, 60), (10, 80), (20, 100),
          (35, 150), (50, 200), (75, 300), (100, 500))
 
@@ -51,7 +48,7 @@ def snapshot(db, user_id):
 class Operation(BaseModel):
     init_data: str = Field(max_length=16384)
     key: UUID
-    kind: Literal["credit", "sale", "round", "level_reward", "gram_in", "gram_out", "stars_out", "gift_out", "gift_in"]
+    kind: Literal["credit", "sale", "round", "level_reward", "gram_in", "gram_out", "stars_out", "gift_out"]
     gift_id: str | None = Field(default=None, max_length=48)
     gift_key: UUID | None = None
     amount: int = Field(strict=True, gt=0, le=MAX)
@@ -119,10 +116,6 @@ def apply_operation(op: Operation, db: Session = Depends(get_db)):
         result = {"position": position, "won": won}
         if won and (op.source == "balance" or op.stars):
             record("win", op.target)
-    elif op.kind == "gift_in":
-        if op.gift_id != DEMO_NFT or op.amount != DEMO_NFT_PRICE:
-            raise HTTPException(409, "Неизвестный тестовый NFT")
-        db.add(DemoWalletGift(user_id=uid, key=key, gift_id=op.gift_id, price=op.amount))
     elif op.kind == "gift_out":
         gift = db.get(DemoWalletGift, (uid, str(op.gift_key))) if op.gift_key else None
         if not gift or gift.price != op.amount:

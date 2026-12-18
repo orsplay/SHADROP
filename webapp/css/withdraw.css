@@ -1,6 +1,19 @@
 .wc-gifts{max-height:37dvh;overflow-y:auto;margin:14px 0 0;padding:2px;--body:Onest,sans-serif;--heading:Unbounded,sans-serif}
 .wc-gifts:empty,.wc-gifts:not(:has(.upgrade-item)){display:block;padding:18px;border:1px dashed #ffffff26;border-radius:14px;color:#adb7ca;text-align:center}
-.wc-gifts .upgrade-item[aria-pressed=true]{outline:2px solid #ffcd00;outline-offset:-2px}
-.wc-gifts .upgrade-item[aria-pressed=true] .pf-demo-tag{background:#ffcd00;color:#111419}
+.wc-withdrawal .wc-gifts .upgrade-item[aria-pressed=true]{border:1px solid #ffcd00bf;outline:none}
 .wc-gifts .upgrade-item-price,.wc-gifts .upgrade-item-price b{font-family:Onest,sans-serif}
+
+
+.wc-confirm[open]{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(350px,92vw);max-height:90dvh;overflow:auto;background:#1a1f2b;color:white;border:1px solid #ffffff20;border-radius:24px;padding:22px 18px 18px;text-align:center}
+.wc-confirm::backdrop{background:#060911bb;backdrop-filter:blur(5px)}
+.wc-confirm img{display:block;margin:auto;width:90px;height:90px;object-fit:contain}
+.wc-confirm h3{font:650 18px/1.35 Unbounded,sans-serif!important;margin:12px 0 8px}
+.wc-confirm strong,.wc-confirm div,.wc-confirm small,.wc-confirm b,.wc-out-help,.wc-out-help b{font:550 14px/1.45 Onest,sans-serif!important}
+.wc-confirm strong{color:#ffda4b}
+.wc-confirm div,.wc-out-help{margin:14px 0 10px;color:#d1d7e3}
+.wc-confirm b,.wc-out-help b{color:#75bdff}
+.wc-confirm small{display:block;color:#a5afc4;font-size:12px!important}
+.wc-confirm form{display:flex;gap:8px;margin-top:18px}
+.wc-confirm button{flex:1;min-height:44px;background:#303748;color:white;border-radius:13px;font:600 13px "Science Gothic",sans-serif!important}
+.wc-confirm button:last-child{background:#ffcd00;color:#12141a}
 
