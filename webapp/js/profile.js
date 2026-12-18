@@ -378,7 +378,7 @@
 
     /* ===== КНОПКИ ===== */
 
-    profile.querySelector(".pf-funds strong").textContent = window.ShadropBalance.local ? "Баланс · локально" : "Тестовый баланс";
+    profile.querySelector(".pf-funds strong").textContent = window.ShadropBalance.local ? "Баланс" : "Тестовый баланс";
     initProfileButtons(profile);
     paintLevel(profile);
     paint(profile);

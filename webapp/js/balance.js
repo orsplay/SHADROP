@@ -125,7 +125,10 @@
     }
 
     async function connect() {
-        if (local) return;
+        if (local) {
+            document.dispatchEvent(new Event("wallet:ready"));
+            return;
+        }
         const data = await post("/api/auth/telegram", {});
         user = {...data.user, id:data.user.telegram_id};
         sync(data);
