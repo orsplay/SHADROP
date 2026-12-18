@@ -6,30 +6,26 @@
       <b class="lv-xp"></b>
     </div>
     <div class="lv-count"><span data-next></span><b data-points></b></div>
-    <div class="player-level__track" role="progressbar" aria-label="Опыт" aria-valuemin="0">
+    <div class="player-level__track" role="progressbar" aria-label="Оборот на уровне" aria-valuemin="0">
       <div class="player-level__progress"></div>
     </div>
   </div>
   <div class="lv-heading lv-bonus-head">
-    <h3>Награды за уровни</h3>
+    <h3>Награда дня</h3>
     <div class="lv-nav">
       <button data-prev aria-label="Предыдущие награды"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
       <button data-next-bonus aria-label="Следующие награды"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
   </div>
   <div class="lv-prizes"></div>
-  <div class="lv-controls">
-    <input type="range" min="1" max="98" aria-label="Первый уровень в списке">
-    <button data-jump>К награде</button>
-  </div>
-  <div class="lv-clock"></div>
+  <button class="lv-collect"></button>
   <p class="lv-feedback" role="status"></p>
-  <button class="lv-info">Как получить награды?</button>
   <dialog class="lv-dialog">
     <strong></strong><p></p><button>Понятно</button>
   </dialog>
   <div class="lv-heading"><h3>Рамки аватара</h3><span data-unlocked></span></div>
   <div class="lv-grid"></div>
+  <button class="lv-info">Как получить награды?</button>
 
 
   <template data-frame-card>
@@ -38,9 +34,8 @@
     </button>
   </template>
   <template data-bonus-card>
-    <div class="lv-prize pf-box">
-      <button class="lv-detail"><small></small><img alt=""><strong></strong></button>
-      <button class="lv-action"></button>
-    </div>
+    <button class="lv-prize">
+      <small></small><span><img src="assets/icons/telegram-star.png" alt=""><strong></strong></span>
+    </button>
   </template>
 </section>

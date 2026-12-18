@@ -1,8 +1,6 @@
 (() => {
   "use strict";
-  const cap = 100;
-  const starsPerXP = 10;
-  let remainder = 0;
+  const cap = 999;
   const frames = [
     [1,"silver","Серебро"], [3,"blue","Лазурь"], [7,"gold","Золото"],
     [10,"violet","Аметист"], [20,"ruby","Рубин"], [35,"jade","Изумруд"],
@@ -23,29 +21,51 @@
     if (!profile) return;
     const badge = profile.querySelector("#playerLevel");
     styleBadge(badge,level);
-    badge.toggleAttribute("data-wide", level === cap);
+    badge.toggleAttribute("data-wide", level >= 100);
     profile.querySelector(".pf-home .player-avatar").dataset.tier = selected()[1];
     profile.querySelector(".player-level__current").textContent = "Уровень " + level;
-    profile.querySelector(".player-level__xp-total").textContent = level === cap ? "Макс." : xp + "/" + goal;
+    profile.querySelector(".player-level__xp-total").textContent = level === cap ? "Макс." : fmt(xp) + "/" + fmt(goal);
     progress(profile.querySelector(".pf-home"));
   }
 
   const colors = ["#c2d2e8","#58baff","#ffd34d","#c28aff","#ff6482","#43e8ad","#ff9045","#8ff4ff","#f0a3ff"];
   const tier = n => frames.findLastIndex(([start]) => start<=n);
+  const daily=[25,40,60,80,100,150,200,300,500];
+  const shapes=[
+    "30,10 70,10 90,30 90,70 70,90 30,90 10,70 10,30",
+    "50,9 90,25 85,68 50,91 15,68 10,25",
+    "50,8 92,50 50,92 8,50",
+    "9,18 31,34 50,10 69,34 91,18 80,84 20,84",
+    "27,12 73,12 92,40 50,90 8,40",
+    "50,8 67,22 90,20 84,66 50,92 16,66 10,20 33,22",
+    "50,8 65,22 85,15 80,35 92,50 80,65 85,85 65,78 50,92 35,78 15,85 20,65 8,50 20,35 15,15 35,22",
+    "8,22 29,30 50,8 71,30 92,22 80,58 86,66 50,92 14,66 20,58",
+    "8,16 30,31 50,8 70,31 92,16 82,78 50,91 18,78"
+  ];
   function styleBadge(el,n) {
-    const i = tier(n);
-    el.textContent = n;
-    el.dataset.rank = frames[i][1];
+    const i=tier(n);
+    el.dataset.rank=frames[i][1];
     el.style.setProperty("--rank",colors[i]);
     el.closest(".lv-summary,.player-level")?.style.setProperty("--rank",colors[i]);
+    el.innerHTML='<svg aria-hidden="true" viewBox="0 0 100 100"><polygon points="'+shapes[i]+'"/><text x="50" y="'+([3,8].includes(i)?69:62)+'" font-size="'+(n>=100?29:n>=10?36:41)+'">'+n+'</text></svg>';
   }
 
-  let claimed=1, nextAt=0, offset=0, busy=false, timer, initialized=false;
-  const key = () => "shadrop.levels." + (ShadropBalance.getUser()?.id || window.Telegram?.WebApp?.initDataUnsafe?.user?.id || "local");
+  const fmt=n=>n.toLocaleString("ru-RU");
+  function threshold(n) {
+    const k=n-1;
+    return 100*k*k+Math.floor(19900*k*(k-1)/9702);
+  }
+  function updateSpent(value) {
+    spent=Math.min(threshold(cap),value);
+    level=1;
+    while(level<cap && spent>=threshold(level+1)) level++;
+    goal=threshold(level+1)-threshold(level);
+    xp=level===cap ? goal : spent-threshold(level);
+  }
+  let spent=0,nextAt=0,offset=0,busy=false,timer,initialized=false;
+  const key=()=>"shadrop.levels."+(ShadropBalance.getUser()?.id || window.Telegram?.WebApp?.initDataUnsafe?.user?.id || "local");
   function save() {
-    try {
-      localStorage.setItem(key(),JSON.stringify({choice,level,xp,remainder,claimed,nextAt}));
-    } catch {}
+    try { localStorage.setItem(key(),JSON.stringify({choice,spent,nextAt})); } catch {}
   }
   function restore() {
     try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; }
@@ -53,58 +73,58 @@
   document.addEventListener("wallet:ready",()=>{
     if (!ShadropBalance.local) return;
     const data=restore();
-    if (data.level) {
-      ({level,xp,remainder,choice,claimed,nextAt}=data);
-      refresh(level);
-    }
+    choice=data.choice;
+    nextAt=data.nextAt||0;
+    updateSpent(data.spent??((data.level||1)-1)*1000+(data.xp||0)*10+(data.remainder||0));
+    refresh(level);
   });
   document.addEventListener("levels:sync",({detail})=>{
     const previous=level;
-    if (!initialized) choice=restore().choice;
-    level=1+Math.floor(detail.spent/1000);
-    xp=level===cap ? goal : Math.floor(detail.spent/10)%100;
-    remainder=detail.spent%10;
-    claimed=detail.claimed;
+    if(!initialized) choice=restore().choice;
+    updateSpent(detail.spent);
     nextAt=detail.nextAt;
     offset=detail.now-Date.now();
-    refresh(initialized ? previous : level);
+    refresh(initialized?previous:level);
     initialized=true;
   });
   const remaining=()=>Math.max(0,Math.ceil((nextAt-Date.now()-offset)/1000));
-  const amount=n=>5*n;
-  const stars=n=>amount(n)+" тестовых звёзд";
-  async function claim(n,page) {
-    if (busy || n!==claimed+1 || n>level || remaining()) return;
+  async function claim(page) {
+    if(busy || remaining()) return;
     busy=true;
     const note=page.querySelector(".lv-feedback");
     note.textContent="";
     rewards(page);
     try {
-      if (ShadropBalance.local) {
-        const last=restore();
-        if (last.claimed>=n || last.nextAt>Date.now()) throw Error("Обнови страницу для проверки награды");
-        await ShadropBalance.operate("credit",amount(n));
-        claimed=n;
+      const amount=daily[tier(level)];
+      if(ShadropBalance.local) {
+        if(restore().nextAt>Date.now()) throw Error("Обнови страницу для проверки награды");
+        await ShadropBalance.operate("credit",amount);
         nextAt=Date.now()+86400000;
         save();
-      } else await ShadropBalance.operate("level_reward",n);
-      note.textContent="На тестовый баланс зачислено "+stars(n);
+        rewards(page);
+      } else await ShadropBalance.operate("level_reward",amount);
+      if(!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        const card=page.querySelector(".lv-prize.current");
+        card?.animate([{filter:"brightness(1.7)",transform:"scale(.92)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:480});
+        for(let i=0;card && i<10;i++){
+          const star=document.createElement("i");
+          star.textContent="✦";
+          card.append(star);
+          const angle=i*Math.PI/5;
+          star.animate([{opacity:1},{transform:"translate("+Math.cos(angle)*55+"px,"+(Math.sin(angle)*46-28)+"px) scale(.3)",opacity:0}],{duration:650,easing:"ease-out"}).onfinish=()=>star.remove();
+        }
+      }
     } catch(error) { note.textContent=error.message; }
-    finally {
-      busy=false;
-      const active=document.querySelector(".levels-page");
-      if (active) rewards(active);
-    }
+    finally { busy=false; page.querySelector(".lv-collect").disabled=!!remaining(); }
   }
 
   function rewards(page) {
     const find=s=>page.querySelector(s);
-    const grid=find(".lv-prizes"), range=find("input[type=range]");
-    const dialog=find("dialog"), clock=find(".lv-clock");
+    const grid=find(".lv-prizes"), dialog=find("dialog"), collect=find(".lv-collect");
     function popup(title,body,n) {
       const header=dialog.querySelector("strong");
       header.replaceChildren();
-      if (n) {
+      if(n) {
         const badge=document.createElement("span");
         badge.className="lv-badge";
         styleBadge(badge,n);
@@ -117,69 +137,45 @@
     dialog.querySelector("button").onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
     find(".lv-info").onclick=()=>popup("Как получить награды?",
-      "Каждые 10 звёзд в ставках и платных кейсах дают 1 XP. Для нового уровня нужно 100 XP.\n\nСо 2-го уровня забирай награды по порядку, по одной каждые 24 часа. Каждый раз получишь на 5 тестовых звёзд больше. Пропущенные награды сохраняются. Рамки открываются сразу.");
-    const focus=()=>Math.min(cap-2,claimed);
-    let start=Number(grid.dataset.start)||focus();
+      "Ставки и платные открытия кейсов увеличивают оборот. Для уровня 2 нужно 100 звёзд, для уровня 100 — 1 000 000.\n\nРаз в 24 часа можно получить тестовые звёзды за свой текущий ранг. Рамки открываются автоматически. После уровня 100 награда и значок остаются прежними до уровня 999.");
+    const current=tier(level);
+    let start=+grid.dataset.level===level ? +grid.dataset.start : Math.max(0,current-1);
+    grid.dataset.level=level;
     function draw(value) {
-      start=Math.min(cap-2,Math.max(1,value));
-      grid.dataset.start=range.value=start;
-      find("[data-prev]").disabled=start===1;
-      find("[data-next-bonus]").disabled=start===cap-2;
+      start=Math.min(frames.length-3,Math.max(0,value));
+      grid.dataset.start=start;
+      find("[data-prev]").disabled=start===0;
+      find("[data-next-bonus]").disabled=start===frames.length-3;
       grid.replaceChildren();
-      for(let n=start;n<start+3;n++) {
+      for(let i=start;i<start+3;i++){
+        const [n,,name]=frames[i];
         const card=find("[data-bonus-card]").content.firstElementChild.cloneNode(true);
-        const info=card.querySelector(".lv-detail"), action=card.querySelector(".lv-action");
-        const [threshold,,name]=frames[tier(n)];
-        const unlock=threshold===n;
-        card.style.setProperty("--rank",colors[tier(n)]);
-        info.querySelector("small").textContent="Ур. "+n+(unlock?" ✦":"");
-        info.querySelector("strong").textContent=n===1 ? name : "+"+amount(n);
-        const img=info.querySelector("img");
-        if(n===1) {
-          const badge=document.createElement("span");
-          badge.className="lv-badge";
-          styleBadge(badge,n);
-          img.replaceWith(badge);
-        } else img.src="assets/icons/telegram-star.png";
-        const taken=n<=claimed, ready=n===claimed+1 && n<=level && !remaining() && !busy;
-        const status=taken ? (n===1?"Открыто":"Получено") : n>level ? "Закрыто" :
-          n>claimed+1 ? "В очереди" : busy ? "Получение…" : remaining() ? "Ожидание" : "Забрать";
-        info.setAttribute("aria-label","Уровень "+n+" · Подробнее");
-        info.onclick=()=>popup("Уровень "+n,
-          (n===1?"Стартовый уровень.":"Награда — "+stars(n)+".")+
-          "\n"+(unlock?"Новая рамка и значок":"Рамка и значок")+" «"+name+"»."+
-          "\n\n"+(n>level?"До открытия ещё "+((n-level)*goal-xp)+" XP.":
-          n>claimed+1?"Сначала забери награду за уровень "+(claimed+1)+".":ready?"Можно забрать сейчас.":status),n);
-        action.textContent=status;
-        action.setAttribute("aria-label",status+" · уровень "+n);
-        action.onclick=ready ? ()=>claim(n,page) : info.onclick;
-        card.classList.toggle("ready",ready);
-        card.classList.toggle("taken",taken);
+        card.classList.toggle("current",current===i);
+        card.style.setProperty("--rank",colors[i]);
+        const end=(frames[i+1]?.[0]||1000)-1;
+        card.querySelector("small").textContent="Ур. "+n+"–"+end;
+        card.querySelector("strong").textContent=daily[i];
+        card.setAttribute("aria-label",name+" · уровни "+n+"–"+end+" · "+daily[i]+" звёзд");
+        card.onclick=()=>popup(name,"Уровни "+n+"–"+end+" · "+daily[i]+" ★ в день\nРамка и значок «"+name+"»\n\n"+(i===current?"Твой текущий ранг":i<current?"Ранг пройден":"До открытия ещё "+fmt(threshold(n)-spent)+" ★ оборота"),n);
         grid.append(card);
       }
     }
-    range.oninput=()=>draw(+range.value);
-    find("[data-jump]").onclick=()=>draw(focus());
     find("[data-prev]").onclick=()=>draw(start-3);
     find("[data-next-bonus]").onclick=()=>draw(start+3);
     let x,y;
     grid.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;};
     grid.ontouchend=e=>{
       const dx=x-e.changedTouches[0].clientX;
-      if(Math.abs(dx)>35 && Math.abs(dx)>Math.abs(y-e.changedTouches[0].clientY))
-        draw(start+Math.sign(dx)*3);
+      if(Math.abs(dx)>32 && Math.abs(dx)>Math.abs(y-e.changedTouches[0].clientY)) draw(start+Math.sign(dx)*3);
     };
     draw(start);
+    collect.onclick=()=>{draw(current-1);claim(page);};
     clearInterval(timer);
     function tick(){
       const t=remaining();
-      if(!page.isConnected || !t || claimed===cap) {
-        clearInterval(timer);
-        clock.textContent=claimed===cap?"Все награды получены":level>claimed?"Доступна награда за уровень "+(claimed+1):"Следующая награда на уровне "+(claimed+1);
-        if(!t) draw(start);
-        return;
-      }
-      clock.textContent="До следующей награды  "+[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,"0")).join(":");
+      collect.disabled=busy||!!t;
+      collect.textContent=t?"Через "+[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,"0")).join(":"):busy?"…":"Получить "+daily[current]+" ★";
+      if(!t || !page.isConnected) clearInterval(timer);
     }
     timer=setInterval(tick,1000);
     tick();
@@ -192,8 +188,8 @@
     styleBadge(find("[data-number]"),level);
     find("[data-title]").textContent = "Уровень " + level;
     find("[data-next]").textContent = level === cap ? "Максимальный уровень" : "До уровня " + (level+1);
-    const left = Math.max(0,(goal-xp)*starsPerXP - remainder);
-    find(".lv-xp").textContent = level === cap ? "MAX" : xp + " / " + goal + " XP";
+    const left = Math.max(0,goal-xp);
+    find(".lv-xp").textContent = level === cap ? "MAX" : fmt(spent) + " ★";
     const points = find("[data-points]");
     points.replaceChildren();
     if (level < cap) points.append("Ещё ",window.ShadropProfileData.price(left));
@@ -201,7 +197,6 @@
     find("[data-unlocked]").textContent = available().length + " / " + frames.length;
 
     progress(page);
-    if (level < cap) find(".player-level__progress").style.width = ((xp + remainder/starsPerXP)/goal*100) + "%";
     const grid = find(".lv-grid");
     grid.replaceChildren();
     for (const [start,id,name] of frames) {
@@ -260,26 +255,11 @@
       return;
     }
     const previous = level;
-    remainder += stake % starsPerXP;
-    const gained = Math.floor(stake / starsPerXP) + Math.floor(remainder / starsPerXP);
-    remainder %= starsPerXP;
-    if (!gained) { refresh(level); return; }
-    xp += gained;
-    level = Math.min(cap,level + Math.floor(xp / goal));
-    xp = level === cap ? goal : xp % goal;
+    updateSpent(spent+stake);
     refresh(previous);
   }
   document.addEventListener("upgrade:completed", awardXP);
   document.addEventListener("case:completed", awardXP);
 
-  document.addEventListener("profile:level", ({detail}) => {
-    if (!detail || ![detail.level,detail.goal,detail.xp].every(Number.isSafeInteger) ||
-        detail.level < 1 || detail.level > cap || detail.goal < 1 || detail.xp < 0) return;
-    remainder = 0;
-    level = detail.level;
-    goal = detail.goal;
-    xp = level === cap ? goal : Math.min(detail.xp,goal);
-    refresh(level);
-  });
   window.ShadropLevels = {render,paint};
 })();

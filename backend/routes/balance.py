@@ -21,6 +21,15 @@ router = APIRouter(prefix="/api/balance", tags=["Тестовые звёзды"]
 MAX = 2**53 - 1
 
 
+DAILY = ((1, 25), (3, 40), (7, 60), (10, 80), (20, 100),
+         (35, 150), (50, 200), (75, 300), (100, 500))
+
+
+def threshold(level):
+    k = level - 1
+    return 100 * k * k + 19900 * k * (k - 1) // 9702
+
+
 def snapshot(db, user_id):
     progress = db.get(LevelProgress, user_id) or LevelProgress(spent=0, claimed=1, next_at=0)
     rows = db.scalars(select(Transaction).where(Transaction.user_id == user_id)
@@ -82,15 +91,16 @@ def apply_operation(op: Operation, db: Session = Depends(get_db)):
             db.add(progress)
         if op.kind == "level_reward":
             now = int(time.time()*1000)
-            if op.amount != progress.claimed + 1 or op.amount > 1 + progress.spent // 1000:
+            reward = next(value for rank, value in reversed(DAILY)
+                          if progress.spent >= threshold(rank))
+            if op.amount != reward:
                 raise HTTPException(409, "Эта награда пока недоступна")
             if now < progress.next_at:
                 raise HTTPException(409, "Подожди до окончания таймера")
-            progress.claimed = op.amount
             progress.next_at = now + 86400000
-            record("level_reward", 5 * op.amount)
+            record("level_reward", reward)
         else:
-            progress.spent = min(99000, progress.spent + op.amount)
+            progress.spent = min(threshold(999), progress.spent + op.amount)
 
     if op.kind == "round":
         if not op.target or op.target <= op.amount:
