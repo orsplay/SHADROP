@@ -430,8 +430,7 @@
             Number.isFinite(displayPrice)
         ) {
 
-            value.textContent =
-                formatPrice(displayPrice);
+            ShadropWallet.bind(value,displayPrice);
 
             if (useMarket) {
 
@@ -447,7 +446,7 @@
                     marketModel.floor_ton +
                     " TON. " +
                     "Внутренняя оценка: +10%. " +
-                    "1 звезда = " + rate + " TON.";
+                    ShadropWallet.label(1) + " = " + rate + " TON.";
             }
 
             price.append(
@@ -1047,6 +1046,7 @@
                 star.style.height = "12px";
                 star.style.objectFit = "contain";
 
+                ShadropWallet.bind(value,item.minPrice,"от ");
                 meta.append(value, star);
 
                 info.append(meta);
@@ -1365,11 +1365,11 @@
             if (type === "price") {
 
                 if (minInput) {
-                    minInput.value = minPrice ?? "";
+                    minInput.value = minPrice===null?"":ShadropWallet.convert(minPrice);
                 }
 
                 if (maxInput) {
-                    maxInput.value = maxPrice ?? "";
+                    maxInput.value = maxPrice===null?"":ShadropWallet.convert(maxPrice);
                 }
 
                 if (priceError) {
@@ -1401,7 +1401,7 @@
 
             if (!value) return null;
 
-            return Number(value);
+            return ShadropWallet.raw(value);
         }
 
 

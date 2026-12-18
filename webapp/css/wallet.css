@@ -31,3 +31,32 @@
 .wc-presets button{flex:1;padding:10px 0}
 .wc p{margin:12px 0 0}
 
+
+.wc[open]{background:linear-gradient(155deg,#202632,#12151e 44%);padding:21px;border-radius:26px;border-color:#ffffff20}
+.wc header{margin-bottom:18px}
+.wc h2{letter-spacing:-.45px;font-size:21px}
+.wc .wc-total{position:relative;overflow:hidden;padding:18px 19px;border-radius:19px;border:1px solid color-mix(in srgb,var(--tint) 24%,transparent);background:radial-gradient(ellipse at 100% 110%,color-mix(in srgb,var(--tint) 32%,transparent),transparent 80%),#ffffff06}
+.wc-total:after{content:"";position:absolute;right:-46px;top:-50px;width:142px;height:142px;transform:scaleX(.68) rotate(35deg);border-radius:50%;border:1px solid #ffffff20;box-shadow:0 0 0 10px #ffffff08,0 0 0 22px #ffffff07,0 0 0 35px #ffffff06;pointer-events:none}
+.wc-total strong{font-size:29px;position:relative;z-index:1}
+.wc-total img{height:26px;width:26px;object-fit:contain}
+.wc-options{gap:4px}
+.wc-options button{background:transparent;grid-template-columns:37px auto 1fr 18px;gap:11px;padding:10px 12px;border-radius:16px}
+.wc-options i{width:37px;height:37px;background:#ffffff08}
+.wc-options i img{width:30px;height:30px;object-fit:contain}
+.wc-options small{display:block;color:#9da7bb;margin-top:3px;font:500 11px Onest,sans-serif}
+.wc-options b{font:700 15px Onest,sans-serif;color:white}
+.wc-options [aria-pressed=true]{background:#ffffff09;border-color:#ffffff20}
+.wc-options [aria-pressed=true] em{background:#ffcd00;border:none;display:grid;place-items:center}
+.wc-options [aria-pressed=true] em:after{content:"";width:8px;height:4px;border:solid #161819;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.wc-options button:hover{background:#ffffff0b}
+.wc .wc-primary{border-radius:16px;font-size:15px}
+.wc footer{font-size:11px;line-height:1.55}
+.stake-form .unit-change{background:transparent;color:#ffda50;align-self:flex-start;border:0;padding:2px 0;font:650 12px Onest,sans-serif;cursor:pointer}
+.wc .wc-switch{float:right;font-size:12px;padding:0}
+.wc .wc-field{clear:both}
+.wc .wc-field b{color:#d8dfeb;font-size:13px}
+.wc .wc-presets button{border-radius:12px;background:#ffffff09}
+.player-level__xp-total{min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:right;font-size:clamp(10px,3vw,13px)}
+.lv-detail img,.pf-star,.balance-chip__coin{object-fit:contain}
+@media(max-width:360px){.wc[open]{padding:16px}.wc-options button{gap:7px;padding:9px 7px}.wc-options b{font-size:13px}}
+

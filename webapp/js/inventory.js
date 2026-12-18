@@ -10,7 +10,7 @@
     const card = window.ShadropGiftsUI.createGiftCard(gift);
     card.tabIndex = 0;
     card.setAttribute("role","button");
-    card.setAttribute("aria-label",gift.name + ", " + amount(gift.price) + " звёзд");
+    card.setAttribute("aria-label",gift.name + ", " + window.ShadropWallet.label(gift.price));
 
     if (gift.demoReward) {
       const badge = document.createElement("span");

@@ -51,26 +51,52 @@
     const available = () => wallet.getDemoBalance();
     const insufficient = () => gifts[0]?.type === "balance" && gifts[0].price > available();
 
+    const unit=window.ShadropWallet;
+    for(const field of [stakeInput,rewardInput]){
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="unit-change";
+      button.textContent="Сменить валюту";
+      button.onclick=()=>unit.open();
+      field.before(button);
+    }
+    function fields(){
+      for(const field of [stakeInput,rewardInput]){
+        field.step=unit.convert(1);
+        field.inputMode="decimal";
+      }
+      credit.inputMode="decimal";
+      credit.placeholder="Сумма · "+unit.name;
+      stakeInput.min=unit.convert(1);
+      stakeInput.placeholder="От "+unit.value(1);
+      find('label[for="stake-value"]').textContent="Ставка · "+unit.name;
+      find('label[for="reward-value"]').textContent="Выигрыш · "+unit.name;
+      stars.title="Выигрыш · "+unit.name;
+      stars.setAttribute("aria-label",stars.title);
+      rewardDialog.setAttribute("aria-label",stars.title);
+      page.querySelectorAll("[data-amount]").forEach(b=>b.textContent=unit.value(+b.dataset.amount));
+    }
+    fields();
     function refreshWallet() {
       const balance = available();
       page.querySelectorAll("[data-funds]").forEach(node => {
-        node.replaceChildren(formatPrice(balance), createStar());
+        node.replaceChildren(unit.value(balance), createStar());
       });
-      stakeInput.max = balance;
+      stakeInput.max = unit.convert(balance);
       page.querySelectorAll("[data-amount]").forEach(button => {
         button.disabled = Number(button.dataset.amount) > balance;
       });
       const apply = stakeDialog.querySelector(".stake-apply");
       apply.disabled = !stakeInput.validity.valid;
-      apply.textContent = !balance || stakeInput.valueAsNumber > balance
-        ? "Недостаточно звёзд" : "Выбрать сумму";
+      apply.textContent = !balance || unit.raw(stakeInput.valueAsNumber) > balance
+        ? "Недостаточно средств" : "Выбрать сумму";
     }
     refreshWallet();
-    if (wallet.local) stakeDialog.querySelector("p").textContent = "Локальный режим. При перезагрузке приложения тестовые звёзды обнулятся.";
+    if (wallet.local) stakeDialog.querySelector("p").textContent = "Локальный режим. При перезагрузке приложения тестовый баланс обнулится.";
     inventory.addEventListener("toggle", refreshWallet);
     function openStake() {
       if (inventory.open) inventory.close();
-      stakeInput.value = gifts[0]?.type === "balance" ? gifts[0].price : "";
+      stakeInput.value = gifts[0]?.type === "balance" ? unit.convert(gifts[0].price) : "";
       refreshWallet();
       stakeDialog.showModal();
     }
@@ -78,8 +104,8 @@
     function setReward(price, preset = null) {
       if (!gifts[0] || spinning || !Number.isSafeInteger(price) ||
           price <= gifts[0].price || price > maxReward()) return;
-      select(1, {type:"stars", name:"Звёзды", price, rarity_color:"#ffcd00",
-        image:"assets/icons/telegram-star.png"}, preset);
+      select(1, {type:"stars", name:unit.name, price, rarity_color:"#ffcd00",
+        image:unit.icon()}, preset);
     }
     stars.addEventListener("click", () => {
       if (!gifts[0] || spinning) return;
@@ -91,13 +117,13 @@
     rewardDialog.querySelector("form").onsubmit = event => {
       event.preventDefault();
       rewardInput.blur();
-      setReward(rewardInput.valueAsNumber);
+      setReward(unit.raw(rewardInput.valueAsNumber));
       rewardDialog.close();
     };
     stakeDialog.querySelector("[data-stake-close]").onclick = () => stakeDialog.close();
     function canCredit() {
-      const n = Number(credit.value);
-      return /^[0-9]+$/.test(credit.value) && n > 0 && Number.isSafeInteger(available() + n);
+      const n = unit.raw(credit.value.replace(",","."));
+      return /^\d+([.,]\d{1,3})?$/.test(credit.value) && Number.isSafeInteger(n) && n > 0 && Number.isSafeInteger(available() + n);
     }
     credit.oninput = () => { creditButton.disabled = !canCredit(); };
     credit.onkeydown = event => {
@@ -108,7 +134,7 @@
       credit.blur();
       creditButton.disabled = credit.disabled = true;
       try {
-        await wallet.operate("credit",Number(credit.value));
+        await wallet.operate("credit",unit.raw(credit.value.replace(",",".")));
       } catch (error) {
         creditButton.disabled = !canCredit();
         window.alert(error.message);
@@ -124,17 +150,17 @@
     stakeInput.addEventListener("input", refreshWallet);
     find(".stake-options").addEventListener("click", event => {
       if (!event.target.dataset.amount) return;
-      stakeInput.value = event.target.dataset.amount;
+      stakeInput.value = unit.convert(+event.target.dataset.amount);
       refreshWallet();
     });
     stakeDialog.querySelector("form").addEventListener("submit", event => {
       event.preventDefault();
-      const price = stakeInput.valueAsNumber;
+      const price = unit.raw(stakeInput.valueAsNumber);
       if (spinning || !Number.isSafeInteger(price) || price < 1 || price > available()) return;
 
       stakeInput.blur();
-      select(0, {type:"balance", name:"Звёзды", price, rarity_color:"#ffcd00",
-        image:"assets/icons/telegram-star.png"});
+      select(0, {type:"balance", name:unit.name, price, rarity_color:"#ffcd00",
+        image:unit.icon()});
       stakeDialog.close();
     });
 
@@ -160,13 +186,13 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = "upgrade-pick";
-          button.title = gift.name + " · " + formatPrice(gift.price) + " звёзд";
+          button.title = gift.name + " · " + unit.label(gift.price);
           button.setAttribute("aria-label", button.title);
           const image = new Image();
           image.alt = "";
           image.src = gift.image;
           const ratio = source ? gift.price / source.price : 0;
-          button.append(image, source ? "×" + formatPrice(ratio) : formatPrice(gift.price));
+          button.append(image, source ? "×" + formatPrice(ratio) : unit.value(gift.price));
           if (!source) button.append(createStar());
           button.addEventListener("click", () => select(source ? 1 : 0, gift));
           button.style.setProperty("--rarity-color", giftColor(gift));
@@ -223,11 +249,11 @@
         card.style.setProperty("--rarity-color", giftColor(gift));
         icon.append(image);
         const price = document.createElement("b");
-        price.append(formatPrice(gift.price), createStar());
+        price.append(unit.value(gift.price), createStar());
         const name = document.createElement("span");
         name.textContent = gift.name;
         description.replaceChildren(name, price);
-        card.title = [gift.collection, gift.name, formatPrice(gift.price) + " звёзд"].filter(Boolean).join(" · ");
+        card.title = [gift.collection, gift.name, unit.label(gift.price)].filter(Boolean).join(" · ");
       } else {
         card.style.removeProperty("--rarity-color");
         icon.append(plusIcons[i]);
@@ -271,7 +297,7 @@
       range.step = inStars ? 1 : 0.1;
       if (inStars) {
         range.value = target.price;
-        factor.replaceChildren(formatPrice(target.price), createStar());
+        factor.replaceChildren(unit.value(target.price), createStar());
       } else {
         factor.textContent = "×" + formatPrice(ratio);
         if (document.activeElement !== range) range.value = ratio;
@@ -279,8 +305,8 @@
       const span = range.max - range.min;
       const progress = span ? (range.value - range.min) / span : 1;
       range.style.setProperty("--range-progress", progress * 100 + "%");
-      range.setAttribute("aria-label", inStars ? "Выигрыш в звёздах" : "Подобрать цель по множителю");
-      range.setAttribute("aria-valuetext", inStars ? range.value + " звёзд" : "×" + range.value);
+      range.setAttribute("aria-label", inStars ? "Выигрыш · "+unit.name : "Подобрать цель по множителю");
+      range.setAttribute("aria-valuetext", inStars ? unit.label(+range.value) : "×" + range.value);
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
       pointer.style.removeProperty("transform");
       cards[0].disabled = spinning;
@@ -293,7 +319,7 @@
       });
       range.disabled = !source || spinning || (inStars && limit < 1);
       submit.disabled = !valid || spinning || insufficient();
-      submit.textContent = spinning ? "ВРАЩЕНИЕ…" : insufficient() ? "НЕДОСТАТОЧНО ЗВЁЗД" : valid ? "УЛУЧШИТЬ" :
+      submit.textContent = spinning ? "ВРАЩЕНИЕ…" : insufficient() ? "НЕДОСТАТОЧНО СРЕДСТВ" : valid ? "УЛУЧШИТЬ" :
         source && target ? "ВЫБЕРИ ЦЕЛЬ ДОРОЖЕ" : "УЛУЧШИТЬ";
     }
 
@@ -324,9 +350,9 @@
     });
     cards[1].addEventListener("click", () => {
       if (!starMode()) return open(1);
-      rewardInput.min = gifts[0].price + 1;
-      rewardInput.max = maxReward();
-      rewardInput.value = gifts[1].price;
+      rewardInput.min = unit.convert(gifts[0].price + 1);
+      rewardInput.max = unit.convert(maxReward());
+      rewardInput.value = unit.convert(gifts[1].price);
       rewardDialog.showModal();
     });
 
@@ -415,10 +441,39 @@
         detail: { won, stake: gifts[0].price, prize: gifts[1].price,
           reward: won && !stake && !starMode() ? gifts[1] : null }
       }));
-      if (stake || (starMode() && won)) label.append(won ? " +" + formatPrice(gifts[1].price) : " −" + formatPrice(stake), createStar());
+      if (stake || (starMode() && won)) label.append(unit.bind(document.createElement("span"),won?gifts[1].price:stake,won?" +":" −"), createStar());
       if (!insufficient()) submit.textContent = "ПОВТОРИТЬ";
     });
 
+    document.addEventListener("currency:changed",({detail})=>{
+      const values=[credit,stakeInput,rewardInput].map(field=>field.value ?
+        Math.round(Number(field.value.replace(",","."))*100/detail.previousRate) : null);
+      fields();
+      if(gifts[0]){
+        rewardInput.min=unit.convert(gifts[0].price+1);
+        rewardInput.max=unit.convert(maxReward());
+      }
+      [credit,stakeInput,rewardInput].forEach((field,i)=>{
+        field.value=values[i]>0?String(unit.convert(values[i])):"";
+      });
+      creditButton.disabled=!canCredit();
+      for(const gift of gifts) if(["balance","stars"].includes(gift?.type)){
+        gift.name=unit.name; gift.image=unit.icon();
+      }
+      cards.forEach(displayGift);
+      refreshWallet();
+      lastBase=undefined;
+      syncPicks(...gifts);
+      if(starMode()){
+        prize.src=unit.icon();
+        factor.replaceChildren(unit.value(gifts[1].price),createStar());
+        range.setAttribute("aria-valuetext",unit.label(+range.value));
+      }
+    });
+    document.addEventListener("demo-balance:updated",()=>{
+      refreshWallet();
+      if(!spinning && gifts[0] && !wheel.dataset.result)update();
+    });
     update();
     return {
       setCatalog(items) {

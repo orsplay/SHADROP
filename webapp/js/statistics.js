@@ -22,8 +22,8 @@
     find("[data-achievements]").textContent = amount(state.achievements);
     const image = find(".stats-record>img");
     image.hidden = !best;
-    if (best) image.src = state.bestImage || "assets/icons/telegram-star.png";
-    find(".stats-record strong").textContent = best ? state.bestName || "Звёзды" : "Пока нет побед";
+    if (best) { image.removeAttribute("data-unit"); image.src = state.bestImage || window.ShadropWallet.icon(); }
+    find(".stats-record strong").textContent = best ? state.bestName || window.ShadropWallet.name : "Пока нет побед";
     find(".stats-record span").replaceChildren(best ? price(best) : "");
   }
   window.ShadropStatistics = {render};

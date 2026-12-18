@@ -204,7 +204,7 @@
         );
 
         if (price) {
-          price.textContent = formatPrice(gift.price);
+          if(gift.price!==null) ShadropWallet.bind(price,gift.price);
         }
       });
     }
@@ -372,9 +372,7 @@
 
       if (collection.minPrice !== null) {
         meta.append(
-          document.createTextNode(
-            ` · от ${formatPrice(collection.minPrice)}`
-          ),
+          ShadropWallet.bind(document.createElement("span"),collection.minPrice," · от "),
           createStar()
         );
       }
@@ -776,8 +774,8 @@
         const max = sheet.querySelector(".upgrade-price-max");
         const error = sheet.querySelector(".upgrade-price-error");
 
-        if (min) min.value = state.min ?? "";
-        if (max) max.value = state.max ?? "";
+        if (min) min.value = state.min===null?"":ShadropWallet.convert(state.min);
+        if (max) max.value = state.max===null?"":ShadropWallet.convert(state.max);
         if (error) error.hidden = true;
       }
 
@@ -826,8 +824,8 @@
 
       if (error) error.hidden = true;
 
-      state.min = min;
-      state.max = max;
+      state.min = ShadropWallet.raw(min);
+      state.max = ShadropWallet.raw(max);
 
       closeMenus(sheet);
       filterSheet(sheet);

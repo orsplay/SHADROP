@@ -44,7 +44,7 @@
     element.className = className;
 
     const amount = document.createElement("span");
-    amount.textContent = formatStars(value);
+    ShadropWallet.bind(amount,Number(value||0));
 
     const star = document.createElement("img");
     star.src = STAR_ICON;
@@ -270,7 +270,7 @@
 
       if (price) {
         price.hidden = false;
-        price.textContent = activeCase.price * multiplier;
+        ShadropWallet.bind(price,activeCase.price * multiplier);
       }
 
       if (star) star.hidden = false;

@@ -24,7 +24,7 @@
     badge.toggleAttribute("data-wide", level >= 100);
     profile.querySelector(".pf-home .player-avatar").dataset.tier = selected()[1];
     profile.querySelector(".player-level__current").textContent = "Уровень " + level;
-    profile.querySelector(".player-level__xp-total").textContent = level === cap ? "Макс." : fmt(xp) + "/" + fmt(goal);
+    profile.querySelector(".player-level__xp-total").textContent = level === cap ? "Макс." : ShadropWallet.value(xp) + "/" + ShadropWallet.value(goal);
     progress(profile.querySelector(".pf-home"));
   }
 
@@ -145,7 +145,7 @@
     dialog.querySelector("button").onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
     find(".lv-info").onclick=()=>popup("Как получить награды?",
-      "В тестовом режиме уровень сбрасывается при перезагрузке. Ставки и платные открытия кейсов увеличивают оборот. Для уровня 2 нужно 100 звёзд, для уровня 100 — 1 000 000.\n\nРаз в 24 часа можно получить тестовые звёзды за свой текущий ранг. Рамки открываются автоматически. После уровня 100 награда и значок остаются прежними до уровня 999.");
+      "В тестовом режиме уровень сбрасывается при перезагрузке. Ставки и платные открытия кейсов увеличивают оборот. Для уровня 2 нужно "+ShadropWallet.label(100)+", для уровня 100 — "+ShadropWallet.label(1000000)+".\n\nРаз в 24 часа можно получить тестовую награду за свой текущий ранг. Рамки открываются автоматически. После уровня 100 награда и значок остаются прежними до уровня 999.");
     const current=tier(level);
     let start=+grid.dataset.level===level ? +grid.dataset.start : Math.max(0,current-1);
     grid.dataset.level=level;
@@ -162,10 +162,10 @@
         card.style.setProperty("--rank",colors[i]);
         const end=(frames[i+1]?.[0]||1000)-1;
         card.querySelector("small").textContent="Ур. "+n+"–"+end;
-        card.querySelector("strong").textContent="+"+daily[i];
+        ShadropWallet.bind(card.querySelector("strong"),daily[i],"+");
         card.dataset.index=i;
         card.querySelector(".lv-action").textContent=i<current?"Пройдено":"Закрыто";
-        card.setAttribute("aria-label",name+" · уровни "+n+"–"+end+" · "+daily[i]+" звёзд");
+        card.setAttribute("aria-label",name+" · уровни "+n+"–"+end+" · "+ShadropWallet.label(daily[i]));
         card.querySelector(".lv-detail").onclick=()=>popup(name,["Уровни "+n+"–"+end+" · ",window.ShadropProfileData.price(daily[i])," в день\nРамка и значок «"+name+"»\n\n",(i===current?"Твой текущий ранг":i<current?"Ранг пройден":["До открытия ещё ",window.ShadropProfileData.price(threshold(n)-spent)," оборота"])].flat(),n);
         const action=card.querySelector(".lv-action");
         action.onclick=i===current ? ()=>claim(page) : card.querySelector(".lv-detail").onclick;
@@ -189,7 +189,7 @@
       const t=remaining();
       button.disabled=busy||!!t;
       button.textContent=t?[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,"0")).join(":"):busy?"…":"Получить";
-      button.setAttribute("aria-label",t?"До награды "+button.textContent:"Получить "+daily[current]+" звёзд");
+      button.setAttribute("aria-label",t?"До награды "+button.textContent:"Получить "+ShadropWallet.label(daily[current]));
     }
     function tick(){
       updateButton();

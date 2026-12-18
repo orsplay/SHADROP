@@ -115,16 +115,12 @@
   const state = { items: [], achievements: 0, games: 0, wins: 0, best: 0, bestMultiplier: 0, turnover: 0 };
   const amount = n => n.toLocaleString("ru-RU");
 
-  function price(value) {
-    const node = document.createElement("span");
-    const img = new Image();
-    img.src = "assets/icons/telegram-star.png";
-    img.className = "pf-star";
-    img.alt = "звёзд";
-    node.className = "sd-number";
-    node.append(amount(value), " ", img);
-    return node;
-  }
+  function price(value) { return window.ShadropWallet.money(value); }
+  document.addEventListener("currency:changed",()=>{
+    paint();
+    const profile=document.querySelector(".player-profile");
+    if(profile) window.ShadropLevels.paint(profile);
+  });
   document.addEventListener("wallet:ready", renderHeaderAvatars);
   window.ShadropProfileData = {state,amount,price};
 
@@ -133,11 +129,11 @@
     const values = {
       playerBalance: amount(window.ShadropBalance?.getDemoBalance() || 0),
       inventoryCount: window.ShadropInventory.giftCount(state.items.length),
-      inventoryValue: amount(state.items.reduce((sum,gift) => sum + gift.price, 0)),
+      inventoryValue: window.ShadropWallet.value(state.items.reduce((sum,gift) => sum + gift.price, 0)),
       playerGifts: amount(state.items.length),
       playerGames: amount(state.games),
       playerAchievements: amount(state.achievements),
-      playerBest: amount(state.best)
+      playerBest: window.ShadropWallet.value(state.best)
     };
     for (const [id,value] of Object.entries(values)) profile.querySelector("#"+id).textContent = value;
     window.ShadropWallet?.render();
@@ -146,8 +142,9 @@
     profile.querySelector(".pf-game").classList.toggle("has-record", Boolean(state.best));
     profile.querySelector(".pf-game img").hidden = !state.best;
     if (state.best) {
-      prize.src = state.bestImage || "assets/icons/telegram-star.png";
-      prize.alt = state.bestName || "Звёзды";
+      prize.removeAttribute("data-unit");
+      prize.src = state.bestImage || window.ShadropWallet.icon();
+      prize.alt = state.bestName || window.ShadropWallet.name;
       profile.querySelector("#bestGame").textContent = "Апгрейд";
       profile.querySelector("#bestGameInfo").replaceChildren("Рекорд · ", price(state.best));
     }
@@ -227,7 +224,7 @@
       stats: () => showSelectedPage("statistics"),
       history: () => showSelectedPage("balance-history"),
       deposit: () => window.ShadropWallet.open(true),
-      withdraw: () => show("Вывод","Тестовые звёзды нельзя вывести. Вывод реальных средств пока не подключён."),
+      withdraw: () => show("Вывод","Тестовые средства нельзя вывести. Вывод реальных средств пока не подключён."),
       fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 звёзд и цели 100 звёзд шанс равен 49%."),
       docs: () => show("Документы","Документы пока не опубликованы."),
       support: () => telegram(bot),
