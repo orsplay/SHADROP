@@ -52,6 +52,7 @@
       elapsed=0;
       player?.destroy();player=null;cross?.destroy();cross=null;
       stage.style.setProperty("--accent",color);
+      stage.style.setProperty("--rays",["55 240 113","255 190 0","255 222 20","255 118 18"][index]);
       bars.forEach((b,j)=>b.style.transform="scaleX("+(j<index?1:0)+")");
       get(".story-tag").textContent=tag;
       get("h3").textContent=title;
@@ -60,8 +61,9 @@
       image.src="catalog_export/"+folder+"/base.webp";image.alt="";
       if(index===1){
         const group=document.createElement("div");
-        group.className="story-regular";
-        for(const giftId of ShadropGifts.regularIds){
+        group.className="story-regular pf-nfts";
+        // Rocket, bear, gift box, rose and heart from the regular gift catalog.
+        for(const giftId of ["5170564780938756245","5170233102089322756","5170250947678437525","5168103777563050263","5170145012310081615"]){
           const item=new Image();
           item.src="catalog_export/Gift_"+giftId+"/base.webp";
           item.alt="";
