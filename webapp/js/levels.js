@@ -46,7 +46,7 @@
     const points=shape.split(" ").map(pair=>pair.split(",").map(Number));
     return points.map(([x,y],i)=>{
       function inset([a,b]) {
-        const t=Math.min(.43,14/Math.hypot(a-x,b-y));
+        const t=Math.min(.215,7/Math.hypot(a-x,b-y));
         return [x+(a-x)*t,y+(b-y)*t].join(",");
       }
       const before=inset(points.at(i-1));
