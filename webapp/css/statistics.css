@@ -50,15 +50,17 @@ img:not([hidden]) + .pf-unknown { display:none; }
 .stats-record>img,.stats-missing { flex:none; width:56px; height:56px; object-fit:contain; }
 .stats-missing { display:grid; place-items:center; border-radius:16px; background:#262b37; color:#bfc5d2; font:750 27px "Science Gothic",sans-serif; }
 .stats-record img:not([hidden]) + i { display:none; }
-.stats-record small,.stats-page>small { color:#b6bfd1; font-size:12px; }
+.stats-record small { color:#b6bfd1; font-size:12px; }
 .stats-record strong { display:block; font:700 14px Onest,sans-serif; margin-top:3px; overflow-wrap:anywhere; }
 .stats-record>span { margin-left:auto; font:800 19px Onest,sans-serif; color:#ffda50; overflow-wrap:anywhere; }
 .stats-cells { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
 .stats-cell { position:relative; padding:12px; color:#bdc5d5; font:550 13px Onest,sans-serif; border-radius:15px; }
-.stats-cell svg { position:absolute; right:11px; bottom:14px; width:20px; height:20px; fill:none; stroke:#ffcd00; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; }
-.stats-cell strong { display:block; color:white; margin-top:5px; font-size:21px; padding-right:22px; overflow-wrap:anywhere; }
+.stats-cell strong { display:block; color:white; margin-top:5px; font-size:21px; font-weight:750; overflow-wrap:anywhere; }
+.player-profile .stats-page :is(.stats-cell strong, .stats-cell strong span, [data-score], .stats-record span) {
+  font-family:"Onest",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
 .stats-page .pf-star { width:17px; height:17px; }
-.stats-page>small { text-align:center; }
 @media(max-width:350px) {
   .stats-cell { padding:10px; font-size:12px; }
   .stats-cell strong { font-size:18px; }

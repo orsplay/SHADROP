@@ -51,6 +51,7 @@
         const empty = find("[data-empty-history]").content.cloneNode(true);
         if (mode !== "all") empty.querySelector("strong").textContent =
           mode === "in" ? "Поступлений пока нет" : "Списаний пока нет";
+        empty.querySelector("small").hidden = mode !== "out";
         list.append(empty);
       }
     }
