@@ -545,6 +545,7 @@
 
         isLoaded: () => loaded,
 
+        regularIds: Object.freeze([...ALLOWED_REGULAR_GIFTS]),
         rarities: RARITIES
     });
 

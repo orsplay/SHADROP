@@ -1,9 +1,9 @@
 (() => {
   const slides=[
-    ["Plush_Pepe","Подходят","Коллекционные NFT","Проверь, что у подарка есть номер и модель. Подходят NFT из инвентаря Telegram.","#62efbe"],
-    ["Gift_5170233102089322756","Не подходят","Обычные подарки","Мишки, розы и другие подарки за звёзды без коллекционного номера не принимаются.","#ff939d"],
-    ["Swiss_Watch","Не подходят","Переводы через TON","Не отправляй NFT на адрес TON-кошелька. Перевод через блокчейн не попадёт в инвентарь SHADROP.","#ff939d"],
-    ["Loot_Bag","Как внести","Через Telegram","Сначала напиши @shadropgift и дождись инструкции. После зачисления продай подарок в инвентаре, чтобы пополнить баланс.","#ffda56"]
+    ["Plush_Pepe","Подходят","Коллекционные NFT","Принимаем NFT из Telegram с уникальным номером и моделью.","#62efbe"],
+    ["Gift_5170233102089322756","Не подходят","Обычные подарки","Подарки без коллекционного номера из апгрейда не принимаются.","#ff939d"],
+    ["Swiss_Watch","Не подходят","Переводы через TON","Не отправляй NFT на TON-кошелёк. Так подарок не попадёт в инвентарь.","#ff939d"],
+    ["Loot_Bag","Как внести","Через Telegram","Напиши @shadropgift. После зачисления продай NFT в инвентаре для пополнения баланса.","#ffda56"]
   ];
   let stop=()=>{};
   const cache=new Map();
@@ -39,6 +39,13 @@
       else show(index+1);
     }
     function show(i){
+      const direction=Math.sign(i-index);
+      const panel=get(".story-panel");
+      if(!reduced && direction){
+        panel.getAnimations().forEach(a=>a.cancel());
+        panel.animate([{opacity:0,transform:"translateX("+direction*56+"px)"},{opacity:1,transform:"translateX(0)"}],
+          {duration:310,easing:"cubic-bezier(.2,.72,.24,1)"});
+      }
       index=(i+slides.length)%slides.length;
       const [folder,tag,title,body,color]=slides[index];
       const id=++serial;
@@ -51,7 +58,17 @@
       get(".story-body").textContent=body;
       const image=new Image();
       image.src="catalog_export/"+folder+"/base.webp";image.alt="";
-      art.replaceChildren(image);
+      if(index===1){
+        const group=document.createElement("div");
+        group.className="story-regular";
+        for(const giftId of ShadropGifts.regularIds){
+          const item=new Image();
+          item.src="catalog_export/Gift_"+giftId+"/base.webp";
+          item.alt="";
+          group.append(item);
+        }
+        art.replaceChildren(group);
+      }else art.replaceChildren(image);
       if(index===1||index===2){
         const mark=document.createElement("aside");
         mark.className="story-cross";
@@ -65,7 +82,7 @@
         }).catch(()=>{mark.textContent="×";});
       }
       sync();
-      if(!reduced && window.lottie)animation(folder).then(data=>{
+      if(index!==1 && !reduced && window.lottie)animation(folder).then(data=>{
         if(id!==serial)return;
         const el=document.createElement("div");
         art.append(el);
@@ -111,9 +128,10 @@
     template:`
       <div class="story" aria-label="Как внести подарок">
         <div class="story-track">${slides.map(()=>"<span><i></i></span>").join("")}</div>
-        <div class="story-tools"><span class="story-tag"></span></div>
+        <div class="story-panel"><div class="story-tools"><span class="story-tag"></span></div>
         <div class="story-art" aria-hidden="true"></div>
         <div class="story-copy"><h3></h3><div class="story-body"></div></div>
+        </div>
         <div class="story-touch" aria-hidden="true"></div>
         <button type="button" class="story-prev" aria-label="Назад по историям">‹</button>
         <button type="button" class="story-next" aria-label="Следующая история">›</button>

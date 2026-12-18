@@ -18,7 +18,7 @@ window.ShadropWithdrawal={
     }
     root.querySelector(".wc-out-help").hidden=!grid.childElementCount;
     if(!grid.childElementCount){
-      grid.innerHTML='<picture class="wc-redo"><source media="(prefers-reduced-motion: reduce)" srcset="catalog_export/Resistance_Dog/models/Ghost_Rider.webp"><img width="112" height="112" src="assets/icons/profile/ghost-rider.webp" alt="Инвентарь пуст"></picture>';
+      grid.innerHTML='<picture class="wc-redo"><source media="(prefers-reduced-motion: reduce)" srcset="catalog_export/Resistance_Dog/models/Ghost_Rider.webp"><img width="112" height="112" src="assets/icons/profile/ghost-rider.webp" alt=""></picture><span class="wc-no-gifts">В инвентаре нет подарков</span>';
     }
   },
   confirmGift(gift){
