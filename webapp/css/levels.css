@@ -39,9 +39,6 @@
 .pf-tier[aria-pressed=true] small,.pf-tier:enabled small { color:#ffcd00; }
 .lv-grid .pf-tier:disabled { cursor:default; color:#aeb5c3; }
 .pf-tier:disabled .player-avatar img,.pf-tier:disabled .player-avatar span { opacity:.42; }
-.levels-page [data-note],.lv-session { display:block; text-align:center; font:500 12px/1.4 var(--body); }
-.levels-page [data-note] { margin:10px 0 4px; color:white; }
-.lv-session { color:#929aab; }
 .lv-up {
   position:fixed; z-index:9999; bottom:calc(105px + env(safe-area-inset-bottom)); left:50%;
   transform:translateX(-50%); pointer-events:none; padding:12px 20px; border-radius:24px;
@@ -55,3 +52,5 @@
     14%,86% { opacity:1; transform:translate(-50%,0) scale(1); }
   }
 }
+
+.lv-rule [data-xp-cost] { font-family:var(--font-numbers); }

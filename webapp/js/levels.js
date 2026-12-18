@@ -1,7 +1,8 @@
 (() => {
   "use strict";
   const cap = 100;
-  const perRound = 10;
+  const starsPerXP = 10;
+  let remainder = 0;
   const frames = [
     [1,"silver","Серебро"], [3,"blue","Лазурь"], [7,"gold","Золото"],
     [10,"violet","Аметист"], [20,"ruby","Рубин"], [35,"jade","Изумруд"],
@@ -38,7 +39,7 @@
     find("[data-next]").textContent = level === cap ? "Максимальный уровень" : "До уровня " + (level+1);
     find("[data-points]").textContent = level === cap ? "MAX" : (goal-xp) + " XP";
     find("[data-unlocked]").textContent = available().length + " / " + frames.length;
-    find(".lv-rule b").textContent = "+" + perRound + " XP";
+    find("[data-xp-cost]").textContent = starsPerXP;
     progress(page);
     const grid = find(".lv-grid");
     grid.replaceChildren();
@@ -60,14 +61,14 @@
       grid.append(button);
     }
     function sync() {
-      const [,active,name] = selected();
+      const [,active] = selected();
       grid.querySelectorAll("button").forEach((btn,i) => {
         const current = btn.dataset.frame === active;
         btn.setAttribute("aria-pressed",current);
         btn.querySelector("small").textContent = current ? "Выбрано" :
           btn.disabled ? "Ур. " + frames[i][0] : "Выбрать";
       });
-      find("[data-note]").textContent = "Рамка профиля — " + name;
+
     }
     sync();
   }
@@ -87,18 +88,26 @@
     setTimeout(() => note.remove(),2400);
   }
 
-  document.addEventListener("upgrade:completed", () => {
-    if (level >= cap) return;
+  function awardXP({detail}) {
+    const stake = detail?.stake;
+    if (level >= cap || !Number.isSafeInteger(stake) || stake <= 0) return;
     const previous = level;
-    xp += perRound;
+    remainder += stake % starsPerXP;
+    const gained = Math.floor(stake / starsPerXP) + Math.floor(remainder / starsPerXP);
+    remainder %= starsPerXP;
+    if (!gained) return;
+    xp += gained;
     level = Math.min(cap,level + Math.floor(xp / goal));
     xp = level === cap ? goal : xp % goal;
     refresh(previous);
-  });
+  }
+  document.addEventListener("upgrade:completed", awardXP);
+  document.addEventListener("case:completed", awardXP);
 
   document.addEventListener("profile:level", ({detail}) => {
     if (!detail || ![detail.level,detail.goal,detail.xp].every(Number.isSafeInteger) ||
         detail.level < 1 || detail.level > cap || detail.goal < 1 || detail.xp < 0) return;
+    remainder = 0;
     level = detail.level;
     goal = detail.goal;
     xp = level === cap ? goal : Math.min(detail.xp,goal);

@@ -457,6 +457,7 @@
     setSpinning(true);
 
     const token = ++spinToken;
+    const stake = demoMode ? 0 : activeCase.price * multiplier;
     const winners = [];
 
     roulettes.forEach(roulette => {
@@ -514,6 +515,7 @@
 
       setSpinning(false);
       showResults(winners);
+      document.dispatchEvent(new CustomEvent("case:completed", {detail:{stake}}));
 
       window.Telegram?.WebApp?.HapticFeedback
         ?.notificationOccurred?.("success");
