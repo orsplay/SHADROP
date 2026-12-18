@@ -187,17 +187,17 @@
 .pf-box,.pf-modal { border:1px solid #ffffff12; border-radius:18px; background:linear-gradient(125deg,#1c202a,#141720); }
 .pf-row,.pf-actions,.pf-links button { display:flex; align-items:center; gap:9px; }
 .pf-row { justify-content:space-between; }
-.pf-art { display:block; flex:none; width:45px; aspect-ratio:1; background:var(--profile-art,none) 0 0 / 200% 200% no-repeat; }
+.pf-art { display:block; flex:none; width:45px; aspect-ratio:1; }
 .pf-box-icon { width:39px; }
-.player-profile .pf-art svg { width:100%; height:100%; display:block; }
-.player-profile.pf-art-ready .pf-art svg { display:none; }
+.player-profile i.pf-art { position:relative; overflow:hidden; }
+.player-profile .pf-metric i.pf-art,.player-profile .stats-cell i.pf-art { position:absolute; }
+.player-profile i.pf-art > img { display:block; position:absolute; width:200%; height:200%; max-width:none; max-height:none; top:0; left:0; }
+.player-profile i.pf-cup > img,.player-profile i.pf-gem > img { left:-100%; }
+.player-profile i.pf-pad > img,.player-profile i.pf-gem > img { top:-100%; }
 .inv-summary .pf-art { width:29px; }
 .inv-summary .pf-art + span { margin-right:auto; }
 .stats-cell .pf-art { position:absolute; width:30px; right:8px; top:8px; }
 .stats-cell:has(.pf-art) { padding-right:40px; }
-.pf-cup { background-position:100% 0; }
-.pf-pad { background-position:0 100%; }
-.pf-gem { background-position:100% 100%; }
 .pf-gift { background:url('../catalog_export/Toy_Bear/models/Blueberry.webp') center / contain no-repeat; }
 .pf-wallet,.pf-invite {
   position:relative; isolation:isolate; overflow:hidden; padding:14px;
