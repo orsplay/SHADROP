@@ -199,7 +199,11 @@
 }
 .pf-wallet {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-  gap:10px; padding:14px clamp(12px,4vw,20px); border-color:#ffcd0055; background:radial-gradient(circle at 85% 50%,#cb880866,transparent 42%),linear-gradient(115deg,#392c14,#211d18);
+  gap:10px; padding:14px clamp(12px,4vw,20px);
+}
+.pf-wallet,.history-summary {
+  border-color:#ffcd0055;
+  background:radial-gradient(circle at 85% 50%,#cb880866,transparent 42%),linear-gradient(115deg,#392c14,#211d18);
 }
 .pf-funds { min-width:0; color:#9399aa; }
 .pf-funds .pf-row { justify-content:flex-start; gap:3px; }

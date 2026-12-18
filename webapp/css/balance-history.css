@@ -1,7 +1,8 @@
 .history-summary {
+  background:#292317;
   position:relative; isolation:isolate; overflow:hidden; padding:16px 18px 14px;
-  background:radial-gradient(ellipse at 98% 0%,#ffb80024,transparent 55%),linear-gradient(125deg,#20232d,#141720);
-  border-color:#ffffff1a; border-radius:21px; color:#bbc0cd; font:550 13px Onest,sans-serif;
+  
+  color:#bbc0cd; font:550 13px Onest,sans-serif;
 }
 .history-summary strong { display:block; font:800 34px/1.2 Onest,sans-serif; margin:3px 0 13px; color:white; }
 .history-summary .pf-star { vertical-align:-.08em; }
@@ -12,7 +13,7 @@
 .history-totals svg { color:#6ee6ac; background:#6ee6ac18; border-radius:50%; padding:3px; width:19px; height:19px; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; fill:none; }
 .history-totals>div+div svg { color:#ff989d; background:#ff989d18; }
 .history-totals b { display:block; margin-top:4px; font:750 19px Onest,sans-serif; color:white; }
-.history-page [data-period] { text-align:center; font-size:11px; }
+
 .history-page :is(strong,b) { overflow-wrap:anywhere; }
 .history-row.income strong { color:#6ee6ac; }
 .history-row:not(.income) strong { color:#ff989d; }

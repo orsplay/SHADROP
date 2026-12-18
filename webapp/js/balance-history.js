@@ -28,8 +28,8 @@
     const total = sign => entries.reduce((sum,row) => sum + Math.max(0,sign*row.amount),0);
     find("[data-plus]").replaceChildren(price(total(1)));
     find("[data-minus]").replaceChildren(price(total(-1)));
-    find("[data-period]").textContent = wallet.local ? "Последние операции за сессию" :
-      "Итоги по последним операциям · до 100 записей";
+    
+      
     const list = find(".history-list");
     const buttons = page.querySelectorAll("[data-filter]");
     function filter(mode) {
