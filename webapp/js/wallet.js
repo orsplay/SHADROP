@@ -18,7 +18,7 @@
   const label=(n,c=code)=>value(n,c)+" "+(c==="GRAM"?c:units[c][1]);
   const chip=document.querySelector(".balance-chip");
   const coin=chip.querySelector("img");
-  const files={XTR:"telegram-star.png",GRAM:"gramm.png",RUB:"rub.svg?v=57",USD:"usd.svg"};
+  const files={XTR:"telegram-star.png",GRAM:"gramm.png",RUB:"rub.svg?v=59",USD:"usd.svg"};
   const icon=(c=code)=>"assets/icons/"+files[c];
   const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
   const raw=n=>n===null?null:Number((Number(n)*100/units[code][2]).toFixed(7));

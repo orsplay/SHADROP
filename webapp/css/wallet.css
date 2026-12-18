@@ -25,9 +25,6 @@
 .wc-options button span{font:650 16px Onest,sans-serif!important}
 .wc-options i{display:grid;place-items:center;width:36px;height:36px}
 .wc-options i img{width:30px;height:30px;object-fit:contain}
-.wc-options [data-currency=RUB] img{width:35px;height:35px}
-img[src*="/rub.svg"]{scale:1.1}
-.wc-options [data-currency=RUB] img{scale:1}
 .wc-options b{text-align:right;font:550 13px Unbounded,sans-serif!important;overflow-wrap:anywhere;color:#cfd6e2}
 .wc-options [aria-pressed=true]{background:#ffcd000e;border-color:#ffcd003d}
 .wc-options [aria-pressed=true] b{color:#ffda46}
