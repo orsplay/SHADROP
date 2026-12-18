@@ -361,6 +361,7 @@
       update();
     }
     page.addEventListener("upgrade:leave", leaveUpgrade);
+    page.addEventListener("upgrade:gift", e => select(0,e.detail));
     window.addEventListener("pagehide", leaveUpgrade);
 
     submit.addEventListener("click", async () => {
@@ -388,7 +389,8 @@
       pointer.style.transform = end;
       reveal(won);
       document.dispatchEvent(new CustomEvent("upgrade:completed", {
-        detail: { won, stake: gifts[0].price, prize: gifts[1].price }
+        detail: { won, stake: gifts[0].price, prize: gifts[1].price,
+          reward: won && !stake && !starMode() ? gifts[1] : null }
       }));
       if (stake || (starMode() && won)) label.textContent += won ? " +" + formatPrice(gifts[1].price) + " ★" : " −" + formatPrice(stake) + " ★";
       if (!insufficient()) submit.textContent = "ПОВТОРИТЬ";

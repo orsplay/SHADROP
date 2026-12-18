@@ -114,6 +114,22 @@
   const state = { items: [], achievements: 0, games: 0, wins: 0, best: 0, turnover: 0 };
   const amount = n => n.toLocaleString("ru-RU");
   const history = [];
+  const favorites = new WeakSet();
+  function inventoryCard(gift) {
+    const card = window.ShadropGiftsUI.createGiftCard(gift);
+    card.tabIndex = 0;
+    card.setAttribute("role","button");
+    card.setAttribute("aria-label",gift.name + ", " + amount(gift.price) + " ★");
+    card.classList.toggle("pf-favorite",favorites.has(gift));
+    if (gift.demoReward) card.dataset.demo = "Демо";
+    card.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
+    });
+    card.addEventListener("click", () => card.dispatchEvent(
+      new CustomEvent("inventory:inspect",{bubbles:true,detail:gift})
+    ));
+    return card;
+  }
   let previousBalance = 0;
 
   const tiers = [[20,"ruby"], [10,"violet"], [7,"gold"], [3,"blue"], [1,"silver"]];
@@ -159,9 +175,7 @@
     };
     for (const [id,value] of Object.entries(values)) profile.querySelector("#"+id).textContent = value;
     profile.querySelector("[data-empty]").hidden = Boolean(state.items.length);
-    profile.querySelector("[data-preview]").replaceChildren(...state.items.slice(0,3).map(gift =>
-      window.ShadropGiftsUI.createGiftCard(gift)
-    ));
+    profile.querySelector("[data-preview]").replaceChildren(...state.items.slice(0,3).map(inventoryCard));
   }
 
   document.addEventListener("profile:inventory", event => {
@@ -174,6 +188,7 @@
     state.turnover += detail.stake;
     if (detail.won) {
       state.wins++;
+      if (detail.reward) state.items.unshift({...detail.reward,demoReward:true});
       state.best = Math.max(state.best,detail.prize);
     }
     paint();
@@ -212,19 +227,92 @@
       if (tg?.openTelegramLink) tg.openTelegramLink(url);
       else window.open(url,"_blank","noopener,noreferrer");
     }
+    let query = "", order = "default", onlyFavorites = false;
+    function inventory() {
+      show("Инвентарь","");
+      if (!state.items.length) {
+        body.append(profile.querySelector("[data-empty]").cloneNode(true));
+        return;
+      }
+      body.innerHTML = `
+        <div class="inv-tools">
+          <input type="search" placeholder="Поиск подарков" aria-label="Название или коллекция">
+          <select aria-label="Сортировка">
+            <option value="default">По порядку</option>
+            <option value="desc">Дороже</option><option value="asc">Дешевле</option>
+          </select>
+        </div>
+        <div class="inv-summary"><span></span><button>♥ Избранное</button></div>
+        <div class="pf-grid"></div>
+        <p hidden>По этим условиям подарков нет</p>
+        <button class="inv-more" hidden>Показать ещё</button>`;
+      const input = body.querySelector("input"), sort = body.querySelector("select");
+      const filter = body.querySelector(".inv-summary button"), more = body.querySelector(".inv-more");
+      const list = body.querySelector(".pf-grid");
+      input.value = query;
+      sort.value = order;
+      let limit = 30;
+      function render() {
+        const text = query.trim().toLowerCase();
+        const items = state.items.filter(g => (!onlyFavorites || favorites.has(g)) &&
+          [g.name,g.collection].some(s => (s || "").toLowerCase().includes(text)));
+        if (order !== "default") items.sort((a,b) => order === "desc" ? b.price-a.price : a.price-b.price);
+        filter.setAttribute("aria-pressed",onlyFavorites);
+        body.querySelector(".inv-summary span").textContent = giftCount(items.length) + " · " +
+          amount(items.reduce((n,g) => n + g.price,0)) + " ★";
+        list.replaceChildren(...items.slice(0,limit).map(inventoryCard));
+        body.querySelector("p").hidden = !!items.length;
+        more.hidden = limit >= items.length;
+      }
+      input.oninput = () => { query = input.value; limit = 30; render(); };
+      sort.onchange = () => { order = sort.value; render(); };
+      filter.onclick = () => { onlyFavorites = !onlyFavorites; limit = 30; render(); };
+      more.onclick = () => { limit += 30; render(); };
+      render();
+    }
+
+    profile.addEventListener("inventory:inspect", ({detail:gift}) => {
+      const fromList = dialog.open;
+      show("Подарок","");
+      body.innerHTML = `
+        <div class="inv-detail">
+          <img alt=""><h3></h3><span></span><strong></strong>
+          <div class="pf-actions"><button>В апгрейд</button><button></button></div>
+          <small>Для пробного апгрейда используется копия подарка.</small>
+          <button class="inv-more">Весь инвентарь</button>
+        </div>`;
+      body.querySelector("img").src = gift.image;
+      body.querySelector("h3").textContent = gift.name;
+      body.querySelector("span").textContent = [gift.collection, gift.demoReward && "Демо · до перезагрузки"].filter(Boolean).join(" · ");
+      body.querySelector("strong").textContent = amount(gift.price) + " ★";
+      const [play, favorite, back] = body.querySelectorAll("button");
+      function updateFavorite() {
+        favorite.textContent = favorites.has(gift) ? "♥ В избранном" : "♡ В избранное";
+        favorite.setAttribute("aria-pressed",favorites.has(gift));
+      }
+      updateFavorite();
+      favorite.onclick = () => {
+        if (favorites.has(gift)) favorites.delete(gift);
+        else favorites.add(gift);
+        updateFavorite();
+        paint(profile);
+      };
+      if (fromList) back.textContent = "Назад";
+      back.onclick = fromList ? inventory : actions.inventory;
+      play.disabled = !gift.image || !(gift.price > 0);
+      play.onclick = () => {
+        dialog.close();
+        window.openGiftUpgrade({...gift});
+      };
+    });
     let toastTimer;
     const actions = {
       close: () => dialog.close(),
       inventory() {
-        show("Инвентарь","");
-        if (!state.items.length) {
-          body.append(profile.querySelector("[data-empty]").cloneNode(true));
-          return;
-        }
-        const list = document.createElement("div");
-        list.className = "pf-grid";
-        for (const gift of state.items) list.append(window.ShadropGiftsUI.createGiftCard(gift));
-        body.append(list);
+        query = "";
+        order = "default";
+        onlyFavorites = false;
+        inventory();
       },
       stats: () => show("Статистика","Апгрейды за текущую сессию",[
         ["Игр сыграно",state.games],["Побед",state.wins],

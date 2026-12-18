@@ -313,7 +313,14 @@ async function loadPage(container, path, key) {
    ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ SHADROP
 ======================================== */
 
+let pendingGift = null;
+window.openGiftUpgrade = gift => {
+  pendingGift = gift;
+  document.querySelector('.nav-item[data-page="upgrade"]').click();
+};
+
 async function showSelectedPage(page) {
+  if (page !== "upgrade") pendingGift = null;
   if (!screen) return;
 
   if (currentPage === "upgrade" && page !== "upgrade") {
@@ -560,6 +567,10 @@ if (page === 'profile') {
     }
 
     window.initUpgrade();
+    if (pendingGift) {
+      upgradePage.dispatchEvent(new CustomEvent("upgrade:gift", {detail:pendingGift}));
+      pendingGift = null;
+    }
 
     console.log(
       'SHADROP: страница апгрейда открыта'
