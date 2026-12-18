@@ -47,7 +47,7 @@ def validate_telegram_data(init_data: str):
 
     received_hash = data.pop("hash", None)
 
-    if not received_hash:
+    if not received_hash or not received_hash.isascii():
         raise HTTPException(
             status_code=401,
             detail="Hash отсутствует"
@@ -105,7 +105,7 @@ def validate_telegram_data(init_data: str):
         if type(user.get("id")) is not int:
             raise ValueError()
 
-        if user["id"] <= 0:
+        if not 0 < user["id"] < 2**63:
             raise ValueError()
 
     except (KeyError, ValueError, TypeError):

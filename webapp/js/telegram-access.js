@@ -80,7 +80,7 @@
 
     /* ===== ПРОВЕРКА ЗАПУСКА ===== */
 
-    function init() {
+    async function init() {
 
         const telegram = window.Telegram?.WebApp;
 
@@ -90,9 +90,22 @@
 
         if (isTelegram) {
 
-            root.dataset.auth = "granted";
-
             telegram.ready();
+            try {
+                await window.ShadropBalance.connect();
+            } catch (error) {
+                showAccessScreen();
+                const screen = document.querySelector(".sd-auth-screen");
+                screen.querySelector("h1").textContent = "Не удалось войти";
+                screen.querySelector("p").textContent = error.status === 401
+                    ? error.message : "Нет соединения с сервером SHADROP.";
+                const retry = screen.querySelector("a");
+                retry.textContent = "Повторить";
+                retry.href = location.href;
+                retry.onclick = e => { e.preventDefault(); location.reload(); };
+                return;
+            }
+            root.dataset.auth = "granted";
 
             console.log(
                 "[SHADROP] Telegram Mini App detected"

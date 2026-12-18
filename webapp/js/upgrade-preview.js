@@ -66,6 +66,7 @@
         ? "Недостаточно звёзд" : "Выбрать сумму";
     }
     refreshWallet();
+    if (wallet.local) stakeDialog.querySelector("p").textContent = "Локальный режим. При выходе из апгрейда тестовые звёзды обнулятся.";
     inventory.addEventListener("toggle", refreshWallet);
     function openStake() {
       if (inventory.open) inventory.close();
@@ -102,10 +103,19 @@
     credit.onkeydown = event => {
       if (event.key === "Enter") { event.preventDefault(); creditButton.click(); }
     };
-    creditButton.onclick = () => {
+    creditButton.onclick = async () => {
       if (!canCredit()) return;
       credit.blur();
-      wallet.setDemoBalance(available() + Number(credit.value));
+      creditButton.disabled = credit.disabled = true;
+      try {
+        await wallet.operate("credit",Number(credit.value));
+      } catch (error) {
+        creditButton.disabled = !canCredit();
+        window.alert(error.message);
+        return;
+      } finally {
+        credit.disabled = false;
+      }
       credit.value = "";
       creditButton.disabled = true;
       refreshWallet();
@@ -352,7 +362,7 @@
       page.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
       spinning = false;
       activeMultiplier = null;
-      wallet.setDemoBalance(0);
+      if (wallet.local) wallet.setDemoBalance(0);
       credit.value = stakeInput.value = rewardInput.value = "";
       creditButton.disabled = true;
       gifts.fill(null);
@@ -370,19 +380,32 @@
       const round = session;
       const stake = gifts[0].type === "balance" ? gifts[0].price : 0;
       spinning = true;
-      if (stake) wallet.setDemoBalance(available() - stake);
       update();
-      const position = Math.random();
+      let result;
+      try {
+        result = await wallet.operate("round", gifts[0].price, {
+          source: stake ? "balance" : "gift", target:gifts[1].price, stars:starMode()
+        });
+      } catch (error) {
+        if (round !== session) return;
+        spinning = false;
+        refreshWallet();
+        update();
+        window.alert(error.message);
+        return;
+      }
+      if (round !== session) return;
+      const {position,won} = result;
       // Zero degrees points down; the winning arc straddles zero.
       const angle = 1440 + position * 360;
-      const won = Math.min(position, 1 - position) < probability / 2;
+
       pointer.style.transformOrigin = "50% " + (pointer.offsetHeight + 1 - wheel.clientHeight / 2) + "px";
       const end = "translateX(-50%) rotate(" + angle + "deg)";
       const spin = pointer.animate({transform: ["translateX(-50%) rotate(0deg)", end]},
         {duration: reduceMotion.matches ? 0 : 2400, easing:"cubic-bezier(.15,.55,.18,1)"});
       await spin.finished.catch(() => {});
       if (round !== session) return;
-      if ((stake || starMode()) && won) wallet.setDemoBalance(available() + gifts[1].price);
+
       refreshWallet();
       spinning = false;
       update();

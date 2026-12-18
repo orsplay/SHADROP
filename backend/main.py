@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from backend.database import init_db
-from backend.routes import auth
+from backend.routes import auth, balance
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -34,6 +34,7 @@ app = FastAPI(
 # ===== API =====
 
 app.include_router(auth.router)
+app.include_router(balance.router)
 
 
 @app.get("/api/health")

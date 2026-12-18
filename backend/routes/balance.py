@@ -1,0 +1,89 @@
+"""Test stars only. Client-supplied gift valuations have no cash value."""
+import json
+import secrets
+from datetime import timezone
+from typing import Literal
+from uuid import UUID
+
+from fastapi import APIRouter, Depends, HTTPException
+from pydantic import BaseModel, Field
+from sqlalchemy import select
+from sqlalchemy.dialects.sqlite import insert
+from sqlalchemy.orm import Session
+
+from backend.database import get_db
+from backend.models import Balance, DemoRequest, Transaction, User
+from backend.services.telegram_auth import validate_telegram_data
+
+router = APIRouter(prefix="/api/balance", tags=["Тестовые звёзды"])
+MAX = 2**53 - 1
+
+
+def snapshot(db, user_id):
+    rows = db.scalars(select(Transaction).where(Transaction.user_id == user_id)
+                      .order_by(Transaction.id.desc()).limit(100))
+    return {
+        "demo_balance": db.get(Balance, user_id).demo_balance,
+        "history": [{"amount": r.amount, "type": r.type,
+                     "date": r.created_at.replace(tzinfo=timezone.utc).isoformat()}
+                    for r in rows],
+    }
+
+
+class Operation(BaseModel):
+    init_data: str = Field(max_length=16384)
+    key: UUID
+    kind: Literal["credit", "sale", "round"]
+    amount: int = Field(strict=True, gt=0, le=MAX)
+    target: int | None = Field(default=None, strict=True, gt=0, le=MAX)
+    source: Literal["balance", "gift"] = "balance"
+    stars: bool = False
+
+
+@router.post("/demo")
+def apply_operation(op: Operation, db: Session = Depends(get_db)):
+    telegram = validate_telegram_data(op.init_data)
+    uid = db.scalar(select(User.id).where(User.telegram_id == telegram["id"]))
+    if uid is None:
+        raise HTTPException(401, "Войдите через Telegram")
+    key = str(op.key)
+    payload = op.model_dump_json(exclude={"init_data", "key"})
+    # Reserve the key before reading the balance. SQLite serializes writers.
+    reserved = db.execute(insert(DemoRequest).values(
+        user_id=uid, key=key, payload=payload, result="{}"
+    ).on_conflict_do_nothing())
+    request = db.get(DemoRequest, (uid, key))
+    if not reserved.rowcount:
+        if request.payload != payload:
+            raise HTTPException(409, "Повторный ключ операции")
+        return {**snapshot(db, uid), **json.loads(request.result)}
+
+    wallet = db.get(Balance, uid)
+    result = {}
+
+    def record(kind, delta):
+        total = wallet.demo_balance + delta
+        if total < 0:
+            raise HTTPException(409, "Недостаточно тестовых звёзд")
+        if total > MAX:
+            raise HTTPException(409, "Превышен лимит тестового баланса")
+        wallet.demo_balance = total
+        db.add(Transaction(user_id=uid, type=kind, amount=delta))
+
+    if op.kind == "round":
+        if not op.target or op.target <= op.amount:
+            raise HTTPException(422, "Выберите цель дороже ставки")
+        if op.source == "balance":
+            record("stake", -op.amount)
+        position = secrets.randbits(53) / 2**53
+        won = min(position, 1 - position) < 0.49 * op.amount / op.target
+        result = {"position": position, "won": won}
+        if won and (op.source == "balance" or op.stars):
+            record("win", op.target)
+    else:
+        record(op.kind, op.amount)
+    request.result = json.dumps(result)
+    db.flush()
+    response = {**snapshot(db, uid), **result}
+    db.commit()
+    return response

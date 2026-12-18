@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.dialects.sqlite import insert
 
 from backend.database import get_db
+from backend.routes.balance import snapshot
 from backend.models import User, Balance, utc_now
 from backend.config import START_DEMO_BALANCE
 
@@ -73,18 +74,18 @@ def telegram_auth(
 
     db.commit()
 
-    balance = db.get(Balance, user.id)
 
     return {
         "success": True,
 
         "user": {
             "id": user.id,
+            "last_name": telegram_user.get("last_name"),
             "telegram_id": user.telegram_id,
             "username": user.username,
             "first_name": user.first_name,
             "photo_url": user.photo_url
         },
 
-        "demo_balance": balance.demo_balance
+        **snapshot(db, user.id)
     }

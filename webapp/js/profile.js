@@ -11,7 +11,8 @@
 
   function getTelegramUser() {
 
-    return tg?.initDataUnsafe?.user || null;
+    return window.ShadropBalance?.getUser() ||
+      (window.ShadropBalance?.local ? tg?.initDataUnsafe?.user : null);
 
   }
 
@@ -144,6 +145,16 @@
     return card;
   }
   let previousBalance = 0;
+  document.addEventListener("wallet:ready", renderHeaderAvatars);
+  document.addEventListener("wallet:history", ({detail}) => {
+    const names = {credit:"Пополнение",sale:"Продажа",stake:"Ставка",win:"Выигрыш"};
+    history.length = 0;
+    for (const entry of detail) {
+      const date = new Date(entry.date).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+      history.push([(names[entry.type] || "Операция") + " · " + date,
+        price((entry.amount > 0 ? "+" : "") + amount(entry.amount))]);
+    }
+  });
 
   const tiers = [[20,"ruby"], [10,"violet"], [7,"gold"], [3,"blue"], [1,"silver"]];
   let progress = {level:1, xp:0, goal:100};
@@ -223,7 +234,7 @@
   document.addEventListener("demo-balance:updated", ({detail}) => {
     const change = detail.balance - previousBalance;
     previousBalance = detail.balance;
-    if (change) {
+    if (change && window.ShadropBalance.local) {
       history.unshift([new Date().toLocaleTimeString("ru-RU"), price((change>0?"+":"") + amount(change))]);
       if (history.length > 100) history.pop();
     }
@@ -407,14 +418,26 @@
         confirm.textContent = "Продать";
         cancel.textContent = "Оставить";
         cancel.onclick = () => dialog.close();
-        confirm.onclick = () => {
+        confirm.onclick = async () => {
           const index = state.items.indexOf(gift);
           const wallet = window.ShadropBalance;
           const total = wallet.getDemoBalance() + gift.price;
           if (index < 0 || !Number.isSafeInteger(total)) return show("Продажа недоступна","Проверь подарок и баланс.");
-          state.items.splice(index,1);
-          wallet.setDemoBalance(total);
-          profile.showPage(profile.dataset.page);
+          if (gift.selling) return;
+          gift.selling = true;
+          confirm.disabled = cancel.disabled = true;
+          try {
+            await wallet.operate("sale",gift.price);
+            const current = state.items.indexOf(gift);
+            if (current >= 0) state.items.splice(current,1);
+            paint(profile);
+            if (dialog.open && buttons.isConnected) profile.showPage(profile.dataset.page);
+            else if (profile.dataset.page === "inventory") profile.showPage("inventory");
+          } catch (error) {
+            if (dialog.open && buttons.isConnected) show("Продажа недоступна", error.message);
+          } finally {
+            delete gift.selling;
+          }
         };
         buttons.append(cancel,confirm);
         body.append(buttons);
@@ -431,10 +454,10 @@
         ["Доля побед",state.games ? Math.round(100*state.wins/state.games)+"%" : "—"],
         ["Сумма ставок",price(state.turnover)],["Лучший выигрыш",price(state.best)]
       ]),
-      history: () => show("История баланса",history.length ? "Изменения тестового баланса за сессию" : "За эту сессию операций пока нет.",history),
+      history: () => show("История баланса",history.length ? "Последние операции с тестовыми звёздами" : "Операций пока нет.",history),
       deposit: () => show("Пополнение","Пополнение реальными звёздами пока недоступно. Тестовые звёзды можно добавить в разделе «Апгрейд» через «Мои подарки» → «С баланса»."),
       withdraw: () => show("Вывод","Тестовые звёзды нельзя вывести. Вывод реальных средств пока не подключён."),
-      fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 звёзд и цели 100 звёзд шанс равен 49%. Результат рассчитывается на устройстве."),
+      fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 звёзд и цели 100 звёзд шанс равен 49%."),
       docs: () => show("Документы","Документы пока не опубликованы."),
       support: () => telegram(bot),
       telegram: () => telegram(bot),
@@ -536,6 +559,7 @@
 
     /* ===== КНОПКИ ===== */
 
+    profile.querySelector(".pf-funds strong").textContent = window.ShadropBalance.local ? "Баланс · локально" : "Тестовый баланс";
     initProfileButtons(profile);
     paintLevel(profile);
     paint(profile);

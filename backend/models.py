@@ -216,3 +216,11 @@ class Transaction(Base):
         "User",
         back_populates="transactions"
     )
+
+class DemoRequest(Base):
+    """Deduplicate retried demo operations without changing existing tables."""
+    __tablename__ = "demo_requests"
+    user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
+    key = Column(String(36), primary_key=True)
+    payload = Column(String, nullable=False)
+    result = Column(String, nullable=False)

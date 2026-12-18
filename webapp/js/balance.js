@@ -96,6 +96,75 @@
         );
     }
 
+    const initData = window.Telegram?.WebApp?.initData;
+    const local = !initData || location.hostname.endsWith(".github.io");
+    let user = null;
+    let busy = false;
+
+    async function post(path, payload) {
+        const response = await fetch(path, {
+            method: "POST", redirect: "error", cache: "no-store",
+            headers: {"Content-Type":"application/json"},
+            body: JSON.stringify({...payload, init_data:initData}),
+            signal: AbortSignal.timeout(12000)
+        });
+        if (!response.ok) {
+            const error = new Error(response.status === 401
+                ? "Открой приложение заново через Telegram."
+                : response.status === 409 ? (await response.json()).detail
+                : "Сервер SHADROP недоступен. Повтори позже.");
+            error.status = response.status;
+            throw error;
+        }
+        return response.json();
+    }
+
+    function sync(data) {
+        setDemoBalance(data.demo_balance);
+        document.dispatchEvent(new CustomEvent("wallet:history", {detail:data.history}));
+    }
+
+    async function connect() {
+        if (local) return;
+        const data = await post("/api/auth/telegram", {});
+        user = {...data.user, id:data.user.telegram_id};
+        sync(data);
+        document.dispatchEvent(new Event("wallet:ready"));
+    }
+
+    async function operate(kind, amount, extra = {}) {
+        if (busy) throw new Error("Дождись завершения операции.");
+        if (local) {
+            if (kind !== "round") return setDemoBalance(demoBalance + amount);
+            const position = Math.random();
+            const won = Math.min(position,1-position) < 0.49 * amount / extra.target;
+            const stake = extra.source === "balance" ? amount : 0;
+            const payout = won && (stake || extra.stars) ? extra.target : 0;
+            setDemoBalance(demoBalance - stake + payout);
+            return {position,won};
+        }
+        if (!user) throw new Error("Открой приложение заново через Telegram.");
+        busy = true;
+        try {
+            const op = {kind,amount,...extra,key:crypto.randomUUID()};
+            let data;
+            try {
+                data = await post("/api/balance/demo",op);
+            } catch (error) {
+                if (error.status) throw error;
+                data = await post("/api/balance/demo",op);
+            }
+            sync(data);
+            return data;
+        } catch (error) {
+            if (error.status === 409) await connect();
+            if (!error.status) throw new Error("Нет связи. Проверь баланс после перезапуска.");
+            throw error;
+        } finally {
+            busy = false;
+        }
+    }
+
     /* ===== PUBLIC API ===== */
 
     window.ShadropBalance = Object.freeze({
@@ -108,7 +177,9 @@
 
         getDemoBalance,
 
-        setDemoBalance,
+        local, connect, operate,
+        getUser: () => user,
+        ...(local ? {setDemoBalance} : {}),
 
         renderBalance
 
