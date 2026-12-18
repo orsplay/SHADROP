@@ -3,15 +3,11 @@
   background:radial-gradient(ellipse at 98% 0%,#ffb80024,transparent 55%),linear-gradient(125deg,#20232d,#141720);
   border-color:#ffffff1a; border-radius:21px; color:#bbc0cd; font:550 13px Onest,sans-serif;
 }
-.history-summary .history-waves {
-  position:absolute; z-index:-1; width:48%; height:auto; top:-2px; right:0;
-  color:#ffcd00; mask-image:linear-gradient(to right,transparent,#000 65%);
-}
 .history-summary strong { display:block; font:800 34px/1.2 Onest,sans-serif; margin:3px 0 13px; color:white; }
 .history-summary .pf-star { vertical-align:-.08em; }
 .history-totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding-top:12px; border-top:1px solid #ffffff17; }
 .history-totals>div { padding-right:8px; }
-.history-totals>div+div { border-left:1px solid #ffffff17; padding:0 0 0 16px; }
+.history-totals>div+div { padding:0 0 0 16px; }
 .history-totals>div>span { display:flex; align-items:center; gap:6px; font-size:12px; }
 .history-totals svg { color:#6ee6ac; background:#6ee6ac18; border-radius:50%; padding:3px; width:19px; height:19px; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; fill:none; }
 .history-totals>div+div svg { color:#ff989d; background:#ff989d18; }
