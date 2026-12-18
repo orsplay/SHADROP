@@ -37,7 +37,7 @@
       let query = "", order = "default";
       if (!state.items.length) {
         const empty = profile.querySelector("[data-empty]").cloneNode(true);
-        empty.querySelector("span").textContent = "Добавь свой NFT через бота";
+        empty.querySelector("span").textContent = "Внеси тестовый NFT";
         body.replaceChildren(empty);
         return;
       }

@@ -223,6 +223,7 @@
       home: () => showSelectedPage("profile"),
       stats: () => showSelectedPage("statistics"),
       history: () => showSelectedPage("balance-history"),
+      addgift: () => window.ShadropWallet.open("gift"),
       deposit: () => window.ShadropWallet.open(true),
       withdraw: () => window.ShadropWallet.open("withdraw"),
       fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 звёзд и цели 100 звёзд шанс равен 49%."),

@@ -142,7 +142,8 @@
         if (local) {
             if (kind !== "round") {
                 if (!Number.isSafeInteger(amount) || amount<=0) throw Error("Проверь сумму");
-                const debit=["gram_out","stars_out","gift_out"].includes(kind);
+                if(kind==="gift_in" || kind==="gift_out") return;
+                const debit=["gram_out","stars_out"].includes(kind);
                 if(debit && demoBalance<amount) throw Error("Недостаточно средств");
                 return setDemoBalance(demoBalance+(debit?-amount:amount),kind);
             }

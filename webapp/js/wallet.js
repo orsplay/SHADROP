@@ -49,8 +49,8 @@
   modal.setAttribute("aria-labelledby","wc-title");
   modal.innerHTML=`
     <div class="wc-grip" aria-hidden="true"></div>
-    <header><h2 id="wc-title"></h2><button type="button" aria-label="Закрыть" data-close>×</button></header>
-    <div class="wc-total"><button type="button" class="wc-switch">Сменить валюту</button><small>Тестовый баланс</small><strong></strong></div>
+    <header><button type="button" class="wc-back" aria-label="Назад" hidden>‹</button><h2 id="wc-title"></h2><button type="button" aria-label="Закрыть" data-close>×</button></header>
+    <div class="wc-total"><small>Тестовый баланс</small><strong></strong></div>
     <section data-list><div class="wc-options"></div>
       <button class="wc-primary" data-fund>Пополнить баланс</button>
     </section>
@@ -67,6 +67,13 @@
         <div class="wc-field"><input id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><b></b></div>
         <div class="wc-presets"></div>
       </div>
+      <div class="wc-guide" hidden>
+        <div class="accepted"><div><img src="catalog_export/Plush_Pepe/base.webp"><img src="catalog_export/Durov’s_Cap/base.webp"><img src="catalog_export/Loot_Bag/base.webp"></div><section>NFT-подарки<small>Оценка по цене рынка</small></section></div>
+        <div><div><img src="catalog_export/Gift_5170233102089322756/base.webp"><img src="catalog_export/Gift_5170250947678437525/base.webp"><img src="catalog_export/Gift_5168103777563050263/base.webp"></div><section>Обычные подарки за звёзды<small>Не принимаем</small></section></div>
+        <div><div><img src="catalog_export/Bonded_Ring/base.webp"><img src="catalog_export/Swiss_Watch/base.webp"></div><section>Подарки через блокчейн TON<small>Не принимаем на TON-кошелёк</small></section></div>
+        <ol><li>Внеси тестовый NFT кнопкой ниже.</li><li>Подарок появится в инвентаре. Там его можно продать для пополнения баланса.</li></ol>
+      </div>
+
       <div class="wc-gifts" hidden></div>
       <p role="status"></p>
       <button class="wc-primary" type="submit">Пополнить</button>
@@ -116,6 +123,10 @@
     id:"base_"+id,gift_id:id,name,price,type:"regular",collection:"",demoReward:true,
     image:"catalog_export/Gift_"+id+"/base.webp",rarity:"common",rarity_color:"#9299A8"
   }));
+  const demoNFT={id:"nft_5868659926187901653_5289643711293055119",name:"Circus",collection:"Loot Bag",
+    type:"nft",image:"catalog_export/Loot_Bag/models/Circus.webp",price:12244,demoReward:true,rarity:"exotic",rarity_color:"#ffcd00"};
+  catalog.push(demoNFT);
+  const availableGifts=()=>items().filter(g=>g.demoReward && !g.selling && Number.isSafeInteger(g.price) && g.price>0);
   document.addEventListener("wallet:gifts",({detail})=>{
     const owned=detail.flatMap(row=>{
       const item=catalog.find(g=>g.id===row.id);
@@ -127,27 +138,30 @@
   const isGift=()=>method==="gift";
   function preview(){
     const text=input.value.trim().replace(",",".");
-    const amount=isGift()?gift?.price:Math.round(Number(text)*100/units[method][2]);
-    const syntax=isGift()?gift && !gift.selling && (out||items().includes(gift)):
-      (method==="GRAM"?/^\d+(\.\d{1,2})?$/:/^\d+$/).test(text);
+    if(isGift()){
+      const ready=!out || availableGifts().includes(gift);
+      submit.disabled=saving||!ready;
+      submit.textContent=!out?"Внести тестовый NFT":confirming?"Подтвердить вывод":"Вывести";
+      status.textContent=!out?"":ready?(confirming?"Вывести «"+gift.name+"» из инвентаря?":"Выбран подарок «"+gift.name+"»"):
+        availableGifts().length?"Выбери подарок из инвентаря":"";
+      return ready?(out?gift.price:demoNFT.price):0;
+    }
+    const amount=Math.round(Number(text)*100/units[method][2]);
+    const syntax=method==="GRAM"?/^\d+(\.\d{1,2})?$/.test(text):/^\d+$/.test(text);
     const valid=syntax && amount>0 && Number.isSafeInteger(amount) &&
       (out?amount<=stars():Number.isSafeInteger(stars()+amount));
     submit.disabled=saving||!valid;
-    submit.textContent=confirming?"Подтвердить":out?"Вывести":isGift()?"Обменять подарок":"Пополнить";
-    status.textContent=valid?(out?"Спишется: ":"Зачислится: ")+label(amount):
-      isGift()&&!gift?(out?"Выбери подарок для инвентаря":"Выбери подарок для обмена"):
-      !isGift()&&!text?"Введи сумму или выбери её выше":
+    submit.textContent=confirming?"Подтвердить":out?"Вывести":"Пополнить";
+    status.textContent=valid?(confirming?"Списать "+label(amount)+"?":(out?"Спишется: ":"Зачислится: ")+label(amount)):
+      !text?"Введи сумму или выбери её выше":
       syntax && out && amount>stars()?"Недостаточно средств":
       method==="GRAM"?"Введи сумму с точностью до 0,01 GRAM":"Введи целое число больше нуля";
-    if(confirming && valid) status.textContent=out?
-      "Списать "+label(amount)+(isGift()?" за «"+gift.name+"»?":"?"):
-      "Обменять «"+gift.name+"» на "+label(amount)+"?";
     return valid?amount:0;
   }
   function showGifts(){
     const grid=find(".wc-gifts");
     grid.replaceChildren();
-    const list=out?catalog:items().filter(g=>g.demoReward && !g.selling && Number.isSafeInteger(g.price) && g.price>0);
+    const list=availableGifts();
     for(const g of list){
       const b=document.createElement("button");
       b.type="button";
@@ -164,7 +178,7 @@
       grid.append(b);
     }
     if(!list.length){
-      grid.textContent="В инвентаре нет тестовых подарков. Их можно получить во вкладке «Вывести».";
+      grid.textContent="В инвентаре пока нет подарков для вывода.";
       status.textContent="";
     }
   }
@@ -174,10 +188,14 @@
     for(const b of find(".wc-methods").children)b.setAttribute("aria-pressed",b.dataset.method===method);
     find(".wc-method-title").textContent=out?"Способ вывода":"Способ пополнения";
     find(".wc-amount").hidden=isGift();
-    find(".wc-gifts").hidden=!isGift();
-    find(".wc-note").textContent=isGift()?(out?"Подарок поступит в тестовый инвентарь.":"При обмене подарок исчезнет из инвентаря."):"Тестовый режим · Без реальных переводов";
+    modal.toggleAttribute("data-gift",isGift());
+    find(".wc-back").hidden=!isGift();
+    find("h2").textContent=isGift()?(out?"Вывод подарка":"Внести подарком"):"Кошелёк";
+    find(".wc-guide").hidden=!isGift()||out;
+    find(".wc-gifts").hidden=!isGift()||!out;
+    find(".wc-note").textContent=isGift()&&!out?"Тестовый режим · Не отправляй реальные NFT":"Тестовый режим · Без реальных переводов";
     preview();
-    if(isGift()){showGifts();return;}
+    if(isGift()){if(out)showGifts();return;}
     find(".wc-field b").textContent=units[method][0];
     input.inputMode=method==="GRAM"?"decimal":"numeric";
     find(".wc-presets").replaceChildren(...(out?[.25,.5,1]:[100,500,1000]).map(n=>{
@@ -194,18 +212,17 @@
   for(const b of find(".wc-tabs").children)b.onclick=()=>{out=b.dataset.tab==="out";drawForm();};
   for(const b of find(".wc-methods").children)b.onclick=()=>{method=b.dataset.method;drawForm();};
   function open(fund=false){
-    const returning=modal.open && modal.dataset.return==="fund";
-    if(!modal.open)modal.dataset.return="";
+    modal.removeAttribute("data-gift");
+    find(".wc-back").hidden=true;
     render();
     find("h2").textContent=fund?"Кошелёк":"Выбор валюты";
     find("[data-list]").hidden=!!fund;
     form.hidden=!fund;
     find(".wc-total").hidden=!fund;
     if(fund){
-      if(!returning){out=fund==="withdraw";method=code==="GRAM"?"GRAM":"XTR";}
-      else confirming=false;
-      drawForm(!returning);
-      modal.dataset.return="";
+      out=fund==="withdraw";
+      method=fund==="gift"?"gift":code==="GRAM"?"GRAM":"XTR";
+      drawForm();
     }
     if(!modal.open) modal.showModal();
   }
@@ -232,8 +249,7 @@
       render();
       document.dispatchEvent(new CustomEvent("currency:changed",{detail:{oldCode,previousRate}}));
       refreshPrices();
-      if(modal.dataset.return==="fund")open(true);
-      else modal.close();
+      modal.close();
     };
     find(".wc-options").append(b);
   }
@@ -259,26 +275,37 @@
     origin=null;
   };
   find("[data-fund]").onclick=()=>open(true);
-  find(".wc-switch").onclick=()=>{modal.dataset.return="fund";open();};
+  find(".wc-back").onclick=()=>{method=code==="GRAM"?"GRAM":"XTR";drawForm();};
   input.oninput=()=>{confirming=false;preview();};
   form.onsubmit=async e=>{
     e.preventDefault();
     if(saving)return;
     const n=preview();
     if(!n)return;
-    if((out||isGift())&&!confirming){confirming=true;preview();return;}
+    if(out&&!confirming){confirming=true;preview();return;}
     const selected=gift;
-    const kind=isGift()?(out?"gift_out":"sale"):method==="GRAM"?(out?"gram_out":"gram_in"):(out?"stars_out":"credit");
+    const kind=method==="GRAM"?(out?"gram_out":"gram_in"):(out?"stars_out":"credit");
     saving=true;
-    if(selected&&!out)selected.selling=true;
+    if(selected)selected.selling=true;
     for(const el of form.elements)el.disabled=true;
     try{
-      const extra=isGift()?(out?{gift_id:selected.id}:selected.walletId?{gift_key:selected.walletId}:{}):{};
-      await wallet.operate(kind,n,extra);
-      if(isGift() && out && wallet.local)publish([{...selected},...items()]);
-      if(isGift() && !out && !selected.walletId)publish(items().filter(g=>g!==selected));
+      let message;
+      if(isGift()){
+        if(out){
+          if(selected.walletId)await wallet.operate("gift_out",n,{gift_key:selected.walletId});
+          else publish(items().filter(g=>g!==selected));
+          message="Тестовый вывод выполнен · "+selected.name;
+        }else{
+          if(wallet.local)publish([{...demoNFT},...items()]);
+          else await wallet.operate("gift_in",n,{gift_id:demoNFT.id});
+          message="Loot Bag · Circus добавлен в инвентарь";
+        }
+      }else{
+        await wallet.operate(kind,n);
+        message=(out?"Списано: ":"Зачислено: ")+label(n);
+      }
       drawForm();
-      status.textContent=isGift()&&out?"В инвентаре: "+selected.name:(out?"Списано: ":"Зачислено: ")+label(n);
+      status.textContent=message;
     }catch(error){status.textContent=error.message;}
     finally{
       if(selected)delete selected.selling;
@@ -291,7 +318,7 @@
 
   modal.addEventListener("click",e=>{if(saving){e.preventDefault();e.stopImmediatePropagation();}},true);
   modal.oncancel=e=>{if(saving)e.preventDefault();};
-  modal.addEventListener("close",()=>{modal.dataset.return="";});
+
   document.addEventListener("demo-balance:updated",render);
   new MutationObserver(records=>{
     for(const record of records)for(const el of record.addedNodes){
