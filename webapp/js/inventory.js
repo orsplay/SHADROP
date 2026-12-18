@@ -135,7 +135,7 @@
           gift.selling = true;
           confirm.disabled = cancel.disabled = true;
           try {
-            await wallet.operate("sale",gift.price);
+            await wallet.operate("sale",gift.price,gift.walletId?{gift_key:gift.walletId}:{});
             const current = state.items.indexOf(gift);
             if (current >= 0) state.items.splice(current,1);
             paint(profile);

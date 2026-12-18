@@ -232,3 +232,11 @@ class LevelProgress(Base):
     spent = Column(Integer, nullable=False, default=0)
     claimed = Column(Integer, nullable=False, default=1)
     next_at = Column(BigInteger, nullable=False, default=0)
+
+
+class DemoWalletGift(Base):
+    __tablename__ = "demo_wallet_gifts"
+    user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
+    key = Column(String(36), primary_key=True)
+    gift_id = Column(String(48), nullable=False)
+    price = Column(Integer, nullable=False)

@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const {price,amount} = window.ShadropProfileData;
-  const names = {level_reward:"Награда за уровень",credit:"Пополнение",sale:"Продажа подарка",stake:"Ставка",win:"Выигрыш"};
+  const names = {gram_in:"Пополнение · GRAM",gram_out:"Вывод · GRAM",stars_out:"Вывод · Звезды",gift_out:"Вывод · Подарок",level_reward:"Награда за уровень",credit:"Пополнение",sale:"Продажа подарка",stake:"Ставка",win:"Выигрыш"};
   let entries = [], previous = 0;
   function refresh() {
     const page = document.querySelector(".history-page");
@@ -15,7 +15,7 @@
     const delta = detail.balance - previous;
     previous = detail.balance;
     if (delta && window.ShadropBalance.local) {
-      entries.unshift({amount:delta,date:new Date(),type:delta > 0 ? "Поступление" : "Списание"});
+      entries.unshift({amount:delta,date:new Date(),type:detail.kind || (delta > 0 ? "Поступление" : "Списание")});
       entries = entries.slice(0,100);
       refresh();
     }

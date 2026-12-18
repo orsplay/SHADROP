@@ -30,7 +30,7 @@
   };
   function updateIcons(root=document){
     root.querySelectorAll('img[src="assets/icons/telegram-star.png"],img[data-unit]').forEach(img=>{
-      if(img.closest(".wc-options"))return;
+      if(img.closest(".wc-options,.wc-methods"))return;
       img.dataset.unit=code;
       if(img.getAttribute("src")!==icon())img.src=icon();
       if(img.alt)img.alt=units[code][0];
@@ -50,17 +50,27 @@
   modal.innerHTML=`
     <div class="wc-grip" aria-hidden="true"></div>
     <header><h2 id="wc-title"></h2><button type="button" aria-label="Закрыть" data-close>×</button></header>
-    <div class="wc-total"><small>Тестовый баланс</small><strong></strong></div>
+    <div class="wc-total"><button type="button" class="wc-switch">Сменить валюту</button><small>Тестовый баланс</small><strong></strong></div>
     <section data-list><div class="wc-options"></div>
       <button class="wc-primary" data-fund>Пополнить баланс</button>
     </section>
     <form hidden>
-      <button type="button" class="wc-switch">Сменить валюту</button>
-      <label for="wc-input">Сумма пополнения</label>
-      <div class="wc-field"><input id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><b></b></div>
-      <div class="wc-presets"></div>
+      <div class="wc-tabs"><button type="button" data-tab="in">Пополнить</button><button type="button" data-tab="out">Вывести</button></div>
+      <div class="wc-method-title"></div>
+      <div class="wc-methods">
+        <button type="button" data-method="GRAM"><img src="assets/icons/gramm.png" alt="">GRAM</button>
+        <button type="button" data-method="XTR"><img src="assets/icons/telegram-star.png" alt="">Звезды</button>
+        <button type="button" data-method="gift"><img src="catalog_export/Gift_5170250947678437525/base.webp" alt="">Подарок</button>
+      </div>
+      <div class="wc-amount">
+        <label for="wc-input">Сумма</label>
+        <div class="wc-field"><input id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><b></b></div>
+        <div class="wc-presets"></div>
+      </div>
+      <div class="wc-gifts" hidden></div>
       <p role="status"></p>
       <button class="wc-primary" type="submit">Пополнить</button>
+      <div class="wc-note"></div>
     </form>
 `;
   document.body.append(modal);
@@ -99,37 +109,107 @@
       button.querySelector("b").textContent=value(stars(),c);
     }
   }
+  let out=false,method="XTR",gift=null,confirming=false;
+  const items=()=>ShadropProfileData.state.items;
+  const publish=items=>document.dispatchEvent(new CustomEvent("profile:inventory",{detail:{items}}));
+  const catalog=[["5170145012310081615", "Сердце", 15], ["5170233102089322756", "Мишка", 15], ["5170250947678437525", "Подарок", 25], ["5168103777563050263", "Роза", 25], ["5170144170496491616", "Торт", 50], ["5170314324215857265", "Букет", 50], ["5170564780938756245", "Ракета", 50], ["5168043875654172773", "Кубок", 100], ["5170690322832818290", "Кольцо", 100], ["5170521118301225164", "Алмаз", 100], ["6028601630662853006", "Шампанское", 50]].map(([id,name,price])=>({
+    id:"base_"+id,gift_id:id,name,price,type:"regular",collection:"",demoReward:true,
+    image:"catalog_export/Gift_"+id+"/base.webp",rarity:"common",rarity_color:"#9299A8"
+  }));
+  document.addEventListener("wallet:gifts",({detail})=>{
+    const owned=detail.flatMap(row=>{
+      const item=catalog.find(g=>g.id===row.id);
+      return item?[{...item,walletId:row.key}]:[];
+    });
+    if(owned.length || items().some(g=>g.walletId))publish([...owned,...items().filter(g=>!g.walletId)]);
+  });
+  const status=find("p");
+  const isGift=()=>method==="gift";
   function preview(){
-    const raw=input.value.trim().replace(",",".");
-    const n=Math.round(Number(raw)*100/units[code][2]);
-    const valid=(code==="XTR"?/^\d+$/:/^\d+(\.\d{1,3})?$/).test(raw) && n>0 && Number.isSafeInteger(stars()+n);
+    const text=input.value.trim().replace(",",".");
+    const amount=isGift()?gift?.price:Math.round(Number(text)*100/units[method][2]);
+    const syntax=isGift()?gift && !gift.selling && (out||items().includes(gift)):
+      (method==="GRAM"?/^\d+(\.\d{1,2})?$/:/^\d+$/).test(text);
+    const valid=syntax && amount>0 && Number.isSafeInteger(amount) &&
+      (out?amount<=stars():Number.isSafeInteger(stars()+amount));
     submit.disabled=saving||!valid;
-    find("p").textContent=!raw?"Введи сумму или выбери вариант выше.":valid?
-      "К зачислению: "+label(n):
-      "Введи сумму от "+label(1);
-    return valid?n:0;
+    submit.textContent=confirming?"Подтвердить":out?"Вывести":isGift()?"Обменять подарок":"Пополнить";
+    status.textContent=valid?(out?"Спишется: ":"Зачислится: ")+label(amount):
+      isGift()&&!gift?(out?"Выбери подарок для инвентаря":"Выбери подарок для обмена"):
+      !isGift()&&!text?"Введи сумму или выбери её выше":
+      syntax && out && amount>stars()?"Недостаточно средств":
+      method==="GRAM"?"Введи сумму с точностью до 0,01 GRAM":"Введи целое число больше нуля";
+    if(confirming && valid) status.textContent=out?
+      "Списать "+label(amount)+(isGift()?" за «"+gift.name+"»?":"?"):
+      "Обменять «"+gift.name+"» на "+label(amount)+"?";
+    return valid?amount:0;
   }
+  function showGifts(){
+    const grid=find(".wc-gifts");
+    grid.replaceChildren();
+    const list=out?catalog:items().filter(g=>g.demoReward && !g.selling && Number.isSafeInteger(g.price) && g.price>0);
+    for(const g of list){
+      const b=document.createElement("button");
+      b.type="button";
+      const img=new Image();
+      img.src=g.image;img.alt="";
+      const name=document.createElement("span");
+      name.textContent=g.name;
+      b.append(img,name,money(g.price));
+      b.setAttribute("aria-pressed",g===gift);
+      b.onclick=()=>{
+        for(const el of grid.children)el.setAttribute("aria-pressed",el===b);
+        gift=g;confirming=false;preview();
+      };
+      grid.append(b);
+    }
+    if(!list.length){
+      grid.textContent="В инвентаре нет тестовых подарков. Их можно получить во вкладке «Вывести».";
+      status.textContent="";
+    }
+  }
+  function drawForm(reset=true){
+    if(reset){input.value="";gift=null;confirming=false;}
+    for(const b of find(".wc-tabs").children)b.setAttribute("aria-pressed",b.dataset.tab===(out?"out":"in"));
+    for(const b of find(".wc-methods").children)b.setAttribute("aria-pressed",b.dataset.method===method);
+    find(".wc-method-title").textContent=out?"Способ вывода":"Способ пополнения";
+    find(".wc-amount").hidden=isGift();
+    find(".wc-gifts").hidden=!isGift();
+    find(".wc-note").textContent=isGift()?(out?"Подарок поступит в тестовый инвентарь.":"При обмене подарок исчезнет из инвентаря."):"Тестовый режим · Без реальных переводов";
+    preview();
+    if(isGift()){showGifts();return;}
+    find(".wc-field b").textContent=units[method][0];
+    input.inputMode=method==="GRAM"?"decimal":"numeric";
+    find(".wc-presets").replaceChildren(...(out?[.25,.5,1]:[100,500,1000]).map(n=>{
+      const b=document.createElement("button");
+      b.type="button";
+      b.textContent=out?(n===1?"Все":n*100+"%"):value(n,method);
+      b.onclick=()=>{
+        input.value=String((out?Math.floor(stars()*n):n)*units[method][2]/100).replace(".",",");
+        confirming=false;preview();
+      };
+      return b;
+    }));
+  }
+  for(const b of find(".wc-tabs").children)b.onclick=()=>{out=b.dataset.tab==="out";drawForm();};
+  for(const b of find(".wc-methods").children)b.onclick=()=>{method=b.dataset.method;drawForm();};
   function open(fund=false){
-    if(!modal.open) modal.dataset.return="";
+    const returning=modal.open && modal.dataset.return==="fund";
+    if(!modal.open)modal.dataset.return="";
     render();
     find("h2").textContent=fund?"Кошелёк":"Выбор валюты";
-    find("[data-list]").hidden=fund;
+    find("[data-list]").hidden=!!fund;
     form.hidden=!fund;
     find(".wc-total").hidden=!fund;
     if(fund){
-      input.value="";
-      find(".wc-field b").textContent=code==="XTR"?"Звезды":code;
-      find(".wc-presets").replaceChildren(...[100,500,1000].map(n=>{
-        const b=document.createElement("button");
-        b.type="button";
-        b.textContent=value(n);
-        b.onclick=()=>{input.value=String(n*units[code][2]/100).replace(".",",");preview();};
-        return b;
-      }));
-      preview();
+      if(!returning){out=fund==="withdraw";method=code==="GRAM"?"GRAM":"XTR";}
+      else confirming=false;
+      drawForm(!returning);
+      modal.dataset.return="";
     }
     if(!modal.open) modal.showModal();
   }
+
   for(const [c,[name,sign,,color]] of Object.entries(units)){
     const b=document.createElement("button");
     b.dataset.currency=c;
@@ -145,20 +225,14 @@
       const filters=[...document.querySelectorAll(".upgrade-price-min,.upgrade-price-max")].map(el=>[el,el.value?raw(el.value):null]);
       const oldCode=code;
       const previousRate=units[code][2];
-      const entered=input.value.trim().replace(",",".");
+
       code=c;
       for(const [el,n] of filters) if(n!==null) el.value=convert(n);
       try{localStorage.setItem("shadrop.currency",c);}catch{}
       render();
       document.dispatchEvent(new CustomEvent("currency:changed",{detail:{oldCode,previousRate}}));
       refreshPrices();
-      if(modal.dataset.return==="fund"){
-        open(true);
-        if(Number(entered)>0 && Number.isFinite(Number(entered))){
-          input.value=String(convert(Math.round(Number(entered)*100/previousRate))).replace(".",",");
-          preview();
-        }
-      }
+      if(modal.dataset.return==="fund")open(true);
       else modal.close();
     };
     find(".wc-options").append(b);
@@ -186,25 +260,35 @@
   };
   find("[data-fund]").onclick=()=>open(true);
   find(".wc-switch").onclick=()=>{modal.dataset.return="fund";open();};
-  input.oninput=preview;
+  input.oninput=()=>{confirming=false;preview();};
   form.onsubmit=async e=>{
     e.preventDefault();
-    if(saving) return;
+    if(saving)return;
     const n=preview();
-    if(!n) return;
+    if(!n)return;
+    if((out||isGift())&&!confirming){confirming=true;preview();return;}
+    const selected=gift;
+    const kind=isGift()?(out?"gift_out":"sale"):method==="GRAM"?(out?"gram_out":"gram_in"):(out?"stars_out":"credit");
     saving=true;
-    for(const el of form.elements) el.disabled=true;
+    if(selected&&!out)selected.selling=true;
+    for(const el of form.elements)el.disabled=true;
     try{
-      await wallet.operate("credit",n);
-      input.value="";
-      find("p").textContent="Зачислено: "+label(n);
-    }catch(err){find("p").textContent=err.message;}
+      const extra=isGift()?(out?{gift_id:selected.id}:selected.walletId?{gift_key:selected.walletId}:{}):{};
+      await wallet.operate(kind,n,extra);
+      if(isGift() && out && wallet.local)publish([{...selected},...items()]);
+      if(isGift() && !out && !selected.walletId)publish(items().filter(g=>g!==selected));
+      drawForm();
+      status.textContent=isGift()&&out?"В инвентаре: "+selected.name:(out?"Списано: ":"Зачислено: ")+label(n);
+    }catch(error){status.textContent=error.message;}
     finally{
-      saving=false;
-      for(const el of form.elements) el.disabled=false;
-      submit.disabled=!input.value;
+      if(selected)delete selected.selling;
+      saving=false;confirming=false;
+      for(const el of form.elements)el.disabled=false;
+      const message=status.textContent;
+      preview();status.textContent=message;
     }
   };
+
   modal.addEventListener("click",e=>{if(saving){e.preventDefault();e.stopImmediatePropagation();}},true);
   modal.oncancel=e=>{if(saving)e.preventDefault();};
   modal.addEventListener("close",()=>{modal.dataset.return="";});

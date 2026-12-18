@@ -72,7 +72,7 @@
         });
     }
 
-    function setDemoBalance(amount) {
+    function setDemoBalance(amount,kind) {
 
         if (
             !Number.isSafeInteger(amount) ||
@@ -90,7 +90,7 @@
         document.dispatchEvent(
             new CustomEvent("demo-balance:updated", {
                 detail: {
-                    balance: demoBalance
+                    balance: demoBalance,kind
                 }
             })
         );
@@ -121,6 +121,7 @@
 
     function sync(data) {
         setDemoBalance(data.demo_balance);
+        if(data.wallet_gifts) document.dispatchEvent(new CustomEvent("wallet:gifts",{detail:data.wallet_gifts}));
         if (data.levels) document.dispatchEvent(new CustomEvent("levels:sync",{detail:data.levels}));
         document.dispatchEvent(new CustomEvent("wallet:history", {detail:data.history}));
     }
@@ -139,7 +140,12 @@
     async function operate(kind, amount, extra = {}) {
         if (busy) throw new Error("Дождись завершения операции.");
         if (local) {
-            if (kind !== "round") return setDemoBalance(demoBalance + amount);
+            if (kind !== "round") {
+                if (!Number.isSafeInteger(amount) || amount<=0) throw Error("Проверь сумму");
+                const debit=["gram_out","stars_out","gift_out"].includes(kind);
+                if(debit && demoBalance<amount) throw Error("Недостаточно средств");
+                return setDemoBalance(demoBalance+(debit?-amount:amount),kind);
+            }
             const position = Math.random();
             const won = Math.min(position,1-position) < 0.49 * amount / extra.target;
             const stake = extra.source === "balance" ? amount : 0;
