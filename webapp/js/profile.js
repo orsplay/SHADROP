@@ -304,7 +304,7 @@
       let query = "", order = "default";
       if (!state.items.length) {
         const empty = profile.querySelector("[data-empty]").cloneNode(true);
-        empty.querySelector("button").remove();
+        empty.querySelector("span").textContent = "Добавь свой NFT через бота";
         body.append(empty);
         return;
       }
@@ -391,9 +391,8 @@
       show("Подарок","");
       body.innerHTML = `
         <div class="inv-detail">
-          <div class="inv-art"><img alt=""></div><h3></h3><span></span><strong></strong>
-          <div class="pf-actions"><button>В апгрейд</button><button>Продать</button><button>Вывести</button></div>
-          <small>Для пробного апгрейда используется копия подарка.</small>
+          <div class="inv-art"><img alt=""></div><h3></h3><span></span>
+          <div class="pf-actions"><button>Продать за </button><button>Вывести в Telegram</button></div>
           <p role="status"></p>
         </div>`;
       body.querySelector("img").src = gift.image;
@@ -401,8 +400,9 @@
       if (tint && CSS.supports("color",tint)) body.querySelector(".inv-art").style.setProperty("--tint",tint);
       body.querySelector("h3").textContent = gift.name;
       body.querySelector("span").textContent = [gift.collection, gift.demoReward && "Демо · до перезагрузки"].filter(Boolean).join(" · ");
-      body.querySelector("strong").replaceChildren(price(gift.price));
-      const [play, sell, withdraw] = body.querySelectorAll("button");
+
+      const [sell, withdraw] = body.querySelectorAll("button");
+      sell.append(price(gift.price));
       const status = body.querySelector("p");
       withdraw.onclick = () => {
         status.textContent = gift.demoReward ? "Демо-подарки нельзя вывести." : "Вывод NFT пока не подключён.";
@@ -430,11 +430,6 @@
         };
         buttons.append(confirm,cancel);
         body.append(buttons);
-      };
-      play.disabled = !gift.image || !(gift.price > 0);
-      play.onclick = () => {
-        dialog.close();
-        window.openGiftUpgrade({...gift});
       };
     });
     let toastTimer;
