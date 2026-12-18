@@ -1,0 +1,51 @@
+.pf-stats h2 { color:var(--yellow); }
+.pf-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:9px; }
+.pf-metric { position:relative; padding:12px 10px; display:flex; flex-direction:column; justify-content:center; gap:5px; min-height:72px; border-radius:15px; }
+.pf-metric strong { display:flex; gap:4px; align-items:center; font:800 clamp(16px,5vw,21px)/1.1 var(--button); }
+.pf-metric .pf-star { width:16px; }
+.pf-metric>span { font:550 11px var(--body); color:#c7cbd4; }
+.pf-metric .pf-art { position:absolute; right:7px; top:50%; transform:translateY(-50%); width:29%; }
+@media(max-width:360px) {
+  .pf-metric>span { font-size:10px; }
+  .pf-metric .pf-art { width:25%; right:5px; }
+  .pf-metric { padding:10px 7px; }
+}
+.pf-metric strong { font-size:clamp(16px,5.25vw,21px); }
+.pf-metric strong:has(.pf-star) { font-size:clamp(14px,4.35vw,18px); }
+.pf-metric strong span { max-width:75%; overflow-wrap:anywhere; }
+.pf-game { grid-column:1/-1; position:relative; padding:16px; min-height:104px; display:grid; gap:4px; }
+.pf-game.has-record {
+  background:radial-gradient(circle at 85% 50%,#2576da77,transparent 42%),linear-gradient(115deg,#162d55,#121d37);
+  border:1px solid #498ff4; display:grid; gap:4px; }
+.pf-game>span { color:#c7cbd4; font:650 12px var(--heading); }
+.pf-game strong { font:750 19px var(--heading); }
+.pf-game small { font-size:13px; color:#aab1bf; }
+.pf-game.has-record>span { color:#9ccaff; }
+.pf-game.has-record small { color:#d5e6ff; }
+.pf-unknown { display:grid; place-items:center; position:absolute; right:10px; top:50%; transform:translateY(-50%); width:25%; aspect-ratio:1; background:#232835; border:1px solid #ffffff0f; border-radius:28%; color:#bfc5d2; }
+.pf-game .pf-unknown { width:68px; right:16px; }
+.pf-unknown { font:750 22px/1 "Science Gothic",sans-serif; }
+.pf-game .pf-unknown { font-size:34px; }
+#bestGame:empty { display:none; }
+.pf-game:not(.has-record) { align-content:center; gap:7px; }
+img:not([hidden]) + .pf-unknown { display:none; }
+.pf-metric:has(.pf-unknown) > span { max-width:67%; }
+.pf-game>img { position:absolute; width:86px; right:12px; top:50%; transform:translateY(-50%); }
+.pf-metric .pf-prize { object-fit:contain; background:none; }
+.pf-metric:has(.pf-prize:not([hidden])) > span { max-width:67%; }
+
+.stats-page { display:grid; gap:12px; }
+.stats-hero { padding:18px; border:1px solid #498ff4; border-radius:18px;
+  background:radial-gradient(circle at 90% 30%,#2576da66,transparent 55%),linear-gradient(115deg,#162d55,#121d37); }
+.stats-hero strong { display:block; font:800 36px Onest,sans-serif; }
+.stats-hero small { color:#bcd8ff; }
+.stats-track { height:7px; background:#0b1528; border-radius:8px; overflow:hidden; margin:14px 0 8px; }
+.stats-track div { height:100%; background:#63afff; border-radius:inherit; }
+.stats-cells { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+.stats-cells div { padding:15px 12px; color:#b6bfd1; font-size:13px; }
+.stats-cells strong { display:block; color:white; margin-top:5px; font-size:21px; overflow-wrap:anywhere; }
+.stats-page .pf-star { width:18px; height:18px; }
+.stats-record { display:flex; align-items:center; gap:14px; padding:14px; }
+.stats-record>img { width:64px; height:64px; object-fit:contain; }
+.stats-record small,.stats-page>small { color:#adb6c9; }
+.stats-record strong { display:block; margin:4px 0; overflow-wrap:anywhere; }

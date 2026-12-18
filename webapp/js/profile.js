@@ -114,7 +114,7 @@
   const bot = "https://t.me/shadrop_bot";
   const state = { items: [], achievements: 0, games: 0, wins: 0, best: 0, turnover: 0 };
   const amount = n => n.toLocaleString("ru-RU");
-  const history = [];
+
   function price(value) {
     const node = document.createElement("span");
     const img = new Image();
@@ -124,37 +124,8 @@
     node.append(amount(value), " ", img);
     return node;
   }
-  function inventoryCard(gift) {
-    const card = window.ShadropGiftsUI.createGiftCard(gift);
-    card.tabIndex = 0;
-    card.setAttribute("role","button");
-    card.setAttribute("aria-label",gift.name + ", " + amount(gift.price) + " звёзд");
-
-    if (gift.demoReward) {
-      const badge = document.createElement("span");
-      badge.className = "pf-demo-tag";
-      badge.textContent = "Демо";
-      card.append(badge);
-    }
-    card.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
-    });
-    card.addEventListener("click", () => card.dispatchEvent(
-      new CustomEvent("inventory:inspect",{bubbles:true,detail:gift})
-    ));
-    return card;
-  }
-  let previousBalance = 0;
   document.addEventListener("wallet:ready", renderHeaderAvatars);
-  document.addEventListener("wallet:history", ({detail}) => {
-    const names = {credit:"Пополнение",sale:"Продажа",stake:"Ставка",win:"Выигрыш"};
-    history.length = 0;
-    for (const entry of detail) {
-      const date = new Date(entry.date).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-      history.push([(names[entry.type] || "Операция") + " · " + date,
-        price((entry.amount > 0 ? "+" : "") + amount(entry.amount))]);
-    }
-  });
+  window.ShadropProfileData = {state,amount,price};
 
   const tiers = [[20,"ruby"], [10,"violet"], [7,"gold"], [3,"blue"], [1,"silver"]];
   let progress = {level:1, xp:0, goal:100};
@@ -181,16 +152,11 @@
     paintLevel(document.querySelector(".player-profile"));
   });
 
-  function giftCount(n) {
-    const form = new Intl.PluralRules("ru").select(n);
-    return amount(n) + " " + ({one:"подарок", few:"подарка"}[form] || "подарков");
-  }
-
   function paint(profile = document.querySelector(".player-profile")) {
     if (!profile) return;
     const values = {
       playerBalance: amount(window.ShadropBalance?.getDemoBalance() || 0),
-      inventoryCount: giftCount(state.items.length),
+      inventoryCount: window.ShadropInventory.giftCount(state.items.length),
       inventoryValue: amount(state.items.reduce((sum,gift) => sum + gift.price, 0)),
       playerGifts: amount(state.items.length),
       playerGames: amount(state.games),
@@ -208,8 +174,10 @@
       profile.querySelector("#bestGame").textContent = "Апгрейд";
       profile.querySelector("#bestGameInfo").replaceChildren("Рекорд · ", price(state.best));
     }
+    const stats = profile.querySelector(".stats-page");
+    if (stats) window.ShadropStatistics.render(stats);
     profile.querySelector("[data-empty]").hidden = Boolean(state.items.length);
-    profile.querySelector("[data-preview]").replaceChildren(...state.items.slice(0,3).map(inventoryCard));
+    profile.querySelector("[data-preview]").replaceChildren(...state.items.slice(0,3).map(window.ShadropInventory.card));
   }
 
   document.addEventListener("profile:inventory", event => {
@@ -231,15 +199,7 @@
     }
     paint();
   });
-  document.addEventListener("demo-balance:updated", ({detail}) => {
-    const change = detail.balance - previousBalance;
-    previousBalance = detail.balance;
-    if (change && window.ShadropBalance.local) {
-      history.unshift([new Date().toLocaleTimeString("ru-RU"), price((change>0?"+":"") + amount(change))]);
-      if (history.length > 100) history.pop();
-    }
-    paint();
-  });
+  document.addEventListener("demo-balance:updated", () => paint());
 
   function initProfileButtons(profile) {
     if (profile.dataset.initialized) return;
@@ -247,17 +207,9 @@
     profile.querySelector("[data-invite-url]").textContent = bot.replace("https://", "");
     const dialog = profile.querySelector(".pf-modal");
     const body = dialog.querySelector("[data-body]");
-    function show(title, text, rows = []) {
+    function show(title, text) {
       dialog.querySelector("h2").textContent = title;
       body.textContent = text;
-      for (const [key,value] of rows) {
-        const row = document.createElement("div");
-        row.className = "pf-row";
-        const b = document.createElement("strong");
-        b.append(value);
-        row.append(key,b);
-        body.append(row);
-      }
       dialog.showModal();
       dialog.scrollTop = 0;
     }
@@ -290,15 +242,23 @@
         content.append(row);
       }
     }
-    profile.showPage = page => {
+    const inventory = window.ShadropInventory.init({profile,content,dialog,body,show,paint});
+    const views = {inventory, statistics:window.ShadropStatistics.render,
+      "balance-history":window.ShadropHistory.render};
+    let template;
+    profile.showPage = (page, nextTemplate = template) => {
+      template = nextTemplate;
       if (dialog.open) dialog.close();
       profile.dataset.page = page;
       profile.querySelector(".pf-home").hidden = page !== "profile";
       sub.hidden = page === "profile";
       content.replaceChildren();
-      sub.querySelector("h2").textContent = page === "levels" ? "Уровни" : "Инвентарь";
+      sub.querySelector("h2").textContent = labels[page];
       if (page === "levels") levels();
-      if (page === "inventory") inventory();
+      if (views[page]) {
+        content.append(template.content.cloneNode(true));
+        views[page](content);
+      }
       window.scrollTo(0,0);
     };
     for (const [event,page] of [["profile:inventory","inventory"],["profile:level","levels"]]) {
@@ -306,155 +266,14 @@
         if (profile.dataset.page === page && !profile.closest("[hidden]")) profile.showPage(page);
       });
     }
-    document.addEventListener("pointerdown", event => {
-      const menu = content.querySelector(".inv-sort[open]");
-      if (menu && !menu.contains(event.target)) menu.open = false;
-    });
-    function inventory() {
-      const body = content;
-      let query = "", order = "default";
-      if (!state.items.length) {
-        const empty = profile.querySelector("[data-empty]").cloneNode(true);
-        empty.querySelector("span").textContent = "Добавь свой NFT через бота";
-        body.append(empty);
-        return;
-      }
-      body.innerHTML = `
-        <div class="inv-tools">
-          <input type="search" placeholder="Поиск подарков" aria-label="Название или коллекция">
-          <details class="inv-sort">
-            <summary><span>По порядку</span><svg class="pf-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></summary>
-            <div class="inv-panel">
-              <div class="inv-options"></div>
-            </div>
-          </details>
-        </div>
-        <div class="inv-summary"><span></span></div>
-        <div class="pf-grid"></div>
-        <p hidden>По этим условиям подарков нет</p>
-        <button class="inv-more" hidden>Показать ещё</button>`;
-      const input = body.querySelector("input"), sort = body.querySelector(".inv-sort");
-      const options = [
-        ["default","По порядку","M4 6H20M4 12H20M4 18H20"],
-        ["asc","Дешевле","M4 6H12M4 11H10M4 16H8M17 19V5M13 9L17 5L21 9"],
-        ["desc","Дороже","M4 6H12M4 11H10M4 16H8M17 5V19M13 15L17 19L21 15"],
-      ];
-      for (const [value,name,path] of options) {
-        const button = document.createElement("button");
-        button.dataset.sort = value;
-        button.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+path+'"/></svg>';
-        button.append(name);
-        button.onclick = () => {
-          order = value;
-          sort.querySelector("summary span").textContent = name;
-          sort.open = false;
-          limit = 30;
-          render();
-        };
-        sort.querySelector(".inv-options").append(button);
-      }
-      sort.onkeydown = e => {
-        if (e.key === "Escape") { sort.open = false; sort.querySelector("summary").focus(); }
-      };
-      const more = body.querySelector(".inv-more");
-      const list = body.querySelector(".pf-grid");
-      input.value = query;
-
-      let limit = 30;
-      function render() {
-        const text = query.trim().toLowerCase();
-        for (const btn of sort.querySelectorAll("[data-sort]")) btn.setAttribute("aria-pressed",btn.dataset.sort === order);
-        sort.classList.toggle("filtered", order !== "default");
-        const items = state.items.filter(g =>
-          [g.name,g.collection].some(s => (s || "").toLowerCase().includes(text)));
-        if (order !== "default") items.sort((a,b) => order === "desc" ? b.price-a.price : a.price-b.price);
-
-        body.querySelector(".inv-summary span").replaceChildren(giftCount(items.length) + " · ", price(items.reduce((n,g) => n + g.price,0)));
-        list.replaceChildren(...items.slice(0,limit).map(inventoryCard));
-        body.querySelector("p").hidden = !!items.length;
-        more.hidden = limit >= items.length;
-      }
-      input.oninput = () => { query = input.value; limit = 30; render(); };
-
-
-      more.onclick = () => { limit += 30; render(); };
-      render();
-    }
-
-    profile.addEventListener("inventory:inspect", ({detail:gift}) => {
-
-      show("Подарок","");
-      body.innerHTML = `
-        <div class="inv-detail">
-          <div class="inv-art"><img alt=""></div><h3></h3><span></span>
-          <div class="pf-actions"><button>Продать за </button><button>Вывести в Telegram</button></div>
-          <p role="status"></p>
-        </div>`;
-      body.querySelector("img").src = gift.image;
-      const tint = gift.rarity_color || gift.rarityColor;
-      if (tint && CSS.supports("color",tint)) body.querySelector(".inv-art").style.setProperty("--tint",tint);
-      body.querySelector("h3").textContent = gift.name;
-      body.querySelector("span").textContent = [gift.collection, gift.demoReward && "Демо · до перезагрузки"].filter(Boolean).join(" · ");
-
-      const [sell, withdraw] = body.querySelectorAll("button");
-      sell.append(price(gift.price));
-      const status = body.querySelector("p");
-      withdraw.onclick = () => {
-        status.textContent = gift.demoReward ? "Демо-подарки нельзя вывести." : "Вывод NFT пока не подключён.";
-      };
-      sell.onclick = () => {
-        if (!gift.demoReward) {
-          status.textContent = "Продажа реальных подарков пока не подключена.";
-          return;
-        }
-        show("Продать подарок?","");
-        const payout = document.createElement("div");
-        payout.className = "inv-payout";
-        payout.append("На баланс придёт ", price(gift.price));
-        body.append(payout);
-        const buttons = document.createElement("div");
-        buttons.className = "pf-actions inv-confirm";
-        const confirm = document.createElement("button"), cancel = document.createElement("button");
-        confirm.textContent = "Продать";
-        cancel.textContent = "Оставить";
-        cancel.onclick = () => dialog.close();
-        confirm.onclick = async () => {
-          const index = state.items.indexOf(gift);
-          const wallet = window.ShadropBalance;
-          const total = wallet.getDemoBalance() + gift.price;
-          if (index < 0 || !Number.isSafeInteger(total)) return show("Продажа недоступна","Проверь подарок и баланс.");
-          if (gift.selling) return;
-          gift.selling = true;
-          confirm.disabled = cancel.disabled = true;
-          try {
-            await wallet.operate("sale",gift.price);
-            const current = state.items.indexOf(gift);
-            if (current >= 0) state.items.splice(current,1);
-            paint(profile);
-            if (dialog.open && buttons.isConnected) profile.showPage(profile.dataset.page);
-            else if (profile.dataset.page === "inventory") profile.showPage("inventory");
-          } catch (error) {
-            if (dialog.open && buttons.isConnected) show("Продажа недоступна", error.message);
-          } finally {
-            delete gift.selling;
-          }
-        };
-        buttons.append(cancel,confirm);
-        body.append(buttons);
-      };
-    });
     let toastTimer;
     const actions = {
       close: () => dialog.close(),
       inventory: () => showSelectedPage("inventory"),
       levels: () => showSelectedPage("levels"),
       home: () => showSelectedPage("profile"),
-      stats: () => show("Статистика","Апгрейды за текущую сессию",[
-        ["Игр сыграно",state.games],["Побед",state.wins],
-        ["Доля побед",state.games ? Math.round(100*state.wins/state.games)+"%" : "—"],
-        ["Сумма ставок",price(state.turnover)],["Лучший выигрыш",price(state.best)]
-      ]),
-      history: () => show("История баланса",history.length ? "Последние операции с тестовыми звёздами" : "Операций пока нет.",history),
+      stats: () => showSelectedPage("statistics"),
+      history: () => showSelectedPage("balance-history"),
       deposit: () => show("Пополнение","Пополнение реальными звёздами пока недоступно. Тестовые звёзды можно добавить в разделе «Апгрейд» через «Мои подарки» → «С баланса»."),
       withdraw: () => show("Вывод","Тестовые звёзды нельзя вывести. Вывод реальных средств пока не подключён."),
       fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 звёзд и цели 100 звёзд шанс равен 49%."),
@@ -478,7 +297,7 @@
     });
   }
 
-  window.renderShadropProfile = function (page = "profile") {
+  window.renderShadropProfile = function (page = "profile", template) {
 
     const profile = document.querySelector(
       ".player-profile"
@@ -563,7 +382,7 @@
     initProfileButtons(profile);
     paintLevel(profile);
     paint(profile);
-    profile.showPage(page);
+    profile.showPage(page, template);
 
   };
 

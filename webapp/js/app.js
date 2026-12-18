@@ -39,6 +39,7 @@ const labels = {
   case: 'Кейс',
   upgrade: 'Апгрейд',
   bonuses: 'Бонусы',
+  statistics: 'Общая статистика', 'balance-history': 'История баланса',
   inventory: 'Инвентарь', levels: 'Уровни', profile: 'Профиль'
 };
 
@@ -154,6 +155,9 @@ profileButton?.addEventListener('click', () => {
 ======================================== */
 
 let profileLoaded = false;
+const profileTemplates = new Map(
+  ["inventory","statistics","balance-history"].map(name => [name,document.createElement("template")])
+);
 let casesLoaded = false;
 let caseLoaded = false;
 let upgradeLoaded = false;
@@ -390,7 +394,7 @@ async function showSelectedPage(page) {
 
   /* ===== ПОКАЗЫВАЕМ НУЖНЫЙ КОНТЕЙНЕР ===== */
 
-  const inProfile = ['profile','inventory','levels'].includes(page);
+  const inProfile = page === 'profile' || page === 'levels' || profileTemplates.has(page);
   profileContainer.hidden = !inProfile;
   casesContainer.hidden = page !== 'cases';
   caseContainer.hidden = page !== 'case';
@@ -424,7 +428,16 @@ if (inProfile) {
 
   if (currentPage !== page) return;
 
-  window.renderShadropProfile?.(page);
+  const template = profileTemplates.get(page);
+  if (template) {
+    const ok = await loadPage(template, "pages/" + page + ".html?v=1", page);
+    if (currentPage !== page) return;
+    if (!ok) {
+      showNotice("Не удалось загрузить раздел. Попробуйте ещё раз.");
+      return;
+    }
+  }
+  window.renderShadropProfile?.(page, template);
 
   return;
 }
