@@ -15,3 +15,7 @@
 .history-row small { display:block; margin-top:4px; }
 .history-row strong { text-align:right; font-size:16px; }
 .history-page .pf-star { width:.95em; height:.95em; }
+
+.history-empty { display:grid; justify-items:center; gap:9px; padding:10px 0 17px; }
+.history-empty img { display:block; filter:drop-shadow(0 5px 12px #ffbd0029); }
+.history-empty strong { font:750 clamp(12px,3.6vw,16px) var(--heading); text-align:center; text-transform:uppercase; }

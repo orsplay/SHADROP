@@ -47,7 +47,12 @@
         row.querySelector("strong").append(price((income ? "+" : "−") + amount(Math.abs(entry.amount))));
         list.append(row);
       }
-      if (!list.childElementCount) list.textContent = "Операций пока нет";
+      if (!list.childElementCount) {
+        const empty = find("[data-empty-history]").content.cloneNode(true);
+        if (mode !== "all") empty.querySelector("strong").textContent =
+          mode === "in" ? "Поступлений пока нет" : "Списаний пока нет";
+        list.append(empty);
+      }
     }
     for (const button of buttons) button.onclick = () => filter(button.dataset.filter);
     filter(page.dataset.mode || "all");

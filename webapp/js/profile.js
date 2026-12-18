@@ -112,7 +112,7 @@
 
 
   const bot = "https://t.me/shadrop_bot";
-  const state = { items: [], achievements: 0, games: 0, wins: 0, best: 0, turnover: 0 };
+  const state = { items: [], achievements: 0, games: 0, wins: 0, best: 0, bestMultiplier: 0, turnover: 0 };
   const amount = n => n.toLocaleString("ru-RU");
 
   function price(value) {
@@ -190,6 +190,7 @@
     state.turnover += detail.stake;
     if (detail.won) {
       state.wins++;
+      if (detail.stake > 0) state.bestMultiplier = Math.max(state.bestMultiplier, detail.prize / detail.stake);
       if (detail.reward) state.items.unshift({...detail.reward,demoReward:true});
       if (detail.prize > state.best) {
         state.best = detail.prize;

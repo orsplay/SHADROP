@@ -6,8 +6,14 @@
     const {games,wins,turnover,best} = state;
     const rate = games ? Math.round(wins * 1000 / games) / 10 : 0;
     find("[data-rate]").textContent = amount(rate) + "%";
-    find(".stats-arc").style.strokeDashoffset = 100 - rate;
-    find("[data-score]").textContent = games ? "Побед " + amount(wins) + " из " + amount(games) : "Пока нет игр";
+    // Only completed upgrade rounds contribute to the current session.
+    const plural = new Intl.PluralRules("ru").select(games);
+    const unit = {one:"раунд",few:"раунда"}[plural] || "раундов";
+    find(".stats-hero img").hidden = !games;
+    find("[data-favorite]").textContent = games ? "Апгрейд" : "";
+    find("[data-score]").textContent = games ? amount(games) + " " + unit : "Пока нет игр";
+    find("[data-multiplier]").textContent = state.bestMultiplier
+      ? "×" + state.bestMultiplier.toLocaleString("ru-RU",{maximumFractionDigits:2}) : "—";
     find("[data-games]").textContent = amount(games);
     find("[data-wins]").textContent = amount(wins);
     find("[data-turnover]").replaceChildren(price(turnover));
