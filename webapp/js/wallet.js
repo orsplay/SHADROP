@@ -76,8 +76,12 @@
   const status=find("p");
   const isGift=()=>method==="gift";
   function preview(){
-    submit.hidden=isGift()&&!out;
-    if(submit.hidden){submit.disabled=true;status.textContent="";return 0;}
+    if(isGift()&&!out){
+      submit.disabled=saving;
+      submit.textContent="Пополнить";
+      status.textContent="";
+      return 0;
+    }
     const text=input.value.trim().replace(",",".");
     if(isGift()){
       const ready=availableGifts().includes(gift);
@@ -99,7 +103,7 @@
     return valid?amount:0;
   }
   function drawForm(reset=true){
-    ShadropStories.stop();
+    window.ShadropStories?.stop();
     if(reset){input.value="";gift=null;confirming=false;}
     for(const b of find(".wc-tabs").children)b.setAttribute("aria-pressed",b.dataset.tab===(out?"out":"in"));
     for(const b of find(".wc-methods").children)b.setAttribute("aria-pressed",b.dataset.method===method);
@@ -110,7 +114,7 @@
     find("h2").textContent=isGift()?(out?"Вывод подарка":"Как внести подарок"):"Кошелёк";
     find(".wc-deposit").hidden=!isGift()||out;
     find(".wc-withdrawal").hidden=!isGift()||!out;
-    find(".wc-note").textContent=isGift()&&!out?"Тестовый режим · Не отправляй реальные NFT":"Тестовый режим · Без реальных переводов";
+    find(".wc-note").textContent=isGift()&&!out?"Откроется @shadropgift · Не отправляй реальные NFT":"Тестовый режим · Без реальных переводов";
     preview();
     if(isGift()){
       if(out)withdrawal.render(find(".wc-withdrawal"),g=>{gift=g;confirming=false;preview();});
@@ -176,6 +180,13 @@
   form.onsubmit=async e=>{
     e.preventDefault();
     if(saving)return;
+    if(isGift()&&!out){
+      const url="https://t.me/shadropgift";
+      const tg=window.Telegram?.WebApp;
+      if(tg?.openTelegramLink)tg.openTelegramLink(url);
+      else window.open(url,"_blank","noopener,noreferrer");
+      return;
+    }
     const n=preview();
     if(!n)return;
     if(out && isGift()){
@@ -202,7 +213,7 @@
   };
 
   modal.addEventListener("click",e=>{if(saving){e.preventDefault();e.stopImmediatePropagation();}},true);
-  modal.addEventListener("close",()=>{if(!modal.open)ShadropStories.stop();});
+  modal.addEventListener("close",()=>{if(!modal.open)window.ShadropStories?.stop();});
   modal.oncancel=e=>{if(saving)e.preventDefault();};
 
   document.addEventListener("demo-balance:updated",render);

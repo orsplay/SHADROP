@@ -1,14 +1,14 @@
-.story{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;margin-top:14px;padding:14px 16px 21px;background:radial-gradient(ellipse at 50% 32%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 64%),linear-gradient(145deg,#242a3b,#10131d 78%);border:1px solid #ffffff14;user-select:none;transition:background-color .25s}
+.story{position:relative;isolation:isolate;overflow:hidden;padding:15px 3px 4px;user-select:none}
 .story-track{display:flex;gap:4px}
 .story-track span{height:3px;flex:1;background:#ffffff30;overflow:hidden;border-radius:4px}
 .story-track i{display:block;width:100%;height:100%;transform-origin:left;background:white}
 .story-tools{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
 .story-tag{color:var(--accent);background:#0d101788;font:700 13px Onest,sans-serif!important;padding:6px 12px;border-radius:18px}
 .wc .story button{position:relative;z-index:2;background:#10152280;font:700 14px Onest,sans-serif!important;width:32px;height:32px;border-radius:50%;padding:0}
-.story-art{height:clamp(125px,24dvh,225px);display:grid;place-items:center;filter:drop-shadow(0 13px 15px #0005)}
-.story-art>*{grid-area:1/1;height:100%;width:100%;min-height:0;object-fit:contain;max-height:clamp(125px,24dvh,225px)}
+.story-art{position:relative;height:clamp(120px,22dvh,205px);display:grid;place-items:center;filter:drop-shadow(0 13px 15px #0005)}
+.story-art>*{grid-area:1/1;height:100%;width:100%;min-height:0;object-fit:contain;max-height:clamp(120px,22dvh,205px)}
 .story-art svg{width:100%;height:100%}
-.story-copy{margin:12px auto 0;text-align:center;min-height:116px;max-width:365px}
+.story-copy{margin:12px auto 0;text-align:center;min-height:104px;max-width:365px}
 .story-copy h3{margin:0 0 9px;font:650 clamp(16px,4.6vw,21px)/1.3 Unbounded,sans-serif!important}
 .story-body{color:#d2d8e6;font:500 15px/1.4 Onest,sans-serif!important;text-wrap:pretty}
 .story-touch{position:absolute;inset:0;z-index:1;touch-action:pan-y}
@@ -16,3 +16,9 @@
 .wc .story .story-next{left:auto;right:10px}
 @media(max-height:700px){.story{padding:10px 12px}.story-copy{min-height:104px}.story-body{font-size:14px!important}.story-art,.story-art>*{height:130px}}
 
+
+.story-art .story-cross{position:absolute;z-index:1;right:calc(50% - clamp(66px,12dvh,106px));bottom:1%;width:clamp(60px,10dvh,90px);height:auto;aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 3px 6px #0008);color:#ff4660;font:bold 64px/1 Onest,sans-serif}
+.story-cross svg{display:block;position:absolute;inset:0}
+.wc[data-gift] .story-tools{justify-content:center}
+.wc[data-gift] .story-tag{background:transparent;padding:0}
+.wc[data-gift] .story-body{max-width:330px;margin:auto}

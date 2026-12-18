@@ -16,7 +16,10 @@ window.ShadropWithdrawal={
       card.setAttribute("aria-pressed","false");
       grid.append(card);
     }
-    if(!grid.childElementCount)grid.textContent="В инвентаре пока нет подарков для вывода.";
+    root.querySelector(".wc-out-help").hidden=!grid.childElementCount;
+    if(!grid.childElementCount){
+      grid.innerHTML='<picture class="wc-redo"><source media="(prefers-reduced-motion: reduce)" srcset="catalog_export/Resistance_Dog/models/Ghost_Rider.webp"><img width="112" height="112" src="assets/icons/profile/ghost-rider.webp" alt="Инвентарь пуст"></picture>';
+    }
   },
   confirmGift(gift){
     const dialog=document.createElement("dialog");

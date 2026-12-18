@@ -8,7 +8,7 @@
   let stop=()=>{};
   const cache=new Map();
   async function animation(folder){
-    if(!cache.has(folder))cache.set(folder,fetch("catalog_export/"+folder+"/base.tgs").then(async r=>{
+    if(!cache.has(folder))cache.set(folder,fetch(folder==="cross"?"assets/icons/cross-motion.json":"catalog_export/"+folder+"/base.tgs").then(async r=>{
       if(!r.ok)throw Error("TGS unavailable");
       const data=new Uint8Array(await r.arrayBuffer());
       return data[0]===31?new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).text():new TextDecoder().decode(data);
@@ -18,35 +18,32 @@
   function render(root){
     stop();
     const get=sel=>root.querySelector(sel);
-    const stage=get(".story"),art=get(".story-art"),pause=get(".story-pause");
+    const stage=get(".story"),art=get(".story-art");
     const bars=[...root.querySelectorAll(".story-track i")];
     const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let index=0,frame,player,elapsed=0,previous=0,paused=reduced,holding=false,ended=false,serial=0;
+    let index=0,frame,player,cross,elapsed=0,previous=0,holding=false,serial=0;
     function sync(){
-      const frozen=paused||holding||document.hidden||ended;
+      const frozen=reduced||holding||document.hidden;
       cancelAnimationFrame(frame);
-      pause.textContent=ended?"↻":paused?"▶":"Ⅱ";
-      pause.setAttribute("aria-label",ended?"Смотреть заново":paused?"Продолжить":"Пауза");
-      if(frozen){player?.pause();return;}
-      player?.play();
+      if(frozen){player?.pause();cross?.pause();return;}
+      player?.play();cross?.play();
       previous=performance.now();
       frame=requestAnimationFrame(tick);
     }
     function tick(now){
       elapsed+=Math.max(0,now-previous);
       previous=now;
-      const progress=Math.min(1,elapsed/8000);
+      const progress=Math.min(1,elapsed/6000);
       bars[index].style.transform="scaleX("+progress+")";
       if(progress<1)frame=requestAnimationFrame(tick);
-      else if(index<slides.length-1)show(index+1);
-      else {ended=true;sync();}
+      else show(index+1);
     }
     function show(i){
       index=(i+slides.length)%slides.length;
       const [folder,tag,title,body,color]=slides[index];
       const id=++serial;
-      ended=false;elapsed=0;
-      player?.destroy();player=null;
+      elapsed=0;
+      player?.destroy();player=null;cross?.destroy();cross=null;
       stage.style.setProperty("--accent",color);
       bars.forEach((b,j)=>b.style.transform="scaleX("+(j<index?1:0)+")");
       get(".story-tag").textContent=tag;
@@ -55,6 +52,18 @@
       const image=new Image();
       image.src="catalog_export/"+folder+"/base.webp";image.alt="";
       art.replaceChildren(image);
+      if(index===1||index===2){
+        const mark=document.createElement("aside");
+        mark.className="story-cross";
+        mark.textContent="×";
+        art.append(mark);
+        if(!reduced && window.lottie)animation("cross").then(data=>{
+          if(id!==serial)return;
+          mark.replaceChildren();
+          cross=lottie.loadAnimation({container:mark,renderer:"svg",animationData:data,loop:true,autoplay:false});
+          sync();
+        }).catch(()=>{mark.textContent="×";});
+      }
       sync();
       if(!reduced && window.lottie)animation(folder).then(data=>{
         if(id!==serial)return;
@@ -65,8 +74,6 @@
         sync();
       }).catch(()=>{if(id===serial)image.hidden=false;});
     }
-    const toggle=()=>{if(ended){paused=false;show(0);}else{paused=!paused;sync();}};
-    pause.onclick=toggle;
     let start;
     const touch=get(".story-touch");
     touch.onpointerdown=e=>{
@@ -91,9 +98,9 @@
     };
     document.addEventListener("visibilitychange",sync);
     stop=()=>{
-      ++serial;cancelAnimationFrame(frame);player?.destroy();art.replaceChildren();
+      ++serial;cancelAnimationFrame(frame);player?.destroy();cross?.destroy();art.replaceChildren();
       document.removeEventListener("visibilitychange",sync);
-      touch.onpointerdown=touch.onpointerup=touch.onpointercancel=root.onkeydown=pause.onclick=null;
+      touch.onpointerdown=touch.onpointerup=touch.onpointercancel=root.onkeydown=null;
       get(".story-prev").onclick=get(".story-next").onclick=null;
       stop=()=>{};
     };
@@ -101,16 +108,16 @@
   }
   window.ShadropStories={
     stop:()=>stop(),render,
-    template:`<section class="wc-deposit" hidden>
+    template:`
       <div class="story" aria-label="Как внести подарок">
         <div class="story-track">${slides.map(()=>"<span><i></i></span>").join("")}</div>
-        <div class="story-tools"><span class="story-tag"></span><button type="button" class="story-pause"></button></div>
+        <div class="story-tools"><span class="story-tag"></span></div>
         <div class="story-art" aria-hidden="true"></div>
         <div class="story-copy"><h3></h3><div class="story-body"></div></div>
         <div class="story-touch" aria-hidden="true"></div>
         <button type="button" class="story-prev" aria-label="Назад по историям">‹</button>
         <button type="button" class="story-next" aria-label="Следующая история">›</button>
       </div>
-    </section>`
+    `
   };
 })();

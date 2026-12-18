@@ -1,5 +1,6 @@
 .wc-gifts{max-height:37dvh;overflow-y:auto;margin:14px 0 0;padding:2px;--body:Onest,sans-serif;--heading:Unbounded,sans-serif}
-.wc-gifts:empty,.wc-gifts:not(:has(.upgrade-item)){display:block;padding:18px;border:1px dashed #ffffff26;border-radius:14px;color:#adb7ca;text-align:center}
+.wc-gifts:not(:has(.upgrade-item)){display:grid;grid-template-columns:1fr;justify-items:center;padding:18px 0}
+.wc-redo img{display:block;filter:brightness(1.13) saturate(1.22) contrast(1.1) drop-shadow(0 0 7px #ff8a002e)}
 .wc-withdrawal .wc-gifts .upgrade-item[aria-pressed=true]{border:1px solid #ffcd00bf;outline:none}
 .wc-gifts .upgrade-item-price,.wc-gifts .upgrade-item-price b{font-family:Onest,sans-serif}
 
