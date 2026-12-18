@@ -1644,3 +1644,20 @@ input[type="submit"],
     position: relative;
     z-index: 2;
 }
+/* Numeric typography. Override --font-numbers on individual components. */
+:root { --font-numbers: "Unbounded", sans-serif; }
+body :is(
+  .sd-number, .price-number, .sd-counter, .sd-online, .sd-percentage,
+  .balance-chip__amount, .sd-gift-price, .case-card__price, #caseOpenPrice,
+  .shadrop-reward-card__value, .shadrop-win-value, .live-card__info span,
+  .player-level__meta span, #playerBalance, #inventoryCount, #inventoryValue,
+  .pf-metric strong span, #bestGameInfo, .pf-invite b, .pf-legal span,
+  .pf-tier>span, .inv-summary>span, .history-row small,
+  .stats-cell strong, [data-score], .stats-record>span,
+  .upgrade-item-price, .upgrade-item-price b, .upgrade-card-description b,
+  .upgrade-percent, .upgrade-multiplier, .upgrade-factor, .upgrade-pick,
+  .upgrade-price-input input, .stake-form input, .stake-options button, [data-funds]
+) {
+  font-family: var(--font-numbers) !important;
+  font-variant-numeric: tabular-nums;
+}

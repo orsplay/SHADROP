@@ -302,5 +302,5 @@
   font-variant-numeric: tabular-nums;
 }
 .screen:has(.player-profile[data-page="profile"]:not([hidden])):has(#profilePageContainer:not([hidden])) .topbar .balance-chip__amount {
-  font-family: "Onest", sans-serif !important;
+  font-family: var(--font-numbers) !important;
 }

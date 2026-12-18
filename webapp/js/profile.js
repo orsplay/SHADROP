@@ -121,6 +121,7 @@
     img.src = "assets/icons/telegram-star.png";
     img.className = "pf-star";
     img.alt = "звёзд";
+    node.className = "sd-number";
     node.append(amount(value), " ", img);
     return node;
   }

@@ -57,7 +57,7 @@ img:not([hidden]) + .pf-unknown { display:none; }
 .stats-cell { position:relative; padding:12px; color:#bdc5d5; font:550 13px Onest,sans-serif; border-radius:15px; }
 .stats-cell strong { display:block; color:white; margin-top:5px; font-size:21px; font-weight:750; overflow-wrap:anywhere; }
 .player-profile .stats-page :is(.stats-cell strong, .stats-cell strong span, [data-score], .stats-record span) {
-  font-family:"Onest",sans-serif;
+  font-family:var(--font-numbers);
   font-variant-numeric:tabular-nums;
 }
 .stats-page .pf-star { width:17px; height:17px; }
@@ -66,3 +66,8 @@ img:not([hidden]) + .pf-unknown { display:none; }
   .stats-cell strong { font-size:18px; }
   .stats-record { gap:8px; padding:10px; }
 }
+
+.player-profile .pf-metric strong { font-size:clamp(15px,4.7vw,19px); }
+.stats-page .stats-cell strong { font-size:clamp(16px,4.9vw,20px); }
+.pf-metric strong:has(.pf-star) { padding-right:25%; }
+.pf-metric strong:has(.pf-star) span { max-width:calc(100% - 20px); }
