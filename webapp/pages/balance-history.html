@@ -1,10 +1,16 @@
 <section class="history-page">
   <div class="pf-box history-summary">
-    Тестовый баланс
+    <span>Тестовый баланс</span>
     <strong data-current></strong>
-    <div class="history-totals">
-      <div>Поступления<b data-plus></b></div>
-      <div>Списания<b data-minus></b></div>
+  </div>
+  <div class="history-totals">
+    <div class="pf-box">
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 7v11h11"/></svg>Поступления</span>
+      <b data-plus></b>
+    </div>
+    <div class="pf-box">
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>Списания</span>
+      <b data-minus></b>
     </div>
   </div>
   <p data-period></p>
@@ -27,7 +33,7 @@
         <img src="assets/icons/profile/gold-band.webp" width="108" height="108" alt="Swiss Watch — Gold Band">
       </picture>
       <strong>Операций пока нет</strong>
-      <small hidden>Здесь появятся ставки с баланса и другие списания.</small>
+      <small></small>
     </div>
   </template>
 </section>

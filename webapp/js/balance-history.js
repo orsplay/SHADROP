@@ -51,7 +51,11 @@
         const empty = find("[data-empty-history]").content.cloneNode(true);
         if (mode !== "all") empty.querySelector("strong").textContent =
           mode === "in" ? "Поступлений пока нет" : "Списаний пока нет";
-        empty.querySelector("small").hidden = mode !== "out";
+        empty.querySelector("small").textContent = {
+          all: "Здесь появится история движения звёзд на твоём балансе.",
+          in: "Здесь появятся пополнения, выигрыши и звёзды за проданные подарки.",
+          out: "Здесь появятся ставки с баланса и другие списания."
+        }[mode];
         list.append(empty);
       }
     }

@@ -1,7 +1,7 @@
 .pf-stats h2 { color:var(--yellow); }
 .pf-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:9px; }
 .pf-metric { position:relative; padding:12px 10px; display:flex; flex-direction:column; justify-content:center; gap:5px; min-height:72px; border-radius:15px; }
-.pf-metric strong { display:flex; gap:4px; align-items:center; font:800 clamp(16px,5vw,21px)/1.1 var(--button); }
+.pf-metric strong { display:flex; gap:4px; align-items:center; font:800 clamp(16px,5vw,21px)/1.1 var(--body); }
 .pf-metric .pf-star { width:16px; }
 .pf-metric>span { font:550 11px var(--body); color:#c7cbd4; }
 .pf-metric .pf-art { position:absolute; right:7px; top:50%; transform:translateY(-50%); width:29%; }

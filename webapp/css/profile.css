@@ -294,3 +294,13 @@
 .pf-tier.current>span { color:#ffcd00; }
 .upgrade-page :is([data-funds],.upgrade-factor,.upgrade-chance) img { width:1em; height:1em; vertical-align:middle; margin-left:3px; }
 
+
+.pf-home :is(.player-level__meta span, #playerBalance, #inventoryCount, #inventoryValue,
+  .upgrade-item-price b, .pf-metric strong span, #bestGameInfo, #bestGameInfo span,
+  .pf-invite b, .pf-legal span) {
+  font-family: "Onest", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.screen:has(.player-profile[data-page="profile"]:not([hidden])):has(#profilePageContainer:not([hidden])) .topbar .balance-chip__amount {
+  font-family: "Onest", sans-serif !important;
+}
