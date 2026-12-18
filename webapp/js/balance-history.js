@@ -20,7 +20,9 @@
       refresh();
     }
   });
+  document.addEventListener("currency:changed",refresh);
   function render(root) {
+    const price=window.ShadropWallet.money;
     const page = root.matches(".history-page") ? root : root.querySelector(".history-page");
     const find = sel => page.querySelector(sel);
     const wallet = window.ShadropBalance;
@@ -44,7 +46,7 @@
         row.querySelector("small").textContent = new Date(entry.date).toLocaleString("ru-RU",{
           day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
         row.classList.toggle("income",income);
-        row.querySelector("strong").append(price((income ? "+" : "−") + amount(Math.abs(entry.amount))));
+        row.querySelector("strong").append(price(Math.abs(entry.amount),income ? "+" : "−"));
         list.append(row);
       }
       if (!list.childElementCount) {

@@ -66,7 +66,7 @@
         ? "Недостаточно звёзд" : "Выбрать сумму";
     }
     refreshWallet();
-    if (wallet.local) stakeDialog.querySelector("p").textContent = "Локальный режим. При выходе из апгрейда тестовые звёзды обнулятся.";
+    if (wallet.local) stakeDialog.querySelector("p").textContent = "Локальный режим. При перезагрузке приложения тестовые звёзды обнулятся.";
     inventory.addEventListener("toggle", refreshWallet);
     function openStake() {
       if (inventory.open) inventory.close();
@@ -362,7 +362,7 @@
       page.querySelectorAll("dialog[open]").forEach(dialog => dialog.close());
       spinning = false;
       activeMultiplier = null;
-      if (wallet.local) wallet.setDemoBalance(0);
+
       credit.value = stakeInput.value = rewardInput.value = "";
       creditButton.disabled = true;
       gifts.fill(null);

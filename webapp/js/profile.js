@@ -140,6 +140,7 @@
       playerBest: amount(state.best)
     };
     for (const [id,value] of Object.entries(values)) profile.querySelector("#"+id).textContent = value;
+    window.ShadropWallet?.render();
     const prize = profile.querySelector(".pf-prize");
     prize.hidden = !state.best;
     profile.querySelector(".pf-game").classList.toggle("has-record", Boolean(state.best));
@@ -225,7 +226,7 @@
       home: () => showSelectedPage("profile"),
       stats: () => showSelectedPage("statistics"),
       history: () => showSelectedPage("balance-history"),
-      deposit: () => show("Пополнение","Пополнение реальными звёздами пока недоступно. Тестовые звёзды можно добавить в разделе «Апгрейд» через «Мои подарки» → «С баланса»."),
+      deposit: () => window.ShadropWallet.open(true),
       withdraw: () => show("Вывод","Тестовые звёзды нельзя вывести. Вывод реальных средств пока не подключён."),
       fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 звёзд и цели 100 звёзд шанс равен 49%."),
       docs: () => show("Документы","Документы пока не опубликованы."),

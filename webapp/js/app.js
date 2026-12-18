@@ -124,20 +124,8 @@ function showNotice(message) {
   }
 }
 
-balanceButton?.addEventListener('click', () => {
-
-    const balance =
-        window.ShadropBalance.getDemoBalance();
-
-    showNotice(
-        `Тестовый баланс: ${balance} звёзд`
-    );
-
-});
-
-depositButton?.addEventListener('click', () => {
-  showNotice('Пополнение скоро появится');
-});
+balanceButton?.addEventListener("click",()=>window.ShadropWallet.open());
+depositButton?.addEventListener("click",()=>window.ShadropWallet.open(true));
 
 profileButton?.addEventListener('click', () => {
   const profileTab = document.querySelector(
