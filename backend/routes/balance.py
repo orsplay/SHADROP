@@ -35,8 +35,7 @@ def snapshot(db, user_id):
     rows = db.scalars(select(Transaction).where(Transaction.user_id == user_id)
                       .order_by(Transaction.id.desc()).limit(100))
     return {
-        "levels": {"spent": progress.spent, "claimed": progress.claimed,
-                   "nextAt": progress.next_at, "now": int(time.time()*1000)},
+        "levels": {"nextAt": progress.next_at, "now": int(time.time()*1000)},
         "demo_balance": db.get(Balance, user_id).demo_balance,
         "history": [{"amount": r.amount, "type": r.type,
                      "date": r.created_at.replace(tzinfo=timezone.utc).isoformat()}
@@ -47,11 +46,12 @@ def snapshot(db, user_id):
 class Operation(BaseModel):
     init_data: str = Field(max_length=16384)
     key: UUID
-    kind: Literal["credit", "sale", "round", "case_xp", "level_reward"]
+    kind: Literal["credit", "sale", "round", "level_reward"]
     amount: int = Field(strict=True, gt=0, le=MAX)
     target: int | None = Field(default=None, strict=True, gt=0, le=MAX)
     source: Literal["balance", "gift"] = "balance"
     stars: bool = False
+    demo_turnover: int = Field(default=0, strict=True, ge=0, le=threshold(999))
 
 
 @router.post("/demo")
@@ -84,23 +84,21 @@ def apply_operation(op: Operation, db: Session = Depends(get_db)):
         wallet.demo_balance = total
         db.add(Transaction(user_id=uid, type=kind, amount=delta))
 
-    if op.kind in ("round", "case_xp", "level_reward"):
+    if op.kind == "level_reward":
         progress = db.get(LevelProgress, uid)
         if progress is None:
             progress = LevelProgress(user_id=uid, spent=0, claimed=1, next_at=0)
             db.add(progress)
-        if op.kind == "level_reward":
-            now = int(time.time()*1000)
-            reward = next(value for rank, value in reversed(DAILY)
-                          if progress.spent >= threshold(rank))
-            if op.amount != reward:
-                raise HTTPException(409, "Эта награда пока недоступна")
-            if now < progress.next_at:
-                raise HTTPException(409, "Подожди до окончания таймера")
-            progress.next_at = now + 86400000
-            record("level_reward", reward)
-        else:
-            progress.spent = min(threshold(999), progress.spent + op.amount)
+        # Test mode: turnover exists only in the open mini app.
+        now = int(time.time()*1000)
+        reward = next(value for rank, value in reversed(DAILY)
+                      if op.demo_turnover >= threshold(rank))
+        if op.amount != reward:
+            raise HTTPException(409, "Эта награда пока недоступна")
+        if now < progress.next_at:
+            raise HTTPException(409, "Подожди до окончания таймера")
+        progress.next_at = now + 86400000
+        record("level_reward", reward)
 
     if op.kind == "round":
         if not op.target or op.target <= op.amount:

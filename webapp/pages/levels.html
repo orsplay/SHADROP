@@ -11,14 +11,13 @@
     </div>
   </div>
   <div class="lv-heading lv-bonus-head">
-    <h3>Награда дня</h3>
+    <h3>Награды за уровни</h3>
     <div class="lv-nav">
       <button data-prev aria-label="Предыдущие награды"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
       <button data-next-bonus aria-label="Следующие награды"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
     </div>
   </div>
   <div class="lv-prizes"></div>
-  <button class="lv-collect"></button>
   <p class="lv-feedback" role="status"></p>
   <dialog class="lv-dialog">
     <strong></strong><p></p><button>Понятно</button>
@@ -34,8 +33,9 @@
     </button>
   </template>
   <template data-bonus-card>
-    <button class="lv-prize">
-      <small></small><span><img src="assets/icons/telegram-star.png" alt=""><strong></strong></span>
-    </button>
+    <div class="lv-prize">
+      <button class="lv-detail"><small></small><img src="assets/icons/telegram-star.png" alt=""><strong></strong></button>
+      <button class="lv-action"></button>
+    </div>
   </template>
 </section>

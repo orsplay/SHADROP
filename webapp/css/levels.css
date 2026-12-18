@@ -82,16 +82,21 @@
 [data-rank] svg {display:block;width:100%;height:100%;overflow:visible}
 [data-rank] polygon {fill:var(--rank);stroke:var(--rank);stroke-width:14;stroke-linejoin:round}
 [data-rank] text {font-family:Onest,sans-serif;font-weight:850;text-anchor:middle;fill:#0c1320}
-.lv-prize {position:relative;display:grid;justify-items:center;gap:9px;padding:13px 0;background:#191d27;border:1px solid #ffffff0f;border-radius:16px;color:#f5f6fb}
-.lv-prize.current {background:color-mix(in srgb,var(--rank) 12%,#181b23);border-color:var(--rank)}
-.lv-prize small {font:600 11px Onest,sans-serif;color:#acb6c8}
-.lv-prize.current small {color:var(--rank)}
-.lv-prize span {display:flex;align-items:center;gap:5px;font:750 19px Onest,sans-serif}
-.lv-prize img {width:23px;height:23px}
+ .lv-prize {position:relative;min-width:0;display:grid;gap:8px;padding:10px 6px 6px;border-radius:17px;border:1px solid #ffffff12;background:radial-gradient(ellipse at 50% 40%,#303643,#191d27 70%)}
+.lv-prize.current {border-color:#ffcd006b;background:radial-gradient(ellipse at 50% 40%,#483820,#211f1e 74%)}
+.lv-prize .lv-detail {display:grid;justify-items:center;gap:6px;color:white;background:transparent;padding:0}
+.lv-detail small {font:650 11px Onest,sans-serif;color:#b8c5da}
+.current .lv-detail small {color:#ffda63}
+.lv-detail img {width:clamp(48px,14vw,62px);aspect-ratio:1;filter:drop-shadow(0 5px 8px #f9940026)}
+.lv-detail strong {font:800 15px Onest,sans-serif}
+.lv-prize .lv-action {border-radius:11px;padding:0;min-height:34px;background:#ffffff0b;color:#aab5c9;font:700 clamp(10px,2.7vw,12px) Onest,sans-serif}
+.lv-prize.current .lv-action {background:#ffcd00;color:#171510}
+.lv-prize.current .lv-action:disabled {background:#39cf931a;color:#70e7b6;font-variant-numeric:tabular-nums}
+.lv-prizes {margin-bottom:20px}
 .lv-prize i {position:absolute;left:45%;top:40%;color:#ffdc57;font-size:20px;pointer-events:none;z-index:5}
 .lv-prizes {touch-action:pan-y}
-.levels-page .lv-collect,.levels-page .lv-info {width:100%;border-radius:14px;min-height:44px;font:700 14px Onest,sans-serif;margin:10px 0 20px;background:#ffcd00;color:#141414}
-.levels-page .lv-collect:disabled,.levels-page .lv-info {background:#ffffff0b;color:#ced5e1}
+.levels-page .lv-info {width:100%;border-radius:14px;min-height:44px;font:700 14px Onest,sans-serif;margin:10px 0 20px;background:#ffcd00;color:#141414}
+.levels-page .lv-info {background:#ffffff0b;color:#ced5e1}
 .lv-dialog button {border-radius:12px}
 @media(max-width:360px){.player-level__meta{gap:5px;font-size:12px}.player-level__xp-total{font-size:10px}}
 .lv-dialog {position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(320px,90vw);border:1px solid #ffffff20;border-radius:22px;background:#1c202b;color:white;padding:20px;box-shadow:0 12px 64px #0008}

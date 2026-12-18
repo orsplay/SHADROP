@@ -62,30 +62,24 @@
     goal=threshold(level+1)-threshold(level);
     xp=level===cap ? goal : spent-threshold(level);
   }
-  let spent=0,nextAt=0,offset=0,busy=false,timer,initialized=false;
+  let spent=0,nextAt=0,offset=0,busy=false,timer;
   const key=()=>"shadrop.levels."+(ShadropBalance.getUser()?.id || window.Telegram?.WebApp?.initDataUnsafe?.user?.id || "local");
   function save() {
-    try { localStorage.setItem(key(),JSON.stringify({choice,spent,nextAt})); } catch {}
+    try { localStorage.setItem(key(),JSON.stringify({nextAt})); } catch {}
   }
   function restore() {
     try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; }
   }
   document.addEventListener("wallet:ready",()=>{
     if (!ShadropBalance.local) return;
-    const data=restore();
-    choice=data.choice;
-    nextAt=data.nextAt||0;
-    updateSpent(data.spent??((data.level||1)-1)*1000+(data.xp||0)*10+(data.remainder||0));
+    nextAt=restore().nextAt||0;
     refresh(level);
   });
   document.addEventListener("levels:sync",({detail})=>{
-    const previous=level;
-    if(!initialized) choice=restore().choice;
-    updateSpent(detail.spent);
+    const changed=nextAt!==detail.nextAt;
     nextAt=detail.nextAt;
     offset=detail.now-Date.now();
-    refresh(initialized?previous:level);
-    initialized=true;
+    if(changed) refresh(level);
   });
   const remaining=()=>Math.max(0,Math.ceil((nextAt-Date.now()-offset)/1000));
   async function claim(page) {
@@ -102,7 +96,7 @@
         nextAt=Date.now()+86400000;
         save();
         rewards(page);
-      } else await ShadropBalance.operate("level_reward",amount);
+      } else await ShadropBalance.operate("level_reward",amount,{demo_turnover:spent});
       if(!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         const card=page.querySelector(".lv-prize.current");
         card?.animate([{filter:"brightness(1.7)",transform:"scale(.92)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:480});
@@ -115,12 +109,12 @@
         }
       }
     } catch(error) { note.textContent=error.message; }
-    finally { busy=false; page.querySelector(".lv-collect").disabled=!!remaining(); }
+    finally { busy=false; if(!remaining()) rewards(page); }
   }
 
   function rewards(page) {
     const find=s=>page.querySelector(s);
-    const grid=find(".lv-prizes"), dialog=find("dialog"), collect=find(".lv-collect");
+    const grid=find(".lv-prizes"), dialog=find("dialog");
     function popup(title,body,n) {
       const header=dialog.querySelector("strong");
       header.replaceChildren();
@@ -137,7 +131,7 @@
     dialog.querySelector("button").onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
     find(".lv-info").onclick=()=>popup("Как получить награды?",
-      "Ставки и платные открытия кейсов увеличивают оборот. Для уровня 2 нужно 100 звёзд, для уровня 100 — 1 000 000.\n\nРаз в 24 часа можно получить тестовые звёзды за свой текущий ранг. Рамки открываются автоматически. После уровня 100 награда и значок остаются прежними до уровня 999.");
+      "В тестовом режиме уровень сбрасывается при перезагрузке. Ставки и платные открытия кейсов увеличивают оборот. Для уровня 2 нужно 100 звёзд, для уровня 100 — 1 000 000.\n\nРаз в 24 часа можно получить тестовые звёзды за свой текущий ранг. Рамки открываются автоматически. После уровня 100 награда и значок остаются прежними до уровня 999.");
     const current=tier(level);
     let start=+grid.dataset.level===level ? +grid.dataset.start : Math.max(0,current-1);
     grid.dataset.level=level;
@@ -154,11 +148,16 @@
         card.style.setProperty("--rank",colors[i]);
         const end=(frames[i+1]?.[0]||1000)-1;
         card.querySelector("small").textContent="Ур. "+n+"–"+end;
-        card.querySelector("strong").textContent=daily[i];
+        card.querySelector("strong").textContent="+"+daily[i];
+        card.dataset.index=i;
+        card.querySelector(".lv-action").textContent=i<current?"Пройдено":"Закрыто";
         card.setAttribute("aria-label",name+" · уровни "+n+"–"+end+" · "+daily[i]+" звёзд");
-        card.onclick=()=>popup(name,"Уровни "+n+"–"+end+" · "+daily[i]+" ★ в день\nРамка и значок «"+name+"»\n\n"+(i===current?"Твой текущий ранг":i<current?"Ранг пройден":"До открытия ещё "+fmt(threshold(n)-spent)+" ★ оборота"),n);
+        card.querySelector(".lv-detail").onclick=()=>popup(name,"Уровни "+n+"–"+end+" · "+daily[i]+" ★ в день\nРамка и значок «"+name+"»\n\n"+(i===current?"Твой текущий ранг":i<current?"Ранг пройден":"До открытия ещё "+fmt(threshold(n)-spent)+" ★ оборота"),n);
+        const action=card.querySelector(".lv-action");
+        action.onclick=i===current ? ()=>claim(page) : card.querySelector(".lv-detail").onclick;
         grid.append(card);
       }
+      updateButton();
     }
     find("[data-prev]").onclick=()=>draw(start-3);
     find("[data-next-bonus]").onclick=()=>draw(start+3);
@@ -169,13 +168,18 @@
       if(Math.abs(dx)>32 && Math.abs(dx)>Math.abs(y-e.changedTouches[0].clientY)) draw(start+Math.sign(dx)*3);
     };
     draw(start);
-    collect.onclick=()=>{draw(current-1);claim(page);};
     clearInterval(timer);
-    function tick(){
+    function updateButton(){
+      const button=grid.querySelector(".current .lv-action");
+      if(!button) return;
       const t=remaining();
-      collect.disabled=busy||!!t;
-      collect.textContent=t?"Через "+[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,"0")).join(":"):busy?"…":"Получить "+daily[current]+" ★";
-      if(!t || !page.isConnected) clearInterval(timer);
+      button.disabled=busy||!!t;
+      button.textContent=t?[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,"0")).join(":"):busy?"…":"Получить";
+      button.setAttribute("aria-label",t?"До награды "+button.textContent:"Получить "+daily[current]+" звёзд");
+    }
+    function tick(){
+      updateButton();
+      if(!remaining() || !page.isConnected) clearInterval(timer);
     }
     timer=setInterval(tick,1000);
     tick();
@@ -211,7 +215,6 @@
       button.dataset.frame = id;
       button.onclick = () => {
         choice = id;
-        save();
         paint(profile);
         sync();
       };
@@ -231,7 +234,6 @@
   }
 
   function refresh(previous) {
-    save();
     const profile = document.querySelector(".player-profile");
     paint(profile);
     const page = profile?.querySelector(".levels-page");
@@ -246,14 +248,9 @@
     setTimeout(() => note.remove(),2400);
   }
 
-  function awardXP({detail,type:eventType}) {
+  function awardXP({detail}) {
     const stake = detail?.stake;
     if (level >= cap || !Number.isSafeInteger(stake) || stake <= 0) return;
-    if (!ShadropBalance.local) {
-      if (eventType === "case:completed") ShadropBalance.operate("case_xp",stake)
-        .catch(error => alert("Не удалось начислить опыт. " + error.message));
-      return;
-    }
     const previous = level;
     updateSpent(spent+stake);
     refresh(previous);
