@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const {price,amount} = window.ShadropProfileData;
-  const names = {credit:"Пополнение",sale:"Продажа подарка",stake:"Ставка",win:"Выигрыш"};
+  const names = {level_reward:"Награда за уровень",credit:"Пополнение",sale:"Продажа подарка",stake:"Ставка",win:"Выигрыш"};
   let entries = [], previous = 0;
   function refresh() {
     const page = document.querySelector(".history-page");

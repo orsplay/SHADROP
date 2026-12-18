@@ -1,6 +1,8 @@
 """Test stars only. Client-supplied gift valuations have no cash value."""
 import json
 import secrets
+import time
+from backend.models import LevelProgress
 from datetime import timezone
 from typing import Literal
 from uuid import UUID
@@ -20,9 +22,12 @@ MAX = 2**53 - 1
 
 
 def snapshot(db, user_id):
+    progress = db.get(LevelProgress, user_id) or LevelProgress(spent=0, claimed=1, next_at=0)
     rows = db.scalars(select(Transaction).where(Transaction.user_id == user_id)
                       .order_by(Transaction.id.desc()).limit(100))
     return {
+        "levels": {"spent": progress.spent, "claimed": progress.claimed,
+                   "nextAt": progress.next_at, "now": int(time.time()*1000)},
         "demo_balance": db.get(Balance, user_id).demo_balance,
         "history": [{"amount": r.amount, "type": r.type,
                      "date": r.created_at.replace(tzinfo=timezone.utc).isoformat()}
@@ -33,7 +38,7 @@ def snapshot(db, user_id):
 class Operation(BaseModel):
     init_data: str = Field(max_length=16384)
     key: UUID
-    kind: Literal["credit", "sale", "round"]
+    kind: Literal["credit", "sale", "round", "case_xp", "level_reward"]
     amount: int = Field(strict=True, gt=0, le=MAX)
     target: int | None = Field(default=None, strict=True, gt=0, le=MAX)
     source: Literal["balance", "gift"] = "balance"
@@ -70,6 +75,23 @@ def apply_operation(op: Operation, db: Session = Depends(get_db)):
         wallet.demo_balance = total
         db.add(Transaction(user_id=uid, type=kind, amount=delta))
 
+    if op.kind in ("round", "case_xp", "level_reward"):
+        progress = db.get(LevelProgress, uid)
+        if progress is None:
+            progress = LevelProgress(user_id=uid, spent=0, claimed=1, next_at=0)
+            db.add(progress)
+        if op.kind == "level_reward":
+            now = int(time.time()*1000)
+            if op.amount != progress.claimed + 1 or op.amount > 1 + progress.spent // 1000:
+                raise HTTPException(409, "Эта награда пока недоступна")
+            if now < progress.next_at:
+                raise HTTPException(409, "Подожди до окончания таймера")
+            progress.claimed = op.amount
+            progress.next_at = now + 86400000
+            record("level_reward", 5 * op.amount)
+        else:
+            progress.spent = min(99000, progress.spent + op.amount)
+
     if op.kind == "round":
         if not op.target or op.target <= op.amount:
             raise HTTPException(422, "Выберите цель дороже ставки")
@@ -80,7 +102,7 @@ def apply_operation(op: Operation, db: Session = Depends(get_db)):
         result = {"position": position, "won": won}
         if won and (op.source == "balance" or op.stars):
             record("win", op.target)
-    else:
+    elif op.kind in ("sale", "credit"):
         record(op.kind, op.amount)
     request.result = json.dumps(result)
     db.flush()

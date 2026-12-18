@@ -18,12 +18,16 @@
     </div>
   </div>
   <div class="lv-prizes"></div>
+  <div class="lv-controls">
+    <input type="range" min="1" max="98" aria-label="Первый уровень в списке">
+    <button data-jump>К награде</button>
+  </div>
+  <div class="lv-clock"></div>
   <p class="lv-feedback" role="status"></p>
-  <details class="lv-info">
-    <summary>Как получить награды?</summary>
-    <p>Каждые 10 звёзд в ставках и кейсах дают 1 XP. Бесплатные открытия не учитываются. На уровень нужно 100 XP.</p>
-    <p>Награды тестовые. Звёзды идут на тестовый баланс, подарки — в демо-инвентарь. Прогресс и отметки о получении действуют до перезагрузки.</p>
-  </details>
+  <button class="lv-info">Как получить награды?</button>
+  <dialog class="lv-dialog">
+    <strong></strong><p></p><button>Понятно</button>
+  </dialog>
   <div class="lv-heading"><h3>Рамки аватара</h3><span data-unlocked></span></div>
   <div class="lv-grid"></div>
 
@@ -35,7 +39,8 @@
   </template>
   <template data-bonus-card>
     <div class="lv-prize pf-box">
-      <small></small><img alt=""><strong></strong><button></button>
+      <button class="lv-detail"><small></small><img alt=""><strong></strong></button>
+      <button class="lv-action"></button>
     </div>
   </template>
 </section>

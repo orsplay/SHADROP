@@ -121,6 +121,7 @@
 
     function sync(data) {
         setDemoBalance(data.demo_balance);
+        if (data.levels) document.dispatchEvent(new CustomEvent("levels:sync",{detail:data.levels}));
         document.dispatchEvent(new CustomEvent("wallet:history", {detail:data.history}));
     }
 

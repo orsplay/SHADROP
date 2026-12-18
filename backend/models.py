@@ -224,3 +224,11 @@ class DemoRequest(Base):
     key = Column(String(36), primary_key=True)
     payload = Column(String, nullable=False)
     result = Column(String, nullable=False)
+
+
+class LevelProgress(Base):
+    __tablename__ = "level_progress"
+    user_id = Column(Integer, ForeignKey("users.id"), primary_key=True)
+    spent = Column(Integer, nullable=False, default=0)
+    claimed = Column(Integer, nullable=False, default=1)
+    next_at = Column(BigInteger, nullable=False, default=0)
