@@ -3,8 +3,8 @@
   const wallet = window.ShadropBalance;
   // Demo units per 100 stars. Never use these rates for payments.
   const units = {
-    XTR: ["Звёзды", "звёзд", 100, "#ffcd00"],
-    RUB: ["Рубли", "₽", 150, "#84bcff"],
+    XTR: ["Звезды", "звёзд", 100, "#ffcd00"],
+    RUB: ["Рубли", "₽", 150, "#ffcd00"],
     GRAMM: ["GRAMM", "G", 1, "#39abff"],
     USD: ["Доллары", "$", 1.5, "#63dfab"]
   };
@@ -18,7 +18,7 @@
   const label=(n,c=code)=>value(n,c)+" "+(c==="GRAMM"?c:units[c][1]);
   const chip=document.querySelector(".balance-chip");
   const coin=chip.querySelector("img");
-  const files={XTR:"telegram-star.png",GRAMM:"gramm.png",RUB:"rub.svg",USD:"usd.svg"};
+  const files={XTR:"telegram-star.png",GRAMM:"gramm.png",RUB:"rub.svg?v=57",USD:"usd.svg"};
   const icon=(c=code)=>"assets/icons/"+files[c];
   const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
   const raw=n=>n===null?null:Number((Number(n)*100/units[code][2]).toFixed(7));
@@ -48,6 +48,7 @@
   modal.className="wc";
   modal.setAttribute("aria-labelledby","wc-title");
   modal.innerHTML=`
+    <div class="wc-grip" aria-hidden="true"></div>
     <header><h2 id="wc-title"></h2><button type="button" aria-label="Закрыть" data-close>×</button></header>
     <div class="wc-total"><small>Тестовый баланс</small><strong></strong></div>
     <section data-list><div class="wc-options"></div>
@@ -61,7 +62,7 @@
       <p role="status"></p>
       <button class="wc-primary" type="submit">Пополнить</button>
     </form>
-    <footer>Демо-режим · Курсы условные</footer>`;
+`;
   document.body.append(modal);
   const find=s=>modal.querySelector(s);
   const form=find("form"), input=find("input"), submit=find("[type=submit]");
@@ -92,7 +93,6 @@
     }
     find(".wc-total strong").replaceChildren(money(stars()));
     find(".wc-total").style.setProperty("--tint",units[code][3]);
-    find("footer").textContent="Демо-курс · 100 звёзд = 150 ₽ = 1 GRAMM = 1,50 $";
     for(const button of find(".wc-options").children){
       const c=button.dataset.currency;
       button.setAttribute("aria-pressed",c===code);
@@ -115,9 +115,10 @@
     find("h2").textContent=fund?"Кошелёк":"Выбор валюты";
     find("[data-list]").hidden=fund;
     form.hidden=!fund;
+    find(".wc-total").hidden=!fund;
     if(fund){
       input.value="";
-      find(".wc-field b").textContent=code==="XTR"?"Звёзды":code;
+      find(".wc-field b").textContent=code==="XTR"?"Звезды":code;
       find(".wc-presets").replaceChildren(...[100,500,1000].map(n=>{
         const b=document.createElement("button");
         b.type="button";
@@ -140,9 +141,6 @@
     icon.append(token);
     const caption=b.querySelector("span");
     caption.textContent=name;
-    const sub=document.createElement("small");
-    sub.textContent=c==="XTR"?"Telegram Stars":c==="GRAMM"?"Gram":c==="USD"?"USD":"RUB";
-    caption.append(sub);
     b.onclick=()=>{
       const filters=[...document.querySelectorAll(".upgrade-price-min,.upgrade-price-max")].map(el=>[el,el.value?raw(el.value):null]);
       const oldCode=code;
@@ -166,7 +164,26 @@
     find(".wc-options").append(b);
   }
   find("[data-close]").onclick=()=>modal.close();
-  modal.onclick=e=>{if(e.target===modal)modal.close();};
+  modal.onclick=e=>{
+    if(e.target!==modal) return;
+    const rect=modal.getBoundingClientRect();
+    if(e.clientY<rect.top || e.clientX<rect.left || e.clientX>rect.right)modal.close();
+  };
+  const grip=find(".wc-grip");
+  let origin=null;
+  grip.onpointerdown=e=>{
+    if(saving)return;
+    origin=e.clientY;
+    grip.setPointerCapture(e.pointerId);
+  };
+  grip.onpointermove=e=>{
+    if(origin!==null)modal.style.transform="translateY("+Math.max(0,e.clientY-origin)+"px)";
+  };
+  grip.onpointerup=grip.onpointercancel=e=>{
+    if(origin!==null && e.type==="pointerup" && e.clientY-origin>54)modal.close();
+    modal.style.transform="";
+    origin=null;
+  };
   find("[data-fund]").onclick=()=>open(true);
   find(".wc-switch").onclick=()=>{modal.dataset.return="fund";open();};
   input.oninput=preview;
