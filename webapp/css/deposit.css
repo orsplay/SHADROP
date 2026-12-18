@@ -20,7 +20,7 @@
 .story-art .story-regular{display:flex;width:68%;max-width:252px;height:58%;margin:0 auto;align-self:center;transform:translateY(-5px)}
 .story-regular.pf-nfts img{object-fit:contain;animation-duration:2.2s}
 .story-regular.pf-nfts:before{display:none}
-.story-art:before{content:"";position:absolute;inset:-12% 0;margin:auto;width:min(95%,330px);z-index:-1;pointer-events:none;background:repeating-conic-gradient(rgb(var(--rays) / .20) 0deg 9deg,transparent 10deg 20deg),radial-gradient(ellipse,rgb(var(--rays) / .50),transparent 70%);mask-image:radial-gradient(ellipse,black 10%,transparent 71%)}
+.story-art:before{content:"";position:absolute;inset:-12% 0;margin:auto;width:min(95%,330px);z-index:-1;pointer-events:none;background:repeating-conic-gradient(rgb(var(--rays) / .08) 0deg 9deg,transparent 10deg 20deg),radial-gradient(ellipse,rgb(var(--rays) / .20),transparent 70%);mask-image:radial-gradient(ellipse,black 10%,transparent 71%)}
 .story-art .story-regular + .story-cross{left:50%;top:calc(50% - 5px);bottom:auto;margin-left:0;transform:translate(-50%,-50%);width:calc(var(--art)*.41);height:calc(var(--art)*.41)}
 .wc-deposit:has(.story-touch:active) .story-regular img{animation-play-state:paused}
 .wc[data-gift] .story-tools{justify-content:center;height:18px}
