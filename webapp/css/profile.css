@@ -291,11 +291,6 @@
 .pf-subpage header { display:flex; align-items:center; gap:12px; margin:4px 0 22px; }
 .pf-subpage h2 { font-size:19px; }
 .pf-subpage h3 { margin:25px 0 12px; font:700 14px var(--heading); }
-.pf-tier { display:flex; gap:15px; align-items:center; margin-bottom:10px; padding:13px 15px; font-weight:700; }
-.pf-tier .player-avatar { margin:0; width:52px; height:52px; font-size:18px; }
-.pf-tier>span { margin-left:auto; font-size:12px; color:#b8c2d5; }
-.pf-tier.current { border-color:#ffcd0088; }
-.pf-tier.current>span { color:#ffcd00; }
 .upgrade-page :is([data-funds],.upgrade-factor,.upgrade-chance) img { width:1em; height:1em; vertical-align:middle; margin-left:3px; }
 
 

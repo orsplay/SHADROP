@@ -156,7 +156,7 @@ profileButton?.addEventListener('click', () => {
 
 let profileLoaded = false;
 const profileTemplates = new Map(
-  ["inventory","statistics","balance-history"].map(name => [name,document.createElement("template")])
+  ["inventory","statistics","balance-history","levels"].map(name => [name,document.createElement("template")])
 );
 let casesLoaded = false;
 let caseLoaded = false;
@@ -394,7 +394,7 @@ async function showSelectedPage(page) {
 
   /* ===== ПОКАЗЫВАЕМ НУЖНЫЙ КОНТЕЙНЕР ===== */
 
-  const inProfile = page === 'profile' || page === 'levels' || profileTemplates.has(page);
+  const inProfile = page === 'profile' || profileTemplates.has(page);
   profileContainer.hidden = !inProfile;
   casesContainer.hidden = page !== 'cases';
   caseContainer.hidden = page !== 'case';

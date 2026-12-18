@@ -128,31 +128,6 @@
   document.addEventListener("wallet:ready", renderHeaderAvatars);
   window.ShadropProfileData = {state,amount,price};
 
-  const tiers = [[20,"ruby"], [10,"violet"], [7,"gold"], [3,"blue"], [1,"silver"]];
-  let progress = {level:1, xp:0, goal:100};
-
-  function paintLevel(profile) {
-    if (!profile) return;
-    const { level, xp, goal } = progress;
-    const badge = profile.querySelector("#playerLevel");
-    badge.textContent = level;
-    badge.toggleAttribute("data-wide", level >= 100);
-    profile.querySelector(".player-avatar").dataset.tier = tiers.find(([start]) => level >= start)[1];
-    profile.querySelector(".player-level__current").textContent = "Уровень " + level;
-    profile.querySelector(".player-level__xp-total").textContent = amount(xp) + "/" + amount(goal);
-    const track = profile.querySelector(".player-level__track");
-    track.setAttribute("aria-valuemax", goal);
-    track.setAttribute("aria-valuenow", xp);
-    track.firstElementChild.style.width = (xp / goal * 100) + "%";
-  }
-
-  document.addEventListener("profile:level", ({detail}) => {
-    const {level, xp, goal} = detail || {};
-    if (![level,xp,goal].every(Number.isSafeInteger) || level < 1 || goal < 1 || xp < 0) return;
-    progress = {level, xp:Math.min(xp,goal), goal};
-    paintLevel(document.querySelector(".player-profile"));
-  });
-
   function paint(profile = document.querySelector(".player-profile")) {
     if (!profile) return;
     const values = {
@@ -221,31 +196,8 @@
     }
     const sub = profile.querySelector(".pf-subpage");
     const content = sub.querySelector("[data-content]");
-    function levels() {
-      const current = profile.querySelector(".player-level").cloneNode(true);
-      current.querySelector("button").remove();
-      current.querySelector("[id]").removeAttribute("id");
-      content.append(current);
-      const title = document.createElement("h3");
-      title.textContent = "Рамки аватара";
-      content.append(title);
-      const names = {silver:"Серебро",blue:"Лазурь",gold:"Золото",violet:"Аметист",ruby:"Рубин"};
-      for (const [start,tier] of [...tiers].reverse()) {
-        const row = document.createElement("div");
-        row.className = "pf-box pf-tier";
-        const avatar = profile.querySelector(".player-avatar").cloneNode(true);
-        avatar.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
-        avatar.dataset.tier = tier;
-        const active = tier === profile.querySelector(".player-avatar").dataset.tier;
-        row.classList.toggle("current",active);
-        const info = document.createElement("span");
-        info.textContent = active ? "Текущая" : "Ур. " + start;
-        row.append(avatar,names[tier],info);
-        content.append(row);
-      }
-    }
     const inventory = window.ShadropInventory.init({profile,content,dialog,body,show,paint});
-    const views = {inventory, statistics:window.ShadropStatistics.render,
+    const views = {inventory, levels:window.ShadropLevels.render, statistics:window.ShadropStatistics.render,
       "balance-history":window.ShadropHistory.render};
     let template;
     profile.showPage = (page, nextTemplate = template) => {
@@ -256,18 +208,15 @@
       sub.hidden = page === "profile";
       content.replaceChildren();
       sub.querySelector("h2").textContent = labels[page];
-      if (page === "levels") levels();
       if (views[page]) {
         content.append(template.content.cloneNode(true));
         views[page](content);
       }
       window.scrollTo(0,0);
     };
-    for (const [event,page] of [["profile:inventory","inventory"],["profile:level","levels"]]) {
-      document.addEventListener(event, () => {
-        if (profile.dataset.page === page && !profile.closest("[hidden]")) profile.showPage(page);
-      });
-    }
+    document.addEventListener("profile:inventory", () => {
+      if (profile.dataset.page === "inventory" && !profile.closest("[hidden]")) profile.showPage("inventory");
+    });
     let toastTimer;
     const actions = {
       close: () => dialog.close(),
@@ -382,7 +331,7 @@
 
     profile.querySelector(".pf-funds strong").textContent = window.ShadropBalance.local ? "Баланс" : "Тестовый баланс";
     initProfileButtons(profile);
-    paintLevel(profile);
+    window.ShadropLevels.paint(profile);
     paint(profile);
     profile.showPage(page, template);
 
