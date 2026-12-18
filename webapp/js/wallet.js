@@ -5,20 +5,20 @@
   const units = {
     XTR: ["Звезды", "звёзд", 100, "#ffcd00"],
     RUB: ["Рубли", "₽", 150, "#ffcd00"],
-    GRAMM: ["GRAMM", "G", 1, "#39abff"],
+    GRAM: ["GRAM", "G", 1, "#39abff"],
     USD: ["Доллары", "$", 1.5, "#63dfab"]
   };
   let code="XTR", saving=false;
   try {
-    const saved=localStorage.getItem("shadrop.currency");
+    const stored=localStorage.getItem("shadrop.currency"); const saved=stored==="GRAMM"?"GRAM":stored;
     if(Object.hasOwn(units,saved)) code=saved;
   } catch {}
   const number=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:3});
   const value=(n,c=code)=>number(n*units[c][2]/100);
-  const label=(n,c=code)=>value(n,c)+" "+(c==="GRAMM"?c:units[c][1]);
+  const label=(n,c=code)=>value(n,c)+" "+(c==="GRAM"?c:units[c][1]);
   const chip=document.querySelector(".balance-chip");
   const coin=chip.querySelector("img");
-  const files={XTR:"telegram-star.png",GRAMM:"gramm.png",RUB:"rub.svg?v=57",USD:"usd.svg"};
+  const files={XTR:"telegram-star.png",GRAM:"gramm.png",RUB:"rub.svg?v=57",USD:"usd.svg"};
   const icon=(c=code)=>"assets/icons/"+files[c];
   const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
   const raw=n=>n===null?null:Number((Number(n)*100/units[code][2]).toFixed(7));
