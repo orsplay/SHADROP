@@ -292,21 +292,51 @@
 .pf-grid .upgrade-item { min-width:0; }
 /* Inventory */
 .player-profile .pf-grid .upgrade-item[role=button] { cursor:pointer; position:relative; pointer-events:auto; }
-.pf-grid .pf-favorite::after { content:"♥"; position:absolute; top:5px; right:7px; color:#ffcd00; font-size:17px; }
-.pf-grid [data-demo]::before { content:attr(data-demo); position:absolute; left:4px; top:4px; background:#10121dee; color:#ffcd00; font-size:10px; padding:2px 5px; border-radius:6px; z-index:2; }
+
+.pf-grid .pf-demo-tag { position:absolute; left:4px; top:4px; background:#10121dee; color:#ffcd00; font-size:10px; padding:2px 5px; border-radius:6px; z-index:2; }
 .inv-tools,.inv-summary { display:flex; gap:8px; align-items:center; justify-content:space-between; margin-bottom:12px; }
 .inv-tools input,.inv-tools select { color:white; background:#0f1119; border:1px solid #ffffff20; padding:9px; border-radius:12px; min-width:0; font:500 16px Onest,sans-serif; }
 .inv-tools input { flex:1; }
 .inv-tools select { font-size:13px; height:40px; }
 .inv-summary { color:#bfc3cf; font-size:13px; }
 .inv-summary button,.player-profile .inv-more { padding:8px 10px; border-radius:12px; background:#ffffff0d; }
-.player-profile button[aria-pressed=true],.inv-detail strong { color:#ffcd00; }
+.inv-detail strong { color:#ffcd00; }
 .player-profile .inv-more { width:100%; margin-top:10px; }
 .inv-detail { text-align:center; }
-.inv-detail img { width:132px; height:132px; object-fit:contain; filter:drop-shadow(0 6px 16px #ffc40026); }
+.inv-detail > img { width:132px; height:132px; object-fit:contain; filter:drop-shadow(0 6px 16px #ffc40026); }
 .inv-detail h3 { margin:4px 0; font:750 18px var(--heading); overflow-wrap:anywhere; }
-.inv-detail span,.inv-detail small { color:#abb2c4; }
+.inv-detail > span,.inv-detail small { color:#abb2c4; }
 .inv-detail strong { display:block; font:800 22px Onest,sans-serif; margin:9px; }
 .inv-detail .pf-actions { margin:15px 0 8px; }
 .inv-detail .pf-actions button { padding:0 4px; flex:1; }
 .inv-detail button:disabled { opacity:.5; }
+.pf-home { display:flex; flex-direction:column; gap:16px; }
+.player-profile [data-pf=levels],.pf-subpage header button {
+  display:grid; place-items:center; background:#ffffff0d; color:#ffcd00;
+  width:32px; height:32px; border-radius:11px; font:500 26px/1 Onest,sans-serif;
+}
+.pf-subpage { padding-bottom:28px; }
+.pf-subpage header { display:flex; align-items:center; gap:12px; margin:4px 0 22px; }
+.pf-subpage h2 { font-size:19px; }
+.pf-subpage h3 { margin:25px 0 12px; font:700 14px var(--heading); }
+.pf-tier { display:flex; gap:15px; align-items:center; margin-bottom:10px; padding:13px 15px; font-weight:700; }
+.pf-tier .player-avatar { margin:0; width:52px; height:52px; font-size:18px; }
+.pf-tier>span { margin-left:auto; font-size:12px; color:#b8c2d5; }
+.pf-tier.current { border-color:#ffcd0088; }
+.pf-tier.current>span,.inv-summary button { color:#ffcd00; }
+.pf-game { grid-column:1/-1; position:relative; padding:16px; min-height:104px;
+  background:radial-gradient(circle at 85% 50%,#2576da77,transparent 42%),linear-gradient(115deg,#162d55,#121d37);
+  border:1px solid #498ff4; display:grid; gap:4px; }
+.pf-game>span { color:#9ccaff; font:650 12px var(--heading); }
+.pf-game strong { font:750 19px var(--heading); }
+.pf-game small { font-size:13px; color:#d5e6ff; }
+.pf-game>img { position:absolute; width:86px; right:12px; top:50%; transform:translateY(-50%); }
+.pf-metric .pf-prize { object-fit:contain; background:none; }
+.pf-metric:has(.pf-prize:not([hidden])) > span { max-width:67%; }
+.player-profile .pf-grid .upgrade-item[role=button] { border:1px solid #69789699; border-radius:15px; }
+.player-profile .pf-grid .upgrade-item:active { border-color:#ffcd00; }
+.inv-detail > img { padding:8px; border-radius:20px; border:1px solid #627491; background:#252b38; }
+.inv-confirm { margin-top:18px; }
+.inv-detail p { font-size:13px; color:#ffdb70; }
+.upgrade-page :is([data-funds],.upgrade-factor,.upgrade-chance) img { width:1em; height:1em; vertical-align:middle; margin-left:3px; }
+

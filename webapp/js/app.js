@@ -39,7 +39,7 @@ const labels = {
   case: 'Кейс',
   upgrade: 'Апгрейд',
   bonuses: 'Бонусы',
-  profile: 'Профиль'
+  inventory: 'Инвентарь', levels: 'Уровни', profile: 'Профиль'
 };
 
 
@@ -129,7 +129,7 @@ balanceButton?.addEventListener('click', () => {
         window.ShadropBalance.getDemoBalance();
 
     showNotice(
-        `Тестовый баланс: ${balance} ⭐`
+        `Тестовый баланс: ${balance} звёзд`
     );
 
 });
@@ -390,7 +390,8 @@ async function showSelectedPage(page) {
 
   /* ===== ПОКАЗЫВАЕМ НУЖНЫЙ КОНТЕЙНЕР ===== */
 
-  profileContainer.hidden = page !== 'profile';
+  const inProfile = ['profile','inventory','levels'].includes(page);
+  profileContainer.hidden = !inProfile;
   casesContainer.hidden = page !== 'cases';
   caseContainer.hidden = page !== 'case';
   upgradeContainer.hidden = page !== 'upgrade';
@@ -405,13 +406,13 @@ async function showSelectedPage(page) {
      ПРОФИЛЬ
   ======================================== */
 
-if (page === 'profile') {
+if (inProfile) {
 
   if (!profileLoaded) {
 
     const loaded = await loadPage(
       profileContainer,
-      'pages/profile.html?v=14',
+      'pages/profile.html?v=15',
       'profile'
     );
 
@@ -421,9 +422,9 @@ if (page === 'profile') {
 
   }
 
-  if (currentPage !== 'profile') return;
+  if (currentPage !== page) return;
 
-  window.renderShadropProfile?.();
+  window.renderShadropProfile?.(page);
 
   return;
 }

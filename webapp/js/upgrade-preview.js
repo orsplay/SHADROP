@@ -54,7 +54,7 @@
     function refreshWallet() {
       const balance = available();
       page.querySelectorAll("[data-funds]").forEach(node => {
-        node.textContent = formatPrice(balance) + " ★";
+        node.replaceChildren(formatPrice(balance), createStar());
       });
       stakeInput.max = balance;
       page.querySelectorAll("[data-amount]").forEach(button => {
@@ -150,7 +150,7 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = "upgrade-pick";
-          button.title = gift.name + " · " + formatPrice(gift.price) + " ★";
+          button.title = gift.name + " · " + formatPrice(gift.price) + " звёзд";
           button.setAttribute("aria-label", button.title);
           const image = new Image();
           image.alt = "";
@@ -217,7 +217,7 @@
         const name = document.createElement("span");
         name.textContent = gift.name;
         description.replaceChildren(name, price);
-        card.title = [gift.collection, gift.name, formatPrice(gift.price) + " ★"].filter(Boolean).join(" · ");
+        card.title = [gift.collection, gift.name, formatPrice(gift.price) + " звёзд"].filter(Boolean).join(" · ");
       } else {
         card.style.removeProperty("--rarity-color");
         icon.append(plusIcons[i]);
@@ -261,7 +261,7 @@
       range.step = inStars ? 1 : 0.1;
       if (inStars) {
         range.value = target.price;
-        factor.textContent = formatPrice(target.price) + " ★";
+        factor.replaceChildren(formatPrice(target.price), createStar());
       } else {
         factor.textContent = "×" + formatPrice(ratio);
         if (document.activeElement !== range) range.value = ratio;
@@ -392,7 +392,7 @@
         detail: { won, stake: gifts[0].price, prize: gifts[1].price,
           reward: won && !stake && !starMode() ? gifts[1] : null }
       }));
-      if (stake || (starMode() && won)) label.textContent += won ? " +" + formatPrice(gifts[1].price) + " ★" : " −" + formatPrice(stake) + " ★";
+      if (stake || (starMode() && won)) label.append(won ? " +" + formatPrice(gifts[1].price) : " −" + formatPrice(stake), createStar());
       if (!insufficient()) submit.textContent = "ПОВТОРИТЬ";
     });
 

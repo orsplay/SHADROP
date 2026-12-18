@@ -114,14 +114,27 @@
   const state = { items: [], achievements: 0, games: 0, wins: 0, best: 0, turnover: 0 };
   const amount = n => n.toLocaleString("ru-RU");
   const history = [];
-  const favorites = new WeakSet();
+  function price(value) {
+    const node = document.createElement("span");
+    const img = new Image();
+    img.src = "assets/icons/telegram-star.png";
+    img.className = "pf-star";
+    img.alt = "звёзд";
+    node.append(amount(value), " ", img);
+    return node;
+  }
   function inventoryCard(gift) {
     const card = window.ShadropGiftsUI.createGiftCard(gift);
     card.tabIndex = 0;
     card.setAttribute("role","button");
-    card.setAttribute("aria-label",gift.name + ", " + amount(gift.price) + " ★");
-    card.classList.toggle("pf-favorite",favorites.has(gift));
-    if (gift.demoReward) card.dataset.demo = "Демо";
+    card.setAttribute("aria-label",gift.name + ", " + amount(gift.price) + " звёзд");
+
+    if (gift.demoReward) {
+      const badge = document.createElement("span");
+      badge.className = "pf-demo-tag";
+      badge.textContent = "Демо";
+      card.append(badge);
+    }
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
     });
@@ -174,6 +187,15 @@
       playerBest: amount(state.best)
     };
     for (const [id,value] of Object.entries(values)) profile.querySelector("#"+id).textContent = value;
+    const prize = profile.querySelector(".pf-prize");
+    prize.hidden = !state.best;
+    profile.querySelector(".pf-game img").hidden = !state.best;
+    if (state.best) {
+      prize.src = state.bestImage || "assets/icons/telegram-star.png";
+      prize.alt = state.bestName || "Звёзды";
+      profile.querySelector("#bestGame").textContent = "Апгрейд";
+      profile.querySelector("#bestGameInfo").replaceChildren("Рекорд · ", price(state.best));
+    } else if (state.games) profile.querySelector("#bestGameInfo").textContent = "Побед пока нет";
     profile.querySelector("[data-empty]").hidden = Boolean(state.items.length);
     profile.querySelector("[data-preview]").replaceChildren(...state.items.slice(0,3).map(inventoryCard));
   }
@@ -189,7 +211,11 @@
     if (detail.won) {
       state.wins++;
       if (detail.reward) state.items.unshift({...detail.reward,demoReward:true});
-      state.best = Math.max(state.best,detail.prize);
+      if (detail.prize > state.best) {
+        state.best = detail.prize;
+        state.bestImage = detail.reward?.image;
+        state.bestName = detail.reward?.name;
+      }
     }
     paint();
   });
@@ -197,7 +223,7 @@
     const change = detail.balance - previousBalance;
     previousBalance = detail.balance;
     if (change) {
-      history.unshift([new Date().toLocaleTimeString("ru-RU"), (change>0?"+":"") + amount(change)+" ★"]);
+      history.unshift([new Date().toLocaleTimeString("ru-RU"), price((change>0?"+":"") + amount(change))]);
       if (history.length > 100) history.pop();
     }
     paint();
@@ -216,7 +242,7 @@
         const row = document.createElement("div");
         row.className = "pf-row";
         const b = document.createElement("strong");
-        b.textContent = value;
+        b.append(value);
         row.append(key,b);
         body.append(row);
       }
@@ -227,9 +253,50 @@
       if (tg?.openTelegramLink) tg.openTelegramLink(url);
       else window.open(url,"_blank","noopener,noreferrer");
     }
-    let query = "", order = "default", onlyFavorites = false;
+    const sub = profile.querySelector(".pf-subpage");
+    const content = sub.querySelector("[data-content]");
+    function levels() {
+      const current = profile.querySelector(".player-level").cloneNode(true);
+      current.querySelector("button").remove();
+      current.querySelector("[id]").removeAttribute("id");
+      content.append(current);
+      const title = document.createElement("h3");
+      title.textContent = "Рамки аватара";
+      content.append(title);
+      const names = {silver:"Серебро",blue:"Лазурь",gold:"Золото",violet:"Аметист",ruby:"Рубин"};
+      for (const [start,tier] of [...tiers].reverse()) {
+        const row = document.createElement("div");
+        row.className = "pf-box pf-tier";
+        const avatar = profile.querySelector(".player-avatar").cloneNode(true);
+        avatar.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+        avatar.dataset.tier = tier;
+        const active = tier === profile.querySelector(".player-avatar").dataset.tier;
+        row.classList.toggle("current",active);
+        const info = document.createElement("span");
+        info.textContent = active ? "Текущая" : "Ур. " + start;
+        row.append(avatar,names[tier],info);
+        content.append(row);
+      }
+    }
+    profile.showPage = page => {
+      if (dialog.open) dialog.close();
+      profile.dataset.page = page;
+      profile.querySelector(".pf-home").hidden = page !== "profile";
+      sub.hidden = page === "profile";
+      content.replaceChildren();
+      sub.querySelector("h2").textContent = page === "levels" ? "Уровни" : "Инвентарь";
+      if (page === "levels") levels();
+      if (page === "inventory") inventory();
+      window.scrollTo(0,0);
+    };
+    for (const [event,page] of [["profile:inventory","inventory"],["profile:level","levels"]]) {
+      document.addEventListener(event, () => {
+        if (profile.dataset.page === page && !profile.closest("[hidden]")) profile.showPage(page);
+      });
+    }
     function inventory() {
-      show("Инвентарь","");
+      const body = content;
+      let query = "", order = "default";
       if (!state.items.length) {
         body.append(profile.querySelector("[data-empty]").cloneNode(true));
         return;
@@ -242,63 +309,77 @@
             <option value="desc">Дороже</option><option value="asc">Дешевле</option>
           </select>
         </div>
-        <div class="inv-summary"><span></span><button>♥ Избранное</button></div>
+        <div class="inv-summary"><span></span><button data-pf="telegram">+ Добавить</button></div>
         <div class="pf-grid"></div>
         <p hidden>По этим условиям подарков нет</p>
         <button class="inv-more" hidden>Показать ещё</button>`;
       const input = body.querySelector("input"), sort = body.querySelector("select");
-      const filter = body.querySelector(".inv-summary button"), more = body.querySelector(".inv-more");
+      const more = body.querySelector(".inv-more");
       const list = body.querySelector(".pf-grid");
       input.value = query;
       sort.value = order;
       let limit = 30;
       function render() {
         const text = query.trim().toLowerCase();
-        const items = state.items.filter(g => (!onlyFavorites || favorites.has(g)) &&
+        const items = state.items.filter(g => 
           [g.name,g.collection].some(s => (s || "").toLowerCase().includes(text)));
         if (order !== "default") items.sort((a,b) => order === "desc" ? b.price-a.price : a.price-b.price);
-        filter.setAttribute("aria-pressed",onlyFavorites);
-        body.querySelector(".inv-summary span").textContent = giftCount(items.length) + " · " +
-          amount(items.reduce((n,g) => n + g.price,0)) + " ★";
+
+        body.querySelector(".inv-summary span").replaceChildren(giftCount(items.length) + " · ", price(items.reduce((n,g) => n + g.price,0)));
         list.replaceChildren(...items.slice(0,limit).map(inventoryCard));
         body.querySelector("p").hidden = !!items.length;
         more.hidden = limit >= items.length;
       }
       input.oninput = () => { query = input.value; limit = 30; render(); };
       sort.onchange = () => { order = sort.value; render(); };
-      filter.onclick = () => { onlyFavorites = !onlyFavorites; limit = 30; render(); };
+
       more.onclick = () => { limit += 30; render(); };
       render();
     }
 
     profile.addEventListener("inventory:inspect", ({detail:gift}) => {
-      const fromList = dialog.open;
+
       show("Подарок","");
       body.innerHTML = `
         <div class="inv-detail">
           <img alt=""><h3></h3><span></span><strong></strong>
-          <div class="pf-actions"><button>В апгрейд</button><button></button></div>
+          <div class="pf-actions"><button>В апгрейд</button><button>Продать</button><button>Вывести</button></div>
           <small>Для пробного апгрейда используется копия подарка.</small>
-          <button class="inv-more">Весь инвентарь</button>
+          <p role="status"></p>
         </div>`;
       body.querySelector("img").src = gift.image;
       body.querySelector("h3").textContent = gift.name;
       body.querySelector("span").textContent = [gift.collection, gift.demoReward && "Демо · до перезагрузки"].filter(Boolean).join(" · ");
-      body.querySelector("strong").textContent = amount(gift.price) + " ★";
-      const [play, favorite, back] = body.querySelectorAll("button");
-      function updateFavorite() {
-        favorite.textContent = favorites.has(gift) ? "♥ В избранном" : "♡ В избранное";
-        favorite.setAttribute("aria-pressed",favorites.has(gift));
-      }
-      updateFavorite();
-      favorite.onclick = () => {
-        if (favorites.has(gift)) favorites.delete(gift);
-        else favorites.add(gift);
-        updateFavorite();
-        paint(profile);
+      body.querySelector("strong").replaceChildren(price(gift.price));
+      const [play, sell, withdraw] = body.querySelectorAll("button");
+      const status = body.querySelector("p");
+      withdraw.onclick = () => {
+        status.textContent = gift.demoReward ? "Демо-подарки нельзя вывести." : "Вывод NFT пока не подключён.";
       };
-      if (fromList) back.textContent = "Назад";
-      back.onclick = fromList ? inventory : actions.inventory;
+      sell.onclick = () => {
+        if (!gift.demoReward) {
+          status.textContent = "Продажа реальных подарков пока не подключена.";
+          return;
+        }
+        show("Продать подарок?","Тестовые звёзды обнулятся при выходе из апгрейда. Подарок исчезнет из инвентаря.");
+        const buttons = document.createElement("div");
+        buttons.className = "pf-actions inv-confirm";
+        const confirm = document.createElement("button"), cancel = document.createElement("button");
+        confirm.append("Продать за ",price(gift.price));
+        cancel.textContent = "Отмена";
+        cancel.onclick = () => dialog.close();
+        confirm.onclick = () => {
+          const index = state.items.indexOf(gift);
+          const wallet = window.ShadropBalance;
+          const total = wallet.getDemoBalance() + gift.price;
+          if (index < 0 || !Number.isSafeInteger(total)) return show("Продажа недоступна","Проверь подарок и баланс.");
+          state.items.splice(index,1);
+          wallet.setDemoBalance(total);
+          profile.showPage(profile.dataset.page);
+        };
+        buttons.append(confirm,cancel);
+        body.append(buttons);
+      };
       play.disabled = !gift.image || !(gift.price > 0);
       play.onclick = () => {
         dialog.close();
@@ -308,21 +389,18 @@
     let toastTimer;
     const actions = {
       close: () => dialog.close(),
-      inventory() {
-        query = "";
-        order = "default";
-        onlyFavorites = false;
-        inventory();
-      },
+      inventory: () => showSelectedPage("inventory"),
+      levels: () => showSelectedPage("levels"),
+      home: () => showSelectedPage("profile"),
       stats: () => show("Статистика","Апгрейды за текущую сессию",[
         ["Игр сыграно",state.games],["Побед",state.wins],
         ["Доля побед",state.games ? Math.round(100*state.wins/state.games)+"%" : "—"],
-        ["Сумма ставок",amount(state.turnover)+" ★"],["Лучший выигрыш",amount(state.best)+" ★"]
+        ["Сумма ставок",price(state.turnover)],["Лучший выигрыш",price(state.best)]
       ]),
       history: () => show("История баланса",history.length ? "Изменения тестового баланса за сессию" : "За эту сессию операций пока нет.",history),
       deposit: () => show("Пополнение","Пополнение реальными звёздами пока недоступно. Тестовые звёзды можно добавить в разделе «Апгрейд» через «Мои подарки» → «С баланса»."),
       withdraw: () => show("Вывод","Тестовые звёзды нельзя вывести. Вывод реальных средств пока не подключён."),
-      fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 ★ и цели 100 ★ шанс равен 49%. Результат рассчитывается на устройстве."),
+      fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 звёзд и цели 100 звёзд шанс равен 49%. Результат рассчитывается на устройстве."),
       docs: () => show("Документы","Документы пока не опубликованы."),
       support: () => telegram(bot),
       telegram: () => telegram(bot),
@@ -343,7 +421,7 @@
     });
   }
 
-  window.renderShadropProfile = function () {
+  window.renderShadropProfile = function (page = "profile") {
 
     const profile = document.querySelector(
       ".player-profile"
@@ -427,6 +505,7 @@
     initProfileButtons(profile);
     paintLevel(profile);
     paint(profile);
+    profile.showPage(page);
 
   };
 

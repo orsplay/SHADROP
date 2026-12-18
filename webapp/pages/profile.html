@@ -1,5 +1,6 @@
 <section class="player-profile" aria-label="Профиль игрока">
 
+  <div class="pf-home">
   <!-- ===== ПОЛЬЗОВАТЕЛЬ ===== -->
 
   <div class="player-card__user">
@@ -34,6 +35,7 @@
       <span class="player-level__badge" id="playerLevel" aria-hidden="true">1</span>
       <span class="player-level__current">Уровень 1</span>
       <span class="player-level__xp-total">0/100</span>
+      <button data-pf="levels" aria-label="Открыть уровни">›</button>
     </div>
     <div class="player-level__track" role="progressbar" aria-label="Опыт до следующего уровня"
          aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
@@ -80,9 +82,15 @@
       <button class="pf-all" data-pf="stats" aria-label="Вся статистика">Все ›</button>
     </div>
     <div class="pf-metrics">
+      <div class="pf-box pf-game">
+        <span>Лучшая игра</span>
+        <strong id="bestGame">Нет побед</strong>
+        <small id="bestGameInfo">Сыграй первый раунд</small>
+        <img src="assets/icons/games/upgrade.png" alt="" hidden>
+      </div>
       <div class="pf-box pf-metric">
         <strong><span id="playerGifts">0</span></strong>
-        <span>Подарки</span><i class="pf-art pf-gift" aria-hidden="true"></i>
+        <span>Подарки</span><i class="pf-art pf-gem" aria-hidden="true"></i>
       </div>
       <div class="pf-box pf-metric">
         <strong><span id="playerAchievements">0</span></strong>
@@ -94,7 +102,7 @@
       </div>
       <div class="pf-box pf-metric">
         <strong><span id="playerBest">0</span><img class="pf-star" src="assets/icons/telegram-star.png" alt="звёзд"></strong>
-        <span>Лучший выигрыш</span><i class="pf-art pf-gem" aria-hidden="true"></i>
+        <span>Лучший выигрыш</span><img class="pf-art pf-prize" alt="" hidden>
       </div>
     </div>
   </section>
@@ -130,6 +138,11 @@
     </div>
     <div class="pf-row pf-legal"><span>© 2026 SHADROP</span><span>18+</span></div>
   </footer>
+  </div>
+  <section class="pf-subpage" hidden>
+    <header><button data-pf="home" aria-label="Назад в профиль">‹</button><h2></h2></header>
+    <div data-content></div>
+  </section>
   <dialog class="pf-modal" aria-labelledby="pf-title">
     <header class="pf-row"><h2 id="pf-title"></h2>
       <button aria-label="Закрыть" data-pf="close">×</button>
