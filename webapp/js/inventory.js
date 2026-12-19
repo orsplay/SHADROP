@@ -21,6 +21,41 @@
     return card;
   }
 
+  function giftDialog(parent,gift,upgrade,onSold){
+    const modal=document.createElement("dialog");
+    modal.className="gift-decision";
+    modal.innerHTML=`
+      <button class="gd-close" type="button" aria-label="Закрыть">×</button>
+      <img alt=""><h2></h2><p></p><div role="alert"></div>
+      <button class="gd-alt" type="button"></button>
+      <button class="gd-sell" type="button"></button>`;
+    const [close,alt,sell]=modal.querySelectorAll("button");
+    const title=upgrade?"Вы выиграли!":"Продать подарок?";
+    modal.setAttribute("aria-label",title);
+    modal.querySelector("img").src=gift.image;
+    modal.querySelector("h2").textContent=title;
+    modal.querySelector("p").textContent=[gift.collection,gift.name].filter(Boolean).join(" · ");
+    alt.textContent=upgrade?"Улучшить":"Отмена";
+    sell.textContent="Продать за "+window.ShadropWallet.label(gift.price);
+    close.onclick=()=>modal.close();
+    alt.onclick=()=>{modal.close();if(upgrade)upgrade(gift)};
+    modal.oncancel=e=>{if(sell.disabled)e.preventDefault()};
+    modal.onclose=()=>modal.remove();
+    sell.onclick=async()=>{
+      if(sell.disabled)return;
+      close.disabled=alt.disabled=sell.disabled=true;
+      try{
+        const result=await window.ShadropBalance.sell(gift.id);
+        modal.close();
+        onSold?.(result);
+      }catch{
+        modal.querySelector('[role=alert]').textContent="Ошибка связи. Повторите продажу.";
+        close.disabled=alt.disabled=sell.disabled=false;
+      }
+    };
+    parent.append(modal);
+    modal.showModal();
+  }
   function init({profile,content,dialog,body,show,paint}) {
     document.addEventListener("pointerdown", event => {
       const menu = content.querySelector(".inv-sort[open]");
@@ -102,21 +137,13 @@
       withdraw.disabled=true;
       sell.append(price(gift.price));
       sell.disabled=gift.price<=0;
-      sell.onclick=async()=>{
-        if(sell.disabled||!confirm("Продать «"+gift.name+"» за "+window.ShadropWallet.label(gift.price)+"?"))return;
-        sell.disabled=true;
-        status.textContent="Продаём…";
-        try{
-          const result=await window.ShadropBalance.sell(gift.id);
-          status.textContent=result.sold?"Продано · +"+window.ShadropWallet.label(result.sale_price):"Подарка уже нет в инвентаре.";
-          withdraw.disabled=true;
-        }catch{
-          status.textContent="Не удалось проверить продажу. Повторите запрос.";
-          sell.disabled=false;
-        }
-      };
+      sell.onclick=()=>giftDialog(document.body,gift,null,result=>{
+        if(!status.isConnected)return;
+        if(result.sold)dialog.close();
+        else status.textContent="Подарка уже нет в инвентаре.";
+      });
     });
     return inventory;
   }
-  window.ShadropInventory = {init,card:inventoryCard,giftCount};
+  window.ShadropInventory = {init,giftDialog,card:inventoryCard,giftCount};
 })();

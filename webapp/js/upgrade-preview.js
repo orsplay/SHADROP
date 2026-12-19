@@ -22,7 +22,7 @@
     let side = 1;
     let spinning = false;
     let activeMultiplier = null;
-    const RTP = 0.98;
+    const RTP = 0.975;
     let probability = 0;
     const prize = find(".upgrade-prize");
     const picks = find(".upgrade-picks");
@@ -395,7 +395,8 @@
       spinning=true;
       update();
       try{
-        const {won,position}=await wallet.upgrade({...params,request});
+        const result=await wallet.upgrade({...params,request},async(data)=>{
+        const {won,position}=data;
         if(current!==session)return;
         retry=null;
         const angle=1440+position*360;
@@ -409,6 +410,17 @@
         update();
         pointer.style.transform=end;
         reveal(won);
+        if(won&&params.gift){
+          const itemId="upgrade:"+wallet.getUser().id+":"+request;
+          const item=data.items.find(g=>g.gift_id===itemId);
+          if(item)window.ShadropInventory.giftDialog(page,item,gift=>select(0,gift));
+        }
+        });
+        if(current===session){
+          spinning=false;
+          submit.disabled=insufficient()||(source.type!=="balance"&&!result.items.some(g=>g.id===source.id));
+          submit.textContent=insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
+        }
       }catch(error){
         if(current!==session)return;
         spinning=false;

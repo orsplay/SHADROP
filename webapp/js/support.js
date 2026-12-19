@@ -112,7 +112,7 @@
     }finally{URL.revokeObjectURL(url)}
   }
   function showPhoto(msg,id){
-    const show=button("Открыть фото",async()=>{
+    const show=button("Загрузка…",async()=>{
       show.disabled=true;
       try{
         const {photo}=await window.ShadropBalance.request({action:"photo",message:id});
@@ -120,11 +120,15 @@
         img.alt="Фото к заявке";
         img.src="data:image/jpeg;base64,"+photo;
         await img.decode();
+        const list=msg.parentElement;
+        if(!list)return;
+        const stick=list.scrollHeight-list.scrollTop-list.clientHeight<60;
         show.replaceWith(img);
-        img.scrollIntoView({block:"nearest"});
+        if(stick)list.scrollTop=list.scrollHeight;
       }catch{show.disabled=false;show.textContent="Загрузить ещё раз"}
     });
     msg.append(show);
+    show.onclick();
   }
   function open(){
     layout();

@@ -52,7 +52,7 @@
             el.textContent = user ? balance.toLocaleString("ru-RU") : "—";
         });
     }
-    let generation=0,session, previous, pending=false, timer;
+    let settling=false,generation=0,session, previous, pending=false, timer;
     async function connect(){
         const init_data = window.Telegram?.WebApp?.initData;
         if(!init_data)throw Error("Открой приложение через Telegram.");
@@ -68,7 +68,7 @@
         timer=setInterval(sync,30000);
     }
     async function sync(){
-        if(document.hidden||pending||!session)return;
+        if(document.hidden||settling||pending||!session)return;
         pending=true;
         const current=generation;
         try{
@@ -79,6 +79,17 @@
         finally{pending=false}
     }
     document.addEventListener("visibilitychange",sync);
+    async function upgrade(cmd,animate){
+        if(settling)throw Error("busy");
+        settling=true;
+        const current=++generation;
+        try{
+            const data=await request({...cmd,action:"upgrade"});
+            try{await animate(data)}
+            finally{if(current===generation)apply(data)}
+            return data;
+        }finally{settling=false}
+    }
     async function transact(cmd){
         const data=await request(cmd);
         generation++;
@@ -113,6 +124,6 @@
             "balance:updated":{balance},"wallet:ready":{}
         }))document.dispatchEvent(new CustomEvent(name,{detail}));
     }
-    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,upgrade:cmd=>transact({...cmd,action:"upgrade"}),claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,connect,renderBalance});
+    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,upgrade,claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,connect,renderBalance});
     renderBalance();
 })();

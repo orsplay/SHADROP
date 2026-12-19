@@ -70,3 +70,6 @@ dialog.sd-help,dialog.sd-help:focus,dialog.sd-help:focus-visible{outline:none;bo
 .sd-help textarea::selection,.sd-help input::selection{background:#ffcd0040;color:white}
 .sd-help .sd-preview button{position:absolute;top:-7px;right:-7px;display:grid;place-items:center;width:25px;height:25px;padding:0;border-radius:50%;border:2px solid #0d1017;background:#343947;color:white;font:600 19px/1 Onest,sans-serif}
 .sd-preview button::before{content:"";position:absolute;inset:-8px}
+
+.sd-help section,.sd-help textarea,.sd-help{scrollbar-width:none}
+.sd-help section::-webkit-scrollbar,.sd-help textarea::-webkit-scrollbar,.sd-help::-webkit-scrollbar{display:none;width:0;height:0}
