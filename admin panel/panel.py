@@ -6,6 +6,7 @@ import re
 import secrets
 import sqlite3
 import time
+from threading import BoundedSemaphore
 
 from fastapi import APIRouter, HTTPException, Request, Response
 from fastapi.responses import FileResponse
@@ -30,13 +31,18 @@ def accounts():
         CREATE UNIQUE INDEX IF NOT EXISTS only_owner ON staff(owner) WHERE owner=1;
         CREATE TABLE IF NOT EXISTS sessions(
           token TEXT PRIMARY KEY, email TEXT, expires INTEGER);
+        CREATE TABLE IF NOT EXISTS disabled_staff(email TEXT PRIMARY KEY);
         CREATE TABLE IF NOT EXISTS attempts(ip TEXT, email TEXT, ts INTEGER);
         """)
         yield db
 
 
+_slots = BoundedSemaphore(2)
+
+
 def derive(password, salt):
-    return hashlib.scrypt(password.encode(), salt=salt, n=131072, r=8, p=1, maxmem=256*1024**2)
+    with _slots:
+        return hashlib.scrypt(password.encode(), salt=salt, n=131072, r=8, p=1, maxmem=256*1024**2)
 
 
 def add(email, password, owner=False):
@@ -69,7 +75,7 @@ def current(request, owner=False):
     check(request)
     with accounts() as db:
         row = db.execute("""SELECT email,owner FROM sessions JOIN staff USING(email)
-            WHERE token=? AND expires>?""",(token(request),time.time())).fetchone()
+            WHERE token=? AND expires>? AND email NOT IN (SELECT email FROM disabled_staff)""",(token(request),time.time())).fetchone()
     if not row:
         raise HTTPException(401)
     if owner and not row["owner"]:
@@ -109,7 +115,7 @@ def section_data(section: str, request: Request, response: Response, page: int=0
     response.headers["Cache-Control"]="no-store"
     if section=="staff":
         with accounts() as db:
-            return [list(r) for r in db.execute("SELECT email,owner FROM staff ORDER BY owner DESC,email")]
+            return [list(r) for r in db.execute("SELECT email,owner,email IN (SELECT email FROM disabled_staff) FROM staff ORDER BY owner DESC,email")]
     if section=="banners":
         return sorted(f.name for f in BANNERS.glob("banner-*.webp") if re.fullmatch(r"banner-[0-9]+[.]webp",f.name))
     queries={
@@ -149,6 +155,9 @@ def login(data: Credentials, request: Request, response: Response):
         raise HTTPException(401,"Неверная почта или пароль")
     key = secrets.token_urlsafe(32)
     with accounts() as db:
+        db.execute("BEGIN IMMEDIATE")
+        if db.execute("SELECT 1 FROM disabled_staff WHERE email=?", (email,)).fetchone():
+            raise HTTPException(403,"Доступ приостановлен. Обратитесь к владельцу.")
         db.execute("DELETE FROM attempts WHERE rowid=? AND ip=? AND email=?",(attempt,ip,email))
         db.execute("DELETE FROM sessions WHERE expires<=? OR token=?", (now,token(request)))
         db.execute("INSERT INTO sessions VALUES(?,?,?)",(hashlib.sha256(key.encode()).hexdigest(),email,now+28800))
@@ -178,6 +187,27 @@ def create(data: Credentials, request: Request):
     return {"ok":True}
 
 
+class AccessChange(BaseModel):
+    email: str
+    disabled: bool
+
+
+@router.post("/staff/access")
+def change_access(data: AccessChange, request: Request):
+    current(request, True)
+    with accounts() as db:
+        db.execute("BEGIN IMMEDIATE")
+        args = (data.email.strip().lower(),)
+        if not db.execute("SELECT 1 FROM staff WHERE email=? AND owner=0", args).fetchone():
+            raise HTTPException(403, "Можно менять доступ только сотрудникам")
+        if data.disabled:
+            db.execute("INSERT OR IGNORE INTO disabled_staff VALUES(?)", args)
+            db.execute("DELETE FROM sessions WHERE email=?", args)
+        else:
+            db.execute("DELETE FROM disabled_staff WHERE email=?", args)
+    return {"ok": True}
+
+
 @router.get("/api")
 def api(request: Request,response: Response,q: str="",page: int=0):
     user=current(request)
@@ -194,9 +224,9 @@ def overview(query, page):
         totals = [db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
                   for table in ("users", "inventory", "transactions")]
         rows = db.execute("""
-            SELECT u.telegram_id, u.username, u.first_name, b.demo_balance,
+            SELECT u.telegram_id, u.username, u.first_name,
                    u.last_login, (SELECT count(*) FROM inventory WHERE user_id=u.id) gifts
-            FROM users u LEFT JOIN balances b ON b.user_id=u.id
+            FROM users u
             WHERE instr(lower(coalesce(u.username,'')),lower(?)) OR instr(cast(u.telegram_id as text),?)
             ORDER BY u.last_login DESC,u.id DESC LIMIT 16 OFFSET ?
         """, (query, query, page * 15)).fetchall()

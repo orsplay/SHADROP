@@ -3,3 +3,5 @@
 *.session-journal
 /admin panel/private.sqlite3*
 __pycache__/
+
+/backend/shadrop.db*
