@@ -8,7 +8,7 @@
     if (page) render(page);
   }
   document.addEventListener("wallet:history", ({detail}) => {
-    entries = detail;
+    entries = detail.map(row=>row.currency==="USDT"?{...row,amount:row.amount*2/3}:row);
     refresh();
   });
   document.addEventListener("currency:changed",refresh);
@@ -18,7 +18,7 @@
     const find = sel => page.querySelector(sel);
     const wallet = window.ShadropBalance;
     find("[data-current]").replaceChildren(price(wallet.getBalance()));
-    const total = sign => entries.filter(row=>row.currency!=="USDT").reduce((sum,row) => sum + Math.max(0,sign*row.amount),0);
+    const total = sign => entries.reduce((sum,row) => sum + Math.max(0,sign*row.amount),0);
     find("[data-plus]").replaceChildren(price(total(1)));
     find("[data-minus]").replaceChildren(price(total(-1)));
     
@@ -37,7 +37,7 @@
         row.querySelector("small").textContent = new Date(entry.date).toLocaleString("ru-RU",{
           day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
         row.classList.toggle("income",income);
-        row.querySelector("strong").append(entry.currency==="USDT" ? (income?"+":"")+(entry.amount/100).toFixed(2)+" USDT" : price(Math.abs(entry.amount),income ? "+" : "−"));
+        row.querySelector("strong").append(price(Math.abs(entry.amount),income ? "+" : "−"));
         list.append(row);
       }
       if (!list.childElementCount) {

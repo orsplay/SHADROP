@@ -85,12 +85,12 @@
     function apply(data){
         window.ShadropSupport.lock(data);
         if(data.blocked||data.maintenance){previous=null;return}
-        const snapshot=JSON.stringify([data.user,data.items,data.history,data.balance]);
+        const snapshot=JSON.stringify([data.user?.telegram_id,data.user?.username,data.user?.first_name,data.user?.photo_url,data.user?.balance_thirds,data.items,data.history,data.balance]);
         if(previous===snapshot)return;
         if(!Number.isSafeInteger(data.user?.telegram_id)||!Number.isSafeInteger(data.balance)||data.balance<0)throw Error("Ошибка аккаунта");
         previous=snapshot;
         user=Object.freeze({...data.user,id:data.user.telegram_id});
-        balance=data.balance;
+        balance=Number.isSafeInteger(user.balance_thirds)?user.balance_thirds/3:data.balance;
         renderBalance();
         for(const [name,detail] of Object.entries({
             "profile:inventory":{items:data.items},"wallet:history":data.history,
