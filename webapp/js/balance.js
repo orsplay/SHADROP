@@ -85,7 +85,22 @@
         const current=++generation;
         try{
             const data=await request({...cmd,action:"upgrade"});
-            try{await animate(data)}
+            try{
+                if(current===generation){
+                    // The server already settled the round. Hide only the prize until reveal.
+                    const credit=data.won&&!cmd.gift?cmd.target:0;
+                    const remaining=data.user.balance_thirds-credit;
+                    const prizeId="upgrade:"+data.user.telegram_id+":"+cmd.request;
+                    const items=data.won&&cmd.gift?data.items.filter(g=>g.gift_id!==prizeId):data.items;
+                    previous=null;
+                    balance=remaining/3;
+                    user=Object.freeze({...user,balance_thirds:remaining,balance:Math.floor(balance),usdt_cents:Math.floor(remaining/2)});
+                    renderBalance();
+                    if(cmd.inventory)document.dispatchEvent(new CustomEvent("profile:inventory",{detail:{items}}));
+                    document.dispatchEvent(new CustomEvent("balance:updated",{detail:{balance}}));
+                }
+                await animate(data);
+            }
             finally{if(current===generation)apply(data)}
             return data;
         }finally{settling=false}

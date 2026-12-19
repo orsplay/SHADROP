@@ -395,7 +395,7 @@
       spinning=true;
       update();
       try{
-        const result=await wallet.upgrade({...params,request},async(data)=>{
+        await wallet.upgrade({...params,request},async(data)=>{
         const {won,position}=data;
         if(current!==session)return;
         retry=null;
@@ -425,8 +425,16 @@
         });
         if(current===session){
           spinning=false;
-          submit.disabled=insufficient()||(source.type!=="balance"&&!result.items.some(g=>g.id===source.id));
-          submit.textContent=insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
+          if(params.inventory||insufficient()){
+            gifts.fill(null);
+            cards.forEach(displayGift);
+            sourceTitle.textContent=giftTitle;
+            activeMultiplier=null;
+            cards[1].disabled=range.disabled=true;
+            controls.forEach(button=>button.disabled=true);
+            submit.disabled=true;
+          }else submit.disabled=false;
+          submit.textContent="УЛУЧШИТЬ";
         }
       }catch(error){
         if(current!==session)return;
