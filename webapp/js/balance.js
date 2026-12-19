@@ -57,6 +57,11 @@
         const init_data = window.Telegram?.WebApp?.initData;
         if(!init_data)throw Error("Открой приложение через Telegram.");
         const data=await send({init_data});
+        // Only use the avatar after the server verifies this Telegram launch.
+        try{
+            const photo=JSON.parse(new URLSearchParams(init_data).get("user"))?.photo_url;
+            if(photo)document.dispatchEvent(new CustomEvent("telegram:photo",{detail:photo}));
+        }catch{/* Telegram may omit the profile photo. */}
         session=data.session;
         apply(data);
         clearInterval(timer);

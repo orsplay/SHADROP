@@ -41,6 +41,7 @@
       img.dataset.avatarUrl = avatarUrl;
 
       img.decoding = "async";
+      img.referrerPolicy="no-referrer";
 
       img.onload = () => {
 
@@ -93,17 +94,25 @@
      АВАТАРКИ В МЕНЮ
   ======================================== */
 
+  let launchPhoto;
+  document.addEventListener("telegram:photo",({detail})=>{
+    launchPhoto=detail;
+    renderHeaderAvatars();
+  });
   function renderHeaderAvatars() {
 
     const user = getTelegramUser();
 
-    if (!user?.photo_url) return;
+    const url=user?.photo_url||launchPhoto;
+    if(!url)return;
+    const profilePhoto=document.getElementById("playerAvatar");
+    if(profilePhoto)loadAvatar(profilePhoto,url,document.getElementById("playerInitial"));
 
     document.querySelectorAll(
       ".telegram-user-photo"
     ).forEach((img) => {
 
-      loadAvatar(img, user.photo_url);
+      loadAvatar(img,url);
 
     });
 
@@ -306,7 +315,7 @@
 
     loadAvatar(
       avatarElement,
-      user?.photo_url,
+      user?.photo_url||launchPhoto,
       initialElement
     );
 

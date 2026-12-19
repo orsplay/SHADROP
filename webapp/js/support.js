@@ -178,7 +178,9 @@
           const img=make("img");
           img.alt="Выбранное фото";
           img.src="data:image/jpeg;base64,"+photo;
-          preview.append(img,button("Убрать",clearPhoto));
+          const remove=button("×",clearPhoto);
+          remove.setAttribute("aria-label","Убрать фото");
+          preview.append(img,remove);
           body.required=false;
         }catch{err.textContent="Выбери другое фото до 20 МБ."}
         finally{clip.disabled=send.disabled=false}
