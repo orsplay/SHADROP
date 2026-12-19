@@ -52,7 +52,7 @@
             el.textContent = user ? balance.toLocaleString("ru-RU") : "—";
         });
     }
-    let session, previous, pending=false, timer;
+    let generation=0,session, previous, pending=false, timer;
     async function connect(){
         const init_data = window.Telegram?.WebApp?.initData;
         if(!init_data)throw Error("Открой приложение через Telegram.");
@@ -65,11 +65,21 @@
     async function sync(){
         if(document.hidden||pending||!session)return;
         pending=true;
-        try{apply(await request({action:"state"}))}
+        const current=generation;
+        try{
+            const data=await request({action:"state"});
+            if(current===generation)apply(data);
+        }
         catch(error){if(error.status===401)session=null}
         finally{pending=false}
     }
     document.addEventListener("visibilitychange",sync);
+    async function upgrade(cmd){
+        const data=await request({...cmd,action:"upgrade"});
+        generation++;
+        apply(data);
+        return data.won;
+    }
     function request(cmd){return send({session,cmd})}
     async function send(payload){
         const response = await fetch(endpoint,{
@@ -97,6 +107,6 @@
             "balance:updated":{balance},"wallet:ready":{}
         }))document.dispatchEvent(new CustomEvent(name,{detail}));
     }
-    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,request,connect,renderBalance});
+    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,upgrade,request,connect,renderBalance});
     renderBalance();
 })();

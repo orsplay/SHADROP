@@ -8,6 +8,7 @@
   } catch {}
   const number=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:3});
   const value=(n,c=code)=>number(n*units[c][2]/100);
+  const funds=(n,c=code)=>(n*units[c][2]/100).toLocaleString("ru-RU",{maximumFractionDigits:1});
   const label=(n,c=code)=>value(n,c)+" "+(c==="GRAM"?c:units[c][1]);
   const icon=(c=code)=>"assets/icons/"+files[c];
   const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
@@ -76,11 +77,11 @@
     for(const button of root.querySelector(".wc-options").children){
       const c=button.dataset.currency;
       button.setAttribute("aria-pressed",c===code);
-      button.querySelector("b").textContent=value(stars,c);
+      button.querySelector("b").textContent=funds(stars,c);
     }
   }
 
-  const api={units,money,bind,value,label,icon,convert,raw,updateIcons,mount,display,
+  const api={funds,units,money,bind,value,label,icon,convert,raw,updateIcons,mount,display,
     template:`    <section data-list><div class="wc-options"></div>
       <button class="wc-primary" data-fund>Пополнить баланс</button>
     </section>

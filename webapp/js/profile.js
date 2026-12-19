@@ -126,7 +126,7 @@
   function paint(profile = document.querySelector(".player-profile")) {
     if (!profile) return;
     const values = {
-      playerBalance: window.ShadropWallet.value(window.ShadropBalance?.getBalance() || 0),
+      playerBalance: window.ShadropWallet.funds(window.ShadropBalance?.getBalance() || 0),
       inventoryCount: window.ShadropInventory.giftCount(state.items.length),
       inventoryValue: window.ShadropWallet.value(state.items.reduce((sum,gift) => sum + gift.price, 0)),
       playerGifts: amount(state.items.length),

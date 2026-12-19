@@ -40,7 +40,7 @@
     const rewardDialog = find("[data-reward-dialog]");
     const rewardInput = find("#reward-value");
     const starMode = () => gifts[1]?.type === "stars";
-    const maxReward = () => Number.MAX_SAFE_INTEGER - available() +
+    const maxReward = () => Math.floor(Number.MAX_SAFE_INTEGER/3) - available() +
       (gifts[0]?.type === "balance" ? Math.min(available(), gifts[0].price) : 0);
     const stakeInput = find("#stake-value");
     const inventory = find('[data-upgrade-sheet="inventory"]');
@@ -58,13 +58,26 @@
       button.onclick=()=>unit.open();
       field.before(button);
     }
+    const units=n=>Math.round(n*3);
+    const exact=n=>units(n)/3;
+    const readAmount=field=>exact(unit.raw(field.valueAsNumber));
+    const all=document.createElement("button");
+    all.type="button";
+    all.textContent="Всё";
+    const options=find(".stake-options");
+    options.style.gridTemplateColumns="repeat(5,minmax(0,1fr))";
+    options.append(all);
+    all.onclick=()=>{
+      stakeInput.value=unit.convert(available());
+      refreshWallet();
+    };
     function fields(){
       for(const field of [stakeInput,rewardInput]){
-        field.step=unit.convert(1);
+        field.step="any";
         field.inputMode="decimal";
       }
-      stakeInput.min=unit.convert(1);
-      stakeInput.placeholder="От "+unit.value(1);
+      stakeInput.min=unit.convert(1/3);
+      stakeInput.placeholder="От "+unit.value(1/3);
       find('label[for="stake-value"]').textContent="Ставка · "+unit.name;
       find('label[for="reward-value"]').textContent="Выигрыш · "+unit.name;
       stars.title="Выигрыш · "+unit.name;
@@ -76,15 +89,19 @@
     function refreshWallet() {
       const balance = available();
       page.querySelectorAll("[data-funds]").forEach(node => {
-        node.replaceChildren(unit.value(balance), createStar());
+        node.replaceChildren(unit.funds(balance), createStar());
       });
+      all.disabled=balance<=0;
       stakeInput.max = unit.convert(balance);
+      const stake=readAmount(stakeInput);
+      stakeInput.setCustomValidity(stakeInput.value && unit.convert(stake)!==stakeInput.valueAsNumber ?
+        "Ближайшая сумма: "+unit.value(stake) : "");
       page.querySelectorAll("[data-amount]").forEach(button => {
         button.disabled = Number(button.dataset.amount) > balance;
       });
       const apply = stakeDialog.querySelector(".stake-apply");
       apply.disabled = !stakeInput.validity.valid;
-      apply.textContent = !balance || unit.raw(stakeInput.valueAsNumber) > balance
+      apply.textContent = !balance || readAmount(stakeInput) > balance
         ? "Недостаточно средств" : "Выбрать сумму";
     }
     refreshWallet();
@@ -109,8 +126,10 @@
     }
     find(".stake-open").addEventListener("click", openStake);
     function setReward(price, preset = null) {
-      if (!gifts[0] || spinning || !Number.isSafeInteger(price) ||
+      if (!gifts[0] || spinning || !Number.isSafeInteger(units(price)) ||
           price <= gifts[0].price || price > maxReward()) return;
+      price=exact(price);
+      if(price<=gifts[0].price)return;
       select(1, {type:"stars", name:unit.name, price, rarity_color:"#ffcd00",
         image:unit.icon()}, preset);
     }
@@ -124,11 +143,16 @@
     rewardDialog.querySelector("form").onsubmit = event => {
       event.preventDefault();
       rewardInput.blur();
-      setReward(unit.raw(rewardInput.valueAsNumber));
+      setReward(readAmount(rewardInput));
       rewardDialog.close();
     };
     stakeDialog.querySelector("[data-stake-close]").onclick = () => stakeDialog.close();
     stakeInput.addEventListener("input", refreshWallet);
+    rewardInput.addEventListener("input",()=>{
+      const amount=readAmount(rewardInput);
+      rewardInput.setCustomValidity(rewardInput.value && unit.convert(amount)!==rewardInput.valueAsNumber ?
+        "Ближайшая сумма: "+unit.value(amount) : "");
+    });
     find(".stake-options").addEventListener("click", event => {
       if (!event.target.dataset.amount) return;
       stakeInput.value = unit.convert(+event.target.dataset.amount);
@@ -136,8 +160,8 @@
     });
     stakeDialog.querySelector("form").addEventListener("submit", event => {
       event.preventDefault();
-      const price = unit.raw(stakeInput.valueAsNumber);
-      if (spinning || !Number.isSafeInteger(price) || price < 1 || price > available()) return;
+      const price = readAmount(stakeInput);
+      if (spinning || !Number.isSafeInteger(units(price)) || price < 1/3 || price > available()) return;
 
       stakeInput.blur();
       select(0, {type:"balance", name:unit.name, price, rarity_color:"#ffcd00",
@@ -299,8 +323,8 @@
         button.setAttribute("aria-pressed", String(active));
       });
       range.disabled = !source || spinning || (inStars && limit < 1);
-      submit.disabled=true;
-      submit.textContent="УЛУЧШИТЬ";
+      submit.disabled=spinning||!valid||source.type!=="balance"||insufficient();
+      submit.textContent=spinning?"УЛУЧШАЕМ…":insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
     }
 
     function select(i, gift, preset = null) {
@@ -328,6 +352,7 @@
       if (!starMode()) return open(1);
       rewardInput.min = unit.convert(gifts[0].price + 1);
       rewardInput.max = unit.convert(maxReward());
+      rewardInput.setCustomValidity("");
       rewardInput.value = unit.convert(gifts[1].price);
       rewardDialog.showModal();
     });
@@ -358,6 +383,41 @@
       else autoPick(Number(range.value), null);
     });
 
+    let retry;
+    submit.addEventListener("click",async()=>{
+      if(spinning||submit.disabled)return;
+      const [source,target]=gifts;
+      const params={stake:units(source.price),target:units(target.price),
+        gift:starMode()?null:String(target.id)};
+      const key=JSON.stringify(params);
+      const request=retry?.key===key?retry.request:crypto.randomUUID();
+      const current=session;
+      spinning=true;
+      update();
+      try{
+        const won=await wallet.upgrade({...params,request});
+        if(current!==session)return;
+        retry=null;
+        if(!reduceMotion.matches){
+          const angle=won?0:180;
+          pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
+          const spin=pointer.animate([{transform:"translateX(-50%) rotate(0deg)"},{transform:"translateX(-50%) rotate("+(1080+angle)+"deg)"}],
+            {duration:1250,easing:"cubic-bezier(.15,.55,.18,1)"});
+          await spin.finished;
+        }
+        if(current!==session)return;
+        spinning=false;
+        update();
+        pointer.style.transform="translateX(-50%) rotate("+(won?0:180)+"deg)";
+        reveal(won);
+      }catch(error){
+        if(current!==session)return;
+        spinning=false;
+        retry={key,request};
+        update();
+        submit.textContent="ПОВТОРИТЬ ЗАПРОС";
+      }
+    });
     function leaveUpgrade() {
       session++;
       pointer.getAnimations().forEach(animation => animation.cancel());
@@ -380,8 +440,9 @@
 
     document.addEventListener("currency:changed",({detail})=>{
       const values=[stakeInput,rewardInput].map(field=>field.value ?
-        Math.round(Number(field.value.replace(",","."))*100/detail.previousRate) : null);
+        exact(Number(field.value.replace(",","."))*100/detail.previousRate) : null);
       fields();
+      rewardInput.setCustomValidity("");
       if(gifts[0]){
         rewardInput.min=unit.convert(gifts[0].price+1);
         rewardInput.max=unit.convert(maxReward());

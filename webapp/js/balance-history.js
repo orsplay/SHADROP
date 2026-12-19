@@ -8,7 +8,7 @@
     if (page) render(page);
   }
   document.addEventListener("wallet:history", ({detail}) => {
-    entries = detail.map(row=>row.currency==="USDT"?{...row,amount:row.amount*2/3}:row);
+    entries = detail.map(row=>row.currency==="USDT"?{...row,amount:row.amount*2/3}:row.currency==="THIRD"?{...row,amount:row.amount/3}:row);
     refresh();
   });
   document.addEventListener("currency:changed",refresh);

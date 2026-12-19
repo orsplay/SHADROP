@@ -40,14 +40,14 @@
   const form=find("form"), input=find("input"), submit=find("[type=submit]");
   const stars=()=>wallet.getBalance();
   function render(){
-    chip.querySelector(".balance-chip__amount").textContent=value(stars());
+    chip.querySelector(".balance-chip__amount").textContent=currency.funds(stars());
     coin.src=icon();
     coin.hidden=false;
     chip.title="Баланс · "+label(stars());
     chip.setAttribute("aria-label",chip.title+". Выбрать валюту");
     const balance=document.querySelector("#playerBalance");
     if(balance){
-      balance.textContent=value(stars());
+      balance.textContent=currency.funds(stars());
       balance.nextElementSibling.hidden=false;
       balance.nextElementSibling.src=icon();
     }
