@@ -12,6 +12,9 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent
+FRONTEND = ROOT.parent.parent / "SHADROP-ADMIN" / "frontend"
+if not (FRONTEND / "index.html").is_file():
+    FRONTEND = ROOT
 DB = ROOT.parent / "backend" / "shadrop.db"
 AUTH = ROOT / "private.sqlite3"
 router = APIRouter(prefix="/admin")
@@ -81,7 +84,7 @@ class Credentials(BaseModel):
 
 @router.get("", include_in_schema=False)
 def home():
-    return FileResponse(ROOT/"index.html", headers={"Cache-Control":"no-store",
+    return FileResponse(FRONTEND/"index.html", headers={"Cache-Control":"no-store",
         "Content-Security-Policy":"default-src 'none'; font-src 'self'; img-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"})
 
 
@@ -92,9 +95,9 @@ BANNERS = ROOT.parent/"webapp"/"assets"/"icons"/"banners"
 @router.get("/assets/{name}")
 def assets(name: str):
     if name == "style.css":
-        return FileResponse(ROOT/name,media_type="text/css",headers={"Cache-Control":"no-cache"})
+        return FileResponse(FRONTEND/name,media_type="text/css",headers={"Cache-Control":"no-cache"})
     if name in ("Onest.ttf","Unbounded.ttf","ScienceGothic.ttf"):
-        return FileResponse(ROOT/"fonts"/name)
+        return FileResponse(FRONTEND/"fonts"/name)
     if re.fullmatch(r"banner-[0-9]+[.]webp",name) and (BANNERS/name).is_file():
         return FileResponse(BANNERS/name)
     raise HTTPException(404)
@@ -232,5 +235,6 @@ if __name__ == "__main__":
     app.include_router(router)
     Timer(1,webbrowser.open,args=["http://127.0.0.1:8765/admin"]).start()
     uvicorn.run(app,host="127.0.0.1",port=8765,proxy_headers=False)
+
 
 
