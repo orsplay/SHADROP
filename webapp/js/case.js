@@ -12,7 +12,6 @@
 
   let activeCase = null;
   let multiplier = 1;
-  let demoMode = false;
   let spinning = false;
   let spinToken = 0;
 
@@ -242,41 +241,11 @@
       });
   }
 
-  /* ===== DEMO MODE ===== */
-
-  function updateDemoButton() {
-    const button = container()?.querySelector("#caseDemoButton");
-
-    if (!button) return;
-
-    button.classList.toggle("is-active", demoMode);
-    button.setAttribute("aria-pressed", String(demoMode));
+  function updatePrice(){
+    const root=container();
+    const button=root.querySelector("#caseOpenButton");
+    if(button){button.disabled=true;button.textContent="Открытие пока недоступно";}
   }
-
-  function updatePrice() {
-    const root = container();
-    if (!root || !activeCase) return;
-
-    const label = root.querySelector("#caseOpenLabel");
-    const price = root.querySelector("#caseOpenPrice");
-    const star = root.querySelector("#caseOpenStar");
-
-    if (demoMode) {
-      if (label) label.textContent = "Пробное открытие";
-      if (price) price.hidden = true;
-      if (star) star.hidden = true;
-    } else {
-      if (label) label.textContent = "Открыть за";
-
-      if (price) {
-        price.hidden = false;
-        ShadropWallet.bind(price,activeCase.price * multiplier);
-      }
-
-      if (star) star.hidden = false;
-    }
-  }
-
   function setSpinning(value) {
     spinning = value;
 
@@ -284,10 +253,7 @@
     if (!root) return;
 
     const open = root.querySelector("#caseOpenButton");
-    const demo = root.querySelector("#caseDemoButton");
-
-    if (open) open.disabled = value;
-    if (demo) demo.disabled = value;
+    if(open)open.disabled=true;
 
     root.querySelectorAll(".shadrop-multiplier")
       .forEach(button => {
@@ -301,229 +267,6 @@
     const overlay = container()?.querySelector("#caseWinOverlay");
     if (overlay) overlay.hidden = true;
   }
-
-  function giftWord(count) {
-    if (count === 1) return "подарок";
-    if (count >= 2 && count <= 4) return "подарка";
-    return "подарков";
-  }
-
-  function createWinCard(reward) {
-    const card = document.createElement("div");
-    card.className = "shadrop-win-multiple__item";
-    card.style.setProperty("--reward-color", colorOf(reward));
-
-    const img = document.createElement("img");
-    img.src = reward.image;
-    img.alt = reward.name;
-
-    const name = document.createElement("span");
-    name.className = "shadrop-win-multiple__name";
-    name.textContent = reward.name;
-
-    const value = createStarValue(
-      reward.value,
-      "shadrop-win-multiple__value"
-    );
-
-    card.append(img, name, value);
-    return card;
-  }
-
-  function showResults(winners) {
-    const root = container();
-    const overlay = root?.querySelector("#caseWinOverlay");
-
-    if (!overlay || !winners.length) return;
-
-    const first = winners[0];
-    const count = winners.length;
-
-    const modal = overlay.querySelector(".shadrop-win-modal");
-    const title = overlay.querySelector("#caseWinTitle");
-    const description = overlay.querySelector("#caseWinDescription");
-    const image = overlay.querySelector("#caseWinImage");
-    const name = overlay.querySelector("#caseWinName");
-    const rarity = overlay.querySelector("#caseWinRarity");
-    const multiple = overlay.querySelector("#caseWinMultiple");
-
-    if (modal) {
-      modal.style.setProperty("--win-color", colorOf(first));
-      modal.classList.toggle("is-multiple", count > 1);
-    }
-
-    // Заголовок без декоративной иконки.
-    overlay.querySelectorAll(".shadrop-win-sparkle")
-      .forEach(element => {
-        element.hidden = true;
-      });
-
-    if (title) {
-      title.textContent = count === 1
-        ? "Ваш подарок"
-        : `Выпало ${count} ${giftWord(count)}`;
-    }
-
-    if (description) {
-      description.textContent =
-        "Подарки при пробном открытии не добавляются в инвентарь";
-    }
-
-    if (image) {
-      image.src = first.image;
-      image.alt = first.name;
-    }
-
-    if (name) name.textContent = first.name;
-    if (rarity) rarity.textContent = rarityOf(first);
-
-    if (multiple) {
-      multiple.replaceChildren();
-      multiple.hidden = count === 1;
-
-      if (count > 1) {
-        winners.forEach(reward => {
-          multiple.appendChild(createWinCard(reward));
-        });
-      }
-    }
-
-    // Общая стоимость нескольких подарков.
-    let total = overlay.querySelector("#caseWinTotal");
-
-    if (!total && modal) {
-      total = document.createElement("div");
-      total.id = "caseWinTotal";
-      total.className = "shadrop-win-total";
-
-      const continueButton = modal.querySelector(
-        "#caseWinContinue"
-      );
-
-      if (continueButton) {
-        continueButton.before(total);
-      } else {
-        modal.appendChild(total);
-      }
-    }
-
-    if (total) {
-      total.replaceChildren();
-      total.hidden = count === 1;
-
-      if (count > 1) {
-        const label = document.createElement("span");
-        label.textContent = "Общая стоимость: ";
-
-        const value = createStarValue(
-          winners.reduce(
-            (sum, reward) => sum + Number(reward.value || 0),
-            0
-          ),
-          "shadrop-win-total__value"
-        );
-
-        total.append(label, value);
-      }
-    }
-
-    // При нескольких подарках скрываем большой первый.
-    const imageWrap = overlay.querySelector(
-      ".shadrop-win-image-wrap"
-    );
-
-    if (imageWrap) imageWrap.hidden = count > 1;
-    if (name) name.hidden = count > 1;
-    if (rarity) rarity.hidden = count > 1;
-
-    overlay.hidden = false;
-  }
-
-  /* ===== SPIN ===== */
-
-  async function spinRoulettes() {
-    if (spinning || !activeCase) return;
-
-    const root = container();
-    if (!root) return;
-
-    const roulettes = [
-      ...root.querySelectorAll(".shadrop-roulette")
-    ];
-
-    if (!roulettes.length) return;
-
-    closeModal();
-    setSpinning(true);
-
-    const token = ++spinToken;
-    const stake = demoMode ? 0 : activeCase.price * multiplier;
-    const winners = [];
-
-    roulettes.forEach(roulette => {
-      const winner = randomReward();
-      winners.push(winner);
-
-      const track = roulette.querySelector(
-        ".shadrop-roulette__track"
-      );
-
-      fillTrack(track, winner);
-      setPreviewPosition(track);
-    });
-
-    void root.offsetWidth;
-
-    await new Promise(resolve => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(resolve);
-      });
-    });
-
-    if (token !== spinToken) return;
-
-    roulettes.forEach((roulette, index) => {
-      const track = roulette.querySelector(
-        ".shadrop-roulette__track"
-      );
-
-      const viewport = roulette.querySelector(
-        ".shadrop-roulette__viewport"
-      );
-
-      const position = getPosition(
-        track,
-        viewport,
-        WIN_INDEX
-      );
-
-      const randomOffset = (Math.random() - 0.5) * 8;
-      const duration = SPIN_DURATION + index * 180;
-
-      track.style.transition =
-        `transform ${duration}ms cubic-bezier(0.12,0.7,0.12,1)`;
-
-      track.style.transform =
-        `translate3d(${position + randomOffset}px,0,0)`;
-    });
-
-    const totalDuration =
-      SPIN_DURATION + (roulettes.length - 1) * 180 + 150;
-
-    setTimeout(() => {
-      if (token !== spinToken) return;
-
-      setSpinning(false);
-      showResults(winners);
-      document.dispatchEvent(new CustomEvent("case:completed", {detail:{stake}}));
-
-      window.Telegram?.WebApp?.HapticFeedback
-        ?.notificationOccurred?.("success");
-
-    }, totalDuration);
-  }
-
-  /* ===== POSSIBLE REWARDS ===== */
 
   function renderRewards() {
     const grid = container()?.querySelector("#caseRewardsGrid");
@@ -575,17 +318,6 @@
         });
       });
 
-    root.querySelector("#caseDemoButton")
-      ?.addEventListener("click", () => {
-        if (spinning) return;
-
-        demoMode = !demoMode;
-        updateDemoButton();
-        updatePrice();
-      });
-
-    root.querySelector("#caseOpenButton")
-      ?.addEventListener("click", spinRoulettes);
 
     root.querySelector("#caseWinClose")
       ?.addEventListener("click", closeModal);
@@ -616,7 +348,6 @@
 
     activeCase = config;
     multiplier = 1;
-    demoMode = false;
 
     const root = container();
     if (!root) return;
@@ -633,7 +364,6 @@
     setSpinning(false);
 
     updateMultiplierButtons();
-    updateDemoButton();
     updatePrice();
 
     renderRoulettes();

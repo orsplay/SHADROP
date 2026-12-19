@@ -39,8 +39,6 @@
     const stakeDialog = find(".stake-dialog:not([data-reward-dialog])");
     const rewardDialog = find("[data-reward-dialog]");
     const rewardInput = find("#reward-value");
-    const credit = find("[data-credit-value]");
-    const creditButton = find("[data-credit]");
     const starMode = () => gifts[1]?.type === "stars";
     const maxReward = () => Number.MAX_SAFE_INTEGER - available() +
       (gifts[0]?.type === "balance" ? Math.min(available(), gifts[0].price) : 0);
@@ -48,7 +46,7 @@
     const inventory = find('[data-upgrade-sheet="inventory"]');
     const sourceTitle = cards[0].querySelector(".upgrade-card-title");
     const giftTitle = sourceTitle.textContent.trim();
-    const available = () => wallet.getDemoBalance();
+    const available = () => wallet.getBalance();
     const insufficient = () => gifts[0]?.type === "balance" && gifts[0].price > available();
 
     const unit=window.ShadropWallet;
@@ -65,8 +63,6 @@
         field.step=unit.convert(1);
         field.inputMode="decimal";
       }
-      credit.inputMode="decimal";
-      credit.placeholder="Сумма · "+unit.name;
       stakeInput.min=unit.convert(1);
       stakeInput.placeholder="От "+unit.value(1);
       find('label[for="stake-value"]').textContent="Ставка · "+unit.name;
@@ -92,8 +88,19 @@
         ? "Недостаточно средств" : "Выбрать сумму";
     }
     refreshWallet();
-    if (wallet.local) stakeDialog.querySelector("p").textContent = "Локальный режим. При перезагрузке приложения тестовый баланс обнулится.";
-    inventory.addEventListener("toggle", refreshWallet);
+    function drawInventory(){
+      refreshWallet();
+      const items=window.ShadropProfileData.state.items;
+      const panel=find('[data-upgrade-panel="inventory"]');
+      panel.querySelectorAll("[data-owned]").forEach(node=>node.remove());
+      panel.querySelector(".upgrade-inventory-empty").hidden=items.length>0;
+      for(const gift of items){
+        const card=window.ShadropInventory.card(gift,()=>{inventory.close();select(0,gift)});
+        card.dataset.owned=String(gift.id);
+        panel.append(card);
+      }
+    }
+    inventory.addEventListener("toggle", drawInventory);
     function openStake() {
       if (inventory.open) inventory.close();
       stakeInput.value = gifts[0]?.type === "balance" ? unit.convert(gifts[0].price) : "";
@@ -121,32 +128,6 @@
       rewardDialog.close();
     };
     stakeDialog.querySelector("[data-stake-close]").onclick = () => stakeDialog.close();
-    function canCredit() {
-      const n = unit.raw(credit.value.replace(",","."));
-      return /^\d+([.,]\d{1,3})?$/.test(credit.value) && Number.isSafeInteger(n) && n > 0 && Number.isSafeInteger(available() + n);
-    }
-    credit.oninput = () => { creditButton.disabled = !canCredit(); };
-    credit.onkeydown = event => {
-      if (event.key === "Enter") { event.preventDefault(); creditButton.click(); }
-    };
-    creditButton.onclick = async () => {
-      if (!canCredit()) return;
-      credit.blur();
-      creditButton.disabled = credit.disabled = true;
-      try {
-        await wallet.operate("credit",unit.raw(credit.value.replace(",",".")));
-      } catch (error) {
-        creditButton.disabled = !canCredit();
-        window.alert(error.message);
-        return;
-      } finally {
-        credit.disabled = false;
-      }
-      credit.value = "";
-      creditButton.disabled = true;
-      refreshWallet();
-      if (gifts[0]?.type === "balance") update();
-    };
     stakeInput.addEventListener("input", refreshWallet);
     find(".stake-options").addEventListener("click", event => {
       if (!event.target.dataset.amount) return;
@@ -318,9 +299,8 @@
         button.setAttribute("aria-pressed", String(active));
       });
       range.disabled = !source || spinning || (inStars && limit < 1);
-      submit.disabled = !valid || spinning || insufficient();
-      submit.textContent = spinning ? "ВРАЩЕНИЕ…" : insufficient() ? "НЕДОСТАТОЧНО СРЕДСТВ" : valid ? "УЛУЧШИТЬ" :
-        source && target ? "ВЫБЕРИ ЦЕЛЬ ДОРОЖЕ" : "УЛУЧШИТЬ";
+      submit.disabled=true;
+      submit.textContent="АПГРЕЙД ПОКА НЕДОСТУПЕН";
     }
 
     function select(i, gift, preset = null) {
@@ -344,10 +324,6 @@
       showCatalog(i === 1 ? gifts[0].price : 0);
     }
 
-    find("[data-upgrade-demo]").addEventListener("click", () => {
-      find('[data-upgrade-sheet="inventory"]').close();
-      open(0);
-    });
     cards[1].addEventListener("click", () => {
       if (!starMode()) return open(1);
       rewardInput.min = unit.convert(gifts[0].price + 1);
@@ -389,74 +365,30 @@
       spinning = false;
       activeMultiplier = null;
 
-      credit.value = stakeInput.value = rewardInput.value = "";
-      creditButton.disabled = true;
+      stakeInput.value = rewardInput.value = "";
       gifts.fill(null);
       cards.forEach(displayGift);
       refreshWallet();
       update();
     }
     page.addEventListener("upgrade:leave", leaveUpgrade);
-    page.addEventListener("upgrade:gift", e => select(0,e.detail));
+    page.addEventListener("upgrade:gift", e=>{
+      if(window.ShadropProfileData.state.items.includes(e.detail))select(0,e.detail);
+    });
     window.addEventListener("pagehide", leaveUpgrade);
 
-    submit.addEventListener("click", async () => {
-      if (spinning || !probability) return;
-      if (insufficient()) { update(); return; }
-      const round = session;
-      const stake = gifts[0].type === "balance" ? gifts[0].price : 0;
-      spinning = true;
-      update();
-      let result;
-      try {
-        result = await wallet.operate("round", gifts[0].price, {
-          source: stake ? "balance" : "gift", target:gifts[1].price, stars:starMode()
-        });
-      } catch (error) {
-        if (round !== session) return;
-        spinning = false;
-        refreshWallet();
-        update();
-        window.alert(error.message);
-        return;
-      }
-      if (round !== session) return;
-      const {position,won} = result;
-      // Zero degrees points down; the winning arc straddles zero.
-      const angle = 1440 + position * 360;
-
-      pointer.style.transformOrigin = "50% " + (pointer.offsetHeight + 1 - wheel.clientHeight / 2) + "px";
-      const end = "translateX(-50%) rotate(" + angle + "deg)";
-      const spin = pointer.animate({transform: ["translateX(-50%) rotate(0deg)", end]},
-        {duration: reduceMotion.matches ? 0 : 2400, easing:"cubic-bezier(.15,.55,.18,1)"});
-      await spin.finished.catch(() => {});
-      if (round !== session) return;
-
-      refreshWallet();
-      spinning = false;
-      update();
-      pointer.style.transform = end;
-      reveal(won);
-      document.dispatchEvent(new CustomEvent("upgrade:completed", {
-        detail: { won, stake: gifts[0].price, prize: gifts[1].price,
-          reward: won && !stake && !starMode() ? gifts[1] : null }
-      }));
-      if (stake || (starMode() && won)) label.append(unit.bind(document.createElement("span"),won?gifts[1].price:stake,won?" +":" −"), createStar());
-      if (!insufficient()) submit.textContent = "ПОВТОРИТЬ";
-    });
 
     document.addEventListener("currency:changed",({detail})=>{
-      const values=[credit,stakeInput,rewardInput].map(field=>field.value ?
+      const values=[stakeInput,rewardInput].map(field=>field.value ?
         Math.round(Number(field.value.replace(",","."))*100/detail.previousRate) : null);
       fields();
       if(gifts[0]){
         rewardInput.min=unit.convert(gifts[0].price+1);
         rewardInput.max=unit.convert(maxReward());
       }
-      [credit,stakeInput,rewardInput].forEach((field,i)=>{
+      [stakeInput,rewardInput].forEach((field,i)=>{
         field.value=values[i]>0?String(unit.convert(values[i])):"";
       });
-      creditButton.disabled=!canCredit();
       for(const gift of gifts) if(["balance","stars"].includes(gift?.type)){
         gift.name=unit.name; gift.image=unit.icon();
       }
@@ -470,7 +402,7 @@
         range.setAttribute("aria-valuetext",unit.label(+range.value));
       }
     });
-    document.addEventListener("demo-balance:updated",()=>{
+    document.addEventListener("balance:updated",()=>{
       refreshWallet();
       if(!spinning && gifts[0] && !wheel.dataset.result)update();
     });
@@ -482,7 +414,7 @@
         syncPicks(...gifts);
       },
       choose(gift) {
-        if (spinning || !gift.image || !(gift.price > 0)) return;
+        if (side!==1 || spinning || !gift.image || !(gift.price > 0)) return;
         if (side === 1 && (!gifts[0] || gift.price <= gifts[0].price)) return;
         select(side, gift);
         browser.close();

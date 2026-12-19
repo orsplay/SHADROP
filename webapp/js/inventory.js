@@ -12,12 +12,6 @@
     card.setAttribute("role","button");
     card.setAttribute("aria-label",gift.name + ", " + window.ShadropWallet.label(gift.price));
 
-    if (gift.demoReward) {
-      const badge = document.createElement("span");
-      badge.className = "pf-demo-tag";
-      badge.textContent = "Демо";
-      card.append(badge);
-    }
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
     });
@@ -37,7 +31,7 @@
       let query = "", order = "default";
       if (!state.items.length) {
         const empty = profile.querySelector("[data-empty]").cloneNode(true);
-        empty.querySelector("span").textContent = "Внеси тестовый NFT";
+        empty.querySelector("span").textContent = "Здесь появятся твои подарки";
         body.replaceChildren(empty);
         return;
       }
@@ -102,54 +96,9 @@
       const tint = gift.rarity_color || gift.rarityColor;
       if (tint && CSS.supports("color",tint)) body.querySelector(".inv-art").style.setProperty("--tint",tint);
       body.querySelector("h3").textContent = gift.name;
-      body.querySelector("span").textContent = [gift.collection, gift.demoReward && "Демо · до перезагрузки"].filter(Boolean).join(" · ");
-
-      const [sell, withdraw] = body.querySelectorAll("button");
-      sell.append(price(gift.price));
-      const status = body.querySelector("p");
-      withdraw.onclick = () => {
-        status.textContent = gift.demoReward ? "Демо-подарки нельзя вывести." : "Вывод NFT пока не подключён.";
-      };
-      sell.onclick = () => {
-        if (!gift.demoReward) {
-          status.textContent = "Продажа реальных подарков пока не подключена.";
-          return;
-        }
-        show("Продать подарок?","");
-        const payout = document.createElement("div");
-        payout.className = "inv-payout";
-        payout.append("На баланс придёт ", price(gift.price));
-        body.append(payout);
-        const buttons = document.createElement("div");
-        buttons.className = "pf-actions inv-confirm";
-        const confirm = document.createElement("button"), cancel = document.createElement("button");
-        confirm.textContent = "Продать";
-        cancel.textContent = "Оставить";
-        cancel.onclick = () => dialog.close();
-        confirm.onclick = async () => {
-          const index = state.items.indexOf(gift);
-          const wallet = window.ShadropBalance;
-          const total = wallet.getDemoBalance() + gift.price;
-          if (index < 0 || !Number.isSafeInteger(total)) return show("Продажа недоступна","Проверь подарок и баланс.");
-          if (gift.selling) return;
-          gift.selling = true;
-          confirm.disabled = cancel.disabled = true;
-          try {
-            await wallet.operate("sale",gift.price,gift.walletId?{gift_key:gift.walletId}:{});
-            const current = state.items.indexOf(gift);
-            if (current >= 0) state.items.splice(current,1);
-            paint(profile);
-            if (dialog.open && buttons.isConnected) profile.showPage(profile.dataset.page);
-            else if (profile.dataset.page === "inventory") profile.showPage("inventory");
-          } catch (error) {
-            if (dialog.open && buttons.isConnected) show("Продажа недоступна", error.message);
-          } finally {
-            delete gift.selling;
-          }
-        };
-        buttons.append(cancel,confirm);
-        body.append(buttons);
-      };
+      body.querySelector("span").textContent = gift.collection || "";
+      body.querySelector(".pf-actions").hidden=true;
+      body.querySelector("p").textContent="Продажа и вывод пока недоступны.";
     });
     return inventory;
   }

@@ -75,18 +75,6 @@
     xp=level===cap ? goal : spent-threshold(level);
   }
   let spent=0,nextAt=0,offset=0,busy=false,timer;
-  const key=()=>"shadrop.levels."+(ShadropBalance.getUser()?.id || window.Telegram?.WebApp?.initDataUnsafe?.user?.id || "local");
-  function save() {
-    try { localStorage.setItem(key(),JSON.stringify({nextAt})); } catch {}
-  }
-  function restore() {
-    try { return JSON.parse(localStorage.getItem(key())) || {}; } catch { return {}; }
-  }
-  document.addEventListener("wallet:ready",()=>{
-    if (!ShadropBalance.local) return;
-    nextAt=restore().nextAt||0;
-    refresh(level);
-  });
   document.addEventListener("levels:sync",({detail})=>{
     const changed=nextAt!==detail.nextAt;
     nextAt=detail.nextAt;
@@ -94,37 +82,7 @@
     if(changed) refresh(level);
   });
   const remaining=()=>Math.max(0,Math.ceil((nextAt-Date.now()-offset)/1000));
-  async function claim(page) {
-    if(busy || remaining()) return;
-    busy=true;
-    const note=page.querySelector(".lv-feedback");
-    note.textContent="";
-    rewards(page);
-    try {
-      const amount=daily[tier(level)];
-      if(ShadropBalance.local) {
-        if(restore().nextAt>Date.now()) throw Error("Обнови страницу для проверки награды");
-        await ShadropBalance.operate("credit",amount);
-        nextAt=Date.now()+86400000;
-        save();
-        rewards(page);
-      } else await ShadropBalance.operate("level_reward",amount,{demo_turnover:spent});
-      if(!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const card=page.querySelector(".lv-prize.current");
-        card?.animate([{filter:"brightness(1.7)",transform:"scale(.92)"},{transform:"scale(1.04)"},{transform:"scale(1)"}],{duration:480});
-        for(let i=0;card && i<10;i++){
-          const star=new Image();
-          star.src="assets/icons/telegram-star.png";
-          star.className="lv-spark";
-          star.alt="";
-          card.append(star);
-          const angle=i*Math.PI/5;
-          star.animate([{opacity:1},{transform:"translate("+Math.cos(angle)*55+"px,"+(Math.sin(angle)*46-28)+"px) scale(.3)",opacity:0}],{duration:650,easing:"ease-out"}).onfinish=()=>star.remove();
-        }
-      }
-    } catch(error) { note.textContent=error.message; }
-    finally { busy=false; if(!remaining()) rewards(page); }
-  }
+  function claim() {}
 
   function rewards(page) {
     const find=s=>page.querySelector(s);
@@ -145,7 +103,7 @@
     dialog.querySelector("button").onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
     find(".lv-info").onclick=()=>popup("Как получить награды?",
-      "В тестовом режиме уровень сбрасывается при перезагрузке. Ставки и платные открытия кейсов увеличивают оборот. Для уровня 2 нужно "+ShadropWallet.label(100)+", для уровня 100 — "+ShadropWallet.label(1000000)+".\n\nРаз в 24 часа можно получить тестовую награду за свой текущий ранг. Рамки открываются автоматически. После уровня 100 награда и значок остаются прежними до уровня 999.");
+      "Начисление наград за уровни пока недоступно.");
     const current=tier(level);
     let start=+grid.dataset.level===level ? +grid.dataset.start : Math.max(0,current-1);
     grid.dataset.level=level;
@@ -187,9 +145,7 @@
       const button=grid.querySelector(".current .lv-action");
       if(!button) return;
       const t=remaining();
-      button.disabled=busy||!!t;
-      button.textContent=t?[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,"0")).join(":"):busy?"…":"Получить";
-      button.setAttribute("aria-label",t?"До награды "+button.textContent:"Получить "+ShadropWallet.label(daily[current]));
+      button.disabled=true; button.textContent="Недоступно";
     }
     function tick(){
       updateButton();

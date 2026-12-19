@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from backend.database import init_db
-from backend.routes import auth, balance
+
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -34,8 +34,8 @@ app = FastAPI(
 
 # ===== API =====
 
-app.include_router(auth.router)
-app.include_router(balance.router)
+# Telegram sign-in and the player ledger are handled by shadrop-player.
+# Do not mount the retired SQLite simulation endpoints.
 
 admin_spec = spec_from_file_location("shadrop_admin", BASE_DIR / "admin panel" / "panel.py")
 admin = module_from_spec(admin_spec)

@@ -307,6 +307,7 @@ async function loadPage(container, path, key) {
 
 let pendingGift = null;
 window.openGiftUpgrade = gift => {
+  if(!window.ShadropProfileData.state.items.includes(gift))return;
   pendingGift = gift;
   document.querySelector('.nav-item[data-page="upgrade"]').click();
 };

@@ -2,7 +2,7 @@
   "use strict";
   const {price,amount} = window.ShadropProfileData;
   const names = {gram_in:"Пополнение · GRAM",gram_out:"Вывод · GRAM",stars_out:"Вывод · Звезды",gift_out:"Вывод · Подарок",level_reward:"Награда за уровень",credit:"Пополнение",sale:"Продажа подарка",stake:"Ставка",win:"Выигрыш"};
-  let entries = [], previous = 0;
+  let entries = [];
   function refresh() {
     const page = document.querySelector(".history-page");
     if (page) render(page);
@@ -11,22 +11,13 @@
     entries = detail;
     refresh();
   });
-  document.addEventListener("demo-balance:updated", ({detail}) => {
-    const delta = detail.balance - previous;
-    previous = detail.balance;
-    if (delta && window.ShadropBalance.local) {
-      entries.unshift({amount:delta,date:new Date(),type:detail.kind || (delta > 0 ? "Поступление" : "Списание")});
-      entries = entries.slice(0,100);
-      refresh();
-    }
-  });
   document.addEventListener("currency:changed",refresh);
   function render(root) {
     const price=window.ShadropWallet.money;
     const page = root.matches(".history-page") ? root : root.querySelector(".history-page");
     const find = sel => page.querySelector(sel);
     const wallet = window.ShadropBalance;
-    find("[data-current]").replaceChildren(price(wallet.getDemoBalance()));
+    find("[data-current]").replaceChildren(price(wallet.getBalance()));
     const total = sign => entries.reduce((sum,row) => sum + Math.max(0,sign*row.amount),0);
     find("[data-plus]").replaceChildren(price(total(1)));
     find("[data-minus]").replaceChildren(price(total(-1)));

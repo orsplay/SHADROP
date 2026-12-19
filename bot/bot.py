@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 TOKEN = os.getenv("BOT_TOKEN")
-WEB_APP_URL = os.getenv("DEMO_WEB_APP_URL")
+WEB_APP_URL = os.getenv("SHADROP_WEB_APP_URL", "https://orsplay.github.io/SHADROP/")
 
 if not TOKEN:
     raise RuntimeError("BOT_TOKEN не найден в .env")
@@ -45,7 +45,7 @@ async def start(message: Message):
         inline_keyboard=[
             [
                 InlineKeyboardButton(
-                    text="Открыть демо SHADROP",
+                    text="Открыть SHADROP",
                     web_app=WebAppInfo(
                         url=WEB_APP_URL
                     )
@@ -55,8 +55,7 @@ async def start(message: Message):
     )
 
     await message.answer(
-        "Добро пожаловать в SHADROP!\n\n"
-        "Демонстрационная версия приложения.",
+        "Добро пожаловать в SHADROP!",
         reply_markup=keyboard
     )
 

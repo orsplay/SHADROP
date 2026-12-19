@@ -11,8 +11,7 @@
 
   function getTelegramUser() {
 
-    return window.ShadropBalance?.getUser() ||
-      (window.ShadropBalance?.local ? tg?.initDataUnsafe?.user : null);
+    return window.ShadropBalance?.getUser() || null;
 
   }
 
@@ -127,7 +126,7 @@
   function paint(profile = document.querySelector(".player-profile")) {
     if (!profile) return;
     const values = {
-      playerBalance: amount(window.ShadropBalance?.getDemoBalance() || 0),
+      playerBalance: amount(window.ShadropBalance?.getBalance() || 0),
       inventoryCount: window.ShadropInventory.giftCount(state.items.length),
       inventoryValue: window.ShadropWallet.value(state.items.reduce((sum,gift) => sum + gift.price, 0)),
       playerGifts: amount(state.items.length),
@@ -159,22 +158,7 @@
     state.items = event.detail.items.filter(g => g && Number.isFinite(g.price) && g.price >= 0);
     paint();
   });
-  document.addEventListener("upgrade:completed", ({detail}) => {
-    state.games++;
-    state.turnover += detail.stake;
-    if (detail.won) {
-      state.wins++;
-      if (detail.stake > 0) state.bestMultiplier = Math.max(state.bestMultiplier, detail.prize / detail.stake);
-      if (detail.reward) state.items.unshift({...detail.reward,demoReward:true});
-      if (detail.prize > state.best) {
-        state.best = detail.prize;
-        state.bestImage = detail.reward?.image;
-        state.bestName = detail.reward?.name;
-      }
-    }
-    paint();
-  });
-  document.addEventListener("demo-balance:updated", () => paint());
+  document.addEventListener("balance:updated", () => paint());
 
   function initProfileButtons(profile) {
     if (profile.dataset.initialized) return;
@@ -226,7 +210,7 @@
       addgift: () => window.ShadropWallet.open("gift"),
       deposit: () => window.ShadropWallet.open(true),
       withdraw: () => window.ShadropWallet.open("withdraw"),
-      fair: () => show("Честная игра","В тестовом апгрейде шанс равен 98% от отношения стоимости ставки к стоимости цели. Например, для ставки 50 звёзд и цели 100 звёзд шанс равен 49%."),
+      fair: () => show("Честная игра","Игровые операции пока недоступны."),
       docs: () => show("Документы","Документы пока не опубликованы."),
       support: () => telegram(bot),
       telegram: () => telegram(bot),
@@ -284,7 +268,7 @@
           .filter(Boolean)
           .join(" ")
           .trim()
-      : "Тестовый игрок";
+      : "Игрок";
 
 
     if (nameElement) {
@@ -328,7 +312,7 @@
 
     /* ===== КНОПКИ ===== */
 
-    profile.querySelector(".pf-funds strong").textContent = window.ShadropBalance.local ? "Баланс" : "Тестовый баланс";
+    profile.querySelector(".pf-funds strong").textContent = "Баланс";
     initProfileButtons(profile);
     window.ShadropLevels.paint(profile);
     paint(profile);

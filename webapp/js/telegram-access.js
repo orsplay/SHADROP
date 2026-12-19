@@ -102,7 +102,10 @@
                 const retry = screen.querySelector("a");
                 retry.textContent = "Повторить";
                 retry.href = location.href;
-                retry.onclick = e => { e.preventDefault(); location.reload(); };
+                if(error.status===401){
+                    retry.textContent="Открыть бота";
+                    retry.href="https://t.me/"+BOT_USERNAME;
+                }else retry.onclick = e => { e.preventDefault(); location.reload(); };
                 return;
             }
             root.dataset.auth = "granted";
