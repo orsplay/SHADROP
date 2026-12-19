@@ -68,4 +68,16 @@ dialog.gift-decision[open]{display:flex;flex-direction:column;align-items:center
 .gift-decision [role=alert]:empty{display:none}
 dialog.gift-decision button{width:100%;padding:14px 8px;border:0;border-radius:22px;font:700 12px Unbounded;text-transform:uppercase;color:white;background:#2b3040}
 dialog.gift-decision button.gd-sell{background:#ffcd00;color:#0d1017}
-dialog.gift-decision button.gd-close{position:absolute;top:14px;right:14px;width:32px;height:32px;padding:0;font:500 22px Onest}
+dialog.gift-decision button.gd-close{position:absolute;top:14px;right:14px;width:32px;height:32px;padding:0;display:grid;place-items:center}
+
+dialog.gift-decision .gd-close svg{width:18px;height:18px;display:block}
+dialog.gift-decision button,.inv-detail .pf-actions button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+dialog.gift-decision button:active,.inv-detail .pf-actions button:enabled:active{opacity:1;filter:none;transform:none;box-shadow:none}
+dialog.gift-win{background:radial-gradient(ellipse 165px 138px at 50% 92px,#ffcd004a,transparent 90%),#161a24}
+dialog.gift-win img{filter:drop-shadow(0 6px 16px #ffbf0038)}
+@media(prefers-reduced-motion:no-preference){
+ dialog.gift-win[open]{animation:gift-arrival .36s cubic-bezier(.2,.8,.25,1) both}
+ dialog.gift-win[open]::backdrop{animation:gift-veil .32s ease-out both}
+ @keyframes gift-arrival{from{opacity:0;transform:translateY(22px) scale(.93)}to{opacity:1;transform:none}}
+ @keyframes gift-veil{from{opacity:0}to{opacity:1}}
+}

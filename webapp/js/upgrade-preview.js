@@ -413,7 +413,14 @@
         if(won&&params.gift){
           const itemId="upgrade:"+wallet.getUser().id+":"+request;
           const item=data.items.find(g=>g.gift_id===itemId);
-          if(item)window.ShadropInventory.giftDialog(page,item,gift=>select(0,gift));
+          if(item){
+            spinning=true;
+            submit.disabled=true;
+            if(!reduceMotion.matches)await new Promise(resolve=>setTimeout(resolve,950));
+            if(current!==session)return;
+            spinning=false;
+            window.ShadropInventory.giftDialog(page,item,gift=>select(0,gift));
+          }
         }
         });
         if(current===session){

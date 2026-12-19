@@ -24,8 +24,9 @@
   function giftDialog(parent,gift,upgrade,onSold){
     const modal=document.createElement("dialog");
     modal.className="gift-decision";
+    if(upgrade)modal.classList.add("gift-win");
     modal.innerHTML=`
-      <button class="gd-close" type="button" aria-label="Закрыть">×</button>
+      <button class="gd-close" type="button" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
       <img alt=""><h2></h2><p></p><div role="alert"></div>
       <button class="gd-alt" type="button"></button>
       <button class="gd-sell" type="button"></button>`;
