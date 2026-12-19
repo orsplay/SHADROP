@@ -405,7 +405,7 @@ if (inProfile) {
 
     const loaded = await loadPage(
       profileContainer,
-      'pages/profile.html?v=20',
+      'pages/profile.html?v=21',
       'profile'
     );
 

@@ -155,6 +155,7 @@
 
   document.addEventListener("profile:inventory", event => {
     if (!Array.isArray(event.detail?.items)) return;
+    if(event.detail.stats)Object.assign(state,event.detail.stats);
     state.items = event.detail.items.filter(g => g && Number.isFinite(g.price) && g.price >= 0);
     paint();
   });
@@ -201,6 +202,8 @@
     });
     let toastTimer;
     const actions = {
+      docs:()=>show("Правила SHADROP","Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле."),
+      fair:()=>show("Честная игра","Шанс апгрейда равен 98% × стоимость ставки ÷ стоимость цели. Сервер определяет результат до начала прокрутки. Ставка списывается при каждом апгрейде. При победе вы получаете выбранную награду. При продаже подарка вся указанная стоимость зачисляется на общий баланс."),
       close: () => dialog.close(),
       inventory: () => showSelectedPage("inventory"),
       levels: () => showSelectedPage("levels"),

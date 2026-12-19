@@ -97,8 +97,24 @@
       if (tint && CSS.supports("color",tint)) body.querySelector(".inv-art").style.setProperty("--tint",tint);
       body.querySelector("h3").textContent = gift.name;
       body.querySelector("span").textContent = gift.collection || "";
-      body.querySelector(".pf-actions button").append(price(gift.price));
-      for(const button of body.querySelectorAll(".pf-actions button"))button.disabled=true;
+      const [sell,withdraw]=body.querySelectorAll(".pf-actions button");
+      const status=body.querySelector('[role="status"]');
+      withdraw.disabled=true;
+      sell.append(price(gift.price));
+      sell.disabled=gift.price<=0;
+      sell.onclick=async()=>{
+        if(sell.disabled||!confirm("Продать «"+gift.name+"» за "+window.ShadropWallet.label(gift.price)+"?"))return;
+        sell.disabled=true;
+        status.textContent="Продаём…";
+        try{
+          const result=await window.ShadropBalance.sell(gift.id);
+          status.textContent=result.sold?"Продано · +"+window.ShadropWallet.label(result.sale_price):"Подарка уже нет в инвентаре.";
+          withdraw.disabled=true;
+        }catch{
+          status.textContent="Не удалось проверить продажу. Повторите запрос.";
+          sell.disabled=false;
+        }
+      };
     });
     return inventory;
   }

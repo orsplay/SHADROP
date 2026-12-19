@@ -82,7 +82,26 @@
     if(changed) refresh(level);
   });
   const remaining=()=>Math.max(0,Math.ceil((nextAt-Date.now()-offset)/1000));
-  function claim() {}
+  document.addEventListener("profile:inventory",({detail})=>{
+    if(!detail.stats||detail.stats.turnover===spent)return;
+    const previous=level,initial=initialized;
+    initialized=true;
+    updateSpent(detail.stats.turnover);
+    refresh(initial?previous:level);
+  });
+  let initialized=false;
+  async function claim(page){
+    if(busy||remaining())return;
+    busy=true;
+    const button=page.querySelector(".current .lv-action");
+    if(button)button.disabled=true;
+    try{await window.ShadropBalance.claim()}
+    catch{window.alert("Проверьте соединение и повторите запрос.")}
+    finally{
+      busy=false;
+      if(page.isConnected)rewards(page);
+    }
+  }
 
   function rewards(page) {
     const find=s=>page.querySelector(s);
@@ -102,7 +121,7 @@
     }
     dialog.querySelector("button").onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
-    find(".lv-info").disabled=true;
+    find(".lv-info").onclick=()=>popup("Уровни","Оборот складывается из ставок с баланса и стоимости подарков, использованных в апгрейде. Продажа подарков не увеличивает оборот.",level);
     const current=tier(level);
     let start=+grid.dataset.level===level ? +grid.dataset.start : Math.max(0,current-1);
     grid.dataset.level=level;
@@ -144,7 +163,8 @@
       const button=grid.querySelector(".current .lv-action");
       if(!button) return;
       const t=remaining();
-      button.disabled=true; button.textContent="Получить";
+      button.disabled=busy||t>0;
+      button.textContent=t?[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,"0")).join(":"):busy?"…":"Получить";
     }
     function tick(){
       updateButton();

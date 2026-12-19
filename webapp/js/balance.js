@@ -74,8 +74,8 @@
         finally{pending=false}
     }
     document.addEventListener("visibilitychange",sync);
-    async function upgrade(cmd){
-        const data=await request({...cmd,action:"upgrade"});
+    async function transact(cmd){
+        const data=await request(cmd);
         generation++;
         apply(data);
         return data;
@@ -95,7 +95,8 @@
     function apply(data){
         window.ShadropSupport.lock(data);
         if(data.blocked||data.maintenance){previous=null;return}
-        const snapshot=JSON.stringify([data.user?.telegram_id,data.user?.username,data.user?.first_name,data.user?.photo_url,data.user?.balance_thirds,data.items,data.history,data.balance]);
+        if(Number.isFinite(data.nextAt))document.dispatchEvent(new CustomEvent("levels:sync",{detail:data}));
+        const snapshot=JSON.stringify([data.user?.telegram_id,data.user?.username,data.user?.first_name,data.user?.photo_url,data.user?.balance_thirds,data.stats,data.items,data.history,data.balance]);
         if(previous===snapshot)return;
         if(!Number.isSafeInteger(data.user?.telegram_id)||!Number.isSafeInteger(data.balance)||data.balance<0)throw Error("Ошибка аккаунта");
         previous=snapshot;
@@ -103,10 +104,10 @@
         balance=Number.isSafeInteger(user.balance_thirds)?user.balance_thirds/3:data.balance;
         renderBalance();
         for(const [name,detail] of Object.entries({
-            "profile:inventory":{items:data.items},"wallet:history":data.history,
+            "profile:inventory":{items:data.items,stats:data.stats},"wallet:history":data.history,
             "balance:updated":{balance},"wallet:ready":{}
         }))document.dispatchEvent(new CustomEvent(name,{detail}));
     }
-    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,upgrade,request,connect,renderBalance});
+    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,upgrade:cmd=>transact({...cmd,action:"upgrade"}),claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,connect,renderBalance});
     renderBalance();
 })();
