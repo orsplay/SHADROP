@@ -44,6 +44,24 @@ body:has(.sd-help[open]){overflow:hidden}
 
 body:has(.sd-help[open])::before{content:"";position:fixed;inset:0 0 auto;height:var(--sd-cover);background:#0d1017;z-index:10000}
 body:has(.sd-help[open]) .screen .topbar{z-index:10001}
-.sd-gate .sd-mascot{filter:brightness(1.6) drop-shadow(0 0 16px #b5a2ff40)}
+.sd-gate .sd-mascot{background:radial-gradient(ellipse,#c3b4ff29,transparent 70%)}
 .sd-help[data-mode=new] form{padding-bottom:20vh}
 @media(max-height:650px){.sd-help[data-mode=new] form{padding-bottom:0}}
+
+dialog.sd-help,dialog.sd-help:focus,dialog.sd-help:focus-visible{outline:none;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.sd-help button:focus-visible{outline:2px solid #ffcd00;outline-offset:-2px}
+.sd-gate .sd-mascot svg{overflow:visible}
+.sd-help[data-mode=list] section button{border-radius:16px;padding:14px 12px;gap:10px}
+.sd-help[data-mode=list] section button small{font:500 13px Onest;color:#858ca0}
+.sd-help[data-mode=list] section button span{font:500 12px Unbounded;text-transform:uppercase}
+.sd-help[data-mode=list] section button strong{font:800 11px/1.5 Unbounded;text-transform:uppercase}
+.sd-help[data-mode=thread] form:not([hidden]){grid-template-columns:38px minmax(0,1fr) 44px;align-items:center;gap:6px}
+.sd-help[data-mode=thread] form button{display:grid;place-items:center;padding:0;width:44px;height:44px;border-radius:50%}
+.sd-help[data-mode=thread] form .sd-clip{color:#aab1c4;background:transparent;width:38px}
+.sd-help form svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sd-help[data-mode=thread] textarea{padding:12px 14px;height:46px;line-height:22px}
+.sd-preview{display:flex;align-items:center;gap:8px}
+.sd-preview:empty,.sd-help input[hidden]{display:none}
+.sd-preview img{width:66px;height:66px;object-fit:cover;border-radius:12px}
+.sd-preview button,.sd-help article button{width:auto;padding:9px 14px;font-size:13px;color:white}
+.sd-help article button,.sd-help article img{display:block;margin-top:8px;max-width:100%;border-radius:10px}

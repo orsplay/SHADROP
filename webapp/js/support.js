@@ -44,6 +44,11 @@
     box.className="sd-mascot";
     box.setAttribute("aria-hidden","true");
     img.alt="";
+    if(folder==="redo"){
+      img.src=matchMedia("(prefers-reduced-motion: reduce)").matches?"catalog_export/Resistance_Dog/models/Ghost_Rider.webp":"assets/icons/profile/ghost-rider.webp";
+      box.append(img);
+      return box;
+    }
     img.src="catalog_export/"+folder+"/base.webp";
     box.append(img);
     async function animate(){
@@ -88,6 +93,39 @@
   }
   let timer,version=0,back;
   chat.oncancel=e=>{e.preventDefault();back()};
+  async function compress(file){
+    if(file.size>20971520||!file.type.startsWith("image/")||file.type.includes("svg"))throw Error();
+    const image=new Image(),url=URL.createObjectURL(file);
+    try{
+      image.src=url;
+      await image.decode();
+      const canvas=make("canvas");
+      for(const size of [1440,1080,800,540]){
+        const ratio=Math.min(1,size/Math.max(image.naturalWidth,image.naturalHeight));
+        canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));
+        canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+        canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+        const jpeg=canvas.toDataURL("image/jpeg",.82).split(",")[1];
+        if(jpeg&&jpeg.length<=600000)return jpeg;
+      }
+      throw Error();
+    }finally{URL.revokeObjectURL(url)}
+  }
+  function showPhoto(msg,id){
+    const show=button("Открыть фото",async()=>{
+      show.disabled=true;
+      try{
+        const {photo}=await window.ShadropBalance.request({action:"photo",message:id});
+        const img=make("img");
+        img.alt="Фото к заявке";
+        img.src="data:image/jpeg;base64,"+photo;
+        await img.decode();
+        show.replaceWith(img);
+        img.scrollIntoView({block:"nearest"});
+      }catch{show.disabled=false;show.textContent="Загрузить ещё раз"}
+    });
+    msg.append(show);
+  }
   function open(){
     layout();
     if(!chat.open)chat.showModal();
@@ -109,6 +147,43 @@
     chat.setAttribute("aria-label",title.textContent);
     chat.replaceChildren(header,list,err);
     const form=make("form"),subject=make("input"),body=make("textarea"),send=make("button","Отправить");
+    let photo=null;
+    const file=make("input"),preview=make("div"),clip=button("",()=>file.click());
+    function clearPhoto(){
+      photo=null;
+      file.value="";
+      preview.replaceChildren();
+      body.required=true;
+    }
+    if(ticket){
+      file.type="file";
+      file.accept="image/*";
+      file.hidden=true;
+      preview.className="sd-preview";
+      clip.className="sd-clip";
+      clip.setAttribute("aria-label","Прикрепить фото");
+      clip.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 11 11 20a6 6 0 0 1-8-9l9-9a4 4 0 0 1 6 6L9 17a2 2 0 0 1-3-3l8-8"/></svg>';
+      send.setAttribute("aria-label","Отправить");
+      send.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>';
+      form.append(file,clip);
+      chat.append(preview);
+      file.onchange=async()=>{
+        const selected=file.files[0];
+        if(!selected)return;
+        clearPhoto();
+        send.disabled=clip.disabled=true;
+        err.textContent="";
+        try{
+          photo=await compress(selected);
+          const img=make("img");
+          img.alt="Выбранное фото";
+          img.src="data:image/jpeg;base64,"+photo;
+          preview.append(img,button("Убрать",clearPhoto));
+          body.required=false;
+        }catch{err.textContent="Выбери другое фото до 20 МБ."}
+        finally{clip.disabled=send.disabled=false}
+      };
+    }
     if(ticket||create){
       if(create){
         subject.setAttribute("aria-label","Тема");
@@ -125,22 +200,22 @@
       chat.append(form);
       form.onsubmit=e=>{
         e.preventDefault();
-        if(!body.value.trim()||create&&!subject.value.trim())return;
-        update({action:create?"new":"message",subject:subject.value.trim(),ticket,body:body.value.trim()});
+        if(send.disabled||!photo&&!body.value.trim()||create&&!subject.value.trim())return;
+        update({action:create?"new":"message",subject:subject.value.trim(),ticket,photo,body:body.value.trim()||"Фото"});
       };
     }else chat.append(button("Создать заявку",()=>view(null,true)));
     let last="",seq=0;
     async function update(cmd){
       if(!chat.open||id!==version){clearInterval(timer);return}
       if(!cmd&&(document.hidden||send.disabled))return;
-      if(cmd)send.disabled=true;
+      if(cmd){send.disabled=clip.disabled=true;body.readOnly=true}
       const call=++seq;
       try{
         const data=await window.ShadropBalance.request(cmd||{action:"tickets",ticket});
         if(!chat.open||id!==version||call!==seq)return;
         err.textContent="";
         if(cmd&&create)return view();
-        if(cmd)body.value="";
+        if(cmd){body.value="";clearPhoto()}
         const snapshot=JSON.stringify(data);
         if(snapshot===last)return;
         const bottom=!last||cmd||list.scrollHeight-list.scrollTop-list.clientHeight<50;
@@ -151,32 +226,33 @@
           if(!data.tickets.length){
             const center=make("div");
             center.className="sd-center";
-            center.append(art(chat,"Toy_Bear"),make("h2","Заявок пока нет"),make("p","Опиши проблему, и мы ответим здесь"));
+            center.append(art(chat,"redo"),make("h2","Заявок пока нет"),make("p","Опиши проблему, и мы ответим здесь"));
             list.append(center);
           }
           for(const t of data.tickets){
             const row=button("",()=>view(t.id));
             row.dataset.status=t.status;
-            row.append(make("small","#"+t.id+" · "+new Date(t.updated_at).toLocaleDateString("ru-RU")),make("span",statuses[t.status]),make("strong",t.subject));
+            row.append(make("small","#"+t.id+" • "+new Date(t.updated_at).toLocaleDateString("ru-RU")),make("span",statuses[t.status]),make("strong",t.subject));
             list.append(row);
           }
           return;
         }
         const t=data.tickets.find(t=>t.id===ticket);
-        title.textContent="#"+ticket+" · "+statuses[t.status];
+        title.textContent="Заявка #"+ticket+" "+statuses[t.status];
         list.append(make("h3",t.subject));
         form.hidden=t.status==="closed";
         for(const m of data.messages){
           const msg=make("article");
           if(!m.staff)msg.className="mine";
           msg.append(make("small",(m.staff?"Поддержка":"Вы")+" · "+new Date(m.created_at).toLocaleString("ru-RU")),make("p",m.body));
+          if(m.photo)showPhoto(msg,m.id);
           list.append(msg);
         }
         if(bottom)list.scrollTop=list.scrollHeight;
         if(t.status==="closed")list.append(make("p","Заявка закрыта"));
       }catch(e){
-        err.textContent=({slow:"Подожди несколько секунд.",limit:"Уже открыто пять заявок.",closed:"Заявка закрыта."})[e.message]||"Ошибка связи. Попробуй ещё раз.";
-      }finally{if(cmd)send.disabled=false}
+        err.textContent=({slow:"Подожди несколько секунд.",limit:photo?"Лимит фото на сутки исчерпан.":"Уже открыто пять заявок.",closed:"Заявка закрыта."})[e.message]||"Ошибка связи. Попробуй ещё раз.";
+      }finally{if(cmd){send.disabled=clip.disabled=false;body.readOnly=false}}
     }
     if(!create){
       update();
