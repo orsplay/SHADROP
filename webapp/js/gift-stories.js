@@ -125,7 +125,7 @@
     };
     show(0);
   }
-  window.ShadropStories={
+  window.ShadropStories={animation,
     stop:()=>stop(),render,
     template:`
       <div class="story" aria-label="Как внести подарок">
