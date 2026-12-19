@@ -78,7 +78,7 @@
         const data=await request({...cmd,action:"upgrade"});
         generation++;
         apply(data);
-        return data.won;
+        return data;
     }
     function request(cmd){return send({session,cmd})}
     async function send(payload){

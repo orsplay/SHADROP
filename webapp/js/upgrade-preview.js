@@ -323,7 +323,7 @@
         button.setAttribute("aria-pressed", String(active));
       });
       range.disabled = !source || spinning || (inStars && limit < 1);
-      submit.disabled=spinning||!valid||source.type!=="balance"||insufficient();
+      submit.disabled=spinning||!valid||(source.type==="balance"?insufficient():!window.ShadropProfileData.state.items.some(item=>item.id===source.id));
       submit.textContent=spinning?"УЛУЧШАЕМ…":insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
     }
 
@@ -387,7 +387,7 @@
     submit.addEventListener("click",async()=>{
       if(spinning||submit.disabled)return;
       const [source,target]=gifts;
-      const params={stake:units(source.price),target:units(target.price),
+      const params={inventory:source.type==="balance"?null:source.id,stake:units(source.price),target:units(target.price),
         gift:starMode()?null:String(target.id)};
       const key=JSON.stringify(params);
       const request=retry?.key===key?retry.request:crypto.randomUUID();
@@ -395,20 +395,19 @@
       spinning=true;
       update();
       try{
-        const won=await wallet.upgrade({...params,request});
+        const {won,position}=await wallet.upgrade({...params,request});
         if(current!==session)return;
         retry=null;
-        if(!reduceMotion.matches){
-          const angle=won?0:180;
-          pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
-          const spin=pointer.animate([{transform:"translateX(-50%) rotate(0deg)"},{transform:"translateX(-50%) rotate("+(1080+angle)+"deg)"}],
-            {duration:1250,easing:"cubic-bezier(.15,.55,.18,1)"});
-          await spin.finished;
-        }
+        const angle=1440+position*360;
+        pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
+        const end="translateX(-50%) rotate("+angle+"deg)";
+        const spin=pointer.animate({transform:["translateX(-50%) rotate(0deg)",end]},
+          {duration:reduceMotion.matches?0:2400,easing:"cubic-bezier(.15,.55,.18,1)"});
+        await spin.finished.catch(()=>{});
         if(current!==session)return;
         spinning=false;
         update();
-        pointer.style.transform="translateX(-50%) rotate("+(won?0:180)+"deg)";
+        pointer.style.transform=end;
         reveal(won);
       }catch(error){
         if(current!==session)return;
