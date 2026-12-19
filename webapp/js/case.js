@@ -244,7 +244,10 @@
   function updatePrice(){
     const root=container();
     const button=root.querySelector("#caseOpenButton");
-    if(button){button.disabled=true;button.textContent="Открытие пока недоступно";}
+    if(button){
+      button.disabled=true;
+      ShadropWallet.bind(root.querySelector("#caseOpenPrice"),activeCase.price*multiplier);
+    }
   }
   function setSpinning(value) {
     spinning = value;

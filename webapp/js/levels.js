@@ -102,8 +102,7 @@
     }
     dialog.querySelector("button").onclick=()=>dialog.close();
     dialog.onclick=e=>{if(e.target===dialog)dialog.close();};
-    find(".lv-info").onclick=()=>popup("Как получить награды?",
-      "Начисление наград за уровни пока недоступно.");
+    find(".lv-info").disabled=true;
     const current=tier(level);
     let start=+grid.dataset.level===level ? +grid.dataset.start : Math.max(0,current-1);
     grid.dataset.level=level;
@@ -145,7 +144,7 @@
       const button=grid.querySelector(".current .lv-action");
       if(!button) return;
       const t=remaining();
-      button.disabled=true; button.textContent="Недоступно";
+      button.disabled=true; button.textContent="Получить";
     }
     function tick(){
       updateButton();

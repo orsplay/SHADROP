@@ -97,8 +97,8 @@
       if (tint && CSS.supports("color",tint)) body.querySelector(".inv-art").style.setProperty("--tint",tint);
       body.querySelector("h3").textContent = gift.name;
       body.querySelector("span").textContent = gift.collection || "";
-      body.querySelector(".pf-actions").hidden=true;
-      body.querySelector("p").textContent="Продажа и вывод пока недоступны.";
+      body.querySelector(".pf-actions button").append(price(gift.price));
+      for(const button of body.querySelectorAll(".pf-actions button"))button.disabled=true;
     });
     return inventory;
   }

@@ -300,7 +300,7 @@
       });
       range.disabled = !source || spinning || (inStars && limit < 1);
       submit.disabled=true;
-      submit.textContent="АПГРЕЙД ПОКА НЕДОСТУПЕН";
+      submit.textContent="УЛУЧШИТЬ";
     }
 
     function select(i, gift, preset = null) {

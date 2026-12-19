@@ -210,8 +210,6 @@
       addgift: () => window.ShadropWallet.open("gift"),
       deposit: () => window.ShadropWallet.open(true),
       withdraw: () => window.ShadropWallet.open("withdraw"),
-      fair: () => show("Честная игра","Игровые операции пока недоступны."),
-      docs: () => show("Документы","Документы пока не опубликованы."),
       support: () => telegram(bot),
       telegram: () => telegram(bot),
       share: () => telegram("https://t.me/share/url?url="+encodeURIComponent(bot)+"&text="+encodeURIComponent("Присоединяйся к SHADROP!")),
