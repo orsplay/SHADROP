@@ -1,5 +1,6 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
+from importlib.util import module_from_spec, spec_from_file_location
 
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
@@ -35,6 +36,11 @@ app = FastAPI(
 
 app.include_router(auth.router)
 app.include_router(balance.router)
+
+admin_spec = spec_from_file_location("shadrop_admin", BASE_DIR / "admin panel" / "panel.py")
+admin = module_from_spec(admin_spec)
+admin_spec.loader.exec_module(admin)
+app.include_router(admin.router)
 
 
 @app.get("/api/health")
