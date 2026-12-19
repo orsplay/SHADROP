@@ -52,17 +52,43 @@
             el.textContent = user ? balance.toLocaleString("ru-RU") : "—";
         });
     }
+    let session, previous, pending=false, timer;
     async function connect(){
         const init_data = window.Telegram?.WebApp?.initData;
         if(!init_data)throw Error("Открой приложение через Telegram.");
+        const data=await send({init_data});
+        session=data.session;
+        apply(data);
+        clearInterval(timer);
+        timer=setInterval(sync,30000);
+    }
+    async function sync(){
+        if(document.hidden||pending||!session)return;
+        pending=true;
+        try{apply(await request({action:"state"}))}
+        catch(error){if(error.status===401)session=null}
+        finally{pending=false}
+    }
+    document.addEventListener("visibilitychange",sync);
+    function request(cmd){return send({session,cmd})}
+    async function send(payload){
         const response = await fetch(endpoint,{
             method:"POST", cache:"no-store",redirect:"error",credentials:"omit",
             headers:{"Content-Type":"application/json"},
-            body:JSON.stringify({init_data}),signal:AbortSignal.timeout(20000)
+            body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
         });
+        if(response.status===401&&payload.cmd)window.ShadropSupport.lock({expired:true});
+        if(response.status===409)throw Error((await response.json()).error);
         if(!response.ok)throw Object.assign(Error("Закрой приложение и открой его заново через Telegram."),{status:response.status});
-        const data=await response.json();
+        return response.json();
+    }
+    function apply(data){
+        window.ShadropSupport.lock(data);
+        if(data.blocked||data.maintenance){previous=null;return}
+        const snapshot=JSON.stringify([data.user,data.items,data.history,data.balance]);
+        if(previous===snapshot)return;
         if(!Number.isSafeInteger(data.user?.telegram_id)||!Number.isSafeInteger(data.balance)||data.balance<0)throw Error("Ошибка аккаунта");
+        previous=snapshot;
         user=Object.freeze({...data.user,id:data.user.telegram_id});
         balance=data.balance;
         renderBalance();
@@ -71,6 +97,6 @@
             "balance:updated":{balance},"wallet:ready":{}
         }))document.dispatchEvent(new CustomEvent(name,{detail}));
     }
-    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,connect,renderBalance});
+    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,request,connect,renderBalance});
     renderBalance();
 })();

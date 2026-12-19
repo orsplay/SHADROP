@@ -210,7 +210,7 @@
       addgift: () => window.ShadropWallet.open("gift"),
       deposit: () => window.ShadropWallet.open(true),
       withdraw: () => window.ShadropWallet.open("withdraw"),
-      support: () => telegram(bot),
+      support: () => window.ShadropSupport.open(),
       telegram: () => telegram(bot),
       share: () => telegram("https://t.me/share/url?url="+encodeURIComponent(bot)+"&text="+encodeURIComponent("Присоединяйся к SHADROP!")),
       async copy() {

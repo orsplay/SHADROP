@@ -15,6 +15,7 @@
     <div class="wc-grip" aria-hidden="true"></div>
     <header><button type="button" class="wc-back" aria-label="Назад" hidden>‹</button><h2 id="wc-title"></h2><button type="button" aria-label="Закрыть" data-close>×</button></header>
     <div class="wc-total"><small>Баланс</small><strong></strong></div>
+    <div class="sd-usdt"></div>
     ${currency.template}
     <form hidden>
       <div class="wc-tabs"><button type="button" data-tab="in">Пополнить</button><button type="button" data-tab="out">Вывести</button></div>
@@ -51,6 +52,15 @@
       balance.nextElementSibling.hidden=false;
       balance.nextElementSibling.src=icon();
     }
+    const funds=document.querySelector(".pf-funds");
+    if(funds && !funds.nextElementSibling?.classList.contains("sd-usdt")){
+      const line=document.createElement("div");
+      line.className="sd-usdt";
+      funds.after(line);
+    }
+    const usdtLabel=((wallet.getUser()?.usdt_cents||0)/100).toFixed(2)+" USDT";
+    find(".sd-usdt").textContent=usdtLabel;
+    if(funds)funds.nextElementSibling.textContent=usdtLabel;
     find(".wc-total strong").replaceChildren(money(stars()));
     find(".wc-total").style.setProperty("--tint",units[currency.code][3]);
     currency.display(modal,stars());
