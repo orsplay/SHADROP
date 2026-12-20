@@ -7,7 +7,7 @@
 
     const STAR_RATE = 0.016;
 
-    let balance = 0;
+    let balance = 0, rules = Object.freeze({});
 
     /* ===== TON → STARS ===== */
 
@@ -126,8 +126,9 @@
     function apply(data){
         window.ShadropSupport.lock(data);
         if(data.blocked||data.maintenance){previous=null;return}
+        rules=Object.freeze(data.rules||{});
         if(Number.isFinite(data.nextAt))document.dispatchEvent(new CustomEvent("levels:sync",{detail:data}));
-        const snapshot=JSON.stringify([data.user?.telegram_id,data.user?.username,data.user?.first_name,data.user?.photo_url,data.user?.balance_thirds,data.stats,data.items,data.history,data.balance]);
+        const snapshot=JSON.stringify([rules,data.user?.telegram_id,data.user?.username,data.user?.first_name,data.user?.photo_url,data.user?.balance_thirds,data.stats,data.items,data.history,data.balance]);
         if(previous===snapshot)return;
         if(!Number.isSafeInteger(data.user?.telegram_id)||!Number.isSafeInteger(data.balance)||data.balance<0)throw Error("Ошибка аккаунта");
         previous=snapshot;
@@ -139,6 +140,6 @@
             "balance:updated":{balance},"wallet:ready":{}
         }))document.dispatchEvent(new CustomEvent(name,{detail}));
     }
-    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getBalance:()=>balance,getUser:()=>user,upgrade,claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,connect,renderBalance});
+    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getRules:()=>rules,getBalance:()=>balance,getUser:()=>user,upgrade,claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,connect,renderBalance});
     renderBalance();
 })();

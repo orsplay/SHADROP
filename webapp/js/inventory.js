@@ -38,9 +38,12 @@
     modal.querySelector("p").textContent=[gift.collection,gift.name].filter(Boolean).join(" · ");
     alt.textContent=upgrade?"Улучшить":"Отмена";
     sell.textContent="Продать за "+window.ShadropWallet.label(gift.price);
+    const rules=window.ShadropBalance.getRules();
+    sell.disabled=rules.sale===false;
+    if(upgrade)alt.disabled=rules.upgrade===false||rules.gift_upgrade===false;
     close.onclick=()=>modal.close();
     alt.onclick=()=>{modal.close();if(upgrade)upgrade(gift)};
-    modal.oncancel=e=>{if(sell.disabled)e.preventDefault()};
+    modal.oncancel=e=>{if(close.disabled)e.preventDefault()};
     modal.onclose=()=>modal.remove();
     sell.onclick=async()=>{
       if(sell.disabled)return;
@@ -137,7 +140,7 @@
       const status=body.querySelector('[role="status"]');
       withdraw.disabled=true;
       sell.append(price(gift.price));
-      sell.disabled=gift.price<=0;
+      sell.disabled=gift.price<=0||window.ShadropBalance.getRules().sale===false;
       sell.onclick=()=>giftDialog(document.body,gift,null,result=>{
         if(!status.isConnected)return;
         if(result.sold)dialog.close();

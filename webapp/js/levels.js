@@ -163,7 +163,7 @@
       const button=grid.querySelector(".current .lv-action");
       if(!button) return;
       const t=remaining();
-      button.disabled=busy||t>0;
+      button.disabled=busy||t>0||window.ShadropBalance.getRules().daily===false;
       button.textContent=t?[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(n=>String(n).padStart(2,"0")).join(":"):busy?"…":"Получить";
     }
     function tick(){

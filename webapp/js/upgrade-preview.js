@@ -323,7 +323,10 @@
         button.setAttribute("aria-pressed", String(active));
       });
       range.disabled = !source || spinning || (inStars && limit < 1);
-      submit.disabled=spinning||!valid||(source.type==="balance"?insufficient():!window.ShadropProfileData.state.items.some(item=>item.id===source.id));
+      const rules=wallet.getRules();
+      const limited=rules.upgrade===false||(source&&((source.type!=="balance"&&rules.gift_upgrade===false)||
+        source.price<(rules.stake_min??0)||source.price>(rules.stake_max??Infinity)));
+      submit.disabled=spinning||!valid||limited||(source.type==="balance"?insufficient():!window.ShadropProfileData.state.items.some(item=>item.id===source.id));
       submit.textContent=spinning?"УЛУЧШАЕМ…":insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
     }
 
@@ -433,7 +436,7 @@
             cards[1].disabled=range.disabled=true;
             controls.forEach(button=>button.disabled=true);
             submit.disabled=true;
-          }else submit.disabled=false;
+          }else update();
           submit.textContent="УЛУЧШИТЬ";
         }
       }catch(error){
