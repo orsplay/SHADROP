@@ -1,0 +1,91 @@
+@media (min-width:860px) and (pointer:fine) {
+  .screen:has(> .sd-home:not([hidden]), > :is(#casesPageContainer,#casePageContainer,#upgradePageContainer,#profilePageContainer):not([hidden])) {
+    max-width: 1144px;
+    padding: calc(var(--header-height,84px) + 26px) 32px 48px;
+  }
+  .screen .sd-heading { font-size: 19px; }
+  .screen .sd-live-heading { font-size: 14px; }
+  .screen .sd-live { max-width:100%; min-width:0; margin-inline:0; }
+  .sd-home { gap:20px; }
+  .sd-home .sd-banner-carousel { aspect-ratio:3.85; border-radius:26px; }
+  .sd-banner-carousel .sd-banner-slide .sd-banner-copy { left:5%; gap:14px; }
+  .sd-banner-carousel .sd-banner-slide .sd-banner-copy h1 { font-size:clamp(24px,3vw,36px)!important; }
+  .sd-banner-carousel .sd-banner-slide .sd-banner-copy small { font-size:15px!important; }
+  .sd-banner-carousel .sd-banner-slide .sd-banner-copy button { font-size:13px!important; padding:12px 22px!important; }
+  .sd-home .sd-games { grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; padding:0; }
+  .sd-games .sd-game { aspect-ratio: .95; font-size:18px; padding-bottom:8%; }
+  .sd-games .sd-game-art { width:78%; left:11%; top:5%; }
+  .sd-game:enabled:hover .sd-game-art,.cases-page .case-card:hover .case-card__image { scale:1.04; }
+  .sd-game-art,.cases-page .case-card__image { transition:scale .18s ease; }
+
+  .screen .cases-page { gap:20px; }
+  .cases-page .cases-title { font-size:26px; }
+  .cases-page .cases-toolbar { gap:10px; }
+  .cases-page .cases-filters { gap:8px; }
+  .cases-page .cases-filters .cases-filter { font-size:12px; height:42px; padding-inline:20px; }
+  .cases-page .cases-tool { flex-basis:42px; height:42px; }
+  .cases-page .cases-grid { width:100%; margin:0; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; padding:0; }
+  .cases-page .cases-grid::before { display:none; }
+  .cases-page .case-card { padding:18px; gap:15px; border-radius:22px; background:#171b25; }
+  .cases-page .case-card__image { height:clamp(142px,16vw,196px); max-width:100%; object-fit:contain; }
+  .cases-page .case-card__name { font-size:15px; }
+  .cases-page .case-card__price { min-height:42px; font-size:13px; }
+  #casePageContainer .shadrop-case-rewards__grid { grid-template-columns:repeat(auto-fit,minmax(142px,1fr)); }
+  #casePageContainer :is(.shadrop-open-button,.shadrop-case-controls) { max-width:460px; margin-inline:auto; }
+
+  html:has(#upgradePageContainer:not([hidden]) .upgrade-page),
+  body:has(#upgradePageContainer:not([hidden]) .upgrade-page) { overflow:auto; }
+  .screen > #upgradePageContainer:not([hidden]) { position:static; width:100%; max-width:none; }
+  #upgradePageContainer .upgrade-page {
+    display:grid; grid-template-columns:minmax(0,1.08fr) minmax(370px,1fr);
+    grid-template-rows:auto auto 1fr repeat(5,max-content) 1fr; gap:10px 40px; align-items:center; padding-bottom:25px;
+  }
+  #upgradePageContainer .upgrade-page > :is(.sd-live-heading,.sd-live) { grid-column:1/-1; display:flex; }
+  #upgradePageContainer .upgrade-page > .sd-live { margin-bottom:18px; }
+  #upgradePageContainer .upgrade-brand { display:none; }
+  #upgradePageContainer .upgrade-wheel {
+    grid-area:3/1/10/2; --diameter:min(36vw,410px, max(310px,50vh)); margin:auto;
+  }
+  #upgradePageContainer .upgrade-page > :is(.upgrade-selection,.upgrade-filters,.upgrade-picks,.upgrade-submit,.upgrade-status) {
+    grid-column:2; min-width:0; margin:0;
+  }
+  #upgradePageContainer .upgrade-selection { grid-row:4; gap:12px; }
+  #upgradePageContainer .upgrade-selection .upgrade-select-card {
+    height:164px; border-radius:22px; padding:14px; grid-template-columns:1fr;
+    grid-template-rows:18px 1fr 21px; justify-items:center;
+  }
+  #upgradePageContainer .upgrade-selection .upgrade-card-title { justify-self:center; font-size:11px; }
+  #upgradePageContainer .upgrade-selection .upgrade-add { max-width:76px; max-height:76px; }
+  #upgradePageContainer .upgrade-selection .upgrade-add:not(:has(img)) { width:48px; height:48px; }
+  #upgradePageContainer .upgrade-selection .upgrade-card-description { justify-self:center; text-align:center; }
+  #upgradePageContainer .upgrade-filters { grid-row:5; }
+  #upgradePageContainer .upgrade-picks { grid-row:6; }
+  #upgradePageContainer .upgrade-submit { grid-row:7; }
+  #upgradePageContainer .upgrade-status { grid-row:8; }
+  #upgradePageContainer .upgrade-page > .upgrade-filters[hidden],
+  #upgradePageContainer .upgrade-filters[hidden] ~ .upgrade-picks { display:none!important; }
+  #upgradePageContainer .upgrade-page .upgrade-picks { height:64px; }
+  #upgradePageContainer .upgrade-submit { height:52px; border-radius:18px; font-size:15px; }
+  #upgradePageContainer .upgrade-page .upgrade-sheet[open] { max-width:660px; }
+
+  .player-profile .pf-home:not([hidden]) {
+    display:grid; grid-template-columns:minmax(330px, .87fr) minmax(0,1.13fr);
+    grid-template-areas:"user inventory" "level inventory" "wallet inventory" "invite stats" "links stats";
+    gap:18px 24px; align-items:start;
+  }
+  .pf-home > * { min-width:0; }
+  .pf-home .player-card__user { grid-area:user; }
+  .pf-home .player-level { grid-area:level; }
+  .pf-home .pf-wallet { grid-area:wallet; }
+  .pf-home .pf-inventory { grid-area:inventory; align-self:stretch; }
+  .pf-home .pf-stats { grid-area:stats; }
+  .pf-home .pf-invite { grid-area:invite; }
+  .pf-home footer { grid-area:links; }
+  .pf-home .pf-empty:not([hidden]) { min-height:208px; justify-content:center; }
+  .pf-home .pf-box { border-radius:20px; }
+  .pf-home .pf-metric { min-height:96px; }
+  .pf-home .pf-game { min-height:128px; }
+  .pf-home .pf-links button { min-height:50px; }
+  .pf-home .pf-links button:hover { color:#ffcd00; }
+  .player-profile .pf-subpage { width:100%; max-width:720px; margin-inline:auto; }
+}
