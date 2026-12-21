@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 TOKEN = os.getenv("BOT_TOKEN")
-WEB_APP_URL = os.getenv("SHADROP_WEB_APP_URL", "https://orsplay.github.io/SHADROP/")
+WEB_APP_URL = os.getenv("SHADROP_WEB_APP_URL", "https://shadrop.com/")
 
 if not TOKEN:
     raise RuntimeError("BOT_TOKEN не найден в .env")
