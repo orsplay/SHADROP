@@ -124,6 +124,7 @@
         if(!list)return;
         const stick=list.scrollHeight-list.scrollTop-list.clientHeight<60;
         show.replaceWith(img);
+        reader?.observe(img);
         if(stick)list.scrollTop=list.scrollHeight;
       }catch{show.disabled=false;show.textContent="Загрузить ещё раз"}
     });
@@ -135,9 +136,11 @@
     if(!chat.open)chat.showModal();
     view();
   }
+  let reader;
   function view(ticket=null,create=false){
     clearInterval(timer);
     stop(chat);
+    reader?.disconnect();
     chat.dataset.mode=create?"new":ticket?"thread":"list";
     const id=++version;
     const title=make("h2",create?"Новая заявка":ticket?"Заявка №"+ticket:"Поддержка");
@@ -210,7 +213,22 @@
         update({action:create?"new":"message",subject:subject.value.trim(),ticket,photo,body:body.value.trim()||"Фото"});
       };
     }else chat.append(button("Создать заявку",()=>view(null,true)));
-    let last="",seq=0;
+    let last="",seq=0,seen=0;
+    function markVisible(){
+      if(!ticket||!chat.open||id!==version||document.hidden)return;
+      const frame=list.getBoundingClientRect();
+      let latest=seen;
+      for(const row of list.querySelectorAll("[data-staff]")){
+        const box=row.getBoundingClientRect();
+        if(box.bottom>Math.max(0,frame.top)&&box.top<Math.min(innerHeight,frame.bottom)&&!row.querySelector("button"))
+          latest=Math.max(latest,Number(row.dataset.staff));
+      }
+      if(latest===seen)return;
+      const before=seen;
+      seen=latest;
+      window.ShadropBalance.request({action:"read",ticket,message:latest}).catch(()=>{if(seen===latest)seen=before});
+    }
+    if(ticket)reader=new IntersectionObserver(markVisible,{root:list});
     async function update(cmd){
       if(!chat.open||id!==version){clearInterval(timer);return}
       if(!cmd&&(document.hidden||send.disabled))return;
@@ -223,10 +241,11 @@
         if(cmd&&create)return view();
         if(cmd){body.value="";clearPhoto()}
         const snapshot=JSON.stringify(data);
-        if(snapshot===last)return;
+        if(snapshot===last)return markVisible();
         const bottom=!last||cmd||list.scrollHeight-list.scrollTop-list.clientHeight<50;
         last=snapshot;
         stop(chat);
+        reader?.disconnect();
         list.replaceChildren();
         if(!ticket){
           if(!data.tickets.length){
@@ -250,9 +269,13 @@
         for(const m of data.messages){
           const msg=make("article");
           if(!m.staff)msg.className="mine";
-          msg.append(make("small",(m.staff?"Поддержка":"Вы")+" · "+new Date(m.created_at).toLocaleString("ru-RU")),make("p",m.body));
+          msg.append(make("small",(m.staff?"Поддержка":"Вы")+" · "+new Date(m.created_at).toLocaleString("ru-RU")),make("p",m.photo&&m.body==="Фото"?"":m.body));
           if(m.photo)showPhoto(msg,m.id);
           list.append(msg);
+          if(m.staff){
+            msg.dataset.staff=m.id;
+            reader.observe(msg);
+          }
         }
         if(bottom)list.scrollTop=list.scrollHeight;
         if(t.status==="closed")list.append(make("p","Заявка закрыта"));
@@ -265,6 +288,6 @@
       timer=setInterval(()=>update(),10000);
     }
   }
-  chat.addEventListener("close",()=>{if(!chat.open){stop(chat);version++;clearInterval(timer)}});
+  chat.addEventListener("close",()=>{if(!chat.open){reader?.disconnect();stop(chat);version++;clearInterval(timer)}});
   window.ShadropSupport=Object.freeze({open,lock});
 })();
