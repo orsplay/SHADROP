@@ -126,11 +126,14 @@
     }
     async function land(position){
       const start=angle+((motion?.currentTime||0)%turnMs)*360/turnMs;
-      stopSpin();
+      // Hand off at the current angle without briefly restoring the previous result.
+      const pending=motion;
       const distance=1440+((position*360-start)%360+360)%360;
       const end=start+distance;
+      pointer.style.transform=transform(start);
       motion=pointer.animate({transform:[transform(start),transform(end)]},
-        {duration:reduceMotion.matches?0:2400,easing:"cubic-bezier(.15,.55,.18,1)",fill:"forwards"});
+        {duration:reduceMotion.matches?0:2400,easing:"cubic-bezier(.15,.55,.18,1)",fill:"both"});
+      pending?.cancel();
       const current=motion;
       await current.finished.catch(()=>{});
       if(motion===current){angle=position*360;stopSpin()}
@@ -393,6 +396,11 @@
         button.setAttribute("aria-pressed", String(active));
       });
       range.disabled = !source || spinning || (inStars && limit < 1);
+      syncSubmit();
+    }
+    function syncSubmit(){
+      const [source,target]=gifts;
+      const valid=source&&target&&units(target.price)>units(source.price);
       const rules=wallet.getRules();
       const limited=rules.upgrade===false||(source&&((source.type!=="balance"&&rules.gift_upgrade===false)||
         source.price<(rules.stake_min??0)||source.price>(rules.stake_max??Infinity)));
@@ -458,7 +466,8 @@
 
     let retry;
     submit.addEventListener("click",async()=>{
-      if(spinning||submit.disabled)return;
+      syncSubmit();
+      if(submit.disabled)return;
       const [source,target]=gifts;
       const params={inventory:source.type==="balance"?null:source.ids||source.id,stake:units(source.price),target:units(target.price),
         gift:starMode()?null:String(target.id)};
@@ -505,7 +514,7 @@
             controls.forEach(button=>button.disabled=true);
             submit.disabled=true;
           }
-          submit.textContent="УЛУЧШИТЬ";
+          syncSubmit();
         }
       }catch(error){
         if(current!==session)return;
@@ -564,6 +573,7 @@
     document.addEventListener("balance:updated",()=>{
       refreshWallet();
       if(!spinning && gifts[0] && !wheel.dataset.result)update();
+      else if(!spinning)syncSubmit();
     });
     update();
     return {
