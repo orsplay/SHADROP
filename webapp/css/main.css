@@ -1664,3 +1664,45 @@ body :is(
   font-family: var(--font-numbers) !important;
   font-variant-numeric: tabular-nums;
 }
+
+/* Desktop control bar */
+@media (min-width: 860px) and (pointer: fine) {
+  .screen .topbar {
+    top: 24px;
+    width: calc(100% - 16px);
+    max-width: 1280px;
+    height: 60px;
+    padding: 0 14px 0 19px;
+    border: 0;
+    background: rgb(28 31 38 / 88%);
+    box-shadow: inset 0 0 0 1px #ffffff08;
+    justify-content: space-between;
+  }
+  .screen .topbar-logo { font-size: 16px; }
+  .topbar .topbar-actions { gap: 10px; max-width: calc(50% - 190px); }
+  .topbar .balance-panel { height: 35px; padding-inline: 10px; background: #202531; }
+  .topbar .balance-chip { min-width: 0; }
+  .topbar .balance-chip__amount { font-size: 13px; white-space: nowrap; }
+  .topbar .profile-button { width: 35px; height: 35px; min-width: 35px; }
+  #bottomNav {
+    top: 29px;
+    bottom: auto;
+    z-index: 111;
+    width: 325px;
+    height: 50px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #bottomNav .nav-indicator { height: 100%; }
+  #bottomNav .nav-item { gap: 5px; font-size: 7.5px; }
+  #bottomNav .nav-item .nav-icon { width: 22px; height: 22px; }
+  #bottomNav .nav-item:not(.is-active) .nav-icon:not(.telegram-user-photo) { opacity: .68; }
+  #bottomNav .nav-item:not(.is-active) { color: #b7bac2; }
+  #bottomNav .nav-item:not(.is-active):hover { color: white; background: #ffffff0a; }
+  #bottomNav .nav-item:not(.is-active):hover .nav-icon:not(.telegram-user-photo) { opacity: 1; }
+  #bottomNav .nav-item:focus-visible { outline: 2px solid white; outline-offset: -3px; }
+}
