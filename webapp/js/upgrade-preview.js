@@ -139,6 +139,92 @@
       if(motion===current){angle=position*360;stopSpin()}
     }
 
+    const desktop = matchMedia("(min-width:860px) and (pointer:fine)");
+    let desk;
+    function setupDesktop(){
+      if(!desktop.matches){
+        desk?.remove();
+        desk=null;
+        return;
+      }
+      if(desk)return;
+      const root=document.createElement("div");
+      root.className="upgrade-desk";
+      root.innerHTML=`
+        <section><header><h2>Мои подарки</h2></header>
+          <div class="pf-grid" data-owned-grid></div></section>
+        <section><header><h2>Каталог улучшений</h2>
+          <input type="search" placeholder="Поиск подарка" aria-label="Поиск подарка или коллекции"></header>
+          <div class="pf-grid" data-target-grid></div>
+          <button type="button" class="desk-more">Показать ещё</button></section>`;
+      page.append(root);
+      const owned=root.querySelector("[data-owned-grid]"),targets=root.querySelector("[data-target-grid]");
+      const search=root.querySelector("input"),more=root.querySelector(".desk-more");
+      const balance=document.createElement("button");
+      balance.type="button";
+      balance.className="desk-balance";
+      page.append(balance);
+      balance.onclick=()=>{if(!spinning)openStake()};
+      let lastItems,lastCatalog,lastSource,lastUnit,limit=24;
+      function drawTargets(){
+        const q=search.value.trim().toLowerCase();
+        const matches=catalog.filter(g=>g.price>(gifts[0]?.price||0)&&(!q||(g.name+" "+g.collection).toLowerCase().includes(q)))
+          .sort((a,b)=>a.price-b.price);
+        targets.replaceChildren();
+        for(const gift of matches.slice(0,limit)){
+          const tile=window.ShadropInventory.card(gift,()=>select(1,gift));
+          tile.dataset.targetId=gift.id;
+          targets.append(tile);
+        }
+        if(!matches.length)targets.textContent=lastCatalog.length?"Нет подходящих подарков":"Загрузка каталога…";
+        more.hidden=matches.length<=limit;
+      }
+      function paint(){
+        const items=window.ShadropProfileData.state.items;
+        const source=gifts[0],currency=unit.name;
+        root.inert=balance.disabled=spinning;
+        balance.textContent="Поставить с баланса · "+unit.label(available());
+        if(lastItems!==items||currency!==lastUnit){
+          lastItems=items;
+          owned.replaceChildren();
+          for(const gift of items){
+            const tile=window.ShadropInventory.card(gift,()=>{
+              if(spinning)return;
+              const current=gifts[0];
+              const ids=new Set(!current||current.type==="balance"?[]:current.ids||[current.id]);
+              if(ids.has(gift.id))ids.delete(gift.id);
+              else if(ids.size<100)ids.add(gift.id);
+              const list=window.ShadropProfileData.state.items.filter(g=>ids.has(g.id));
+              if(!list.length){
+                gifts.fill(null);
+                activeMultiplier=null;
+                cards.forEach(displayGift);
+                update();
+              }else selectItems(list);
+            });
+            tile.dataset.itemId=gift.id;
+            owned.append(tile);
+          }
+          if(!items.length)owned.textContent="В инвентаре пока пусто. Можно поставить с баланса.";
+        }
+        if(lastCatalog!==catalog||lastSource!==source?.price||currency!==lastUnit){
+          lastCatalog=catalog;lastSource=source?.price;lastUnit=currency;limit=24;
+          drawTargets();
+        }
+        const ids=new Set((source?.ids||[source?.id]).map(String));
+        for(const tile of owned.children)tile.setAttribute("aria-pressed",String(ids.has(tile.dataset.itemId)));
+        targets.inert=!source;
+        for(const tile of targets.children)tile.setAttribute("aria-pressed",String(tile.dataset.targetId===String(gifts[1]?.id)));
+      }
+      search.oninput=()=>{limit=24;drawTargets();paint()};
+      more.onclick=()=>{limit+=24;drawTargets();paint()};
+      desk={paint,remove:()=>{root.remove();balance.remove()}};
+      paint();
+    }
+    desktop.addEventListener("change",setupDesktop);
+    document.addEventListener("profile:inventory",()=>{if(desk)queueMicrotask(()=>desk?.paint())});
+    setupDesktop();
+
     function drawInventory(){
       if(!inventory.open)return;
       refreshWallet();
@@ -171,12 +257,15 @@
         const list=current();
         if(!list.length||list.length!==selected.size)return drawInventory();
         inventory.close();
-        select(0,list.length===1?list[0]:{...list[0],ids:list.map(g=>g.id),name:"Подарки × "+list.length,
-          collection:"",price:list.reduce((s,g)=>s+g.price,0)});
+        selectItems(list);
       };
       sync();
     }
 
+    function selectItems(list){
+        select(0,list.length===1?list[0]:{...list[0],ids:list.map(g=>g.id),name:"Подарки × "+list.length,
+          collection:"",price:list.reduce((s,g)=>s+g.price,0)});
+    }
     inventory.addEventListener("toggle", drawInventory);
     function openStake() {
       if (inventory.open) inventory.close();
@@ -399,6 +488,7 @@
       syncSubmit();
     }
     function syncSubmit(){
+      desk?.paint();
       const [source,target]=gifts;
       const valid=source&&target&&units(target.price)>units(source.price);
       const rules=wallet.getRules();
@@ -549,6 +639,7 @@
       const values=[stakeInput,rewardInput].map(field=>field.value ?
         exact(Number(field.value.replace(",","."))*100/detail.previousRate) : null);
       fields();
+      desk?.paint();
       rewardInput.setCustomValidity("");
       if(gifts[0]){
         rewardInput.min=unit.convert(gifts[0].price+1);
@@ -579,6 +670,7 @@
     return {
       setCatalog(items) {
         catalog = items.filter(g => g.image && g.price > 0);
+        desk?.paint();
         lastBase = undefined;
         syncPicks(...gifts);
       },
