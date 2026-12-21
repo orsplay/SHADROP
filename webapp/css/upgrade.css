@@ -2140,3 +2140,16 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
     .stake-form { gap:7px; }
     .stake-form button, .stake-form input { padding-block:8px; }
 }
+
+.sd-live-heading i{background:#7fff00;border-radius:50%;width:7px;height:7px;display:inline-block}
+.sd-live .sd-live-card{flex:0 0 134px;height:40px;padding:4px 8px 4px 5px;border:0;background:#171a23;gap:6px}
+.sd-live .sd-live-card .sd-avatar{display:grid;place-items:center;flex:none;width:30px;height:30px;background:#30333c;color:white;font:700 12px Onest}
+.sd-live .sd-live-card b,.sd-live .sd-live-card small{text-transform:uppercase;letter-spacing:.02em;font:650 7px/1.45 Unbounded;color:white}
+.sd-live .sd-live-card small{font-size:6px;color:#a6afbf}
+.sd-live .sd-live-card>img{width:28px;height:28px;object-fit:contain;flex:none}
+.sd-live:empty:after{content:"Пока нет побед";font:500 12px Onest;color:#9da6b6}
+.upgrade-sheet .choose-stake{flex:none;padding:14px 10px;margin:10px 0 0;width:100%;border:0;border-radius:16px;background:#ffcd00;color:#11141a;font:700 12px Unbounded;text-transform:uppercase}
+.choose-stake:disabled{background:#282c37;color:#a3aab9}
+.upgrade-items [data-owned][aria-pressed=true]{outline:2px solid #ffcd00;outline-offset:-2px}
+.upgrade-items [data-owned][aria-pressed=true]:after{content:'✓';position:absolute;top:6px;right:6px;background:#ffcd00;color:#11141a;font:bold 14px Onest;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;z-index:3}
+.upgrade-pointer{will-change:transform}
