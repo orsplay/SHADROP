@@ -111,11 +111,12 @@
     inventory.append(choose);
     const selected=new Set();
     let angle=0, motion;
+    const turnMs=160;
     const transform=a=>"translateX(-50%) rotate("+a+"deg)";
     function startSpin(){
       pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
       if(!reduceMotion.matches)motion=pointer.animate({transform:[transform(angle),transform(angle+360)]},
-        {duration:600,iterations:Infinity,easing:"linear"});
+        {duration:turnMs,iterations:Infinity,easing:"linear"});
     }
     function stopSpin(reset=false){
       motion?.cancel();
@@ -124,13 +125,12 @@
       pointer.style.transform=transform(angle);
     }
     async function land(position){
-      const start=angle+((motion?.currentTime||0)%600)*.6;
+      const start=angle+((motion?.currentTime||0)%turnMs)*360/turnMs;
       stopSpin();
-      const distance=720+((position*360-start)%360+360)%360;
+      const distance=1440+((position*360-start)%360+360)%360;
       const end=start+distance;
-      const slope=1440/distance;
       motion=pointer.animate({transform:[transform(start),transform(end)]},
-        {duration:reduceMotion.matches?0:2400,easing:"cubic-bezier(.33,"+(.33*slope)+",.64,1)",fill:"forwards"});
+        {duration:reduceMotion.matches?0:2400,easing:"cubic-bezier(.15,.55,.18,1)",fill:"forwards"});
       const current=motion;
       await current.finished.catch(()=>{});
       if(motion===current){angle=position*360;stopSpin()}

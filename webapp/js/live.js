@@ -4,13 +4,33 @@ import {url,key} from './live-project.js'
 const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})
 const wins=new Map()
 const table='shadrop_live_wins'
-function caption(win){
+const colors=new Map()
+let loadingColors=false
+function loadColors(){
+ if(loadingColors||!window.ShadropGifts||![...wins.values()].some(win=>win.image))return
+ loadingColors=true
+ window.ShadropGifts.load().then(gifts=>{
+  for(const gift of gifts)if(gift.image)colors.set(gift.image.split('?')[0],gift.rarity_color)
+  draw()
+ }).catch(()=>{loadingColors=false})
+}
+function updateCard(item,win){
+ const caption=item.querySelector('small')
  if(win.amount_thirds!=null){
   const c=window.ShadropCurrency
-  return c?'+'+c.funds(win.amount_thirds/3)+' '+c.units[c.code][1]:'+'+(win.amount_thirds/3).toFixed(1)+' ★'
+  if(!c||caption.dataset.currency===c.code)return
+  caption.dataset.currency=c.code
+  const icon=new Image()
+  icon.src=c.icon()
+  icon.alt=c.units[c.code][0]
+  caption.replaceChildren('+'+c.funds(win.amount_thirds/3),icon)
+  return
  }
+ const art=item.lastElementChild
+ const color=colors.get(art.src.split('?')[0])
+ if(color)item.style.setProperty('--win-color',color)
  const m=Math.max(0,Math.floor((Date.now()-Date.parse(win.won_at))/60000))
- return !m?'Только что':m<60?m+' мин назад':m<1440?Math.floor(m/60)+' ч назад':Math.floor(m/1440)+' д назад'
+ caption.textContent=!m?'Только что':m<60?m+' мин назад':m<1440?Math.floor(m/60)+' ч назад':Math.floor(m/1440)+' д назад'
 }
 function card(win){
  const item=document.createElement('article')
@@ -26,19 +46,20 @@ function card(win){
   img.src=win.avatar
  }
  item.querySelector('b').textContent=win.player_name
- item.querySelector('small').textContent=caption(win)
  const art=item.lastElementChild
  art.src=win.image||'assets/icons/games/upgrade.png'
  art.alt=win.image?'Подарок':'Апгрейд'
+ updateCard(item,win)
  return item
 }
 function draw(){
+ loadColors()
  for(const feed of document.querySelectorAll('.sd-live')){
   for(const node of feed.children)if(!wins.has(Number(node.dataset.win)))node.remove()
   let cursor=feed.firstElementChild
   for(const win of wins.values()){
    if(Number(cursor?.dataset.win)===win.id){
-    cursor.querySelector('small').textContent=caption(win)
+    updateCard(cursor,win)
     cursor=cursor.nextElementSibling
    }else{
     const node=card(win)
