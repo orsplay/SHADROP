@@ -1240,7 +1240,7 @@ body {
 .screen .topbar {
   position: fixed;
   top: calc(
-    max(92px, calc(var(--tg-content-safe-area-inset-top, 0px) + var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)))) + 12px
+    max(var(--telegram-space,92px), calc(var(--tg-content-safe-area-inset-top, 0px) + var(--tg-safe-area-inset-top, env(safe-area-inset-top, 0px)))) + 12px
   );
   left: 50%;
   transform: translateX(-50%);
@@ -1738,3 +1738,5 @@ body [contenteditable]:not([contenteditable="false"]) * {
   user-select:text;
 }
 ::selection { background:#ffcd0040; color:inherit; }
+
+.web-browser { --telegram-space: 0px; }

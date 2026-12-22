@@ -146,7 +146,7 @@
         const script=document.createElement("script");
         script.src="https://oauth.telegram.org/js/telegram-login.js?6";
         script.onerror=()=>note.textContent="Не удалось загрузить Telegram. Обновите страницу.";
-        document.head.append(script);
+
         modal.querySelector(".sd-dismiss").onclick=()=>modal.close();
         modal.onclick=e=>{if(e.target===modal)modal.close()};
         modal.onchange=()=>submit.disabled=!!modal.querySelector("input:not(:checked)");
@@ -170,6 +170,7 @@
             if(root.classList.contains("web-guest")&&e.target.closest('.sd-enter,[data-page="profile"],.profile-button')){
                 e.stopImmediatePropagation();
                 e.preventDefault();
+                if(!script.isConnected)document.head.append(script);
                 modal.showModal();
             }
         },true);

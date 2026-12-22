@@ -20,19 +20,32 @@
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&family=Onest:wght@400;500;600;700;800&family=Russo+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 
 
   <!-- ===== TELEGRAM WEBAPP ===== -->
 
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script>
+    let miniLaunch = /[#?&]tgWebApp(Data|Version|Platform)=/.test(location.hash);
+    try {
+      if (miniLaunch) sessionStorage.setItem("sd.mini", "1");
+      else if (performance.getEntriesByType("navigation")[0]?.type === "reload")
+        miniLaunch = sessionStorage.getItem("sd.mini") === "1";
+      else sessionStorage.removeItem("sd.mini");
+    } catch {}
+    if (miniLaunch) {
+      document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');
+    } else {
+      document.documentElement.classList.add("web-browser");
+    }
+  </script>
 
 
   <!-- ===== ПОДКЛЮЧЕНИЕ ФАЙЛОВ ===== -->
 
   <script>
 
-    const version = "1.4.17.4";
+    const version = "1.4.17.5";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=${version}-pc10">
@@ -220,18 +233,6 @@
 
 </div>
 
-
-    <!-- ===== БАННЕР 3 ===== -->
-
-    <div class="sd-banner-slide">
-
-      <img
-        src="assets/icons/banners/banner-3.webp"
-        alt="Новости SHADROP"
-        draggable="false"
-      >
-
-    </div>
 
   </div>
 

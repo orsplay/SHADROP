@@ -112,7 +112,7 @@ html:not([data-auth="granted"]) .bottom-nav {
     font-size: 11px;
 }
 .web-guest .topbar-actions{display:none!important}
-.sd-enter,.sd-submit{background:#ffcd00;color:#101217;border:0;border-radius:32px;font:800 10px Unbounded,sans-serif;cursor:pointer;padding:11px 20px;margin-left:auto}
+.sd-enter,.sd-submit{background:#ffcd00;color:#101217;border:0;border-radius:32px;font:600 10px "Science Gothic",sans-serif;cursor:pointer;padding:11px 20px;margin-left:auto}
 .sd-login{margin:auto;padding:0;border:none;border-radius:24px;width:min(720px,94vw);max-height:90dvh;background:#171b25;color:white;font:15px Onest,sans-serif}
 .sd-login::backdrop{background:#05070ad9;backdrop-filter:blur(8px)}
 .sd-login article{display:grid;grid-template-columns:36% 1fr}
