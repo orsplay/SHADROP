@@ -2178,3 +2178,6 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 }
 .stake-entry input::-webkit-inner-spin-button { appearance:none }
 .upgrade-page .stake-done { padding:12px; border:0; background:#ffcd00; color:#10131a; font:700 12px Onest; border-radius:12px }
+
+.upgrade-page .stake-entry input:focus { background:#394156; outline:none; }
+.upgrade-page .stake-entry input[aria-invalid=true] { color:#ff8585; }

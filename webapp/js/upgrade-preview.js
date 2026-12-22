@@ -132,17 +132,13 @@
     inventory.querySelector(".stake-open").after(mobileRow);
     const choose=document.createElement("button");
     choose.type="button";
+    choose.textContent="Готово";
     choose.className="choose-stake";
     inventory.append(choose);
     const selected=new Set();
     let angle=0, motion;
-    const turnMs=145;
+
     const transform=a=>"translateX(-50%) rotate("+a+"deg)";
-    function startSpin(){
-      pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
-      if(!reduceMotion.matches)motion=pointer.animate({transform:[transform(angle),transform(angle+360)]},
-        {duration:turnMs,iterations:Infinity,easing:"linear"});
-    }
     function stopSpin(reset=false){
       motion?.cancel();
       motion=null;
@@ -150,15 +146,10 @@
       pointer.style.transform=transform(angle);
     }
     async function land(position){
-      const start=angle+((motion?.currentTime||0)%turnMs)*360/turnMs;
-      // Hand off at the current angle without briefly restoring the previous result.
-      const pending=motion;
-      const distance=1440+((position*360-start)%360+360)%360;
-      const end=start+distance;
-      pointer.style.transform=transform(start);
-      motion=pointer.animate({transform:[transform(start),transform(end)]},
-        {duration:reduceMotion.matches?0:2400,easing:"cubic-bezier(.17,.61,.33,1)",fill:"both"});
-      pending?.cancel();
+      pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
+      const distance=360+((position*360-angle)%360+360)%360;
+      motion=pointer.animate({transform:[transform(angle),transform(angle+distance)]},
+        {duration:reduceMotion.matches?0:1900,easing:"cubic-bezier(.12,.65,.25,1)",fill:"both"});
       const current=motion;
       await current.finished.catch(()=>{});
       if(motion===current){angle=position*360;stopSpin()}
@@ -173,6 +164,11 @@
         return;
       }
       if(desk)return;
+      const plus=document.createElement("span");
+      plus.className="upgrade-add desk-plus";
+      plus.setAttribute("aria-hidden","true");
+      plus.append(plusIcons[0].cloneNode(true));
+      prompt.querySelector("span").before(plus);
       const root=document.createElement("div");
       root.className="upgrade-desk";
       cards.forEach((card,i)=>{card.inert=true;if(!gifts[i])displayGift(card,i)});
@@ -273,7 +269,7 @@
         for(const tile of targets.children)tile.setAttribute("aria-pressed",String(tile.dataset.targetId===String(gifts[1]?.id)));
       }
       more.onclick=()=>{limit+=24;drawTargets();paint()};
-      desk={paint,pending:()=>extra(field)!==(gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0),remove:()=>{lifetime.abort();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
+      desk={paint,pending:()=>extra(field)!==(gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0),remove:()=>{lifetime.abort();plus.remove();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
       paint();
     }
     desktop.addEventListener("change",setupDesktop);
@@ -299,7 +295,7 @@
         const amount=extra(field);
         const total=list.reduce((sum,g)=>sum+g.price,amount);
         choose.disabled=!(total>0);
-        choose.textContent=Number.isFinite(total)?"Готово"+(total?" · "+unit.label(total):""):"Проверьте сумму";
+        field.setAttribute("aria-invalid",String(!Number.isFinite(amount)));
       }
       for(const gift of items){
         const card=window.ShadropInventory.card(gift,()=>{
@@ -518,7 +514,7 @@
       filters.hidden = !source;
       summary.hidden = !source || !target;
       prompt.hidden = Boolean(source && target);
-      prompt.querySelector("span").textContent = source ? "Выберите цель" : "Выберите подарок";
+      prompt.querySelector("span:not(.desk-plus)").textContent = source ? "Выберите цель" : "Выберите подарок";
       prize.hidden = !target;
       wheel.classList.toggle("awaiting-source", Boolean(target && !source));
       syncPicks(source, target);
@@ -634,7 +630,6 @@
       const current=session;
       spinning=true;
       update();
-      startSpin();
       try{
         await wallet.upgrade({...params,request},async(data)=>{
         const {won,position}=data;

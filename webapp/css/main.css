@@ -1706,3 +1706,17 @@ body :is(
   #bottomNav .nav-item:not(.is-active):hover .nav-icon:not(.telegram-user-photo) { opacity: 1; }
   #bottomNav .nav-item:focus-visible { outline: 2px solid white; outline-offset: -3px; }
 }
+
+/* Keep pointer focus quiet and keyboard navigation visible. */
+:where(button, input, select, textarea, a, [tabindex], [role="button"], [contenteditable]) {
+  -webkit-tap-highlight-color:transparent;
+}
+:is(input, textarea, select, [contenteditable]):focus,
+:is(button, a, [tabindex], [role="button"]):focus:not(:focus-visible) {
+  outline:none;
+}
+:is(input, textarea, [contenteditable]):focus { caret-color:#ffcd00; }
+:where(button, a, [tabindex], [role="button"], select):focus-visible {
+  outline:2px solid #ffcd00;
+  outline-offset:-2px;
+}
