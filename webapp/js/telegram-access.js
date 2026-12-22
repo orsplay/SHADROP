@@ -140,7 +140,7 @@
         const modal=document.createElement("dialog");
         modal.className="sd-login";
         modal.setAttribute("aria-labelledby","login-title");
-        modal.innerHTML='<article><aside><img src="assets/icons/login-18.webp" alt="18+"></aside><section><button class="sd-dismiss" aria-label="Закрыть"></button><h2 id="login-title">Вход в <b>SHA<span>DROP</span></b></h2><p>Войдите через Telegram, чтобы открыть свой профиль, баланс и подарки.</p><label><input type="checkbox">Мне исполнилось 18+</label><label><input type="checkbox">Я принимаю <button type="button" class="sd-rules">правила SHADROP</button></label><p class="sd-terms" hidden>Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле.</p><button class="sd-submit" disabled>ВОЙТИ ЧЕРЕЗ TELEGRAM</button><output></output></section></article>';
+        modal.innerHTML='<article><aside><img src="assets/icons/login-18.webp" alt="18+"></aside><section><button class="sd-dismiss" aria-label="Закрыть"></button><h2 id="login-title">Вход в <b>SHA<span>DROP</span></b></h2><p>Войдите через Telegram, чтобы открыть свой профиль, баланс и подарки.</p><label><input type="checkbox">Мне исполнилось 18+</label><label><input type="checkbox">Я принимаю <button type="button" class="sd-rules">правила SHADROP</button></label><p class="sd-terms" hidden>Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле.</p><a class="sd-submit" aria-disabled="true" target="_blank" rel="noopener noreferrer">ВОЙТИ ЧЕРЕЗ TELEGRAM</a><output></output></section></article>';
         document.body.append(modal);
         const submit=modal.querySelector(".sd-submit"), note=modal.querySelector("output");
         modal.querySelector(".sd-dismiss").onclick=()=>modal.close();
@@ -150,13 +150,16 @@
             const terms=modal.querySelector(".sd-terms");
             terms.hidden=!terms.hidden;
         };
-        let attempt, timer;
+        let attempt, timer, prepared;
         const accepted=()=>!modal.querySelector("input:not(:checked)");
         function stop(){
             clearTimeout(timer);
             attempt=null;
             note.textContent="";
-            submit.disabled=!accepted();
+            prepared=null;
+            submit.removeAttribute("href");
+            submit.setAttribute("aria-disabled","true");
+            if(modal.open && accepted())prepare();
         }
         modal.onclose=stop;
         modal.onchange=stop;
@@ -195,19 +198,19 @@
             if(a===attempt)timer=setTimeout(()=>poll(a),2500);
         }
         document.addEventListener("visibilitychange",()=>{if(attempt&&!document.hidden)poll(attempt)});
-        submit.onclick=async ()=>{
-            if(!accepted()||attempt)return;
-            submit.disabled=true;
+        async function prepare(){
             const proof=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
-            const a=attempt={proof,end:Date.now()+300000};
+            prepared=proof;
             const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(proof));
-            if(a!==attempt)return;
+            if(prepared!==proof || !accepted())return;
             const key=btoa(String.fromCharCode(...new Uint8Array(hash))).replaceAll("+","-").replaceAll("/","_").slice(0,43);
-            const link=document.createElement("a");
-            link.href="https://t.me/"+BOT_USERNAME+"?start=web_"+key;
-            link.target="_blank";
-            link.rel="noopener noreferrer";
-            link.click();
+            submit.href="https://t.me/"+BOT_USERNAME+"?start=web_"+key;
+            submit.setAttribute("aria-disabled","false");
+        }
+        submit.onclick=e=>{
+            if(!accepted()||!submit.hasAttribute("href"))return e.preventDefault();
+            if(attempt)return;
+            const a=attempt={proof:prepared,end:Date.now()+300000};
             timer=setTimeout(()=>poll(a),2000);
         };
         document.addEventListener("click",e=>{
@@ -216,6 +219,7 @@
                 e.preventDefault();
 
                 modal.showModal();
+                stop();
             }
         },true);
         window.dispatchEvent(new Event("resize"));
