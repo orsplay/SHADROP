@@ -185,6 +185,14 @@
           <div class="desk-scroll"><div class="pf-grid" data-${i?"target":"owned"}-grid></div>
           ${i?'<button type="button" class="desk-more">Показать ещё</button>':""}</div>
         </section>`).join("");
+      if(document.documentElement.classList.contains("web-guest")){
+        const redo=new Image(112,112);
+        redo.alt="";
+        redo.src=matchMedia("(prefers-reduced-motion: reduce)").matches
+          ?"catalog_export/Resistance_Dog/models/Ghost_Rider.webp"
+          :"assets/icons/profile/ghost-rider.webp";
+        root.querySelector(".sd-locked").prepend(redo);
+      }
       page.append(root);
       const [owned,targets]=root.querySelectorAll(".pf-grid"),more=root.querySelector(".desk-more");
       const lifetime=new AbortController();
