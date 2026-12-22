@@ -277,6 +277,8 @@ async function loadPage(container, path, key) {
       const html = await response.text();
 
       container.innerHTML = html;
+      // Older page fragments can still contain a local copy of the shared feed.
+      if (key === 'case') container.querySelectorAll('.sd-live-heading, .sd-live').forEach(el => el.remove());
 
       return true;
     })();

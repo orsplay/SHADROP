@@ -2,12 +2,12 @@
 #casePageContainer{width:100%;min-width:0}
 .shadrop-case-page,.shadrop-case-page *{box-sizing:border-box}
 .shadrop-case-page{
-  width:100%;margin:auto;padding:10px 0 124px;color:white;text-align:center;
+  width:100%;margin:auto;padding:0 0 124px;color:white;text-align:center;
   font:600 14px Onest,sans-serif;--gold:#ffcd00;
 }
 .shadrop-case-page button{cursor:pointer;border:none;color:white;font:inherit}
  .shadrop-case-page .sd-live-heading{margin:0 0 12px;font:800 13px "Science Gothic",sans-serif}
-.shadrop-case-page header{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;margin:14px 0 10px}
+.shadrop-case-page header{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;margin:0 0 10px}
 .shadrop-case-page :is(h1,h2:not(.sd-live-heading)){font:700 15px Unbounded,sans-serif;margin:0}
 .shadrop-case-page h2:not(.sd-live-heading){margin:25px 0 15px;text-align:left}
 .shadrop-case-page .cx-back{display:grid;place-items:center;background:#ffffff0d;color:#ffcd00;border-radius:11px;width:32px;height:32px;padding:0}

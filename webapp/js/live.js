@@ -4,33 +4,31 @@ import {url,key} from './live-project.js'
 const client=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})
 const wins=new Map()
 const table='shadrop_live_wins'
-const colors=new Map()
-let loadingColors=false
-function loadColors(){
- if(loadingColors||!window.ShadropGifts||![...wins.values()].some(win=>win.image))return
- loadingColors=true
+const giftsByImage=new Map()
+for(const box of Object.values(window.SHADROP_CASES||{})){
+ for(const reward of box.rewards)giftsByImage.set(new URL(reward.image,document.baseURI).href,{price:reward.value})
+}
+let loadingGifts=false
+function loadGifts(){
+ if(loadingGifts||!window.ShadropGifts||![...wins.values()].some(win=>win.image))return
+ loadingGifts=true
  window.ShadropGifts.load().then(gifts=>{
-  for(const gift of gifts)if(gift.image)colors.set(gift.image.split('?')[0],gift.rarity_color)
+  for(const gift of gifts)if(gift.image)giftsByImage.set(gift.image.split('?')[0],gift)
   draw()
- }).catch(()=>{loadingColors=false})
+ }).catch(()=>{loadingGifts=false})
 }
 function updateCard(item,win){
  const caption=item.querySelector('small')
- if(win.amount_thirds!=null){
-  const c=window.ShadropCurrency
-  if(!c||caption.dataset.currency===c.code)return
-  caption.dataset.currency=c.code
-  const icon=new Image()
-  icon.src=c.icon()
-  icon.alt=c.units[c.code][0]
-  caption.replaceChildren('+'+c.funds(win.amount_thirds/3),icon)
-  return
- }
- const art=item.lastElementChild
- const color=colors.get(art.src.split('?')[0])
- if(color)item.style.setProperty('--win-color',color)
- const m=Math.max(0,Math.floor((Date.now()-Date.parse(win.won_at))/60000))
- caption.textContent=!m?'Только что':m<60?m+' мин назад':m<1440?Math.floor(m/60)+' ч назад':Math.floor(m/1440)+' д назад'
+ const gift=win.image&&giftsByImage.get(item.lastElementChild.src.split('?')[0])
+ if(gift?.rarity_color)item.style.setProperty('--win-color',gift.rarity_color)
+ const amount=win.amount_thirds!=null?win.amount_thirds/3:gift?.price
+ const c=window.ShadropCurrency
+ if(!c||!Number.isFinite(amount)||caption.dataset.currency===c.code)return
+ caption.dataset.currency=c.code
+ const icon=new Image()
+ icon.src=c.icon()
+ icon.alt=c.units[c.code][0]
+ caption.replaceChildren('+'+c.funds(amount),icon)
 }
 function card(win){
  const item=document.createElement('article')
@@ -53,7 +51,7 @@ function card(win){
  return item
 }
 function draw(){
- loadColors()
+ loadGifts()
  for(const feed of document.querySelectorAll('.sd-live')){
   for(const node of feed.children)if(!wins.has(Number(node.dataset.win)))node.remove()
   let cursor=feed.firstElementChild
