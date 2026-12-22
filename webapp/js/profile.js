@@ -117,7 +117,7 @@
     const user = getTelegramUser();
 
     const url=recoveredPhoto||user?.photo_url||launchPhoto;
-    if(!url){recoverAvatar();return;}
+    if(!url)return;
     const profilePhoto=document.getElementById("playerAvatar");
     if(profilePhoto)loadAvatar(profilePhoto,url,document.getElementById("playerInitial"));
 
