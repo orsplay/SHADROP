@@ -40,8 +40,8 @@
     const rewardDialog = find("[data-reward-dialog]");
     const rewardInput = find("#reward-value");
     const starMode = () => gifts[1]?.type === "stars";
-    const maxReward = () => Math.floor(Number.MAX_SAFE_INTEGER/3) - available() +
-      (gifts[0]?.type === "balance" ? Math.min(available(), gifts[0].price) : 0);
+    const maxReward = () => Math.min(units(gifts[0]?.price||0)*100/3,Math.floor(Number.MAX_SAFE_INTEGER/3) - available() +
+      (gifts[0]?.type === "balance" ? Math.min(available(), gifts[0].price) : 0));
     const stakeInput = find("#stake-value");
     const inventory = find('[data-upgrade-sheet="inventory"]');
     const sourceTitle = cards[0].querySelector(".upgrade-card-title");
@@ -105,13 +105,38 @@
         ? "Недостаточно средств" : "Выбрать сумму";
     }
     refreshWallet();
+    function amountRow(){
+      const row=document.createElement("label");
+      row.className="stake-entry";
+      row.innerHTML='<span>Добавить с баланса<small></small></span><img alt=""><input aria-label="Сумма с баланса" type="number" step="any" min="0" placeholder="0" inputmode="decimal">';
+      return row;
+    }
+    function syncAmount(row,reset){
+      const input=row.querySelector("input");
+      input.max=unit.convert(available());
+      row.querySelector("small").textContent="Макс. "+unit.value(available());
+      row.querySelector("img").src=unit.icon();
+      if(reset){
+        input.setCustomValidity("");
+        const source=gifts[0],value=source?.type==="balance"?source.price:source?.extra;
+        input.value=value?unit.convert(value):"";
+      }
+    }
+    function extra(input){
+      if(!input.validity.valid)return NaN;
+      if(!input.value)return 0;
+      const n=input.valueAsNumber===unit.convert(available())?available():readAmount(input);
+      return n<=available()&&n>=0&&unit.convert(n)===input.valueAsNumber?n:NaN;
+    }
+    const mobileRow=amountRow();
+    inventory.querySelector(".stake-open").after(mobileRow);
     const choose=document.createElement("button");
     choose.type="button";
     choose.className="choose-stake";
     inventory.append(choose);
     const selected=new Set();
     let angle=0, motion;
-    const turnMs=160;
+    const turnMs=145;
     const transform=a=>"translateX(-50%) rotate("+a+"deg)";
     function startSpin(){
       pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
@@ -132,7 +157,7 @@
       const end=start+distance;
       pointer.style.transform=transform(start);
       motion=pointer.animate({transform:[transform(start),transform(end)]},
-        {duration:reduceMotion.matches?0:2400,easing:"cubic-bezier(.15,.55,.18,1)",fill:"both"});
+        {duration:reduceMotion.matches?0:2400,easing:"cubic-bezier(.17,.61,.33,1)",fill:"both"});
       pending?.cancel();
       const current=motion;
       await current.finished.catch(()=>{});
@@ -160,9 +185,23 @@
       page.append(root);
       const [owned,targets]=root.querySelectorAll(".pf-grid"),more=root.querySelector(".desk-more");
       const lifetime=new AbortController();
-      const balance=inventory.querySelector(".stake-open").cloneNode(true);
-      balance.classList.add("desk-balance");
-      balance.querySelector("span").removeAttribute("data-funds");
+      const balance=amountRow(),field=balance.querySelector("input");
+      const done=document.createElement("button");
+      done.className="stake-done";
+      done.textContent="Готово";
+      balance.append(done);
+      function applyAmount(){
+        const amount=extra(field);
+        if(!Number.isFinite(amount)){field.setCustomValidity("Проверьте сумму");field.reportValidity();return}
+        const source=gifts[0];
+        const ids=source?.ids||[source?.id];
+        const items=window.ShadropProfileData.state.items.filter(g=>ids.includes(g.id));
+        selectItems(items,amount);
+        field.blur();
+      }
+      field.oninput=()=>{field.setCustomValidity("");syncSubmit()};
+      field.onkeydown=e=>{if(e.key==="Enter")applyAmount()};
+      done.onclick=applyAmount;
       const filters=[...root.children].map((section,i)=>{
         const scroll=section.querySelector(".desk-scroll");
         if(!i)scroll.before(balance);
@@ -179,10 +218,10 @@
           paint();
         },i?"asc":"default",lifetime.signal);
       });
-      balance.onclick=()=>{if(!spinning)openStake()};
-      let lastItems,lastCatalog,lastSource,lastUnit,limit=24;
+
+      let lastBaseGift,lastItems,lastCatalog,lastSource,lastUnit,limit=24;
       function drawTargets(){
-        const matches=filters[1](catalog.filter(g=>g.price>(gifts[0]?.price||0)));
+        const matches=filters[1](catalog.filter(g=>g.price>(gifts[0]?.price||0)&&(!gifts[0]||g.price<=maxReward())));
         targets.replaceChildren();
         for(const gift of matches.slice(0,limit)){
           const tile=window.ShadropInventory.card(gift,()=>select(1,gift));
@@ -195,15 +234,15 @@
       function paint(){
         const items=window.ShadropProfileData.state.items;
         const source=gifts[0],currency=unit.name;
-        root.inert=balance.disabled=spinning;
+        root.inert=spinning;
         const amount=unit.convert(available()).toLocaleString("ru-RU",{maximumFractionDigits:1});
         if(balance.dataset.currency!==currency||balance.dataset.amount!==amount){
           balance.dataset.currency=currency;
           balance.dataset.amount=amount;
-          balance.querySelector("img").src=unit.icon();
-          balance.querySelector("span").replaceChildren(amount,createStar());
+          syncAmount(balance,true);
           root.querySelectorAll(".upgrade-price-input img").forEach(img=>img.src=unit.icon());
         }
+        if(lastBaseGift!==source){lastBaseGift=source;syncAmount(balance,true)}
         if(lastItems!==items||currency!==lastUnit){
           lastItems=items;
           owned.replaceChildren();
@@ -215,12 +254,9 @@
               if(ids.has(gift.id))ids.delete(gift.id);
               else if(ids.size<100)ids.add(gift.id);
               const list=window.ShadropProfileData.state.items.filter(g=>ids.has(g.id));
-              if(!list.length){
-                gifts.fill(null);
-                activeMultiplier=null;
-                cards.forEach(displayGift);
-                update();
-              }else selectItems(list);
+              const amount=extra(field);
+              if(Number.isFinite(amount))selectItems(list,amount);
+              else applyAmount();
             });
             tile.dataset.itemId=gift.id;
             owned.append(tile);
@@ -237,7 +273,7 @@
         for(const tile of targets.children)tile.setAttribute("aria-pressed",String(tile.dataset.targetId===String(gifts[1]?.id)));
       }
       more.onclick=()=>{limit+=24;drawTargets();paint()};
-      desk={paint,remove:()=>{lifetime.abort();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
+      desk={paint,pending:()=>extra(field)!==(gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0),remove:()=>{lifetime.abort();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
       paint();
     }
     desktop.addEventListener("change",setupDesktop);
@@ -251,15 +287,19 @@
       const panel=find('[data-upgrade-panel="inventory"]');
       panel.querySelectorAll("[data-owned]").forEach(node=>node.remove());
       panel.querySelector(".upgrade-inventory-empty").hidden=items.length>0;
+      syncAmount(mobileRow,true);
+      const field=mobileRow.querySelector("input");
+      field.oninput=sync;
       selected.clear();
       const active=gifts[0];
       if(active&&active.type!=="balance")for(const id of active.ids||[active.id])selected.add(id);
       const current=()=>window.ShadropProfileData.state.items.filter(g=>selected.has(g.id));
       function sync(){
         const list=current();
-        choose.hidden=!items.length;
-        choose.disabled=!list.length;
-        choose.textContent=list.length?"Выбрать · "+list.length+" · "+unit.label(list.reduce((s,g)=>s+g.price,0)):"Выберите подарки";
+        const amount=extra(field);
+        const total=list.reduce((sum,g)=>sum+g.price,amount);
+        choose.disabled=!(total>0);
+        choose.textContent=Number.isFinite(total)?"Готово"+(total?" · "+unit.label(total):""):"Проверьте сумму";
       }
       for(const gift of items){
         const card=window.ShadropInventory.card(gift,()=>{
@@ -274,14 +314,23 @@
       }
       choose.onclick=()=>{
         const list=current();
-        if(!list.length||list.length!==selected.size)return drawInventory();
+        if(!Number.isFinite(extra(field))||list.length!==selected.size)return drawInventory();
         inventory.close();
-        selectItems(list);
+        selectItems(list,extra(field));
       };
       sync();
     }
 
-    function selectItems(list){
+    function selectItems(list,extra=0){
+        if(!list.length){
+          if(extra)return select(0,{type:"balance",name:unit.name,price:extra,rarity_color:"#ffcd00",image:unit.icon()});
+          gifts.fill(null);activeMultiplier=null;cards.forEach(displayGift);update();return;
+        }
+        if(extra){
+          const base=list.reduce((sum,g)=>sum+g.price,0);
+          return select(0,{...list[0],extra,price:exact(base+extra),ids:list.length>1?list.map(g=>g.id):undefined,
+            name:(list.length>1?"Подарки × "+list.length:list[0].name)+" + "+unit.value(extra)});
+        }
         select(0,list.length===1?list[0]:{...list[0],ids:list.map(g=>g.id),name:"Подарки × "+list.length,
           collection:"",price:list.reduce((s,g)=>s+g.price,0)});
     }
@@ -346,7 +395,7 @@
       if (lastBase !== source || (target && !starMode() && ![...picks.children].some(b => b.gift === target))) {
         lastBase = source;
         picks.replaceChildren();
-        const choices = catalog.filter(g => g.image && g.price > (source?.price || 0));
+        const choices = catalog.filter(g => g.image && g.price > (source?.price || 0) && (!source||g.price<=maxReward()));
         const pool = new Set();
         for (const x of [1.5, 2, 4, 8, 16, 28, 3, 5, 10, 20, 25, 30]) {
           const desired = x * (source?.price || 10);
@@ -451,7 +500,7 @@
     function update() {
       const [source, target] = gifts;
       sourceTitle.textContent = source?.type === "balance" ? "С БАЛАНСА" : giftTitle;
-      const valid = source && target && target.price > source.price;
+      const valid = source && target && target.price > source.price && target.price<=maxReward();
       probability = valid ? RTP * source.price / target.price : 0;
       const value = probability * 100;
       percent.textContent = !valid ? "—" : value < .01 ? "<0,01%" :
@@ -509,18 +558,18 @@
     function syncSubmit(){
       desk?.paint();
       const [source,target]=gifts;
-      const valid=source&&target&&units(target.price)>units(source.price);
+      const valid=source&&target&&units(target.price)>units(source.price)&&units(target.price)<=100*units(source.price);
       const rules=wallet.getRules();
       const limited=rules.upgrade===false||(source&&((source.type!=="balance"&&rules.gift_upgrade===false)||
         source.price<(rules.stake_min??0)||source.price>(rules.stake_max??Infinity)));
-      submit.disabled=spinning||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
+      submit.disabled=spinning||desk?.pending()||(source?.extra||0)>available()||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
       submit.textContent=spinning?"УЛУЧШАЕМ…":insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
     }
 
     function select(i, gift, preset = null) {
       if (spinning || (i === 1 && !gifts[0])) return;
-      if (i === 1 && gift.price <= gifts[0].price) return;
-      if (i === 0 && gifts[1] && (gifts[1].price <= gift.price || (gift.ids && starMode()))) {
+      if (i === 1 && (gift.price <= gifts[0].price || gift.price>maxReward())) return;
+      if (i === 0 && gifts[1] && (units(gifts[1].price)>units(gift.price)*100 || gifts[1].price <= gift.price || (gift.ids && starMode()))) {
         gifts[1] = null;
         displayGift(cards[1], 1);
       }
@@ -553,7 +602,7 @@
       const desired = base * multiplier;
       let best = null;
       for (const gift of catalog) {
-        if (gift.price <= base || !gift.image) continue;
+        if (gift.price <= base || gift.price>maxReward() || !gift.image) continue;
         if (!best || Math.abs(gift.price - desired) < Math.abs(best.price - desired)) best = gift;
       }
       gifts[1] = best;
@@ -578,7 +627,7 @@
       syncSubmit();
       if(submit.disabled)return;
       const [source,target]=gifts;
-      const params={inventory:source.type==="balance"?null:source.ids||source.id,stake:units(source.price),target:units(target.price),
+      const params={inventory:source.type==="balance"?null:source.ids||source.id,stake:units(source.price),extra:units(source.extra||0),target:units(target.price),
         gift:starMode()?null:String(target.id)};
       const key=JSON.stringify(params);
       const request=retry?.key===key?retry.request:crypto.randomUUID();

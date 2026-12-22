@@ -2163,3 +2163,18 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .sd-live .sd-live-card:has([data-currency]){--win-color:#36de86}
 .sd-live .sd-live-card small[data-currency]{display:flex;align-items:center;gap:3px;color:#55ef96;font-size:8px;font-weight:700}
 .sd-live .sd-live-card small[data-currency] img{width:11px;height:11px;object-fit:contain;flex:none}
+
+.upgrade-page .stake-open { display:none }
+.upgrade-page .stake-entry {
+ display:flex; align-items:center; gap:9px; flex:none; margin-bottom:10px;
+ background:#222735; border-radius:16px; padding:10px 12px; color:white; font:650 13px Onest;
+}
+.stake-entry span { margin-right:auto }
+.stake-entry small { display:block; margin-top:3px; color:#ffcd00; font-size:12px }
+.stake-entry img { width:22px; height:22px }
+.upgrade-page .stake-entry input {
+ min-width:0; width:24%; padding:11px 8px; text-align:right; border:0; border-radius:11px;
+ background:#30374a; color:white; font:700 16px Onest; appearance:textfield;
+}
+.stake-entry input::-webkit-inner-spin-button { appearance:none }
+.upgrade-page .stake-done { padding:12px; border:0; background:#ffcd00; color:#10131a; font:700 12px Onest; border-radius:12px }

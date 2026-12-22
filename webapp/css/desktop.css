@@ -43,10 +43,10 @@
     gap:16px clamp(16px,3vw,48px); align-items:center;
   }
   #upgradePageContainer .upgrade-page > :is(.sd-live-heading,.sd-live) { grid-column:1/-1; display:flex; }
-  #upgradePageContainer :is(.upgrade-brand,.upgrade-direction,.upgrade-picks) { display:none; }
+  #upgradePageContainer :is(.upgrade-direction,.upgrade-picks) { display:none; }
   #upgradePageContainer .upgrade-selection { display:contents; }
   #upgradePageContainer .upgrade-wheel {
-    grid-area:3/2; --diameter:clamp(276px,min(30vw,39vh),390px); margin:auto;
+    grid-area:3/2; --diameter:clamp(248px,min(26vw,34vh),336px); margin:34px auto 0;
   }
   #upgradePageContainer .upgrade-selection .upgrade-select-card {
     grid-area:3/1; width:100%; max-width:310px; justify-self:center;
@@ -57,10 +57,12 @@
   #upgradePageContainer .upgrade-selection .upgrade-card-title { justify-self:center; font-size:12px; }
   #upgradePageContainer .upgrade-selection .upgrade-add { max-width:110px; max-height:110px; }
   #upgradePageContainer .upgrade-selection .upgrade-add:not(:has(img)) { width:clamp(72px,7vw,100px); height:clamp(72px,7vw,100px);
-    background:transparent url("../assets/icons/games/cases.png") center/contain no-repeat;
-    border:0; box-shadow:none; border-radius:0; opacity:.72; filter:saturate(.6);
+    background:#ffcd00; mask:url("../assets/icons/upgrade-double.svg") center/65% no-repeat;
+    border:0; box-shadow:none; border-radius:0;
   }
-  #upgradePageContainer .upgrade-selection .upgrade-select-card:nth-child(2) .upgrade-add:not(:has(img)) { background-image:url("../assets/icons/games/upgrade.png"); }
+  #upgradePageContainer .upgrade-brand { display:flex; grid-area:3/2; align-self:start; justify-self:center; margin:0; padding:0; }
+  #upgradePageContainer .upgrade-prompt svg {display:none}
+  #upgradePageContainer .upgrade-prompt::before { content:""; width:54px; height:54px; background:linear-gradient(#ffcd00 0 0) center/100% 6px no-repeat,linear-gradient(#ffcd00 0 0) center/6px 100% no-repeat; }
   #upgradePageContainer .upgrade-selection .upgrade-add svg { display:none; }
   #upgradePageContainer .upgrade-selection .upgrade-card-description { justify-self:center; text-align:center; }
   #upgradePageContainer .upgrade-filters { grid-area:4/3; width:min(100%,230px); justify-self:center; margin:0; min-width:0; display:flex; flex-wrap:wrap; height:auto; }

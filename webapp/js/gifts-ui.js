@@ -787,7 +787,7 @@
             );
 
             const result = referenceItems.filter(gift =>
-                gift.price > sourcePrice &&
+                gift.price > sourcePrice && (!sourcePrice||gift.price<=Math.round(sourcePrice*3)*100/3) &&
 
                 (
                     !query ||
@@ -1086,7 +1086,7 @@
             const eligible = new Map();
             if (sourcePrice) {
                 for (const gift of referenceItems) {
-                    if (!gift.collection || gift.price <= sourcePrice || !gift.image) continue;
+                    if (!gift.collection || gift.price <= sourcePrice || gift.price>Math.round(sourcePrice*3)*100/3 || !gift.image) continue;
                     const entry = eligible.get(gift.collection) || { count: 0, minPrice: Infinity };
                     entry.count++;
                     entry.minPrice = Math.min(entry.minPrice, gift.price);
