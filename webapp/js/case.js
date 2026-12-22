@@ -16,24 +16,27 @@
     return img;
   }
   function card(reward,odds=false){
-    const el=node("div","cx-card");
-    el.style.setProperty("--tone",reward.tone);
+    const el=window.ShadropGiftsUI.createGiftCard({
+      ...reward,price:reward.value,type:reward.collection?"nft":"regular",rarity_color:reward.tone
+    });
+    el.classList.add("cx-card");
     if(odds)el.append(node("small","cx-odds",(reward.weight/1000).toLocaleString("ru-RU")+"%"));
-    el.append(art(reward.image),node("b","",reward.name),money(reward.value));
-    if(odds && reward.collection)el.title=reward.collection;
+    el.title=[reward.collection,reward.name].filter(Boolean).join(" · ");
     return el;
   }
   function reel(rewards,winner,index){
-    const row=node("div","cx-reel"),track=node("div","cx-track");
+    const row=node("div","cx-reel pf-grid"),track=node("div","cx-track");
     row.setAttribute("aria-hidden","true");
-    for(let i=0;i<41;i++){
+    for(let i=0;i<29;i++){
       // Decorative neighbours only. The middle slot is settled by the server.
       let sample=Math.random()*100000;
-      const reward=i===32?winner:rewards.find(r=>(sample-=r.weight)<0);
-      track.append(card(reward));
+      const reward=i===22?winner:rewards.find(r=>(sample-=r.weight)<0);
+      const tile=card(reward);
+      if(i===22)tile.classList.add("cx-prize");
+      track.append(tile);
     }
     row.append(track);
-    track.style.setProperty("--duration",3200+index*110+"ms");
+    track.style.setProperty("--duration",3550+index*85+"ms");
     return row;
   }
 
@@ -104,13 +107,14 @@
       opening=true;
       view.ids=null;
       reset();refresh();
+      stage.classList.add("charging");
       try{
         const data=await wallet.openCases({slug:id,quantity:count,cost:config.price*count*3,request});
         if(!data.prizes)throw Error("state");
         sessionStorage.removeItem(key);
         if(current!==view||root.closest("[hidden]"))return;
         const winners=data.prizes.map(p=>rewards.find(r=>r.code===p.code));
-        stage.classList.add("rolling");
+        stage.className="cx-stage rolling";
         stage.classList.toggle("many",count>1);
         stage.replaceChildren(...winners.map((r,i)=>reel(rewards,r,i)));
         await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
@@ -118,14 +122,19 @@
         stage.classList.add("landed");
         view.ids=data.prizes.map(p=>p.gift_id);
         syncItems();
-        if(count===1&&!root.closest("[hidden]")&&!result.hidden)find(".cx-result").click();
+        if(count===1&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+          await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
+        }
+        if(current===view&&count===1&&!root.closest("[hidden]")&&!result.hidden&&!document.querySelector("dialog[open]"))find(".cx-result").click();
       }catch(error){
+        if(current===view)stage.classList.remove("charging");
         if(current===view)status.textContent=error.message==="funds"?"Недостаточно средств":"Не удалось получить результат. Повторите запрос.";
       }finally{
         opening=false;
         current.refresh();
       }
     };
+    controls.scrollLeft=0;
     reset();refresh();
   };
   document.addEventListener("wallet:ready",()=>{current?.refresh();current?.sync()});
