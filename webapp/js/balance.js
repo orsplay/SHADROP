@@ -122,7 +122,12 @@
             headers:{"Content-Type":"application/json"},
             body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
         });
-        if(response.status===401&&payload.cmd)window.ShadropSupport.lock({expired:true});
+        if(response.status===401&&payload.cmd){
+            if(!window.Telegram?.WebApp?.initData){
+                sessionStorage.removeItem("sd.web");
+                if(session)location.reload();
+            }else window.ShadropSupport.lock({expired:true});
+        }
         if(response.status===409)throw Error((await response.json()).error);
         if(!response.ok)throw Object.assign(Error("Закрой приложение и открой его заново через Telegram."),{status:response.status});
         return response.json();
