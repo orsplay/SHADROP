@@ -1722,5 +1722,19 @@ body :is(
 }
 
 * { -webkit-tap-highlight-color:transparent; }
-:where(button, [role="button"], a, summary, img, svg) { -webkit-user-select:none; user-select:none; }
+html, body { overflow-x:clip; }
+* { scrollbar-width:none !important; }
+*::-webkit-scrollbar { display:none !important; width:0 !important; height:0 !important; }
+
+body, body * {
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+body :is(input,textarea,[contenteditable]:not([contenteditable="false"])),
+body [contenteditable]:not([contenteditable="false"]) * {
+  -webkit-touch-callout:default;
+  -webkit-user-select:text;
+  user-select:text;
+}
 ::selection { background:#ffcd0040; color:inherit; }
