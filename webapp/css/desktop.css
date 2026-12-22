@@ -56,29 +56,49 @@
   #upgradePageContainer .upgrade-selection .upgrade-select-card:nth-child(2) { grid-column:3; }
   #upgradePageContainer .upgrade-selection .upgrade-card-title { justify-self:center; font-size:12px; }
   #upgradePageContainer .upgrade-selection .upgrade-add { max-width:110px; max-height:110px; }
-  #upgradePageContainer .upgrade-selection .upgrade-add:not(:has(img)) { width:54px; height:54px; }
+  #upgradePageContainer .upgrade-selection .upgrade-add:not(:has(img)) { width:clamp(72px,7vw,100px); height:clamp(72px,7vw,100px);
+    background:transparent url("../assets/icons/games/cases.png") center/contain no-repeat;
+    border:0; box-shadow:none; border-radius:0; opacity:.72; filter:saturate(.6);
+  }
+  #upgradePageContainer .upgrade-selection .upgrade-select-card:nth-child(2) .upgrade-add:not(:has(img)) { background-image:url("../assets/icons/games/upgrade.png"); }
+  #upgradePageContainer .upgrade-selection .upgrade-add svg { display:none; }
   #upgradePageContainer .upgrade-selection .upgrade-card-description { justify-self:center; text-align:center; }
-  #upgradePageContainer .upgrade-filters { grid-area:4/3; margin:0; min-width:0; display:flex; flex-wrap:wrap; height:auto; }
+  #upgradePageContainer .upgrade-filters { grid-area:4/3; width:min(100%,230px); justify-self:center; margin:0; min-width:0; display:flex; flex-wrap:wrap; height:auto; }
   #upgradePageContainer .upgrade-filters .upgrade-range { flex-basis:100%; order:5; }
-  #upgradePageContainer .upgrade-page .upgrade-multiplier { height:32px; flex:1; font-size:13px; }
+  #upgradePageContainer .upgrade-page .upgrade-multiplier { height:30px; flex:1; font-size:12px; }
   #upgradePageContainer .upgrade-page > .upgrade-filters[hidden] { visibility:visible; pointer-events:none; opacity:.5; }
   #upgradePageContainer .upgrade-submit { grid-area:4/2; height:52px; border-radius:18px; font-size:16px; }
   #upgradePageContainer .upgrade-status { grid-area:5/1/6/-1; margin:0; }
   #upgradePageContainer .upgrade-page .upgrade-sheet[open] { max-width:660px; }
   #upgradePageContainer .desk-balance {
-    grid-area:4/1; justify-self:center; width:100%; max-width:310px; padding:14px 8px; border:0;
-    border-radius:16px; background:#1b202c; font:650 15px Onest; color:#ffcd00; cursor:pointer;
+    display:flex; align-items:center; gap:5px; background:#ffcd00; color:#10131a; padding:9px 13px;
+    font:750 13px Onest; border-radius:12px; white-space:nowrap;
   }
-  #upgradePageContainer .desk-balance:hover { background:#252c3b; }
+  #upgradePageContainer .desk-balance img { width:17px; height:17px; }
+  #upgradePageContainer .desk-balance:hover { background:#ffdc4c; }
   .upgrade-desk { display:grid; grid-column:1/-1; grid-row:6; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
   .upgrade-desk section { background:#151923; border-radius:22px; padding:18px; min-width:0; }
   .upgrade-desk header { min-height:40px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px; }
   .upgrade-desk h2 { font:700 15px Unbounded; margin:0; }
   .upgrade-desk :is(input,button) { font:600 14px Onest; padding:11px 15px; color:white; background:#242b3a; border:none; border-radius:14px; max-width:100%; }
-  .upgrade-desk input { width:180px; }
+  .desk-tools { display:grid; grid-template-columns:minmax(0,1fr) repeat(2,22%) 38px; gap:6px; margin-bottom:14px; }
+  .desk-tools input { width:100%; min-width:0; appearance:textfield; padding:0 10px; height:38px; border-radius:11px; }
+  .desk-tools input::placeholder { color:#a0a9ba; }
+  .desk-tools input::-webkit-inner-spin-button { appearance:none; }
+  .desk-tools button { display:grid; place-items:center; padding:0; border-radius:11px; }
+  .desk-tools button[aria-pressed=true] { background:#ffcd00; color:#10131a; }
+  .desk-tools button[aria-pressed=true] svg { transform:scaleY(-1); }
+  .desk-scroll { max-height:480px; overflow:auto; scrollbar-width:thin; scrollbar-color:#505b70 transparent; }
+  @supports selector(::-webkit-scrollbar) {
+    .desk-scroll { scrollbar-width:auto; scrollbar-color:auto; }
+    .desk-scroll::-webkit-scrollbar { width:7px; }
+    .desk-scroll::-webkit-scrollbar-thumb { background:#485166; border-radius:10px; }
+    .desk-scroll::-webkit-scrollbar-thumb:hover { background:#78839b; }
+    .desk-scroll::-webkit-scrollbar-button { display:none; }
+  }
   .upgrade-desk button { cursor:pointer; color:#ffcd00; }
   .upgrade-desk .desk-more { width:100%; margin-top:12px; }
-  .upgrade-desk .pf-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; max-height:480px; overflow:auto; scrollbar-width:thin; color:#abb4c6; }
+  .upgrade-desk .pf-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; color:#abb4c6; }
   .upgrade-desk .pf-grid:not(:has(> *)) { display:block; padding:38px 0; text-align:center; }
   .upgrade-desk .upgrade-item[role=button] { cursor:pointer; pointer-events:auto; }
   .upgrade-desk .upgrade-item:is(:hover,[aria-pressed=true],:focus-visible) { outline:2px solid #ffcd00; outline-offset:-2px; }

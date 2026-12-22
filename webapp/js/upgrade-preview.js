@@ -150,26 +150,53 @@
       if(desk)return;
       const root=document.createElement("div");
       root.className="upgrade-desk";
-      root.innerHTML=`
-        <section><header><h2>Мои подарки</h2></header>
-          <div class="pf-grid" data-owned-grid></div></section>
-        <section><header><h2>Каталог улучшений</h2>
-          <input type="search" placeholder="Поиск подарка" aria-label="Поиск подарка или коллекции"></header>
-          <div class="pf-grid" data-target-grid></div>
-          <button type="button" class="desk-more">Показать ещё</button></section>`;
+      cards.forEach((card,i)=>{card.inert=true;if(!gifts[i])displayGift(card,i)});
+      root.innerHTML=["Мои подарки","Каталог улучшений"].map((title,i)=>`
+        <section>
+          <header><h2>${title}</h2></header>
+          <div class="desk-tools" role="group" aria-label="${title}">
+            <input type="search" placeholder="Поиск подарка" aria-label="Название или коллекция">
+            <input type="number" min="0" step="any" placeholder="Цена от" aria-label="Цена от">
+            <input type="number" min="0" step="any" placeholder="До" aria-label="Цена до">
+            <button type="button" aria-pressed="false" title="По убыванию цены" aria-label="По убыванию цены">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 11h7M4 16h3M18 5v14m-4-4 4 4 4-4"/></svg>
+            </button>
+          </div>
+          <div class="desk-scroll"><div class="pf-grid" data-${i?"target":"owned"}-grid></div>
+          ${i?'<button type="button" class="desk-more">Показать ещё</button>':""}</div>
+        </section>`).join("");
       page.append(root);
-      const owned=root.querySelector("[data-owned-grid]"),targets=root.querySelector("[data-target-grid]");
-      const search=root.querySelector("input"),more=root.querySelector(".desk-more");
+      const [owned,targets]=root.querySelectorAll(".pf-grid"),more=root.querySelector(".desk-more");
+      const filters=[...root.querySelectorAll(".desk-tools")].map((tools,i)=>{
+        const [search,min,max,sort]=tools.children;
+        function refresh(){
+          if(i)lastCatalog=null;else lastItems=null;
+          tools.nextElementSibling.scrollTop=0;
+          paint();
+        }
+        tools.oninput=refresh;
+        sort.onclick=()=>{
+          sort.setAttribute("aria-pressed",String(sort.getAttribute("aria-pressed")!=="true"));
+          refresh();
+        };
+        return list=>{
+          const query=search.value.trim().toLowerCase();
+          const direction=sort.getAttribute("aria-pressed")==="true"?-1:1;
+          return list.filter(g=>{
+            const price=unit.convert(g.price);
+            return (!min.value||price>=min.valueAsNumber)&&(!max.value||price<=max.valueAsNumber)
+              &&(!query||[g.name,g.collection].join(" ").toLowerCase().includes(query));
+          }).sort((a,b)=>direction*(a.price-b.price));
+        };
+      });
       const balance=document.createElement("button");
       balance.type="button";
       balance.className="desk-balance";
-      page.append(balance);
+      root.querySelector("header").append(balance);
       balance.onclick=()=>{if(!spinning)openStake()};
       let lastItems,lastCatalog,lastSource,lastUnit,limit=24;
       function drawTargets(){
-        const q=search.value.trim().toLowerCase();
-        const matches=catalog.filter(g=>g.price>(gifts[0]?.price||0)&&(!q||(g.name+" "+g.collection).toLowerCase().includes(q)))
-          .sort((a,b)=>a.price-b.price);
+        const matches=filters[1](catalog.filter(g=>g.price>(gifts[0]?.price||0)));
         targets.replaceChildren();
         for(const gift of matches.slice(0,limit)){
           const tile=window.ShadropInventory.card(gift,()=>select(1,gift));
@@ -183,11 +210,16 @@
         const items=window.ShadropProfileData.state.items;
         const source=gifts[0],currency=unit.name;
         root.inert=balance.disabled=spinning;
-        balance.textContent="Поставить с баланса · "+unit.label(available());
+        const amount=unit.convert(available()).toLocaleString("ru-RU",{maximumFractionDigits:1});
+        if(balance.dataset.currency!==currency||balance.dataset.amount!==amount){
+          balance.dataset.currency=currency;
+          balance.dataset.amount=amount;
+          balance.replaceChildren("С баланса · "+amount,createStar());
+        }
         if(lastItems!==items||currency!==lastUnit){
           lastItems=items;
           owned.replaceChildren();
-          for(const gift of items){
+          for(const gift of filters[0](items)){
             const tile=window.ShadropInventory.card(gift,()=>{
               if(spinning)return;
               const current=gifts[0];
@@ -205,7 +237,7 @@
             tile.dataset.itemId=gift.id;
             owned.append(tile);
           }
-          if(!items.length)owned.textContent="В инвентаре пока пусто. Можно поставить с баланса.";
+          if(!owned.childElementCount)owned.textContent=items.length?"Нет подходящих подарков":"В инвентаре пока пусто. Можно поставить с баланса.";
         }
         if(lastCatalog!==catalog||lastSource!==source?.price||currency!==lastUnit){
           lastCatalog=catalog;lastSource=source?.price;lastUnit=currency;limit=24;
@@ -216,9 +248,8 @@
         targets.inert=!source;
         for(const tile of targets.children)tile.setAttribute("aria-pressed",String(tile.dataset.targetId===String(gifts[1]?.id)));
       }
-      search.oninput=()=>{limit=24;drawTargets();paint()};
       more.onclick=()=>{limit+=24;drawTargets();paint()};
-      desk={paint,remove:()=>{root.remove();balance.remove()}};
+      desk={paint,remove:()=>{root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
       paint();
     }
     desktop.addEventListener("change",setupDesktop);
@@ -424,7 +455,7 @@
       } else {
         card.style.removeProperty("--rarity-color");
         icon.append(plusIcons[i]);
-        description.textContent = descriptions[i];
+        description.textContent = desktop.matches ? (i?"Выберите цель в каталоге":"Выберите подарок или баланс") : descriptions[i];
         card.removeAttribute("title");
       }
     }
