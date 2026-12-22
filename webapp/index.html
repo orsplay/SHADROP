@@ -62,36 +62,36 @@
       <link rel="stylesheet" href="css/auth.css?v=${version}">
       <link rel="stylesheet" href="css/banners.css?v=${version}">
 
-      <script defer src="js/gifts.js?v=${version}"><\/script>
-      <script defer src="js/case-config.js?v=${version}-reel4"><\/script>
-      <script defer src="js/app.js?v=${version}-live2"><\/script>
-      <script defer src="js/profile.js?v=${version}"><\/script>
-      <script defer src="js/inventory.js?v=${version}-pc11"><\/script>
-      <script defer src="js/statistics.js?v=${version}"><\/script>
-      <script defer src="js/levels.js?v=${version}"><\/script>
-      <script defer src="js/balance-history.js?v=${version}"><\/script>
-      <script defer src="js/cases.js?v=${version}-reel1"><\/script>
-      <script defer src="js/case.js?v=${version}-reel4"><\/script>
-      <script defer src="js/upgrade.js?v=${version}-fit2"><\/script>
-      <script defer src="js/upgrade-preview.js?v=${version}-pc10"><\/script>
-      <script defer src="js/gifts-ui.js?v=${version}-pc5"><\/script>
+      <script defer fetchpriority="high" src="js/gifts.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/case-config.js?v=${version}-reel4"><\/script>
+      <script defer fetchpriority="high" src="js/app.js?v=${version}-live2"><\/script>
+      <script defer fetchpriority="high" src="js/profile.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/inventory.js?v=${version}-pc11"><\/script>
+      <script defer fetchpriority="high" src="js/statistics.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/levels.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/balance-history.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/cases.js?v=${version}-reel1"><\/script>
+      <script defer fetchpriority="high" src="js/case.js?v=${version}-reel4"><\/script>
+      <script defer fetchpriority="high" src="js/upgrade.js?v=${version}-fit2"><\/script>
+      <script defer fetchpriority="high" src="js/upgrade-preview.js?v=${version}-pc10"><\/script>
+      <script defer fetchpriority="high" src="js/gifts-ui.js?v=${version}-pc5"><\/script>
       <link rel="stylesheet" href="css/support.css?v=${version}">
-      <script defer src="js/support.js?v=${version}"><\/script>
-      <script defer src="js/balance.js?v=${version}-reel1"><\/script>
+      <script defer fetchpriority="high" src="js/support.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/balance.js?v=${version}-reel1"><\/script>
       <link rel="stylesheet" href="css/wallet.css?v=${version}">
       <link rel="stylesheet" href="css/currency.css?v=${version}">
       <link rel="stylesheet" href="css/deposit.css?v=${version}">
       <link rel="stylesheet" href="css/withdraw.css?v=${version}">
       <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=10">
-      <script defer src="js/rates.js?v=${version}"><\/script>
-      <script defer src="js/currency.js?v=${version}"><\/script>
-      <script defer src="js/deposit.js?v=${version}"><\/script>
-      <script defer src="js/withdraw.js?v=${version}"><\/script>
-      <script defer src="js/wallet.js?v=${version}"><\/script>
-      <script defer src="js/gift-stories.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/rates.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/currency.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/deposit.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/withdraw.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/wallet.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/gift-stories.js?v=${version}"><\/script>
       <script async src="js/vendor/lottie_light.min.js?v=${version}"><\/script>
-      <script defer src="js/telegram-access.js?v=${version}"><\/script>
-      <script defer src="js/banners.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/telegram-access.js?v=${version}"><\/script>
+      <script defer fetchpriority="high" src="js/banners.js?v=${version}"><\/script>
     `);
 
   </script>
@@ -128,7 +128,7 @@
 
             <img
               class="balance-chip__coin"
-              src="assets/icons/telegram-star.png"
+              fetchpriority="low" src="assets/icons/telegram-star.png"
               alt=""
             >
 
@@ -152,7 +152,7 @@
 
           <img
             class="profile-button__icon telegram-user-photo"
-            src="assets/icons/profile.png"
+            fetchpriority="low" src="assets/icons/profile.png"
             alt=""
           >
 
@@ -180,7 +180,7 @@
 
       <img
         class="sd-banner-art"
-        src="assets/icons/banners/banner-1.webp"
+        data-banner-src="assets/icons/banners/banner-1.webp"
         alt=""
         draggable="false"
         onerror="this.hidden=true"
@@ -210,7 +210,7 @@
 
   <img
     class="sd-banner-art"
-    src="assets/icons/banners/banner-2.webp"
+    data-banner-src="assets/icons/banners/banner-2.webp"
     alt=""
     draggable="false"
     onerror="this.hidden=true"
@@ -257,25 +257,25 @@
       <div class="sd-games">
         <button type="button" class="sd-game sd-game--upgrade" data-game-page="upgrade">
           <span class="sd-game-badge" title="Пример из макета">251</span>
-          <img class="sd-game-art" src="assets/icons/games/upgrade.png" alt="">
+          <img class="sd-game-art" fetchpriority="low" src="assets/icons/games/upgrade.png" alt="">
           АПГРЕЙД
         </button>
 
         <button type="button" class="sd-game sd-game--cases" data-game-page="cases">
           <span class="sd-game-badge" title="Пример из макета">318</span>
-          <img class="sd-game-art" src="assets/icons/games/cases.png" alt="">
+          <img class="sd-game-art" fetchpriority="low" src="assets/icons/games/cases.png" alt="">
           КЕЙСЫ
         </button>
 
         <button type="button" class="sd-game sd-game--rocket" disabled>
           <span class="sd-game-badge">Скоро</span>
-          <img class="sd-game-art" src="assets/icons/games/rocket.png" alt="">
+          <img class="sd-game-art" fetchpriority="low" src="assets/icons/games/rocket.png" alt="">
           РАКЕТА
         </button>
 
         <button type="button" class="sd-game sd-game--slots" disabled>
           <span class="sd-game-badge">Скоро</span>
-          <img class="sd-game-art" src="assets/icons/games/slots.png?v=2" alt="">
+          <img class="sd-game-art" fetchpriority="low" src="assets/icons/games/slots.png?v=2" alt="">
           СЛОТЫ
         </button>
       </div>
@@ -322,7 +322,7 @@
 
       <img
         class="nav-icon"
-        src="assets/icons/games.png"
+        fetchpriority="low" src="assets/icons/games.png"
         alt=""
       >
 
@@ -340,7 +340,7 @@
 
       <img
         class="nav-icon"
-        src="assets/icons/cases.png"
+        fetchpriority="low" src="assets/icons/cases.png"
         alt=""
       >
 
@@ -358,7 +358,7 @@
 
       <img
         class="nav-icon"
-        src="assets/icons/upgrade-double.svg"
+        fetchpriority="low" src="assets/icons/upgrade-double.svg"
         alt=""
       >
 
@@ -376,7 +376,7 @@
 
       <img
         class="nav-icon"
-        src="assets/icons/bonuse.png"
+        fetchpriority="low" src="assets/icons/bonuse.png"
         alt=""
       >
 
@@ -394,7 +394,7 @@
 
       <img
         class="nav-icon telegram-user-photo"
-        src="assets/icons/profile.png"
+        fetchpriority="low" src="assets/icons/profile.png"
         alt=""
       >
 
@@ -404,6 +404,11 @@
 
   </nav>
 
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll("[data-banner-src]").forEach(img => img.src = img.dataset.bannerSrc);
+  });
+</script>
 </body>
 
 </html>
