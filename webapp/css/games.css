@@ -616,4 +616,7 @@
 .screen > #sharedWins .sd-live-heading { line-height:20px; margin-bottom:8px; }
 .screen > #sharedWins .sd-live { box-sizing:border-box; height:43px; margin:0; }
 .screen > #sharedWins ~ :is(#casesPageContainer,#casePageContainer) { padding-top:83px; }
-.screen > #sharedWins ~ #upgradePageContainer:not([hidden]) { top:calc(var(--header-height,170px) + 99px); }
+.screen > #sharedWins ~ #upgradePageContainer:not([hidden]) { top:calc(var(--header-height,170px) + 94px); }
+@media not all and (min-width:860px) and (pointer:fine) {
+  .screen > #sharedWins ~ #upgradePageContainer .upgrade-page:not([data-fit]) .upgrade-brand { margin-top:20px; }
+}

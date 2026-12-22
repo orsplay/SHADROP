@@ -1219,7 +1219,19 @@
         : 90;
       const available = Math.max(0, window.innerHeight - navSpace - inset - 8);
 
-      const fit = available < 470 ? "short" : available < 515 ? "compact" : available < 705 ? "large" : "";
+      // Pick the same layout as when LIVE WINS was inside the upgrade page.
+      const host = page.parentElement;
+      const pinned = getComputedStyle(host).position === "fixed" && document.querySelector(".screen > #sharedWins");
+      const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 170;
+      const layoutHeight = pinned ? window.innerHeight - navSpace - (header + 16) - 8 : available;
+      const fit = layoutHeight < 470 ? "short" : layoutHeight < 515 ? "compact" : layoutHeight < 705 ? "large" : "";
+      if (pinned && fit === "short") {
+        host.style.maxHeight = available + "px";
+        host.style.overflowY = "auto";
+      } else {
+        host.style.removeProperty("max-height");
+        host.style.removeProperty("overflow-y");
+      }
       if (fit) {
         if (page.dataset.fit !== fit) page.dataset.fit = fit;
       } else {
@@ -1234,7 +1246,7 @@
 
       const size = Math.max(
         82,
-        Math.min(334, page.clientWidth, available - otherHeight)
+        Math.min(334, page.clientWidth, (fit === "short" ? layoutHeight : available) - otherHeight)
       );
 
       const value = Math.floor(size) + "px";
