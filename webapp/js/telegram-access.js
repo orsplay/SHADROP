@@ -143,10 +143,6 @@
         modal.innerHTML='<article><aside><img src="assets/icons/login-18.webp" alt="18+"></aside><section><button class="sd-dismiss" aria-label="Закрыть"></button><h2 id="login-title">Вход в <b>SHA<span>DROP</span></b></h2><p>Войдите через Telegram, чтобы открыть свой профиль, баланс и подарки.</p><label><input type="checkbox">Мне исполнилось 18+</label><label><input type="checkbox">Я принимаю <button type="button" class="sd-rules">правила SHADROP</button></label><p class="sd-terms" hidden>Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле.</p><button class="sd-submit" disabled>ВОЙТИ ЧЕРЕЗ TELEGRAM</button><output></output></section></article>';
         document.body.append(modal);
         const submit=modal.querySelector(".sd-submit"), note=modal.querySelector("output");
-        const script=document.createElement("script");
-        script.src="https://oauth.telegram.org/js/telegram-login.js?6";
-        script.onerror=()=>note.textContent="Не удалось загрузить Telegram. Обновите страницу.";
-
         modal.querySelector(".sd-dismiss").onclick=()=>modal.close();
         modal.onclick=e=>{if(e.target===modal)modal.close()};
         modal.querySelector(".sd-rules").onclick=e=>{
@@ -154,28 +150,75 @@
             const terms=modal.querySelector(".sd-terms");
             terms.hidden=!terms.hidden;
         };
-        modal.onchange=()=>submit.disabled=!!modal.querySelector("input:not(:checked)");
-        submit.onclick=()=>{
-            if(!window.Telegram?.Login){note.textContent="Telegram ещё загружается. Попробуйте снова.";return}
+        let attempt, timer;
+        const accepted=()=>!modal.querySelector("input:not(:checked)");
+        function stop(){
+            clearTimeout(timer);
+            attempt=null;
             note.textContent="";
-            Telegram.Login.auth({client_id:8248925783},async result=>{
-                if(!result?.id_token){note.textContent="Вход через Telegram не завершён.";return}
-                submit.disabled=true;
-                try{
-                    await window.ShadropBalance.connect({id_token:result.id_token});
+            submit.disabled=!accepted();
+        }
+        modal.onclose=stop;
+        modal.onchange=stop;
+        async function poll(a){
+            if(a!==attempt || a.busy || !modal.open)return;
+            clearTimeout(timer);
+            if(Date.now()>a.end){
+                stop();
+                note.textContent="Время истекло. Начните вход заново.";
+                return;
+            }
+            if(document.hidden)return;
+            a.busy=true;
+            try{
+                if(!a.session){
+                    const res=await fetch("https://reofdidwevzyzxnemwuh.supabase.co/functions/v1/shadrop-bot",{
+                        method:"POST",headers:{"Content-Type":"application/json"},
+                        body:JSON.stringify({proof:a.proof}),signal:AbortSignal.timeout(9000),
+                        cache:"no-store",credentials:"omit",redirect:"error"
+                    });
+                    if(!res.ok)throw Error();
+                    a.session=(await res.json()).session;
+                }
+                if(a===attempt && modal.open && accepted() && a.session){
+                    await window.ShadropBalance.connect({session:a.session,cmd:{action:"state"}});
                     root.classList.remove("web-guest");
                     modal.close();
                     modal.remove();
                     document.querySelector(".sd-enter").remove();
                     window.dispatchEvent(new Event("resize"));
-                }catch{note.textContent="Не удалось войти. Повторите попытку.";submit.disabled=false}
-            });
+                    return;
+                }
+            }catch{
+                if(a===attempt)note.textContent="Проверяем соединение… Код вкладки: "+a.code;
+            }finally{a.busy=false}
+            if(a===attempt)timer=setTimeout(()=>poll(a),2500);
+        }
+        document.addEventListener("visibilitychange",()=>{if(attempt&&!document.hidden)poll(attempt)});
+        submit.onclick=async ()=>{
+            if(!accepted()||attempt)return;
+            submit.disabled=true;
+            const proof=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
+            const a=attempt={proof,end:Date.now()+300000};
+            const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(proof));
+            if(a!==attempt)return;
+            const key=btoa(String.fromCharCode(...new Uint8Array(hash))).replaceAll("+","-").replaceAll("/","_").slice(0,43);
+            a.code=key.slice(0,6);
+            const link=document.createElement("a");
+            link.href="https://t.me/"+BOT_USERNAME+"?start=web_"+key;
+            link.target="_blank";
+            link.rel="noopener noreferrer";
+            link.textContent="Открыть Telegram";
+            link.style.color="#ffcd00";
+            note.replaceChildren("Код вкладки: "+a.code+". В боте нажмите «Старт», сверьте код и подтвердите вход. ",link);
+            link.click();
+            timer=setTimeout(()=>poll(a),2000);
         };
         document.addEventListener("click",e=>{
             if(root.classList.contains("web-guest")&&e.target.closest('.sd-enter,[data-page="profile"],.profile-button,.sd-signin,.cx-open,.upgrade-select-card,.wheel-plus,[data-target-grid] button')){
                 e.stopImmediatePropagation();
                 e.preventDefault();
-                if(!script.isConnected)document.head.append(script);
+
                 modal.showModal();
             }
         },true);
