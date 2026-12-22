@@ -29,6 +29,10 @@ window.initShadropCases = function () {
     page.querySelectorAll(".case-card")
   );
 
+  for(const card of cards){
+    const config=window.SHADROP_CASES[card.dataset.case];
+    card.querySelector(".case-card__price").replaceChildren(ShadropCurrency.money(config.price));
+  }
   const grid = page.querySelector(".cases-grid");
 
   const title = page.querySelector(

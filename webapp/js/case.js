@@ -1,393 +1,132 @@
-
-/* ===== SHADROP MULTI ROULETTE ===== */
-
-(function () {
-  "use strict";
-
-  const ITEM_COUNT = 65;
-  const WIN_INDEX = 55;
-  const SPIN_DURATION = 5200;
-  const GAP = 6;
-  const STAR_ICON = "assets/icons/telegram-star.png";
-
-  let activeCase = null;
-  let multiplier = 1;
-  let spinning = false;
-  let spinToken = 0;
-
-  function container() {
-    return document.getElementById("casePageContainer");
+(() => {
+  const tones=["#95a2b9","#43dfaa","#439aff","#ab77ff","#ff6199","#ffbd3d"];
+  let current, opening=false;
+  const money=n=>window.ShadropCurrency.money(n);
+  function node(tag,cls,text){
+    const el=document.createElement(tag);
+    el.className=cls;
+    if(text!=null)el.textContent=text;
+    return el;
   }
-
-  function colorOf(reward) {
-    return window.SHADROP_RARITIES?.[reward.rarity]?.color
-      || "#398cff";
+  function art(src){
+    const img=new Image();
+    img.alt="";
+    img.src=src;
+    img.draggable=false;
+    return img;
   }
-
-  function rarityOf(reward) {
-    return window.SHADROP_RARITIES?.[reward.rarity]?.name
-      || "Обычный";
+  function card(reward,odds=false){
+    const el=node("div","cx-card");
+    el.style.setProperty("--tone",reward.tone);
+    if(odds)el.append(node("small","cx-odds",(reward.weight/1000).toLocaleString("ru-RU")+"%"));
+    el.append(art(reward.image),node("b","",reward.name),money(reward.value));
+    if(odds && reward.collection)el.title=reward.collection;
+    return el;
   }
-
-  function formatStars(value) {
-    return Number(value || 0).toLocaleString("ru-RU");
-  }
-
-  function randomReward() {
-    const rewards = activeCase.rewards;
-    return rewards[Math.floor(Math.random() * rewards.length)];
-  }
-
-  function createStarValue(value, className) {
-    const element = document.createElement("div");
-    element.className = className;
-
-    const amount = document.createElement("span");
-    ShadropWallet.bind(amount,Number(value||0));
-
-    const star = document.createElement("img");
-    star.src = STAR_ICON;
-    star.alt = "Stars";
-
-    element.append(amount, star);
-    return element;
-  }
-
-  /* ===== ROULETTE ITEM ===== */
-
-  function createItem(reward) {
-    const item = document.createElement("div");
-
-    item.className = "shadrop-roulette__item";
-    item.style.setProperty("--reward-color", colorOf(reward));
-
-    const img = document.createElement("img");
-    img.src = reward.image;
-    img.alt = reward.name;
-    img.draggable = false;
-
-    item.appendChild(img);
-    return item;
-  }
-
-  /* ===== POSSIBLE REWARD CARD ===== */
-
-  function createRewardCard(reward) {
-    const card = document.createElement("div");
-
-    card.className = "shadrop-reward-card";
-    card.style.setProperty("--reward-color", colorOf(reward));
-
-    const img = document.createElement("img");
-    img.className = "shadrop-reward-card__image";
-    img.src = reward.image;
-    img.alt = reward.name;
-    img.loading = "lazy";
-
-    const name = document.createElement("div");
-    name.className = "shadrop-reward-card__name";
-    name.textContent = reward.name;
-
-    const price = createStarValue(
-      reward.value,
-      "shadrop-reward-card__value"
-    );
-
-    card.append(img, name, price);
-    return card;
-  }
-
-  /* ===== ROULETTE SIZES ===== */
-
-  function updateRouletteSizes() {
-    const root = container();
-    if (!root) return;
-
-    root.querySelectorAll(".shadrop-roulette")
-      .forEach(roulette => {
-        const viewport = roulette.querySelector(
-          ".shadrop-roulette__viewport"
-        );
-
-        if (!viewport || !viewport.clientWidth) return;
-
-        const itemSize = Math.floor(
-          (viewport.clientWidth - GAP * 4) / 5
-        );
-
-        roulette.style.setProperty(
-          "--roulette-item-size",
-          `${itemSize}px`
-        );
-      });
-  }
-
-  /* ===== CREATE ROULETTE ===== */
-
-  function createRoulette(index) {
-    const roulette = document.createElement("div");
-    roulette.className = "shadrop-roulette";
-    roulette.dataset.rouletteIndex = index;
-
-    const viewport = document.createElement("div");
-    viewport.className = "shadrop-roulette__viewport";
-
-    const track = document.createElement("div");
-    track.className = "shadrop-roulette__track";
-
-    viewport.appendChild(track);
-
-    const top = document.createElement("div");
-    top.className =
-      "shadrop-roulette__pointer shadrop-roulette__pointer--top";
-
-    const bottom = document.createElement("div");
-    bottom.className =
-      "shadrop-roulette__pointer shadrop-roulette__pointer--bottom";
-
-    const center = document.createElement("div");
-    center.className = "shadrop-roulette__center";
-
-    roulette.append(viewport, top, bottom, center);
-
-    return roulette;
-  }
-
-  /* ===== FILL TRACK ===== */
-
-  function fillTrack(track, winner = null) {
-    const fragment = document.createDocumentFragment();
-
-    for (let i = 0; i < ITEM_COUNT; i++) {
-      const reward =
-        winner && i === WIN_INDEX
-          ? winner
-          : randomReward();
-
-      fragment.appendChild(createItem(reward));
+  function reel(rewards,winner,index){
+    const row=node("div","cx-reel"),track=node("div","cx-track");
+    row.setAttribute("aria-hidden","true");
+    for(let i=0;i<41;i++){
+      // Decorative neighbours only. The middle slot is settled by the server.
+      let sample=Math.random()*100000;
+      const reward=i===32?winner:rewards.find(r=>(sample-=r.weight)<0);
+      track.append(card(reward));
     }
-
-    track.style.transition = "none";
-    track.style.transform = "translate3d(0,0,0)";
-    track.replaceChildren(fragment);
+    row.append(track);
+    track.style.setProperty("--duration",3200+index*110+"ms");
+    return row;
   }
 
-  function getTrackMetrics(track) {
-    const first = track.firstElementChild;
-    const width = first?.getBoundingClientRect().width || 65;
-
-    const styles = getComputedStyle(track);
-    const gap = parseFloat(styles.columnGap) || GAP;
-
-    return {
-      width,
-      step: width + gap
+  window.renderShadropCase=id=>{
+    const config=window.SHADROP_CASES[id];
+    if(!config)return;
+    const root=document.querySelector("#casePageContainer .shadrop-case-page");
+    const find=s=>root.querySelector(s);
+    const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
+    const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
+    const rewards=config.rewards.map((r,i)=>({...r,tone:tones[i]}));
+    let count=1;
+    const view={refresh};
+    current=view;
+    root.style.setProperty("--accent",config.color);
+    find("h1").textContent=config.name;
+    find(".cx-back").onclick=()=>window.closeShadropCase();
+    find(".cx-grid").replaceChildren(...rewards.slice().reverse().map(r=>card(r,true)));
+    function reset(){
+      result.hidden=true;
+      status.textContent="";
+      stage.className="cx-stage";
+      stage.replaceChildren(art(config.image));
+    }
+    function refresh(){
+      const price=config.price*count;
+      find(".cx-total").replaceChildren(money(price));
+      open.disabled=opening||!wallet.getUser();
+      open.textContent=opening?"Открываем…":count===1?"Открыть кейс":"Открыть ×"+count;
+      for(const b of controls.children){
+        b.disabled=opening;
+        b.setAttribute("aria-pressed",String(+b.textContent===count));
+      }
+    }
+    controls.replaceChildren();
+    for(let i=1;i<=10;i++){
+      const b=node("button","",i);
+      b.onclick=()=>{count=i;reset();refresh()};
+      controls.append(b);
+    }
+    function showResults(items){
+      const list=find(".cx-results > div");
+      list.replaceChildren();
+      for(const item of items){
+        const b=node("button","cx-result");
+        b.append(art(item.image),node("b","",item.name),money(item.price),node("span","","›"));
+        b.onclick=()=>window.ShadropInventory.giftDialog(document.body,item,window.openGiftUpgrade);
+        list.append(b);
+      }
+      result.hidden=!items.length;
+      result.querySelector("h2").textContent=items.length===1?"Ваш подарок":"Ваши подарки · "+items.length;
+    }
+    function syncItems(){
+      const ids=view.ids;
+      if(ids)showResults(ids.map(gid=>window.ShadropProfileData.state.items.find(g=>g.gift_id===gid)).filter(Boolean));
+    }
+    view.sync=syncItems;
+    open.onclick=async()=>{
+      if(opening||!wallet.getUser())return;
+      const key="case:"+wallet.getUser().id+":"+id+":"+count;
+      const retry=sessionStorage.getItem(key);
+      if(!retry&&wallet.getBalance()<config.price*count){
+        status.textContent="Недостаточно средств";
+        return;
+      }
+      const request=retry||crypto.randomUUID();
+      sessionStorage.setItem(key,request);
+      opening=true;
+      view.ids=null;
+      reset();refresh();
+      try{
+        const data=await wallet.openCases({slug:id,quantity:count,cost:config.price*count*3,request});
+        if(!data.prizes)throw Error("state");
+        sessionStorage.removeItem(key);
+        if(current!==view||root.closest("[hidden]"))return;
+        const winners=data.prizes.map(p=>rewards.find(r=>r.code===p.code));
+        stage.classList.add("rolling");
+        stage.classList.toggle("many",count>1);
+        stage.replaceChildren(...winners.map((r,i)=>reel(rewards,r,i)));
+        await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
+        if(current!==view)return;
+        stage.classList.add("landed");
+        view.ids=data.prizes.map(p=>p.gift_id);
+        syncItems();
+        if(count===1&&!root.closest("[hidden]")&&!result.hidden)find(".cx-result").click();
+      }catch(error){
+        if(current===view)status.textContent=error.message==="funds"?"Недостаточно средств":"Не удалось получить результат. Повторите запрос.";
+      }finally{
+        opening=false;
+        current.refresh();
+      }
     };
-  }
-
-  function getPosition(track, viewport, index) {
-    const { width, step } = getTrackMetrics(track);
-    const itemCenter = index * step + width / 2;
-
-    return viewport.clientWidth / 2 - itemCenter;
-  }
-
-  function setPreviewPosition(track) {
-    const roulette = track.closest(".shadrop-roulette");
-    const viewport = roulette?.querySelector(
-      ".shadrop-roulette__viewport"
-    );
-
-    if (!viewport) return;
-
-    track.style.transition = "none";
-    track.style.transform =
-      `translate3d(${getPosition(track, viewport, 4)}px,0,0)`;
-  }
-
-  /* ===== RENDER ROULETTES ===== */
-
-  function renderRoulettes() {
-    const root = container()?.querySelector("#caseRoulettes");
-
-    if (!root || !activeCase) return;
-
-    root.replaceChildren();
-    root.dataset.count = multiplier;
-
-    for (let i = 0; i < multiplier; i++) {
-      root.appendChild(createRoulette(i));
-    }
-
-    updateRouletteSizes();
-
-    root.querySelectorAll(".shadrop-roulette__track")
-      .forEach(track => {
-        fillTrack(track);
-        setPreviewPosition(track);
-      });
-  }
-
-  /* ===== MULTIPLIERS ===== */
-
-  function updateMultiplierButtons() {
-    container()
-      ?.querySelectorAll(".shadrop-multiplier")
-      .forEach(button => {
-        button.classList.toggle(
-          "is-active",
-          Number(button.dataset.multiplier) === multiplier
-        );
-      });
-  }
-
-  function updatePrice(){
-    const root=container();
-    const button=root.querySelector("#caseOpenButton");
-    if(button){
-      button.disabled=true;
-      ShadropWallet.bind(root.querySelector("#caseOpenPrice"),activeCase.price*multiplier);
-    }
-  }
-  function setSpinning(value) {
-    spinning = value;
-
-    const root = container();
-    if (!root) return;
-
-    const open = root.querySelector("#caseOpenButton");
-    if(open)open.disabled=true;
-
-    root.querySelectorAll(".shadrop-multiplier")
-      .forEach(button => {
-        button.disabled = value;
-      });
-  }
-
-  /* ===== WIN MODAL ===== */
-
-  function closeModal() {
-    const overlay = container()?.querySelector("#caseWinOverlay");
-    if (overlay) overlay.hidden = true;
-  }
-
-  function renderRewards() {
-    const grid = container()?.querySelector("#caseRewardsGrid");
-
-    if (!grid || !activeCase) return;
-
-    const order = {
-      legendary: 0,
-      epic: 1,
-      rare: 2,
-      uncommon: 3,
-      common: 4
-    };
-
-    const rewards = [...activeCase.rewards].sort(
-      (a, b) =>
-        (order[a.rarity] ?? 99) -
-        (order[b.rarity] ?? 99)
-    );
-
-    grid.replaceChildren();
-
-    rewards.forEach(reward => {
-      grid.appendChild(createRewardCard(reward));
-    });
-  }
-
-  /* ===== EVENTS ===== */
-
-  function bindEvents() {
-    const root = container();
-
-    if (!root || root.dataset.caseEventsBound === "true") {
-      return;
-    }
-
-    root.dataset.caseEventsBound = "true";
-
-    root.querySelectorAll(".shadrop-multiplier")
-      .forEach(button => {
-        button.addEventListener("click", () => {
-          if (spinning) return;
-
-          multiplier = Number(button.dataset.multiplier);
-
-          updateMultiplierButtons();
-          updatePrice();
-          renderRoulettes();
-        });
-      });
-
-
-    root.querySelector("#caseWinClose")
-      ?.addEventListener("click", closeModal);
-
-    root.querySelector("#caseWinContinue")
-      ?.addEventListener("click", closeModal);
-
-    root.querySelector("#caseWinOverlay")
-      ?.addEventListener("click", event => {
-        if (event.target.id === "caseWinOverlay") {
-          closeModal();
-        }
-      });
-  }
-
-  /* ===== CASE PAGE ===== */
-
-  window.renderShadropCase = function (caseId) {
-    const config = window.SHADROP_CASES?.[caseId];
-
-    if (!config || !config.rewards?.length) {
-      console.error("SHADROP: кейс не найден:", caseId);
-      return;
-    }
-
-    spinToken++;
-    spinning = false;
-
-    activeCase = config;
-    multiplier = 1;
-
-    const root = container();
-    if (!root) return;
-
-    const page = root.querySelector(".shadrop-case-page");
-    if (!page) return;
-
-    page.style.setProperty(
-      "--case-accent",
-      config.color || "#a46aff"
-    );
-
-    closeModal();
-    setSpinning(false);
-
-    updateMultiplierButtons();
-    updatePrice();
-
-    renderRoulettes();
-    renderRewards();
-    bindEvents();
+    reset();refresh();
   };
-
-  /* ===== RESPONSIVE ===== */
-
-  window.addEventListener("resize", () => {
-    if (!activeCase || spinning) return;
-
-    const root = container();
-    if (!root || root.hidden) return;
-
-    updateRouletteSizes();
-
-    root.querySelectorAll(".shadrop-roulette__track")
-      .forEach(track => {
-        setPreviewPosition(track);
-      });
-  });
-
+  document.addEventListener("wallet:ready",()=>{current?.refresh();current?.sync()});
 })();
