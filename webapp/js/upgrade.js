@@ -217,9 +217,9 @@
 
       const collections = new Map();
 
-      getItems(sheet).forEach(item => {
-
-        const gift = getGiftData(item);
+      const state = sheetStates.get(sheet);
+      const gifts = state.list ? state.list() : getItems(sheet).map(getGiftData);
+      gifts.forEach(gift => {
 
         if (!gift.collection) return;
 
@@ -554,6 +554,11 @@
       if (!sheet) return;
 
       const state = sheetStates.get(sheet);
+      if (state?.refresh) {
+        syncFilters(sheet);
+        state.refresh();
+        return;
+      }
       const grid = sheet.querySelector(".upgrade-items");
 
       if (!grid || !state) return;
@@ -701,7 +706,7 @@
       const top = rowRect.bottom - sheetRect.top + 7;
 
       const maxHeight = Math.max(
-        60,
+        sheetStates.get(sheet).refresh ? 290 : 60,
         Math.min(340, footerTop - rowRect.bottom - 15)
       );
 
@@ -853,8 +858,7 @@
        ОБРАБОТЧИКИ ФИЛЬТРОВ
     ======================================== */
 
-    sheets.forEach(sheet => {
-
+    function bindFilters(sheet) {
       const state = sheetStates.get(sheet);
 
       on(
@@ -961,7 +965,33 @@
           closeMenus(sheet);
         }
       });
-    });
+    }
+    sheets.forEach(bindFilters);
+
+    page.bindDesktopFilters = (sheet, list, refresh, sort, lifetime) => {
+      const state = {collection:"",sort,min:null,max:null,menu:null,list,refresh};
+      sheetStates.set(sheet,state);
+      bindFilters(sheet);
+      syncFilters(sheet);
+      closeMenus(sheet);
+      document.addEventListener("pointerdown",event=>{
+        if(state.menu && !sheet.contains(event.target))closeMenus(sheet);
+      },{signal:lifetime});
+      document.addEventListener("keydown",event=>{
+        if(state.menu && event.key==="Escape")closeMenus(sheet);
+      },{signal:lifetime});
+      return items=>{
+        const q=sheet.querySelector(".upgrade-search-input").value.trim().toLowerCase();
+        const matches=items.filter(g=>
+          (!state.collection||g.collection===state.collection) &&
+          (state.min===null||g.price>=state.min) && (state.max===null||g.price<=state.max) &&
+          (!q||[g.name,g.collection].join(" ").toLowerCase().includes(q)));
+        if(state.sort==="rarity")return matches.sort((a,b)=>(rarityOrder[b.rarity]||0)-(rarityOrder[a.rarity]||0));
+        if(state.sort==="default")return matches;
+        return matches.sort((a,b)=>state.sort==="asc"?a.price-b.price:b.price-a.price);
+      };
+    };
+
 
     /* ========================================
        ОТКРЫТИЕ И ЗАКРЫТИЕ ОКОН

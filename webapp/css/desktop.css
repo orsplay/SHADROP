@@ -70,24 +70,20 @@
   #upgradePageContainer .upgrade-submit { grid-area:4/2; height:52px; border-radius:18px; font-size:16px; }
   #upgradePageContainer .upgrade-status { grid-area:5/1/6/-1; margin:0; }
   #upgradePageContainer .upgrade-page .upgrade-sheet[open] { max-width:660px; }
-  #upgradePageContainer .desk-balance {
-    display:flex; align-items:center; gap:5px; background:#ffcd00; color:#10131a; padding:9px 13px;
-    font:750 13px Onest; border-radius:12px; white-space:nowrap;
-  }
-  #upgradePageContainer .desk-balance img { width:17px; height:17px; }
-  #upgradePageContainer .desk-balance:hover { background:#ffdc4c; }
   .upgrade-desk { display:grid; grid-column:1/-1; grid-row:6; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:start; }
   .upgrade-desk section { background:#151923; border-radius:22px; padding:18px; min-width:0; }
   .upgrade-desk header { min-height:40px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:16px; }
   .upgrade-desk h2 { font:700 15px Unbounded; margin:0; }
-  .upgrade-desk :is(input,button) { font:600 14px Onest; padding:11px 15px; color:white; background:#242b3a; border:none; border-radius:14px; max-width:100%; }
-  .desk-tools { display:grid; grid-template-columns:minmax(0,1fr) repeat(2,22%) 38px; gap:6px; margin-bottom:14px; }
-  .desk-tools input { width:100%; min-width:0; appearance:textfield; padding:0 10px; height:38px; border-radius:11px; }
-  .desk-tools input::placeholder { color:#a0a9ba; }
-  .desk-tools input::-webkit-inner-spin-button { appearance:none; }
-  .desk-tools button { display:grid; place-items:center; padding:0; border-radius:11px; }
-  .desk-tools button[aria-pressed=true] { background:#ffcd00; color:#10131a; }
-  .desk-tools button[aria-pressed=true] svg { transform:scaleY(-1); }
+  .upgrade-desk section { position:relative; }
+  .upgrade-desk .desk-balance, .upgrade-desk .upgrade-search { margin:0 0 10px; }
+  .upgrade-desk .desk-balance span { display:flex; align-items:center; gap:4px; }
+  .upgrade-desk .desk-balance span img { width:16px; height:16px; }
+  .upgrade-desk .desk-balance:hover { background:#ffcd001b; }
+  .upgrade-desk .upgrade-filter-row { margin:0 0 16px; }
+  .upgrade-page .upgrade-desk .upgrade-sort-button.is-active { color:white; }
+  .upgrade-desk button { cursor:pointer; }
+  .upgrade-desk input { min-width:0; color:white; }
+  .upgrade-desk .desk-more { font:600 14px Onest; padding:11px 15px; color:#ffcd00; background:#242b3a; border:none; border-radius:14px; }
   .desk-scroll { max-height:480px; overflow:auto; scrollbar-width:thin; scrollbar-color:#505b70 transparent; }
   @supports selector(::-webkit-scrollbar) {
     .desk-scroll { scrollbar-width:auto; scrollbar-color:auto; }
@@ -96,6 +92,7 @@
     .desk-scroll::-webkit-scrollbar-thumb:hover { background:#78839b; }
     .desk-scroll::-webkit-scrollbar-button { display:none; }
   }
+  .upgrade-page .upgrade-desk .upgrade-sort-button.is-active { color:white; }
   .upgrade-desk button { cursor:pointer; color:#ffcd00; }
   .upgrade-desk .desk-more { width:100%; margin-top:12px; }
   .upgrade-desk .pf-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; color:#abb4c6; }

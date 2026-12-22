@@ -154,45 +154,31 @@
       root.innerHTML=["Мои подарки","Каталог улучшений"].map((title,i)=>`
         <section>
           <header><h2>${title}</h2></header>
-          <div class="desk-tools" role="group" aria-label="${title}">
-            <input type="search" placeholder="Поиск подарка" aria-label="Название или коллекция">
-            <input type="number" min="0" step="any" placeholder="Цена от" aria-label="Цена от">
-            <input type="number" min="0" step="any" placeholder="До" aria-label="Цена до">
-            <button type="button" aria-pressed="false" title="По убыванию цены" aria-label="По убыванию цены">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 11h7M4 16h3M18 5v14m-4-4 4 4 4-4"/></svg>
-            </button>
-          </div>
           <div class="desk-scroll"><div class="pf-grid" data-${i?"target":"owned"}-grid></div>
           ${i?'<button type="button" class="desk-more">Показать ещё</button>':""}</div>
         </section>`).join("");
       page.append(root);
       const [owned,targets]=root.querySelectorAll(".pf-grid"),more=root.querySelector(".desk-more");
-      const filters=[...root.querySelectorAll(".desk-tools")].map((tools,i)=>{
-        const [search,min,max,sort]=tools.children;
-        function refresh(){
-          if(i)lastCatalog=null;else lastItems=null;
-          tools.nextElementSibling.scrollTop=0;
-          paint();
+      const lifetime=new AbortController();
+      const balance=inventory.querySelector(".stake-open").cloneNode(true);
+      balance.classList.add("desk-balance");
+      balance.querySelector("span").removeAttribute("data-funds");
+      const filters=[...root.children].map((section,i)=>{
+        const scroll=section.querySelector(".desk-scroll");
+        if(!i)scroll.before(balance);
+        for(const node of inventory.querySelectorAll(".upgrade-search,.upgrade-filter-row,[data-upgrade-dropdown]")){
+          scroll.before(node.cloneNode(true));
         }
-        tools.oninput=refresh;
-        sort.onclick=()=>{
-          sort.setAttribute("aria-pressed",String(sort.getAttribute("aria-pressed")!=="true"));
-          refresh();
-        };
-        return list=>{
-          const query=search.value.trim().toLowerCase();
-          const direction=sort.getAttribute("aria-pressed")==="true"?-1:1;
-          return list.filter(g=>{
-            const price=unit.convert(g.price);
-            return (!min.value||price>=min.valueAsNumber)&&(!max.value||price<=max.valueAsNumber)
-              &&(!query||[g.name,g.collection].join(" ").toLowerCase().includes(query));
-          }).sort((a,b)=>direction*(a.price-b.price));
-        };
+        if(i){
+          section.querySelectorAll('[data-sort-value="default"],[data-sort-value="rarity"]').forEach(el=>el.remove());
+        }
+        const list=()=>i?catalog:window.ShadropProfileData.state.items;
+        return page.bindDesktopFilters(section,list,()=>{
+          if(i)lastCatalog=null;else lastItems=null;
+          scroll.scrollTop=0;
+          paint();
+        },i?"asc":"default",lifetime.signal);
       });
-      const balance=document.createElement("button");
-      balance.type="button";
-      balance.className="desk-balance";
-      root.querySelector("header").append(balance);
       balance.onclick=()=>{if(!spinning)openStake()};
       let lastItems,lastCatalog,lastSource,lastUnit,limit=24;
       function drawTargets(){
@@ -214,7 +200,9 @@
         if(balance.dataset.currency!==currency||balance.dataset.amount!==amount){
           balance.dataset.currency=currency;
           balance.dataset.amount=amount;
-          balance.replaceChildren("С баланса · "+amount,createStar());
+          balance.querySelector("img").src=unit.icon();
+          balance.querySelector("span").replaceChildren(amount,createStar());
+          root.querySelectorAll(".upgrade-price-input img").forEach(img=>img.src=unit.icon());
         }
         if(lastItems!==items||currency!==lastUnit){
           lastItems=items;
@@ -249,7 +237,7 @@
         for(const tile of targets.children)tile.setAttribute("aria-pressed",String(tile.dataset.targetId===String(gifts[1]?.id)));
       }
       more.onclick=()=>{limit+=24;drawTargets();paint()};
-      desk={paint,remove:()=>{root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
+      desk={paint,remove:()=>{lifetime.abort();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
       paint();
     }
     desktop.addEventListener("change",setupDesktop);
