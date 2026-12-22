@@ -62,9 +62,6 @@
   }
   #upgradePageContainer .upgrade-brand { display:flex; grid-area:3/2; align-self:start; justify-self:center; margin:0; padding:0; }
   #upgradePageContainer .upgrade-brand .topbar-logo { font-size:clamp(23px,2.1vw,30px); line-height:1.1; }
-  #upgradePageContainer .upgrade-prompt > svg,
-  #upgradePageContainer .awaiting-source .desk-plus { display:none; }
-  #upgradePageContainer .desk-plus svg { width:26px; height:26px; color:white; filter:none; }
   #upgradePageContainer .upgrade-picks { display:flex; grid-area:6/1/7/-1; min-width:0; gap:9px; height:68px; }
   #upgradePageContainer .upgrade-filters[hidden] ~ .upgrade-picks { display:none; }
   #upgradePageContainer .upgrade-pick { flex:1 0 62px; height:100%; font-size:12px; }

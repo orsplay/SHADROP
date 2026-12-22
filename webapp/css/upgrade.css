@@ -2167,7 +2167,7 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .upgrade-page .stake-open { display:none }
 .upgrade-page .stake-entry {
  display:flex; align-items:center; gap:9px; flex:none; margin-bottom:10px;
- background:#222735; border-radius:16px; padding:10px 12px; color:white; font:650 13px Onest;
+ background:#222630; border-radius:16px; padding:10px 12px; color:white; font:650 13px Onest;
 }
 .stake-entry span { margin-right:auto }
 .stake-entry small { display:block; margin-top:3px; color:#ffcd00; font-size:12px }
@@ -2177,7 +2177,14 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
  background:#30374a; color:white; font:700 16px Onest; appearance:textfield;
 }
 .stake-entry input::-webkit-inner-spin-button { appearance:none }
-.upgrade-page .stake-done { padding:12px; border:0; background:#ffcd00; color:#10131a; font:700 12px Onest; border-radius:12px }
+.upgrade-page .stake-done { display:block; width:100%; margin-top:14px; padding:14px; text-transform:uppercase; border:0; background:#ffcd00; color:#10131a; font:700 12px Onest; border-radius:12px }
 
 .upgrade-page .stake-entry input:focus { background:#394156; outline:none; }
 .upgrade-page .stake-entry input[aria-invalid=true] { color:#ff8585; }
+
+.upgrade-page .upgrade-prompt .wheel-plus svg { width:26px; height:26px; color:white; filter:none; }
+.upgrade-page .awaiting-source .wheel-plus { display:none; }
+.upgrade-page .upgrade-add:has(img + img) { position:relative; overflow:visible; }
+.upgrade-page .upgrade-add:has(img + img) img {
+  position:absolute; width:68%; height:85%; filter:drop-shadow(0 2px 3px #0006);
+}

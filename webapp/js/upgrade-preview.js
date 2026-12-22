@@ -117,7 +117,7 @@
       row.querySelector("small").textContent="Макс. "+unit.value(available());
       row.querySelector("img").src=unit.icon();
       if(reset){
-        input.setCustomValidity("");
+        input.removeAttribute("aria-invalid");
         const source=gifts[0],value=source?.type==="balance"?source.price:source?.extra;
         input.value=value?unit.convert(value):"";
       }
@@ -155,6 +155,13 @@
       if(motion===current){angle=position*360;stopSpin()}
     }
 
+    const plus=document.createElement("span");
+    plus.className="upgrade-add wheel-plus";
+    plus.setAttribute("aria-hidden","true");
+    plus.append(plusIcons[0].cloneNode(true));
+    prompt.querySelector("svg").replaceWith(plus);
+    page.addEventListener("invalid",event=>event.preventDefault(),true);
+
     const desktop = matchMedia("(min-width:860px) and (pointer:fine)");
     let desk;
     function setupDesktop(){
@@ -164,11 +171,6 @@
         return;
       }
       if(desk)return;
-      const plus=document.createElement("span");
-      plus.className="upgrade-add desk-plus";
-      plus.setAttribute("aria-hidden","true");
-      plus.append(plusIcons[0].cloneNode(true));
-      prompt.querySelector("span").before(plus);
       const root=document.createElement("div");
       root.className="upgrade-desk";
       cards.forEach((card,i)=>{card.inert=true;if(!gifts[i])displayGift(card,i)});
@@ -185,22 +187,22 @@
       const done=document.createElement("button");
       done.className="stake-done";
       done.textContent="Готово";
-      balance.append(done);
+      done.type="button";
       function applyAmount(){
         const amount=extra(field);
-        if(!Number.isFinite(amount)){field.setCustomValidity("Проверьте сумму");field.reportValidity();return}
+        if(!Number.isFinite(amount)){field.setAttribute("aria-invalid","true");field.focus();return}
         const source=gifts[0];
         const ids=source?.ids||[source?.id];
         const items=window.ShadropProfileData.state.items.filter(g=>ids.includes(g.id));
         selectItems(items,amount);
         field.blur();
       }
-      field.oninput=()=>{field.setCustomValidity("");syncSubmit()};
+      field.oninput=()=>{field.setAttribute("aria-invalid",String(!Number.isFinite(extra(field))));syncSubmit()};
       field.onkeydown=e=>{if(e.key==="Enter")applyAmount()};
       done.onclick=applyAmount;
       const filters=[...root.children].map((section,i)=>{
         const scroll=section.querySelector(".desk-scroll");
-        if(!i)scroll.before(balance);
+        if(!i){scroll.before(balance);scroll.after(done)}
         for(const node of inventory.querySelectorAll(".upgrade-search,.upgrade-filter-row,[data-upgrade-dropdown]")){
           scroll.before(node.cloneNode(true));
         }
@@ -232,9 +234,9 @@
         const source=gifts[0],currency=unit.name;
         root.inert=spinning;
         const amount=unit.convert(available()).toLocaleString("ru-RU",{maximumFractionDigits:1});
-        if(balance.dataset.currency!==currency||balance.dataset.amount!==amount){
+        if(balance.dataset.currency!==currency||balance.dataset.displayAmount!==amount){
           balance.dataset.currency=currency;
-          balance.dataset.amount=amount;
+          balance.dataset.displayAmount=amount;
           syncAmount(balance,true);
           root.querySelectorAll(".upgrade-price-input img").forEach(img=>img.src=unit.icon());
         }
@@ -269,7 +271,7 @@
         for(const tile of targets.children)tile.setAttribute("aria-pressed",String(tile.dataset.targetId===String(gifts[1]?.id)));
       }
       more.onclick=()=>{limit+=24;drawTargets();paint()};
-      desk={paint,pending:()=>extra(field)!==(gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0),remove:()=>{lifetime.abort();plus.remove();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
+      desk={paint,pending:()=>extra(field)!==(gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0),remove:()=>{lifetime.abort();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
       paint();
     }
     desktop.addEventListener("change",setupDesktop);
@@ -322,13 +324,13 @@
           if(extra)return select(0,{type:"balance",name:unit.name,price:extra,rarity_color:"#ffcd00",image:unit.icon()});
           gifts.fill(null);activeMultiplier=null;cards.forEach(displayGift);update();return;
         }
-        if(extra){
-          const base=list.reduce((sum,g)=>sum+g.price,0);
-          return select(0,{...list[0],extra,price:exact(base+extra),ids:list.length>1?list.map(g=>g.id):undefined,
-            name:(list.length>1?"Подарки × "+list.length:list[0].name)+" + "+unit.value(extra)});
-        }
-        select(0,list.length===1?list[0]:{...list[0],ids:list.map(g=>g.id),name:"Подарки × "+list.length,
-          collection:"",price:list.reduce((s,g)=>s+g.price,0)});
+        if(list.length===1 && !extra)return select(0,list[0]);
+        const price=exact(list.reduce((sum,g)=>sum+g.price,extra));
+        if(list.length===1)return select(0,{...list[0],extra,price,name:list[0].name+" + "+unit.value(extra)});
+        const n=list.length;
+        const word={one:"подарок",few:"подарка",many:"подарков"}[new Intl.PluralRules("ru").select(n)];
+        select(0,{...list[0],extra,price,ids:list.map(g=>g.id),stickers:list.slice(0,3),
+          collection:"",name:n+" "+word});
     }
     inventory.addEventListener("toggle", drawInventory);
     function openStake() {
@@ -474,11 +476,18 @@
       const description = card.querySelector(".upgrade-card-description");
       icon.replaceChildren();
       if (gift) {
-        const image = new Image();
-        image.src = gift.image;
-        image.alt = gift.name;
         card.style.setProperty("--rarity-color", giftColor(gift));
-        icon.append(image);
+        const images=gift.stickers||[gift];
+        images.forEach((item,index)=>{
+          const image=new Image();
+          image.src=item.image;
+          image.alt=item.name;
+          if(images.length>1){
+            const offset=index-(images.length-1)/2;
+            image.style.transform="translateX("+offset*35+"%) rotate("+offset*14+"deg)";
+          }
+          icon.append(image);
+        });
         const price = document.createElement("b");
         price.append(unit.value(gift.price), createStar());
         const name = document.createElement("span");
@@ -514,7 +523,7 @@
       filters.hidden = !source;
       summary.hidden = !source || !target;
       prompt.hidden = Boolean(source && target);
-      prompt.querySelector("span:not(.desk-plus)").textContent = source ? "Выберите цель" : "Выберите подарок";
+      prompt.querySelector("span:not(.wheel-plus)").textContent = source ? "Выберите цель" : "Выберите подарок";
       prize.hidden = !target;
       wheel.classList.toggle("awaiting-source", Boolean(target && !source));
       syncPicks(source, target);
