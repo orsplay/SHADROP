@@ -135,7 +135,7 @@ html:not([data-auth="granted"]) .bottom-nav {
 .sd-login .sd-terms{font-size:12px}
 .sd-submit,.sd-signin{background:#ffcd00;border:0;border-radius:24px;color:#090c12;cursor:pointer;font:600 12px "Science Gothic",sans-serif;text-transform:uppercase;padding:14px 20px}
 .sd-submit,.sd-short .sd-signin{width:100%;margin-top:12px}
-.sd-submit:disabled{cursor:default}
+.sd-submit:disabled{background:#303644;color:#a6afc0;cursor:default}
 .sd-login output:not(:empty){display:block;color:#ffba94;margin-top:12px}
 .sd-short{width:min(390px,94vw);box-sizing:border-box}
 .sd-short div{display:flex;justify-content:space-between;margin:16px 0;color:#abb2c4}
