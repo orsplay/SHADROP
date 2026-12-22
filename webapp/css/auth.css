@@ -113,29 +113,44 @@ html:not([data-auth="granted"]) .bottom-nav {
 }
 .web-guest .topbar-actions{display:none!important}
 .sd-enter,.sd-submit{background:#ffcd00;color:#101217;border:0;border-radius:32px;font:600 10px "Science Gothic",sans-serif;cursor:pointer;padding:11px 20px;margin-left:auto}
-.sd-login{margin:auto;padding:0;border:none;border-radius:24px;width:min(720px,94vw);max-height:90dvh;background:#171b25;color:white;font:15px Onest,sans-serif}
-.sd-login::backdrop{background:#05070ad9;backdrop-filter:blur(8px)}
-.sd-login article{display:grid;grid-template-columns:36% 1fr}
-.sd-login aside{display:grid;place-items:center;background:radial-gradient(circle,#fff398,#ffcd00 65%,#ffa600)}
-.sd-login b{display:grid;place-items:center;width:180px;aspect-ratio:1;border-radius:50%;background:radial-gradient(#473608,#14151a 70%);box-shadow:0 0 0 5px #ffdb57,0 0 0 12px #24232a,0 15px 44px #6c370087;color:#ffdc49;font:900 50px Unbounded}
-.sd-login section{padding:48px 32px 32px}
-.sd-login h2{font:800 21px Unbounded;text-transform:uppercase;margin:0}
-.sd-login span,.sd-login summary{color:#ffcd00}
-.sd-login p,.sd-login details{color:#afb6c8;line-height:1.5;margin:16px 0 24px}
-.sd-login label,.sd-submit{display:flex;align-items:center;gap:10px;margin-top:12px;cursor:pointer}
-.sd-login input{appearance:auto;accent-color:#ffcd00;width:18px;height:18px}
-.sd-login details{font-size:13px;margin:10px 0 22px 28px}
-.sd-login summary{cursor:pointer}
-.sd-submit{justify-content:center;width:100%;font-size:13px;padding:15px}
-.sd-submit:disabled{opacity:.5;cursor:default}
 .sd-dismiss{position:absolute;right:14px;top:14px;width:32px;height:32px;background:#282d39;border:0;border-radius:50%;cursor:pointer}
 .sd-dismiss:before,.sd-dismiss:after{content:'';position:absolute;inset:15px 9px;background:white;transform:rotate(45deg)}
 .sd-dismiss:after{transform:rotate(-45deg)}
-.sd-login output{display:block;color:#ffba94;margin-top:8px}
+
+.sd-login,.sd-short{margin:auto;padding:0;border:0;max-height:92dvh;background:transparent;color:#fff;font:500 14px Onest,sans-serif}
+.sd-login{width:min(640px,95vw)}
+.sd-login::backdrop,.sd-short::backdrop{background:#05070ad9;backdrop-filter:blur(8px)}
+.sd-login article{display:grid;grid-template-columns:215px 1fr;align-items:center}
+.sd-login aside{background:radial-gradient(ellipse,#ff9d0029,transparent 70%);pointer-events:none}
+.sd-login aside img{display:block;width:110%;position:relative;z-index:1;filter:drop-shadow(0 12px 12px #0007)}
+.sd-login section,.sd-short{position:relative;background:#191d28;border-radius:34px;padding:32px}
+.sd-login h2,.sd-short h2{font:800 19px Unbounded,sans-serif;text-transform:uppercase;margin:0 24px 20px 0}
+.sd-login span,.sd-rules{color:#ffcd00}
+.sd-login p,.sd-locked p{color:#989fb3;line-height:1.45;margin:0 0 18px}
+.sd-login label{display:flex;align-items:center;margin:14px 0;cursor:pointer;font-size:13px}
+.sd-login input{appearance:none;flex:none;width:26px;height:26px;border-radius:9px;background:#242937;margin:0 10px 0 0;cursor:pointer}
+.sd-login input:checked{background:#ffcd00}
+.sd-login input:checked:after{content:"";display:block;width:6px;height:12px;border:solid #12141b;border-width:0 3px 3px 0;transform:rotate(45deg);margin:4px auto}
+.sd-rules{background:none;border:0;font:inherit;padding:0;margin-left:4px;cursor:pointer}
+.sd-login .sd-terms{font-size:12px}
+.sd-submit,.sd-signin{background:#ffcd00;border:0;border-radius:24px;color:#090c12;cursor:pointer;font:600 12px "Science Gothic",sans-serif;text-transform:uppercase;padding:14px 20px}
+.sd-submit,.sd-short .sd-signin{width:100%;margin-top:12px}
+.sd-submit:disabled{cursor:default}
+.sd-login output:not(:empty){display:block;color:#ffba94;margin-top:12px}
+.sd-short{width:min(390px,94vw);box-sizing:border-box}
+.sd-short div{display:flex;justify-content:space-between;margin:16px 0;color:#abb2c4}
+.sd-short .sd-number{color:white;font-weight:700}
+.sd-short img{width:18px;vertical-align:middle}
+.sd-locked,.web-guest .upgrade-desk section:first-child>:not(header,.sd-locked){display:none!important}
+.web-guest .upgrade-desk section:first-child{min-height:320px}
+.web-guest .upgrade-desk .sd-locked{display:grid!important;justify-items:center;align-content:center;text-align:center;padding:56px 0;font:500 15px Onest,sans-serif}
+.sd-locked strong{font:600 18px Unbounded,sans-serif}
+.sd-locked p{margin:8px 0 22px}
 @media(max-width:680px){
-.sd-login article{display:block}
-.sd-login aside{height:122px}
-.sd-login b{width:80px;font-size:26px}
-.sd-login section{padding:24px 18px}
-.sd-login h2{font-size:17px}
+ .sd-login{width:min(400px,94vw)}
+ .sd-login article{display:block}
+ .sd-login aside img{width:135px;margin:0 auto -16px}
+ .sd-login section,.sd-short{padding:27px 20px;border-radius:26px}
+ .sd-login h2,.sd-short h2{font-size:16px}
+ .sd-login label{font-size:12px}
 }

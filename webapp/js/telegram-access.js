@@ -140,7 +140,7 @@
         const modal=document.createElement("dialog");
         modal.className="sd-login";
         modal.setAttribute("aria-labelledby","login-title");
-        modal.innerHTML='<article><button class="sd-dismiss" aria-label="Закрыть"></button><aside><b>18+</b></aside><section><h2 id="login-title">Вход в SHA<span>DROP</span></h2><p>Войдите через Telegram, чтобы открыть свой профиль, баланс и подарки.</p><label><input type="checkbox">Мне исполнилось 18 лет</label><label><input type="checkbox">Я принимаю правила SHADROP</label><details><summary>Правила SHADROP</summary>Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле.</details><button class="sd-submit" disabled><svg width="20" height="20" viewBox="0 0 24 24"><path d="M2 11 21 3q2-1 1 2l-3 15q-.3 2-2 1l-9-7 10-8-12 7-4-1q-2-.5 0-1"/></svg>Войти через Telegram</button><output></output></section></article>';
+        modal.innerHTML='<article><aside><img src="assets/icons/login-18.webp" alt="18+"></aside><section><button class="sd-dismiss" aria-label="Закрыть"></button><h2 id="login-title">Вход в SHA<span>DROP</span></h2><p>Войдите через Telegram, чтобы открыть свой профиль, баланс и подарки.</p><label><input type="checkbox">Мне исполнилось 18+</label><label><input type="checkbox">Я принимаю <button type="button" class="sd-rules">правила SHADROP</button></label><p class="sd-terms" hidden>Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле.</p><button class="sd-submit" disabled>ВОЙТИ ЧЕРЕЗ TELEGRAM</button><output></output></section></article>';
         document.body.append(modal);
         const submit=modal.querySelector(".sd-submit"), note=modal.querySelector("output");
         const script=document.createElement("script");
@@ -149,6 +149,11 @@
 
         modal.querySelector(".sd-dismiss").onclick=()=>modal.close();
         modal.onclick=e=>{if(e.target===modal)modal.close()};
+        modal.querySelector(".sd-rules").onclick=e=>{
+            e.preventDefault();
+            const terms=modal.querySelector(".sd-terms");
+            terms.hidden=!terms.hidden;
+        };
         modal.onchange=()=>submit.disabled=!!modal.querySelector("input:not(:checked)");
         submit.onclick=()=>{
             if(!window.Telegram?.Login){note.textContent="Telegram ещё загружается. Попробуйте снова.";return}
@@ -167,7 +172,7 @@
             });
         };
         document.addEventListener("click",e=>{
-            if(root.classList.contains("web-guest")&&e.target.closest('.sd-enter,[data-page="profile"],.profile-button')){
+            if(root.classList.contains("web-guest")&&e.target.closest('.sd-enter,[data-page="profile"],.profile-button,.sd-signin,.cx-open,.upgrade-select-card,.wheel-plus,[data-target-grid] button')){
                 e.stopImmediatePropagation();
                 e.preventDefault();
                 if(!script.isConnected)document.head.append(script);

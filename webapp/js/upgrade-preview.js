@@ -181,6 +181,7 @@
       root.innerHTML=["Мои подарки","Каталог улучшений"].map((title,i)=>`
         <section>
           <header><h2>${title}</h2></header>
+          ${i?"":'<div class="sd-locked"><strong>Вы не авторизованы</strong><p>Войдите, чтобы улучшать подарки</p><button class="sd-signin" type="button">Войти через Telegram</button></div>'}
           <div class="desk-scroll"><div class="pf-grid" data-${i?"target":"owned"}-grid></div>
           ${i?'<button type="button" class="desk-more">Показать ещё</button>':""}</div>
         </section>`).join("");
@@ -271,7 +272,7 @@
         }
         const ids=new Set((source?.ids||[source?.id]).map(String));
         for(const tile of owned.children)tile.setAttribute("aria-pressed",String(ids.has(tile.dataset.itemId)));
-        targets.inert=!source;
+        targets.inert=!source&&!document.documentElement.classList.contains("web-guest");
         for(const tile of targets.children)tile.setAttribute("aria-pressed",String(tile.dataset.targetId===String(gifts[1]?.id)));
       }
       more.onclick=()=>{limit+=24;drawTargets();paint()};
@@ -556,7 +557,7 @@
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
 
       cards[0].disabled = spinning;
-      cards[1].disabled = spinning || !source;
+      cards[1].disabled = spinning || (!source && !document.documentElement.classList.contains("web-guest"));
       controls.forEach(button => {
         const active = Number(button.dataset.multiplier) === activeMultiplier;
         button.disabled = !source || spinning;

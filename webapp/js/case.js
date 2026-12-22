@@ -2,6 +2,23 @@
   const tones=["#95a2b9","#43dfaa","#439aff","#ab77ff","#ff6199","#ffbd3d"];
   let current, opening=false;
   const money=n=>window.ShadropCurrency.money(n);
+  function shortage(balance, cost){
+    const box=document.createElement("dialog");
+    box.className="sd-short";
+    box.setAttribute("aria-label","Недостаточно средств");
+    box.innerHTML=`<button class="sd-dismiss" aria-label="Закрыть"></button>
+      <h2>Недостаточно средств</h2>
+      <div>На балансе</div><div>Не хватает</div>
+      <button class="sd-signin">Пополнить</button>`;
+    const [available, missing]=box.querySelectorAll("div");
+    available.append(money(balance));
+    missing.append(money(Math.max(0,cost-balance)));
+    box.querySelector(".sd-dismiss").onclick=()=>box.close();
+    box.querySelector(".sd-signin").onclick=()=>{box.close();window.ShadropWallet.open(true)};
+    box.onclose=()=>box.remove();
+    document.body.append(box);
+    box.showModal();
+  }
   function node(tag,cls,text){
     const el=document.createElement(tag);
     el.className=cls;
@@ -66,7 +83,7 @@
     function refresh(){
       const price=config.price*count;
       find(".cx-total").replaceChildren(money(price));
-      open.disabled=opening||!wallet.getUser();
+      open.disabled=opening;
       open.textContent=opening?"Открываем…":"Открыть кейс";
       for(const b of controls.children){
         b.disabled=opening;
@@ -105,7 +122,7 @@
       const key="case:"+wallet.getUser().id+":"+id+":"+count;
       const retry=sessionStorage.getItem(key);
       if(!retry&&wallet.getBalance()<config.price*count){
-        status.textContent="Недостаточно средств";
+        shortage(wallet.getBalance(),config.price*count);
         return;
       }
       const request=retry||crypto.randomUUID();
@@ -137,7 +154,8 @@
         }
       }catch(error){
         if(current===view)stage.classList.remove("charging");
-        if(current===view)status.textContent=error.message==="funds"?"Недостаточно средств":"Не удалось получить результат. Повторите запрос.";
+        if(current===view && error.message==="funds")shortage(wallet.getBalance(),config.price*count);
+        else if(current===view)status.textContent="Не удалось получить результат. Повторите запрос.";
       }finally{
         opening=false;
         current.refresh();
