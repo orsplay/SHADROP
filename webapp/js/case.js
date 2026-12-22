@@ -20,7 +20,10 @@
       ...reward,price:reward.value,type:reward.collection?"nft":"regular",rarity_color:reward.tone
     });
     el.classList.add("cx-card");
-    if(odds)el.append(node("small","cx-odds",(reward.weight/1000).toLocaleString("ru-RU")+"%"));
+    if(odds){
+      const chance=node("span","cx-odds",(reward.weight/1000).toLocaleString("ru-RU",{maximumFractionDigits:3})+"%");
+      el.append(chance);
+    }
     el.title=[reward.collection,reward.name].filter(Boolean).join(" · ");
     return el;
   }
@@ -56,7 +59,7 @@
     find(".cx-back").onclick=()=>window.closeShadropCase();
     find(".cx-grid").replaceChildren(...rewards.slice().reverse().map(r=>card(r,true)));
     function reset(){
-      result.hidden=true;
+      result.close();
       status.textContent="";
       stage.className="cx-stage";
       stage.replaceChildren(art(config.image));
@@ -65,7 +68,7 @@
       const price=config.price*count;
       find(".cx-total").replaceChildren(money(price));
       open.disabled=opening||!wallet.getUser();
-      open.textContent=opening?"Открываем…":count===1?"Открыть кейс":"Открыть ×"+count;
+      open.textContent=opening?"Открываем…":"Открыть кейс";
       for(const b of controls.children){
         b.disabled=opening;
         b.setAttribute("aria-pressed",String(+b.textContent===count));
@@ -77,16 +80,20 @@
       b.onclick=()=>{count=i;reset();refresh()};
       controls.append(b);
     }
+    result.querySelector("header button").onclick=()=>result.close();
     function showResults(items){
       const list=find(".cx-results > div");
       list.replaceChildren();
       for(const item of items){
         const b=node("button","cx-result");
         b.append(art(item.image),node("b","",item.name),money(item.price),node("span","","›"));
-        b.onclick=()=>window.ShadropInventory.giftDialog(document.body,item,window.openGiftUpgrade);
+        b.onclick=()=>window.ShadropInventory.giftDialog(document.body,item,gift=>{
+          result.close();
+          window.openGiftUpgrade(gift);
+        });
         list.append(b);
       }
-      result.hidden=!items.length;
+      if(!items.length)result.close();
       result.querySelector("h2").textContent=items.length===1?"Ваш подарок":"Ваши подарки · "+items.length;
     }
     function syncItems(){
@@ -122,10 +129,13 @@
         stage.classList.add("landed");
         view.ids=data.prizes.map(p=>p.gift_id);
         syncItems();
-        if(count===1&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+        if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
           await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
         }
-        if(current===view&&count===1&&!root.closest("[hidden]")&&!result.hidden&&!document.querySelector("dialog[open]"))find(".cx-result").click();
+        if(current===view&&!root.closest("[hidden]")&&!document.querySelector("dialog[open]")&&find(".cx-result")){
+          if(count===1)find(".cx-result").click();
+          else result.showModal();
+        }
       }catch(error){
         if(current===view)stage.classList.remove("charging");
         if(current===view)status.textContent=error.message==="funds"?"Недостаточно средств":"Не удалось получить результат. Повторите запрос.";
