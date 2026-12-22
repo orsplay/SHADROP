@@ -121,7 +121,7 @@ html:not([data-auth="granted"]) .bottom-nav {
 .sd-login{width:min(640px,95vw)}
 .sd-login::backdrop,.sd-short::backdrop{background:#05070ad9;backdrop-filter:blur(8px)}
 .sd-login article{display:grid;grid-template-columns:215px 1fr;align-items:center}
-.sd-login aside{background:radial-gradient(ellipse,#ff9d0029,transparent 70%);pointer-events:none}
+.sd-login aside{position:relative;z-index:2;background:radial-gradient(ellipse,#ff9d0029,transparent 70%);pointer-events:none}
 .sd-login aside img{display:block;width:110%;position:relative;z-index:1;filter:drop-shadow(0 12px 12px #0007)}
 .sd-login section,.sd-short{position:relative;background:#191d28;border-radius:34px;padding:32px}
 .sd-login h2,.sd-short h2{font:800 19px Unbounded,sans-serif;text-transform:uppercase;margin:0 24px 20px 0}
