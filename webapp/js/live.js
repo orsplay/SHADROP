@@ -45,7 +45,7 @@ function card(win){
  }
  item.querySelector('b').textContent=win.player_name
  const art=item.lastElementChild
- art.src=win.image||'assets/icons/games/upgrade.png'
+ art.src=win.image||'assets/icons/light/games/upgrade.webp'
  art.alt=win.image?'Подарок':'Апгрейд'
  updateCard(item,win)
  return item
