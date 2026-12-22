@@ -161,6 +161,11 @@ html:not([data-auth="granted"]) .bottom-nav {
   .sd-login[open]::backdrop { animation: login-fade .22s ease-out both; }
   .sd-login[open] section { animation: login-in .32s cubic-bezier(.2,.8,.25,1) both; }
   .sd-login[open] aside img { animation: login-in .38s .05s cubic-bezier(.2,.8,.25,1) both; }
+  .sd-login[open] aside { animation: redo-hover 3.6s ease-in-out .43s infinite; }
+  @keyframes redo-hover {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-9px) rotate(-1.5deg); }
+  }
   @keyframes login-fade { from { opacity:0 } }
   @keyframes login-in { from { opacity:0; transform:translateY(12px) scale(.96) } }
 }
