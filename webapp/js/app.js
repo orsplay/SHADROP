@@ -29,6 +29,9 @@ if (tg) {
 }
 
 const screen = document.getElementById('screen');
+const sharedWins = document.getElementById('sharedWins');
+const winsHomeSlot = document.createComment('LIVE WINS');
+sharedWins.before(winsHomeSlot);
 const nav = document.getElementById('bottomNav');
 const navItems = document.querySelectorAll('.nav-item');
 const navIndicator = document.getElementById('navIndicator');
@@ -320,6 +323,12 @@ async function showSelectedPage(page) {
     document.querySelector(".upgrade-page")?.dispatchEvent(new Event("upgrade:leave"));
   }
   currentPage = page;
+  const pinWins = ['cases','case','upgrade'].includes(page);
+  if (pinWins && sharedWins.parentElement !== screen) {
+    screen.querySelector('.topbar').after(sharedWins);
+  } else if (!pinWins && sharedWins.parentElement === screen) {
+    winsHomeSlot.after(sharedWins);
+  }
 
 
   /* ===== КОНТЕЙНЕР ПРОФИЛЯ ===== */
@@ -367,6 +376,7 @@ async function showSelectedPage(page) {
   Array.from(screen.children).forEach((element) => {
 
     if (
+      element === sharedWins ||
       element.classList.contains('topbar') ||
       element.id === 'profilePageContainer' ||
       element.id === 'casesPageContainer' ||

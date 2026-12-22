@@ -43,7 +43,7 @@
       <link rel="stylesheet" href="css/balance-history.css?v=${version}">
       <link rel="stylesheet" href="css/cases.css?v=${version}">
       <link rel="stylesheet" href="css/case.css?v=${version}-reel4">
-      <link rel="stylesheet" href="css/games.css?v=${version}">
+      <link rel="stylesheet" href="css/games.css?v=${version}-live1">
       <link rel="stylesheet" href="css/gifts.css?v=${version}">
       <link rel="stylesheet" href="css/upgrade.css?v=${version}-pc11">
       <link rel="stylesheet" href="css/auth.css?v=${version}">
@@ -51,7 +51,7 @@
 
       <script defer src="js/gifts.js?v=${version}"><\/script>
       <script defer src="js/case-config.js?v=${version}-reel4"><\/script>
-      <script defer src="js/app.js?v=${version}"><\/script>
+      <script defer src="js/app.js?v=${version}-live1"><\/script>
       <script defer src="js/profile.js?v=${version}"><\/script>
       <script defer src="js/inventory.js?v=${version}-pc11"><\/script>
       <script defer src="js/statistics.js?v=${version}"><\/script>
@@ -69,7 +69,7 @@
       <link rel="stylesheet" href="css/currency.css?v=${version}">
       <link rel="stylesheet" href="css/deposit.css?v=${version}">
       <link rel="stylesheet" href="css/withdraw.css?v=${version}">
-      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=8">
+      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=9">
       <script defer src="js/rates.js?v=${version}"><\/script>
       <script defer src="js/currency.js?v=${version}"><\/script>
       <script defer src="js/deposit.js?v=${version}"><\/script>
@@ -241,8 +241,10 @@
 
 <!-- ===== ПОДАРКИ ===== -->
 
-<h2 class="sd-heading sd-live-heading"><i></i> LIVE WINS</h2>
+<div id="sharedWins">
+  <h2 class="sd-heading sd-live-heading"><i></i> LIVE WINS</h2>
   <div class="sd-live" aria-label="Последние выигрыши"></div>
+</div>
 
 
       <!-- ===== ПОПУЛЯРНЫЕ ИГРЫ ===== -->

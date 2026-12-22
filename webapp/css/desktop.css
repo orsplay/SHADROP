@@ -42,7 +42,8 @@
     display:grid; grid-template-columns:minmax(0,1fr) clamp(294px,30vw,390px) minmax(0,1fr);
     gap:16px clamp(16px,3vw,48px); align-items:center;
   }
-  #upgradePageContainer .upgrade-page > :is(.sd-live-heading,.sd-live) { grid-column:1/-1; display:flex; }
+  .screen > #sharedWins { width:calc(100% - 16px); max-width:1280px; }
+  .screen > #sharedWins ~ #upgradePageContainer:not([hidden]) { padding-top:51px; }
   #upgradePageContainer .upgrade-direction { display:none; }
   #upgradePageContainer .upgrade-selection { display:contents; }
   #upgradePageContainer .upgrade-wheel {
