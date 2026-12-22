@@ -46,7 +46,7 @@
 .pf-subpage .pf-empty span { font-size:14px; }
 .pf-subpage .pf-empty button { width:158px; height:44px; font-size:12px; }
 :is(.player-profile,.wc-withdrawal) .pf-grid .upgrade-item[role=button] { border:1px solid #69789699; border-radius:15px; }
-:is(.player-profile,.wc-withdrawal) .pf-grid .upgrade-item:active { border-color:#ffcd00; }
+
 
 .pf-modal:has(.inv-confirm) header { margin-bottom:5px; }
 .pf-modal:has(.inv-confirm) h2 { font-size:clamp(17px,5vw,21px); }
@@ -86,3 +86,6 @@ dialog.gift-win img{filter:drop-shadow(0 6px 16px #ffbf0038)}
 .pf-modal header [data-pf="close"] svg { width:18px;height:18px;display:block; }
 dialog.gift-decision .gd-close:focus, .pf-modal header [data-pf="close"]:focus { outline:none;box-shadow:none; }
 dialog.gift-decision .gd-close:focus-visible, .pf-modal header [data-pf="close"]:focus-visible { background:#343b49; }
+
+.upgrade-item[role=button]:focus,button:is([aria-label^="Закрыть"],[data-close],[class*="close"],[data-pf="close"],[data-stake-close],.upgrade-reset):focus { outline:none; }
+.upgrade-item[role=button]:focus-visible,button:is([aria-label^="Закрыть"],[data-close],[class*="close"],[data-pf="close"],[data-stake-close],.upgrade-reset):focus-visible { filter:brightness(1.25); }

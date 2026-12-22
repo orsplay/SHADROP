@@ -155,10 +155,13 @@
         const confirm=document.createElement("button");
         cancel.textContent="Отмена";
         confirm.textContent="Подтвердить продажу";
-        status.textContent="Продать за "+window.ShadropWallet.label(gift.price)+"?";
+        const title=dialog.querySelector("h2");
+        const original=title.textContent;
+        title.textContent="Продать за "+window.ShadropWallet.label(gift.price)+"?";
         actions.replaceChildren(cancel,confirm);
         cancel.onclick=()=>{
           status.textContent="";
+          title.textContent=original;
           actions.replaceChildren(sell,withdraw);
         };
         confirm.onclick=()=>sellGift(dialog,gift,status);

@@ -2154,7 +2154,7 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .sd-live:empty:after{content:"Пока нет побед";font:500 12px Onest;color:#9da6b6}
 .upgrade-sheet .choose-stake{flex:none;padding:14px 10px;margin:10px 0 0;width:100%;border:0;border-radius:16px;background:#ffcd00;color:#11141a;font:700 12px Unbounded;text-transform:uppercase}
 .choose-stake:disabled{background:#282c37;color:#a3aab9}
-.upgrade-items [data-owned][aria-pressed=true]{outline:2px solid #ffcd00;outline-offset:-2px}
+.upgrade-items [data-owned][aria-pressed=true]{box-shadow:inset 0 0 0 2px #98a4ba}
 .upgrade-items [data-owned][aria-pressed=true]:after{content:'✓';position:absolute;top:6px;right:6px;background:#ffcd00;color:#11141a;font:bold 14px Onest;border-radius:50%;width:22px;height:22px;display:grid;place-items:center;z-index:3}
 .upgrade-pointer{will-change:transform}
 
