@@ -53,10 +53,14 @@
         });
     }
     let settling=false,generation=0,session, previous, pending=false, timer;
-    async function connect(){
+    async function connect(web){
         const init_data = window.Telegram?.WebApp?.initData;
-        if(!init_data)throw Error("Открой приложение через Telegram.");
-        const data=await send({init_data});
+        if(!init_data&&!web)throw Error("Открой приложение через Telegram.");
+        const data=await send(web||{init_data});
+        if(web){
+            data.session ||= web.session;
+            sessionStorage.setItem("sd.web",data.session);
+        }
         // Only use the avatar after the server verifies this Telegram launch.
         try{
             const photo=JSON.parse(new URLSearchParams(init_data).get("user"))?.photo_url;
@@ -75,7 +79,7 @@
             const data=await request({action:"state"});
             if(current===generation)apply(data);
         }
-        catch(error){if(error.status===401)session=null}
+        catch(error){if(error.status===401){session=null;if(sessionStorage.getItem("sd.web")){sessionStorage.removeItem("sd.web");location.reload()}}}
         finally{pending=false}
     }
     document.addEventListener("visibilitychange",sync);

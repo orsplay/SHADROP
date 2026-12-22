@@ -111,3 +111,31 @@ html:not([data-auth="granted"]) .bottom-nav {
     color: #555B68;
     font-size: 11px;
 }
+.web-guest .topbar-actions{display:none!important}
+.sd-enter,.sd-submit{background:#ffcd00;color:#101217;border:0;border-radius:32px;font:800 10px Unbounded,sans-serif;cursor:pointer;padding:11px 20px;margin-left:auto}
+.sd-login{margin:auto;padding:0;border:none;border-radius:24px;width:min(720px,94vw);max-height:90dvh;background:#171b25;color:white;font:15px Onest,sans-serif}
+.sd-login::backdrop{background:#05070ad9;backdrop-filter:blur(8px)}
+.sd-login article{display:grid;grid-template-columns:36% 1fr}
+.sd-login aside{display:grid;place-items:center;background:radial-gradient(circle,#fff398,#ffcd00 65%,#ffa600)}
+.sd-login b{display:grid;place-items:center;width:180px;aspect-ratio:1;border-radius:50%;background:radial-gradient(#473608,#14151a 70%);box-shadow:0 0 0 5px #ffdb57,0 0 0 12px #24232a,0 15px 44px #6c370087;color:#ffdc49;font:900 50px Unbounded}
+.sd-login section{padding:48px 32px 32px}
+.sd-login h2{font:800 21px Unbounded;text-transform:uppercase;margin:0}
+.sd-login span,.sd-login summary{color:#ffcd00}
+.sd-login p,.sd-login details{color:#afb6c8;line-height:1.5;margin:16px 0 24px}
+.sd-login label,.sd-submit{display:flex;align-items:center;gap:10px;margin-top:12px;cursor:pointer}
+.sd-login input{appearance:auto;accent-color:#ffcd00;width:18px;height:18px}
+.sd-login details{font-size:13px;margin:10px 0 22px 28px}
+.sd-login summary{cursor:pointer}
+.sd-submit{justify-content:center;width:100%;font-size:13px;padding:15px}
+.sd-submit:disabled{opacity:.5;cursor:default}
+.sd-dismiss{position:absolute;right:14px;top:14px;width:32px;height:32px;background:#282d39;border:0;border-radius:50%;cursor:pointer}
+.sd-dismiss:before,.sd-dismiss:after{content:'';position:absolute;inset:15px 9px;background:white;transform:rotate(45deg)}
+.sd-dismiss:after{transform:rotate(-45deg)}
+.sd-login output{display:block;color:#ffba94;margin-top:8px}
+@media(max-width:680px){
+.sd-login article{display:block}
+.sd-login aside{height:122px}
+.sd-login b{width:80px;font-size:26px}
+.sd-login section{padding:24px 18px}
+.sd-login h2{font-size:17px}
+}

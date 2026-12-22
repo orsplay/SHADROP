@@ -121,10 +121,61 @@
             return;
         }
 
-        showAccessScreen();
+        await website();
     }
 
-    /* ===== ИНИЦИАЛИЗАЦИЯ ===== */
+    async function website(){
+        const saved=sessionStorage.getItem("sd.web");
+        if(saved){
+            try{
+                await window.ShadropBalance.connect({session:saved,cmd:{action:"state"}});
+                root.dataset.auth="granted";
+                window.dispatchEvent(new Event("resize"));
+                return;
+            }catch{sessionStorage.removeItem("sd.web")}
+        }
+        root.dataset.auth="granted";
+        root.classList.add("web-guest");
+        document.querySelector(".topbar-actions").insertAdjacentHTML("afterend",'<button class="sd-enter">ВОЙТИ</button>');
+        const modal=document.createElement("dialog");
+        modal.className="sd-login";
+        modal.setAttribute("aria-labelledby","login-title");
+        modal.innerHTML='<article><button class="sd-dismiss" aria-label="Закрыть"></button><aside><b>18+</b></aside><section><h2 id="login-title">Вход в SHA<span>DROP</span></h2><p>Войдите через Telegram, чтобы открыть свой профиль, баланс и подарки.</p><label><input type="checkbox">Мне исполнилось 18 лет</label><label><input type="checkbox">Я принимаю правила SHADROP</label><details><summary>Правила SHADROP</summary>Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле.</details><button class="sd-submit" disabled><svg width="20" height="20" viewBox="0 0 24 24"><path d="M2 11 21 3q2-1 1 2l-3 15q-.3 2-2 1l-9-7 10-8-12 7-4-1q-2-.5 0-1"/></svg>Войти через Telegram</button><output></output></section></article>';
+        document.body.append(modal);
+        const submit=modal.querySelector(".sd-submit"), note=modal.querySelector("output");
+        const script=document.createElement("script");
+        script.src="https://oauth.telegram.org/js/telegram-login.js?6";
+        script.onerror=()=>note.textContent="Не удалось загрузить Telegram. Обновите страницу.";
+        document.head.append(script);
+        modal.querySelector(".sd-dismiss").onclick=()=>modal.close();
+        modal.onclick=e=>{if(e.target===modal)modal.close()};
+        modal.onchange=()=>submit.disabled=!!modal.querySelector("input:not(:checked)");
+        submit.onclick=()=>{
+            if(!window.Telegram?.Login){note.textContent="Telegram ещё загружается. Попробуйте снова.";return}
+            note.textContent="";
+            Telegram.Login.auth({client_id:8248925783},async result=>{
+                if(!result?.id_token){note.textContent="Вход через Telegram не завершён.";return}
+                submit.disabled=true;
+                try{
+                    await window.ShadropBalance.connect({id_token:result.id_token});
+                    root.classList.remove("web-guest");
+                    modal.close();
+                    modal.remove();
+                    document.querySelector(".sd-enter").remove();
+                    window.dispatchEvent(new Event("resize"));
+                }catch{note.textContent="Не удалось войти. Повторите попытку.";submit.disabled=false}
+            });
+        };
+        document.addEventListener("click",e=>{
+            if(root.classList.contains("web-guest")&&e.target.closest('.sd-enter,[data-page="profile"],.profile-button')){
+                e.stopImmediatePropagation();
+                e.preventDefault();
+                modal.showModal();
+            }
+        },true);
+        window.dispatchEvent(new Event("resize"));
+    }
+
 
     if (document.readyState === "loading") {
 
