@@ -927,6 +927,10 @@
 }
 
 .upgrade-page .upgrade-collection-search input {
+    appearance:none;
+    border:0;
+    outline:none;
+    box-shadow:none;
     width: 100%;
     min-width: 0;
     padding: 0;
@@ -2182,7 +2186,17 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .upgrade-page .stake-entry input:focus { background:#394156; outline:none; }
 .upgrade-page .stake-entry input[aria-invalid=true] { color:#ff8585; }
 
-.upgrade-page .upgrade-prompt .wheel-plus svg { width:26px; height:26px; color:white; filter:none; }
+.upgrade-page .upgrade-prompt .wheel-plus {
+    display:grid; place-items:center; width:clamp(46px,20cqi,60px); height:auto; aspect-ratio:1;
+    border:0; border-radius:50%; padding:0; opacity:1;
+    background:linear-gradient(155deg,#41495e,#222736 78%);
+    box-shadow:inset 0 0 0 1px #ffffff1a,inset 0 2px 2px #ffffff14,0 5px 12px #0003;
+    pointer-events:auto; touch-action:manipulation; cursor:pointer;
+}
+.upgrade-page .upgrade-prompt .wheel-plus:disabled { pointer-events:none; cursor:default; }
+.upgrade-page .upgrade-prompt .wheel-plus svg {
+    display:block; width:58%; height:58%; color:white; filter:none; stroke:none;
+}
 .upgrade-page .awaiting-source .wheel-plus { display:none; }
 .upgrade-page .upgrade-add:has(img + img) { position:relative; overflow:visible; }
 .upgrade-page .upgrade-add:has(img + img) img {

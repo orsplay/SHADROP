@@ -149,15 +149,18 @@
       pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
       const distance=360+((position*360-angle)%360+360)%360;
       motion=pointer.animate({transform:[transform(angle),transform(angle+distance)]},
-        {duration:reduceMotion.matches?0:1900,easing:"cubic-bezier(.12,.65,.25,1)",fill:"both"});
+        {duration:reduceMotion.matches?0:1300,easing:"cubic-bezier(.12,.65,.25,1)",fill:"both"});
       const current=motion;
       await current.finished.catch(()=>{});
       if(motion===current){angle=position*360;stopSpin()}
     }
 
-    const plus=document.createElement("span");
+    const plus=document.createElement("button");
+    plus.type="button";
     plus.className="upgrade-add wheel-plus";
-    plus.setAttribute("aria-hidden","true");
+    plus.onclick=()=>{
+      if(!desktop.matches&&!spinning)cards[gifts[0]?1:0].click();
+    };
     plus.append(plusIcons[0].cloneNode(true));
     prompt.querySelector("svg").replaceWith(plus);
     page.addEventListener("invalid",event=>event.preventDefault(),true);
@@ -165,6 +168,7 @@
     const desktop = matchMedia("(min-width:860px) and (pointer:fine)");
     let desk;
     function setupDesktop(){
+      plus.disabled=desktop.matches;
       if(!desktop.matches){
         desk?.remove();
         desk=null;
@@ -523,7 +527,9 @@
       filters.hidden = !source;
       summary.hidden = !source || !target;
       prompt.hidden = Boolean(source && target);
-      prompt.querySelector("span:not(.wheel-plus)").textContent = source ? "Выберите цель" : "Выберите подарок";
+      const hint=source?"Выберите цель":"Выберите подарок";
+      plus.setAttribute("aria-label",hint);
+      prompt.querySelector("span").textContent=hint;
       prize.hidden = !target;
       wheel.classList.toggle("awaiting-source", Boolean(target && !source));
       syncPicks(source, target);
