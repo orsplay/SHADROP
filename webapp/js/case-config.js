@@ -3,7 +3,7 @@ window.SHADROP_CASES = {
     "id": "anime",
     "name": "Аниме",
     "description": "Открой мир аниме-подарков",
-    "image": "assets/icons/Cases/Anime.png",
+    "image": "assets/icons/Cases/Anime.webp",
     "color": "#a46aff",
     "price": 99,
     "rewards": [
@@ -85,7 +85,7 @@ window.SHADROP_CASES = {
     "id": "comics",
     "name": "Комиксы",
     "description": "Коллекция супергеройских подарков",
-    "image": "assets/icons/Cases/Comics.png",
+    "image": "assets/icons/Cases/Comics.webp",
     "color": "#ff5252",
     "price": 199,
     "rewards": [
@@ -167,7 +167,7 @@ window.SHADROP_CASES = {
     "id": "girls",
     "name": "Девушки",
     "description": "Яркая коллекция NFT-подарков",
-    "image": "assets/icons/Cases/Girls.png",
+    "image": "assets/icons/Cases/Girls.webp",
     "color": "#ff48b8",
     "price": 299,
     "rewards": [
@@ -249,7 +249,7 @@ window.SHADROP_CASES = {
     "id": "ice",
     "name": "Ледяной",
     "description": "Открой самые холодные подарки",
-    "image": "assets/icons/Cases/Ice.png",
+    "image": "assets/icons/Cases/Ice.webp",
     "color": "#35c8ff",
     "price": 499,
     "rewards": [

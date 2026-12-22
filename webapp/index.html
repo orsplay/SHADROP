@@ -63,7 +63,7 @@
       <link rel="stylesheet" href="css/banners.css?v=${version}">
 
       <script defer fetchpriority="high" src="js/gifts.js?v=${version}"><\/script>
-      <script defer fetchpriority="high" src="js/case-config.js?v=${version}-reel4"><\/script>
+      <script defer fetchpriority="high" src="js/case-config.js?v=${version}-covers1"><\/script>
       <script defer fetchpriority="high" src="js/app.js?v=${version}-live3"><\/script>
       <script defer fetchpriority="high" src="js/profile.js?v=${version}"><\/script>
       <script defer fetchpriority="high" src="js/inventory.js?v=${version}-pc11"><\/script>
@@ -426,6 +426,11 @@
     await Promise.allSettled(Array.from(art, img => img.decode()));
     clearTimeout(startupLimit);
     finishStartup();
+    for (const item of Object.values(window.SHADROP_CASES || {})) {
+      const cover = new Image();
+      cover.fetchPriority = "low";
+      cover.src = item.image;
+    }
   });
 </script>
 </body>
