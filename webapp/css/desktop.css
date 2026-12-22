@@ -42,8 +42,8 @@
     display:grid; grid-template-columns:minmax(0,1fr) clamp(294px,30vw,390px) minmax(0,1fr);
     gap:16px clamp(16px,3vw,48px); align-items:center;
   }
-  .screen > #sharedWins { width:calc(100% - 16px); max-width:1280px; }
-  .screen > #sharedWins ~ #upgradePageContainer:not([hidden]) { padding-top:51px; }
+  .screen > #sharedWins { margin-top:-14px; padding-bottom:26px; }
+  .screen > #sharedWins ~ #upgradePageContainer:not([hidden]) { margin-top:-32px; }
   #upgradePageContainer .upgrade-direction { display:none; }
   #upgradePageContainer .upgrade-selection { display:contents; }
   #upgradePageContainer .upgrade-wheel {

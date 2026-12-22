@@ -1174,7 +1174,7 @@
         frame = 0;
         if (signal.aborted || !page.getClientRects().length) return;
         fitInputDialog();
-        if (!page.querySelector("dialog[open]") && window.scrollY) {
+        if (getComputedStyle(page.parentElement).position === "fixed" && !page.querySelector("dialog[open]") && window.scrollY) {
           window.scrollTo({top:0, left:0, behavior:"instant"});
         }
         fitUpgrade();
@@ -1213,25 +1213,17 @@
       if (!wheel) return;
 
       if (keyboardActive()) return;
-      const inset = parseFloat(getComputedStyle(page.parentElement).top) || 0;
       const navSpace = navigation
         ? navigation.offsetHeight + (parseFloat(getComputedStyle(navigation).bottom) || 0)
         : 90;
-      const available = Math.max(0, window.innerHeight - navSpace - inset - 8);
-
-      // Pick the same layout as when LIVE WINS was inside the upgrade page.
       const host = page.parentElement;
-      const pinned = getComputedStyle(host).position === "fixed" && document.querySelector(".screen > #sharedWins");
+      const mobile = !matchMedia("(min-width:860px) and (pointer:fine)").matches;
       const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 170;
-      const layoutHeight = pinned ? window.innerHeight - navSpace - (header + 16) - 8 : available;
+      const layoutHeight = window.innerHeight - navSpace - 8 - (mobile ? header + 16 : 0);
+      // Keep the wheel size independent of the current vertical scroll position.
+      const available = layoutHeight - (mobile ? 78 : 0);
       const fit = layoutHeight < 470 ? "short" : layoutHeight < 515 ? "compact" : layoutHeight < 705 ? "large" : "";
-      if (pinned && fit === "short") {
-        host.style.maxHeight = available + "px";
-        host.style.overflowY = "auto";
-      } else {
-        host.style.removeProperty("max-height");
-        host.style.removeProperty("overflow-y");
-      }
+      if (mobile) host.style.setProperty("--upgrade-nav-space", navSpace+"px");
       if (fit) {
         if (page.dataset.fit !== fit) page.dataset.fit = fit;
       } else {

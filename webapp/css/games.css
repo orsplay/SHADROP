@@ -607,16 +607,18 @@
 }
 .sd-home > #sharedWins { display:contents; }
 .screen > #sharedWins {
-  position:fixed; z-index:90; top:var(--header-height,170px); left:0; right:0;
-  width:calc(100% - 24px); max-width:376px; margin:auto;
-  padding:12px 0 8px; background:var(--app-background);
-  box-shadow:0 6px 10px -6px var(--app-background);
+  width:100%; min-width:0; margin-top:-4px; padding-bottom:16px;
 }
 #sharedWins .sd-live-heading { margin:0; }
 .screen > #sharedWins .sd-live-heading { line-height:20px; margin-bottom:8px; }
 .screen > #sharedWins .sd-live { box-sizing:border-box; height:43px; margin:0; }
-.screen > #sharedWins ~ :is(#casesPageContainer,#casePageContainer) { padding-top:83px; }
-.screen > #sharedWins ~ #upgradePageContainer:not([hidden]) { top:calc(var(--header-height,170px) + 94px); }
 @media not all and (min-width:860px) and (pointer:fine) {
+  .screen:has(> #upgradePageContainer:not([hidden])) {
+    height:100dvh; overflow-y:auto; overscroll-behavior-y:contain;
+  }
+  .screen > #sharedWins ~ #upgradePageContainer:not([hidden]) {
+    position:static; width:100%; margin-top:-5px;
+    padding-bottom:var(--upgrade-nav-space,90px);
+  }
   .screen > #sharedWins ~ #upgradePageContainer .upgrade-page:not([data-fit]) .upgrade-brand { margin-top:20px; }
 }
