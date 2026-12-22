@@ -10,8 +10,8 @@
 .shadrop-case-page header{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;margin:14px 0 10px}
 .shadrop-case-page :is(h1,h2:not(.sd-live-heading)){font:700 15px Unbounded,sans-serif;margin:0}
 .shadrop-case-page h2:not(.sd-live-heading){margin:25px 0 15px;text-align:left}
-.cx-back{display:grid;place-items:center;background:transparent;border-radius:12px;width:34px;height:34px}
-.cx-back svg{width:18px;color:#9299a8}
+.shadrop-case-page .cx-back{display:grid;place-items:center;background:#ffffff0d;color:#ffcd00;border-radius:11px;width:32px;height:32px;padding:0}
+.cx-back svg{width:20px;height:20px}
 .cx-stage{
   --size:clamp(104px,30vw,178px);display:grid;place-items:center;overflow:hidden;position:relative;
   border-radius:20px;min-height:clamp(158px,42vw,254px);isolation:isolate;
@@ -73,7 +73,7 @@
 .cx-stage.landed::after{background:linear-gradient(var(--gold),transparent 14% 86%,var(--gold))}
 @media(prefers-reduced-motion:no-preference){
  .charging>img{animation:cx-charge .5s ease-out both}
- .cx-track{animation:cx-roll var(--duration) cubic-bezier(.12,.58,.21,1)}
+ .cx-track{animation:cx-roll 5s cubic-bezier(.12,.58,.21,1)}
  .landed .cx-prize{animation:cx-reveal .58s ease-out both}
  @keyframes cx-charge{50%{transform:scale(.91)}100%{transform:scale(1.06)}}
  @keyframes cx-roll{
@@ -105,7 +105,7 @@
 .cx-result b{margin-right:auto}
 .cx-result>span:last-child{font-size:24px;color:var(--gold)}
 @media(min-width:780px){
-  .cx-grid.pf-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+  .cx-grid.pf-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px}
   .shadrop-case-page header h1{font-size:26px}
   .shadrop-case-page h2:not(.sd-live-heading){font-size:18px}
   .cx-count button{flex-basis:10%;height:42px;font-size:17px}

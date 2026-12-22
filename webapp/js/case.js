@@ -27,7 +27,7 @@
     el.title=[reward.collection,reward.name].filter(Boolean).join(" · ");
     return el;
   }
-  function reel(rewards,winner,index){
+  function reel(rewards,winner){
     const row=node("div","cx-reel pf-grid"),track=node("div","cx-track");
     row.setAttribute("aria-hidden","true");
     for(let i=0;i<29;i++){
@@ -39,7 +39,6 @@
       track.append(tile);
     }
     row.append(track);
-    track.style.setProperty("--duration",3550+index*85+"ms");
     return row;
   }
 
@@ -50,7 +49,7 @@
     const find=s=>root.querySelector(s);
     const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
-    const rewards=config.rewards.map((r,i)=>({...r,tone:tones[i]}));
+    const rewards=config.rewards.map(r=>({...r,tone:tones[[50,100,585,1306,8388,41250].indexOf(r.value)]}));
     let count=1;
     const view={refresh};
     current=view;
@@ -123,7 +122,7 @@
         const winners=data.prizes.map(p=>rewards.find(r=>r.code===p.code));
         stage.className="cx-stage rolling";
         stage.classList.toggle("many",count>1);
-        stage.replaceChildren(...winners.map((r,i)=>reel(rewards,r,i)));
+        stage.replaceChildren(...winners.map(r=>reel(rewards,r)));
         await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
         if(current!==view)return;
         stage.classList.add("landed");

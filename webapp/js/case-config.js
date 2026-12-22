@@ -29,7 +29,23 @@ window.SHADROP_CASES = {
         "collection": "Timeless Book",
         "image": "catalog_export/Timeless_Book/models/Crystal_Tome.webp",
         "value": 585,
-        "weight": 3000
+        "weight": 1000
+      },
+      {
+        "code": "nft_5773725897517433693_5377372928029524251",
+        "name": "Dragon Hoard",
+        "collection": "Spring Basket",
+        "image": "catalog_export/Spring_Basket/models/Dragon_Hoard.webp",
+        "value": 585,
+        "weight": 1000
+      },
+      {
+        "code": "nft_5821384757304362229_5240000477831128777",
+        "name": "Smoke Veil",
+        "collection": "Witch Hat",
+        "image": "catalog_export/Witch_Hat/models/Smoke_Veil.webp",
+        "value": 585,
+        "weight": 1000
       },
       {
         "code": "nft_5856973938650776169_5294521741874325183",
@@ -37,7 +53,15 @@ window.SHADROP_CASES = {
         "collection": "Record Player",
         "image": "catalog_export/Record_Player/models/Sakura.webp",
         "value": 1306,
-        "weight": 300
+        "weight": 150
+      },
+      {
+        "code": "nft_5775966332847654507_5418130376667212682",
+        "name": "Gold Golem",
+        "collection": "Myth Mask",
+        "image": "catalog_export/Myth_Mask/models/Gold_Golem.webp",
+        "value": 1306,
+        "weight": 150
       },
       {
         "code": "nft_5836780359634649414_5231436240028461508",
@@ -87,7 +111,23 @@ window.SHADROP_CASES = {
         "collection": "Liberty Figure",
         "image": "catalog_export/Liberty_Figure/models/Deputy.webp",
         "value": 585,
-        "weight": 18000
+        "weight": 6000
+      },
+      {
+        "code": "nft_5773725897517433693_5391162440224372449",
+        "name": "Triceratops",
+        "collection": "Spring Basket",
+        "image": "catalog_export/Spring_Basket/models/Triceratops.webp",
+        "value": 585,
+        "weight": 6000
+      },
+      {
+        "code": "nft_6042113507581755979_5452007768733022758",
+        "name": "Space Bot",
+        "collection": "Stellar Rocket",
+        "image": "catalog_export/Stellar_Rocket/models/Space_Bot.webp",
+        "value": 585,
+        "weight": 6000
       },
       {
         "code": "nft_6003643167683903930_5231445405488668971",
@@ -111,7 +151,15 @@ window.SHADROP_CASES = {
         "collection": "Gem Signet",
         "image": "catalog_export/Gem_Signet/models/Atomic_Bomb.webp",
         "value": 41250,
-        "weight": 5
+        "weight": 3
+      },
+      {
+        "code": "nft_5832279504491381684_5355312060441864685",
+        "name": "Future Savior",
+        "collection": "Resistance Dog",
+        "image": "catalog_export/Resistance_Dog/models/Future_Savior.webp",
+        "value": 41250,
+        "weight": 2
       }
     ]
   },
@@ -145,7 +193,23 @@ window.SHADROP_CASES = {
         "collection": "Bow Tie",
         "image": "catalog_export/Bow_Tie/models/Cherries.webp",
         "value": 585,
-        "weight": 30000
+        "weight": 10000
+      },
+      {
+        "code": "nft_5999298447486747746_5195115217729656580",
+        "name": "Plushie",
+        "collection": "Liberty Figure",
+        "image": "catalog_export/Liberty_Figure/models/Plushie.webp",
+        "value": 585,
+        "weight": 10000
+      },
+      {
+        "code": "nft_6028426950047957932_5235812811703085889",
+        "name": "Hot Cherry",
+        "collection": "Lunar Snake",
+        "image": "catalog_export/Lunar_Snake/models/Hot_Cherry.webp",
+        "value": 585,
+        "weight": 10000
       },
       {
         "code": "nft_5915502858152706668_5397726687850944310",
@@ -169,7 +233,15 @@ window.SHADROP_CASES = {
         "collection": "Loot Bag",
         "image": "catalog_export/Loot_Bag/models/Black_Purrse.webp",
         "value": 41250,
-        "weight": 10
+        "weight": 5
+      },
+      {
+        "code": "nft_5933671725160989227_5375543873256842570",
+        "name": "Rosegold",
+        "collection": "Precious Peach",
+        "image": "catalog_export/Precious_Peach/models/Rosegold.webp",
+        "value": 41250,
+        "weight": 5
       }
     ]
   },
@@ -203,7 +275,31 @@ window.SHADROP_CASES = {
         "collection": "Snake Box",
         "image": "catalog_export/Snake_Box/models/Ice_Cube.webp",
         "value": 585,
-        "weight": 46000
+        "weight": 11500
+      },
+      {
+        "code": "nft_6001538689543439169_5221980981195463531",
+        "name": "Ice Rink",
+        "collection": "Cookie Heart",
+        "image": "catalog_export/Cookie_Heart/models/Ice_Rink.webp",
+        "value": 585,
+        "weight": 11500
+      },
+      {
+        "code": "nft_6003456431095808759_5361909701439160830",
+        "name": "Celestial Gem",
+        "collection": "Faith Amulet",
+        "image": "catalog_export/Faith_Amulet/models/Celestial_Gem.webp",
+        "value": 585,
+        "weight": 11500
+      },
+      {
+        "code": "nft_5998981470310368313_5291767121649367588",
+        "name": "Lunar Orbit",
+        "collection": "Moon Pendant",
+        "image": "catalog_export/Moon_Pendant/models/Lunar_Orbit.webp",
+        "value": 585,
+        "weight": 11500
       },
       {
         "code": "nft_5825480571261813595_5429368789957372593",
