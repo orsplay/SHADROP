@@ -125,6 +125,7 @@ html:not([data-auth="granted"]) .bottom-nav {
 .sd-login aside img{display:block;width:110%;position:relative;z-index:1;filter:drop-shadow(0 12px 12px #0007)}
 .sd-login section,.sd-short{position:relative;background:#191d28;border-radius:34px;padding:32px}
 .sd-login h2,.sd-short h2{font:800 19px Unbounded,sans-serif;text-transform:uppercase;margin:0 24px 20px 0}
+.sd-login h2 b{font-family:Science Gothic,sans-serif;font-weight:800;letter-spacing:-.075em;white-space:nowrap}
 .sd-login span,.sd-rules{color:#ffcd00}
 .sd-login p,.sd-locked p{color:#989fb3;line-height:1.45;margin:0 0 18px}
 .sd-login label{display:flex;align-items:center;margin:14px 0;cursor:pointer;font-size:13px}
