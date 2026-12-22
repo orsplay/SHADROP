@@ -20,6 +20,17 @@
      ЗАГРУЗКА АВАТАРА
   ======================================== */
 
+  let fallbackRequest;
+  function recoverAvatar(){
+    const user=getTelegramUser();
+    if(!user || fallbackRequest)return;
+    fallbackRequest=window.ShadropBalance.request({action:"avatar"}).then(({url})=>{
+      if(!url || user.telegram_id!==getTelegramUser()?.telegram_id)return;
+      recoveredPhoto=url;
+      renderHeaderAvatars();
+    }).catch(()=>{});
+  }
+  let recoveredPhoto;
   function loadAvatar(img, url, fallback) {
 
     if (!img || !url) return;
@@ -57,6 +68,8 @@
 
       img.onerror = () => {
 
+        if(img.dataset.avatarUrl!==avatarUrl)return;
+        recoverAvatar();
         delete img.dataset.avatarUrl;
 
         img.classList.remove("is-user-avatar");
@@ -103,8 +116,8 @@
 
     const user = getTelegramUser();
 
-    const url=user?.photo_url||launchPhoto;
-    if(!url)return;
+    const url=recoveredPhoto||user?.photo_url||launchPhoto;
+    if(!url){recoverAvatar();return;}
     const profilePhoto=document.getElementById("playerAvatar");
     if(profilePhoto)loadAvatar(profilePhoto,url,document.getElementById("playerInitial"));
 
@@ -315,7 +328,7 @@
 
     loadAvatar(
       avatarElement,
-      user?.photo_url||launchPhoto,
+      recoveredPhoto||user?.photo_url||launchPhoto,
       initialElement
     );
 
