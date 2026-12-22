@@ -181,7 +181,7 @@
       root.innerHTML=["Мои подарки","Каталог улучшений"].map((title,i)=>`
         <section>
           <header><h2>${title}</h2></header>
-          ${i?"":'<div class="sd-locked"><strong>Вы не авторизованы</strong><p>Войдите, чтобы улучшать подарки</p><button class="sd-signin" type="button">Войти через Telegram</button></div>'}
+          ${i?"":'<div class="sd-locked"><strong>Вы не авторизованы</strong><p>Войдите, чтобы улучшать подарки</p><button class="sd-signin" type="button">Войти</button></div>'}
           <div class="desk-scroll"><div class="pf-grid" data-${i?"target":"owned"}-grid></div>
           ${i?'<button type="button" class="desk-more">Показать ещё</button>':""}</div>
         </section>`).join("");
