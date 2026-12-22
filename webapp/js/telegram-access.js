@@ -190,7 +190,7 @@
                     return;
                 }
             }catch{
-                if(a===attempt)note.textContent="Проверяем соединение… Код вкладки: "+a.code;
+                if(a===attempt)note.textContent="Проверяем соединение…";
             }finally{a.busy=false}
             if(a===attempt)timer=setTimeout(()=>poll(a),2500);
         }
@@ -203,14 +203,10 @@
             const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(proof));
             if(a!==attempt)return;
             const key=btoa(String.fromCharCode(...new Uint8Array(hash))).replaceAll("+","-").replaceAll("/","_").slice(0,43);
-            a.code=key.slice(0,6);
             const link=document.createElement("a");
             link.href="https://t.me/"+BOT_USERNAME+"?start=web_"+key;
             link.target="_blank";
             link.rel="noopener noreferrer";
-            link.textContent="Открыть Telegram";
-            link.style.color="#ffcd00";
-            note.replaceChildren("Код вкладки: "+a.code+". В боте нажмите «Старт», сверьте код и подтвердите вход. ",link);
             link.click();
             timer=setTimeout(()=>poll(a),2000);
         };
