@@ -149,7 +149,7 @@
       pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
       const distance=360+((position*360-angle)%360+360)%360;
       motion=pointer.animate({transform:[transform(angle),transform(angle+distance)]},
-        {duration:reduceMotion.matches?0:1300,easing:"cubic-bezier(.12,.65,.25,1)",fill:"both"});
+        {duration:reduceMotion.matches?0:3000,easing:"cubic-bezier(.12,.65,.25,1)",fill:"both"});
       const current=motion;
       await current.finished.catch(()=>{});
       if(motion===current){angle=position*360;stopSpin()}

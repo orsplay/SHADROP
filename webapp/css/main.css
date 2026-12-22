@@ -1720,3 +1720,7 @@ body :is(
   outline:2px solid #ffcd00;
   outline-offset:-2px;
 }
+
+* { -webkit-tap-highlight-color:transparent; }
+:where(button, [role="button"], a, summary, img, svg) { -webkit-user-select:none; user-select:none; }
+::selection { background:#ffcd0040; color:inherit; }

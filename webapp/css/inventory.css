@@ -81,3 +81,8 @@ dialog.gift-win img{filter:drop-shadow(0 6px 16px #ffbf0038)}
  @keyframes gift-arrival{from{opacity:0;transform:translateY(22px) scale(.93)}to{opacity:1;transform:none}}
  @keyframes gift-veil{from{opacity:0}to{opacity:1}}
 }
+
+.pf-modal header [data-pf="close"] { display:grid;place-items:center;padding:0;border:0;color:white; }
+.pf-modal header [data-pf="close"] svg { width:18px;height:18px;display:block; }
+dialog.gift-decision .gd-close:focus, .pf-modal header [data-pf="close"]:focus { outline:none;box-shadow:none; }
+dialog.gift-decision .gd-close:focus-visible, .pf-modal header [data-pf="close"]:focus-visible { background:#343b49; }
