@@ -1740,11 +1740,6 @@ body [contenteditable]:not([contenteditable="false"]) * {
 ::selection { background:#ffcd0040; color:inherit; }
 
 .web-browser { --telegram-space: 0px; }
-
-.sd-pull {
-  position:fixed; z-index:2000; pointer-events:none; left:50%;
-  top:var(--header-height,80px); transform:translateX(-50%);
-  background:#242936; color:#fff; border-radius:24px;
-  padding:9px 16px; white-space:nowrap; font:600 13px Onest,sans-serif;
+html.web-browser, html.web-browser body, html.web-browser .screen:has(> #upgradePageContainer:not([hidden])) {
+  overscroll-behavior-y: auto;
 }
-.sd-pull.ready { background:#ffcd00; color:#101217; }
