@@ -43,7 +43,7 @@
           <div><img src="assets/icons/rub.svg" alt=""><span>Рубли<small>Скоро</small></span></div>
           <div><img src="assets/icons/usd.svg" alt=""><span>USDT<small>Скоро</small></span></div>
         </div>
-        <button type="button" class="site-more" hidden><span>Больше на сайте<small>shadrop.com</small></span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></button>
+        <button type="button" class="site-more" hidden><span>Больше на сайте</span><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></button>
       </aside>
     </form>
 `;

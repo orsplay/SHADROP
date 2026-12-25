@@ -66,9 +66,10 @@
 .wallet-site{margin:24px 0 12px}
 .site-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .site-heading strong{font:700 14px Unbounded,sans-serif}
-.wallet-panel .site-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:14px 18px;border-radius:17px;background:#1c212d;text-align:left;color:white;font:700 14px Onest,sans-serif}.site-more small{display:block;color:#aab5c5;margin-top:3px;font-weight:500}.wallet-panel .site-more[hidden]{display:none}
+.wallet-panel .site-more{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:10px;padding:14px 18px;border-radius:17px;background:#1c212d;text-align:left;color:white;font:inherit}.wallet-panel .site-more[hidden]{display:none}
 .site-more svg{width:20px;height:20px;color:#ffcd00}
 .site-units{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wallet-panel .site-more,.site-units>div{font:700 14px Onest,sans-serif!important}
 .site-units>div{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#1d304b,#181e2a);border-radius:17px;padding:16px;font-weight:700}
 .site-units>div+div{background:linear-gradient(110deg,#143932,#181f29)}
 .site-units img{width:30px;height:30px}
