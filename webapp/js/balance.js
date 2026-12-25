@@ -149,6 +149,6 @@
             "balance:updated":{balance},"wallet:ready":{}
         }))document.dispatchEvent(new CustomEvent(name,{detail}));
     }
-    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getRules:()=>rules,openCases:cmd=>transact({...cmd,action:"case_open"}),getBalance:()=>balance,getUser:()=>user,upgrade,claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,connect,renderBalance});
+    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getRules:()=>rules,openCases:cmd=>transact({...cmd,action:"case_open"}),getBalance:()=>balance,getUser:()=>user,upgrade,claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,sync,connect,renderBalance});
     renderBalance();
 })();

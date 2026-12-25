@@ -36,6 +36,9 @@
         <div><strong>Кошелёк TON</strong><small>Не подключён</small></div>
         <button type="button">Подключить</button>
       </div>
+      <label class="stars-consent" hidden><input type="checkbox">
+        <span>Принимаю <a target="_blank" rel="noopener">условия покупки</a></span>
+      </label>
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
       </div>
@@ -123,7 +126,21 @@
       else await ui.openModal();
     }catch{tonError()}
   };
+  const consent=find(".stars-consent"), accept=consent.querySelector("input");
+  const starsTerms=()=>!out&&method==="XTR"&&wallet.getRules()?.starsTerms;
+  let invoicing=false;
+  accept.onchange=preview;
   function preview(){
+    const terms=starsTerms();
+    consent.hidden=!terms;
+    if(terms){
+      consent.querySelector("a").href=terms;
+      const valid=/^[1-9][0-9]{1,4}$/.test(input.value)&&Number(input.value)<=10000;
+      submit.disabled=invoicing||!valid||!accept.checked;
+      submit.textContent=invoicing?"Создаём счёт…":"Пополнить";
+      status.textContent=valid?"К оплате "+input.value+" Telegram Stars · Зачислим "+input.value+" ★":"Введите целое число от 10 до 10 000";
+      return;
+    }
     submit.disabled=true;
     submit.textContent=out?"Вывести":"Пополнить";
     status.textContent=isGift() ? (gift?"Выбран подарок «"+gift.name+"»":"") :
@@ -131,7 +148,7 @@
   }
   function drawForm(reset=true){
     window.ShadropStories?.stop();
-    if(reset){input.value="";gift=null;}
+    if(reset){input.value="";gift=null;accept.checked=false;}
     find('[data-method="XTR"]').hidden=out;
     find(".wc-methods").classList.toggle("two",out);
     find(".wc-presets").hidden=out;
@@ -208,7 +225,29 @@
   find("[data-fund]").onclick=()=>open(true);
   find(".wc-back").onclick=()=>{method=currency.code==="GRAM"?"GRAM":"XTR";drawForm();};
   input.oninput=()=>{preview();};
-  form.onsubmit=e=>e.preventDefault();
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    preview();
+    if(submit.disabled||!starsTerms())return;
+    const amount=Number(input.value), terms=starsTerms();
+    invoicing=true;
+    preview();
+    let note="";
+    try{
+      const {url}=await wallet.request({action:"stars_invoice",amount,accepted:true,terms});
+      if(!form.isConnected||form.closest("[hidden]")||terms!==starsTerms()||!accept.checked||Number(input.value)!==amount)return;
+      if(new URL(url).origin!=="https://t.me")throw Error();
+      if(tg?.initData&&tg.openInvoice){
+        tg.openInvoice(url,state=>{
+          if(state==="paid"||state==="pending")wallet.sync();
+          if(!starsTerms())return;
+          status.textContent=({paid:"Оплата прошла. Проверьте историю.",pending:"Платёж обрабатывается",cancelled:"Оплата отменена",failed:"Оплата не прошла"})[state]||"";
+        });
+      }else location.assign(url);
+      accept.checked=false;
+    }catch{note="Не удалось открыть счёт. Попробуйте позже."}
+    finally{invoicing=false;preview();if(note&&starsTerms())status.textContent=note;}
+  };
 
   document.addEventListener("balance:updated",render);
   render();
