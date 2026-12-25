@@ -45,7 +45,7 @@
 
   <script>
 
-    const version = "1.4.17.14";
+    const version = "1.4.17.15";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=${version}-native2">
@@ -105,6 +105,35 @@
     #sd-start.done{opacity:0;pointer-events:none}
     @media(prefers-reduced-motion:reduce){#sd-start{transition:none}#sd-start::after{animation:none;background:#ffcd00}}
   </style>
+  <style>
+    html[data-region] body > :not(#sd-start){visibility:hidden!important}
+    html[data-region="denied"] body > *{display:none!important}
+    html[data-region="denied"] body::after{content:"В вашей стране вход запрещён";position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#0d1017;color:white;font:700 18px Onest,sans-serif}
+  </style>
+  <script>
+    document.documentElement.dataset.region="checking";
+    window.denyRegion=()=>{
+      document.documentElement.dataset.region="denied";
+      document.querySelectorAll("dialog[open]").forEach(el=>el.close());
+    };
+    window.regionReady=(async()=>{
+      try{
+        const r=await fetch("https://reofdidwevzyzxnemwuh.supabase.co/functions/v1/shadrop-player",{cache:"no-store",credentials:"omit",signal:AbortSignal.timeout(10000)});
+        if(r.status===451){window.denyRegion();return false}
+        if(!r.ok||!(await r.json()).allowed)throw Error();
+        delete document.documentElement.dataset.region;
+        return true;
+      }catch{
+        const offline=()=>{
+          const splash=document.getElementById("sd-start");
+          if(splash)splash.textContent="Не удалось проверить доступ. Обновите страницу.";
+        };
+        if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",offline);
+        else offline();
+        return false;
+      }
+    })();
+  </script>
 </head>
 
 
@@ -415,7 +444,8 @@
 
 <script>
   const splash = document.getElementById("sd-start");
-  function finishStartup() {
+  async function finishStartup() {
+    if(!await window.regionReady)return;
     splash.classList.add("done");
     setTimeout(() => splash.remove(), 300);
   }

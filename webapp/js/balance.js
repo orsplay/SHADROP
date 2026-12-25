@@ -122,6 +122,7 @@
             headers:{"Content-Type":"application/json"},
             body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
         });
+        if(response.status===451){window.denyRegion();throw Error('region')}
         if(response.status===401&&payload.cmd){
             if(!window.Telegram?.WebApp?.initData){
                 sessionStorage.removeItem("sd.web");

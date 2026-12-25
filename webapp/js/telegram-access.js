@@ -81,6 +81,7 @@
     /* ===== ПРОВЕРКА ЗАПУСКА ===== */
 
     async function init() {
+        if(!await window.regionReady)return;
 
         const telegram = window.Telegram?.WebApp;
 
