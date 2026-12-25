@@ -25,7 +25,9 @@
         <button type="button" data-method="gift"><img src="catalog_export/Gift_5170250947678437525/base.webp" alt="">Подарок</button>
       </div>
       <div class="wc-amount">
-        <label for="wc-input">Сумма</label>
+        <div class="wc-amount-head"><label for="wc-input">Сумма</label>
+          <button type="button" class="wc-dismiss" hidden>Оставить</button>
+        </div>
         <div class="wc-field"><input id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><img class="wc-token" alt=""></div>
         <div class="wc-presets"></div>
       </div>
@@ -137,6 +139,35 @@
     const units=nano*rate/1e9;
     if(Number.isInteger(units)&&units>=10&&units<=10000)return {nano,units};
   }
+  let lastGramNote="",checkingGram=false;
+  async function checkGram(invoice,units){
+    checkingGram=true;
+    const start=Date.now();
+    const update=text=>{
+      lastGramNote=text;
+      if(gramRate()&&!input.value)preview();
+    };
+    update("Перевод отправлен. Ждём подтверждения сети TON…");
+    try{
+      while(Date.now()-start<180000){
+        await new Promise(resolve=>setTimeout(resolve,Date.now()-start<30000?3000:10000));
+        if(document.hidden)continue;
+        try{
+          const result=await wallet.request({action:"gram_status",invoice});
+          if(result.status==="paid"){
+            update("Зачислено "+label(units));
+            await wallet.sync();
+            return;
+          }
+        }catch{/* Retry transient connection errors without resending the transfer. */}
+        if(Date.now()-start>30000)update("Проверяем перевод. Можно закрыть окно, повторно платить не нужно.");
+      }
+      update("Зачисление пока не подтверждено. Проверьте историю перед повторной оплатой.");
+    }finally{
+      checkingGram=false;
+      if(gramRate())preview();
+    }
+  }
   async function sendGram(){
     const rate=gramRate(), amount=quote(rate), sender=tonAccount?.address;
     if(!sender||!amount||tonAccount.chain!=="-239")return;
@@ -145,33 +176,36 @@
     let note="Не удалось создать счёт. Обновите страницу.";
     try{
       const ui=await loadTon();
-      const tx=await wallet.request({action:"gram_invoice",rate,units:amount.units,sender,chain:"-239"});
+      const {invoice,...tx}=await wallet.request({action:"gram_invoice",withStatus:true,rate,units:amount.units,sender,chain:"-239"});
       if(!form.isConnected||form.closest("[hidden]")||rate!==gramRate()||quote(rate)?.nano!==amount.nano||
          ui.account?.address!==sender||ui.account.chain!=="-239")return;
       if(tx.network!=="-239"||tx.from!==sender||tx.messages.length!==1||tx.messages[0].amount!==String(amount.nano))throw Error();
       note="Подтверждения нет. Проверьте кошелёк перед повторной оплатой.";
       await ui.sendTransaction(tx);
-      note="Проверяем перевод в сети TON. Зачисление появится в истории.";
+      note="";
       if(gramRate()&&quote(rate)?.nano===amount.nano)input.value="";
+      if(invoice)checkGram(invoice,amount.units);
+      else lastGramNote="Проверяем перевод в сети TON. Зачисление появится в истории.";
     }catch(error){
       if(error?.name==="UserRejectsError")note="Оплата отменена";
     }finally{
       invoicing=false;
       preview();
-      if(gramRate())status.textContent=note;
+      if(note&&gramRate())status.textContent=note;
     }
   }
   function preview(){
     if(!out&&method==="GRAM"){
       const rate=gramRate(), amount=rate&&quote(rate);
-      submit.disabled=invoicing||!amount||tonAccount?.chain!=="-239";
-      submit.textContent=invoicing?"Подтвердите в кошельке":"Пополнить";
+      submit.disabled=checkingGram||invoicing||!amount||tonAccount?.chain!=="-239";
+      submit.textContent=checkingGram?"Проверяем перевод…":invoicing?"Подтвердите в кошельке":"Пополнить";
       status.textContent=
+        lastGramNote&&!input.value?lastGramNote:
         !rate?"Пополнение GRAM пока недоступно":
         !tonAccount?"Подключите кошелёк TON":
         tonAccount.chain!=="-239"?"Переключите кошелёк на основную сеть TON":
         amount?"К зачислению "+(currency.code==="XTR"?amount.units+" ★":label(amount.units))+" · комиссия сети отдельно":
-        "1 GRAM = "+rate+" ★ · от 10 до 10 000 целых ★";
+        input.value.trim()?"Введите от 0,1 до 100 GRAM с шагом 0,01":"";
       return;
     }
     const terms=starsTerms();
@@ -265,6 +299,22 @@
   };
   find("[data-fund]").onclick=()=>open(true);
   find(".wc-back").onclick=()=>{method=currency.code==="GRAM"?"GRAM":"XTR";drawForm();};
+  const dismiss=find(".wc-dismiss"), viewport=window.visualViewport;
+  const height=()=>viewport?.height??window.innerHeight;
+  let fullHeight=height();
+  function keyboard(){
+    const focused=document.activeElement===input;
+    if(!focused)fullHeight=Math.max(fullHeight,height());
+    dismiss.hidden=!focused||!(fullHeight-height()>90||navigator.virtualKeyboard?.boundingRect.height>0);
+  }
+  input.addEventListener("focus",keyboard);
+  input.addEventListener("blur",keyboard);
+  (viewport||window).addEventListener("resize",keyboard);
+  navigator.virtualKeyboard?.addEventListener("geometrychange",keyboard);
+  window.addEventListener("orientationchange",()=>{fullHeight=height();});
+  dismiss.onpointerdown=e=>e.preventDefault();
+  dismiss.onclick=()=>input.blur();
+  input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();input.blur();}};
   input.oninput=()=>{preview();};
   form.onsubmit=async e=>{
     e.preventDefault();

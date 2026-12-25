@@ -46,6 +46,9 @@
 .wc-note{text-align:center;color:#97a2b6;font:500 12px Onest,sans-serif;margin:12px 0 0}
 .wc .wc-total{margin-bottom:13px}
 .wc p:empty{display:none}
+.wc-amount-head{display:flex;align-items:baseline;justify-content:space-between}
+.wc-amount-head .wc-dismiss{padding:6px 0 6px 12px;color:#ffcd00;background:transparent;border:0;font:600 13px Onest,sans-serif}
+.wc-amount-head .wc-dismiss[hidden]{display:none}
 .wc form .wc-primary{margin-top:12px}
 @media(max-height:740px){.wc[open]{max-height:97dvh}.wc .wc-total{padding:10px 14px}.wc-methods button{padding:7px}.wc-method-title,.wc .wc-amount label{margin:10px 0 6px}}
 
