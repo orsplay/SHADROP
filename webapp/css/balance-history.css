@@ -61,6 +61,7 @@
 .wallet-panel .ton-link small{display:block;color:#a7afc1;font-size:12px;margin-top:4px;overflow-wrap:anywhere}
 .wallet-panel .ton-link button{padding:10px 12px;color:#ffcd00;border-radius:20px;font-size:12px}
 .wallet-panel .ton-link button{background:#ffcd00;color:#111419;font:600 12px "Science Gothic",sans-serif!important}
+.wallet-panel .ton-link button:not(.linked){text-transform:uppercase}
 .wallet-panel .ton-link button.linked{background:none;color:#c5ccda;text-decoration:underline;text-underline-offset:3px;padding-inline:0;font:500 13px Onest,sans-serif!important}
 .wallet-site{margin:24px 0 12px}
 .site-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
