@@ -39,7 +39,8 @@
 .wc-tabs button,.wc-methods button{color:#acb6c8;font:650 14px Onest,sans-serif!important}
 .wc-tabs button{height:39px;background:transparent;border-radius:12px}
 .wc-tabs [aria-pressed=true]{color:white;background:#2c3240;box-shadow:0 2px 6px #0003}
-.wc-method-title,.wc .wc-amount label{display:block;color:#c4cbd9;font:600 13px Onest,sans-serif!important;margin:17px 0 9px}
+.wc .wc-amount label,.wc .wc-amount-head .wc-dismiss,.wc-method-title{font:600 13px Onest,sans-serif!important}
+.wc-method-title,.wc .wc-amount label{display:block;color:#c4cbd9;margin:17px 0 9px}
 .wc-methods button{display:grid;justify-items:center;align-content:center;gap:6px;border:1px solid #ffffff0f;background:#1e232f;padding:11px 1px;font-size:13px!important}
 .wc-methods img{width:29px;height:29px;object-fit:contain}
 .wc-methods [aria-pressed=true]{border-color:#ffcd00ad;color:white;background:#ffcd000c}
@@ -47,7 +48,7 @@
 .wc .wc-total{margin-bottom:13px}
 .wc p:empty{display:none}
 .wc-amount-head{display:flex;align-items:baseline;justify-content:space-between}
-.wc-amount-head .wc-dismiss{padding:6px 0 6px 12px;color:#ffcd00;background:transparent;border:0;font:600 13px Onest,sans-serif}
+.wc-amount-head .wc-dismiss{padding:6px 0 6px 12px;color:#ffcd00;background:transparent;border:0;text-transform:none}
 .wc-amount-head .wc-dismiss[hidden]{display:none}
 .wc form .wc-primary{margin-top:12px}
 @media(max-height:740px){.wc[open]{max-height:97dvh}.wc .wc-total{padding:10px 14px}.wc-methods button{padding:7px}.wc-method-title,.wc .wc-amount label{margin:10px 0 6px}}

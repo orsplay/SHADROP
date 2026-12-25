@@ -139,15 +139,10 @@
     const units=nano*rate/1e9;
     if(Number.isInteger(units)&&units>=10&&units<=10000)return {nano,units};
   }
-  let lastGramNote="",checkingGram=false;
-  async function checkGram(invoice,units){
+  let checkingGram=false;
+  async function checkGram(invoice){
     checkingGram=true;
     const start=Date.now();
-    const update=text=>{
-      lastGramNote=text;
-      if(gramRate()&&!input.value)preview();
-    };
-    update("Перевод отправлен. Ждём подтверждения сети TON…");
     try{
       while(Date.now()-start<180000){
         await new Promise(resolve=>setTimeout(resolve,Date.now()-start<30000?3000:10000));
@@ -155,14 +150,11 @@
         try{
           const result=await wallet.request({action:"gram_status",invoice});
           if(result.status==="paid"){
-            update("Зачислено "+label(units));
             await wallet.sync();
             return;
           }
         }catch{/* Retry transient connection errors without resending the transfer. */}
-        if(Date.now()-start>30000)update("Проверяем перевод. Можно закрыть окно, повторно платить не нужно.");
       }
-      update("Зачисление пока не подтверждено. Проверьте историю перед повторной оплатой.");
     }finally{
       checkingGram=false;
       if(gramRate())preview();
@@ -173,25 +165,20 @@
     if(!sender||!amount||tonAccount.chain!=="-239")return;
     invoicing=true;
     preview();
-    let note="Не удалось создать счёт. Обновите страницу.";
     try{
       const ui=await loadTon();
       const {invoice,...tx}=await wallet.request({action:"gram_invoice",withStatus:true,rate,units:amount.units,sender,chain:"-239"});
       if(!form.isConnected||form.closest("[hidden]")||rate!==gramRate()||quote(rate)?.nano!==amount.nano||
          ui.account?.address!==sender||ui.account.chain!=="-239")return;
       if(tx.network!=="-239"||tx.from!==sender||tx.messages.length!==1||tx.messages[0].amount!==String(amount.nano))throw Error();
-      note="Подтверждения нет. Проверьте кошелёк перед повторной оплатой.";
       await ui.sendTransaction(tx);
-      note="";
       if(gramRate()&&quote(rate)?.nano===amount.nano)input.value="";
-      if(invoice)checkGram(invoice,amount.units);
-      else lastGramNote="Проверяем перевод в сети TON. Зачисление появится в истории.";
+      if(invoice)checkGram(invoice);
     }catch(error){
-      if(error?.name==="UserRejectsError")note="Оплата отменена";
+      if(gramRate()&&error?.name==="UserRejectsError")status.textContent="Оплата отменена";
     }finally{
       invoicing=false;
       preview();
-      if(note&&gramRate())status.textContent=note;
     }
   }
   function preview(){
@@ -199,13 +186,6 @@
       const rate=gramRate(), amount=rate&&quote(rate);
       submit.disabled=checkingGram||invoicing||!amount||tonAccount?.chain!=="-239";
       submit.textContent=checkingGram?"Проверяем перевод…":invoicing?"Подтвердите в кошельке":"Пополнить";
-      status.textContent=
-        lastGramNote&&!input.value?lastGramNote:
-        !rate?"Пополнение GRAM пока недоступно":
-        !tonAccount?"Подключите кошелёк TON":
-        tonAccount.chain!=="-239"?"Переключите кошелёк на основную сеть TON":
-        amount?"К зачислению "+(currency.code==="XTR"?amount.units+" ★":label(amount.units))+" · комиссия сети отдельно":
-        input.value.trim()?"Введите от 0,1 до 100 GRAM с шагом 0,01":"";
       return;
     }
     const terms=starsTerms();
@@ -213,16 +193,15 @@
       const valid=/^[1-9][0-9]{1,4}$/.test(input.value)&&Number(input.value)<=10000;
       submit.disabled=invoicing||!valid;
       submit.textContent=invoicing?"Создаём счёт…":"Пополнить";
-      status.textContent=valid||!input.value?"":"Введите целое число от 10 до 10 000";
       return;
     }
     submit.disabled=true;
     submit.textContent=out?"Вывести":"Пополнить";
-    status.textContent=isGift() ? (gift?"Выбран подарок «"+gift.name+"»":"") :
-      input.value.trim() || out ? "" : "Введи сумму или выбери её выше";
+    if(isGift()&&gift)status.textContent="Выбран подарок «"+gift.name+"»";
   }
   function drawForm(reset=true){
     window.ShadropStories?.stop();
+    status.textContent="";
     if(reset){input.value="";gift=null;}
     find('[data-method="XTR"]').hidden=out;
     find(".wc-methods").classList.toggle("two",out);
@@ -250,6 +229,7 @@
       b.type="button";
       b.textContent=value(n,method);
       b.onclick=()=>{
+        status.textContent="";
         input.value=String(n*units[method][2]/100).replace(".",",");
         preview();
       };
@@ -315,16 +295,16 @@
   dismiss.onpointerdown=e=>e.preventDefault();
   dismiss.onclick=()=>input.blur();
   input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();input.blur();}};
-  input.oninput=()=>{preview();};
+  input.oninput=()=>{status.textContent="";preview();};
   form.onsubmit=async e=>{
     e.preventDefault();
+    status.textContent="";
     preview();
     if(e.submitter===submit&&!submit.disabled&&gramRate())return sendGram();
     if(e.submitter!==submit||submit.disabled||!starsTerms())return;
     const amount=Number(input.value), terms=starsTerms();
     invoicing=true;
     preview();
-    let note="";
     try{
       const {url}=await wallet.request({action:"stars_invoice",amount,confirmInTelegram:true,terms});
       if(!form.isConnected||form.closest("[hidden]")||terms!==starsTerms()||Number(input.value)!==amount)return;
@@ -333,11 +313,11 @@
         tg.openInvoice(url,state=>{
           if(state==="paid"||state==="pending")wallet.sync();
           if(!starsTerms())return;
-          status.textContent=({paid:"Оплата прошла. Проверьте историю.",pending:"Платёж обрабатывается",cancelled:"Оплата отменена",failed:"Оплата не прошла"})[state]||"";
+          if(state==="cancelled")status.textContent="Оплата отменена";
         });
       }else location.assign(url);
-    }catch{note="Не удалось открыть счёт. Попробуйте позже."}
-    finally{invoicing=false;preview();if(note&&starsTerms())status.textContent=note;}
+    }catch{ /* The form stays available for another attempt. */ }
+    finally{invoicing=false;preview();}
   };
 
   document.addEventListener("balance:updated",()=>{
