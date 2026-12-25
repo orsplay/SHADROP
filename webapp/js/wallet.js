@@ -25,13 +25,22 @@
       </div>
       <div class="wc-amount">
         <label for="wc-input">Сумма</label>
-        <div class="wc-field"><input placeholder="0" id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><b></b></div>
+        <div class="wc-field"><input id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><img class="wc-token" alt=""></div>
         <div class="wc-presets"></div>
       </div>
       ${deposit.template}
       ${withdrawal.template}
+      <div class="ton-link" hidden>
+        <img src="assets/icons/gramm.png" alt="">
+        <div><strong>Кошелёк TON</strong><small>Не подключён</small></div>
+        <button type="button">Подключить</button>
+      </div>
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
+      <aside class="wallet-site">
+        <div><strong>USDT и рубли</strong><small></small></div>
+        <button type="button" hidden>На сайт ↗</button>
+      </aside>
     </form>
 `;
   document.body.append(modal);
@@ -58,15 +67,69 @@
   let out=false,method="XTR",gift=null;
   const status=find("p");
   const isGift=()=>method==="gift";
+  const site=find(".wallet-site button");
+  const tg=window.Telegram?.WebApp;
+  if(tg?.initData && tg.openLink){
+    site.hidden=false;
+    site.onclick=()=>tg.openLink("https://shadrop.com/");
+  }
+  const tonButton=find(".ton-link button"),address=find(".ton-link small");
+  let pendingTon;
+  function tonError(){
+    address.textContent="Не удалось подключиться";
+    tonButton.disabled=false;
+  }
+  function loadTon(){
+    if(pendingTon)return pendingTon;
+    pendingTon=(async()=>{
+      tonButton.disabled=true;
+      address.textContent="Подключение…";
+      if(!window.TON_CONNECT_UI)await new Promise((resolve,reject)=>{
+        const script=document.createElement("script");
+        script.src="js/vendor/tonconnect-ui.min.js?v=6.2.2";
+        script.onload=resolve;
+        script.onerror=reject;
+        document.head.append(script);
+      });
+      const {TonConnectUI,toUserFriendlyAddress}=window.TON_CONNECT_UI;
+      const ui=new TonConnectUI({manifestUrl:"https://shadrop.com/tonconnect-manifest.json"});
+      function sync(){
+        const a=ui.account;
+        const full=a?toUserFriendlyAddress(a.address,a.chain==="-3"):"";
+        address.title=full;
+        address.textContent=a?(a.chain==="-3"?"Тестовая сеть · ":"")+full.slice(0,6)+"…"+full.slice(-6):"Не подключён";
+        tonButton.textContent=a?"Отключить":"Подключить";
+        tonButton.disabled=false;
+      }
+      ui.onStatusChange(sync,tonError);
+      await ui.connectionRestored;
+      sync();
+      return ui;
+    })().catch(error=>{pendingTon=null;throw error});
+    return pendingTon;
+  }
+  tonButton.onclick=async()=>{
+    try{
+      const ui=await loadTon();
+      if(ui.account)await ui.disconnect();
+      else await ui.openModal();
+    }catch{tonError()}
+  };
   function preview(){
     submit.disabled=true;
     submit.textContent=out?"Вывести":"Пополнить";
     status.textContent=isGift() ? (gift?"Выбран подарок «"+gift.name+"»":"") :
-      input.value.trim() ? "" : "Введи сумму или выбери её выше";
+      input.value.trim() || out ? "" : "Введи сумму или выбери её выше";
   }
   function drawForm(reset=true){
     window.ShadropStories?.stop();
     if(reset){input.value="";gift=null;}
+    find('[data-method="XTR"]').hidden=out;
+    find(".wc-methods").classList.toggle("two",out);
+    find(".wc-presets").hidden=out;
+    find(".ton-link").hidden=method!=="GRAM";
+    if(method==="GRAM")loadTon().catch(tonError);
+    find(".wallet-site small").textContent=(out?"Вывод":"Пополнение")+" на сайте · скоро";
     for(const b of find(".wc-methods").children)b.setAttribute("aria-pressed",b.dataset.method===method);
     find(".wc-method-title").textContent=out?"Способ вывода":"Способ пополнения";
     find(".wc-amount").hidden=isGift();
@@ -78,14 +141,16 @@
       else deposit.render(find(".wc-deposit"));
       return;
     }
-    find(".wc-field b").textContent=units[method][0];
+    const token=find(".wc-token");
+    token.src=icon(method);
+    token.alt=units[method][0];
     input.inputMode=method==="GRAM"?"decimal":"numeric";
-    find(".wc-presets").replaceChildren(...(out?withdrawal:deposit).presets.map(n=>{
+    find(".wc-presets").replaceChildren(...deposit.presets.map(n=>{
       const b=document.createElement("button");
       b.type="button";
-      b.textContent=out?(n===1?"Все":n*100+"%"):value(n,method);
+      b.textContent=value(n,method);
       b.onclick=()=>{
-        input.value=String((out?Math.floor(stars()*n):n)*units[method][2]/100).replace(".",",");
+        input.value=String(n*units[method][2]/100).replace(".",",");
         preview();
       };
       return b;
@@ -96,7 +161,7 @@
     panel.append(form);
     form.hidden=false;
     out=tab==="withdraw";
-    method=tab==="gift"?"gift":currency.code==="GRAM"?"GRAM":"XTR";
+    method=tab==="gift"?"gift":out||currency.code==="GRAM"?"GRAM":"XTR";
     drawForm();
   }
   function open(fund=false){
@@ -132,11 +197,6 @@
     modal.style.transform="";
     origin=null;
   };
-  const historyLink = document.createElement("button");
-  historyLink.className = "wallet-link";
-  historyLink.textContent = "Кошелёк и история";
-  historyLink.onclick=()=>open("history");
-  find("[data-list]").append(historyLink);
   find("[data-fund]").onclick=()=>open(true);
   find(".wc-back").onclick=()=>{method=currency.code==="GRAM"?"GRAM":"XTR";drawForm();};
   input.oninput=()=>{preview();};

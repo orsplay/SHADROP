@@ -4,9 +4,9 @@
 .history-summary>strong{display:block;font:800 clamp(24px,6vw,34px) "Science Gothic",sans-serif;margin:6px 0 0;overflow-wrap:anywhere}
 .history-page .pf-star{width:1em;height:1em;vertical-align:-.1em}
 .history-actions,.history-tabs{display:flex;gap:6px}
-.history-page button:not(.wallet-panel *),.wc button.wallet-link{background:#242935;border-radius:24px;color:#fff;padding:12px 0;font:700 13px Onest,sans-serif;cursor:pointer}
+.history-page button:not(.wallet-panel *){background:#242935;border-radius:24px;color:#fff;padding:12px 0;font:700 13px Onest,sans-serif;cursor:pointer}
 .history-actions button{flex:1}
-.history-actions button[aria-pressed=true],.history-tabs button[aria-pressed=true]{background:#ffcd00;color:#111419}
+.history-tabs button[aria-pressed=true]{background:#ffcd00;color:#111419}
 .history-page h3{margin:24px 0 14px;font:750 16px "Science Gothic",sans-serif}
 .history-tabs{margin-bottom:14px}
 .history-tabs button{padding:9px clamp(6px,2vw,18px);font-size:clamp(11px,3vw,13px)}
@@ -21,16 +21,15 @@
 .history-row time{color:#8992a7}
 .history-page [data-ledger] p{text-align:center;padding:24px 0}
 .history-page [data-ledger] p:empty{display:none}
-.history-page [data-more],.wc button.wallet-link{width:100%;margin-top:10px}
+.history-page [data-more]{width:100%;margin-top:10px}
 .history-page [hidden]{display:none}
 @media(max-width:420px){.history-list{padding:0 10px}.history-row{gap:7px;font-size:13px}.history-tabs{gap:4px}.history-tabs button{flex:auto;padding-inline:3px}}
 
 .history-page .history-summary{position:relative;background:radial-gradient(ellipse at 100% 120%,#ffcd003b,transparent 58%),linear-gradient(115deg,#1d202c,#171a23)}
-.history-summary button[data-unit-picker]{margin-top:8px;padding:0;background:none;color:#ffcd00;font-size:12px}
-.history-summary button span{margin-left:4px}
+
 .history-actions{padding:5px;border-radius:26px;margin:16px 0 22px;background:#171b25}
 .history-actions button:not(.wallet-panel *){background:transparent;font-size:clamp(12px,3vw,15px)}
-.history-actions button[aria-pressed=true]:not(.wallet-panel *){background:#ffcd00;color:#111419}
+.history-actions button[aria-pressed=true]:not(.wallet-panel *){background:transparent;color:#111419}
 .history-page .wallet-panel .wc-method-title{margin:0 0 12px;color:white;font:700 15px Unbounded,sans-serif!important}
 .wallet-panel .wc-methods button{position:relative;padding:16px 0;gap:10px;border:none;border-radius:18px;background:#191e29}
 .wallet-panel .wc-methods img{width:42px;height:42px}
@@ -45,4 +44,24 @@
 .history-row i:has(img){background:none}
 .history-tabs button:not(.wallet-panel *){padding:9px clamp(4px,2vw,16px);color:#afb6c8;background:#181c26;font-size:clamp(11px,3vw,13px)}
 .history-tabs button[aria-pressed=true]:not(.wallet-panel *){background:#ffcd001a;color:#ffcd00}
-@media(min-width:800px){.wallet-panel .wc-methods button{height:124px}.wallet-panel .wc-methods img{width:52px;height:52px}.history-page .history-summary{padding:26px 30px}.history-summary button[data-unit-picker]{position:absolute;right:26px;top:35%;background:#ffffff0d;padding:10px 15px}}
+@media(min-width:800px){.wallet-panel .wc-methods button{height:124px}.wallet-panel .wc-methods img{width:52px;height:52px}.history-page .history-summary{padding:26px 30px}}
+
+.history-page .history-summary{isolation:isolate;background:radial-gradient(ellipse at 90% 115%,#ffcd0040,transparent 58%),linear-gradient(112deg,#222631,#151822)}
+.history-summary:after{content:"";position:absolute;inset:0 0 0 auto;width:34%;z-index:-1;background:url("../assets/icons/telegram-star.png") center/contain no-repeat;transform:rotate(15deg) scale(1.35);opacity:.28;filter:drop-shadow(0 0 18px #ffcd0066)}
+.history-actions{position:relative;isolation:isolate;gap:0}
+.history-actions:before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);border-radius:24px;background:#ffcd00;z-index:-1;transform:translateX(var(--offset,0%))}
+.history-actions button:not(.wallet-panel *){min-width:0}
+@media(prefers-reduced-motion:no-preference){
+ .history-actions:before{transition:transform .34s cubic-bezier(.22,1,.36,1)}
+ .history-actions button{transition:color .2s}
+}
+.wallet-panel .wc-methods.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wallet-panel .wc-field{padding:10px 15px}
+.wallet-panel .wc-field input{font-size:22px!important}
+.wc-token,.ton-link img{width:26px;height:26px;object-fit:contain}
+.wallet-panel :is(.ton-link,.wallet-site){display:flex;align-items:center;gap:10px;padding:14px;background:#1a1f2c;border-radius:17px;margin-top:16px}
+.wallet-panel :is(.ton-link,.wallet-site) div{flex:1;min-width:0}
+.wallet-panel :is(.ton-link,.wallet-site) small{display:block;color:#a7afc1;font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+.wallet-panel :is(.ton-link,.wallet-site) button{padding:10px 12px;color:#ffcd00;border-radius:20px;font-size:12px}
+.wallet-panel .wallet-site{background:linear-gradient(115deg,#162b28,#191f2c)}
+.wallet-site:before{content:"";width:44px;height:28px;background:url("../assets/icons/usd.svg") left center/26px no-repeat,url("../assets/icons/rub.svg") right center/26px no-repeat}

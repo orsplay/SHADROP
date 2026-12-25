@@ -54,7 +54,6 @@
     const list = find(".history-list"), more = find("[data-more]"), note = find("p");
     const wallet = window.ShadropBalance;
     const panel = find(".wallet-panel");
-    find("[data-unit-picker]").onclick = () => window.ShadropWallet.open();
     let filter = "all", cursor, serial = 0;
     async function load(reset) {
       const id = ++serial;
@@ -88,6 +87,7 @@
     function select(tab) {
       window.ShadropStories?.stop();
       const history = tab === "history";
+      find(".history-actions").style.setProperty("--offset",history?"200%":tab==="withdraw"?"100%":"0%");
       panel.hidden = history;
       find("[data-ledger]").hidden = !history;
       for (const b of page.querySelectorAll("[data-section]"))

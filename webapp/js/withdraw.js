@@ -1,6 +1,6 @@
 window.ShadropWithdrawal={
   title:"Вывод",
-  presets:[.25,.5,1],
+
   template:'<section class="wc-withdrawal" hidden><div class="wc-out-help">Выберите подарок из инвентаря.</div><div class="wc-gifts pf-grid"></div></section>',
   available(){
     return ShadropProfileData.state.items.filter(g=>g.id!=null);
@@ -18,7 +18,7 @@ window.ShadropWithdrawal={
     }
     root.querySelector(".wc-out-help").hidden=!grid.childElementCount;
     if(!grid.childElementCount){
-      grid.innerHTML='<picture class="wc-redo"><source media="(prefers-reduced-motion: reduce)" srcset="catalog_export/Resistance_Dog/models/Ghost_Rider.webp"><img width="112" height="112" src="assets/icons/profile/ghost-rider.webp" alt=""></picture><span class="wc-no-gifts">В инвентаре нет подарков</span>';
+      grid.innerHTML='<picture class="wc-redo"><source media="(prefers-reduced-motion: reduce)" srcset="catalog_export/Swiss_Watch/models/Gold_Band.webp"><img width="112" height="112" src="assets/icons/profile/gold-band.webp" alt=""></picture><span class="wc-no-gifts">В инвентаре нет подарков</span>';
     }
   }
 };
