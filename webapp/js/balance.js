@@ -49,7 +49,7 @@
     const endpoint = "https://reofdidwevzyzxnemwuh.supabase.co/functions/v1/shadrop-player";
     function renderBalance(){
         document.querySelectorAll(".balance-chip__amount").forEach(el => {
-            el.textContent = user ? balance.toLocaleString("ru-RU") : "—";
+            el.textContent = user ? window.ShadropCurrency.funds(balance) : "—";
         });
     }
     let settling=false,generation=0,session, previous, pending=false, timer;

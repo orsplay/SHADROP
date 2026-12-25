@@ -9,9 +9,9 @@
   let market=null,loading=false;
   const tonMicro=()=>market&&Date.now()<market.expires?market.tonMicro:null;
   if(units[preferred][2])code=preferred;
-  const number=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:3});
+  const number=n=>n>0&&n<0.05?"<0,1":n<0&&n>-0.05?">−0,1":
+    n.toLocaleString("ru-RU",{maximumFractionDigits:1});
   const value=(n,c=code)=>number(n*units[c][2]/100);
-  const funds=(n,c=code)=>(n*units[c][2]/100).toLocaleString("ru-RU",{maximumFractionDigits:c==="XTR"?1:3});
   const label=(n,c=code)=>value(n,c)+" "+(c==="GRAM"?c:units[c][1]);
   const icon=(c=code)=>"assets/icons/"+files[c];
   const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
@@ -113,11 +113,11 @@
       const c=button.dataset.currency;
       button.setAttribute("aria-pressed",c===code);
       button.disabled=!units[c][2];
-      button.querySelector("b").textContent=button.disabled?"—":funds(stars,c);
+      button.querySelector("b").textContent=button.disabled?"—":value(stars,c);
     }
   }
 
-  const api={tonMicro,funds,units,money,bind,value,label,icon,convert,raw,updateIcons,mount,display,
+  const api={tonMicro,number,funds:value,units,money,bind,value,label,icon,convert,raw,updateIcons,mount,display,
     template:`    <section data-list><div class="wc-options"></div>
       <button class="wc-primary" data-fund>Пополнить баланс</button>
     </section>

@@ -77,14 +77,6 @@
         ]);
     }
 
-    function formatPrice(price) {
-
-        return price.toLocaleString("ru-RU", {
-            maximumFractionDigits: 2
-        });
-    }
-
-
     /* ===== TON → STARS ===== */
 
     async function loadMarketSnapshot() {
@@ -384,16 +376,11 @@
                 value.style.fontSize =
                     "clamp(8px, 2.5vw, 11px)";
 
-                const rate =
-                    window.ShadropBalance.STAR_RATE;
-
                 price.title =
                     "Справочная оценка NFT. " +
                     "Рыночная цена: " +
-                    marketModel.floor_ton +
-                    " TON. " +
-                    "Внутренняя оценка: +10%. " +
-                    ShadropWallet.label(1) + " = " + rate + " TON.";
+                    ShadropWallet.number(Number(marketModel.floor_ton)) +
+                    " TON. Внутренняя оценка: +10%.";
             }
 
             price.append(
@@ -984,7 +971,7 @@
                 const value = createElement(
                     "span",
                     "",
-                    "от " + formatPrice(item.minPrice)
+                    "от " + ShadropWallet.value(item.minPrice)
                 );
 
                 const star = createStar();
