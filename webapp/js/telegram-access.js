@@ -141,7 +141,7 @@
         const modal=document.createElement("dialog");
         modal.className="sd-login";
         modal.setAttribute("aria-labelledby","login-title");
-        modal.innerHTML='<article><aside><img src="assets/icons/login-18.webp" alt="18+"></aside><section><button class="sd-dismiss" aria-label="Закрыть"></button><h2 id="login-title">Вход в <b>SHA<span>DROP</span></b></h2><p>Войдите через Telegram, чтобы открыть свой профиль, баланс и подарки.</p><label><input type="checkbox">Мне исполнилось 18+</label><label><input type="checkbox">Я принимаю <button type="button" class="sd-rules">правила SHADROP</button></label><p class="sd-terms" hidden>Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле. <button type="button" class="sd-rules" data-documents>Все документы · черновик</button></p><a class="sd-submit" aria-disabled="true" target="_blank" rel="noopener noreferrer">ВОЙТИ ЧЕРЕЗ TELEGRAM</a><output></output></section></article>';
+        modal.innerHTML='<article><aside><img src="assets/icons/login-18.webp" alt="18+"></aside><section><button class="sd-dismiss" aria-label="Закрыть"></button><h2 id="login-title">Вход в <b>SHA<span>DROP</span></b></h2><p>Войдите через Telegram, чтобы открыть свой профиль, баланс и подарки.</p><label><input type="checkbox">Мне исполнилось 18+</label><label><input type="checkbox">Я принимаю <button type="button" class="sd-rules">правила SHADROP</button></label><p class="sd-terms" hidden>Баланс и подарки используются внутри SHADROP. Выбор валюты меняет только отображение суммы. 100 звёзд соответствуют 150 ₽, 1 GRAM или 1,50 $. При продаже подарок удаляется из инвентаря, а его стоимость поступает на баланс. Награду за уровень можно получить раз в 24 часа. По вопросам об операциях откройте поддержку в профиле. <button type="button" class="sd-rules" data-documents>Все документы · черновик</button></p><div class="sd-doc-links"><button type="button" data-doc="terms">Соглашение</button><button type="button" data-doc="privacy">Конфиденциальность</button></div><a class="sd-submit" aria-disabled="true" target="_blank" rel="noopener noreferrer">ВОЙТИ ЧЕРЕЗ TELEGRAM</a><output></output></section></article>';
         document.body.append(modal);
         const submit=modal.querySelector(".sd-submit"), note=modal.querySelector("output");
         modal.querySelector(".sd-dismiss").onclick=()=>modal.close();
@@ -152,6 +152,7 @@
             terms.hidden=!terms.hidden;
         };
         modal.querySelector('[data-documents]').onclick=()=>openShadropDocs();
+        for(const link of modal.querySelectorAll("[data-doc]")) link.onclick=()=>openShadropDocs(link.dataset.doc);
         let attempt, timer, prepared;
         const accepted=()=>!modal.querySelector("input:not(:checked)");
         function stop(){

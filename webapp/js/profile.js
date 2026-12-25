@@ -224,7 +224,7 @@
     });
     let toastTimer;
     const actions = {
-      docs:()=>openShadropDocs(),
+      docs:()=>openShadropDocs(), terms:()=>openShadropDocs("terms"), privacy:()=>openShadropDocs("privacy"),
       fair:()=>openShadropDocs(3),
       close: () => dialog.close(),
       inventory: () => showSelectedPage("inventory"),
