@@ -1,3 +1,4 @@
+.history-page .history-summary{background:radial-gradient(circle at 15% 50%,#cb880866,transparent 42%),linear-gradient(115deg,#392c14,#211d18)}
 .history-page{max-width:760px;margin:auto;color:#f8f9ff;font:500 14px Onest,sans-serif}
 .history-row small,.history-row time,.history-page [data-ledger] p{color:#a7afc1}
 .history-summary .pf-total{margin-top:4px}
