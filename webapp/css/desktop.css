@@ -58,8 +58,7 @@
   #upgradePageContainer .upgrade-selection .upgrade-card-title { justify-self:center; font-size:12px; }
   #upgradePageContainer .upgrade-selection .upgrade-add { max-width:110px; max-height:110px; }
   #upgradePageContainer .upgrade-selection .upgrade-add:not(:has(img)) { width:clamp(72px,7vw,100px); height:clamp(72px,7vw,100px);
-    background:#ffcd00; mask:url("../assets/icons/upgrade-double.svg") center/65% no-repeat;
-    border:0; box-shadow:none; border-radius:0;
+    background-size:70%;
   }
   #upgradePageContainer .upgrade-brand { display:flex; grid-area:3/2; align-self:start; justify-self:center; margin:0; padding:0; }
   #upgradePageContainer .upgrade-brand .topbar-logo { font-size:clamp(23px,2.1vw,30px); line-height:1.1; }
@@ -67,7 +66,6 @@
   #upgradePageContainer .upgrade-filters[hidden] ~ .upgrade-picks { display:none; }
   #upgradePageContainer .upgrade-pick { flex:1 0 62px; height:100%; font-size:12px; }
   #upgradePageContainer .upgrade-pick img:first-child { height:43px; }
-  #upgradePageContainer .upgrade-selection .upgrade-add svg { display:none; }
   #upgradePageContainer .upgrade-selection .upgrade-card-description { justify-self:center; text-align:center; }
   #upgradePageContainer .upgrade-filters { grid-area:4/3; width:min(100%,230px); justify-self:center; margin:0; min-width:0; display:flex; flex-wrap:wrap; height:auto; }
   #upgradePageContainer .upgrade-filters .upgrade-range { flex-basis:100%; order:5; }
