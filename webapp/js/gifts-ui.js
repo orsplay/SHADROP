@@ -1727,7 +1727,7 @@
             }
             if (!ready) loadCatalog();
             else render();
-        }, formatPrice, createStar);
+        }, ratio => ratio.toLocaleString("ru-RU", {maximumFractionDigits: 2}), createStar);
 
         loadCatalog();
         const refreshMarket=()=>{
