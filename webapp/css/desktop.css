@@ -137,4 +137,41 @@
   .player-profile .pf-subpage,
   .pf-subpage .history-page { width:100%; max-width:none; }
   .pf-subpage .pf-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
+  .pf-subpage .history-page,.pf-subpage .levels-page {
+    display:grid;grid-template-columns:minmax(350px,36%) minmax(0,1fr);
+    gap:18px 24px;align-items:start;grid-template-rows:auto auto auto 1fr;
+  }
+  .history-page .wallet-panel:not([hidden]),.wallet-panel form:not([hidden]) {display:contents}
+  .history-page .history-summary {grid-area:1/1;padding:25px;min-height:132px}
+  .history-summary .pf-total {font-size:34px;margin-top:8px}
+  .history-page .history-actions {grid-area:2/1;margin:0}
+  .history-page .history-actions button:not(.wallet-panel *) {font-size:13px}
+  .history-page .wallet-site {grid-area:3/1;margin:0;padding:20px;background:#151922;border-radius:20px}
+  .history-page .wallet-operation,.history-page [data-ledger] {
+    grid-area:1/2/5/3;min-width:0;background:#151922;border-radius:22px;padding:clamp(20px,2vw,32px)
+  }
+  .history-page .wallet-operation .wc-method-title {margin-bottom:20px;font-size:17px!important}
+  .wallet-operation .wc-methods {gap:12px}
+  .wallet-operation .wc-methods button {background-color:#202532;transition:box-shadow .2s}
+  .wallet-operation .wc-methods button:hover {box-shadow:inset 0 0 0 1px #ffcd0060}
+  .wallet-operation .wc-amount .wc-field,.wallet-operation .ton-link {background:#202532}
+  .history-page .wallet-operation .wc-primary {min-height:50px}
+  .history-page .history-list {padding:0;background:none}
+  .history-page .history-tabs {gap:10px}
+  .history-page .history-row {gap:16px;padding:18px 4px}
+  .history-page .history-row i {height:40px}
+  .history-page [data-ledger] p {padding:60px 0}
+  .pf-subpage .stats-page {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .stats-page .stats-cells {grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .stats-page :is(.stats-hero,.stats-record) {min-height:162px;padding:24px}
+  .stats-page .stats-cell {min-height:110px;padding:20px}
+  .pf-subpage .levels-page {grid-template-columns:minmax(380px,40%) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr}
+  .levels-page :is(.lv-summary,.lv-bonus-head,.lv-prizes,.lv-feedback,.lv-info) {grid-column:1;margin:0}
+  .levels-page .lv-heading:not(.lv-bonus-head) {grid-area:1/2}
+  .levels-page .lv-heading h3 {margin:0}
+  .levels-page .lv-grid {grid-area:1/2/6/3;margin:46px 0 0;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:12px}
+  .pf-subpage .inventory-page {display:grid;grid-template-columns:minmax(0,1fr) minmax(370px,45%);gap:18px}
+  .inventory-page .inv-tools {grid-area:1/2;margin:0}
+  .inventory-page .inv-summary {grid-area:1/1;justify-content:start;margin:0}
+  .inventory-page :is(.pf-grid,p,.inv-more) {grid-column:1/-1}
 }

@@ -17,6 +17,7 @@
     <div class="wc-total"><small>Баланс</small><strong></strong></div>
     ${currency.template}
     <form hidden>
+      <div class="wallet-operation">
       <div class="wc-method-title"></div>
       <div class="wc-methods">
         <button type="button" data-method="GRAM"><img src="assets/icons/gramm.png" alt="">GRAM</button>
@@ -37,6 +38,7 @@
       </div>
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
+      </div>
       <aside class="wallet-site">
         <div class="site-heading"><strong></strong></div>
         <div class="site-units">
