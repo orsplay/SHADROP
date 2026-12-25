@@ -106,8 +106,10 @@
     @media(prefers-reduced-motion:reduce){#sd-start{transition:none}#sd-start::after{animation:none;background:#ffcd00}}
   </style>
   <style>
-    html[data-region] body > :not(#sd-start){visibility:hidden!important}
-    html[data-region="denied"] body > *{display:none!important}
+    #sd-region-source{display:none}
+    html[data-region] #sd-region-source{display:block;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2147483647;white-space:nowrap;font:12px Onest,sans-serif;color:#adb4c6}
+    html[data-region] body > :not(#sd-start,#sd-region-source){visibility:hidden!important}
+    html[data-region="denied"] body > :not(#sd-region-source){display:none!important}
     html[data-region="denied"] body::after{content:"В вашей стране вход запрещён";position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#0d1017;color:white;font:700 18px Onest,sans-serif}
   </style>
   <script>
@@ -139,6 +141,7 @@
 
 <body>
   <div id="sd-start" role="status" aria-label="Загрузка SHADROP"><div>SHA<span>DROP</span></div></div>
+  <a id="sd-region-source" href="https://db-ip.com/" target="_blank" rel="noopener noreferrer">Источник данных о стране · DB-IP</a>
 
   <main class="screen" id="screen" aria-label="Игры">
 
