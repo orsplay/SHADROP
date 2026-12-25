@@ -3,6 +3,11 @@
 @font-face{font-family:"Unbounded";src:url("../admin/Unbounded.ttf") format("truetype");font-weight:100 900;font-display:swap}
 
 * { box-sizing:border-box; }
+html, nav { scrollbar-width:thin; scrollbar-color:#535b70 #151923; }
+::-webkit-scrollbar { width:7px; height:7px; }
+::-webkit-scrollbar-track { background:#151923; }
+::-webkit-scrollbar-thumb { background:#535b70; border-radius:8px; }
+::-webkit-scrollbar-thumb:hover { background:#788299; }
 body {
   margin:auto; padding:24px 4%; max-width:1200px; background:#0d1017; color:#f5f6fa;
   font:16px/1.65 Onest,system-ui,sans-serif; overflow-wrap:anywhere;
@@ -23,8 +28,8 @@ body>p { font-size:14px; color:#adb4c6; margin:0; }
 main { display:grid; grid-template-columns:265px minmax(0,1fr); gap:20px; }
 nav,article { background:#161a24; border:1px solid #ffffff0d; border-radius:20px; }
 nav { padding:8px; max-height:94dvh; overflow:auto; position:sticky; top:16px; align-self:start; }
-nav a { display:flex; align-items:baseline; gap:12px; color:#c7cddd; text-decoration:none; padding:11px; border-radius:12px; font:500 14px/1.4 Onest,sans-serif; }
-nav b { font:550 11px Unbounded,sans-serif; color:#969fb4; }
+nav a { display:flex; align-items:baseline; gap:8px; color:#c7cddd; text-decoration:none; padding:11px; border-radius:12px; font:500 14px/1.4 Onest,sans-serif; }
+nav b { flex:0 0 24px; white-space:nowrap; font:550 11px Unbounded,sans-serif; color:#969fb4; }
 nav a:hover,nav a.active { background:#242935; color:white; }
 nav a:hover b,nav a.active b { color:#ffcd00; }
 nav h3 { margin:12px 10px 4px; padding-top:16px; border-top:1px solid #ffffff10; font-size:13px; }

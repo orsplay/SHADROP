@@ -133,7 +133,6 @@ html:not([data-auth="granted"]) .bottom-nav {
 .sd-login input:checked{background:#ffcd00}
 .sd-login input:checked:after{content:"";display:block;width:6px;height:12px;border:solid #12141b;border-width:0 3px 3px 0;transform:rotate(45deg);margin:4px auto}
 .sd-rules{background:none;border:0;font:inherit;padding:0;margin-left:4px;cursor:pointer}
-.sd-login .sd-terms{font-size:12px}
 .sd-submit,.sd-signin{background:#ffcd00;border:0;border-radius:24px;color:#090c12;cursor:pointer;font:600 12px "Science Gothic",sans-serif;text-transform:uppercase;padding:14px 20px}
 .sd-submit,.sd-short .sd-signin{width:100%;margin-top:12px}
 .sd-submit{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
