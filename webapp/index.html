@@ -107,7 +107,7 @@
   </style>
   <style>
     #sd-region-source{display:none}
-    html[data-region] #sd-region-source{display:block;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2147483647;white-space:nowrap;font:12px Onest,sans-serif;color:#adb4c6}
+    html[data-region="denied"] #sd-region-source{display:block;position:fixed;bottom:calc(16px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2147483647;white-space:nowrap;font:12px Onest,sans-serif;color:#adb4c6}
     html[data-region] body > :not(#sd-start,#sd-region-source){visibility:hidden!important}
     html[data-region="denied"] body > :not(#sd-region-source){display:none!important}
     html[data-region="denied"] body::after{content:"В вашей стране вход запрещён";position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#0d1017;color:white;font:700 18px Onest,sans-serif}
