@@ -101,6 +101,8 @@
       const ui=new TonConnectUI({manifestUrl:"https://shadrop.com/tonconnect-manifest.json"});
       function sync(){
         const a=ui.account;
+        tonAccount=a;
+        if(!out&&method==="GRAM")preview();
         const full=a?toUserFriendlyAddress(a.address,a.chain==="-3"):"";
         address.title=full;
         address.textContent=a?(a.chain==="-3"?"Тестовая сеть · ":"")+full.slice(0,6)+"…"+full.slice(-6):"Не подключён";
@@ -125,7 +127,53 @@
   };
   const starsTerms=()=>!out&&method==="XTR"&&wallet.getRules()?.starsTerms;
   let invoicing=false;
+  const gramRate=()=>!out&&method==="GRAM"&&!tg?.initData&&wallet.getRules()?.gramRate;
+  let tonAccount;
+  function quote(rate){
+    const value=input.value.trim().replace(",",".");
+    if(!/^\d{1,5}(\.\d{1,9})?$/.test(value))return;
+    const [whole,fraction=""]=value.split(".");
+    const nano=Number(whole+fraction.padEnd(9,"0"));
+    const units=nano*rate/1e9;
+    if(Number.isInteger(units)&&units>=10&&units<=10000)return {nano,units};
+  }
+  async function sendGram(){
+    const rate=gramRate(), amount=quote(rate), sender=tonAccount?.address;
+    if(!sender||!amount||tonAccount.chain!=="-239")return;
+    invoicing=true;
+    preview();
+    let note="Не удалось создать счёт. Обновите страницу.";
+    try{
+      const ui=await loadTon();
+      const tx=await wallet.request({action:"gram_invoice",rate,units:amount.units,sender,chain:"-239"});
+      if(!form.isConnected||form.closest("[hidden]")||rate!==gramRate()||quote(rate)?.nano!==amount.nano||
+         ui.account?.address!==sender||ui.account.chain!=="-239")return;
+      if(tx.network!=="-239"||tx.from!==sender||tx.messages.length!==1||tx.messages[0].amount!==String(amount.nano))throw Error();
+      note="Подтверждения нет. Проверьте кошелёк перед повторной оплатой.";
+      await ui.sendTransaction(tx);
+      note="Проверяем перевод в сети TON. Зачисление появится в истории.";
+      if(gramRate()&&quote(rate)?.nano===amount.nano)input.value="";
+    }catch(error){
+      if(error?.name==="UserRejectsError")note="Оплата отменена";
+    }finally{
+      invoicing=false;
+      preview();
+      if(gramRate())status.textContent=note;
+    }
+  }
   function preview(){
+    if(!out&&method==="GRAM"){
+      const rate=gramRate(), amount=rate&&quote(rate);
+      submit.disabled=invoicing||!amount||tonAccount?.chain!=="-239";
+      submit.textContent=invoicing?"Подтвердите в кошельке":"Пополнить";
+      status.textContent=tg?.initData?"В Telegram пополнение доступно в Stars.":
+        !rate?"Пополнение GRAM пока недоступно":
+        !tonAccount?"Подключите кошелёк TON":
+        tonAccount.chain!=="-239"?"Переключите кошелёк на основную сеть TON":
+        amount?"К зачислению "+(currency.code==="XTR"?amount.units+" ★":label(amount.units))+" · комиссия сети отдельно":
+        "1 GRAM = "+rate+" ★ · от 10 до 10 000 целых ★";
+      return;
+    }
     const terms=starsTerms();
     if(terms){
       const valid=/^[1-9][0-9]{1,4}$/.test(input.value)&&Number(input.value)<=10000;
@@ -221,6 +269,7 @@
   form.onsubmit=async e=>{
     e.preventDefault();
     preview();
+    if(e.submitter===submit&&!submit.disabled&&gramRate())return sendGram();
     if(e.submitter!==submit||submit.disabled||!starsTerms())return;
     const amount=Number(input.value), terms=starsTerms();
     invoicing=true;
@@ -243,6 +292,7 @@
 
   document.addEventListener("balance:updated",()=>{
     render();
+    if(gramRate()&&!invoicing&&input.value)preview();
     if(method==="XTR"&&!out&&form.isConnected&&!invoicing&&submit.disabled&&starsTerms()&&input.value)preview();
   });
   render();
