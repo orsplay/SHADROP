@@ -134,5 +134,7 @@
   .pf-home .pf-game { min-height:128px; }
   .pf-home .pf-links button { min-height:50px; }
   .pf-home .pf-links button:hover { color:#ffcd00; }
-  .player-profile .pf-subpage { width:100%; max-width:720px; margin-inline:auto; }
+  .player-profile .pf-subpage,
+  .pf-subpage .history-page { width:100%; max-width:none; }
+  .pf-subpage .pf-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:12px; }
 }
