@@ -1775,6 +1775,7 @@ dialog.sd-documents{--gap:max(16px,var(--telegram-space,0px),calc(var(--tg-safe-
 .sd-footer-about {grid-column:1/-1}
 .sd-footer small {font-size:12px}
 @media(min-width:860px) and (pointer:fine) {
+  .screen:has(> #upgradePageContainer:not([hidden])) + .sd-footer:not([hidden]) {margin-top:20px}
   .sd-footer:not([hidden]) {grid-template-columns:auto 1fr auto;width:min(1280px,calc(100% - 16px));gap:12px 32px;padding:24px 12px 32px}
   .sd-footer-links {grid-column:2;justify-content:center;column-gap:clamp(16px,2vw,32px)}
   .sd-footer .sd-footer-help {grid-area:1/3}
