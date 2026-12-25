@@ -1,39 +1,20 @@
 <section class="history-page">
-  <div class="pf-box history-summary">
-    <span>Баланс</span>
+  <div class="history-summary">
+    <span>Общий баланс</span>
     <strong data-current></strong>
-    <div class="history-totals">
-      <div>
-        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 7v11h11"/></svg>Поступления</span>
-        <b data-plus></b>
-      </div>
-      <div>
-        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg>Списания</span>
-        <b data-minus></b>
-      </div>
+    <div class="history-actions">
+      <button data-add>Пополнить</button>
+      <button data-out>Вывести</button>
     </div>
   </div>
-  
+  <h3>История операций</h3>
   <div class="history-tabs">
     <button data-filter="all">Все</button>
-    <button data-filter="in">Поступления</button>
-    <button data-filter="out">Списания</button>
+    <button data-filter="in">Пополнения</button>
+    <button data-filter="out">Выводы</button>
+    <button data-filter="games">Игры</button>
   </div>
-  <div class="pf-box history-list"></div>
-  <template>
-    <div class="history-row">
-      <div><b></b><small></small></div>
-      <strong></strong>
-    </div>
-  </template>
-  <template data-empty-history>
-    <div class="history-empty">
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="catalog_export/Swiss_Watch/models/Gold_Band.webp">
-        <img src="assets/icons/profile/gold-band.webp" width="108" height="108" alt="Swiss Watch — Gold Band">
-      </picture>
-      <strong>Операций пока нет</strong>
-      <small></small>
-    </div>
-  </template>
+  <div class="history-list"></div>
+  <p role="status"></p>
+  <button data-more hidden>Показать ещё</button>
 </section>

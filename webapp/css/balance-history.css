@@ -1,35 +1,26 @@
-.history-summary {
-  background:#292317;
-  position:relative; isolation:isolate; overflow:hidden; padding:16px 18px 14px;
-  
-  color:#bbc0cd; font:550 13px Onest,sans-serif;
-}
-.history-summary strong { display:block; font:800 34px/1.2 Onest,sans-serif; margin:3px 0 13px; color:white; }
-.history-summary .pf-star { vertical-align:-.08em; }
-.history-totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding-top:12px; border-top:1px solid #ffffff17; }
-.history-totals>div { padding-right:8px; }
-.history-totals>div+div { padding:0 0 0 16px; }
-.history-totals>div>span { display:flex; align-items:center; gap:6px; font-size:12px; }
-.history-totals svg { color:#6ee6ac; background:#6ee6ac18; border-radius:50%; padding:3px; width:19px; height:19px; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; fill:none; }
-.history-totals>div+div svg { color:#ff989d; background:#ff989d18; }
-.history-totals b { display:block; margin-top:4px; font:750 19px Onest,sans-serif; color:white; }
-
-.history-page :is(strong,b) { overflow-wrap:anywhere; }
-.history-row.income strong { color:#6ee6ac; }
-.history-row:not(.income) strong { color:#ff989d; }
-.history-page p,.history-row small { color:#abb4c6; font-size:12px; }
-.history-tabs { display:flex; background:#161922; padding:4px; border-radius:14px; margin:12px 0; }
-.history-tabs button { flex:auto; padding:10px 4px; border-radius:11px; font:650 12px Onest,sans-serif; }
-.history-tabs button[aria-pressed=true] { color:#11141a; background:#ffcd00; }
-.history-list { padding:14px; font-size:14px; }
-.history-row { display:flex; gap:12px; align-items:center; justify-content:space-between; }
-.history-row + .history-row { margin-top:13px; padding-top:13px; border-top:1px solid #ffffff12; }
-.history-row small { display:block; margin-top:4px; }
-.history-row strong { text-align:right; font-size:16px; }
-.history-page .pf-star { width:.95em; height:.95em; }
-
-.history-empty { display:grid; justify-items:center; gap:9px; padding:10px 0 17px; }
-.history-empty img { display:block; filter:drop-shadow(0 5px 12px #ffbd0029); }
-.history-empty strong { font:750 clamp(12px,3.6vw,16px) var(--heading); text-align:center; text-transform:uppercase; }
-
-.history-empty small { max-width:245px; text-align:center; font:500 12px/1.45 Onest,sans-serif; color:#abb4c6; }
+.history-page{max-width:760px;margin:auto;color:#f8f9ff;font:500 14px Onest,sans-serif}
+.history-page .history-summary{padding:22px;border-radius:22px;background:radial-gradient(ellipse at 92% 10%,#ffcd0030,transparent 58%),linear-gradient(120deg,#1d202c,#171a23);overflow:hidden}
+.history-summary>span,.history-row small,.history-row time,.history-page p{color:#a7afc1}
+.history-summary>strong{display:block;font:800 clamp(24px,6vw,34px) "Science Gothic",sans-serif;margin:6px 0 20px;overflow-wrap:anywhere}
+.history-page .pf-star{width:1em;height:1em;vertical-align:-.1em}
+.history-actions,.history-tabs{display:flex;gap:6px}
+.history-page button,.wc button.wallet-link{background:#242935;border-radius:24px;color:#fff;padding:12px 0;font:700 13px Onest,sans-serif;cursor:pointer}
+.history-actions button{flex:1}
+.history-actions button:first-child,.history-tabs button[aria-pressed=true]{background:#ffcd00;color:#111419}
+.history-page h3{margin:24px 0 14px;font:750 16px "Science Gothic",sans-serif}
+.history-tabs{margin-bottom:14px}
+.history-tabs button{padding:9px clamp(6px,2vw,18px);font-size:clamp(11px,3vw,13px)}
+.history-list{border-radius:20px;background:#161a24;padding:0 14px}
+.history-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:15px 0;--tone:#ffcd00;overflow-wrap:anywhere}
+.history-row+.history-row{border-top:1px solid #ffffff0d}
+.history-row[data-tone=plus]{--tone:#59e8ad}
+.history-row[data-tone=minus]{--tone:#ff8484}
+.history-row i{display:grid;place-items:center;background:#232835;color:var(--tone);font:700 22px Onest,sans-serif;border-radius:13px;height:36px}
+.history-row strong{color:var(--tone);text-align:right}
+.history-row small,.history-row time{display:block;font:500 12px Onest,sans-serif;margin-top:3px}
+.history-row time{color:#8992a7}
+.history-page p{text-align:center;padding:24px 0}
+.history-page p:empty{display:none}
+.history-page [data-more],.wc button.wallet-link{width:100%;margin-top:10px}
+.history-page [hidden]{display:none}
+@media(max-width:420px){.history-list{padding:0 10px}.history-row{gap:7px;font-size:13px}.history-tabs{gap:4px}.history-tabs button{flex:auto;padding-inline:3px}}

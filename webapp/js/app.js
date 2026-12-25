@@ -42,7 +42,7 @@ const labels = {
   case: 'Кейс',
   upgrade: 'Апгрейд',
   bonuses: 'Бонусы',
-  statistics: 'Общая статистика', 'balance-history': 'История баланса',
+  statistics: 'Общая статистика', 'balance-history': 'Кошелёк',
   inventory: 'Инвентарь', levels: 'Уровни', profile: 'Профиль'
 };
 
@@ -58,7 +58,7 @@ function moveIndicator(activeButton) {
   navIndicator.style.left = `${activeButton.offsetLeft}px`;
 }
 
-function setActive(button) {
+function setActive(button, page = button?.dataset.page) {
   if (!button || !screen) return;
 
   navItems.forEach((item) => {
@@ -73,7 +73,7 @@ function setActive(button) {
     }
   });
 
-  const page = button.dataset.page;
+
   const label = labels[page] || '';
 
   screen.setAttribute('aria-label', label);
@@ -431,7 +431,7 @@ if (inProfile) {
 
   const template = profileTemplates.get(page);
   if (template) {
-    const ok = await loadPage(template, "pages/" + page + ".html?v=12", page);
+    const ok = await loadPage(template, "pages/" + page + ".html?v=13", page);
     if (currentPage !== page) return;
     if (!ok) {
       showNotice("Не удалось загрузить раздел. Попробуйте ещё раз.");

@@ -134,6 +134,14 @@
     modal.style.transform="";
     origin=null;
   };
+  const historyLink = document.createElement("button");
+  historyLink.className = "wallet-link";
+  historyLink.textContent = "Кошелёк и история";
+  historyLink.onclick = () => {
+    modal.close();
+    setActive(document.querySelector('.nav-item[data-page="profile"]'),"balance-history");
+  };
+  find("[data-list]").append(historyLink);
   find("[data-fund]").onclick=()=>open(true);
   find(".wc-back").onclick=()=>{method=currency.code==="GRAM"?"GRAM":"XTR";drawForm();};
   input.oninput=()=>{preview();};

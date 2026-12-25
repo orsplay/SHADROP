@@ -1,59 +1,83 @@
 (() => {
-  "use strict";
-  const {price,amount} = window.ShadropProfileData;
-  const names = {admin_credit:"Начисление",gram_in:"Пополнение · GRAM",gram_out:"Вывод · GRAM",stars_out:"Вывод · Звезды",gift_out:"Вывод · Подарок",level_reward:"Награда за уровень",credit:"Пополнение",sale:"Продажа подарка",stake:"Ставка",win:"Выигрыш"};
-  let entries = [];
-  function refresh() {
-    const page = document.querySelector(".history-page");
-    if (page) render(page);
+  const names = {
+    admin_credit:"Начисление", level_reward:"Награда за уровень", sale:"Продажа подарка",
+    gram_in:"Пополнение · GRAM", stars_in:"Пополнение · Stars", gift_in:"Внесён подарок", nft_in:"Внесён NFT",
+    gram_out:"Вывод · GRAM", stars_out:"Вывод · Stars", gift_out:"Вывод подарка", nft_out:"Вывод NFT"
+  };
+  const statuses = {pending:"Ожидает", processing:"В работе", paid:"Выполнено", rejected:"Отклонено", cancelled:"Отменено"};
+  const date = new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  function line(e) {
+    const row = document.createElement("article");
+    row.className = "history-row";
+    row.innerHTML = '<i aria-hidden="true"></i><div><b></b><small></small><time></time></div><strong></strong>';
+    const game = e.category === "games", upgrade = e.kind === "upgrade";
+    const pending = !game && e.status !== "paid";
+    const gift = /^(gift|nft)_/.test(e.kind);
+    const positive = game ? e.thirds > e.cost : e.thirds > 0;
+    row.dataset.tone = pending || gift || (game && e.thirds === e.cost) ? "neutral" : positive ? "plus" : "minus";
+    row.querySelector("i").textContent = game ? (upgrade ? "↟" : "◇") : positive ? "↙" : "↗";
+    row.querySelector("b").textContent = game
+      ? upgrade ? "Апгрейд" : "Кейс · " + (window.SHADROP_CASES?.[e.kind]?.name || e.kind)
+      : names[e.kind] || (e.category === "out" ? "Вывод" : e.category === "in" ? "Пополнение" : "Операция");
+    const detail = row.querySelector("small");
+    const amount = row.querySelector("strong");
+    const {money} = window.ShadropWallet;
+    if (game) {
+      detail.append(upgrade ? (e.status === "won" ? "Выигрыш" : "Проигрыш") : "Открытие", " · Ставка ", money(e.cost/3));
+      if (e.title && e.status !== "lost") detail.append(" · " + e.title);
+      const net = e.thirds - e.cost;
+      amount.append(money(Math.abs(net)/3,net > 0 ? "+" : net < 0 ? "−" : ""));
+      amount.append(document.createElement("small"));
+      amount.lastChild.textContent = "Итог игры";
+    } else {
+      detail.textContent = [e.title,statuses[e.status]].filter(Boolean).join(" · ");
+      amount.append(money(Math.abs(e.thirds)/3,pending || gift ? "" : positive ? "+" : "−"));
+    }
+    row.querySelector("time").textContent = date.format(new Date(e.created_at));
+    return row;
   }
-  document.addEventListener("wallet:history", ({detail}) => {
-    entries = detail.map(row=>row.currency==="USDT"?{...row,amount:row.amount*2/3}:row.currency==="THIRD"?{...row,amount:row.amount/3}:row);
-    refresh();
-  });
-  document.addEventListener("currency:changed",refresh);
+
   function render(root) {
-    const price=window.ShadropWallet.money;
-    const page = root.matches(".history-page") ? root : root.querySelector(".history-page");
-    const find = sel => page.querySelector(sel);
+    const page = root.querySelector(".history-page");
+    const find = s => page.querySelector(s);
+    const list = find(".history-list"), more = find("[data-more]"), note = find("p");
     const wallet = window.ShadropBalance;
-    find("[data-current]").replaceChildren(price(wallet.getBalance()));
-    const total = sign => entries.reduce((sum,row) => sum + Math.max(0,sign*row.amount),0);
-    find("[data-plus]").replaceChildren(price(total(1)));
-    find("[data-minus]").replaceChildren(price(total(-1)));
-    
-      
-    const list = find(".history-list");
-    const buttons = page.querySelectorAll("[data-filter]");
-    function filter(mode) {
-      page.dataset.mode = mode;
-      for (const button of buttons) button.setAttribute("aria-pressed",button.dataset.filter === mode);
-      list.replaceChildren();
-      for (const entry of entries) {
-        const income = entry.amount > 0;
-        if (mode !== "all" && (mode === "in") !== income) continue;
-        const row = find("template").content.firstElementChild.cloneNode(true);
-        row.querySelector("b").textContent = names[entry.type] || entry.type;
-        row.querySelector("small").textContent = new Date(entry.date).toLocaleString("ru-RU",{
-          day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
-        row.classList.toggle("income",income);
-        row.querySelector("strong").append(price(Math.abs(entry.amount),income ? "+" : "−"));
-        list.append(row);
+    find("[data-add]").onclick = () => window.ShadropWallet.open(true);
+    find("[data-out]").onclick = () => window.ShadropWallet.open("withdraw");
+    let filter = "all", cursor, serial = 0;
+    async function load(reset) {
+      const id = ++serial;
+      if (reset) {
+        cursor = null;
+        list.replaceChildren();
+        find("[data-current]").replaceChildren(window.ShadropWallet.money(wallet.getBalance()));
+        for (const b of page.querySelectorAll("[data-filter]")) b.setAttribute("aria-pressed",b.dataset.filter === filter);
       }
-      if (!list.childElementCount) {
-        const empty = find("[data-empty-history]").content.cloneNode(true);
-        if (mode !== "all") empty.querySelector("strong").textContent =
-          mode === "in" ? "Поступлений пока нет" : "Списаний пока нет";
-        empty.querySelector("small").textContent = {
-          all: "Здесь появится история движения средств на твоём балансе.",
-          in: "Здесь появятся пополнения, выигрыши и продажи подарков.",
-          out: "Здесь появятся ставки с баланса и другие списания."
-        }[mode];
-        list.append(empty);
+      more.hidden = true;
+      note.textContent = "Загрузка…";
+      try {
+        const {entries} = await wallet.request({action:"wallet",filter,before:cursor?.created_at,ref:cursor?.ref});
+        if (id !== serial || !page.isConnected) return;
+        const batch = entries.slice(0,20);
+        list.append(...batch.map(line));
+        cursor = batch.at(-1);
+        note.textContent = list.childElementCount ? "" : {all:"Операций пока нет",in:"Пополнений пока нет",out:"Выводов пока нет",games:"Игр пока нет"}[filter];
+        more.textContent = "Показать ещё";
+        more.hidden = entries.length <= 20;
+      } catch {
+        if (id !== serial) return;
+        note.textContent = "Не удалось загрузить историю";
+        more.textContent = "Повторить";
+        more.hidden = false;
       }
     }
-    for (const button of buttons) button.onclick = () => filter(button.dataset.filter);
-    filter(page.dataset.mode || "all");
+    more.onclick = () => load(false);
+    for (const b of page.querySelectorAll("[data-filter]")) b.onclick = () => {
+      if (filter !== b.dataset.filter) { filter = b.dataset.filter; load(true); }
+    };
+    page.refresh = () => load(true);
+    page.refresh();
   }
+  document.addEventListener("wallet:history",() => document.querySelector(".history-page")?.refresh());
   window.ShadropHistory = {render};
 })();
