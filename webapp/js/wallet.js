@@ -185,14 +185,14 @@
     if(!out&&method==="GRAM"){
       const rate=gramRate(), amount=rate&&quote(rate);
       submit.disabled=checkingGram||invoicing||!amount||tonAccount?.chain!=="-239";
-      submit.textContent=checkingGram?"Проверяем перевод…":invoicing?"Подтвердите в кошельке":"Пополнить";
+      submit.textContent=checkingGram||invoicing?"Обрабатываю…":"Пополнить";
       return;
     }
     const terms=starsTerms();
     if(terms){
       const valid=/^[1-9][0-9]{1,4}$/.test(input.value)&&Number(input.value)<=10000;
       submit.disabled=invoicing||!valid;
-      submit.textContent=invoicing?"Создаём счёт…":"Пополнить";
+      submit.textContent=invoicing?"Обрабатываю…":"Пополнить";
       return;
     }
     submit.disabled=true;
