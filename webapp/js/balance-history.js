@@ -16,6 +16,12 @@
     const positive = game ? e.thirds > e.cost : e.thirds > 0;
     row.dataset.tone = pending || gift || (game && e.thirds === e.cost) ? "neutral" : positive ? "plus" : "minus";
     row.querySelector("i").textContent = game ? (upgrade ? "↟" : "◇") : positive ? "↙" : "↗";
+    if(game){
+      const image = new Image();
+      image.alt = "";
+      image.src = upgrade ? "assets/icons/light/games/upgrade.webp" : window.SHADROP_CASES?.[e.kind]?.image || "assets/icons/light/games/cases.webp";
+      row.querySelector("i").replaceChildren(image);
+    }
     row.querySelector("b").textContent = game
       ? upgrade ? "Апгрейд" : "Кейс · " + (window.SHADROP_CASES?.[e.kind]?.name || e.kind)
       : names[e.kind] || (e.category === "out" ? "Вывод" : e.category === "in" ? "Пополнение" : "Операция");
@@ -37,20 +43,24 @@
     return row;
   }
 
+  let initial = "history";
+  function open(tab) {
+    initial = tab;
+    setActive(document.querySelector('.nav-item[data-page="profile"]'),"balance-history");
+  }
   function render(root) {
     const page = root.querySelector(".history-page");
     const find = s => page.querySelector(s);
     const list = find(".history-list"), more = find("[data-more]"), note = find("p");
     const wallet = window.ShadropBalance;
-    find("[data-add]").onclick = () => window.ShadropWallet.open(true);
-    find("[data-out]").onclick = () => window.ShadropWallet.open("withdraw");
+    const panel = find(".wallet-panel");
+    find("[data-unit-picker]").onclick = () => window.ShadropWallet.open();
     let filter = "all", cursor, serial = 0;
     async function load(reset) {
       const id = ++serial;
       if (reset) {
         cursor = null;
         list.replaceChildren();
-        find("[data-current]").replaceChildren(window.ShadropWallet.money(wallet.getBalance()));
         for (const b of page.querySelectorAll("[data-filter]")) b.setAttribute("aria-pressed",b.dataset.filter === filter);
       }
       more.hidden = true;
@@ -75,9 +85,24 @@
     for (const b of page.querySelectorAll("[data-filter]")) b.onclick = () => {
       if (filter !== b.dataset.filter) { filter = b.dataset.filter; load(true); }
     };
-    page.refresh = () => load(true);
-    page.refresh();
+    function select(tab) {
+      window.ShadropStories?.stop();
+      const history = tab === "history";
+      panel.hidden = history;
+      find("[data-ledger]").hidden = !history;
+      for (const b of page.querySelectorAll("[data-section]"))
+        b.setAttribute("aria-pressed",b.dataset.section === (tab==="gift"?"deposit":tab));
+      if (!history) window.ShadropWallet.mountForm(panel,tab);
+      page.refresh();
+    }
+    page.refresh = () => {
+      find("[data-current]").replaceChildren(window.ShadropWallet.money(wallet.getBalance()));
+      if(panel.hidden) load(true);
+    };
+    for(const b of page.querySelectorAll("[data-section]")) b.onclick=()=>select(b.dataset.section);
+    select(initial);
+    initial="history";
   }
   document.addEventListener("wallet:history",() => document.querySelector(".history-page")?.refresh());
-  window.ShadropHistory = {render};
+  window.ShadropHistory = {render,open};
 })();

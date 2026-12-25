@@ -6,7 +6,7 @@
   const deposit=window.ShadropDeposit,withdrawal=window.ShadropWithdrawal;
   const chip=document.querySelector(".balance-chip");
   const coin=chip.querySelector("img");
-  window.ShadropWallet=Object.assign(Object.create(currency),{open,render});
+  window.ShadropWallet=Object.assign(Object.create(currency),{open,render,mountForm});
   chip.setAttribute("aria-haspopup","dialog");
   const modal=document.createElement("dialog");
   modal.className="wc";
@@ -17,16 +17,15 @@
     <div class="wc-total"><small>Баланс</small><strong></strong></div>
     ${currency.template}
     <form hidden>
-      <div class="wc-tabs"><button type="button" data-tab="in">Пополнить</button><button type="button" data-tab="out">Вывести</button></div>
       <div class="wc-method-title"></div>
       <div class="wc-methods">
         <button type="button" data-method="GRAM"><img src="assets/icons/gramm.png" alt="">GRAM</button>
-        <button type="button" data-method="XTR"><img src="assets/icons/telegram-star.png" alt="">Звезды</button>
+        <button type="button" data-method="XTR"><img src="assets/icons/telegram-star.png" alt="">Stars</button>
         <button type="button" data-method="gift"><img src="catalog_export/Gift_5170250947678437525/base.webp" alt="">Подарок</button>
       </div>
       <div class="wc-amount">
         <label for="wc-input">Сумма</label>
-        <div class="wc-field"><input id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><b></b></div>
+        <div class="wc-field"><input placeholder="0" id="wc-input" inputmode="decimal" autocomplete="off" maxlength="16" placeholder="0"><b></b></div>
         <div class="wc-presets"></div>
       </div>
       ${deposit.template}
@@ -36,8 +35,9 @@
     </form>
 `;
   document.body.append(modal);
-  const find=s=>modal.querySelector(s);
-  const form=find("form"), input=find("input"), submit=find("[type=submit]");
+  const form=modal.querySelector("form");
+  const find=s=>form.querySelector(s)||modal.querySelector(s);
+  const input=find("input"), submit=find("[type=submit]");
   const stars=()=>wallet.getBalance();
   function render(){
     chip.querySelector(".balance-chip__amount").textContent=currency.funds(stars());
@@ -67,13 +67,9 @@
   function drawForm(reset=true){
     window.ShadropStories?.stop();
     if(reset){input.value="";gift=null;}
-    for(const b of find(".wc-tabs").children)b.setAttribute("aria-pressed",b.dataset.tab===(out?"out":"in"));
     for(const b of find(".wc-methods").children)b.setAttribute("aria-pressed",b.dataset.method===method);
     find(".wc-method-title").textContent=out?"Способ вывода":"Способ пополнения";
     find(".wc-amount").hidden=isGift();
-    modal.toggleAttribute("data-gift",isGift());
-    find(".wc-back").hidden=!isGift();
-    find("h2").textContent=isGift()?(out?"Вывод подарка":"Как внести подарок"):"Кошелёк";
     find(".wc-deposit").hidden=!isGift()||out;
     find(".wc-withdrawal").hidden=!isGift()||!out;
     preview();
@@ -95,22 +91,24 @@
       return b;
     }));
   }
-  for(const b of find(".wc-tabs").children)b.onclick=()=>{out=b.dataset.tab==="out";drawForm();};
   for(const b of find(".wc-methods").children)b.onclick=()=>{method=b.dataset.method;drawForm();};
+  function mountForm(panel,tab) {
+    panel.append(form);
+    form.hidden=false;
+    out=tab==="withdraw";
+    method=tab==="gift"?"gift":currency.code==="GRAM"?"GRAM":"XTR";
+    drawForm();
+  }
   function open(fund=false){
-    modal.removeAttribute("data-gift");
-    find(".wc-back").hidden=true;
-    render();
-    find("h2").textContent=fund?"Кошелёк":"Выбор валюты";
-    find("[data-list]").hidden=!!fund;
-    form.hidden=!fund;
-    find(".wc-total").hidden=!fund;
     if(fund){
-      out=fund==="withdraw";
-      method=fund==="gift"?"gift":currency.code==="GRAM"?"GRAM":"XTR";
-      drawForm();
+      modal.close();
+      window.ShadropHistory.open(fund===true?"deposit":fund);
+      return;
     }
-    if(!modal.open) modal.showModal();
+    render();
+    find("h2").textContent="Выбор валюты";
+    find(".wc-total").hidden=true;
+    if(!modal.open)modal.showModal();
   }
 
   currency.mount(modal,render);
@@ -137,16 +135,12 @@
   const historyLink = document.createElement("button");
   historyLink.className = "wallet-link";
   historyLink.textContent = "Кошелёк и история";
-  historyLink.onclick = () => {
-    modal.close();
-    setActive(document.querySelector('.nav-item[data-page="profile"]'),"balance-history");
-  };
+  historyLink.onclick=()=>open("history");
   find("[data-list]").append(historyLink);
   find("[data-fund]").onclick=()=>open(true);
   find(".wc-back").onclick=()=>{method=currency.code==="GRAM"?"GRAM":"XTR";drawForm();};
   input.oninput=()=>{preview();};
   form.onsubmit=e=>e.preventDefault();
-  modal.addEventListener("close",()=>{if(!modal.open)window.ShadropStories?.stop();});
 
   document.addEventListener("balance:updated",render);
   render();

@@ -2,12 +2,15 @@
   <div class="history-summary">
     <span>Общий баланс</span>
     <strong data-current></strong>
-    <div class="history-actions">
-      <button data-add>Пополнить</button>
-      <button data-out>Вывести</button>
-    </div>
+    <button data-unit-picker>Сменить валюту <span>›</span></button>
   </div>
-  <h3>История операций</h3>
+  <div class="history-actions">
+    <button data-section="deposit">Пополнить</button>
+    <button data-section="withdraw">Вывести</button>
+    <button data-section="history">История</button>
+  </div>
+  <div class="wc wallet-panel" hidden></div>
+  <div data-ledger hidden>
   <div class="history-tabs">
     <button data-filter="all">Все</button>
     <button data-filter="in">Пополнения</button>
@@ -17,4 +20,5 @@
   <div class="history-list"></div>
   <p role="status"></p>
   <button data-more hidden>Показать ещё</button>
+  </div>
 </section>

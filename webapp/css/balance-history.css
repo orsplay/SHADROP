@@ -1,12 +1,12 @@
 .history-page{max-width:760px;margin:auto;color:#f8f9ff;font:500 14px Onest,sans-serif}
 .history-page .history-summary{padding:22px;border-radius:22px;background:radial-gradient(ellipse at 92% 10%,#ffcd0030,transparent 58%),linear-gradient(120deg,#1d202c,#171a23);overflow:hidden}
-.history-summary>span,.history-row small,.history-row time,.history-page p{color:#a7afc1}
-.history-summary>strong{display:block;font:800 clamp(24px,6vw,34px) "Science Gothic",sans-serif;margin:6px 0 20px;overflow-wrap:anywhere}
+.history-summary>span,.history-row small,.history-row time,.history-page [data-ledger] p{color:#a7afc1}
+.history-summary>strong{display:block;font:800 clamp(24px,6vw,34px) "Science Gothic",sans-serif;margin:6px 0 0;overflow-wrap:anywhere}
 .history-page .pf-star{width:1em;height:1em;vertical-align:-.1em}
 .history-actions,.history-tabs{display:flex;gap:6px}
-.history-page button,.wc button.wallet-link{background:#242935;border-radius:24px;color:#fff;padding:12px 0;font:700 13px Onest,sans-serif;cursor:pointer}
+.history-page button:not(.wallet-panel *),.wc button.wallet-link{background:#242935;border-radius:24px;color:#fff;padding:12px 0;font:700 13px Onest,sans-serif;cursor:pointer}
 .history-actions button{flex:1}
-.history-actions button:first-child,.history-tabs button[aria-pressed=true]{background:#ffcd00;color:#111419}
+.history-actions button[aria-pressed=true],.history-tabs button[aria-pressed=true]{background:#ffcd00;color:#111419}
 .history-page h3{margin:24px 0 14px;font:750 16px "Science Gothic",sans-serif}
 .history-tabs{margin-bottom:14px}
 .history-tabs button{padding:9px clamp(6px,2vw,18px);font-size:clamp(11px,3vw,13px)}
@@ -19,8 +19,30 @@
 .history-row strong{color:var(--tone);text-align:right}
 .history-row small,.history-row time{display:block;font:500 12px Onest,sans-serif;margin-top:3px}
 .history-row time{color:#8992a7}
-.history-page p{text-align:center;padding:24px 0}
-.history-page p:empty{display:none}
+.history-page [data-ledger] p{text-align:center;padding:24px 0}
+.history-page [data-ledger] p:empty{display:none}
 .history-page [data-more],.wc button.wallet-link{width:100%;margin-top:10px}
 .history-page [hidden]{display:none}
 @media(max-width:420px){.history-list{padding:0 10px}.history-row{gap:7px;font-size:13px}.history-tabs{gap:4px}.history-tabs button{flex:auto;padding-inline:3px}}
+
+.history-page .history-summary{position:relative;background:radial-gradient(ellipse at 100% 120%,#ffcd003b,transparent 58%),linear-gradient(115deg,#1d202c,#171a23)}
+.history-summary button[data-unit-picker]{margin-top:8px;padding:0;background:none;color:#ffcd00;font-size:12px}
+.history-summary button span{margin-left:4px}
+.history-actions{padding:5px;border-radius:26px;margin:16px 0 22px;background:#171b25}
+.history-actions button:not(.wallet-panel *){background:transparent;font-size:clamp(12px,3vw,15px)}
+.history-actions button[aria-pressed=true]:not(.wallet-panel *){background:#ffcd00;color:#111419}
+.history-page .wallet-panel .wc-method-title{margin:0 0 12px;color:white;font:700 15px Unbounded,sans-serif!important}
+.wallet-panel .wc-methods button{position:relative;padding:16px 0;gap:10px;border:none;border-radius:18px;background:#191e29}
+.wallet-panel .wc-methods img{width:42px;height:42px}
+.wallet-panel .wc-methods [aria-pressed=true]{background:radial-gradient(ellipse at 50% 25%,#ffcd0025,transparent 80%),#201f1d;box-shadow:inset 0 0 0 1px #ffcd0080;color:#ffda46}
+.wallet-panel .wc-methods [aria-pressed=true]:after{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 6px 6px;background:#ffcd00}
+.wallet-panel .wc-field{padding:18px 16px;background:#1a1f2c;border-color:transparent;border-radius:16px}
+.wallet-panel .wc-field input{font-size:26px!important}
+.wallet-panel .wc-presets button{border-radius:16px;padding:10px}
+.wallet-panel .wc-amount{margin-top:22px}
+.wallet-panel form .wc-primary{border-radius:24px}
+.history-row i img{width:34px;height:34px;object-fit:contain}
+.history-row i:has(img){background:none}
+.history-tabs button:not(.wallet-panel *){padding:9px clamp(4px,2vw,16px);color:#afb6c8;background:#181c26;font-size:clamp(11px,3vw,13px)}
+.history-tabs button[aria-pressed=true]:not(.wallet-panel *){background:#ffcd001a;color:#ffcd00}
+@media(min-width:800px){.wallet-panel .wc-methods button{height:124px}.wallet-panel .wc-methods img{width:52px;height:52px}.history-page .history-summary{padding:26px 30px}.history-summary button[data-unit-picker]{position:absolute;right:26px;top:35%;background:#ffffff0d;padding:10px 15px}}
