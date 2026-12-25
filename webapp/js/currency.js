@@ -6,19 +6,8 @@
     const stored=localStorage.getItem("shadrop.currency"); const saved=stored==="GRAMM"?"GRAM":stored;
     if(Object.hasOwn(units,saved)) preferred=saved;
   } catch {}
-  const interval=300000, cacheKey="shadrop.ton.prices";
-  let updated=0, loading=false;
-  function valid(prices){
-    return [prices?.USD,prices?.RUB].every(n=>Number.isFinite(n)&&n>0);
-  }
-  try{
-    const cached=JSON.parse(localStorage.getItem(cacheKey));
-    if(valid(cached)&&cached.time<=Date.now()&&Date.now()-cached.time<interval){
-      units.USD[2]=cached.USD;
-      units.RUB[2]=cached.RUB;
-      updated=cached.time;
-    }
-  }catch{}
+  let market=null,loading=false;
+  const tonMicro=()=>market&&Date.now()<market.expires?market.tonMicro:null;
   if(units[preferred][2])code=preferred;
   const number=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:3});
   const value=(n,c=code)=>number(n*units[c][2]/100);
@@ -62,8 +51,9 @@
     const oldCode=code,previousRate=units[code][2];
     const filters=[...document.querySelectorAll(".upgrade-price-min,.upgrade-price-max")].map(el=>[el,el.value?raw(el.value):null]);
     if(prices!==undefined){
-      units.USD[2]=prices?.USD??null;
-      units.RUB[2]=prices?.RUB??null;
+      market=prices;
+      units.GRAM[2]=tonMicro()?1500000/tonMicro():null;
+      units.RUB[2]=prices?.rub?1.5*prices.rub:null;
     }
     code=units[preferred][2]?preferred:"XTR";
     if(oldCode===code&&previousRate===units[code][2]){render();return;}
@@ -73,22 +63,23 @@
     refreshPrices();
   }
   async function updateRates(render){
-    if(loading||document.hidden||Date.now()-updated<interval)return;
+    if(loading||document.hidden)return;
     loading=true;
+    const start=Date.now();
     let prices=null;
     try{
-      const response=await fetch("https://tonapi.io/v2/rates?tokens=ton&currencies=usd,rub",{
-        credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)
+      const response=await fetch("https://reofdidwevzyzxnemwuh.supabase.co/functions/v1/shadrop-player?rates=1",{
+        cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)
       });
       if(!response.ok)throw Error();
-      const quote=(await response.json()).rates.TON.prices;
-      if(!valid(quote))throw Error();
-      updated=Date.now();
-      prices={USD:quote.USD,RUB:quote.RUB,time:updated};
-      try{localStorage.setItem(cacheKey,JSON.stringify(prices));}catch{}
-    }catch{updated=0;}
+      const {tonMicro,rub,ttl,starMicro}=await response.json();
+      if(starMicro!==15000)throw Error();
+      prices={tonMicro:Number.isSafeInteger(tonMicro)&&tonMicro>0?tonMicro:null,
+        expires:start+Math.min(ttl,300000),rub:Number.isFinite(rub)&&rub>0?rub:null};
+    }catch{ /* Unavailable currencies stay disabled until a fresh response arrives. */ }
     finally{loading=false;}
     changeCurrency(render,prices);
+    document.dispatchEvent(new Event("rates:updated"));
   }
   function mount(modal,render){
     const find=selector=>modal.querySelector(selector);
@@ -112,6 +103,7 @@
     find(".wc-options").append(b);
   }
     const refresh=()=>updateRates(render);
+    document.addEventListener("rates:refresh",refresh);
     refresh();
     setInterval(refresh,30000);
     document.addEventListener("visibilitychange",refresh);
@@ -125,7 +117,7 @@
     }
   }
 
-  const api={funds,units,money,bind,value,label,icon,convert,raw,updateIcons,mount,display,
+  const api={tonMicro,funds,units,money,bind,value,label,icon,convert,raw,updateIcons,mount,display,
     template:`    <section data-list><div class="wc-options"></div>
       <button class="wc-primary" data-fund>Пополнить баланс</button>
     </section>

@@ -129,14 +129,14 @@
   };
   const starsTerms=()=>!out&&method==="XTR"&&wallet.getRules()?.starsTerms;
   let invoicing=false;
-  const gramRate=()=>!out&&method==="GRAM"&&wallet.getRules()?.gramRate;
+  const gramRate=()=>!out&&method==="GRAM"&&wallet.getRules()?.gramMarket&&currency.tonMicro();
   let tonAccount;
   function quote(rate){
     const value=input.value.trim().replace(",",".");
     if(!/^\d{1,5}(\.\d{1,9})?$/.test(value))return;
     const [whole,fraction=""]=value.split(".");
     const nano=Number(whole+fraction.padEnd(9,"0"));
-    const units=nano*rate/1e9;
+    const units=Number(BigInt(nano)*BigInt(rate)/15000000000000n);
     if(Number.isInteger(units)&&units>=10&&units<=10000)return {nano,units};
   }
   let checkingGram=false;
@@ -167,14 +167,15 @@
     preview();
     try{
       const ui=await loadTon();
-      const {invoice,...tx}=await wallet.request({action:"gram_invoice",withStatus:true,rate,units:amount.units,sender,chain:"-239"});
-      if(!form.isConnected||form.closest("[hidden]")||rate!==gramRate()||quote(rate)?.nano!==amount.nano||
+      const {invoice,...tx}=await wallet.request({action:"gram_invoice",withStatus:true,nano:amount.nano,units:amount.units,sender,chain:"-239"});
+      if(!form.isConnected||form.closest("[hidden]")||!gramRate()||quote(gramRate())?.units!==amount.units||quote(rate)?.nano!==amount.nano||
          ui.account?.address!==sender||ui.account.chain!=="-239")return;
       if(tx.network!=="-239"||tx.from!==sender||tx.messages.length!==1||tx.messages[0].amount!==String(amount.nano))throw Error();
       await ui.sendTransaction(tx);
       if(gramRate()&&quote(rate)?.nano===amount.nano)input.value="";
       if(invoice)checkGram(invoice);
     }catch(error){
+      if(error?.message==="gram_unavailable")document.dispatchEvent(new Event("rates:refresh"));
       if(gramRate()&&error?.name==="UserRejectsError")status.textContent="Оплата отменена";
     }finally{
       invoicing=false;
@@ -185,7 +186,7 @@
     if(!out&&method==="GRAM"){
       const rate=gramRate(), amount=rate&&quote(rate);
       submit.disabled=checkingGram||invoicing||!amount||tonAccount?.chain!=="-239";
-      submit.textContent=checkingGram||invoicing?"Обрабатываю…":"Пополнить";
+      submit.textContent=checkingGram||invoicing?"Обрабатываю…":amount?"Пополнить на "+amount.units+" ★":"Пополнить";
       return;
     }
     const terms=starsTerms();
@@ -227,10 +228,11 @@
     find(".wc-presets").replaceChildren(...deposit.presets.map(n=>{
       const b=document.createElement("button");
       b.type="button";
-      b.textContent=value(n,method);
+      const preset=method==="GRAM"?n/100:n;
+      b.textContent=String(preset);
       b.onclick=()=>{
         status.textContent="";
-        input.value=String(n*units[method][2]/100).replace(".",",");
+        input.value=String(preset);
         preview();
       };
       return b;
@@ -320,6 +322,7 @@
     finally{invoicing=false;preview();}
   };
 
+  document.addEventListener("rates:updated",()=>{if(!out&&method==="GRAM")preview();});
   document.addEventListener("balance:updated",()=>{
     render();
     if(gramRate()&&!invoicing&&input.value)preview();
