@@ -726,3 +726,16 @@ function openShadropDocs(section = 0) {
   document.body.append(panel);
   panel.showModal();
 }
+
+if (document.documentElement.classList.contains("web-browser") && !tg?.initData) {
+  const footer = document.querySelector(".sd-footer");
+  footer.hidden = false;
+  for (const link of footer.querySelectorAll("[data-section]")) {
+    link.onclick = () => openShadropDocs(link.dataset.section);
+  }
+  footer.querySelector(".sd-footer-help").onclick = () => {
+    const login = document.querySelector(".sd-enter");
+    if (login) login.click();
+    else window.ShadropSupport.open();
+  };
+}
