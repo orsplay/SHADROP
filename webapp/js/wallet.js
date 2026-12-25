@@ -36,7 +36,6 @@
         <div><strong>Кошелёк TON</strong><small>Не подключён</small></div>
         <button type="button">Подключить</button>
       </div>
-      <a class="stars-terms" target="_blank" rel="noopener" hidden>Условия покупки</a>
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
       </div>
@@ -124,17 +123,14 @@
       else await ui.openModal();
     }catch{tonError()}
   };
-  const purchaseTerms=find(".stars-terms");
   const starsTerms=()=>!out&&method==="XTR"&&wallet.getRules()?.starsTerms;
   let invoicing=false;
   function preview(){
     const terms=starsTerms();
-    purchaseTerms.hidden=!terms;
     if(terms){
-      purchaseTerms.href=terms+"#s7";
       const valid=/^[1-9][0-9]{1,4}$/.test(input.value)&&Number(input.value)<=10000;
       submit.disabled=invoicing||!valid;
-      submit.textContent=invoicing?"Создаём счёт…":"Принять условия и пополнить";
+      submit.textContent=invoicing?"Создаём счёт…":"Пополнить";
       status.textContent=valid||!input.value?"":"Введите целое число от 10 до 10 000";
       return;
     }
@@ -231,7 +227,7 @@
     preview();
     let note="";
     try{
-      const {url}=await wallet.request({action:"stars_invoice",amount,accepted:true,terms});
+      const {url}=await wallet.request({action:"stars_invoice",amount,confirmInTelegram:true,terms});
       if(!form.isConnected||form.closest("[hidden]")||terms!==starsTerms()||Number(input.value)!==amount)return;
       if(new URL(url).origin!=="https://t.me")throw Error();
       if(tg?.initData&&tg.openInvoice){
@@ -245,6 +241,9 @@
     finally{invoicing=false;preview();if(note&&starsTerms())status.textContent=note;}
   };
 
-  document.addEventListener("balance:updated",render);
+  document.addEventListener("balance:updated",()=>{
+    render();
+    if(method==="XTR"&&!out&&form.isConnected&&!invoicing&&submit.disabled&&starsTerms()&&input.value)preview();
+  });
   render();
 })();
