@@ -7,14 +7,62 @@
   ];
   let stop=()=>{};
   const cache=new Map();
+  const redoPath="catalog_export/Resistance_Dog/models/Ghost_Rider.tgs";
   async function animation(folder){
-    if(!cache.has(folder))cache.set(folder,fetch(folder==="cross"?"assets/icons/cross-motion.json":"catalog_export/"+folder+"/base.tgs").then(async r=>{
+    if(!cache.has(folder))cache.set(folder,fetch(folder==="redo"?redoPath:folder==="cross"?"assets/icons/cross-motion.json":"catalog_export/"+folder+"/base.tgs").then(async r=>{
       if(!r.ok)throw Error("TGS unavailable");
       const data=new Uint8Array(await r.arrayBuffer());
       return data[0]===31?new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("gzip"))).text():new TextDecoder().decode(data);
     }).catch(error=>{cache.delete(folder);throw error;}));
     return JSON.parse(await cache.get(folder));
   }
+  const motion=matchMedia("(prefers-reduced-motion: reduce)");
+  const visibility=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const redo=entry.target;
+      redo.visible=entry.isIntersecting;
+      redo.sync();
+    }
+  });
+  customElements.define("sd-redo",class extends HTMLElement {
+    connectedCallback(){
+      this.replaceChildren();
+      this.classList.remove("playing");
+      visibility.observe(this);
+      document.addEventListener("visibilitychange",this);
+      motion.addEventListener("change",this);
+    }
+    disconnectedCallback(){
+      visibility.unobserve(this);
+      document.removeEventListener("visibilitychange",this);
+      motion.removeEventListener("change",this);
+      this.visible=false;
+      this.player?.destroy();
+      this.player=null;
+    }
+    handleEvent(){this.sync();}
+    async sync(){
+      if(!this.isConnected||!this.visible||document.hidden||motion.matches){
+        this.player?.pause();
+        return;
+      }
+      if(this.player)return this.player.play();
+      if(this.loading)return;
+      this.loading=true;
+      try{
+        const data=await animation("redo");
+        if(!window.lottie&&document.readyState!=="complete"){
+          await new Promise(resolve=>window.addEventListener("load",resolve,{once:true}));
+        }
+        if(!window.lottie||!this.isConnected||!this.visible||document.hidden||motion.matches)return;
+        this.player=window.lottie.loadAnimation({container:this,renderer:"svg",animationData:data,loop:true,autoplay:true});
+        this.player.setSubframe(false);
+        this.classList.add("playing");
+      }catch{
+        this.replaceChildren();
+      }finally{this.loading=false;}
+    }
+  });
   function render(root){
     stop();
     const get=sel=>root.querySelector(sel);

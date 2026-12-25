@@ -169,7 +169,7 @@ html:not([data-auth="granted"]) .bottom-nav {
   @keyframes login-in { from { opacity:0; transform:translateY(12px) scale(.96) } }
 }
 .upgrade-desk .sd-locked .sd-signin { color:#090c12; }
-.upgrade-desk .sd-locked img { object-fit:contain; margin-bottom:12px; }
+.upgrade-desk .sd-locked sd-redo { width:112px; height:112px; margin-bottom:12px; }
 
 .sd-doc-links{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:12px 0}
 .sd-doc-links button[data-doc],.sd-doc-links button[data-pf]{border:0;background:none;color:#b9c3d6;padding:5px 0;font:600 12px Onest,sans-serif;cursor:pointer}

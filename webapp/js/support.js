@@ -45,8 +45,7 @@
     box.setAttribute("aria-hidden","true");
     img.alt="";
     if(folder==="redo"){
-      img.src=matchMedia("(prefers-reduced-motion: reduce)").matches?"catalog_export/Resistance_Dog/models/Ghost_Rider.webp":"assets/icons/profile/ghost-rider.webp";
-      box.append(img);
+      box.append(make("sd-redo"));
       return box;
     }
     img.src="catalog_export/"+folder+"/base.webp";

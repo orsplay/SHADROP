@@ -186,11 +186,8 @@
           ${i?'<button type="button" class="desk-more">Показать ещё</button>':""}</div>
         </section>`).join("");
       if(document.documentElement.classList.contains("web-guest")){
-        const redo=new Image(112,112);
-        redo.alt="";
-        redo.src=matchMedia("(prefers-reduced-motion: reduce)").matches
-          ?"catalog_export/Resistance_Dog/models/Ghost_Rider.webp"
-          :"assets/icons/profile/ghost-rider.webp";
+        const redo=document.createElement("sd-redo");
+        redo.setAttribute("aria-hidden","true");
         root.querySelector(".sd-locked").prepend(redo);
       }
       page.append(root);

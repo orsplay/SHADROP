@@ -41,7 +41,7 @@
 
 .inv-detail button:disabled { opacity:.5; }
 .pf-subpage [data-content]:has(.pf-empty) { display:grid; place-items:center; min-height:clamp(240px,calc(100svh - 390px),620px); }
-.pf-subpage .pf-empty img { width:120px; height:120px; }
+.pf-subpage .pf-empty sd-redo { width:120px; height:120px; }
 .pf-subpage .pf-empty strong { font-size:16px; }
 .pf-subpage .pf-empty span { font-size:14px; }
 .pf-subpage .pf-empty button { width:158px; height:44px; font-size:12px; }
