@@ -1,8 +1,6 @@
-.history-page .history-summary{padding:18px 22px;border:1px solid #ffcd0055;border-radius:20px;background:#503c17}
-.history-page .history-summary>span{color:#ffe59b}
 .history-page{max-width:760px;margin:auto;color:#f8f9ff;font:500 14px Onest,sans-serif}
-.history-summary>span,.history-row small,.history-row time,.history-page [data-ledger] p{color:#a7afc1}
-.history-summary>strong{display:block;font:800 clamp(24px,6vw,34px) "Science Gothic",sans-serif;margin:6px 0 0;overflow-wrap:anywhere}
+.history-row small,.history-row time,.history-page [data-ledger] p{color:#a7afc1}
+.history-summary .pf-total{margin-top:4px}
 .history-page .pf-star{width:1em;height:1em;vertical-align:-.1em}
 .history-actions,.history-tabs{display:flex;gap:6px}
 .history-page button:not(.wallet-panel *){background:#242935;border-radius:24px;color:#fff;padding:12px 0;font:700 13px Onest,sans-serif;cursor:pointer}
@@ -44,7 +42,7 @@
 .history-row i:has(img){background:none}
 .history-tabs button:not(.wallet-panel *){padding:9px clamp(4px,2vw,16px);color:#afb6c8;background:#181c26;font-size:clamp(11px,3vw,13px)}
 .history-tabs button[aria-pressed=true]:not(.wallet-panel *){background:#ffcd001a;color:#ffcd00}
-@media(min-width:800px){.wallet-panel .wc-methods button{height:124px}.wallet-panel .wc-methods img{width:52px;height:52px}.history-page .history-summary{padding:26px 30px}}
+@media(min-width:800px){.wallet-panel .wc-methods button{height:124px}.wallet-panel .wc-methods img{width:52px;height:52px}}
 
 .history-actions{position:relative;isolation:isolate;gap:0}
 .history-actions:before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);border-radius:24px;background:#ffcd00;z-index:-1;transform:translateX(var(--offset,0%))}
@@ -61,12 +59,13 @@
 .wallet-panel .ton-link div{flex:1;min-width:0}
 .wallet-panel .ton-link small{display:block;color:#a7afc1;font-size:12px;margin-top:4px;overflow-wrap:anywhere}
 .wallet-panel .ton-link button{padding:10px 12px;color:#ffcd00;border-radius:20px;font-size:12px}
-.wallet-panel .ton-link button{background:#ffcd00;color:#111419;font-weight:750}
-.wallet-panel .ton-link button.linked{background:none;color:#c5ccda;text-decoration:underline;text-underline-offset:3px;padding-inline:0;font-weight:500}
+.wallet-panel .ton-link button{background:#ffcd00;color:#111419;font:600 12px "Science Gothic",sans-serif!important}
+.wallet-panel .ton-link button.linked{background:none;color:#c5ccda;text-decoration:underline;text-underline-offset:3px;padding-inline:0;font:500 13px Onest,sans-serif!important}
 .wallet-site{margin:24px 0 12px}
 .site-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .site-heading strong{font:700 14px Unbounded,sans-serif}
-.wallet-panel .site-heading button{padding:8px 12px;color:#ffcd00;font-size:12px}
+.wallet-panel .site-heading button{display:inline-flex;align-items:center;gap:6px;padding:0 12px;height:34px;background:#242935;border-radius:20px;color:#ffcd00;font:600 12px Onest,sans-serif!important}
+.site-heading svg{width:15px;height:15px}
 .site-units{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .site-units>div{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#1d304b,#181e2a);border-radius:17px;padding:16px;font-weight:700}
 .site-units>div+div{background:linear-gradient(110deg,#143932,#181f29)}
@@ -83,3 +82,8 @@
   max-height:calc(min(100dvh,var(--tg-viewport-height,100dvh)) - var(--top-gap) - var(--bottom-gap))!important;
   min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;
 }
+
+
+/* TON Connect offsets a fixed body by the saved scroll position. */
+body:has(#tc-widget-root [data-tc-modal]){height:auto!important;overflow:visible!important}
+#tc-widget-root:has([data-tc-modal]){position:fixed;inset:0;z-index:2147483646}

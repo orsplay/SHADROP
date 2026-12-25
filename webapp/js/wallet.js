@@ -38,7 +38,7 @@
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
       <aside class="wallet-site">
-        <div class="site-heading"><strong></strong><button type="button" hidden>На сайт ↗</button></div>
+        <div class="site-heading"><strong></strong><button type="button" hidden>На сайт<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M5 5h10v10"/></svg></button></div>
         <div class="site-units">
           <div><img src="assets/icons/rub.svg" alt=""><span>Рубли<small>Скоро</small></span></div>
           <div><img src="assets/icons/usd.svg" alt=""><span>USDT<small>Скоро</small></span></div>
