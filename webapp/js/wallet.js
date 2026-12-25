@@ -127,7 +127,7 @@
   };
   const starsTerms=()=>!out&&method==="XTR"&&wallet.getRules()?.starsTerms;
   let invoicing=false;
-  const gramRate=()=>!out&&method==="GRAM"&&!tg?.initData&&wallet.getRules()?.gramRate;
+  const gramRate=()=>!out&&method==="GRAM"&&wallet.getRules()?.gramRate;
   let tonAccount;
   function quote(rate){
     const value=input.value.trim().replace(",",".");
@@ -166,7 +166,7 @@
       const rate=gramRate(), amount=rate&&quote(rate);
       submit.disabled=invoicing||!amount||tonAccount?.chain!=="-239";
       submit.textContent=invoicing?"Подтвердите в кошельке":"Пополнить";
-      status.textContent=tg?.initData?"В Telegram пополнение доступно в Stars.":
+      status.textContent=
         !rate?"Пополнение GRAM пока недоступно":
         !tonAccount?"Подключите кошелёк TON":
         tonAccount.chain!=="-239"?"Переключите кошелёк на основную сеть TON":
