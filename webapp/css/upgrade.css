@@ -1974,11 +1974,10 @@
 /* Center the plus independently of the font baseline. */
 .upgrade-page .upgrade-selection .upgrade-add:not(:has(img)) {
     font-size:0;
-    background:url("../assets/icons/upgrade-direction.svg") center/contain no-repeat;
+    background:url("../assets/icons/upgrade-direction.svg?v=2") center/contain no-repeat;
     border:0;
     border-radius:0;
     box-shadow:none;
-    filter:drop-shadow(0 3px 8px #ffbd0026);
 }
 .upgrade-selection .upgrade-select-card:first-child .upgrade-add:not(:has(img)) {
     rotate:180deg;
