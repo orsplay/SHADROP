@@ -697,6 +697,14 @@
         if(current!==session)return;
         spinning=false;
         stopSpin();
+        if(error.message==="catalog"){
+          retry=null;
+          gifts[1]=null;
+          displayGift(cards[1],1);
+          update();
+          page.dispatchEvent(new Event("market:refresh"));
+          return;
+        }
         retry={key,request};
         update();
         submit.textContent="ПОВТОРИТЬ ЗАПРОС";
@@ -757,6 +765,11 @@
     return {
       setCatalog(items) {
         catalog = items.filter(g => g.image && g.price > 0);
+        if(!spinning && gifts[1]?.type==="nft" && !catalog.some(g=>g.id===gifts[1].id && g.price===gifts[1].price)){
+          gifts[1]=null;
+          displayGift(cards[1],1);
+          update();
+        }
         desk?.paint();
         lastBase = undefined;
         syncPicks(...gifts);

@@ -582,6 +582,7 @@ if (inProfile) {
     }
 
     window.initUpgrade();
+    upgradePage?.dispatchEvent(new Event("market:refresh"));
     if (pendingGift) {
       upgradePage.dispatchEvent(new CustomEvent("upgrade:gift", {detail:pendingGift}));
       pendingGift = null;

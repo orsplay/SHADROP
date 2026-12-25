@@ -6,14 +6,9 @@
     "use strict";
 
     const PAGE_SIZE = 48;
-    const UPGRADE_DISPLAY_MARKUP = 1.10;
+
 
     const STAR_ICON = "assets/icons/telegram-star.png";
-
-    const MARKET_URL = new URL(
-        "market_prices.json",
-        document.baseURI
-    ).href;
 
     const SORT_VALUES = {
         asc: "price_asc",
@@ -92,60 +87,16 @@
 
     /* ===== TON → STARS ===== */
 
-    function tonToStars(ton) {
-
-        if (
-            typeof ton !== "number" ||
-            !Number.isFinite(ton) ||
-            ton <= 0
-        ) {
-            return null;
-        }
-
-        return window.ShadropBalance.tonToStars(
-            ton * UPGRADE_DISPLAY_MARKUP
-        );
-    }
-
-
-    /* =========================================
-       ЗАГРУЗКА РЫНОЧНЫХ ЦЕН
-       ========================================= */
-
     async function loadMarketSnapshot() {
-
-        const response = await fetch(
-            MARKET_URL,
-            { cache: "no-store" }
-        );
-
-        if (!response.ok) {
-
-            throw new Error(
-                "market_prices.json: HTTP " +
-                response.status
-            );
-        }
-
-        const data = await response.json();
-
-        if (
-            !isRecord(data) ||
-            !Object.values(data).every(models =>
-                isRecord(models) &&
-                Object.values(models).every(model =>
-                    isRecord(model) &&
-                    Object.hasOwn(model, "floor_ton")
-                )
-            )
-        ) {
-
-            throw new Error(
-                "Некорректная структура market_prices.json"
-            );
-        }
-
-        return data;
+        const {url,key}=await import("./live-project.js");
+        const response=await fetch(url+"/rest/v1/rpc/shadrop_market_prices",{
+            method:"POST",headers:{apikey:key,"Content-Type":"application/json"},
+            body:"{}",cache:"no-store",signal:AbortSignal.timeout(15000)
+        });
+        if(!response.ok)throw Error("Market HTTP "+response.status);
+        const snapshot=await response.json();
+        if(!isRecord(snapshot))throw Error("Invalid price list");
+        return snapshot;
     }
 
     function getMarketModel(gift, snapshot) {
@@ -165,9 +116,7 @@
 
     function getMarketPrice(gift, snapshot) {
 
-        return tonToStars(
-            getMarketModel(gift, snapshot)?.floor_ton
-        );
+        return getMarketModel(gift, snapshot)?.stars;
     }
 
 
@@ -208,9 +157,7 @@
             for (const [name, model] of
                 Object.entries(models)) {
 
-                const price = tonToStars(
-                    model.floor_ton
-                );
+                const price = model.stars;
 
                 if (
                     price === null ||
@@ -1578,7 +1525,7 @@
 
                     rate: window.ShadropBalance.STAR_RATE,
 
-                    markup: UPGRADE_DISPLAY_MARKUP
+                    source: "Supabase"
 
                 });
 
@@ -1604,8 +1551,7 @@
 
                         "Не удалось загрузить подарки",
 
-                        "Проверьте market_prices.json, " +
-                        "gifts.json и balance.js"
+                        "Проверьте соединение и откройте апгрейд снова."
 
                     );
 
@@ -1797,6 +1743,17 @@
         }, formatPrice, createStar);
 
         loadCatalog();
+        const refreshMarket=()=>{
+            if(!document.hidden && page.getClientRects().length)loadCatalog();
+        };
+        const timer=setInterval(()=>{
+            if(!page.isConnected){
+                clearInterval(timer);
+                document.removeEventListener("visibilitychange",refreshMarket);
+            }else refreshMarket();
+        }, 120000);
+        document.addEventListener("visibilitychange",refreshMarket);
+        page.addEventListener("market:refresh",refreshMarket);
 
         close.addEventListener("click", () => {
 
