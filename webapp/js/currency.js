@@ -1,14 +1,28 @@
 (() => {
   "use strict";
   const units=window.ShadropRates, files=window.ShadropCurrencyFiles;
-  let code="XTR";
+  let code="XTR",preferred=code;
   try {
     const stored=localStorage.getItem("shadrop.currency"); const saved=stored==="GRAMM"?"GRAM":stored;
-    if(Object.hasOwn(units,saved)) code=saved;
+    if(Object.hasOwn(units,saved)) preferred=saved;
   } catch {}
+  const interval=300000, cacheKey="shadrop.ton.prices";
+  let updated=0, loading=false;
+  function valid(prices){
+    return [prices?.USD,prices?.RUB].every(n=>Number.isFinite(n)&&n>0);
+  }
+  try{
+    const cached=JSON.parse(localStorage.getItem(cacheKey));
+    if(valid(cached)&&cached.time<=Date.now()&&Date.now()-cached.time<interval){
+      units.USD[2]=cached.USD;
+      units.RUB[2]=cached.RUB;
+      updated=cached.time;
+    }
+  }catch{}
+  if(units[preferred][2])code=preferred;
   const number=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:3});
   const value=(n,c=code)=>number(n*units[c][2]/100);
-  const funds=(n,c=code)=>(n*units[c][2]/100).toLocaleString("ru-RU",{maximumFractionDigits:1});
+  const funds=(n,c=code)=>(n*units[c][2]/100).toLocaleString("ru-RU",{maximumFractionDigits:c==="XTR"?1:3});
   const label=(n,c=code)=>value(n,c)+" "+(c==="GRAM"?c:units[c][1]);
   const icon=(c=code)=>"assets/icons/"+files[c];
   const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
@@ -44,6 +58,38 @@
 
   }
 
+  function changeCurrency(render,prices){
+    const oldCode=code,previousRate=units[code][2];
+    const filters=[...document.querySelectorAll(".upgrade-price-min,.upgrade-price-max")].map(el=>[el,el.value?raw(el.value):null]);
+    if(prices!==undefined){
+      units.USD[2]=prices?.USD??null;
+      units.RUB[2]=prices?.RUB??null;
+    }
+    code=units[preferred][2]?preferred:"XTR";
+    if(oldCode===code&&previousRate===units[code][2]){render();return;}
+    for(const [el,n] of filters)if(n!==null)el.value=convert(n);
+    render();
+    document.dispatchEvent(new CustomEvent("currency:changed",{detail:{oldCode,previousRate}}));
+    refreshPrices();
+  }
+  async function updateRates(render){
+    if(loading||document.hidden||Date.now()-updated<interval)return;
+    loading=true;
+    let prices=null;
+    try{
+      const response=await fetch("https://tonapi.io/v2/rates?tokens=ton&currencies=usd,rub",{
+        credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)
+      });
+      if(!response.ok)throw Error();
+      const quote=(await response.json()).rates.TON.prices;
+      if(!valid(quote))throw Error();
+      updated=Date.now();
+      prices={USD:quote.USD,RUB:quote.RUB,time:updated};
+      try{localStorage.setItem(cacheKey,JSON.stringify(prices));}catch{}
+    }catch{updated=0;}
+    finally{loading=false;}
+    changeCurrency(render,prices);
+  }
   function mount(modal,render){
     const find=selector=>modal.querySelector(selector);
   for(const [c,[name,sign,,color]] of Object.entries(units)){
@@ -58,26 +104,24 @@
     const caption=b.querySelector("span");
     caption.textContent=name;
     b.onclick=()=>{
-      const filters=[...document.querySelectorAll(".upgrade-price-min,.upgrade-price-max")].map(el=>[el,el.value?raw(el.value):null]);
-      const oldCode=code;
-      const previousRate=units[code][2];
-
-      code=c;
-      for(const [el,n] of filters) if(n!==null) el.value=convert(n);
+      preferred=c;
       try{localStorage.setItem("shadrop.currency",c);}catch{}
-      render();
-      document.dispatchEvent(new CustomEvent("currency:changed",{detail:{oldCode,previousRate}}));
-      refreshPrices();
+      changeCurrency(render);
       modal.close();
     };
     find(".wc-options").append(b);
   }
+    const refresh=()=>updateRates(render);
+    refresh();
+    setInterval(refresh,30000);
+    document.addEventListener("visibilitychange",refresh);
   }
   function display(root,stars){
     for(const button of root.querySelector(".wc-options").children){
       const c=button.dataset.currency;
       button.setAttribute("aria-pressed",c===code);
-      button.querySelector("b").textContent=funds(stars,c);
+      button.disabled=!units[c][2];
+      button.querySelector("b").textContent=button.disabled?"—":funds(stars,c);
     }
   }
 
