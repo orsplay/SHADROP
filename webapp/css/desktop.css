@@ -154,7 +154,7 @@
   .wallet-operation .wc-methods {gap:12px}
   .wallet-operation .wc-methods button {background-color:#202532;transition:box-shadow .2s}
   .wallet-operation .wc-methods button:hover {box-shadow:inset 0 0 0 1px #ffcd0060}
-  .wallet-operation .wc-amount .wc-field,.wallet-operation .ton-link {background:#202532}
+  .history-page .history-summary,.wallet-operation .wc-amount .wc-field,.wallet-operation .ton-link {background:#202532}
   .history-page .wallet-operation .wc-primary {min-height:50px}
   .history-page .history-list {padding:0;background:none}
   .history-page .history-tabs {gap:10px}
