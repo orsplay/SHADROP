@@ -38,8 +38,11 @@
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
       <aside class="wallet-site">
-        <div><strong>USDT и рубли</strong><small></small></div>
-        <button type="button" hidden>На сайт ↗</button>
+        <div class="site-heading"><strong></strong><button type="button" hidden>На сайт ↗</button></div>
+        <div class="site-units">
+          <div><img src="assets/icons/rub.svg" alt=""><span>Рубли<small>Скоро</small></span></div>
+          <div><img src="assets/icons/usd.svg" alt=""><span>USDT<small>Скоро</small></span></div>
+        </div>
       </aside>
     </form>
 `;
@@ -98,7 +101,9 @@
         const full=a?toUserFriendlyAddress(a.address,a.chain==="-3"):"";
         address.title=full;
         address.textContent=a?(a.chain==="-3"?"Тестовая сеть · ":"")+full.slice(0,6)+"…"+full.slice(-6):"Не подключён";
-        tonButton.textContent=a?"Отключить":"Подключить";
+        tonButton.classList.toggle("linked",!!a);
+        tonButton.textContent=a?"Отвязать":"Подключить";
+        find(".ton-link strong").textContent=a?"Кошелёк подключён":"Кошелёк TON";
         tonButton.disabled=false;
       }
       ui.onStatusChange(sync,tonError);
@@ -129,7 +134,7 @@
     find(".wc-presets").hidden=out;
     find(".ton-link").hidden=method!=="GRAM";
     if(method==="GRAM")loadTon().catch(tonError);
-    find(".wallet-site small").textContent=(out?"Вывод":"Пополнение")+" на сайте · скоро";
+    find(".site-heading strong").textContent=out?"Вывести через сайт":"Пополнить через сайт";
     for(const b of find(".wc-methods").children)b.setAttribute("aria-pressed",b.dataset.method===method);
     find(".wc-method-title").textContent=out?"Способ вывода":"Способ пополнения";
     find(".wc-amount").hidden=isGift();

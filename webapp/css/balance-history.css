@@ -1,5 +1,6 @@
+.history-page .history-summary{padding:18px 22px;border:1px solid #ffcd0055;border-radius:20px;background:#503c17}
+.history-page .history-summary>span{color:#ffe59b}
 .history-page{max-width:760px;margin:auto;color:#f8f9ff;font:500 14px Onest,sans-serif}
-.history-page .history-summary{padding:22px;border-radius:22px;background:radial-gradient(ellipse at 92% 10%,#ffcd0030,transparent 58%),linear-gradient(120deg,#1d202c,#171a23);overflow:hidden}
 .history-summary>span,.history-row small,.history-row time,.history-page [data-ledger] p{color:#a7afc1}
 .history-summary>strong{display:block;font:800 clamp(24px,6vw,34px) "Science Gothic",sans-serif;margin:6px 0 0;overflow-wrap:anywhere}
 .history-page .pf-star{width:1em;height:1em;vertical-align:-.1em}
@@ -25,7 +26,6 @@
 .history-page [hidden]{display:none}
 @media(max-width:420px){.history-list{padding:0 10px}.history-row{gap:7px;font-size:13px}.history-tabs{gap:4px}.history-tabs button{flex:auto;padding-inline:3px}}
 
-.history-page .history-summary{position:relative;background:radial-gradient(ellipse at 100% 120%,#ffcd003b,transparent 58%),linear-gradient(115deg,#1d202c,#171a23)}
 
 .history-actions{padding:5px;border-radius:26px;margin:16px 0 22px;background:#171b25}
 .history-actions button:not(.wallet-panel *){background:transparent;font-size:clamp(12px,3vw,15px)}
@@ -46,8 +46,6 @@
 .history-tabs button[aria-pressed=true]:not(.wallet-panel *){background:#ffcd001a;color:#ffcd00}
 @media(min-width:800px){.wallet-panel .wc-methods button{height:124px}.wallet-panel .wc-methods img{width:52px;height:52px}.history-page .history-summary{padding:26px 30px}}
 
-.history-page .history-summary{isolation:isolate;background:radial-gradient(ellipse at 90% 115%,#ffcd0040,transparent 58%),linear-gradient(112deg,#222631,#151822)}
-.history-summary:after{content:"";position:absolute;inset:0 0 0 auto;width:34%;z-index:-1;background:url("../assets/icons/telegram-star.png") center/contain no-repeat;transform:rotate(15deg) scale(1.35);opacity:.28;filter:drop-shadow(0 0 18px #ffcd0066)}
 .history-actions{position:relative;isolation:isolate;gap:0}
 .history-actions:before{content:"";position:absolute;inset:5px auto 5px 5px;width:calc((100% - 10px)/3);border-radius:24px;background:#ffcd00;z-index:-1;transform:translateX(var(--offset,0%))}
 .history-actions button:not(.wallet-panel *){min-width:0}
@@ -59,9 +57,29 @@
 .wallet-panel .wc-field{padding:10px 15px}
 .wallet-panel .wc-field input{font-size:22px!important}
 .wc-token,.ton-link img{width:26px;height:26px;object-fit:contain}
-.wallet-panel :is(.ton-link,.wallet-site){display:flex;align-items:center;gap:10px;padding:14px;background:#1a1f2c;border-radius:17px;margin-top:16px}
-.wallet-panel :is(.ton-link,.wallet-site) div{flex:1;min-width:0}
-.wallet-panel :is(.ton-link,.wallet-site) small{display:block;color:#a7afc1;font-size:12px;margin-top:4px;overflow-wrap:anywhere}
-.wallet-panel :is(.ton-link,.wallet-site) button{padding:10px 12px;color:#ffcd00;border-radius:20px;font-size:12px}
-.wallet-panel .wallet-site{background:linear-gradient(115deg,#162b28,#191f2c)}
-.wallet-site:before{content:"";width:44px;height:28px;background:url("../assets/icons/usd.svg") left center/26px no-repeat,url("../assets/icons/rub.svg") right center/26px no-repeat}
+.wallet-panel .ton-link{display:flex;align-items:center;gap:10px;padding:14px;background:#1a1f2c;border-radius:17px;margin-top:16px}
+.wallet-panel .ton-link div{flex:1;min-width:0}
+.wallet-panel .ton-link small{display:block;color:#a7afc1;font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+.wallet-panel .ton-link button{padding:10px 12px;color:#ffcd00;border-radius:20px;font-size:12px}
+.wallet-panel .ton-link button{background:#ffcd00;color:#111419;font-weight:750}
+.wallet-panel .ton-link button.linked{background:none;color:#c5ccda;text-decoration:underline;text-underline-offset:3px;padding-inline:0;font-weight:500}
+.wallet-site{margin:24px 0 12px}
+.site-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.site-heading strong{font:700 14px Unbounded,sans-serif}
+.wallet-panel .site-heading button{padding:8px 12px;color:#ffcd00;font-size:12px}
+.site-units{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.site-units>div{display:flex;align-items:center;gap:12px;background:linear-gradient(110deg,#1d304b,#181e2a);border-radius:17px;padding:16px;font-weight:700}
+.site-units>div+div{background:linear-gradient(110deg,#143932,#181f29)}
+.site-units img{width:30px;height:30px}
+.site-units small{display:block;color:#aab5c5;font-weight:500;margin-top:3px}
+#tc-widget-root [data-tc-modal]{
+  --top-gap:calc(10px + var(--tg-content-safe-area-inset-top,0px) + var(--tg-safe-area-inset-top,env(safe-area-inset-top,0px)));
+  --bottom-gap:calc(10px + var(--tg-safe-area-inset-bottom,env(safe-area-inset-bottom,0px)));
+  height:min(100dvh,var(--tg-viewport-height,100dvh))!important;
+  padding-block:var(--top-gap) var(--bottom-gap)!important;
+  box-sizing:border-box;z-index:2147483646!important;
+}
+#tc-widget-root [data-tc-modal]>[role]{
+  max-height:calc(min(100dvh,var(--tg-viewport-height,100dvh)) - var(--top-gap) - var(--bottom-gap))!important;
+  min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;
+}
