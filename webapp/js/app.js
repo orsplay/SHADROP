@@ -713,3 +713,16 @@ document.addEventListener("dblclick", (event) => {
   event.preventDefault();
 
 }, { passive: false });
+
+function openShadropDocs(section = 0) {
+  const panel = document.createElement("dialog");
+  panel.className = "sd-documents";
+  panel.setAttribute("aria-label", "Документы SHADROP");
+  panel.innerHTML = '<header><b>Документы · Черновик</b><button type="button" aria-label="Закрыть документы"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4l10 10M14 4L4 14"/></svg></button></header><iframe title="Документы SHADROP"></iframe>';
+  panel.querySelector("iframe").src = "docs.html" + (section ? "#p" + section : "");
+  panel.querySelector("button").onclick = () => panel.close();
+  panel.onclick = e => { if (e.target === panel) panel.close(); };
+  panel.onclose = () => panel.remove();
+  document.body.append(panel);
+  panel.showModal();
+}
