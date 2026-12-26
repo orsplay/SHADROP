@@ -3,10 +3,10 @@
   let timer, pending=false, root;
   const find=s=>root.querySelector(s);
   const extras=[
-    ["За пополнение","Подарки за пополнение баланса","Money_Pot/models/Gold_Miner"],
-    ["Кешбэк","Возврат части проигранных звёзд","Ion_Gem/models/Gold_Gram"],
-    ["Стейкинг","Награды за хранение звёзд","Swiss_Watch/models/Gold_Band"],
-    ["За друзей","Бонусы за пополнения друзей","Toy_Bear/models/Golden_Cub"]
+    ["За пополнение","Подарки за пополнение баланса","Gold_Miner"],
+    ["Кешбэк","Возврат части проигранных звёзд","Gold_Gram"],
+    ["Стейкинг","Награды за хранение звёзд","Gold_Band"],
+    ["За друзей","Бонусы за пополнения друзей","Golden_Cub"]
   ];
   function paint(){
     if(!root || root.hidden)return;
@@ -25,7 +25,7 @@
     claim.disabled=pending;
     claim.textContent="Забрать "+available+" ⭐";
     promo.disabled=pending;
-    promo.textContent=user?"Применить":"Войти";
+    promo.textContent="Применить";
     find("input").required=!!user;
     const tasks=find(".bn-tasks");
     if(tasks.dataset.level!==level+":"+progress){
@@ -74,15 +74,16 @@
         </div>
         <div class="bn-grid">
           <section class="bn-day bn-feature">
-            <img class="bn-art" src="catalog_export/Valentine_Box/models/Gold_Dust.webp" alt="">
+            <img class="bn-art" src="assets/bonuses/Gold_Dust.webp" alt="">
             <h2>Ежедневный <em>бонус</em></h2>
             <div class="bn-value"><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"> <small>раз в 24 часа</small></div>
             <button type="button"></button>
           </section>
           <section class="bn-promo bn-feature">
-            <img class="bn-art" src="catalog_export/Input_Key/models/Bitcoin.webp" alt="">
+            <img class="bn-art" src="assets/bonuses/Bitcoin.webp" alt="">
             <h2>Активируй <em>промокод</em></h2>
-            <form><input placeholder="Введи промокод" aria-label="Промокод" maxlength="32" autocomplete="off" spellcheck="false"><button></button></form>
+            <p>Нашёл промокод? Действуй!</p>
+            <form><input placeholder="Введите промокод" aria-label="Промокод" maxlength="32" autocomplete="off" spellcheck="false"><button></button></form>
           </section>
           <section class="bn-levels">
             <div class="bn-head"><span class="lv-badge"></span><div><h2>Награды за уровни</h2><p class="bn-rank"></p></div></div>
@@ -93,7 +94,7 @@
         <p role="status"></p>
         <div class="bn-tasks" hidden></div>
         <div class="bn-extras">${extras.map(([name,body,art])=>`
-          <article><img class="bn-art" src="catalog_export/${art}.webp" alt="">
+          <article><img class="bn-art" src="assets/bonuses/${art}.webp" alt="">
             <span>Скоро</span><h2>${name}</h2><p>${body}</p>
           </article>`).join("")}</div>`;
       const tabs=find(".bn-tabs");
