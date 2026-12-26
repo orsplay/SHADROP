@@ -1,3 +1,4 @@
+.wc-deposit{padding-top:12px}
 .story{position:relative;isolation:isolate;overflow:hidden;--art:clamp(112px,17dvh,155px);padding:6px 3px 0;user-select:none}
 .story-track{display:flex;gap:4px}
 .story-track span{height:3px;flex:1;background:#ffffff30;overflow:hidden;border-radius:4px}

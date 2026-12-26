@@ -1,9 +1,11 @@
 (() => {
   const slides=[
-    ["Plush_Pepe","Подходят","Коллекционные NFT","У каждого коллекционного подарка есть уникальный номер и модель.","#62efbe"],
-    ["Gift_5170233102089322756","Не подходят","Обычные подарки","Подарки без коллекционного номера из апгрейда не принимаются.","#ff939d"],
-    ["Swiss_Watch","Не подходят","Переводы через TON","Не отправляй NFT на TON-кошелёк. Так подарок не попадёт в инвентарь.","#ff939d"],
-    ["Loot_Bag","Как внести","Через Telegram","Коллекционные подарки хранятся в разделе «Мои подарки» в Telegram.","#ffda56"]
+    ["Loot_Bag","Шаг 1 из 3","Открой Telegram","Нажми «Пополнить» под историей. Откроется чат с @shadropgift.","#ffda56"],
+    ["Fine_Pen","Шаг 2 из 3","Выбери подарок","В своём профиле Telegram открой «Подарки». Выбери NFT с номером и нажми «Передать».","#ffda56"],
+    ["Precious_Peach","Шаг 3 из 3","Подтверди передачу","Передай NFT пользователю @shadropgift с аккаунта, через который входишь в SHADROP.","#ffda56"],
+    ["Plush_Pepe","После передачи","Проверь инвентарь","После проверки NFT появится в профиле SHADROP. Чтобы получить звёзды на баланс, продай подарок.","#62efbe"],
+    ["Gift_5170233102089322756","Не подходят","Обычные подарки","Принимаем только коллекционные подарки Telegram с уникальным номером и моделью.","#ff939d"],
+    ["Swiss_Watch","Не подходят","Переводы через TON","Передавай подарок внутри Telegram. Перевод на TON-кошелёк не попадёт в инвентарь.","#ff939d"]
   ];
   let stop=()=>{};
   const cache=new Map();
@@ -100,14 +102,14 @@
       elapsed=0;
       player?.destroy();player=null;cross?.destroy();cross=null;
       stage.style.setProperty("--accent",color);
-      stage.style.setProperty("--rays",["55 240 113","255 190 0","255 222 20","255 118 18"][index]);
+      stage.style.setProperty("--rays",["255 118 18","92 165 255","255 142 90","55 240 113","255 190 0","255 222 20"][index]);
       bars.forEach((b,j)=>b.style.transform="scaleX("+(j<index?1:0)+")");
       get(".story-tag").textContent=tag;
       get("h3").textContent=title;
       get(".story-body").textContent=body;
       const image=new Image();
       image.src="catalog_export/"+folder+"/base.webp";image.alt="";
-      if(index===1){
+      if(folder.startsWith("Gift_")){
         const group=document.createElement("div");
         group.className="story-regular pf-nfts";
         // Rocket, bear, gift box, rose and heart from the regular gift catalog.
@@ -119,7 +121,7 @@
         }
         art.replaceChildren(group);
       }else art.replaceChildren(image);
-      if(index===1||index===2){
+      if(color==="#ff939d"){
         const mark=document.createElement("aside");
         mark.className="story-cross";
         mark.textContent="×";
@@ -132,7 +134,7 @@
         }).catch(()=>{mark.textContent="×";});
       }
       sync();
-      if(index!==1 && !reduced && window.lottie)animation(folder).then(data=>{
+      if(!folder.startsWith("Gift_") && !reduced && window.lottie)animation(folder).then(data=>{
         if(id!==serial)return;
         const el=document.createElement("div");
         art.append(el);
