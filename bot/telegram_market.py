@@ -47,10 +47,10 @@ def make_qr(url):
     code.add_data(url,optimize=0)
     return code.make_image().convert("L")
 
-async def scan(client):
+async def scan(client, title="Telegram Market"):
     import tkinter as tk
     win=tk.Tk()
-    win.title("SHADROP — Telegram Market")
+    win.title("SHADROP — "+title)
     tk.Label(win,text="Telegram → Настройки → Устройства → Подключить устройство",pady=12).pack()
     from PIL import ImageTk
     import time

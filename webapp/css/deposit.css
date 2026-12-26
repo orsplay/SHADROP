@@ -27,3 +27,10 @@
 .wc[data-gift] .story-tag{background:transparent;padding:0}
 .wc[data-gift] .story-body{max-width:340px;margin:auto}
 @media(max-width:360px){.story-copy{height:106px}.story-body{font-size:13px!important}.wc .story .story-prev{left:0}.wc .story .story-next{right:0}}
+
+.nft-receiver{display:grid;gap:10px;padding:16px;margin:14px 0;background:#191e29;border-radius:18px;font:500 14px/1.45 Onest,sans-serif}
+.nft-receiver strong{font:650 14px Unbounded,sans-serif}
+.wc .nft-receiver p{margin:0;color:#dce1ed;text-align:left;font:inherit}
+.nft-receiver small{color:#aab3c7;font-size:12px}
+.nft-receiver a{padding:13px 8px;border-radius:24px;text-align:center;background:#ffcd00;color:#101217;text-decoration:none;font:650 13px "Science Gothic",sans-serif}
+.nft-receiver a[hidden],.wc .wc-primary[hidden]{display:none}

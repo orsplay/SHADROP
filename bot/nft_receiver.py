@@ -1,5 +1,5 @@
-"""Disabled until a dedicated Telegram user and receiver key are provisioned."""
-import asyncio, sqlite3
+"""Use --setup once, then run without arguments on the receiver PC."""
+import asyncio, sqlite3, secrets, sys
 from telegram_market import TelegramClient, types, errors, scan, root, folder, dotenv_values
 from telethon.tl.functions.payments import GetSavedStarGiftsRequest
 from market_publish import rpc
@@ -15,16 +15,21 @@ async def receive(client,db,uid):
             sender=getattr(item.from_id,'user_id',None)
             model=next((x for x in gift.attributes if isinstance(x,types.StarGiftAttributeModel)),None)
             if not model or not item.date:continue
+            if item.name_hidden or gift.burned or (gift.owner_id and gift.owner_id!=types.PeerUser(uid)):
+                sender=None
             if sender:
-                msg=await client.get_messages(sender,ids=item.msg_id)
+                msg=await client.get_messages(None,ids=item.msg_id)
                 action=getattr(msg,'action',None)
                 if not (isinstance(action,types.MessageActionStarGiftUnique) and action.transferred
                     and not action.refunded and not action.resale_amount and not msg.out
-                    and msg.sender_id==sender and action.gift.id==gift.id):
+                    and not action.name_hidden and not action.upgrade and not action.from_offer
+                    and msg.sender_id==sender and msg.is_private and action.gift.id==gift.id
+                    and (not action.from_id or action.from_id==item.from_id)
+                    and (not action.peer or action.peer==types.PeerUser(uid))):
                     sender=None
             result=await asyncio.to_thread(rpc,'shadrop_receive_nft','receiver',
                 receiver_id=uid,sender_id=sender,message_id_in=item.msg_id,nft_id=gift.id,
-                slug_in=gift.slug,code_in=f'nft_{gift.gift_id}_{model.document.id}',received_at=item.date.isoformat())
+                slug_in=gift.slug,code_in=f'nft_{gift.gift_id}_{model.document.id}',received_at=(msg.date if sender else item.date).isoformat())
             if result in ('inventory','duplicate','review','skip'):
                 db.execute('insert or ignore into seen values (?,?)',(gift.id,result))
                 db.commit()
@@ -33,23 +38,43 @@ async def receive(client,db,uid):
         await asyncio.sleep(1)
 
 async def main():
-    if not (folder/'receiver.key').exists():raise SystemExit('Receiver not configured')
-    uid=int((folder/'receiver.id').read_text())
+    setup=sys.argv[1:]==['--setup']
+    import msvcrt
+    lock=(folder/'nft_receiver.lock').open('a+b')
+    msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+    pin=folder/'receiver.id'
+    key=folder/'receiver.key'
+    if not setup and not (pin.exists() and key.exists()):raise SystemExit('Receiver not configured')
     env=dotenv_values(root/'.env')
     client=TelegramClient(str(folder/'nft_receiver'),int(env['API_ID']),env['API_HASH'],flood_sleep_threshold=0)
-    db=sqlite3.connect(folder/f'received-{uid}.sqlite')
-    db.execute('create table if not exists seen(id integer primary key,status text)')
     try:
         await client.connect()
-        if not await client.is_user_authorized():await scan(client)
-        if (await client.get_me()).id!=uid:raise SystemExit('Wrong receiver account')
-        while True:
-            try:await receive(client,db,uid)
-            except errors.FloodWaitError as e:await asyncio.sleep(e.seconds+5)
-            except (OSError,asyncio.TimeoutError,errors.ServerError):await asyncio.sleep(30)
-            await asyncio.sleep(15)
-    finally:
-        db.close()
-        await client.disconnect()
+        if not await client.is_user_authorized():
+            if not setup:raise SystemExit('Run --setup')
+            await scan(client,'Только @shadropgift')
+        me=await client.get_me()
+        if not me or (me.username or '').lower()!='shadropgift' or (pin.exists() and int(pin.read_text())!=me.id):
+            if setup:await client.log_out()
+            raise SystemExit('Wrong receiver account')
+        uid=me.id
+        if setup:
+            if not pin.exists():pin.write_text(str(uid))
+            if not key.exists():key.write_text(secrets.token_hex(32))
+            print('Receiver verified',flush=True)
+            return
+        db=sqlite3.connect(folder/f'received-{uid}.sqlite')
+        db.execute('create table if not exists seen(id integer primary key,status text)')
+        try:
+            while True:
+                try:
+                    me=await client.get_me()
+                    if not me or me.id!=uid or (me.username or '').lower()!='shadropgift':raise SystemExit('Wrong receiver')
+                    await receive(client,db,uid)
+                    await asyncio.to_thread(rpc,'shadrop_receiver_ping','receiver',receiver_id=uid)
+                except errors.FloodWaitError as e:await asyncio.sleep(e.seconds+5)
+                except (OSError,asyncio.TimeoutError,errors.ServerError):await asyncio.sleep(30)
+                await asyncio.sleep(15)
+        finally:db.close()
+    finally:await client.disconnect()
 
 if __name__=='__main__':asyncio.run(main())
