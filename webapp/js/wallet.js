@@ -204,6 +204,7 @@
     window.ShadropStories?.stop();
     deposit.stop();
     submit.hidden=isGift()&&!out;
+    find(".wallet-site").hidden=submit.hidden;
     status.textContent="";
     if(reset){input.value="";gift=null;}
     find('[data-method="XTR"]').hidden=out;
