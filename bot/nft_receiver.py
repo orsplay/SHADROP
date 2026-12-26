@@ -15,14 +15,19 @@ async def receive(client,db,uid):
             sender=getattr(item.from_id,'user_id',None)
             model=next((x for x in gift.attributes if isinstance(x,types.StarGiftAttributeModel)),None)
             if not model or not item.date:continue
-            if item.name_hidden or gift.burned or (gift.owner_id and gift.owner_id!=types.PeerUser(uid)):
+            if gift.burned or (gift.owner_id and gift.owner_id!=types.PeerUser(uid)):
                 sender=None
             if sender:
                 msg=await client.get_messages(None,ids=item.msg_id)
                 action=getattr(msg,'action',None)
-                if not (isinstance(action,types.MessageActionStarGiftUnique) and action.transferred
+                # Incoming transfers can lack transferred even when both sender IDs agree.
+                # name_hidden controls public attribution. Require explicit ownership for this path.
+                if not (isinstance(action,types.MessageActionStarGiftUnique)
+                    and (action.transferred or (gift.owner_id==types.PeerUser(uid)
+                         and msg.peer_id==item.from_id and msg.date==item.date
+                         and not action.craft and not action.assigned and not action.prepaid_upgrade))
                     and not action.refunded and not action.resale_amount and not msg.out
-                    and not action.name_hidden and not action.upgrade and not action.from_offer
+                    and not action.upgrade and not action.from_offer
                     and msg.sender_id==sender and msg.is_private and action.gift.id==gift.id
                     and (not action.from_id or action.from_id==item.from_id)
                     and (not action.peer or action.peer==types.PeerUser(uid))):
