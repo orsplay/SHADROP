@@ -3,21 +3,108 @@
   let timer, pending=false, root;
   const find=s=>root.querySelector(s);
   const extras=[
-    ["Рейкбэк","Возврат части комиссии","TON_Holder"],
-    ["Кешбэк","Раз в неделю","Gold_Miner"],
-    ["Друзья","За пополнения друзей","Yellow_Hug",true],
-    ["Стейкинг","Награды за хранение звёзд","The_Original"]
+    ["Рейкбэк","0,1% от суммы игр","TON_Holder","rakeback","За завершённые кейсы и апгрейды начисляем 0,1% от суммы игры, до 5 ⭐ за сутки по UTC. Накопленное можно забрать в любое время."],
+    ["Кешбэк","2% за неделю","Gold_Miner","cashback","Учитываем расходы на игры за прошлую неделю за вычетом стоимости всех призов. Возвращаем 2% от разницы, до 20 ⭐. Забери один раз до следующего понедельника, 00:00 UTC."],
+    ["Друзья","1% за пополнение","Yellow_Hug","friends","Друг должен впервые открыть SHADROP по твоей ссылке в Telegram. Через 30 дней после первого пополнения Stars или GRAM без возврата тебе будет доступен 1% от суммы, до 5 ⭐ за друга."],
+    ["Стейкинг","0,1% за 7 дней","The_Original","stake_start","Размести от 100 до 1 000 внутренних звёзд на 7 дней. До окончания срока их нельзя потратить или снять. Сумма и бонус 0,1% вернутся автоматически, без продления."]
   ];
   const steps=ShadropLevels.rewardSteps();
+  const amount=units=>(units/3000).toLocaleString("ru-RU",{maximumFractionDigits:3})+" ⭐";
+  let programs,owner,loading=false;
   function invite(){
-    const url="https://t.me/share/url?url="+encodeURIComponent("https://t.me/shadrop_bot")+"&text="+encodeURIComponent("Присоединяйся к SHADROP!");
+    const url="https://t.me/share/url?url="+encodeURIComponent(wallet.inviteLink())+"&text="+encodeURIComponent("Присоединяйся к SHADROP!");
     const tg=window.Telegram?.WebApp;
     if(tg?.initData&&tg.openTelegramLink)tg.openTelegramLink(url);
     else window.open(url,"_blank","noopener,noreferrer");
   }
+  function showAmounts(){
+    const user=wallet.getUser();
+    find(".bn-extras").querySelectorAll("article").forEach((el,i)=>{
+      const key=extras[i][3];
+      const b=el.querySelector("button");
+      b.textContent=!user?"Войти":!programs?"Открыть":key==="stake_start"?(programs.locked?"Срок":"Открыть"):
+        programs[key]?amount(programs[key]).replace("⭐","★"):key==="friends"?"Позвать":"Условия";
+    });
+  }
+  function showProgram(i){
+    if(!wallet.getUser())return document.querySelector(".sd-enter")?.click();
+    const [title,,,key,terms]=extras[i],box=find(".bn-dialog");
+    box.dataset.index=i;
+    box.querySelector("h2").textContent=title;
+    box.querySelector("p").textContent=terms;
+    box.querySelector("output").textContent="";
+    box.querySelector("input").value="";
+    box.showModal();
+    updateBox();
+    loadPrograms();
+  }
+  function updateBox(){
+    const box=find(".bn-dialog");
+    if(!box.open)return;
+    const key=extras[box.dataset.index][3],stake=key==="stake_start";
+    const submit=box.querySelector('[type="submit"]'),input=box.querySelector("input");
+    const ready=!!programs&&!loading;
+    box.querySelector("label").hidden=input.disabled=!stake||!!programs?.locked||!programs;
+    box.querySelector(".bn-share").hidden=key!=="friends";
+    box.querySelector(".bn-amount").textContent=!programs?"":!stake?"К получению "+amount(programs[key]):
+      programs.locked?programs.locked+" ⭐ до "+new Date(programs.unlock).toLocaleString("ru-RU"):
+      "Доступно "+Math.floor(programs.funds/3)+" ⭐";
+    box.querySelector("small").textContent=programs?"Баланс пополняется шагом в ⅓ ⭐. Дробный остаток сохраняется для следующих наград. Сейчас в остатке "+amount(programs.carry)+".":"";
+    submit.textContent=loading?"Обрабатываю…":!programs?"Обновить":stake?programs.locked?"Размещено":"Разместить на 7 дней":"Забрать";
+    submit.disabled=loading||ready&&(stake?!!programs.locked:!programs[key]);
+  }
+  async function loadPrograms(action="programs"){
+    const id=wallet.getUser()?.id;
+    if(!id||loading||root.hidden)return;
+    const box=find(".bn-dialog"),msg=box.querySelector("output");
+    const cmd={action};
+    if(action==="stake_start"){
+      cmd.stars=Number(box.querySelector("input").value);
+      if(cmd.stars*3>programs.funds){msg.textContent="Недостаточно звёзд.";return}
+      cmd.key=programs.key;
+    }
+    loading=true;
+    updateBox();
+    try{
+      const data=await wallet.request(cmd);
+      if(wallet.getUser()?.id!==id)return;
+      if(!data.key)throw Error();
+      programs=data;
+      if(action!=="programs"){
+        msg.textContent=action==="stake_start"?"Звёзды размещены.":data.claimed?"Получено "+amount(data.claimed):"Доступных начислений нет.";
+        await wallet.sync();
+      }
+    }catch{
+      programs=null;
+      msg.textContent=action==="programs"?"Не удалось загрузить бонусы.":"Обнови данные и проверь историю кошелька.";
+    }finally{
+      loading=false;
+      showAmounts();
+      updateBox();
+    }
+  }
+  function setupPrograms(){
+    const box=find(".bn-dialog");
+    box.querySelector(".bn-close").onclick=()=>box.close();
+    box.querySelector(".bn-share").onclick=invite;
+    box.querySelector("form").onsubmit=e=>{
+      e.preventDefault();
+      loadPrograms(programs?extras[box.dataset.index][3]:"programs");
+    };
+    find(".bn-extras").querySelectorAll("article button").forEach((b,i)=>b.onclick=()=>showProgram(i));
+  }
+
+
   function paint(){
     if(!root || root.hidden)return;
     const user=wallet.getUser();
+    if(owner!==user?.id){
+      owner=user?.id;
+      programs=null;
+      find(".bn-dialog").close();
+      showAmounts();
+      loadPrograms();
+    }
     const {level,rank,stars,left,progress,available,next,seconds}=ShadropLevels.bonusInfo(find(".lv-badge"));
     find(".bn-value span").textContent=(user?"":"от ")+stars;
     find(".bn-rank").textContent=user?rank+" · Уровень "+level:"Звёзды за каждый новый уровень";
@@ -149,17 +236,28 @@
             <div class="bn-links"><button class="bn-claim" type="button"><span></span> ★</button><button type="button" class="bn-details"></button></div>
           </section>
           <div class="bn-extras" role="group" aria-label="Бонусные программы">
-            ${extras.map(([name,body,art,share])=>`<article>
+            <h2>Бонусы</h2>
+            ${extras.map(([name,body,art])=>`<article>
               <img src="assets/bonuses/${art}.svg" alt="">
               <h3>${name}</h3>
               <p>${body}</p>
-              ${share?'<button type="button" aria-label="Пригласить друга"><span>Пригласить</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>':'<button type="button" disabled>Скоро</button>'}
+              <button type="button" aria-label="${name}">Войти</button>
             </article>`).join("")}
           </div>
         </div>
         <p role="status"></p>
+        <dialog class="bn-dialog" aria-labelledby="bn-title">
+          <button type="button" aria-label="Закрыть" class="bn-close">×</button>
+          <h2 id="bn-title"></h2><p></p><strong class="bn-amount"></strong>
+          <form>
+            <label>Сумма в звёздах<input type="number" inputmode="numeric" min="100" max="1000" step="1" placeholder="100–1 000" required></label>
+            <small></small><output aria-live="polite"></output>
+            <button type="button" class="bn-share">Пригласить друга</button>
+            <button type="submit"></button>
+          </form>
+        </dialog>
         <div class="bn-tasks" hidden></div>`;
-      find(".bn-extras button:enabled").onclick=invite;
+      setupPrograms();
       const tabs=find(".bn-tabs");
       Array.from(tabs.children).forEach((tab,i)=>tab.onclick=()=>{
         tabs.classList.toggle("tasks",!!i);
@@ -180,6 +278,7 @@
     if(find(".bn-tabs").classList.contains("tasks"))find(".bn-tabs button").click();
     clearInterval(timer);
     paint();
+    loadPrograms();
     timer=setInterval(()=>{
       if(page.hidden)clearInterval(timer);
       else if(find(".bn-day button").disabled&&!pending)paint();

@@ -186,7 +186,7 @@
   function initProfileButtons(profile) {
     if (profile.dataset.initialized) return;
     profile.dataset.initialized = "true";
-    profile.querySelector("[data-invite-url]").textContent = bot.replace("https://", "");
+    profile.querySelector("[data-invite-url]").textContent = ShadropBalance.inviteLink().replace("https://", "");
     const dialog = profile.querySelector(".pf-modal");
     const body = dialog.querySelector("[data-body]");
     function show(title, text) {
@@ -237,11 +237,11 @@
       withdraw: () => window.ShadropWallet.open("withdraw"),
       support: () => window.ShadropSupport.open(),
       telegram: () => telegram(bot),
-      share: () => telegram("https://t.me/share/url?url="+encodeURIComponent(bot)+"&text="+encodeURIComponent("Присоединяйся к SHADROP!")),
+      share: () => telegram("https://t.me/share/url?url="+encodeURIComponent(ShadropBalance.inviteLink())+"&text="+encodeURIComponent("Присоединяйся к SHADROP!")),
       async copy() {
         const note = profile.querySelector(".pf-toast");
         try {
-          await navigator.clipboard.writeText(bot);
+          await navigator.clipboard.writeText(ShadropBalance.inviteLink());
           note.textContent = "Ссылка скопирована";
         } catch { note.textContent = "Скопируй ссылку вручную"; }
         clearTimeout(toastTimer);
