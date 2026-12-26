@@ -3,11 +3,12 @@
   let timer, pending=false, root;
   const find=s=>root.querySelector(s);
   const extras=[
-    ["Рейкбэк","Скоро"],
-    ["Кешбэк","Раз в неделю"],
-    ["Друзья","Пригласить"],
-    ["Стейкинг","Скоро"]
+    ["Рейкбэк","Возврат части комиссии","TON_Holder"],
+    ["Кешбэк","Раз в неделю","Gold_Miner"],
+    ["Друзья","За пополнения друзей","Yellow_Hug",true],
+    ["Стейкинг","Награды за хранение звёзд","The_Original"]
   ];
+  const steps=ShadropLevels.rewardSteps();
   function invite(){
     const url="https://t.me/share/url?url="+encodeURIComponent("https://t.me/shadrop_bot")+"&text="+encodeURIComponent("Присоединяйся к SHADROP!");
     const tg=window.Telegram?.WebApp;
@@ -19,22 +20,25 @@
     const user=wallet.getUser();
     const {level,rank,stars,left,progress,available,next,seconds}=ShadropLevels.bonusInfo(find(".lv-badge"));
     find(".bn-value span").textContent=(user?"":"от ")+stars;
-    find(".bn-rank").textContent=user?rank+" · Уровень "+level:"Войди, чтобы увидеть прогресс";
+    find(".bn-rank").textContent=user?rank+" · Уровень "+level:"Звёзды за каждый новый уровень";
+    find(".bn-details").textContent=user?"Все уровни →":"Войти";
+    find(".bn-details").classList.toggle("bn-login",!user);
     find(".bn-track").hidden=!user;
     find(".lv-badge").hidden=!user;
     find(".bn-track progress").value=progress;
-    find(".bn-percent").textContent=user?Math.floor(progress*100)+"%":"";
     find(".bn-next").textContent=next?
       "До уровня "+(level+1)+" ещё "+Math.ceil(left).toLocaleString("ru-RU")+" опыта":"Максимальный уровень";
-    find(".bn-prize").hidden=!user||!next;
-    find(".bn-prize span").textContent="+"+next;
+    find(".bn-track img").hidden=!next;
+    find(".bn-track b span").textContent=next?"+"+next:"";
+    const current=user?steps.findLastIndex(step=>step.start<=level):-1;
+    find(".bn-steps").querySelectorAll("li").forEach((el,i)=>el.classList.toggle("is-rank",i===current));
     const day=find(".bn-day button"), claim=find(".bn-claim"),promo=find("form button");
     const paused=wallet.getRules().daily===false;
     day.disabled=pending||!!user&&(paused||seconds>0);
     day.textContent=!user?"Войти":paused?"Недоступно":seconds?[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":"):"Забрать";
     claim.hidden=!user||!available;
     claim.disabled=pending;
-    claim.textContent="Забрать "+available+" ⭐";
+    claim.querySelector("span").textContent="Забрать "+available;
     promo.disabled=pending;
     promo.textContent="Применить";
     find("input").required=!!user;
@@ -83,9 +87,8 @@
     if(pending)return;
     if(!wallet.getUser())return document.querySelector(".sd-enter")?.click();
     const status=find("[role=status]"),input=find("input");
-    const target=action==="promo"?find(".bn-promo"):action==="daily"?find(".bn-day"):find(".bn-grid");
-    if(action==="claim_levels")target.after(status);
-    else target.append(status);
+    const target=action==="promo"?find(".bn-promo"):action==="daily"?find(".bn-day"):find(".bn-levels");
+    target.append(status);
     const code=action==="promo"?input.value.trim().toUpperCase():"";
     if(action==="promo"&&!/^[A-Z0-9_-]{4,32}$/.test(code)){
       status.textContent="Введи промокод из 4–32 символов латиницей, цифрами, с дефисом или подчёркиванием.";
@@ -128,26 +131,35 @@
             <form><input placeholder="Введите промокод" aria-label="Промокод" maxlength="32" autocomplete="off" spellcheck="false"><button></button></form>
           </section>
           <section class="bn-levels">
-            <div class="bn-head"><span class="lv-badge"></span><div><h2>Награды за уровни</h2><p class="bn-rank"></p></div></div>
+            <img class="bn-medal" src="assets/bonuses/Medal.svg" alt="">
+            <div class="bn-head">
+              <h2>Награды за уровни</h2>
+              <div><span class="lv-badge"></span><p class="bn-rank"></p></div>
+            </div>
+            <ol class="bn-steps" aria-label="Награда за каждый уровень">
+              ${steps.map(({start,stars},i)=>`<li>
+                <span>${steps[i+1]?start+"–"+(steps[i+1].start-1):start+"+"} ур.</span>
+                <b>+${stars}<img src="assets/icons/telegram-star.png" alt="звёзд"></b>
+              </li>`).join("")}
+            </ol>
             <div class="bn-track">
-              <div><p class="bn-next"></p><b class="bn-percent"></b></div>
+              <div><p class="bn-next"></p><b><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"></b></div>
               <progress max="1" aria-label="Прогресс уровня"></progress>
             </div>
-            <div class="bn-prize">За следующий уровень <b><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"></b></div>
-            <div class="bn-links"><button class="bn-claim" type="button"></button><button type="button" class="bn-details">Все уровни →</button></div>
+            <div class="bn-links"><button class="bn-claim" type="button"><span></span> ★</button><button type="button" class="bn-details"></button></div>
           </section>
+          <div class="bn-extras" role="group" aria-label="Бонусные программы">
+            ${extras.map(([name,body,art,share])=>`<article>
+              <img src="assets/bonuses/${art}.svg" alt="">
+              <h3>${name}</h3>
+              <p>${body}</p>
+              ${share?'<button type="button" aria-label="Пригласить друга"><span>Пригласить</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>':'<small>Скоро</small>'}
+            </article>`).join("")}
+          </div>
         </div>
         <p role="status"></p>
-        <div class="bn-tasks" hidden></div>
-        <section class="bn-extras">
-          <h2>Ваши бонусы <small>Начисления пока недоступны</small></h2>
-          ${extras.map(([name,action],i)=>`<article>
-            <h3>${name}</h3>
-            <strong>— <img src="assets/icons/telegram-star.png" alt="звёзд"></strong>
-            <button type="button" ${i===2?"":"disabled"}>${action}</button>
-          </article>`).join("")}
-        </section>`;
-      find(".bn-extras button:enabled").onclick=invite;
+        <div class="bn-tasks" hidden></div>`;
+      find(".bn-extras button").onclick=invite;
       const tabs=find(".bn-tabs");
       Array.from(tabs.children).forEach((tab,i)=>tab.onclick=()=>{
         tabs.classList.toggle("tasks",!!i);
