@@ -69,7 +69,11 @@
     root=page;
     if(!page.firstElementChild){
       page.className="bn-page";
-      page.innerHTML=`<div class="bn-tabs" role="group" aria-label="Раздел бонусов">
+      page.innerHTML=`<header class="bn-stage">
+          <h1><img src="assets/bonuses/title.svg" alt="Бонусы"></h1>
+          ${["Rouge_Royale","Golden","Midas_Pepe","Ghost_Rider","The_King"].map(id=>`<img src="assets/bonuses/${id}.webp" alt="">`).join("")}
+        </header>
+        <div class="bn-tabs" role="group" aria-label="Раздел бонусов">
           <button type="button" aria-pressed="true">Бонусы</button><button type="button" aria-pressed="false">Задания</button>
         </div>
         <div class="bn-grid">
