@@ -249,16 +249,23 @@
   document.addEventListener("upgrade:completed", awardXP);
   document.addEventListener("case:completed", awardXP);
 
+  const prize=n=>Math.round(daily[tier(n)]/2);
+  function goals(){
+    return Array.from({length:Math.min(5,cap-level)},(_,i)=>{
+      const number=level+i+1;
+      return {number,reward:prize(number),progress:xp/(threshold(number)-threshold(level))};
+    });
+  }
   function bonusInfo(badge){
     if(badge.dataset.level!==String(level)){
       styleBadge(badge,level);
       badge.dataset.level=level;
     }
-    const prize=n=>Math.round(daily[tier(n)]/2);
+
     let available=0;
     for(let n=claimedLevel+1;n<=level;n++)available+=prize(n);
     return {level,rank:frames[tier(level)][2],stars:daily[tier(level)],seconds:remaining(),
       available,next:level<cap?prize(level+1):0,progress:xp/goal,left:goal-xp};
   }
-  window.ShadropLevels = {render,paint,bonusInfo};
+  window.ShadropLevels = {render,paint,bonusInfo,goals};
 })();

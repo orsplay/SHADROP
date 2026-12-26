@@ -2,6 +2,12 @@
   const wallet=window.ShadropBalance;
   let timer, pending=false, root;
   const find=s=>root.querySelector(s);
+  const extras=[
+    ["За пополнение","Подарки за пополнение баланса","Money_Pot/models/Gold_Miner"],
+    ["Кешбэк","Возврат части проигранных звёзд","Ion_Gem/models/Gold_Gram"],
+    ["Стейкинг","Награды за хранение звёзд","Swiss_Watch/models/Gold_Band"],
+    ["За друзей","Бонусы за пополнения друзей","Toy_Bear/models/Golden_Cub"]
+  ];
   function paint(){
     if(!root || root.hidden)return;
     const user=wallet.getUser();
@@ -14,18 +20,33 @@
     const day=find(".bn-day button"), claim=find(".bn-claim"),promo=find("form button");
     const paused=wallet.getRules().daily===false;
     day.disabled=pending||!!user&&(paused||seconds>0);
-    day.textContent=!user?"Войти":paused?"Недоступно":seconds?[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":"):"Получить";
+    day.textContent=!user?"Войти":paused?"Недоступно":seconds?[Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(n=>String(n).padStart(2,"0")).join(":"):"Забрать";
     claim.hidden=!user||!available;
     claim.disabled=pending;
     claim.textContent="Забрать "+available+" ⭐";
     promo.disabled=pending;
-    promo.textContent=user?"Активировать":"Войти";
+    promo.textContent=user?"Применить":"Войти";
     find("input").required=!!user;
+    const tasks=find(".bn-tasks");
+    if(tasks.dataset.level!==level+":"+progress){
+      tasks.dataset.level=level+":"+progress;
+      tasks.replaceChildren();
+      for(const {number,reward,progress} of ShadropLevels.goals()){
+        const row=document.createElement("article");
+        row.innerHTML=`<strong>Достигни уровня ${number}</strong><b>+${reward} ⭐</b>
+          <progress aria-label="Прогресс до уровня ${number}" max="1" value="${progress}"></progress>`;
+        tasks.append(row);
+      }
+      if(!tasks.childElementCount)tasks.textContent="Достигнут максимальный уровень";
+    }
   }
   async function redeem(action){
     if(pending)return;
     if(!wallet.getUser())return document.querySelector(".sd-enter")?.click();
     const status=find("[role=status]"),input=find("input");
+    const target=action==="promo"?find(".bn-promo"):action==="daily"?find(".bn-day"):find(".bn-grid");
+    if(action==="claim_levels")target.after(status);
+    else target.append(status);
     const code=action==="promo"?input.value.trim().toUpperCase():"";
     if(action==="promo"&&!/^[A-Z0-9_-]{4,32}$/.test(code)){
       status.textContent="Введи промокод из 4–32 символов латиницей, цифрами, с дефисом или подчёркиванием.";
@@ -48,26 +69,42 @@
     root=page;
     if(!page.firstElementChild){
       page.className="bn-page";
-      page.innerHTML=`<h1>Бонусы</h1>
+      page.innerHTML=`<div class="bn-tabs" role="group" aria-label="Раздел бонусов">
+          <button type="button" aria-pressed="true">Бонусы</button><button type="button" aria-pressed="false">Задания</button>
+        </div>
         <div class="bn-grid">
-          <section class="bn-day">
-            <img class="bn-art" src="catalog_export/Gift_5170250947678437525/base.webp" alt="">
-            <h2>Ежедневный бонус</h2>
-            <div class="bn-value"><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"></div>
-            <p>Раз в 24 часа · по рангу</p>
+          <section class="bn-day bn-feature">
+            <img class="bn-art" src="catalog_export/Valentine_Box/models/Gold_Dust.webp" alt="">
+            <h2>Ежедневный <em>бонус</em></h2>
+            <div class="bn-value"><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"> <small>раз в 24 часа</small></div>
             <button type="button"></button>
           </section>
-          <section>
-            <div class="bn-head"><span class="lv-badge"></span><div><h2>Награды за уровни</h2><p class="bn-rank"></p></div></div>
-            <progress max="1" aria-label="Прогресс уровня"></progress>
-            <p class="bn-next"></p>
-            <div class="bn-links"><button class="bn-claim" type="button"></button><button type="button" class="bn-details">Все уровни →</button></div>
-          </section>
-          <section class="bn-promo">
-            <div><h2>Промокод</h2><p>Каждый код действует один раз на аккаунт</p></div>
+          <section class="bn-promo bn-feature">
+            <img class="bn-art" src="catalog_export/Input_Key/models/Bitcoin.webp" alt="">
+            <h2>Активируй <em>промокод</em></h2>
             <form><input placeholder="Введи промокод" aria-label="Промокод" maxlength="32" autocomplete="off" spellcheck="false"><button></button></form>
           </section>
-        </div><p role="status"></p>`;
+          <section class="bn-levels">
+            <div class="bn-head"><span class="lv-badge"></span><div><h2>Награды за уровни</h2><p class="bn-rank"></p></div></div>
+            <div class="bn-track"><progress max="1" aria-label="Прогресс уровня"></progress><p class="bn-next"></p></div>
+            <div class="bn-links"><button class="bn-claim" type="button"></button><button type="button" class="bn-details">Все уровни →</button></div>
+          </section>
+        </div>
+        <p role="status"></p>
+        <div class="bn-tasks" hidden></div>
+        <div class="bn-extras">${extras.map(([name,body,art])=>`
+          <article><img class="bn-art" src="catalog_export/${art}.webp" alt="">
+            <span>Скоро</span><h2>${name}</h2><p>${body}</p>
+          </article>`).join("")}</div>`;
+      const tabs=find(".bn-tabs");
+      Array.from(tabs.children).forEach((tab,i)=>tab.onclick=()=>{
+        tabs.classList.toggle("tasks",!!i);
+        for(const b of tabs.children)b.setAttribute("aria-pressed",b===tab);
+        find(".bn-tasks").hidden=!i;
+        find(".bn-extras").hidden=!!i;
+        for(const card of page.querySelectorAll(".bn-feature"))card.hidden=!!i;
+        find("[role=status]").textContent="";
+      });
       find(".bn-day button").onclick=()=>redeem("daily");
       find(".bn-claim").onclick=()=>redeem("claim_levels");
       find(".bn-details").onclick=()=>wallet.getUser()?setActive(document.querySelector('.nav-item[data-page="profile"]'),"levels"):document.querySelector(".sd-enter")?.click();
@@ -76,6 +113,7 @@
       document.addEventListener("levels:sync",paint);
     }
     if(!pending)find("[role=status]").textContent="";
+    if(find(".bn-tabs").classList.contains("tasks"))find(".bn-tabs button").click();
     clearInterval(timer);
     paint();
     timer=setInterval(()=>{
