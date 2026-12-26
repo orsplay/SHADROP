@@ -3,11 +3,17 @@
   let timer, pending=false, root;
   const find=s=>root.querySelector(s);
   const extras=[
-    ["Пополнения","Подарки за пополнение","Gold_Miner"],
-    ["Кешбэк","Часть потерь вернётся на баланс","Gold_Gram"],
-    ["Стейкинг","Награды за хранение звёзд","Gold_Band"],
-    ["Друзья","Бонусы за их пополнения","Golden_Cub"]
+    ["Рейкбэк","Скоро"],
+    ["Кешбэк","Раз в неделю"],
+    ["Друзья","Пригласить"],
+    ["Стейкинг","Скоро"]
   ];
+  function invite(){
+    const url="https://t.me/share/url?url="+encodeURIComponent("https://t.me/shadrop_bot")+"&text="+encodeURIComponent("Присоединяйся к SHADROP!");
+    const tg=window.Telegram?.WebApp;
+    if(tg?.initData&&tg.openTelegramLink)tg.openTelegramLink(url);
+    else window.open(url,"_blank","noopener,noreferrer");
+  }
   function paint(){
     if(!root || root.hidden)return;
     const user=wallet.getUser();
@@ -57,7 +63,20 @@
         ShadropLevels.styleBadge(row.querySelector(".lv-badge"),number);
         tasks.append(row);
       }
-      if(!tasks.childElementCount)tasks.textContent="Достигнут максимальный уровень";
+      tasks.insertAdjacentHTML("beforeend",`
+        <h3>Скоро</h3>
+        <article class="bn-future">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-15v8m-4-4h8"/></svg>
+          <div class="bn-goal"><strong>Пригласи друга</strong><small>Друг с подпиской Telegram Premium</small></div>
+        </article>
+        <article class="bn-future">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="4"/><path d="M22 10h-6a2.5 2.5 0 0 0 0 5h6M5 5l12-3"/></svg>
+          <div class="bn-goal"><strong>Пополни баланс</strong><small>Первое пополнение через Stars или GRAM</small></div>
+        </article>
+        <article class="bn-future">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15l5-6 4 3 6-8m-5 0h5v5"/></svg>
+          <div class="bn-goal"><strong>Пополни баланс поэтапно</strong><small>Несколько этапов с растущей наградой</small></div>
+        </article>`);
     }
   }
   async function redeem(action){
@@ -91,20 +110,20 @@
       page.className="bn-page";
       page.innerHTML=`<header class="bn-stage">
           <h1><img src="assets/bonuses/title.svg" alt="Бонусы"></h1>
-          ${["Rouge_Royale","Golden","Midas_Pepe","Ghost_Rider","The_King"].map(id=>`<img src="assets/bonuses/${id}.webp" alt="">`).join("")}
+          ${["Rouge_Royale","Golden","Midas_Pepe","Ghost_Rider","The_King"].map(id=>`<img src="assets/bonuses/${id}.svg" alt="">`).join("")}
         </header>
         <div class="bn-tabs" role="group" aria-label="Раздел бонусов">
           <button type="button" aria-pressed="true">Бонусы</button><button type="button" aria-pressed="false">Задания</button>
         </div>
         <div class="bn-grid">
           <section class="bn-day bn-feature">
-            <img class="bn-art" src="assets/bonuses/Durov_Day.webp" alt="">
+            <img class="bn-art" src="assets/bonuses/Durov_Day.svg" alt="">
             <h2>Ежедневный бонус</h2>
             <div class="bn-value"><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"> <small>раз в 24 часа</small></div>
             <button type="button"></button>
           </section>
           <section class="bn-promo bn-feature">
-            <img class="bn-art" src="assets/bonuses/Bitcoin.webp" alt="">
+            <img class="bn-art" src="assets/bonuses/Bitcoin.svg" alt="">
             <h2>Активируй <em>промокод</em></h2>
             <form><input placeholder="Введите промокод" aria-label="Промокод" maxlength="32" autocomplete="off" spellcheck="false"><button></button></form>
           </section>
@@ -120,10 +139,15 @@
         </div>
         <p role="status"></p>
         <div class="bn-tasks" hidden></div>
-        <div class="bn-extras"><h2 class="bn-soon">Скоро</h2>${extras.map(([name,body,art])=>`
-          <article><img class="bn-art" src="assets/bonuses/${art}.webp" alt="">
-            <h2>${name}</h2><p>${body}</p>
-          </article>`).join("")}</div>`;
+        <section class="bn-extras">
+          <h2>Ваши бонусы <small>Начисления пока недоступны</small></h2>
+          ${extras.map(([name,action],i)=>`<article>
+            <h3>${name}</h3>
+            <strong>— <img src="assets/icons/telegram-star.png" alt="звёзд"></strong>
+            <button type="button" ${i===2?"":"disabled"}>${action}</button>
+          </article>`).join("")}
+        </section>`;
+      find(".bn-extras button:enabled").onclick=invite;
       const tabs=find(".bn-tabs");
       Array.from(tabs.children).forEach((tab,i)=>tab.onclick=()=>{
         tabs.classList.toggle("tasks",!!i);

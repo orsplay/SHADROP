@@ -30,7 +30,7 @@
 
   const colors = ["#c2d2e8","#58baff","#ffd34d","#c28aff","#ff6482","#43e8ad","#ff9045","#8ff4ff","#f0a3ff"];
   const tier = n => frames.findLastIndex(([start]) => start<=n);
-  const daily=[25,40,60,80,100,150,200,300,500];
+  const daily=[1,2,3,4,5,6,7,8,10];
   const shapes=[
     "30,10 70,10 90,30 90,70 70,90 30,90 10,70 10,30",
     "50,9 90,25 85,68 50,91 15,68 10,25",
@@ -251,7 +251,7 @@
 
   const prize=n=>Math.round(daily[tier(n)]/2);
   function goals(){
-    return Array.from({length:Math.min(5,cap-level)},(_,i)=>{
+    return Array.from({length:Math.min(3,cap-level)},(_,i)=>{
       const number=level+i+1;
       return {number,reward:prize(number),rank:frames[tier(number)][2],left:Math.ceil(threshold(number)-spent)};
     });
