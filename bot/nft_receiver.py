@@ -1,8 +1,13 @@
 """Use --setup once, then run without arguments on the receiver PC."""
 import asyncio, sqlite3, secrets, sys
 from telegram_market import TelegramClient, types, errors, scan, root, folder, dotenv_values
-from telethon.tl.functions.payments import GetSavedStarGiftsRequest
+from telethon.tl.functions.payments import GetSavedStarGiftsRequest, GetResaleStarGiftsRequest
 from market_publish import rpc
+
+async def collection_floor(client,gift_id):
+    page=await client(GetResaleStarGiftsRequest(gift_id,'',100,sort_by_price=True))
+    return min((p.amount for g in page.gifts if g.gift_id==gift_id
+                for p in g.resell_amount or [] if isinstance(p,types.StarsTonAmount) and p.amount>0),default=None)
 
 async def receive(client,db,uid):
     offset=''
@@ -32,8 +37,13 @@ async def receive(client,db,uid):
                     and (not action.from_id or action.from_id==item.from_id)
                     and (not action.peer or action.peer==types.PeerUser(uid))):
                     sender=None
+            floor=None
+            if sender:
+                try:floor=await collection_floor(client,gift.gift_id)
+                except errors.FloodWaitError:raise
+                except errors.RPCError:pass  # SQL also checks the cached market feeds.
             result=await asyncio.to_thread(rpc,'shadrop_receive_nft','receiver',
-                receiver_id=uid,sender_id=sender,message_id_in=item.msg_id,nft_id=gift.id,
+                receiver_id=uid,sender_id=sender,telegram_nano=floor,message_id_in=item.msg_id,nft_id=gift.id,
                 slug_in=gift.slug,code_in=f'nft_{gift.gift_id}_{model.document.id}',received_at=(msg.date if sender else item.date).isoformat())
             if result in ('inventory','duplicate','review','skip'):
                 db.execute('insert or ignore into seen values (?,?)',(gift.id,result))

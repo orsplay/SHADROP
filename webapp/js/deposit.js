@@ -28,7 +28,7 @@
         <strong>Пополнение подарком</strong>
         <p role="status">Проверяем доступность приёма…</p>
         <a hidden target="_blank" rel="noopener noreferrer" href="https://t.me/shadropgift">Открыть @shadropgift ↗</a>
-        <small>Цена фиксируется при зачислении по минимуму модели на доступных рынках +10% по курсу GRAM. Если цену или отправителя определить не удастся, потребуется ручная проверка.</small>
+        <small>Цена фиксируется при зачислении по минимальной цене коллекции на доступных рынках с наценкой 10% по курсу GRAM. Если цену или отправителя определить не удастся, потребуется ручная проверка.</small>
       </div>`;
       const panel=root.firstElementChild;
       panel.querySelector("a").onclick=e=>{
