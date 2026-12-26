@@ -21,7 +21,7 @@
     const {level,rank,stars,left,progress,available,next,seconds}=ShadropLevels.bonusInfo(find(".lv-badge"));
     find(".bn-value span").textContent=(user?"":"от ")+stars;
     find(".bn-rank").textContent=user?rank+" · Уровень "+level:"Звёзды за каждый новый уровень";
-    find(".bn-details").textContent=user?"Все уровни →":"Войти";
+    find(".bn-details").textContent=user?"Все уровни":"Войти";
     find(".bn-details").classList.toggle("bn-login",!user);
     find(".bn-track").hidden=!user;
     find(".lv-badge").hidden=!user;
@@ -153,13 +153,13 @@
               <img src="assets/bonuses/${art}.svg" alt="">
               <h3>${name}</h3>
               <p>${body}</p>
-              ${share?'<button type="button" aria-label="Пригласить друга"><span>Пригласить</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>':'<small>Скоро</small>'}
+              ${share?'<button type="button" aria-label="Пригласить друга"><span>Пригласить</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>':'<button type="button" disabled>Скоро</button>'}
             </article>`).join("")}
           </div>
         </div>
         <p role="status"></p>
         <div class="bn-tasks" hidden></div>`;
-      find(".bn-extras button").onclick=invite;
+      find(".bn-extras button:enabled").onclick=invite;
       const tabs=find(".bn-tabs");
       Array.from(tabs.children).forEach((tab,i)=>tab.onclick=()=>{
         tabs.classList.toggle("tasks",!!i);
