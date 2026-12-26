@@ -3,20 +3,22 @@
   let timer, pending=false, root;
   const find=s=>root.querySelector(s);
   const extras=[
-    ["За пополнение","Подарки за пополнение баланса","Gold_Miner"],
-    ["Кешбэк","Возврат части проигранных звёзд","Gold_Gram"],
+    ["Пополнения","Подарки за пополнение","Gold_Miner"],
+    ["Кешбэк","Часть потерь вернётся на баланс","Gold_Gram"],
     ["Стейкинг","Награды за хранение звёзд","Gold_Band"],
-    ["За друзей","Бонусы за пополнения друзей","Golden_Cub"]
+    ["Друзья","Бонусы за их пополнения","Golden_Cub"]
   ];
   function paint(){
     if(!root || root.hidden)return;
     const user=wallet.getUser();
     const {level,rank,stars,left,progress,available,next,seconds}=ShadropLevels.bonusInfo(find(".lv-badge"));
-    find(".bn-value span").textContent=stars;
-    find(".bn-rank").textContent=rank+" · "+level+" ур.";
+    find(".bn-value span").textContent=(user?"":"от ")+stars;
+    find(".bn-rank").textContent=user?rank+" · Уровень "+level:"Войди, чтобы увидеть прогресс";
+    find(".bn-track").hidden=!user;
+    find(".lv-badge").hidden=!user;
     find(".bn-track progress").value=progress;
     find(".bn-percent").textContent=user?Math.floor(progress*100)+"%":"";
-    find(".bn-next").textContent=!user?"Войди, чтобы увидеть свой прогресс":next?
+    find(".bn-next").textContent=next?
       "До уровня "+(level+1)+" ещё "+Math.ceil(left).toLocaleString("ru-RU")+" опыта":"Максимальный уровень";
     find(".bn-prize").hidden=!user||!next;
     find(".bn-prize span").textContent="+"+next;
@@ -96,15 +98,14 @@
         </div>
         <div class="bn-grid">
           <section class="bn-day bn-feature">
-            <img class="bn-art" src="assets/bonuses/Daily_Gift.webp" alt="">
-            <h2>Ежедневный <em>бонус</em></h2>
+            <img class="bn-art" src="assets/bonuses/Durov_Day.webp" alt="">
+            <h2>Ежедневный бонус</h2>
             <div class="bn-value"><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"> <small>раз в 24 часа</small></div>
             <button type="button"></button>
           </section>
           <section class="bn-promo bn-feature">
             <img class="bn-art" src="assets/bonuses/Bitcoin.webp" alt="">
             <h2>Активируй <em>промокод</em></h2>
-            <p>Нашёл промокод? Действуй!</p>
             <form><input placeholder="Введите промокод" aria-label="Промокод" maxlength="32" autocomplete="off" spellcheck="false"><button></button></form>
           </section>
           <section class="bn-levels">
@@ -119,9 +120,9 @@
         </div>
         <p role="status"></p>
         <div class="bn-tasks" hidden></div>
-        <div class="bn-extras">${extras.map(([name,body,art])=>`
+        <div class="bn-extras"><h2 class="bn-soon">Скоро</h2>${extras.map(([name,body,art])=>`
           <article><img class="bn-art" src="assets/bonuses/${art}.webp" alt="">
-            <span>Скоро</span><h2>${name}</h2><p>${body}</p>
+            <h2>${name}</h2><p>${body}</p>
           </article>`).join("")}</div>`;
       const tabs=find(".bn-tabs");
       Array.from(tabs.children).forEach((tab,i)=>tab.onclick=()=>{
