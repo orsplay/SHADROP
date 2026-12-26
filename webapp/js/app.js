@@ -51,6 +51,10 @@ const labels = {
    НИЖНЯЯ НАВИГАЦИЯ
 ======================================== */
 
+document.querySelector('#bannerTrack .sd-banner-slide:nth-child(2) button')?.addEventListener('click',()=>{
+  document.querySelector('.nav-item[data-page="bonuses"]').click();
+});
+
 function moveIndicator(activeButton) {
   if (!nav || !navIndicator || !activeButton) return;
 
@@ -395,6 +399,9 @@ async function showSelectedPage(page) {
 
   /* ===== ПОКАЗЫВАЕМ НУЖНЫЙ КОНТЕЙНЕР ===== */
 
+  const bonuses=getPageContainer("bonusesPageContainer");
+  bonuses.hidden=page!=="bonuses";
+  if(!bonuses.hidden)window.showBonuses(bonuses);
   const inProfile = page === 'profile' || profileTemplates.has(page);
   profileContainer.hidden = !inProfile;
   casesContainer.hidden = page !== 'cases';
@@ -601,7 +608,7 @@ if (inProfile) {
   ======================================== */
 
   // Для games отображается исходная главная.
-  // Вкладку bonuses подключим позднее.
+
 
 }
 

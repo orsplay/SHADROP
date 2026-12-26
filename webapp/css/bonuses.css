@@ -1,0 +1,38 @@
+.bn-page{margin:8px auto 36px;color:#fff;font:500 14px/1.45 Onest,sans-serif}
+.bn-page h1,.bn-page h2{margin:0;font:700 17px/1.35 Unbounded,sans-serif}
+.bn-page h1{color:#ffcd00;margin-bottom:16px;text-transform:uppercase}
+.bn-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bn-grid>section{min-width:0;background:#171b25;border:1px solid #ffffff0b;border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.bn-grid .bn-day{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 87% 45%,#77501255,transparent 58%),linear-gradient(115deg,#191d27,#27231c);border-color:#ffcd0029}
+.bn-art{position:absolute;width:33%;max-width:176px;right:4%;top:46%;transform:translateY(-50%) rotate(12deg);filter:drop-shadow(0 10px 24px #ffae0036);z-index:-1}
+.bn-day h2{max-width:68%}
+.bn-page p{margin:0;color:#aab3c7}
+.bn-page .bn-value{display:flex;align-items:center;gap:8px;font:700 32px Unbounded,sans-serif;margin:4px 0}
+.bn-value img{width:32px}
+.bn-page button{border:none;background:#ffcd00;color:#111419;border-radius:24px;min-height:44px;padding:0 20px;font:600 12px "Science Gothic",sans-serif;text-transform:uppercase;cursor:pointer}
+.bn-day button{align-self:flex-start;min-width:154px;margin-top:auto}
+.bn-page button:disabled{background:#303644;color:#bec6d6;cursor:default}
+.bn-head{display:flex;align-items:center;gap:15px}
+.bn-head .lv-badge{width:48px}
+.bn-page progress{width:100%;height:7px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#323746;accent-color:#ffcd00}
+.bn-page progress::-webkit-progress-bar{background:#323746}
+.bn-page progress::-webkit-progress-value{background:#ffcd00;border-radius:8px}
+.bn-page .bn-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:auto}
+.bn-page .bn-details{background:none;color:#ffcd00;padding:0;font:650 14px Onest,sans-serif;text-transform:none}
+.bn-grid .bn-promo{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:20px}
+.bn-promo form{display:flex;gap:10px;width:min(52%,540px)}
+.bn-page input{width:100%;min-width:0;background:#242a37;color:white;border:1px solid #ffffff0a;border-radius:14px;padding:0 15px;font:550 16px Onest,sans-serif}
+.bn-page input:focus{outline:2px solid #ffcd00}
+.bn-page [role=status]:not(:empty){margin-top:14px;color:#ffda50}
+@media(max-width:800px){
+ .bn-grid{grid-template-columns:1fr;gap:12px}
+ .bn-grid>section{padding:16px;gap:8px;border-radius:20px}
+ .bn-page h2{font-size:15px}.bn-page{padding-bottom:68px}
+ .bn-grid .bn-promo{flex-direction:column;align-items:stretch;gap:14px}
+ .bn-promo form{width:100%}
+ .bn-page button{padding-inline:14px;font-size:11px}
+ .bn-page .bn-details{padding:0}
+ .bn-day p{max-width:62%}
+ .bn-art{right:1%}
+}
+@media(max-width:390px){.bn-promo form{flex-direction:column}.bn-page input{height:44px}}

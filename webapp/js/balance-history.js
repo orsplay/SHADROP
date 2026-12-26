@@ -1,6 +1,6 @@
 (() => {
   const names = {
-    admin_credit:"Начисление", level_reward:"Награда за уровень", sale:"Продажа подарка",
+    admin_credit:"Начисление", level_reward:"Ежедневный бонус", level_up:"Награда за уровни", promo:"Промокод", sale:"Продажа подарка",
     gram_in:"Пополнение · GRAM", stars_refund:"Возврат · Stars", stars_in:"Пополнение · Stars", gift_in:"Внесён подарок", nft_in:"Внесён NFT",
     gram_out:"Вывод · GRAM", stars_out:"Вывод · Stars", gift_out:"Вывод подарка", nft_out:"Вывод NFT"
   };

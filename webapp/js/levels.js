@@ -74,9 +74,11 @@
     goal=threshold(level+1)-threshold(level);
     xp=level===cap ? goal : spent-threshold(level);
   }
+  let claimedLevel=1;
   let spent=0,nextAt=0,offset=0,busy=false,timer;
   document.addEventListener("levels:sync",({detail})=>{
     const changed=nextAt!==detail.nextAt;
+    claimedLevel=detail.claimedLevel??1;
     nextAt=detail.nextAt;
     offset=detail.now-Date.now();
     if(changed) refresh(level);
@@ -247,5 +249,16 @@
   document.addEventListener("upgrade:completed", awardXP);
   document.addEventListener("case:completed", awardXP);
 
-  window.ShadropLevels = {render,paint};
+  function bonusInfo(badge){
+    if(badge.dataset.level!==String(level)){
+      styleBadge(badge,level);
+      badge.dataset.level=level;
+    }
+    const prize=n=>Math.round(daily[tier(n)]/2);
+    let available=0;
+    for(let n=claimedLevel+1;n<=level;n++)available+=prize(n);
+    return {level,rank:frames[tier(level)][2],stars:daily[tier(level)],seconds:remaining(),
+      available,next:level<cap?prize(level+1):0,progress:xp/goal,left:goal-xp};
+  }
+  window.ShadropLevels = {render,paint,bonusInfo};
 })();
