@@ -33,10 +33,9 @@
 .bn-day button{width:48%;max-width:226px}
 .bn-page input{width:100%;min-width:0;box-sizing:border-box;background:#ffffff03;color:white;border:1px solid #ffffff33;border-radius:26px;padding:0 16px;font:500 16px Onest,sans-serif;height:44px}
 .bn-page input:focus{outline:2px solid var(--yellow)}
-.bn-levels,.bn-head,.bn-links{display:flex;align-items:center;gap:14px}
-.bn-levels{grid-column:1/-1;gap:32px}
+.bn-head,.bn-links{display:flex;align-items:center;gap:14px}
+.bn-levels{grid-column:1/-1;align-items:center;scroll-margin-block:110px}
 .bn-head .lv-badge{width:48px}
-.bn-track{flex:1}
 .bn-page progress{width:100%;height:7px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#323746;accent-color:var(--yellow)}
 .bn-page progress::-webkit-progress-bar{background:#323746}
 .bn-page progress::-webkit-progress-value{background:var(--yellow);border-radius:8px}
@@ -51,17 +50,10 @@
 .bn-extras span{margin-bottom:8px;padding:4px 10px;color:#e3e7f2;background:#ffffff10;border-radius:20px;font-size:12px}
 .bn-extras h2,.bn-extras p{max-width:65%}
 .bn-extras h2{text-transform:uppercase;font-size:clamp(17px,1.7vw,22px)}
-.bn-tasks article{display:grid;grid-template-columns:1fr auto;gap:14px}
-.bn-tasks progress{grid-column:1/-1}
-.bn-tasks b{color:var(--yellow)}
-@media(max-width:980px){
- .bn-levels{flex-wrap:wrap;justify-content:space-between;gap:10px}
- .bn-track{order:3;flex:0 0 100%}
-}
 @media(max-width:800px){
  .bn-page{--space:12px;padding-bottom:70px;font-size:13px}
  .bn-tabs{margin-bottom:14px}
- .bn-grid,.bn-tasks,.bn-extras{grid-template-columns:minmax(0,1fr)}
+ .bn-grid{grid-template-columns:minmax(0,1fr)}
  .bn-page .bn-feature,.bn-page article,.bn-grid .bn-levels{padding:18px;border-radius:20px;min-height:0}
  .bn-page .bn-feature{gap:12px;min-height:180px}
  .bn-page button{padding-inline:12px;font-size:11px;min-height:40px}
@@ -78,14 +70,12 @@
  .bn-feature .bn-art{max-width:198px;right:-5%;bottom:-14%}
  .bn-page .bn-promo h2{font-size:clamp(13px,4vw,17px)}
  .bn-promo form{margin-top:8px}
- .bn-extras .bn-art{right:0;bottom:-6%;max-height:105%}
+
  .bn-value{font-size:17px}
  .bn-value small{font-size:12px}
- .bn-levels{display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch}
- .bn-track{order:0}
- .bn-links{justify-content:space-between}
+
  .bn-head .lv-badge{width:40px}
- .bn-extras article{min-height:130px}
+
  .bn-extras span{margin:0}
 }
 @media(max-width:360px){.bn-page .bn-feature{padding:14px}.bn-feature h2{font-size:13px}.bn-value small{font-size:10px}.bn-value{gap:2px}.bn-page button{font-size:10px}}
@@ -111,4 +101,68 @@
  .bn-stage>img:nth-of-type(3){left:17%}
  .bn-stage>img:nth-of-type(4){right:17%}
  .bn-stage>img:last-child{width:29%;left:35.5%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bn-stage>img{animation:pf-float 2.4s ease-in-out infinite alternate}
+ .bn-stage>img:nth-of-type(2){animation-delay:-2.7s}
+ .bn-stage>img:nth-of-type(3){animation-delay:-1.6s}
+ .bn-stage>img:nth-of-type(4){animation-delay:-3.8s}
+ .bn-stage>img:last-child{animation-duration:2.8s;animation-delay:-.8s}
+}
+.bn-day .bn-art{transform:rotate(12deg);right:-2%;bottom:-10%;width:48%}
+.bn-grid .bn-levels{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 30px;background:radial-gradient(ellipse at 2% 5%,#34405a80,transparent 58%),linear-gradient(125deg,#191f2c,#151923);border-color:#ffffff12}
+.bn-head{grid-row:1/3}
+.bn-head .lv-badge{filter:drop-shadow(0 4px 11px #0005)}
+.bn-rank{margin-top:5px!important}
+.bn-links{grid-area:1/3/3/4}
+.bn-track>div,.bn-prize{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bn-track progress{display:block;margin-top:8px}
+.bn-percent{color:var(--yellow)}
+.bn-prize{color:#c1cada;font-size:13px}
+.bn-prize b,.bn-task-action b{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:4px 9px;border-radius:10px;font:700 14px Onest,sans-serif;background:#ffcd0012;border:1px solid #ffcd0026;color:#ffdb58}
+.bn-prize img,.bn-task-action img{width:16px}
+.bn-tasks{grid-template-columns:1fr;gap:10px}
+.bn-tasks article{scroll-margin-block:110px;padding:0;border-radius:18px}
+.bn-tasks article:first-child{border-color:#ffcd0033;background:linear-gradient(110deg,#28251c,#171b25 60%)}
+.bn-tasks summary{display:flex;align-items:center;gap:16px;padding:16px 21px;cursor:pointer;list-style:none}
+.bn-tasks summary::-webkit-details-marker{display:none}
+.bn-tasks .lv-badge{width:42px}
+.bn-goal,.bn-task-action{display:grid;gap:5px}
+.bn-goal{flex:1}
+.bn-goal strong{font:650 14px Unbounded,sans-serif}
+.bn-goal small{font-size:13px}
+.bn-goal progress{max-width:320px;height:5px}
+.bn-task-action{justify-items:end}
+.bn-task-action>span{display:flex;align-items:center;gap:8px;background:#ffffff0b;border:1px solid #ffffff0f;color:#dee2ec;padding:5px 10px;border-radius:10px;font-size:12px}
+.bn-task-action i{width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 1px 3px 0}
+.bn-tasks details[open] i{transform:rotate(225deg);margin-top:4px}
+.bn-tasks details p{padding:0 20px 16px;max-width:780px}
+@media(max-width:980px){
+ .bn-grid .bn-levels{grid-template-columns:minmax(0,1fr) auto;gap:14px}
+ .bn-head{grid-area:1/1/2/3}
+ .bn-track{grid-area:2/1/3/3}
+ .bn-prize{grid-area:3/1/4/3}
+ .bn-links{grid-area:4/1/5/3;justify-content:space-between;border-top:1px solid #ffffff0e;padding-top:8px}
+ .bn-page .bn-details{min-height:32px}
+}
+@media(max-width:800px){
+ .bn-extras{gap:10px}
+ .bn-extras article{min-height:184px;justify-content:flex-start;padding:14px;gap:5px}
+ .bn-extras h2,.bn-extras p{max-width:100%}
+ .bn-extras h2{font-size:clamp(11px,3.15vw,15px)}
+ .bn-extras p{font-size:12px;line-height:1.2}
+ .bn-extras span{font-size:10px;padding:3px 8px}
+ .bn-extras .bn-art{width:110px;max-height:105px;right:-5px;bottom:-13px}
+ .bn-tasks summary{gap:10px;padding:12px}
+ .bn-tasks .lv-badge{width:34px}
+ .bn-goal strong{font:700 14px Onest,sans-serif}
+ .bn-goal small,.bn-task-action>span{font-size:11px}
+ .bn-tasks details p{padding:0 12px 14px}
+ .bn-day .bn-art{bottom:-6%;max-width:180px}
+}
+@media(max-width:360px){
+ .bn-extras article{padding:11px}
+ .bn-grid .bn-levels{padding:14px}
+ .bn-page .bn-details{font-size:12px}
+ .bn-tasks summary{gap:8px}
 }

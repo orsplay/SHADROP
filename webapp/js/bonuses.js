@@ -14,9 +14,12 @@
     const {level,rank,stars,left,progress,available,next,seconds}=ShadropLevels.bonusInfo(find(".lv-badge"));
     find(".bn-value span").textContent=stars;
     find(".bn-rank").textContent=rank+" · "+level+" ур.";
-    find("progress").value=progress;
+    find(".bn-track progress").value=progress;
+    find(".bn-percent").textContent=user?Math.floor(progress*100)+"%":"";
     find(".bn-next").textContent=!user?"Войди, чтобы увидеть свой прогресс":next?
-      "За уровень "+(level+1)+" — "+next+" ⭐ · Осталось "+Math.ceil(left).toLocaleString("ru-RU")+" опыта":"Максимальный уровень";
+      "До уровня "+(level+1)+" ещё "+Math.ceil(left).toLocaleString("ru-RU")+" опыта":"Максимальный уровень";
+    find(".bn-prize").hidden=!user||!next;
+    find(".bn-prize span").textContent="+"+next;
     const day=find(".bn-day button"), claim=find(".bn-claim"),promo=find("form button");
     const paused=wallet.getRules().daily===false;
     day.disabled=pending||!!user&&(paused||seconds>0);
@@ -28,13 +31,28 @@
     promo.textContent="Применить";
     find("input").required=!!user;
     const tasks=find(".bn-tasks");
-    if(tasks.dataset.level!==level+":"+progress){
-      tasks.dataset.level=level+":"+progress;
+    const key=[level,progress,!!user].join(":");
+    if(tasks.dataset.level!==key){
+      tasks.dataset.level=key;
       tasks.replaceChildren();
-      for(const {number,reward,progress} of ShadropLevels.goals()){
+      for(const goal of ShadropLevels.goals()){
+        const {number,reward,rank}=goal;
         const row=document.createElement("article");
-        row.innerHTML=`<strong>Достигни уровня ${number}</strong><b>+${reward} ⭐</b>
-          <progress aria-label="Прогресс до уровня ${number}" max="1" value="${progress}"></progress>`;
+        const current=number===level+1;
+        row.innerHTML=`<details name="bonus-goals">
+          <summary>
+            <span class="lv-badge" aria-hidden="true"></span>
+            <span class="bn-goal"><strong>Достигни уровня ${number}</strong>
+              <small>${current?"Текущая цель":"После уровня "+(number-1)}</small>
+              ${current?'<progress max="1" value="'+progress+'" aria-label="Прогресс задания"></progress>':""}
+            </span>
+            <span class="bn-task-action"><b>+${reward}<img src="assets/icons/telegram-star.png" alt="звёзд"></b>
+              <span>Условия <i></i></span>
+            </span>
+          </summary>
+          <p>Ранг «${rank}». ${user?"Осталось набрать "+goal.left.toLocaleString("ru-RU")+" опыта.":"Войди, чтобы увидеть свой прогресс."} Награду можно забрать один раз в блоке «Награды за уровни».</p>
+        </details>`;
+        ShadropLevels.styleBadge(row.querySelector(".lv-badge"),number);
         tasks.append(row);
       }
       if(!tasks.childElementCount)tasks.textContent="Достигнут максимальный уровень";
@@ -78,7 +96,7 @@
         </div>
         <div class="bn-grid">
           <section class="bn-day bn-feature">
-            <img class="bn-art" src="assets/bonuses/Gold_Dust.webp" alt="">
+            <img class="bn-art" src="assets/bonuses/Daily_Gift.webp" alt="">
             <h2>Ежедневный <em>бонус</em></h2>
             <div class="bn-value"><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"> <small>раз в 24 часа</small></div>
             <button type="button"></button>
@@ -91,7 +109,11 @@
           </section>
           <section class="bn-levels">
             <div class="bn-head"><span class="lv-badge"></span><div><h2>Награды за уровни</h2><p class="bn-rank"></p></div></div>
-            <div class="bn-track"><progress max="1" aria-label="Прогресс уровня"></progress><p class="bn-next"></p></div>
+            <div class="bn-track">
+              <div><p class="bn-next"></p><b class="bn-percent"></b></div>
+              <progress max="1" aria-label="Прогресс уровня"></progress>
+            </div>
+            <div class="bn-prize">За следующий уровень <b><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"></b></div>
             <div class="bn-links"><button class="bn-claim" type="button"></button><button type="button" class="bn-details">Все уровни →</button></div>
           </section>
         </div>

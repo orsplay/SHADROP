@@ -253,7 +253,7 @@
   function goals(){
     return Array.from({length:Math.min(5,cap-level)},(_,i)=>{
       const number=level+i+1;
-      return {number,reward:prize(number),progress:xp/(threshold(number)-threshold(level))};
+      return {number,reward:prize(number),rank:frames[tier(number)][2],left:Math.ceil(threshold(number)-spent)};
     });
   }
   function bonusInfo(badge){
@@ -267,5 +267,5 @@
     return {level,rank:frames[tier(level)][2],stars:daily[tier(level)],seconds:remaining(),
       available,next:level<cap?prize(level+1):0,progress:xp/goal,left:goal-xp};
   }
-  window.ShadropLevels = {render,paint,bonusInfo,goals};
+  window.ShadropLevels = {render,paint,bonusInfo,goals,styleBadge};
 })();
