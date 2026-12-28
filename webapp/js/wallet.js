@@ -42,8 +42,8 @@
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
       <div class="wc-request" role="status" hidden>
-        <img src="assets/icons/gramm.png" alt="">
-        <div><strong></strong><small></small></div>
+        <strong></strong>
+        <div><small></small><span></span></div>
         <b></b>
       </div>
       </div>
@@ -155,13 +155,14 @@
     <form method="dialog">
       <h2 id="wc-gram-confirm-title">Подтвердите вывод</h2>
       <button autofocus value="cancel" aria-label="Отмена">×</button>
-      <div><span></span><code dir="ltr"></code></div>
+      <div><code dir="ltr"></code><span></span></div>
       <button value="send">Вывести</button>
     </form>`;
   document.body.append(confirmBox);
   let confirming=false;
+  const gramAmount=nano=>String(nano/1e9).replace(".",",")+" GRAM";
   function confirmPayout(q,full){
-    confirmBox.querySelector("span").textContent=String(q.nano/1e9).replace(".",",")+" GRAM";
+    confirmBox.querySelector("span").textContent=gramAmount(q.nano);
     confirmBox.querySelector("code").textContent=shortAddress(full);
     confirmBox.returnValue="";
     confirmBox.showModal();
@@ -182,7 +183,9 @@
     if(entry){
       requestCard.dataset.state=entry.status;
       requestCard.querySelector("strong").textContent="Заявка №"+entry.ref.slice(1);
-      requestCard.querySelector("small").textContent=(submitted?.ref===entry.ref?submitted.amount:entry.title)+" · "+new Date(entry.created_at).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+      const details=submitted?.ref===entry.ref?submitted:null;
+      requestCard.querySelector("span").textContent=details?.amount||entry.title;
+      requestCard.querySelector("small").textContent=details?.address||new Date(entry.created_at).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
       requestCard.querySelector("b").textContent=states[entry.status]||"Уточняем";
     }
     preview();
@@ -230,7 +233,7 @@
       retry=null;
       if(visible()){
         input.value="";
-        submitted={ref:"w"+data.id,amount:String(q.nano/1e9).replace(".",",")+" GRAM"};
+        submitted={ref:"w"+data.id,amount:gramAmount(q.nano),address:shortAddress(full)};
         showRequest({...submitted,status:"pending",created_at:Date.now()});
         trackRequest();
       }
