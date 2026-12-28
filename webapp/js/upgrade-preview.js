@@ -60,7 +60,14 @@
     }
     const units=n=>Math.round(n*3);
     const exact=n=>units(n)/3;
-    const readAmount=field=>exact(unit.raw(field.valueAsNumber));
+    // Keep round-trips from the three-decimal input. Otherwise round down to whole thirds.
+    function amountInStars(value,rate){
+      const raw=value*100/rate;
+      const nearest=exact(raw);
+      return Number((nearest*rate/100).toFixed(3))===value ? nearest : Math.floor(raw*3)/3;
+    }
+    const readAmount=field=>amountInStars(field.valueAsNumber,unit.units[unit.code][2]);
+    const inputAmount=n=>unit.convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3,useGrouping:false});
     const all=document.createElement("button");
     all.type="button";
     all.textContent="Всё";
@@ -77,7 +84,7 @@
         field.inputMode="decimal";
       }
       stakeInput.min=unit.convert(1/3);
-      stakeInput.placeholder="От "+unit.value(1/3);
+      stakeInput.placeholder="От "+inputAmount(1/3);
       find('label[for="stake-value"]').textContent="Ставка · "+unit.name;
       find('label[for="reward-value"]').textContent="Выигрыш · "+unit.name;
       stars.title="Выигрыш · "+unit.name;
@@ -89,19 +96,18 @@
     function refreshWallet() {
       const balance = available();
       page.querySelectorAll("[data-funds]").forEach(node => {
-        node.replaceChildren(unit.funds(balance), createStar());
+        node.replaceChildren(inputAmount(balance), createStar());
       });
       all.disabled=balance<=0;
       stakeInput.max = unit.convert(balance);
       const stake=readAmount(stakeInput);
-      stakeInput.setCustomValidity(stakeInput.value && unit.convert(stake)!==stakeInput.valueAsNumber ?
-        "Ближайшая сумма: "+unit.value(stake) : "");
+
       page.querySelectorAll("[data-amount]").forEach(button => {
         button.disabled = Number(button.dataset.amount) > balance;
       });
       const apply = stakeDialog.querySelector(".stake-apply");
-      apply.disabled = !stakeInput.validity.valid;
-      apply.textContent = !balance || readAmount(stakeInput) > balance
+      apply.disabled = !stakeInput.validity.valid || !(stake>0 && stake<=balance);
+      apply.textContent = !balance || stakeInput.validity.rangeOverflow
         ? "Недостаточно средств" : "Выбрать сумму";
     }
     refreshWallet();
@@ -114,7 +120,7 @@
     function syncAmount(row,reset){
       const input=row.querySelector("input");
       input.max=unit.convert(available());
-      row.querySelector("small").textContent="Макс. "+unit.value(available());
+      row.querySelector("small").textContent="Макс. "+inputAmount(available());
       row.querySelector("img").src=unit.icon();
       if(reset){
         input.removeAttribute("aria-invalid");
@@ -126,7 +132,7 @@
       if(!input.validity.valid)return NaN;
       if(!input.value)return 0;
       const n=input.valueAsNumber===unit.convert(available())?available():readAmount(input);
-      return n<=available()&&n>=0&&unit.convert(n)===input.valueAsNumber?n:NaN;
+      return n<=available() && (n>0 || input.valueAsNumber===0) ? n : NaN;
     }
     const mobileRow=amountRow();
     inventory.querySelector(".stake-open").after(mobileRow);
@@ -243,7 +249,7 @@
         const items=window.ShadropProfileData.state.items;
         const source=gifts[0],currency=unit.name;
         root.inert=spinning;
-        const amount=unit.convert(available()).toLocaleString("ru-RU",{maximumFractionDigits:1});
+        const amount=inputAmount(available());
         if(balance.dataset.currency!==currency||balance.dataset.displayAmount!==amount){
           balance.dataset.currency=currency;
           balance.dataset.displayAmount=amount;
@@ -373,11 +379,6 @@
     };
     stakeDialog.querySelector("[data-stake-close]").onclick = () => stakeDialog.close();
     stakeInput.addEventListener("input", refreshWallet);
-    rewardInput.addEventListener("input",()=>{
-      const amount=readAmount(rewardInput);
-      rewardInput.setCustomValidity(rewardInput.value && unit.convert(amount)!==rewardInput.valueAsNumber ?
-        "Ближайшая сумма: "+unit.value(amount) : "");
-    });
     find(".stake-options").addEventListener("click", event => {
       if (!event.target.dataset.amount) return;
       stakeInput.value = unit.convert(+event.target.dataset.amount);
@@ -608,7 +609,6 @@
       if (!starMode()) return open(1);
       rewardInput.min = unit.convert(gifts[0].price + 1);
       rewardInput.max = unit.convert(maxReward());
-      rewardInput.setCustomValidity("");
       rewardInput.value = unit.convert(gifts[1].price);
       rewardDialog.showModal();
     });
@@ -729,10 +729,9 @@
 
     document.addEventListener("currency:changed",({detail})=>{
       const values=[stakeInput,rewardInput].map(field=>field.value ?
-        exact(Number(field.value.replace(",","."))*100/detail.previousRate) : null);
+        amountInStars(field.valueAsNumber,detail.previousRate) : null);
       fields();
       desk?.paint();
-      rewardInput.setCustomValidity("");
       if(gifts[0]){
         rewardInput.min=unit.convert(gifts[0].price+1);
         rewardInput.max=unit.convert(maxReward());
