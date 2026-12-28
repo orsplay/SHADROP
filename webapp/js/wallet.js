@@ -41,6 +41,11 @@
       <small class="wc-payout-info" hidden></small>
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
+      <div class="wc-request" role="status" hidden>
+        <img src="assets/icons/gramm.png" alt="">
+        <div><strong></strong><small></small></div>
+        <b></b>
+      </div>
       </div>
       <aside class="wallet-site">
         <div class="site-heading"><strong></strong></div>
@@ -144,27 +149,99 @@
     const cost=Math.floor(thirds/3)+(thirds%3===1?"⅓":thirds%3===2?"⅔":"");
     return {rate,nano,thirds,cost};
   }
+  const confirmBox=document.createElement("dialog");
+  confirmBox.className="wc-confirm";
+  confirmBox.setAttribute("aria-labelledby","wc-confirm-title");
+  confirmBox.innerHTML=`
+    <form method="dialog">
+      <h2 id="wc-confirm-title">Подтвердить вывод</h2>
+      <strong><img src="assets/icons/gramm.png" alt=""><span></span></strong>
+      <label>Адрес получателя</label>
+      <code></code>
+      <div>В резерв <b></b></div>
+      <div>Комиссия сети <b>За счёт SHADROP</b></div>
+      <footer><button autofocus value="cancel">Отмена</button><button value="send">Вывести</button></footer>
+    </form>`;
+  document.body.append(confirmBox);
+  let confirming=false;
+  function confirmPayout(q,full){
+    confirmBox.querySelector("span").textContent=String(q.nano/1e9).replace(".",",")+" GRAM";
+    confirmBox.querySelector("code").textContent=full;
+    confirmBox.querySelector("b").textContent=q.cost+" ★";
+    confirmBox.returnValue="";
+    confirmBox.showModal();
+    confirming=true;
+    return new Promise(resolve=>confirmBox.addEventListener("close",()=>{
+      confirming=false;
+      resolve(confirmBox.returnValue==="send");
+    },{once:true}));
+  }
+
+  const requestCard=find(".wc-request");
+  const states={pending:"В очереди",processing:"В работе",paid:"Выплачено",rejected:"Отклонено",cancelled:"Отменено"};
+  const onWithdraw=()=>out&&method==="GRAM"&&form.isConnected&&!form.closest("[hidden]");
+  let pollTimer,pollVersion=0,active=false,submitted;
+  function showRequest(entry){
+    active=entry?.status==="pending"||entry?.status==="processing";
+    requestCard.hidden=!entry;
+    if(entry){
+      requestCard.dataset.state=entry.status;
+      requestCard.querySelector("strong").textContent="Заявка №"+entry.ref.slice(1);
+      requestCard.querySelector("small").textContent=(submitted?.ref===entry.ref?submitted.amount:entry.title)+" · "+new Date(entry.created_at).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+      requestCard.querySelector("b").textContent=states[entry.status]||"Уточняем";
+    }
+    preview();
+  }
+  async function trackRequest(){
+    clearTimeout(pollTimer);
+    const version=++pollVersion;
+    if(!onWithdraw())return;
+    if(!document.hidden){
+      try{
+        const {entries}=await wallet.request({action:"wallet",filter:"out"});
+        if(version!==pollVersion||!onWithdraw())return;
+        const entry=entries.find(e=>e.kind==="withdrawal"&&e.title==="GRAM");
+        if(active&&submitted&&(!entry||Number(entry.ref.slice(1))<Number(submitted.ref.slice(1))))throw Error();
+        const wasActive=active;
+        showRequest(entry);
+        if(wasActive&&!active)wallet.sync();
+      }catch{
+        if(version!==pollVersion||!onWithdraw())return;
+        if(!requestCard.hidden)requestCard.querySelector("b").textContent="Уточняем";
+      }
+    }
+    if(active)pollTimer=setTimeout(trackRequest,5000);
+  }
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&onWithdraw())trackRequest();});
+
   async function withdrawGram(){
     const q=payout(),a=tonAccount;
     if(invoicing||!q||a?.chain!=="-239"||q.thirds>Math.round(stars()*3))return;
     const full=window.TON_CONNECT_UI.toUserFriendlyAddress(a.address,false);
-    if(!confirm("Вывести "+q.nano/1e9+" GRAM на адрес\n"+full+"?\n\nВ резерв уйдёт "+q.cost+" ★. Комиссию оплачивает SHADROP. Проверь адрес перед подтверждением."))return;
-    if(a.address!==tonAccount?.address||q.rate!==currency.tonMicro())return;
+    if(active||confirming||!(await confirmPayout(q,full)))return;
+    if(!onWithdraw()||active||invoicing)return;
+    if(a.address!==tonAccount?.address||tonAccount.chain!=="-239"||q.rate!==currency.tonMicro()||q.nano!==payout()?.nano||q.thirds>Math.round(stars()*3)){
+      status.textContent="Данные изменились. Проверь сумму и адрес ещё раз.";
+      return;
+    }
     const key=[a.address,q.nano,q.rate].join("/");
     if(retry?.key!==key)retry={key,id:crypto.randomUUID()};
     invoicing=true;
     preview();
-    const visible=()=>out&&method==="GRAM"&&form.isConnected;
+    const visible=onWithdraw;
     try{
       const data=await wallet.request({action:"gram_withdraw",request:retry.id,nano:q.nano,rate:q.rate,recipient:a.address,chain:a.chain});
       if(!data.id)throw Error();
       retry=null;
       if(visible()){
         input.value="";
-        status.textContent="Заявка №"+data.id+" принята. Статус в истории кошелька.";
+        submitted={ref:"w"+data.id,amount:String(q.nano/1e9).replace(".",",")+" GRAM"};
+        showRequest({...submitted,status:"pending",created_at:Date.now()});
+        trackRequest();
       }
       await wallet.sync();
     }catch(error){
+      if(visible()&&error.message==="active")trackRequest();
       if(error.message==="rate")document.dispatchEvent(new Event("rates:refresh"));
       if(visible())status.textContent=({active:"У тебя уже есть заявка. Проверь историю.",funds:"Недостаточно средств",rate:"Курс обновился. Проверь сумму ещё раз.",self:"Подключи другой кошелёк получателя.",closed:"Вывод недоступен","payout unavailable":"Вывод временно отключён"})[error.message]||"Не удалось подтвердить заявку. Проверь историю перед повтором.";
     }finally{invoicing=false;preview();}
@@ -228,7 +305,7 @@
       const q=payout(),enough=q&&q.thirds<=Math.round(stars()*3);
       payoutInfo.textContent=!currency.tonMicro()?"Обновляем курс…":tonAccount&&tonAccount.chain!=="-239"?"Подключи основную сеть TON":
         q?(enough?"К списанию "+q.cost+" ★ · Комиссия за наш счёт":"Недостаточно средств"):"От 0,1 GRAM за заявку";
-      submit.disabled=invoicing||!enough||tonAccount?.chain!=="-239";
+      submit.disabled=invoicing||active||!enough||tonAccount?.chain!=="-239";
       submit.textContent=invoicing?"Обрабатываю…":"Вывести";
       return;
     }
@@ -253,6 +330,11 @@
   function drawForm(reset=true){
     window.ShadropStories?.stop();
     deposit.stop();
+    clearTimeout(pollTimer);
+    pollVersion++;
+    requestCard.hidden=true;
+    active=false;
+    if(out&&method==="GRAM")trackRequest();
     submit.hidden=isGift()&&!out;
     find(".wallet-site").hidden=submit.hidden;
     status.textContent="";
