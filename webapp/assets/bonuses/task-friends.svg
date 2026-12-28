@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="blue" cx="30%" cy="17%" r="90%">
+      <stop offset="0%" stop-color="#ddffff"/>
+      <stop offset="31%" stop-color="#69dfff"/>
+      <stop offset="64%" stop-color="#2096fb"/>
+      <stop offset="90%" stop-color="#1351ca"/>
+      <stop offset="100%" stop-color="#153990"/>
+    </radialGradient>
+    <radialGradient id="ice" cx="30%" cy="17%" r="90%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="31%" stop-color="#e2f9ff"/>
+      <stop offset="64%" stop-color="#aecbff"/>
+      <stop offset="90%" stop-color="#729deb"/>
+      <stop offset="100%" stop-color="#4266c2"/>
+    </radialGradient>
+  </defs>
+  <path fill="#18339a" d="M66 44Q91 47 91 71C91 83 44 82 43 71Q44 48 66 44"/>
+  <path fill="url(#ice)" d="M66 41Q90 44 90 68C90 80 43 79 42 68Q43 45 66 41"/>
+  <circle cx="66" cy="27" r="15" fill="url(#ice)"/>
+  <path fill="#192d87" d="M36 51C17 51 4 67 5 80Q6 90 36 90T67 80C68 67 55 51 36 51"/>
+  <path fill="url(#blue)" d="M36 48C17 48 4 64 5 77Q6 87 36 87T67 77C68 64 55 48 36 48"/>
+  <ellipse cx="36" cy="51" rx="14" ry="5" fill="#122385" opacity=".3"/>
+  <circle cx="36" cy="31" r="20" fill="#1e419d"/>
+  <circle cx="36" cy="29" r="20" fill="url(#blue)"/>
+  <path d="M22 22q3-7 11-9M11 70q2-9 10-13" stroke="white" opacity=".7" stroke-width="3" stroke-linecap="round" fill="none"/>
+</svg>

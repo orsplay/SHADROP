@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <radialGradient id="gold" cx="30%" cy="17%" r="90%">
+      <stop offset="0%" stop-color="#ffffdc"/>
+      <stop offset="31%" stop-color="#fff064"/>
+      <stop offset="64%" stop-color="#ffb50b"/>
+      <stop offset="90%" stop-color="#ed6400"/>
+      <stop offset="100%" stop-color="#a73e06"/>
+    </radialGradient>
+    <radialGradient id="gem" cx="30%" cy="17%" r="90%">
+      <stop offset="0%" stop-color="#ffcbd9"/>
+      <stop offset="31%" stop-color="#ff6194"/>
+      <stop offset="64%" stop-color="#e71b54"/>
+      <stop offset="90%" stop-color="#930936"/>
+      <stop offset="100%" stop-color="#690334"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-7 48 48)">
+    <path fill="#a24300" d="M6 31L31 48L48 15L65 48L90 31L79 80Q48 90 17 80Z"/>
+    <path fill="url(#gold)" stroke="#ffd248" stroke-width="2" d="M6 26L30 43L48 11L66 43L90 26L78 72Q48 83 18 72Z"/>
+    <circle cx="48" cy="13" r="8" fill="url(#gold)"/>
+    <circle cx="9" cy="27" r="7" fill="url(#gold)"/>
+    <circle cx="87" cy="27" r="7" fill="url(#gold)"/>
+    <path d="M21 71Q48 79 75 71" stroke="#ac4a00" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M21 69Q48 77 75 69" stroke="url(#gold)" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M21 66Q48 74 75 66" stroke="#fff4a8" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M48 33L59 47L48 61L37 47Z" fill="url(#gem)" stroke="#fff2a3" stroke-width="3"/>
+  </g>
+</svg>

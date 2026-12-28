@@ -133,12 +133,22 @@
     find("input").required=!!user;
   }
   const taskIcons={
-    invite:"M16 21v-2a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6m-3-3h6",
-    profile:"M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0",
-    wallet:"M3 7h17v14H3V5l14-3v5M20 11h-6v6h6",
-    upgrade:"M4 13l8-8 8 8M4 20l8-8 8 8",
-    cases:"M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0"
+    invite:"bonuses/task-friends.svg",profile:"bonuses/task-plane.svg",wallet:"bonuses/task-wallet.svg",
+    upgrade:"icons/games/upgrade.png",cases:"icons/games/cases.png",
+    anime:"icons/Cases/Anime.webp",ice:"icons/Cases/Ice.webp",
+    premium:"bonuses/task-crown.svg",vip:"bonuses/task-crown.svg",nft:"bonuses/Daily_Gift.webp"
   };
+  function taskTitle(id,title,goal){
+    if(id==="gram")return "Пополни на "+goal/100+" GRAM";
+    if(id==="name"||id==="bio"&&goal>1)return title+" на "+(goal===1?"сутки":goal===3?"3 дня":"7 дней");
+    if(id==="bio")return title;
+    if(id==="variety")return "Открой "+goal+" разных кейса за 7 дней";
+    if(id==="boxes")return "Открой "+goal+" платных кейсов";
+    if(id==="up")return goal===1?title:"Сделай "+goal+" апгрейдов";
+    if(id==="funded")return "Пополнение от 100 ⭐ у "+goal+" "+(goal===1?"друга":"друзей");
+    if(title.startsWith("Пригласи"))return title.replace("друзей",goal===1?"друга":goal+" друзей");
+    return goal>1?title+" ×"+goal:title;
+  }
   // First-stage previews for guests. Authenticated amounts and goals come from the server.
   const tasks=[
     ["invite","invite","Пригласи друзей",2],
@@ -164,17 +174,14 @@
   const verbs={invite:"Пригласить",wallet:"Пополнить",profile:"Проверить",upgrade:"Перейти",cases:"Перейти"};
   let taskBusy=false;
   function paintTask(row,t){
-    const button=row.querySelector("button"),label=row.querySelector(".bn-stage-info"),bar=row.querySelector("progress");
+    const button=row.querySelector("button"),bar=row.querySelector("progress");
     const ready=!t.done&&t.progress>=t.goal;
-    const profile=row.dataset.route==="profile";
-    const scale=t.id==="gram"?100:1;
-    const unit=scale===100?" GRAM":profile&&!(t.id==="bio"&&t.stage===1)?" дн.":"";
-    const progress=(t.progress/scale).toLocaleString("ru-RU")+" из "+t.goal/scale+unit;
+    const title=taskTitle(t.id,row.dataset.title,t.goal);
+    row.querySelector("strong").textContent=title;
+    bar.setAttribute("aria-label",title);
     row.dataset.stage=t.stage;
     row.classList.toggle("complete",t.done);
     row.querySelector("b span").textContent="+"+t.stars;
-    label.textContent="Этап "+t.stage+"/3 · "+(t.done?"Завершено":ready?"Выполнено":progress);
-    bar.hidden=t.done||t.goal===1;
     bar.max=t.goal;
     bar.value=t.progress;
     button.textContent=t.done?"Получено":ready?"Забрать":verbs[row.dataset.route];
@@ -201,7 +208,7 @@
         el.querySelector("output").textContent="";
       }
       if(data.credited){
-        row.querySelector("output").textContent="Начислено "+data.credited+" ⭐";
+        row.querySelector("output").textContent="Получено +"+data.credited+" ⭐";
         await wallet.sync();
       }else if(check){
         row.querySelector("output").textContent="Профиль проверен";
@@ -215,7 +222,7 @@
         b.classList.remove("ready");
         b.textContent="Повторить";
         b.disabled=false;
-        el.querySelector(".bn-stage-info").textContent=check?"Открой бота и нажми «Старт»":"Нет связи";
+        el.querySelector("output").textContent=check?"Открой бота и нажми «Старт»":"Нет связи";
       }
     }finally{
       panel.removeAttribute("aria-busy");
@@ -226,12 +233,10 @@
   function setupTasks(){
     const panel=find(".bn-tasks"),user=wallet.getUser();
     panel.innerHTML=tasks.map(([id,route,title,stars])=>{
-      const hint=route==="profile"?"Проверяй в начале и конце срока":id==="funded"?"GRAM сразу, Stars через 30 дней без возврата":"";
-      return `<article data-route="${route}" data-task="${id}">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${taskIcons[route]}"/></svg>
-        <div class="bn-goal"><strong>${title}</strong>${hint?"<small>"+hint+"</small>":""}
-          <small class="bn-stage-info">${user?"…":"Этап 1/3"}</small>
-          <progress hidden aria-label="${title}"></progress><output aria-live="polite"></output>
+      return `<article data-route="${route}" data-task="${id}" data-title="${title}">
+        <img class="bn-task-icon" alt="" src="assets/${taskIcons[id]||taskIcons[route]}" loading="lazy">
+        <div class="bn-goal"><strong>${title}</strong>
+          <progress value="0" max="1" aria-label="${title}"></progress><output aria-live="polite"></output>
         </div>
         <div class="bn-task-action"><b><span>+${stars}</span><span role="img" aria-label="звёзд"></span></b>
           <button type="button" ${user?"disabled":""}>${user?"…":"Войти"}</button></div>
