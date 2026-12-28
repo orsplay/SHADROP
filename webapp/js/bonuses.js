@@ -233,7 +233,7 @@
           <small class="bn-stage-info">${user?"…":"Этап 1/3"}</small>
           <progress hidden aria-label="${title}"></progress><output aria-live="polite"></output>
         </div>
-        <div class="bn-task-action"><b><span>+${stars}</span><img src="assets/icons/telegram-star.png" alt="звёзд"></b>
+        <div class="bn-task-action"><b><span>+${stars}</span><span role="img" aria-label="звёзд"></span></b>
           <button type="button" ${user?"disabled":""}>${user?"…":"Войти"}</button></div>
       </article>`;
     }).join("");
