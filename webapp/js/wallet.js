@@ -136,10 +136,10 @@
   let retry;
   function payout(){
     const rate=currency.tonMicro(), value=input.value.trim().replace(",",".");
-    if(!rate||!/^\d{1,2}(\.\d{1,9})?$/.test(value))return;
+    if(!rate||!/^\d{1,7}(\.\d{1,9})?$/.test(value))return;
     const [whole,fraction=""]=value.split(".");
     const nano=Number(whole+fraction.padEnd(9,"0"));
-    if(nano<100000000||nano>5000000000)return;
+    if(!Number.isSafeInteger(nano)||nano<100000000)return;
     const thirds=Number((BigInt(nano)*BigInt(rate)+4999999999999n)/5000000000000n);
     const cost=Math.floor(thirds/3)+(thirds%3===1?"⅓":thirds%3===2?"⅔":"");
     return {rate,nano,thirds,cost};
@@ -227,7 +227,7 @@
     if(!payoutInfo.hidden){
       const q=payout(),enough=q&&q.thirds<=Math.round(stars()*3);
       payoutInfo.textContent=!currency.tonMicro()?"Обновляем курс…":tonAccount&&tonAccount.chain!=="-239"?"Подключи основную сеть TON":
-        q?(enough?"К списанию "+q.cost+" ★ · Комиссия за наш счёт":"Недостаточно средств"):"От 0,1 до 5 GRAM за заявку";
+        q?(enough?"К списанию "+q.cost+" ★ · Комиссия за наш счёт":"Недостаточно средств"):"От 0,1 GRAM за заявку";
       submit.disabled=invoicing||!enough||tonAccount?.chain!=="-239";
       submit.textContent=invoicing?"Обрабатываю…":"Вывести";
       return;
