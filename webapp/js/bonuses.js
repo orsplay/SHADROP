@@ -132,98 +132,119 @@
     promo.textContent="Применить";
     find("input").required=!!user;
   }
-  const groups=[
-    ["Друзья","invite","M16 21v-2a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6m-3-3h6",{
-      invite1:"Пригласи друга",invite3:"Пригласи 3 друзей",invite5:"Пригласи 5 друзей",premium:"Пригласи друга с Premium",premium10:"Пригласи 10 друзей с Premium",
-      vip:"Пригласи друга с Premium и уровнем Telegram 1+",
-      tg2:"Пригласи друга с уровнем Telegram 2+",tg3:"Пригласи друга с уровнем Telegram 3+",tg10:"Пригласи друга с уровнем Telegram 10+",tg40:"Пригласи друга с уровнем Telegram 40+",tg70:"Пригласи друга с уровнем Telegram 70+",
-      funded:"Друг пополнил баланс от 100 ⭐",funded5:"5 друзей пополнили баланс от 100 ⭐"
-    },"Учитываются новые игроки, впервые вошедшие по твоей ссылке. Уровень и Premium проверяются при входе. Пополнение GRAM учитывается сразу, Stars — спустя 30 дней без возврата."],
-    ["Профиль","profile","M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0",{
-      name1:"Оставь @shadrop_bot в имени на сутки",name7:"Оставь @shadrop_bot в имени на 7 дней",bio:"Добавь t.me/shadrop_bot в описание",bio7:"Сохрани ссылку в описании на 7 дней"
-    },"Добавь упоминание или ссылку через пробел. Нажми «Проверить» сейчас и по истечении срока. Бот сверит имя и описание Telegram на момент каждой проверки. Если совпадения нет, отсчёт сбросится. Храним только даты проверок."],
-    ["Пополнения","wallet","M3 7h17v14H3V5l14-3v5M20 11h-6v6h6",{gram10:"Пополни баланс на 10 GRAM",gram50:"Пополни баланс на 50 GRAM",nft:"Пополни инвентарь NFT"},"Суммируются подтверждённые пополнения GRAM. Для задания с NFT подарок должен поступить в инвентарь."],
-    ["Апгрейды","upgrade","M4 13l8-8 8 8M4 20l8-8 8 8",{up1:"Сделай первый апгрейд",up10:"Сделай 10 апгрейдов",win80:"Выиграй с шансом до 80%",win30:"Выиграй с шансом до 30%",cat:"Получи Scared Cat в апгрейде",peach:"Получи Precious Peach в апгрейде"},"Учитываются завершённые апгрейды. Для побед с ограничением шанса берётся точное значение до округления."],
-    ["Кейсы","cases","M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0",{anime:"Открой кейс «Аниме»",ice:"Открой кейс «Ледяной»",boxes10:"Открой 10 платных кейсов",variety:"Открой 3 разных кейса за 7 дней",cap:"Получи Durov’s Cap из кейса"},"Учитываются платные открытия. Для трёх разных кейсов проверяются последние 168 часов."]
+  const taskIcons={
+    invite:"M16 21v-2a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6m-3-3h6",
+    profile:"M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0",
+    wallet:"M3 7h17v14H3V5l14-3v5M20 11h-6v6h6",
+    upgrade:"M4 13l8-8 8 8M4 20l8-8 8 8",
+    cases:"M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0"
+  };
+  // First-stage previews for guests. Authenticated amounts and goals come from the server.
+  const tasks=[
+    ["invite","invite","Пригласи друзей",2],
+    ["up","upgrade","Сделай апгрейд",2],
+    ["bio","profile","Добавь t.me/shadrop_bot в описание",2],
+    ["name","profile","Оставь @shadrop_bot в имени",3],
+    ["gram","wallet","Пополни баланс в GRAM",25],
+    ["nft","wallet","Пополни инвентарь NFT",25],
+    ["anime","cases","Открой кейс «Аниме»",25],
+    ["ice","cases","Открой кейс «Ледяной»",35],
+    ["premium","invite","Пригласи друзей с Premium",5],
+    ["funded","invite","Друзья пополнили от 100 ⭐",10],
+    ["win80","upgrade","Выиграй в апгрейде с шансом до 80%",3],
+    ["win30","upgrade","Выиграй в апгрейде с шансом до 30%",5],
+    ["boxes","cases","Открой платные кейсы",50],
+    ["variety","cases","Открой разные кейсы за 7 дней",25],
+    ["cat","upgrade","Получи Scared Cat в апгрейде",25],
+    ["peach","upgrade","Получи Precious Peach в апгрейде",75],
+    ["cap","cases","Получи Durov’s Cap из кейса",50],
+    ["vip","invite","Пригласи друзей с Premium и уровнем Telegram 1+",5],
+    ...["2","3–9","10–39","40–69","70+"].map((level,i)=>["tg"+parseInt(level,10),"invite","Пригласи друзей с уровнем Telegram "+level,[3,5,10,10,10][i]])
   ];
+  const verbs={invite:"Пригласить",wallet:"Пополнить",profile:"Проверить",upgrade:"Перейти",cases:"Перейти"};
   let taskBusy=false;
-  async function loadTasks(task){
-    const panel=find(".bn-tasks"),note=panel.querySelector("output"),user=wallet.getUser();
-    if(taskBusy||!user)return;
-    const check=task==="profile";
+  function paintTask(row,t){
+    const button=row.querySelector("button"),label=row.querySelector(".bn-stage-info"),bar=row.querySelector("progress");
+    const ready=!t.done&&t.progress>=t.goal;
+    const profile=row.dataset.route==="profile";
+    const scale=t.id==="gram"?100:1;
+    const unit=scale===100?" GRAM":profile&&!(t.id==="bio"&&t.stage===1)?" дн.":"";
+    const progress=(t.progress/scale).toLocaleString("ru-RU")+" из "+t.goal/scale+unit;
+    row.dataset.stage=t.stage;
+    row.classList.toggle("complete",t.done);
+    row.querySelector("b span").textContent="+"+t.stars;
+    label.textContent="Этап "+t.stage+"/3 · "+(t.done?"Завершено":ready?"Выполнено":progress);
+    bar.hidden=t.done||t.goal===1;
+    bar.max=t.goal;
+    bar.value=t.progress;
+    button.textContent=t.done?"Получено":ready?"Забрать":verbs[row.dataset.route];
+    button.disabled=t.done;
+    button.classList.toggle("ready",ready);
+  }
+  async function loadTasks(row){
+    const panel=find(".bn-tasks"),user=wallet.getUser();
+    if(taskBusy||!user||panel.hidden||root.hidden)return;
+    const claim=row?.querySelector(".ready");
+    const check=row&&!claim&&row.dataset.route==="profile";
+    const cmd=claim?{action:"task_claim",task:row.dataset.task,stage:Number(row.dataset.stage)}:{action:check?"task_profile":"tasks"};
     taskBusy=true;
     panel.setAttribute("aria-busy","true");
-    panel.querySelectorAll("[data-task] button").forEach(b=>b.disabled=true);
-    note.textContent=task&&!check?"Начисляем…":"Проверяем прогресс…";
+    if(row)row.querySelector("button").textContent="…";
     try{
-      const data=await wallet.request(check?{action:"task_profile"}:task?{action:"task_claim",task}:{action:"tasks"});
-      if(user.id!==wallet.getUser()?.id)return;
-      if(!data.tasks?.length)throw Error();
+      const data=await wallet.request(cmd);
+      if(wallet.getUser()?.id!==user.id)return;
       const byId=new Map(data.tasks.map(t=>[t.id,t]));
-      for(const row of panel.querySelectorAll("[data-task]")){
-        const t=byId.get(row.dataset.task);
-        if(!t)continue;
-        const b=row.querySelector("button"),label=row.querySelector("small"),bar=row.querySelector("progress");
-        const ready=!t.done&&!t.locked&&t.progress>=t.goal;
-        row.classList.toggle("locked",t.locked);
-        row.classList.toggle("complete",t.done);
-        row.querySelector("b span").textContent="+"+t.stars;
-        bar.max=t.goal;
-        bar.value=t.progress;
-        bar.hidden=t.locked||t.done||t.goal===1;
-        const scale=t.id.startsWith("gram")?100:1;
-        label.textContent=t.done?"Награда получена":t.locked?"Забери предыдущую награду":ready?"Выполнено":(t.progress/scale).toLocaleString("ru-RU")+" из "+t.goal/scale+(scale===100?" GRAM":"");
-        b.textContent=t.done?"Получено":t.locked?"Закрыто":ready?"Забрать":row.dataset.go;
-        b.disabled=t.done||t.locked;
-        b.classList.toggle("ready",ready);
+      for(const el of panel.querySelectorAll("article")){
+        const t=byId.get(el.dataset.task);
+        if(!t)throw Error();
+        paintTask(el,t);
+        el.querySelector("output").textContent="";
       }
-      note.textContent=check?"Профиль проверен. Смотри прогресс в заданиях.":task?(data.credited?"Начислено "+data.credited+" ⭐":"Задание уже получено или пока не выполнено."):"";
-      if(data.credited)await wallet.sync();
+      if(data.credited){
+        row.querySelector("output").textContent="Начислено "+data.credited+" ⭐";
+        await wallet.sync();
+      }else if(check){
+        row.querySelector("output").textContent="Профиль проверен";
+      }
     }catch{
-      if(user.id!==wallet.getUser()?.id)return;
-      for(const row of panel.querySelectorAll("[data-task]")){
-        const b=row.querySelector("button");
-        b.disabled=true;
-        b.textContent="Нет данных";
-        row.querySelector("small").textContent="Обнови задания";
+      if(wallet.getUser()?.id!==user.id)return;
+      const failed=row?[row]:panel.querySelectorAll("article");
+      for(const el of failed){
+        el.dataset.stage="";
+        const b=el.querySelector("button");
+        b.classList.remove("ready");
+        b.textContent="Повторить";
+        b.disabled=false;
+        el.querySelector(".bn-stage-info").textContent=check?"Открой бота и нажми «Старт»":"Нет связи";
       }
-      note.textContent=check?"Бот не смог проверить профиль. Открой @shadrop_bot, нажми «Старт» и повтори проверку.":"Не удалось обновить задания. Проверь историю и нажми «Обновить»."}
-    finally{
-      panel.removeAttribute("aria-busy");taskBusy=false;
-      if(wallet.getUser()?.id!==user.id&&!panel.hidden)loadTasks();
+    }finally{
+      panel.removeAttribute("aria-busy");
+      taskBusy=false;
+      if(wallet.getUser()?.id!==user.id)loadTasks();
     }
   }
   function setupTasks(){
-    const panel=find(".bn-tasks");
-    panel.innerHTML=`<div class="bn-task-head"><h2>Задания</h2><button type="button">Обновить</button></div>
-      <output aria-live="polite"></output>
-      <div class="bn-categories">${groups.map(([name],i)=>`<button type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div>
-      ${groups.map(([,route,path,items,info],i)=>{
-        const go=route==="profile"?"Проверить":route==="invite"?"Пригласить":route==="wallet"?"Пополнить":"Перейти";
-        return `<section class="bn-list" data-route="${route}" ${i?"hidden":""}>
-          <p>${info} Каждая награда выдаётся один раз.</p>
-          ${Object.entries(items).map(([id,title])=>`<article data-task="${id}" data-go="${go}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>
-            <div class="bn-goal"><strong>${title}</strong><small>${wallet.getUser()?"Проверяем…":"Войди для проверки"}</small><progress hidden aria-label="${title}"></progress></div>
-            <div class="bn-task-action"><b><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"></b><button type="button">Войти</button></div>
-          </article>`).join("")}</section>`;
-      }).join("")}`;
-    const tabs=panel.querySelectorAll(".bn-categories button");
-    tabs.forEach((b,i)=>b.onclick=()=>{
-      tabs.forEach(t=>t.setAttribute("aria-pressed",t===b));
-      panel.querySelectorAll("section").forEach((el,j)=>el.hidden=j!==i);
-    });
-    const refresh=panel.querySelector(".bn-task-head button");
-    refresh.hidden=!wallet.getUser();
-    refresh.onclick=()=>loadTasks();
+    const panel=find(".bn-tasks"),user=wallet.getUser();
+    panel.innerHTML=tasks.map(([id,route,title,stars])=>{
+      const hint=route==="profile"?"Проверяй в начале и конце срока":id==="funded"?"GRAM сразу, Stars через 30 дней без возврата":"";
+      return `<article data-route="${route}" data-task="${id}">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${taskIcons[route]}"/></svg>
+        <div class="bn-goal"><strong>${title}</strong>${hint?"<small>"+hint+"</small>":""}
+          <small class="bn-stage-info">${user?"…":"Этап 1/3"}</small>
+          <progress hidden aria-label="${title}"></progress><output aria-live="polite"></output>
+        </div>
+        <div class="bn-task-action"><b><span>+${stars}</span><img src="assets/icons/telegram-star.png" alt="звёзд"></b>
+          <button type="button" ${user?"disabled":""}>${user?"…":"Войти"}</button></div>
+      </article>`;
+    }).join("");
     panel.onclick=e=>{
-      const b=e.target.closest("[data-task] button");
+      const b=e.target.closest("button");
       if(!b||taskBusy)return;
       if(!wallet.getUser())return document.querySelector(".sd-enter")?.click();
-      if(b.classList.contains("ready"))return loadTasks(b.closest("article").dataset.task);
-      const route=b.closest("section").dataset.route;
-      if(route==="profile")loadTasks("profile");
-      else if(route==="invite")invite();
+      const row=b.closest("article"),route=row.dataset.route;
+      if(!row.dataset.stage)return loadTasks();
+      if(b.classList.contains("ready")||route==="profile")return loadTasks(row);
+      if(route==="invite")invite();
       else if(route==="wallet")window.ShadropWallet.open(true);
       else document.querySelector('.nav-item[data-page="'+route+'"]')?.click();
     };
@@ -316,7 +337,7 @@
             <button type="submit"></button>
           </form>
         </dialog>
-        <div class="bn-tasks" hidden></div>`;
+        <div class="bn-tasks bn-list" hidden></div>`;
       setupPrograms();
       setupTasks();
       const tabs=find(".bn-tabs");
@@ -332,6 +353,7 @@
       find(".bn-claim").onclick=()=>redeem("claim_levels");
       find(".bn-details").onclick=()=>wallet.getUser()?setActive(document.querySelector('.nav-item[data-page="profile"]'),"levels"):document.querySelector(".sd-enter")?.click();
       find("form").onsubmit=e=>{e.preventDefault();redeem("promo");};
+      document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadTasks()});
       document.addEventListener("wallet:ready",paint);
       document.addEventListener("levels:sync",paint);
     }
