@@ -38,6 +38,7 @@
         <div><strong>Кошелёк TON</strong><small>Не подключён</small></div>
         <button type="button">Подключить</button>
       </div>
+      <small class="wc-payout-info" hidden></small>
       <p role="status"></p>
       <button class="wc-primary" type="submit" disabled>Пополнить</button>
       </div>
@@ -104,7 +105,7 @@
       function sync(){
         const a=ui.account;
         tonAccount=a;
-        if(!out&&method==="GRAM")preview();
+        if(method==="GRAM")preview();
         const full=a?toUserFriendlyAddress(a.address,a.chain==="-3"):"";
         address.title=full;
         address.textContent=a?(a.chain==="-3"?"Тестовая сеть · ":"")+full.slice(0,6)+"…"+full.slice(-6):"Не подключён";
@@ -131,6 +132,45 @@
   let invoicing=false;
   const gramRate=()=>!out&&method==="GRAM"&&wallet.getRules()?.gramMarket&&currency.tonMicro();
   let tonAccount;
+  const payoutInfo=find(".wc-payout-info");
+  let retry;
+  function payout(){
+    const rate=currency.tonMicro(), value=input.value.trim().replace(",",".");
+    if(!rate||!/^\d{1,2}(\.\d{1,9})?$/.test(value))return;
+    const [whole,fraction=""]=value.split(".");
+    const nano=Number(whole+fraction.padEnd(9,"0"));
+    if(nano<100000000||nano>5000000000)return;
+    const thirds=Number((BigInt(nano)*BigInt(rate)+4999999999999n)/5000000000000n);
+    const cost=Math.floor(thirds/3)+(thirds%3===1?"⅓":thirds%3===2?"⅔":"");
+    return {rate,nano,thirds,cost};
+  }
+  async function withdrawGram(){
+    const q=payout(),a=tonAccount;
+    if(invoicing||!q||a?.chain!=="-239"||q.thirds>Math.round(stars()*3))return;
+    const full=window.TON_CONNECT_UI.toUserFriendlyAddress(a.address,false);
+    if(!confirm("Вывести "+q.nano/1e9+" GRAM на адрес\n"+full+"?\n\nВ резерв уйдёт "+q.cost+" ★. Комиссию оплачивает SHADROP. Проверь адрес перед подтверждением."))return;
+    if(a.address!==tonAccount?.address||q.rate!==currency.tonMicro())return;
+    const key=[a.address,q.nano,q.rate].join("/");
+    if(retry?.key!==key)retry={key,id:crypto.randomUUID()};
+    invoicing=true;
+    preview();
+    const visible=()=>out&&method==="GRAM"&&form.isConnected;
+    try{
+      const data=await wallet.request({action:"gram_withdraw",request:retry.id,nano:q.nano,rate:q.rate,recipient:a.address,chain:a.chain});
+      if(!data.id)throw Error();
+      retry=null;
+      if(visible()){
+        input.value="";
+        status.textContent="Заявка №"+data.id+" принята. Статус в истории кошелька.";
+      }
+      await wallet.sync();
+    }catch(error){
+      if(error.message==="rate")document.dispatchEvent(new Event("rates:refresh"));
+      if(visible())status.textContent=({active:"У тебя уже есть заявка. Проверь историю.",funds:"Недостаточно средств",rate:"Курс обновился. Проверь сумму ещё раз.",self:"Подключи другой кошелёк получателя.",closed:"Вывод недоступен","payout unavailable":"Вывод временно отключён"})[error.message]||"Не удалось подтвердить заявку. Проверь историю перед повтором.";
+    }finally{invoicing=false;preview();}
+  }
+
+
   function quote(rate){
     const value=input.value.trim().replace(",",".");
     if(!/^\d{1,5}(\.\d{1,9})?$/.test(value))return;
@@ -183,6 +223,16 @@
     }
   }
   function preview(){
+    payoutInfo.hidden=!out||method!=="GRAM";
+    if(!payoutInfo.hidden){
+      const q=payout(),enough=q&&q.thirds<=Math.round(stars()*3);
+      payoutInfo.textContent=!currency.tonMicro()?"Обновляем курс…":tonAccount&&tonAccount.chain!=="-239"?"Подключи основную сеть TON":
+        q?(enough?"К списанию "+q.cost+" ★ · Комиссия за наш счёт":"Недостаточно средств"):"От 0,1 до 5 GRAM за заявку";
+      submit.disabled=invoicing||!enough||tonAccount?.chain!=="-239";
+      submit.textContent=invoicing?"Обрабатываю…":"Вывести";
+      return;
+    }
+
     if(!out&&method==="GRAM"){
       const rate=gramRate(), amount=rate&&quote(rate);
       submit.disabled=checkingGram||invoicing||!amount||tonAccount?.chain!=="-239";
@@ -305,6 +355,7 @@
     e.preventDefault();
     status.textContent="";
     preview();
+    if(e.submitter===submit&&!submit.disabled&&out&&method==="GRAM")return withdrawGram();
     if(e.submitter===submit&&!submit.disabled&&gramRate())return sendGram();
     if(e.submitter!==submit||submit.disabled||!starsTerms())return;
     const amount=Number(input.value), terms=starsTerms();
@@ -325,10 +376,10 @@
     finally{invoicing=false;preview();}
   };
 
-  document.addEventListener("rates:updated",()=>{if(!out&&method==="GRAM")preview();});
+  document.addEventListener("rates:updated",()=>{if(method==="GRAM")preview();});
   document.addEventListener("balance:updated",()=>{
     render();
-    if(gramRate()&&!invoicing&&input.value)preview();
+    if(method==="GRAM"&&!invoicing)preview();
     if(method==="XTR"&&!out&&form.isConnected&&!invoicing&&submit.disabled&&starsTerms()&&input.value)preview();
   });
   render();
