@@ -176,7 +176,7 @@
     if(!/^\d{1,5}(\.\d{1,9})?$/.test(value))return;
     const [whole,fraction=""]=value.split(".");
     const nano=Number(whole+fraction.padEnd(9,"0"));
-    const units=Number(BigInt(nano)*BigInt(rate)/15000000000000n);
+    const units=Number((BigInt(nano)*BigInt(rate)+7500000000000n)/15000000000000n);
     if(nano>=100000000&&Number.isInteger(units)&&units>=1&&units<=10000)return {nano,units};
   }
   let checkingGram=false;
