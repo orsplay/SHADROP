@@ -100,6 +100,8 @@
     const user=wallet.getUser();
     if(owner!==user?.id){
       owner=user?.id;
+      setupTasks();
+      if(!find(".bn-tasks").hidden)loadTasks()
       programs=null;
       find(".bn-dialog").close();
       showAmounts();
@@ -129,47 +131,105 @@
     promo.disabled=pending;
     promo.textContent="Применить";
     find("input").required=!!user;
-    const tasks=find(".bn-tasks");
-    const key=[level,progress,!!user].join(":");
-    if(tasks.dataset.level!==key){
-      tasks.dataset.level=key;
-      tasks.replaceChildren();
-      for(const goal of ShadropLevels.goals()){
-        const {number,reward,rank}=goal;
-        const row=document.createElement("article");
-        const current=number===level+1;
-        row.innerHTML=`<details name="bonus-goals">
-          <summary>
-            <span class="lv-badge" aria-hidden="true"></span>
-            <span class="bn-goal"><strong>Достигни уровня ${number}</strong>
-              <small>${current?"Текущая цель":"После уровня "+(number-1)}</small>
-              ${current?'<progress max="1" value="'+progress+'" aria-label="Прогресс задания"></progress>':""}
-            </span>
-            <span class="bn-task-action"><b>+${reward}<img src="assets/icons/telegram-star.png" alt="звёзд"></b>
-              <span>Условия <i></i></span>
-            </span>
-          </summary>
-          <p>Ранг «${rank}». ${user?"Осталось набрать "+goal.left.toLocaleString("ru-RU")+" опыта.":"Войди, чтобы увидеть свой прогресс."} Награду можно забрать один раз в блоке «Награды за уровни».</p>
-        </details>`;
-        ShadropLevels.styleBadge(row.querySelector(".lv-badge"),number);
-        tasks.append(row);
+  }
+  const groups=[
+    ["Друзья","invite","M16 21v-2a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v2M9 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6m-3-3h6",{
+      invite1:"Пригласи друга",invite3:"Пригласи 3 друзей",invite5:"Пригласи 5 друзей",premium:"Пригласи друга с Premium",premium10:"Пригласи 10 друзей с Premium",
+      vip:"Пригласи друга с Premium и уровнем Telegram 1+",
+      tg2:"Пригласи друга с уровнем Telegram 2+",tg3:"Пригласи друга с уровнем Telegram 3+",tg10:"Пригласи друга с уровнем Telegram 10+",tg40:"Пригласи друга с уровнем Telegram 40+",tg70:"Пригласи друга с уровнем Telegram 70+",
+      funded:"Друг пополнил баланс от 100 ⭐",funded5:"5 друзей пополнили баланс от 100 ⭐"
+    },"Учитываются новые игроки, впервые вошедшие по твоей ссылке. Уровень и Premium проверяются при входе. Пополнение GRAM учитывается сразу, Stars — спустя 30 дней без возврата."],
+    ["Профиль","profile","M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0",{
+      name1:"Оставь @shadrop_bot в имени на сутки",name7:"Оставь @shadrop_bot в имени на 7 дней",bio:"Добавь t.me/shadrop_bot в описание",bio7:"Сохрани ссылку в описании на 7 дней"
+    },"Добавь упоминание или ссылку через пробел. Нажми «Проверить» сейчас и по истечении срока. Бот сверит имя и описание Telegram на момент каждой проверки. Если совпадения нет, отсчёт сбросится. Храним только даты проверок."],
+    ["Пополнения","wallet","M3 7h17v14H3V5l14-3v5M20 11h-6v6h6",{gram10:"Пополни баланс на 10 GRAM",gram50:"Пополни баланс на 50 GRAM",nft:"Пополни инвентарь NFT"},"Суммируются подтверждённые пополнения GRAM. Для задания с NFT подарок должен поступить в инвентарь."],
+    ["Апгрейды","upgrade","M4 13l8-8 8 8M4 20l8-8 8 8",{up1:"Сделай первый апгрейд",up10:"Сделай 10 апгрейдов",win80:"Выиграй с шансом до 80%",win30:"Выиграй с шансом до 30%",cat:"Получи Scared Cat в апгрейде",peach:"Получи Precious Peach в апгрейде"},"Учитываются завершённые апгрейды. Для побед с ограничением шанса берётся точное значение до округления."],
+    ["Кейсы","cases","M3 8h18v5H3zM5 13v8h14v-8M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0",{anime:"Открой кейс «Аниме»",ice:"Открой кейс «Ледяной»",boxes10:"Открой 10 платных кейсов",variety:"Открой 3 разных кейса за 7 дней",cap:"Получи Durov’s Cap из кейса"},"Учитываются платные открытия. Для трёх разных кейсов проверяются последние 168 часов."]
+  ];
+  let taskBusy=false;
+  async function loadTasks(task){
+    const panel=find(".bn-tasks"),note=panel.querySelector("output"),user=wallet.getUser();
+    if(taskBusy||!user)return;
+    const check=task==="profile";
+    taskBusy=true;
+    panel.setAttribute("aria-busy","true");
+    panel.querySelectorAll("[data-task] button").forEach(b=>b.disabled=true);
+    note.textContent=task&&!check?"Начисляем…":"Проверяем прогресс…";
+    try{
+      const data=await wallet.request(check?{action:"task_profile"}:task?{action:"task_claim",task}:{action:"tasks"});
+      if(user.id!==wallet.getUser()?.id)return;
+      if(!data.tasks?.length)throw Error();
+      const byId=new Map(data.tasks.map(t=>[t.id,t]));
+      for(const row of panel.querySelectorAll("[data-task]")){
+        const t=byId.get(row.dataset.task);
+        if(!t)continue;
+        const b=row.querySelector("button"),label=row.querySelector("small"),bar=row.querySelector("progress");
+        const ready=!t.done&&!t.locked&&t.progress>=t.goal;
+        row.classList.toggle("locked",t.locked);
+        row.classList.toggle("complete",t.done);
+        row.querySelector("b span").textContent="+"+t.stars;
+        bar.max=t.goal;
+        bar.value=t.progress;
+        bar.hidden=t.locked||t.done||t.goal===1;
+        const scale=t.id.startsWith("gram")?100:1;
+        label.textContent=t.done?"Награда получена":t.locked?"Забери предыдущую награду":ready?"Выполнено":(t.progress/scale).toLocaleString("ru-RU")+" из "+t.goal/scale+(scale===100?" GRAM":"");
+        b.textContent=t.done?"Получено":t.locked?"Закрыто":ready?"Забрать":row.dataset.go;
+        b.disabled=t.done||t.locked;
+        b.classList.toggle("ready",ready);
       }
-      tasks.insertAdjacentHTML("beforeend",`
-        <h3>Скоро</h3>
-        <article class="bn-future">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2m3-15v8m-4-4h8"/></svg>
-          <div class="bn-goal"><strong>Пригласи друга</strong><small>Друг с подпиской Telegram Premium</small></div>
-        </article>
-        <article class="bn-future">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="4"/><path d="M22 10h-6a2.5 2.5 0 0 0 0 5h6M5 5l12-3"/></svg>
-          <div class="bn-goal"><strong>Пополни баланс</strong><small>Первое пополнение через Stars или GRAM</small></div>
-        </article>
-        <article class="bn-future">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15l5-6 4 3 6-8m-5 0h5v5"/></svg>
-          <div class="bn-goal"><strong>Пополни баланс поэтапно</strong><small>Несколько этапов с растущей наградой</small></div>
-        </article>`);
+      note.textContent=check?"Профиль проверен. Смотри прогресс в заданиях.":task?(data.credited?"Начислено "+data.credited+" ⭐":"Задание уже получено или пока не выполнено."):"";
+      if(data.credited)await wallet.sync();
+    }catch{
+      if(user.id!==wallet.getUser()?.id)return;
+      for(const row of panel.querySelectorAll("[data-task]")){
+        const b=row.querySelector("button");
+        b.disabled=true;
+        b.textContent="Нет данных";
+        row.querySelector("small").textContent="Обнови задания";
+      }
+      note.textContent=check?"Бот не смог проверить профиль. Открой @shadrop_bot, нажми «Старт» и повтори проверку.":"Не удалось обновить задания. Проверь историю и нажми «Обновить»."}
+    finally{
+      panel.removeAttribute("aria-busy");taskBusy=false;
+      if(wallet.getUser()?.id!==user.id&&!panel.hidden)loadTasks();
     }
   }
+  function setupTasks(){
+    const panel=find(".bn-tasks");
+    panel.innerHTML=`<div class="bn-task-head"><h2>Задания</h2><button type="button">Обновить</button></div>
+      <output aria-live="polite"></output>
+      <div class="bn-categories">${groups.map(([name],i)=>`<button type="button" aria-pressed="${!i}">${name}</button>`).join("")}</div>
+      ${groups.map(([,route,path,items,info],i)=>{
+        const go=route==="profile"?"Проверить":route==="invite"?"Пригласить":route==="wallet"?"Пополнить":"Перейти";
+        return `<section class="bn-list" data-route="${route}" ${i?"hidden":""}>
+          <p>${info} Каждая награда выдаётся один раз.</p>
+          ${Object.entries(items).map(([id,title])=>`<article data-task="${id}" data-go="${go}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>
+            <div class="bn-goal"><strong>${title}</strong><small>${wallet.getUser()?"Проверяем…":"Войди для проверки"}</small><progress hidden aria-label="${title}"></progress></div>
+            <div class="bn-task-action"><b><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"></b><button type="button">Войти</button></div>
+          </article>`).join("")}</section>`;
+      }).join("")}`;
+    const tabs=panel.querySelectorAll(".bn-categories button");
+    tabs.forEach((b,i)=>b.onclick=()=>{
+      tabs.forEach(t=>t.setAttribute("aria-pressed",t===b));
+      panel.querySelectorAll("section").forEach((el,j)=>el.hidden=j!==i);
+    });
+    const refresh=panel.querySelector(".bn-task-head button");
+    refresh.hidden=!wallet.getUser();
+    refresh.onclick=()=>loadTasks();
+    panel.onclick=e=>{
+      const b=e.target.closest("[data-task] button");
+      if(!b||taskBusy)return;
+      if(!wallet.getUser())return document.querySelector(".sd-enter")?.click();
+      if(b.classList.contains("ready"))return loadTasks(b.closest("article").dataset.task);
+      const route=b.closest("section").dataset.route;
+      if(route==="profile")loadTasks("profile");
+      else if(route==="invite")invite();
+      else if(route==="wallet")window.ShadropWallet.open(true);
+      else document.querySelector('.nav-item[data-page="'+route+'"]')?.click();
+    };
+  }
+
+
   async function redeem(action){
     if(pending)return;
     if(!wallet.getUser())return document.querySelector(".sd-enter")?.click();
@@ -258,13 +318,14 @@
         </dialog>
         <div class="bn-tasks" hidden></div>`;
       setupPrograms();
+      setupTasks();
       const tabs=find(".bn-tabs");
       Array.from(tabs.children).forEach((tab,i)=>tab.onclick=()=>{
         tabs.classList.toggle("tasks",!!i);
         for(const b of tabs.children)b.setAttribute("aria-pressed",b===tab);
         find(".bn-tasks").hidden=!i;
-        find(".bn-extras").hidden=!!i;
-        for(const card of page.querySelectorAll(".bn-feature"))card.hidden=!!i;
+        find(".bn-grid").hidden=!!i;
+        if(i)loadTasks();
         find("[role=status]").textContent="";
       });
       find(".bn-day button").onclick=()=>redeem("daily");
