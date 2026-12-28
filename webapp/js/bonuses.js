@@ -184,6 +184,8 @@
     row.querySelector("b span").textContent="+"+t.stars;
     bar.max=t.goal;
     bar.value=t.progress;
+    const count=n=>t.id==="gram"?(n/100).toLocaleString("ru-RU"):String(n);
+    bar.nextElementSibling.textContent=count(t.progress)+"/"+count(t.goal);
     button.textContent=t.done?"Получено":ready?"Забрать":verbs[row.dataset.route];
     button.disabled=t.done;
     button.classList.toggle("ready",ready);
@@ -236,7 +238,7 @@
       return `<article data-route="${route}" data-task="${id}" data-title="${title}">
         <img class="bn-task-icon" alt="" src="assets/${taskIcons[id]||taskIcons[route]}" loading="lazy">
         <div class="bn-goal"><strong>${title}</strong>
-          <progress value="0" max="1" aria-label="${title}"></progress><output aria-live="polite"></output>
+          <div class="bn-meter"><progress value="0" max="1" aria-label="${title}"></progress><span></span></div><output aria-live="polite"></output>
         </div>
         <div class="bn-task-action"><b><span>+${stars}</span><span role="img" aria-label="звёзд"></span></b>
           <button type="button" ${user?"disabled":""}>${user?"…":"Войти"}</button></div>

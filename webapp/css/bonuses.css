@@ -102,32 +102,46 @@
 .bn-day button{margin-top:5px}
 .bn-day:after{content:"";position:absolute;left:57%;top:0;bottom:0;border-left:1px dashed #ffffff24}
 .bn-grid .bn-day{mask:radial-gradient(circle at 57% 0,transparent 7px,black 8px) top/100% 51% no-repeat,radial-gradient(circle at 57% 100%,transparent 7px,black 8px) bottom/100% 51% no-repeat}
-.bn-task-action b{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:#ffcd0014;padding:3px 10px;border-radius:10px;font:600 14px/20px "Science Gothic",sans-serif;font-variant-numeric:tabular-nums;color:var(--yellow)}
-.bn-task-action b [role=img]{content:"";width:17px;height:17px;background:url("../assets/icons/telegram-star.png") center/contain no-repeat}
 .bn-tasks{max-width:1060px;margin:0 auto}
-.bn-tasks button,.bn-tasks button:disabled{background:var(--yellow);color:#101117;min-height:38px;width:120px;padding:0 8px;font-size:12px;text-transform:none}
-
 .bn-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .bn-list article{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:#171b25}
 .bn-task-icon{width:60px;height:60px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 5px #0004)}
-.bn-goal,.bn-task-action{display:grid;gap:11px}
-.bn-goal{flex:1;min-width:0;overflow-wrap:anywhere}
+/* Match the visible artwork despite different transparent margins. */
+.bn-list [data-route=upgrade] img{transform:translate(-3%,-3%) scale(1.19)}
+.bn-list [data-route=cases] img{transform:scale(1.09)}
+.bn-list :is([data-task=anime],[data-task=ice]) img{transform:none}
+.bn-list [data-route=profile] img{transform:scale(1.06)}
+.bn-goal{display:grid;gap:9px;flex:1;min-width:0;overflow-wrap:anywhere}
 .bn-goal strong{font:600 16px/1.25 Onest,sans-serif;text-wrap:pretty}
-.bn-goal progress{height:5px}
-.bn-task-action{justify-items:center;gap:7px;flex:none}
+.bn-meter{display:flex;gap:8px;align-items:center}
+.bn-meter progress{height:5px;flex:1;min-width:0}
+.bn-meter span{font:600 12px/1.2 Onest,sans-serif;color:#b8c0d0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bn-task-action{display:grid;width:120px;gap:6px;flex:none}
+.bn-task-action b{display:flex;align-items:center;justify-content:center;gap:5px;height:29px;border-radius:12px;background:#ffcd0014;color:var(--yellow);font:600 14px "Science Gothic",sans-serif;font-variant-numeric:tabular-nums}
+.bn-task-action b [role=img]{width:17px;height:17px;background:url("../assets/icons/telegram-star.png") center/contain no-repeat}
+.bn-task-action button,.bn-task-action button:disabled{background:#2b303d;color:#eef0f6;min-height:38px;padding:0 6px;font-size:12px;text-transform:none}
+.bn-task-action button:disabled{color:#acb3c2}
+.bn-task-action button.ready{background:var(--yellow);color:#101117}
 .bn-tasks output:empty{display:none}
 .bn-tasks output{color:var(--yellow);font-size:12px}
 .bn-tasks[aria-busy] button{pointer-events:none}
 @media(max-width:859px){
  .bn-list{grid-template-columns:1fr;gap:8px}
- .bn-list article{padding:14px 12px;gap:11px;border-radius:17px}
+ .bn-list article{padding:13px 12px;gap:11px;border-radius:17px}
  .bn-goal strong{font-size:14px}
- .bn-goal{gap:9px}
  .bn-task-icon{width:48px;height:48px}
- .bn-tasks button,.bn-tasks button:disabled{width:105px;min-height:35px;font-size:11px}
- .bn-task-action b{font-size:13px;line-height:18px}
+ .bn-task-action{width:105px}
+ .bn-task-action button,.bn-task-action button:disabled{min-height:35px;font-size:11px}
+ .bn-task-action b{font-size:13px;height:26px}
 }
-@media(max-width:350px){.bn-list article{padding:10px;gap:8px}.bn-task-icon{width:38px;height:38px}.bn-tasks button,.bn-tasks button:disabled{width:91px;font-size:10px}}
+@media(max-width:350px){
+ .bn-list article{padding:10px;gap:8px}
+ .bn-task-icon{width:38px;height:38px}
+ .bn-task-action{width:91px}
+ .bn-task-action button,.bn-task-action button:disabled{font-size:10px}
+ .bn-meter{gap:5px}
+ .bn-meter span{font-size:11px}
+}
 @media(pointer:coarse){.bn-list{grid-template-columns:1fr}}
 
 
