@@ -146,28 +146,25 @@
     const nano=Number(whole+fraction.padEnd(9,"0"));
     if(!Number.isSafeInteger(nano)||nano<100000000)return;
     const thirds=Number((BigInt(nano)*BigInt(rate)+4999999999999n)/5000000000000n);
-    const cost=Math.floor(thirds/3)+(thirds%3===1?"⅓":thirds%3===2?"⅔":"");
-    return {rate,nano,thirds,cost};
+    return {rate,nano,thirds};
   }
   const confirmBox=document.createElement("dialog");
-  confirmBox.className="wc-confirm";
-  confirmBox.setAttribute("aria-labelledby","wc-confirm-title");
+  confirmBox.className="wc-gram-confirm";
+  confirmBox.setAttribute("aria-labelledby","wc-gram-confirm-title");
   confirmBox.innerHTML=`
     <form method="dialog">
-      <h2 id="wc-confirm-title">Подтвердить вывод</h2>
-      <strong><img src="assets/icons/gramm.png" alt=""><span></span></strong>
-      <label>Адрес получателя</label>
-      <code></code>
-      <div>В резерв <b></b></div>
-      <div>Комиссия сети <b>За счёт SHADROP</b></div>
-      <footer><button autofocus value="cancel">Отмена</button><button value="send">Вывести</button></footer>
+      <h2 id="wc-gram-confirm-title">Вывести <span></span>?</h2>
+      <code dir="ltr"></code>
+      <div class="wc-gram-confirm-actions">
+        <button autofocus value="cancel">Отмена</button>
+        <button value="send">Вывести</button>
+      </div>
     </form>`;
   document.body.append(confirmBox);
   let confirming=false;
   function confirmPayout(q,full){
     confirmBox.querySelector("span").textContent=String(q.nano/1e9).replace(".",",")+" GRAM";
     confirmBox.querySelector("code").textContent=full;
-    confirmBox.querySelector("b").textContent=q.cost+" ★";
     confirmBox.returnValue="";
     confirmBox.showModal();
     confirming=true;
@@ -300,11 +297,13 @@
     }
   }
   function preview(){
-    payoutInfo.hidden=!out||method!=="GRAM";
-    if(!payoutInfo.hidden){
+    payoutInfo.hidden=true;
+    if(out&&method==="GRAM"){
       const q=payout(),enough=q&&q.thirds<=Math.round(stars()*3);
-      payoutInfo.textContent=!currency.tonMicro()?"Обновляем курс…":tonAccount&&tonAccount.chain!=="-239"?"Подключи основную сеть TON":
-        q?(enough?"К списанию "+q.cost+" ★ · Комиссия за наш счёт":"Недостаточно средств"):"От 0,1 GRAM за заявку";
+      const warning=tonAccount&&tonAccount.chain!=="-239"?"Подключи основную сеть TON":
+        q&&!enough?"Недостаточно средств":"";
+      payoutInfo.hidden=!warning;
+      payoutInfo.textContent=warning;
       submit.disabled=invoicing||active||!enough||tonAccount?.chain!=="-239";
       submit.textContent=invoicing?"Обрабатываю…":"Вывести";
       return;
