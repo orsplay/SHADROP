@@ -22,7 +22,7 @@ def report(db,gifts,market):
     both=priced=0
     with tmp.open('w',encoding='utf-8-sig',newline='') as f:
         out=csv.writer(f,delimiter=';')
-        out.writerow(['ID','Коллекция','Модель','Portals GRAM','Telegram GRAM','Telegram Stars','Минимум GRAM','С наценкой 10% GRAM','Статус'])
+        out.writerow(['ID','Коллекция','Модель','Portals GRAM','Telegram GRAM','Telegram Stars','Минимум GRAM','С наценкой 2% GRAM','Статус'])
         for g in gifts:
             c,m=g['collection'],g['name']
             stamp,raw,stars=seen.get(g['id'],(0,None,None))
@@ -32,7 +32,7 @@ def report(db,gifts,market):
             if p and t:both+=1
             if low:priced+=1
             state='Ожидает Telegram' if not stamp else ('Оба' if t and p else 'Telegram' if t else 'Portals' if p else 'Нет цены GRAM')
-            out.writerow([g['id'],c,m,p or '',t or '',stars or '',low or '',low*Decimal('1.10') if low else '',state])
+            out.writerow([g['id'],c,m,p or '',t or '',stars or '',low or '',low*Decimal('1.02') if low else '',state])
     try:os.replace(tmp,dest)
     except PermissionError:pass
     print(time.strftime('%F %T'),len(gifts),len(market),len(seen),both,priced,flush=True)

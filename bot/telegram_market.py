@@ -113,7 +113,7 @@ async def main():
         gifts=json.loads((root/'webapp/catalog_export/gifts.json').read_bytes())['gifts']
         with (folder/'prices.csv').open('w',encoding='utf-8-sig',newline='') as f:
             writer=csv.writer(f,delimiter=';')
-            writer.writerow(['Коллекция','Модель','Лотов','Мин. TON в выборке','Мин. звёзд в выборке','TON +10%','Звёзды +10%'])
+            writer.writerow(['Коллекция','Модель','Лотов','Мин. TON в выборке','Мин. звёзд в выборке','TON +2%','Звёзды +2%'])
             for name in ['Lol Pop','Chill Flame','Plush Pepe']:
                 g=next(x for x in gifts if x['type']=='nft' and x['collection']==name)
                 mid=int(g['id'].split('_')[-1])
@@ -124,7 +124,7 @@ async def main():
                     for p in x.resell_amount or []:
                         if isinstance(p,types.StarsTonAmount): ton.append(Decimal(p.amount)/10**9)
                         elif isinstance(p,types.StarsAmount): stars.append(Decimal(p.amount)+Decimal(p.nanos)/10**9)
-                row=[name,g['name'],r.count]+[format(min(a)*k,'f') if a else '' for k in (1,Decimal('1.10')) for a in (ton,stars)]
+                row=[name,g['name'],r.count]+[format(min(a)*k,'f') if a else '' for k in (1,Decimal('1.02')) for a in (ton,stars)]
                 writer.writerow(row)
                 print(name,g['name'],'TON:',row[3] or '—','Stars:',row[4] or '—')
                 await asyncio.sleep(2)

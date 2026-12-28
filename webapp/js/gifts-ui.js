@@ -380,7 +380,7 @@
                     "Справочная оценка NFT. " +
                     "Рыночная цена: " +
                     ShadropWallet.number(Number(marketModel.floor_ton)) +
-                    " TON. Внутренняя оценка: +10%.";
+                    " TON. Внутренняя оценка: +2%.";
             }
 
             price.append(
