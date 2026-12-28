@@ -177,7 +177,7 @@
     const [whole,fraction=""]=value.split(".");
     const nano=Number(whole+fraction.padEnd(9,"0"));
     const units=Number(BigInt(nano)*BigInt(rate)/15000000000000n);
-    if(Number.isInteger(units)&&units>=10&&units<=10000)return {nano,units};
+    if(nano>=100000000&&Number.isInteger(units)&&units>=1&&units<=10000)return {nano,units};
   }
   let checkingGram=false;
   async function checkGram(invoice){
