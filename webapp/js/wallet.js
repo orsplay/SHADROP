@@ -236,7 +236,7 @@
     if(!out&&method==="GRAM"){
       const rate=gramRate(), amount=rate&&quote(rate);
       submit.disabled=checkingGram||invoicing||!amount||tonAccount?.chain!=="-239";
-      submit.textContent=checkingGram||invoicing?"Обрабатываю…":amount?"Пополнить на "+amount.units+" ★":"Пополнить";
+      submit.textContent=checkingGram||invoicing?"Обрабатываю…":"Пополнить";
       return;
     }
     const terms=starsTerms();
