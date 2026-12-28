@@ -234,6 +234,16 @@
   }
   function setupTasks(){
     const panel=find(".bn-tasks"),user=wallet.getUser();
+    if(!user&&document.documentElement.classList.contains("web-guest")){
+      panel.onclick=null;
+      panel.innerHTML=`<div class="sd-locked">
+        <sd-redo aria-hidden="true"></sd-redo>
+        <strong>Вы не авторизованы</strong>
+        <p>Войдите, чтобы выполнять задания</p>
+        <button type="button" class="sd-signin">Войти</button>
+      </div>`;
+      return;
+    }
     panel.innerHTML=tasks.map(([id,route,title,stars])=>{
       return `<article data-route="${route}" data-task="${id}" data-title="${title}">
         <img class="bn-task-icon" alt="" src="assets/${taskIcons[id]||taskIcons[route]}" loading="lazy">

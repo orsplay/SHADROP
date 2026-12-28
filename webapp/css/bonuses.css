@@ -104,6 +104,8 @@
 .bn-grid .bn-day{mask:radial-gradient(circle at 57% 0,transparent 7px,black 8px) top/100% 51% no-repeat,radial-gradient(circle at 57% 100%,transparent 7px,black 8px) bottom/100% 51% no-repeat}
 .bn-tasks{max-width:1060px;margin:0 auto}
 .bn-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bn-tasks .sd-locked{grid-column:1/-1;background:#171b25;border-radius:20px}
+.bn-tasks .sd-locked p{margin:8px 0 22px}
 .bn-list article{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:18px;background:#171b25}
 .bn-task-icon{width:60px;height:60px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 5px #0004)}
 /* Match the visible artwork despite different transparent margins. */
