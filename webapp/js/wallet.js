@@ -45,6 +45,7 @@
         <strong></strong>
         <div><small></small><span></span></div>
         <b></b>
+        <button type="button" class="wc-cancel-request" hidden>Отменить</button>
       </div>
       </div>
       <aside class="wallet-site">
@@ -177,11 +178,45 @@
   const states={pending:"В очереди",processing:"В работе",paid:"Выплачено",rejected:"Отклонено",cancelled:"Отменено"};
   const onWithdraw=()=>out&&method==="GRAM"&&form.isConnected&&!form.closest("[hidden]");
   let pollTimer,pollVersion=0,active=false,submitted;
+  const cancelRequest=requestCard.querySelector(".wc-cancel-request");
+  let cancelling=false;
+  cancelRequest.onclick=async()=>{
+    if(cancelling||!active||requestCard.dataset.state!=="pending")return;
+    const id=cancelRequest.dataset.id;
+    cancelling=true;
+    cancelRequest.disabled=true;
+    cancelRequest.textContent="Отменяем…";
+    clearTimeout(pollTimer);
+    pollVersion++;
+    status.textContent="";
+    try{
+      const result=await wallet.request({action:"gram_cancel",id});
+      if(result.cancelled){
+        if(onWithdraw()&&cancelRequest.dataset.id===id){
+          requestCard.dataset.state="cancelled";
+          requestCard.querySelector("b").textContent=states.cancelled;
+          cancelRequest.hidden=true;
+          active=false;
+          preview();
+        }
+        await wallet.sync();
+      }else if(onWithdraw())status.textContent="Отмена уже недоступна.";
+    }catch{
+      if(onWithdraw())status.textContent="Не удалось подтвердить отмену. Проверь статус заявки.";
+    }finally{
+      cancelling=false;
+      cancelRequest.disabled=false;
+      cancelRequest.textContent="Отменить";
+      if(onWithdraw())trackRequest();
+    }
+  };
   function showRequest(entry){
     active=entry?.status==="pending"||entry?.status==="processing";
     requestCard.hidden=!entry;
     if(entry){
       requestCard.dataset.state=entry.status;
+      cancelRequest.dataset.id=entry.ref.slice(1);
+      cancelRequest.hidden=entry.status!=="pending";
       requestCard.querySelector("strong").textContent="Заявка №"+entry.ref.slice(1);
       const details=submitted?.ref===entry.ref?submitted:null;
       requestCard.querySelector("span").textContent=details?.amount||entry.title;
@@ -193,7 +228,7 @@
   async function trackRequest(){
     clearTimeout(pollTimer);
     const version=++pollVersion;
-    if(!onWithdraw())return;
+    if(!onWithdraw()||cancelling)return;
     if(!document.hidden){
       try{
         const {entries}=await wallet.request({action:"wallet",filter:"out"});
