@@ -88,6 +88,7 @@
     site.onclick=()=>tg.openLink("https://shadrop.com/");
   }
   const tonButton=find(".ton-link button"),address=find(".ton-link small");
+  const shortAddress=full=>full.slice(0,6)+"…"+full.slice(-6);
   let pendingTon;
   function tonError(){
     address.textContent="Не удалось подключиться";
@@ -112,8 +113,7 @@
         tonAccount=a;
         if(method==="GRAM")preview();
         const full=a?toUserFriendlyAddress(a.address,a.chain==="-3"):"";
-        address.title=full;
-        address.textContent=a?(a.chain==="-3"?"Тестовая сеть · ":"")+full.slice(0,6)+"…"+full.slice(-6):"Не подключён";
+        address.textContent=a?(a.chain==="-3"?"Тестовая сеть · ":"")+shortAddress(full):"Не подключён";
         tonButton.classList.toggle("linked",!!a);
         tonButton.textContent=a?"Отвязать":"Подключить";
         find(".ton-link strong").textContent=a?"Кошелёк подключён":"Кошелёк TON";
@@ -153,18 +153,16 @@
   confirmBox.setAttribute("aria-labelledby","wc-gram-confirm-title");
   confirmBox.innerHTML=`
     <form method="dialog">
-      <h2 id="wc-gram-confirm-title">Вывести <span></span>?</h2>
-      <code dir="ltr"></code>
-      <div class="wc-gram-confirm-actions">
-        <button autofocus value="cancel">Отмена</button>
-        <button value="send">Вывести</button>
-      </div>
+      <h2 id="wc-gram-confirm-title">Подтвердите вывод</h2>
+      <button autofocus value="cancel" aria-label="Отмена">×</button>
+      <div><span></span><code dir="ltr"></code></div>
+      <button value="send">Вывести</button>
     </form>`;
   document.body.append(confirmBox);
   let confirming=false;
   function confirmPayout(q,full){
     confirmBox.querySelector("span").textContent=String(q.nano/1e9).replace(".",",")+" GRAM";
-    confirmBox.querySelector("code").textContent=full;
+    confirmBox.querySelector("code").textContent=shortAddress(full);
     confirmBox.returnValue="";
     confirmBox.showModal();
     confirming=true;
