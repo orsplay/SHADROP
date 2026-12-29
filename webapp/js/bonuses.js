@@ -51,14 +51,7 @@
       programs=null;
       return setActive(document.querySelector('.nav-item[data-page="profile"]'),"referrals");
     }
-    box.querySelector(".bn-fold").setAttribute("aria-label","Свернуть");
-    if(box.open){
-      const resume=box.dataset.index===String(i);
-      box.close();
-      box.classList.remove("bn-folded");
-      if(resume){box.showModal();loadPrograms();return}
-    }
-    box.classList.remove("bn-folded");
+    box.scrollTop=0;
     box.dataset.index=i;
     box.querySelector(".bn-info").hidden=true;
     box.querySelector(".bn-content").hidden=false;
@@ -251,26 +244,39 @@
   }
   function setupPrograms(){
     const box=find(".bn-dialog");
-    const fold=box.querySelector(".bn-fold"),title=box.querySelector("h2");
-    function toggleFold(){
-      const compact=!box.classList.contains("bn-folded");
-      box.close();
-      box.classList.toggle("bn-folded",compact);
-      fold.setAttribute("aria-label",compact?"Развернуть":"Свернуть");
-      if(compact)box.show();
-      else{box.showModal();loadPrograms()}
-    }
-    fold.onclick=toggleFold;
-    title.onclick=()=>{if(box.classList.contains("bn-folded"))toggleFold()};
-    let startY;
-    box.addEventListener("touchstart",e=>{
-      startY=e.touches.length===1&&box.scrollTop<=0&&!e.target.closest("button,input,.bn-gifts")?e.touches[0].clientY:null;
-    },{passive:true});
-    box.addEventListener("touchend",e=>{
-      if(startY==null)return;
-      const dy=e.changedTouches[0].clientY-startY;
-      startY=null;
-      if(box.classList.contains("bn-folded")?dy<-55:dy>55)toggleFold();
+    const grip=box.querySelector(".bn-grip");
+    let pointer,startY,slide;
+    grip.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||slide)return;
+      pointer=e.pointerId;
+      startY=e.clientY;
+      grip.setPointerCapture(pointer);
+    };
+    grip.onpointermove=e=>{
+      if(pointer===e.pointerId)box.style.transform="translateY("+Math.max(0,e.clientY-startY)+"px)";
+    };
+    grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=e=>{
+      if(pointer!==e.pointerId)return;
+      pointer=null;
+      const close=e.type==="pointerup"&&e.clientY-startY>54;
+      const from=box.style.transform;
+      box.style.transform="";
+      if(!from||matchMedia("(prefers-reduced-motion: reduce)").matches){
+        if(close)box.close();
+        return;
+      }
+      const end=close?innerHeight-box.getBoundingClientRect().top:0;
+      slide=box.animate([{transform:from},{transform:"translateY("+end+"px)"}],{duration:170,easing:"ease-out"});
+      slide.onfinish=()=>{
+        slide=null;
+        if(close)box.close();
+      };
+    };
+    box.addEventListener("close",()=>{
+      pointer=null;
+      slide?.cancel();
+      slide=null;
+      box.style.transform="";
     });
     box.querySelector(".bn-close").onclick=()=>box.close();
     const help=box.querySelector(".bn-help"),info=box.querySelector(".bn-info");
@@ -554,7 +560,7 @@
         </div>
         <p role="status"></p>
         <dialog class="bn-dialog" aria-labelledby="bn-title">
-          <button type="button" class="bn-fold" aria-label="Свернуть"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="bn-grip" aria-hidden="true"></div>
           <button type="button" aria-label="Закрыть" class="bn-close">×</button>
           <button type="button" class="bn-help" aria-label="Условия" aria-expanded="false">?</button>
           <h2 id="bn-title"></h2>

@@ -191,8 +191,8 @@
 .bn-extras button{margin-top:auto;padding:0 14px;min-height:40px}
 .bn-dialog{border:0;box-sizing:border-box;width:min(396px,94vw);max-height:85dvh;border-radius:24px;padding:24px;background:#191e29;color:#fff;font:500 14px/1.45 Onest,sans-serif}
 .bn-dialog::backdrop{background:#05070bb5;backdrop-filter:blur(6px)}
-.bn-dialog h2{font:700 18px Unbounded,sans-serif;margin:4px 114px 22px 0}
-.bn-dialog .bn-fold,.bn-dialog .bn-help,.bn-dialog .bn-close{position:absolute;top:17px;right:17px;min-height:34px;width:34px;padding:0;background:#ffffff0d;font:22px Onest,sans-serif;color:white}
+.bn-dialog h2{font:700 18px Unbounded,sans-serif;margin:4px 76px 22px 0}
+.bn-dialog .bn-help,.bn-dialog .bn-close{position:absolute;top:17px;right:17px;min-height:34px;width:34px;padding:0;background:#ffffff0d;font:22px Onest,sans-serif;color:white}
 .bn-dialog .bn-summary{background:#10131b;border-radius:17px;padding:17px 18px;position:relative;overflow:hidden}
 .bn-summary>img{position:absolute;width:82px;height:82px;object-fit:contain;right:4px;bottom:-6px;transform:rotate(12deg)}
 .bn-caption,.bn-dialog dt{color:#adb5ca}
@@ -208,7 +208,6 @@
 @media(max-width:600px){
  .bn-dialog{margin:auto auto 0;width:100%;max-width:100%;padding:24px 18px calc(22px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0}
  .bn-dialog h2{margin-top:0;font-size:16px;min-height:22px}
- .bn-dialog::before{content:"";position:absolute;top:8px;left:calc(50% - 19px);width:38px;height:4px;border-radius:4px;background:#383e4c}
 }
 .bn-dialog small:empty{display:none}
 @media(max-width:360px){.bn-dialog{font-size:13px}.bn-summary>img{width:65px}}
@@ -276,12 +275,6 @@
 .bn-dialog .bn-summary:has(+dl[hidden]) .bn-amount{color:var(--yellow);font-size:27px}
 
 .bn-page .bn-unit{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.17em;background:center/contain no-repeat}
-.bn-dialog .bn-fold{right:101px;display:grid;place-items:center}
-.bn-dialog h2{touch-action:pan-x}
-.bn-dialog.bn-folded{position:fixed;inset:auto 0 calc(96px + env(safe-area-inset-bottom,0px));margin:auto;z-index:90;width:min(396px,94vw);padding:20px;border-radius:20px;box-shadow:0 6px 24px #0006}
-.bn-dialog.bn-folded :is(.bn-content,.bn-info,.bn-help),.bn-dialog.bn-folded::before{display:none}
-.bn-dialog.bn-folded h2{margin:0 78px 0 0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bn-dialog.bn-folded .bn-fold{right:59px}
-.bn-dialog.bn-folded button{top:50%;translate:0 -50%}
-.bn-folded .bn-fold svg{transform:rotate(180deg)}
-@media(min-width:860px) and (pointer:fine){.bn-dialog.bn-folded{bottom:24px}}
+.bn-grip{position:absolute;top:0;left:50%;transform:translateX(-50%);width:112px;height:26px;cursor:grab;touch-action:none;user-select:none}
+.bn-grip:active{cursor:grabbing}
+.bn-grip::before{content:"";display:block;width:40px;height:4px;margin:9px auto;border-radius:4px;background:#50576a}
