@@ -17,6 +17,14 @@
     const positive = game ? e.thirds > e.cost : e.thirds > 0;
     row.dataset.tone = pending || gift || (game && e.thirds === e.cost) ? "neutral" : positive ? "plus" : "minus";
     row.querySelector("i").textContent = game ? (upgrade ? "↟" : "◇") : positive ? "↙" : "↗";
+    const art={stars_in:"star",gram_in:"gram",nft_in:"gift",gift_in:"gift",cashback:"cashback",friends:"friends",level_up:"trophy",level_reward:"trophy",task_reward:"bell",stars_refund:"wallet"}[e.kind];
+    if(!game&&(art||e.category==="out")){
+      const image=new Image();
+      image.alt="";
+      const icon=e.category==="out"?({paid:"success",pending:"pending",processing:"pending",cancelled:"error",rejected:"error"}[e.status]||"wallet"):art;
+      image.src="assets/icons/shadrop-3d/"+icon+".png";
+      row.querySelector("i").replaceChildren(image);
+    }
     if(game){
       const image = new Image();
       image.alt = "";

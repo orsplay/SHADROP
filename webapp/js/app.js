@@ -105,6 +105,12 @@ window.addEventListener('resize', () => {
 });
 
 window.addEventListener('load', () => {
+  const target=new URLSearchParams(location.search).get("notice");
+  if(tg?.initData && ["inventory","balance-history","bonuses"].includes(target)){
+    const tab=target==="bonuses"?"bonuses":"profile";
+    const button=document.querySelector('.nav-item[data-page="'+tab+'"]');
+    if(button)return setActive(button,target);
+  }
   const activeButton =
     document.querySelector('.nav-item.is-active') ||
     navItems[0];

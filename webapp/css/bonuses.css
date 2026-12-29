@@ -120,7 +120,7 @@
 .bn-meter span{font:600 12px/1.2 Onest,sans-serif;color:#b8c0d0;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bn-task-action{display:grid;width:120px;gap:6px;flex:none}
 .bn-task-action b{display:flex;align-items:center;justify-content:center;gap:5px;height:29px;border-radius:12px;background:#ffcd0014;color:var(--yellow);font:600 14px "Science Gothic",sans-serif;font-variant-numeric:tabular-nums}
-.bn-task-action b [role=img]{width:17px;height:17px;background:url("../assets/icons/telegram-star.png") center/contain no-repeat}
+.bn-task-action b [role=img]{width:17px;height:17px;background:url("../assets/icons/shadrop-3d/star.png") center/contain no-repeat}
 .bn-task-action button,.bn-task-action button:disabled{background:#2b303d;color:#eef0f6;min-height:38px;padding:0 6px;font-size:12px;text-transform:none}
 .bn-task-action button:disabled{color:#acb3c2}
 .bn-task-action button.ready{background:var(--yellow);color:#101117}

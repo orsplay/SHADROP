@@ -42,7 +42,7 @@
 .wc .wc-amount label,.wc .wc-amount-head .wc-dismiss,.wc-method-title{font:600 13px Onest,sans-serif!important}
 .wc-method-title,.wc .wc-amount label{display:block;color:#c4cbd9;margin:17px 0 9px}
 .wc-methods button{display:grid;justify-items:center;align-content:center;gap:6px;border:1px solid #ffffff0f;background:#1e232f;padding:11px 1px;font-size:13px!important}
-.wc-methods img{width:29px;height:29px;object-fit:contain}
+.wc-methods img{width:34px;height:34px;object-fit:contain}
 .wc-methods [aria-pressed=true]{border-color:#ffcd00ad;color:white;background:#ffcd000c}
 .wc-note{text-align:center;color:#97a2b6;font:500 12px Onest,sans-serif;margin:12px 0 0}
 .wc .wc-total{margin-bottom:13px}
@@ -62,7 +62,7 @@
 .wc[data-gift] .wc-method-title,.wc[data-gift] .wc-total{display:none}
 .wc[data-gift] .wc-methods{margin-top:6px}
 .wc[data-gift] .wc-methods button{display:flex;align-items:center;justify-content:center;gap:4px;padding:10px 0}
-.wc[data-gift] .wc-methods img{width:20px;height:20px}
+.wc[data-gift] .wc-methods img{width:24px;height:24px}
 .wc [data-method=gift]:disabled{opacity:.5}
 .wc .wc-back{width:32px;height:32px;font:500 25px/1 Onest,sans-serif!important;border-radius:50%;margin-right:8px}
 .wc header h2{flex:1}

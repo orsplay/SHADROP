@@ -4,8 +4,8 @@
   const find=s=>root.querySelector(s);
   const extras=[
     ["Рейкбэк","0,1% от суммы игр","TON_Holder","rakeback","За завершённые кейсы и апгрейды начисляем 0,1% от суммы игры, до 5 ⭐ за сутки по UTC. Накопленное можно забрать в любое время."],
-    ["Кешбэк","2% за неделю","Gold_Miner","cashback","Учитываем расходы на игры за прошлую неделю за вычетом стоимости всех призов. Возвращаем 2% от разницы, до 20 ⭐. Забери один раз до следующего понедельника, 00:00 UTC."],
-    ["Друзья","1% за пополнение","Yellow_Hug","friends","Друг должен впервые открыть SHADROP по твоей ссылке в Telegram. Через 30 дней после первого пополнения Stars или GRAM без возврата тебе будет доступен 1% от суммы, до 5 ⭐ за друга."],
+    ["Кешбэк","2% за неделю","cashback","cashback","Учитываем расходы на игры за прошлую неделю за вычетом стоимости всех призов. Возвращаем 2% от разницы, до 20 ⭐. Забери один раз до следующего понедельника, 00:00 UTC."],
+    ["Друзья","1% за пополнение","friends","friends","Друг должен впервые открыть SHADROP по твоей ссылке в Telegram. Через 30 дней после первого пополнения Stars или GRAM без возврата тебе будет доступен 1% от суммы, до 5 ⭐ за друга."],
     ["Стейкинг","0,1% за 7 дней","The_Original","stake_start","Размести от 100 до 1 000 внутренних звёзд на 7 дней. До окончания срока их нельзя потратить или снять. Сумма и бонус 0,1% вернутся автоматически, без продления."]
   ];
   const steps=ShadropLevels.rewardSteps();
@@ -133,10 +133,10 @@
     find("input").required=!!user;
   }
   const taskIcons={
-    invite:"bonuses/task-friends.svg",profile:"bonuses/task-plane.svg",wallet:"bonuses/task-wallet.svg",
-    upgrade:"icons/games/upgrade.png",cases:"icons/games/cases.png",
+    invite:"icons/shadrop-3d/friends.png",profile:"bonuses/task-plane.svg",wallet:"icons/shadrop-3d/wallet.png",
+    upgrade:"icons/shadrop-3d/upgrade.png",cases:"icons/games/cases.png",
     anime:"icons/Cases/Anime.webp",ice:"icons/Cases/Ice.webp",
-    premium:"bonuses/task-crown.svg",vip:"bonuses/task-crown.svg",nft:"bonuses/Daily_Gift.webp"
+    premium:"bonuses/task-crown.svg",vip:"bonuses/task-crown.svg",nft:"icons/shadrop-3d/gift.png"
   };
   function taskTitle(id,title,goal){
     if(id==="gram")return "Пополни на "+goal/100+" GRAM";
@@ -316,7 +316,7 @@
             <form><input placeholder="Введите промокод" aria-label="Промокод" maxlength="32" autocomplete="off" spellcheck="false"><button></button></form>
           </section>
           <section class="bn-levels">
-            <img class="bn-medal" src="assets/bonuses/Medal.svg" alt="">
+            <img class="bn-medal" src="assets/icons/shadrop-3d/trophy.png" alt="">
             <div class="bn-head">
               <h2>Награды за уровни</h2>
               <div><span class="lv-badge"></span><p class="bn-rank"></p></div>
@@ -336,7 +336,7 @@
           <div class="bn-extras" role="group" aria-label="Бонусные программы">
             <h2>Бонусы</h2>
             ${extras.map(([name,body,art])=>`<article>
-              <img src="assets/bonuses/${art}.svg" alt="">
+              <img src="assets/${art==="friends"||art==="cashback"?"icons/shadrop-3d/"+art+".png":"bonuses/"+art+".svg"}" alt="">
               <h3>${name}</h3>
               <p>${body}</p>
               <button type="button" aria-label="${name}">Войти</button>

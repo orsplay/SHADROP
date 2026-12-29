@@ -1,0 +1,9 @@
+.sd-icon{display:inline-block;vertical-align:middle;object-fit:contain}
+@media (prefers-reduced-motion:no-preference){
+ .sd-icon.sd-float{animation:sd-float 3s ease-in-out infinite}
+ .sd-icon.sd-pop{animation:sd-pop .48s ease-out both}
+ .sd-icon.sd-ring{transform-origin:50% 20%;animation:sd-ring 2.8s ease-in-out infinite}
+ @keyframes sd-float{50%{transform:translateY(-5%) rotate(5deg)}}
+ @keyframes sd-pop{0%{transform:scale(.7)}60%{transform:scale(1.09)}100%{transform:scale(1)}}
+ @keyframes sd-ring{5%,15%{transform:rotate(12deg)}10%,20%{transform:rotate(-12deg)}0%,25%,100%{transform:rotate(0)}}
+}
