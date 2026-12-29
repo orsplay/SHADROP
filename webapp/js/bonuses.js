@@ -513,7 +513,34 @@
         status.textContent="Начислено "+data.bonusStars+" ⭐";
         currencyIcons(status);
         if(action==="promo")input.value="";
-      }else status.textContent=({invalid:"Промокод недействителен или закончился.",used:"Ты уже использовал этот промокод.",slow:"Подожди несколько секунд.",claimed:"Все доступные награды уже получены."})[data.bonusError]||"Награда пока недоступна.";
+      }else if(data.bonusError==="subscription"){
+        status.textContent="Подпишись на ";
+        const link=document.createElement("a");
+        link.href="https://t.me/shadrop_news";
+        link.textContent="@shadrop_news";
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        link.style.color="inherit";
+        link.onclick=e=>{
+          if(window.Telegram?.WebApp?.openTelegramLink){
+            e.preventDefault();
+            Telegram.WebApp.openTelegramLink(link.href);
+          }
+        };
+        status.append(link," и нажми «Применить» ещё раз.");
+      }else if(data.bonusError==="deposit"){
+        const source={balance:"Stars и GRAM",all:"Все способы",gram:"GRAM",stars:"Stars",nft:"Подарки"}[data.depositSources];
+        const day=v=>new Date(v).toLocaleDateString("ru-RU",{dateStyle:"short"});
+        const period=data.lastDays?"за "+data.lastDays+" дн.":data.depositsFrom?
+          day(data.depositsFrom)+" – "+day(Date.parse(data.depositsUntil)-1):"за всё время";
+        status.textContent="Пополнения "+period+" · "+source+". Зачтено "+data.deposited+" из "+data.requiredDeposit+" ⭐";
+        currencyIcons(status);
+      }else status.textContent=({
+        invalid:"Промокод недействителен или закончился.",used:"Ты уже использовал этот промокод.",
+        paused:"Промокод на паузе.",level:"Нужен уровень "+data.requiredLevel+" или выше.",
+        channelUnavailable:"Не удалось проверить подписку. Попробуй позже.",
+        slow:"Подожди несколько секунд.",claimed:"Все доступные награды уже получены."
+      })[data.bonusError]||"Награда пока недоступна.";
     }catch{status.textContent="Не удалось проверить начисление. Проверь историю кошелька."}
     finally{pending=false;paint();}
   }
