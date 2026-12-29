@@ -1,6 +1,6 @@
 (() => {
   const names = {
-    task_reward:"Задание", rakeback:"Рейкбэк", cashback:"Кешбэк", friends:"Бонус за друзей", stake_start:"Размещение звёзд", stake_return:"Возврат стейкинга с бонусом",
+    task_reward:"Задание", rakeback:"Рейкбэк", cashback:"Кешбэк", friends:"Бонус за друзей", stake_start:"Стейкинг", stake_release:"Возврат из стейкинга", stake_income:"Доход от стейкинга", stake_return:"Возврат стейкинга с бонусом",
     admin_credit:"Начисление", level_reward:"Ежедневный бонус", level_up:"Награда за уровни", promo:"Промокод", sale:"Продажа подарка",
     gram_in:"Пополнение · GRAM", stars_refund:"Возврат · Stars", stars_in:"Пополнение · Stars", gift_in:"Внесён подарок", nft_in:"Внесён NFT",
     gram_out:"Вывод · GRAM", stars_out:"Вывод · Stars", gift_out:"Вывод подарка", nft_out:"Вывод подарка"

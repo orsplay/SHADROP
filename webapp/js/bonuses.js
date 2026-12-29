@@ -3,14 +3,14 @@
   let timer, pending=false, root;
   const find=s=>root.querySelector(s);
   const extras=[
-    ["Рейкбэк","0,1% от суммы игр","TON_Holder","rakeback","За завершённые кейсы и апгрейды начисляем 0,1% от суммы игры, до 5 ⭐ за сутки по UTC. Накопленное можно забрать в любое время."],
-    ["Кешбэк","2% за неделю","cashback","cashback","Учитываем расходы на игры за прошлую неделю за вычетом стоимости всех призов. Возвращаем 2% от разницы, до 20 ⭐. Забери один раз до следующего понедельника, 00:00 UTC."],
+    ["Рейкбэк","0,1% от суммы игр","TON_Holder","rakeback","Учитываем каждый завершённый апгрейд и платный кейс. Забрать накопленное можно в любой день."],
+    ["Кешбэк","2% от потерь","cashback","cashback","Из расходов на игры вычитаем стоимость всех призов. Если расходы больше, возвращаем 2% разницы."],
     ["Друзья","10% с пополнений","friends","friends","10% с каждого пополнения друга."],
-    ["Стейкинг","0,1% за 7 дней","The_Original","stake_start","Размести от 100 до 1 000 внутренних звёзд на 7 дней. До окончания срока их нельзя потратить или снять. Сумма и бонус 0,1% вернутся автоматически, без продления."]
+    ["Стейкинг","3% в сутки","The_Original","stake_start",""]
   ];
   const steps=ShadropLevels.rewardSteps();
   const amount=units=>(units/3000).toLocaleString("ru-RU",{maximumFractionDigits:3})+" ⭐";
-  let programs,owner,loading=false;
+  let programs,owner,loading=false,lastRefresh=0;
   function invite(){
     if(!wallet.inviteLink())return document.querySelector(".sd-enter")?.click();
     const url="https://t.me/share/url?url="+encodeURIComponent(wallet.inviteLink())+"&text="+encodeURIComponent("Присоединяйся к SHADROP!");
@@ -23,12 +23,10 @@
     find(".bn-extras").querySelectorAll("article").forEach((el,i)=>{
       const key=extras[i][3];
       const b=el.querySelector("button");
-      if(user&&key==="friends"&&programs?.friends){
-        b.replaceChildren(window.ShadropCurrency.money(programs.friends/3000));
-        return;
-      }
-      b.textContent=!user?"Войти":!programs?"Открыть":key==="stake_start"?(programs.locked?"Срок":"Открыть"):
-        programs[key]?amount(programs[key]).replace("⭐","★"):key==="friends"?"Открыть":"Условия";
+      if(key==="stake_start")el.querySelector("p").textContent=programs?.locked?"0,1% за 7 дней":"3% в сутки";
+      if(user&&programs?.[key]){
+        b.replaceChildren(window.ShadropCurrency.money(programs[key]/3000));
+      }else b.textContent=!user?"Войти":key==="stake_start"&&programs?.locked?"Мой вклад":"Открыть";
     });
   }
   function showProgram(i){
@@ -39,13 +37,95 @@
       return setActive(document.querySelector('.nav-item[data-page="profile"]'),"referrals");
     }
     box.dataset.index=i;
+    box.querySelector(".bn-info").hidden=true;
+    box.querySelector(".bn-content").hidden=false;
+    box.querySelector(".bn-help").setAttribute("aria-expanded","false");
     box.querySelector("h2").textContent=title;
-    box.querySelector("p").textContent=terms;
+    box.querySelector("img").src=find(".bn-extras").querySelectorAll("article>img")[i].src;
+    box.querySelector(".bn-info").textContent=terms;
+    if(key==="stake_start")box.querySelector(".bn-info").innerHTML=`
+      <b>Баланс</b>Сумма в резерве. Сними её в любой момент, чтобы вернуть на единый баланс.
+      <b>Подарок</b>Цена фиксируется при размещении. Сначала сними подарок, чтобы продать, улучшить или вывести его.
+      <b>Общий лимит</b>100 ₽ и ещё 1 ₽ за каждые 100 ₽ оборота за последние 7 дней. Учитываем платные кейсы и апгрейды с запуска стейкинга. Если лимит снизится, доход в его пределах распределится пропорционально.
+      <b>Доход</b>3% за каждые полные 24 часа отдельно для суммы и подарка. Расчёт ведётся в звёздах, рублёвый эквивалент дохода меняется с курсом. Забирай от 10&nbsp;₽ по текущему курсу. За неполные сутки дохода нет.`;
+    box.dataset.source="balance";
+    delete box.dataset.gift;
     box.querySelector("output").textContent="";
     box.querySelector("input").value="";
     box.showModal();
     updateBox();
     loadPrograms();
+  }
+  function stakeView(box){
+    const gifts=box.dataset.source==="gifts", panel=box.querySelector(".bn-staking");
+    const input=box.querySelector("input"),submit=box.querySelector("[type=submit]");
+    const rub=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₽";
+    const plan=programs.staking,fx=Number(plan.quote),position=plan.positions[box.dataset.source];
+    const used=Object.values(plan.positions).reduce((n,p)=>n+p.value,0);
+    const free=Math.max(0,plan.limit-used);
+    box.querySelector(".bn-caption").textContent="Доход за сутки";
+    box.querySelector(".bn-amount").textContent="3%";
+    panel.querySelector(".bn-quota b").textContent=rub(free)+" из "+rub(plan.limit);
+    panel.querySelector(".bn-income b").textContent=fx?rub(Math.floor(plan.income*fx/10)/100):amount(plan.income);
+    const collect=panel.querySelector(".bn-income button");
+    collect.disabled=loading||!plan.canClaim;
+    collect.textContent=plan.canClaim?"Забрать":"От 10 ₽";
+    const placed=panel.querySelector(".bn-placed");
+    placed.hidden=!position;
+    if(position){
+      placed.querySelector("b").textContent=(position.name?position.name+" · ":"В резерве · ")+rub(position.value);
+      placed.querySelector("span").textContent="Начисление "+new Date(position.due).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+    }
+    panel.querySelector(".bn-tabs").classList.toggle("tasks",gifts);
+    for(const tab of panel.querySelectorAll("button[data-source]"))tab.setAttribute("aria-pressed",tab.dataset.source===box.dataset.source);
+    const meter=panel.querySelector("progress");
+    meter.max=plan.limit;
+    meter.value=Math.min(used,plan.limit);
+    const items=panel.querySelector(".bn-gifts");
+    items.hidden=!gifts||!!position;
+    items.replaceChildren();
+    if(gifts&&!position){
+      if(!plan.gifts.length)items.innerHTML="<p>Нет доступных подарков</p>";
+      for(const gift of plan.gifts){
+        const row=document.createElement("button"),img=new Image(),price=document.createElement("b");
+        row.type="button";
+        row.dataset.id=String(gift.id);
+        img.src=gift.image;
+        img.alt="";
+        price.textContent=fx?rub(gift.price*3*fx):gift.price+" ⭐";
+        row.disabled=loading||!fx||gift.price*3*fx>free;
+        row.append(img,gift.name,price);
+        row.onclick=()=>{box.dataset.gift=String(gift.id);checkStake(box)};
+        items.append(row);
+      }
+    }
+    input.closest("label").hidden=input.disabled=gifts||!!position||!fx;
+    input.max=String(Math.floor(Math.min(free,programs.funds*fx)*100)/100);
+    submit.textContent=loading?"Обрабатываю…":position?(gifts?"Снять подарок":"Вернуть на баланс"):"Положить";
+    checkStake(box);
+  }
+  function checkStake(box){
+    const plan=programs.staking,src=box.dataset.source,fx=Number(plan.quote);
+    const submit=box.querySelector("[type=submit]"),hint=box.querySelector("small");
+    const input=box.querySelector("input");
+    const gift=plan.gifts.find(g=>String(g.id)===box.dataset.gift);
+    for(const row of box.querySelectorAll(".bn-gifts button"))row.setAttribute("aria-pressed",String(row.dataset.id===box.dataset.gift));
+    submit.disabled=loading;
+    hint.textContent="";
+    if(plan.positions[src]){hint.textContent="За неполные сутки дохода нет.";return}
+    if(!fx){hint.textContent="Курс временно недоступен.";submit.disabled=true;return}
+    if(src==="gifts"){
+      const selected=box.querySelector('.bn-gifts [aria-pressed=true]:enabled');
+      submit.disabled=loading||!gift||!selected;
+      if(!loading&&plan.gifts.length&&!box.querySelector(".bn-gifts :enabled"))hint.textContent="Стоимость подарков выше свободного лимита.";
+      return;
+    }
+    const units=Math.floor(Number(input.value)/fx+1e-9);
+    submit.disabled=loading||!input.validity.valid||!units;
+    hint.textContent=!input.value?"Доступно до "+input.max.replace(".",",")+" ₽":
+      !input.validity.valid?"Проверь сумму. Доступно до "+input.max.replace(".",",")+" ₽":
+      !units?"Минимум "+(Math.ceil(fx*100)/100).toLocaleString("ru-RU")+" ₽":
+      "В резерв уйдёт "+(units*fx).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₽";
   }
   function updateBox(){
     const box=find(".bn-dialog");
@@ -53,39 +133,82 @@
     const key=extras[box.dataset.index][3],stake=key==="stake_start";
     const submit=box.querySelector('[type="submit"]'),input=box.querySelector("input");
     const ready=!!programs&&!loading;
-    box.querySelector("label").hidden=input.disabled=!stake||!!programs?.locked||!programs;
-    box.querySelector(".bn-share").hidden=key!=="friends";
-    box.querySelector(".bn-amount").textContent=!programs?"":!stake?"К получению "+amount(programs[key]):
-      programs.locked?programs.locked+" ⭐ до "+new Date(programs.unlock).toLocaleString("ru-RU"):
-      "Доступно "+Math.floor(programs.funds/3)+" ⭐";
-    box.querySelector("small").textContent=programs?"Баланс пополняется шагом в ⅓ ⭐. Дробный остаток сохраняется для следующих наград. Сейчас в остатке "+amount(programs.carry)+".":"";
-    submit.textContent=loading?"Обрабатываю…":!programs?"Обновить":stake?programs.locked?"Размещено":"Разместить на 7 дней":"Забрать";
-    submit.disabled=loading||ready&&(stake?!!programs.locked:!programs[key]);
+    const daily=stake&&programs?.staking&&!programs.locked;
+    box.querySelector(".bn-staking").hidden=!daily;
+    box.querySelector("dl").hidden=stake&&!programs?.locked;
+    if(daily){
+      stakeView(box);
+      return;
+    }
+    input.closest("label").hidden=input.disabled=true;
+    if(stake&&programs?.locked)box.querySelector(".bn-info").textContent="Этот вклад оформлен на 7 дней. Сумма и бонус 0,1% вернутся автоматически. После этого станет доступен новый стейкинг.";
+    const cashback=key==="cashback";
+    const date=d=>d.toLocaleDateString("ru-RU",{day:"numeric",month:"short",timeZone:"UTC"});
+    const monday=new Date();
+    monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
+    const day=n=>date(new Date(+monday+n*86400000));
+    box.querySelector(".bn-caption").textContent=stake?(programs?.locked?"Размещено":"На балансе"):cashback?"За "+day(-7)+" – "+day(-1):"К получению";
+    const value=box.querySelector(".bn-amount");
+    value.textContent="—";
+    if(programs){
+      if(stake)value.textContent=(programs.locked||Math.floor(programs.funds/3))+" ⭐";
+      else value.replaceChildren(window.ShadropCurrency.money(programs[key]/3000));
+    }
+    const rows=cashback?[["Ставка","2%"],["Лимит за неделю","20 ⭐"],["Забрать до",day(7)+", 00:00 UTC"]]:
+      stake?[["Доход за 7 дней","0,1%"],["Возврат",new Date(programs?.unlock).toLocaleString("ru-RU")]]:
+      [["Ставка","0,1%"],["Лимит в сутки","5 ⭐"],["Сброс лимита","00:00 UTC"]];
+    const details=box.querySelector("dl");
+    details.replaceChildren();
+    for(const [name,text] of rows){
+      const dt=document.createElement("dt"),dd=document.createElement("dd");
+      dt.textContent=name;
+      dd.textContent=text;
+      details.append(dt,dd);
+    }
+    box.querySelector("small").textContent=programs?.carry&&!stake?"Остаток "+amount(programs.carry)+" добавим к следующей награде.":"";
+    submit.textContent=loading?"Обрабатываю…":!programs?"Обновить":stake?"Размещено":"Забрать";
+    submit.disabled=loading||ready&&(stake||!programs[key]);
   }
-  async function loadPrograms(action="programs"){
+  async function loadPrograms(action="programs",mode){
     const id=wallet.getUser()?.id;
     if(!id||loading||root.hidden)return;
     const box=find(".bn-dialog"),msg=box.querySelector("output");
     const cmd={action};
     if(action==="stake_start"){
-      cmd.stars=Number(box.querySelector("input").value);
-      if(cmd.stars*3>programs.funds){msg.textContent="Недостаточно звёзд.";return}
+      if(!programs?.staking)return;
+      cmd.source=box.dataset.source;
+      cmd.mode=mode||(programs.staking.positions[cmd.source]?"remove":"add");
+      if(cmd.mode==="add"){
+        cmd.quote=programs.staking.quote;
+        if(cmd.source==="balance")cmd.kopecks=Math.round(Number(box.querySelector("input").value)*100);
+        else{
+          const g=programs.staking.gifts.find(item=>String(item.id)===box.dataset.gift);
+          if(!g)return;
+          cmd.id=g.id;
+          cmd.price=g.price;
+        }
+      }
       cmd.key=programs.key;
     }
     loading=true;
+    lastRefresh=Date.now();
     updateBox();
     try{
       const data=await wallet.request(cmd);
       if(wallet.getUser()?.id!==id)return;
       if(!data.key)throw Error();
-      programs=data;
+      programs=data.staking?data:{...data,staking:programs?.staking};
       if(action!=="programs"){
-        msg.textContent=action==="stake_start"?"Звёзды размещены.":data.claimed?"Получено "+amount(data.claimed):"Доступных начислений нет.";
+        if(cmd.mode){
+          box.querySelector("input").value="";
+          delete box.dataset.gift;
+        }
+        msg.textContent=cmd.mode?({claim:"Доход зачислен",remove:"Снято со стейкинга",add:"Размещено"})[cmd.mode]:data.claimed?"Получено "+amount(data.claimed):"Доступных начислений нет.";
         await wallet.sync();
       }
     }catch{
       programs=null;
-      msg.textContent=action==="programs"?"Не удалось загрузить бонусы.":"Обнови данные и проверь историю кошелька.";
+      msg.textContent=cmd.mode?"Проверь историю и обнови данные. Возможно, изменился курс или лимит.":action==="programs"?"Не удалось загрузить бонусы.":"Обнови данные и проверь историю кошелька.";
     }finally{
       loading=false;
       showAmounts();
@@ -95,7 +218,25 @@
   function setupPrograms(){
     const box=find(".bn-dialog");
     box.querySelector(".bn-close").onclick=()=>box.close();
-    box.querySelector(".bn-share").onclick=invite;
+    const help=box.querySelector(".bn-help"),info=box.querySelector(".bn-info");
+    help.onclick=()=>{
+      info.hidden=!info.hidden;
+      help.setAttribute("aria-expanded",String(!info.hidden));
+      box.querySelector(".bn-content").hidden=!info.hidden;
+      const title=extras[box.dataset.index][0];
+      box.querySelector("h2").textContent=info.hidden?title:"Как работает "+title.toLowerCase();
+    };
+
+    box.querySelector(".bn-income button").onclick=()=>loadPrograms("stake_start","claim");
+    box.querySelector("input").oninput=()=>{
+      box.querySelector("output").textContent="";
+      if(programs?.staking)checkStake(box);
+    };
+    for(const tab of box.querySelectorAll("button[data-source]"))tab.onclick=()=>{
+      box.querySelector("output").textContent="";
+      box.dataset.source=tab.dataset.source;
+      updateBox();
+    };
     box.querySelector("form").onsubmit=e=>{
       e.preventDefault();
       loadPrograms(programs?extras[box.dataset.index][3]:"programs");
@@ -355,13 +496,30 @@
         <p role="status"></p>
         <dialog class="bn-dialog" aria-labelledby="bn-title">
           <button type="button" aria-label="Закрыть" class="bn-close">×</button>
-          <h2 id="bn-title"></h2><p></p><strong class="bn-amount"></strong>
+          <button type="button" class="bn-help" aria-label="Условия" aria-expanded="false">?</button>
+          <h2 id="bn-title"></h2>
+          <div class="bn-info" hidden></div>
+          <div class="bn-content">
+          <div class="bn-summary"><img alt=""><span class="bn-caption"></span><strong class="bn-amount"></strong></div>
+          <dl></dl>
+          <div class="bn-staking" hidden>
+            <div class="bn-income"><span>Накоплено<b></b></span><button type="button">Забрать</button></div>
+            <div class="bn-tabs">
+              <button type="button" data-source="balance">Баланс</button>
+              <button type="button" data-source="gifts">Подарки</button>
+            </div>
+            <div class="bn-quota">Свободный лимит <b></b></div>
+            <progress aria-label="Использовано лимита"></progress>
+            <div class="bn-placed"><b></b><span></span></div>
+            <div class="bn-gifts"></div>
+          </div>
           <form>
-            <label>Сумма в звёздах<input type="number" inputmode="numeric" min="100" max="1000" step="1" placeholder="100–1 000" required></label>
+            <label>Сумма в рублях<input type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0 ₽" required></label>
             <small></small><output aria-live="polite"></output>
-            <button type="button" class="bn-share">Пригласить друга</button>
+
             <button type="submit"></button>
           </form>
+          </div>
         </dialog>
         <div class="bn-tasks bn-list" hidden></div>`;
       setupPrograms();
@@ -390,6 +548,7 @@
     loadPrograms();
     timer=setInterval(()=>{
       if(page.hidden)clearInterval(timer);
+      else if(find(".bn-dialog").open&&programs?.staking&&Date.now()-lastRefresh>60000&&!loading)loadPrograms();
       else if(find(".bn-day button").disabled&&!pending)paint();
     },1000);
   };
