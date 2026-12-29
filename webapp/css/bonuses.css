@@ -25,7 +25,6 @@
 .bn-feature h2{text-transform:uppercase;font-size:clamp(16px,1.65vw,22px);line-height:1.04}
 .bn-feature em{display:block;color:var(--yellow);font-style:normal;font-size:1.72em;letter-spacing:-.04em}
 .bn-value{display:flex;align-items:center;gap:5px;font:750 22px Unbounded,sans-serif}
-.bn-value img{width:24px}
 .bn-value small{font:550 14px Onest,sans-serif;margin-left:4px}
 .bn-promo form{display:grid;gap:8px;width:48%;max-width:226px;margin-top:8px}
 .bn-day button{width:48%;max-width:226px}
@@ -94,7 +93,7 @@
 .bn-day .bn-art{width:39%;max-width:210px;right:3%;bottom:50%;transform:translateY(50%) rotate(-7deg)}
 .bn-page .bn-day h2{color:#dce1ec;font:650 clamp(14px,1.35vw,18px)/1.3 Unbounded,sans-serif;text-transform:none;max-width:57%}
 .bn-day .bn-value{flex-wrap:wrap;width:56%;font-size:clamp(28px,3vw,42px);letter-spacing:-.05em}
-.bn-day .bn-value img{width:.92em}
+.bn-day .bn-value .bn-unit{width:.92em;height:.92em}
 .bn-day .bn-value small{flex-basis:100%;margin:0;letter-spacing:normal}
 .bn-day button{margin-top:5px}
 .bn-day:after{content:"";position:absolute;left:57%;top:0;bottom:0;border-left:1px dashed #ffffff24}
@@ -169,7 +168,6 @@
 .bn-steps li+li{border-left:1px solid #ffffff12}
 .bn-steps b,.bn-track b{color:#fff;font:700 15px Unbounded,sans-serif;gap:4px}
 .bn-steps .is-rank,.bn-steps .is-rank b{color:var(--yellow)}
-.bn-steps img,.bn-track img{width:17px}
 .bn-track>div{justify-content:space-between;gap:8px}
 .bn-track progress{display:block;margin-top:8px}
 .bn-links{flex-wrap:wrap;gap:10px;justify-content:space-between}
@@ -193,8 +191,8 @@
 .bn-extras button{margin-top:auto;padding:0 14px;min-height:40px}
 .bn-dialog{border:0;box-sizing:border-box;width:min(396px,94vw);max-height:85dvh;border-radius:24px;padding:24px;background:#191e29;color:#fff;font:500 14px/1.45 Onest,sans-serif}
 .bn-dialog::backdrop{background:#05070bb5;backdrop-filter:blur(6px)}
-.bn-dialog h2{font:700 18px Unbounded,sans-serif;margin:4px 76px 22px 0}
-.bn-dialog .bn-help,.bn-dialog .bn-close{position:absolute;top:17px;right:17px;min-height:34px;width:34px;padding:0;background:#ffffff0d;font:22px Onest,sans-serif;color:white}
+.bn-dialog h2{font:700 18px Unbounded,sans-serif;margin:4px 114px 22px 0}
+.bn-dialog .bn-fold,.bn-dialog .bn-help,.bn-dialog .bn-close{position:absolute;top:17px;right:17px;min-height:34px;width:34px;padding:0;background:#ffffff0d;font:22px Onest,sans-serif;color:white}
 .bn-dialog .bn-summary{background:#10131b;border-radius:17px;padding:17px 18px;position:relative;overflow:hidden}
 .bn-summary>img{position:absolute;width:82px;height:82px;object-fit:contain;right:4px;bottom:-6px;transform:rotate(12deg)}
 .bn-caption,.bn-dialog dt{color:#adb5ca}
@@ -239,7 +237,6 @@
  .bn-steps{padding:12px 0;border-radius:13px}
  .bn-steps li{font-size:clamp(10px,2.95vw,12px);gap:5px}
  .bn-steps b,.bn-track b{font-size:12px;gap:2px}
- .bn-steps img,.bn-track img{width:14px}
  .bn-extras{gap:10px}
  .bn-extras article{min-height:164px;padding:14px;border-radius:18px}
  .bn-extras h3{font-size:clamp(13px,3.8vw,16px)}
@@ -277,3 +274,14 @@
 .bn-staking~form input::-webkit-inner-spin-button{appearance:none}
 .bn-staking~form input{appearance:textfield}
 .bn-dialog .bn-summary:has(+dl[hidden]) .bn-amount{color:var(--yellow);font-size:27px}
+
+.bn-page .bn-unit{display:inline-block;width:1.12em;height:1.12em;vertical-align:-.17em;background:center/contain no-repeat}
+.bn-dialog .bn-fold{right:101px;display:grid;place-items:center}
+.bn-dialog h2{touch-action:pan-x}
+.bn-dialog.bn-folded{position:fixed;inset:auto 0 calc(96px + env(safe-area-inset-bottom,0px));margin:auto;z-index:90;width:min(396px,94vw);padding:20px;border-radius:20px;box-shadow:0 6px 24px #0006}
+.bn-dialog.bn-folded :is(.bn-content,.bn-info,.bn-help),.bn-dialog.bn-folded::before{display:none}
+.bn-dialog.bn-folded h2{margin:0 78px 0 0;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bn-dialog.bn-folded .bn-fold{right:59px}
+.bn-dialog.bn-folded button{top:50%;translate:0 -50%}
+.bn-folded .bn-fold svg{transform:rotate(180deg)}
+@media(min-width:860px) and (pointer:fine){.bn-dialog.bn-folded{bottom:24px}}

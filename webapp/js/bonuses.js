@@ -2,6 +2,21 @@
   const wallet=window.ShadropBalance;
   let timer, pending=false, root;
   const find=s=>root.querySelector(s);
+  // Fixed limits keep their own unit even when the wallet currency changes.
+  function currencyIcons(el){
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const nodes=[];
+    while(walker.nextNode())if(/[⭐₽]/.test(walker.currentNode.data))nodes.push(walker.currentNode);
+    for(const node of nodes)node.replaceWith(...node.data.split(/([⭐₽])/).map(part=>{
+      if(part!=="⭐"&&part!=="₽")return part;
+      const icon=document.createElement("span");
+      icon.className="bn-unit";
+      icon.setAttribute("role","img");
+      icon.setAttribute("aria-label",part==="⭐"?"звёзд":"рублей");
+      icon.style.backgroundImage="url("+ShadropCurrency.icon(part==="⭐"?"XTR":"RUB")+")";
+      return icon;
+    }));
+  }
   const extras=[
     ["Рейкбэк","0,1% от суммы игр","TON_Holder","rakeback","Учитываем каждый завершённый апгрейд и платный кейс. Забрать накопленное можно в любой день."],
     ["Кешбэк","2% от потерь","cashback","cashback","Из расходов на игры вычитаем стоимость всех призов. Если расходы больше, возвращаем 2% разницы."],
@@ -36,6 +51,14 @@
       programs=null;
       return setActive(document.querySelector('.nav-item[data-page="profile"]'),"referrals");
     }
+    box.querySelector(".bn-fold").setAttribute("aria-label","Свернуть");
+    if(box.open){
+      const resume=box.dataset.index===String(i);
+      box.close();
+      box.classList.remove("bn-folded");
+      if(resume){box.showModal();loadPrograms();return}
+    }
+    box.classList.remove("bn-folded");
     box.dataset.index=i;
     box.querySelector(".bn-info").hidden=true;
     box.querySelector(".bn-content").hidden=false;
@@ -48,6 +71,7 @@
       <b>Подарок</b>Цена фиксируется при размещении. Сначала сними подарок, чтобы продать, улучшить или вывести его.
       <b>Общий лимит</b>100 ₽ и ещё 1 ₽ за каждые 100 ₽ оборота за последние 7 дней. Учитываем платные кейсы и апгрейды с запуска стейкинга. Если лимит снизится, доход в его пределах распределится пропорционально.
       <b>Доход</b>3% за каждые полные 24 часа отдельно для суммы и подарка. Расчёт ведётся в звёздах, рублёвый эквивалент дохода меняется с курсом. Забирай от 10&nbsp;₽ по текущему курсу. За неполные сутки дохода нет.`;
+    currencyIcons(box.querySelector(".bn-info"));
     box.dataset.source="balance";
     delete box.dataset.gift;
     box.querySelector("output").textContent="";
@@ -102,6 +126,7 @@
     input.closest("label").hidden=input.disabled=gifts||!!position||!fx;
     input.max=String(Math.floor(Math.min(free,programs.funds*fx)*100)/100);
     submit.textContent=loading?"Обрабатываю…":position?(gifts?"Снять подарок":"Вернуть на баланс"):"Положить";
+    currencyIcons(panel);
     checkStake(box);
   }
   function checkStake(box){
@@ -126,6 +151,7 @@
       !input.validity.valid?"Проверь сумму. Доступно до "+input.max.replace(".",",")+" ₽":
       !units?"Минимум "+(Math.ceil(fx*100)/100).toLocaleString("ru-RU")+" ₽":
       "В резерв уйдёт "+(units*fx).toLocaleString("ru-RU",{maximumFractionDigits:2})+" ₽";
+    currencyIcons(hint);
   }
   function updateBox(){
     const box=find(".bn-dialog");
@@ -146,7 +172,11 @@
     const date=d=>d.toLocaleDateString("ru-RU",{day:"numeric",month:"short",timeZone:"UTC"});
     const monday=new Date();
     monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
+    monday.setUTCHours(0,0,0,0);
     const day=n=>date(new Date(+monday+n*86400000));
+    const deadline=new Date(+monday+7*86400000).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+    const reset=new Date();
+    reset.setUTCHours(24,0,0,0);
     box.querySelector(".bn-caption").textContent=stake?(programs?.locked?"Размещено":"На балансе"):cashback?"За "+day(-7)+" – "+day(-1):"К получению";
     const value=box.querySelector(".bn-amount");
     value.textContent="—";
@@ -154,9 +184,9 @@
       if(stake)value.textContent=(programs.locked||Math.floor(programs.funds/3))+" ⭐";
       else value.replaceChildren(window.ShadropCurrency.money(programs[key]/3000));
     }
-    const rows=cashback?[["Ставка","2%"],["Лимит за неделю","20 ⭐"],["Забрать до",day(7)+", 00:00 UTC"]]:
+    const rows=cashback?[["Ставка","2%"],["Лимит за неделю","20 ⭐"],["Забрать до",deadline]]:
       stake?[["Доход за 7 дней","0,1%"],["Возврат",new Date(programs?.unlock).toLocaleString("ru-RU")]]:
-      [["Ставка","0,1%"],["Лимит в сутки","5 ⭐"],["Сброс лимита","00:00 UTC"]];
+      [["Ставка","0,1%"],["Лимит в сутки","5 ⭐"],["Сброс лимита",reset.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})]];
     const details=box.querySelector("dl");
     details.replaceChildren();
     for(const [name,text] of rows){
@@ -166,6 +196,9 @@
       details.append(dt,dd);
     }
     box.querySelector("small").textContent=programs?.carry&&!stake?"Остаток "+amount(programs.carry)+" добавим к следующей награде.":"";
+    currencyIcons(details);
+    currencyIcons(value);
+    currencyIcons(box.querySelector("small"));
     submit.textContent=loading?"Обрабатываю…":!programs?"Обновить":stake?"Размещено":"Забрать";
     submit.disabled=loading||ready&&(stake||!programs[key]);
   }
@@ -204,6 +237,7 @@
           delete box.dataset.gift;
         }
         msg.textContent=cmd.mode?({claim:"Доход зачислен",remove:"Снято со стейкинга",add:"Размещено"})[cmd.mode]:data.claimed?"Получено "+amount(data.claimed):"Доступных начислений нет.";
+        currencyIcons(msg);
         await wallet.sync();
       }
     }catch{
@@ -217,6 +251,27 @@
   }
   function setupPrograms(){
     const box=find(".bn-dialog");
+    const fold=box.querySelector(".bn-fold"),title=box.querySelector("h2");
+    function toggleFold(){
+      const compact=!box.classList.contains("bn-folded");
+      box.close();
+      box.classList.toggle("bn-folded",compact);
+      fold.setAttribute("aria-label",compact?"Развернуть":"Свернуть");
+      if(compact)box.show();
+      else{box.showModal();loadPrograms()}
+    }
+    fold.onclick=toggleFold;
+    title.onclick=()=>{if(box.classList.contains("bn-folded"))toggleFold()};
+    let startY;
+    box.addEventListener("touchstart",e=>{
+      startY=e.touches.length===1&&box.scrollTop<=0&&!e.target.closest("button,input,.bn-gifts")?e.touches[0].clientY:null;
+    },{passive:true});
+    box.addEventListener("touchend",e=>{
+      if(startY==null)return;
+      const dy=e.changedTouches[0].clientY-startY;
+      startY=null;
+      if(box.classList.contains("bn-folded")?dy<-55:dy>55)toggleFold();
+    });
     box.querySelector(".bn-close").onclick=()=>box.close();
     const help=box.querySelector(".bn-help"),info=box.querySelector(".bn-info");
     help.onclick=()=>{
@@ -267,7 +322,7 @@
     find(".bn-track progress").value=progress;
     find(".bn-next").textContent=next?
       "До уровня "+(level+1)+" ещё "+Math.ceil(left).toLocaleString("ru-RU")+" опыта":"Максимальный уровень";
-    find(".bn-track img").hidden=!next;
+    find(".bn-track .bn-unit").hidden=!next;
     find(".bn-track b span").textContent=next?"+"+next:"";
     const current=user?steps.findLastIndex(step=>step.start<=level):-1;
     find(".bn-steps").querySelectorAll("li").forEach((el,i)=>el.classList.toggle("is-rank",i===current));
@@ -328,6 +383,7 @@
     const ready=!t.done&&t.progress>=t.goal;
     const title=taskTitle(t.id,row.dataset.title,t.goal);
     row.querySelector("strong").textContent=title;
+    currencyIcons(row.querySelector("strong"));
     bar.setAttribute("aria-label",title);
     row.dataset.stage=t.stage;
     row.classList.toggle("complete",t.done);
@@ -361,6 +417,7 @@
       }
       if(data.credited){
         row.querySelector("output").textContent="Получено +"+data.credited+" ⭐";
+        currencyIcons(row.querySelector("output"));
         await wallet.sync();
       }else if(check){
         row.querySelector("output").textContent="Профиль проверен";
@@ -404,6 +461,7 @@
           <button type="button" ${user?"disabled":""}>${user?"…":"Войти"}</button></div>
       </article>`;
     }).join("");
+    currencyIcons(panel);
     panel.onclick=e=>{
       const b=e.target.closest("button");
       if(!b||taskBusy)return;
@@ -437,6 +495,7 @@
       if(action==="daily")status.textContent=data.nextAt>data.now?"Бонус за сегодня получен.":"Проверь историю кошелька.";
       else if(data.bonusStars){
         status.textContent="Начислено "+data.bonusStars+" ⭐";
+        currencyIcons(status);
         if(action==="promo")input.value="";
       }else status.textContent=({invalid:"Промокод недействителен или закончился.",used:"Ты уже использовал этот промокод.",slow:"Подожди несколько секунд.",claimed:"Все доступные награды уже получены."})[data.bonusError]||"Награда пока недоступна.";
     }catch{status.textContent="Не удалось проверить начисление. Проверь историю кошелька."}
@@ -457,7 +516,7 @@
           <section class="bn-day bn-feature">
             <img class="bn-art" src="assets/bonuses/Durov_Day.svg" alt="">
             <h2>Ежедневный бонус</h2>
-            <div class="bn-value"><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"> <small>раз в 24 часа</small></div>
+            <div class="bn-value"><span></span>⭐ <small>раз в 24 часа</small></div>
             <button type="button"></button>
           </section>
           <section class="bn-promo bn-feature">
@@ -474,14 +533,14 @@
             <ol class="bn-steps" aria-label="Награда за каждый уровень">
               ${steps.map(({start,stars},i)=>`<li>
                 <span>${steps[i+1]?start+"–"+(steps[i+1].start-1):start+"+"} ур.</span>
-                <b>+${stars}<img src="assets/icons/telegram-star.png" alt="звёзд"></b>
+                <b>+${stars}⭐</b>
               </li>`).join("")}
             </ol>
             <div class="bn-track">
-              <div><p class="bn-next"></p><b><span></span><img src="assets/icons/telegram-star.png" alt="звёзд"></b></div>
+              <div><p class="bn-next"></p><b><span></span>⭐</b></div>
               <progress max="1" aria-label="Прогресс уровня"></progress>
             </div>
-            <div class="bn-links"><button class="bn-claim" type="button"><span></span> ★</button><button type="button" class="bn-details"></button></div>
+            <div class="bn-links"><button class="bn-claim" type="button"><span></span> ⭐</button><button type="button" class="bn-details"></button></div>
           </section>
           <div class="bn-extras" role="group" aria-label="Бонусные программы">
             <h2>Бонусы</h2>
@@ -495,6 +554,7 @@
         </div>
         <p role="status"></p>
         <dialog class="bn-dialog" aria-labelledby="bn-title">
+          <button type="button" class="bn-fold" aria-label="Свернуть"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <button type="button" aria-label="Закрыть" class="bn-close">×</button>
           <button type="button" class="bn-help" aria-label="Условия" aria-expanded="false">?</button>
           <h2 id="bn-title"></h2>
@@ -514,7 +574,7 @@
             <div class="bn-gifts"></div>
           </div>
           <form>
-            <label>Сумма в рублях<input type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0 ₽" required></label>
+            <label>Сумма в рублях<input type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0" required></label>
             <small></small><output aria-live="polite"></output>
 
             <button type="submit"></button>
@@ -524,6 +584,8 @@
         <div class="bn-tasks bn-list" hidden></div>`;
       setupPrograms();
       setupTasks();
+      currencyIcons(find(".bn-value"));
+      currencyIcons(find(".bn-levels"));
       const tabs=find(".bn-tabs");
       Array.from(tabs.children).forEach((tab,i)=>tab.onclick=()=>{
         tabs.classList.toggle("tasks",!!i);
