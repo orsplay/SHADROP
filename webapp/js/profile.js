@@ -230,6 +230,12 @@
       if (profile.dataset.page === "inventory" && !profile.closest("[hidden]")) profile.showPage("inventory");
     });
     let toastTimer;
+    const toast=profile.querySelector(".pf-toast");
+    profile.notify=message=>{
+      clearTimeout(toastTimer);
+      toast.textContent=message;
+      toastTimer=setTimeout(()=>{toast.textContent="";},2400);
+    };
     const actions = {
       docs:()=>openShadropDocs(), terms:()=>openShadropDocs("terms"), privacy:()=>openShadropDocs("privacy"),
       fair:()=>openShadropDocs(3),
@@ -247,13 +253,10 @@
       telegram: () => telegram(bot),
       share: () => telegram("https://t.me/share/url?url="+encodeURIComponent(ShadropBalance.inviteLink())+"&text="+encodeURIComponent("Присоединяйся к SHADROP!")),
       async copy() {
-        const note = profile.querySelector(".ref-copy") || profile.querySelector(".pf-toast");
         try {
           await navigator.clipboard.writeText(ShadropBalance.inviteLink());
-          note.textContent = "Ссылка скопирована";
-        } catch { note.textContent = "Скопируй ссылку вручную"; }
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { note.textContent = ""; }, 1700);
+          profile.notify("Ссылка скопирована");
+        } catch { profile.notify("Скопируй ссылку вручную"); }
       }
     };
     profile.addEventListener("click", event => {

@@ -430,7 +430,7 @@ if (inProfile) {
 
     const loaded = await loadPage(
       profileContainer,
-      'pages/profile.html?v=26',
+      'pages/profile.html?v=27',
       'profile'
     );
 
@@ -444,7 +444,7 @@ if (inProfile) {
 
   const template = profileTemplates.get(page);
   if (template) {
-    const ok = await loadPage(template, "pages/" + page + ".html?v=17", page);
+    const ok = await loadPage(template, "pages/" + page + ".html?v=18", page);
     if (currentPage !== page) return;
     if (!ok) {
       showNotice("Не удалось загрузить раздел. Попробуйте ещё раз.");

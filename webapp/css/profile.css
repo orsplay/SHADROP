@@ -261,6 +261,8 @@ sd-redo { filter:brightness(1.32) saturate(1.22) contrast(1.04) drop-shadow(0 0 
 .pf-nfts { flex:none; width:39%; }
 .pf-total,.pf-metric strong,.pf-caption div,.player-level__meta,.player-level__badge,.pf-legal,.pf-modal .pf-row strong,.player-profile .pf-grid .upgrade-item-price,.player-profile .pf-grid .upgrade-item-price span { font-family:"Onest",sans-serif; }
 .pf-toast { position:fixed; z-index:1000; bottom:calc(106px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); background:#292d37; border:1px solid #ffffff20; border-radius:20px; box-shadow:0 4px 12px #0005; color:white; padding:8px 14px; font:550 12px "Onest",sans-serif; pointer-events:none; white-space:nowrap; }
+.pf-subpage [data-pf=home] svg{transform:rotate(180deg)}
+.player-profile .pf-toast{max-width:calc(100vw - 32px);white-space:normal;text-align:center;font-size:14px;padding:11px 18px;background:#272c37;line-height:1.35}
 .pf-toast:empty { display:none; }
 .pf-invite .pf-actions { margin-top:10px; background:#0e1119; padding:4px 4px 4px 12px; border-radius:24px; gap:5px; }
 .pf-invite .pf-actions span { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:#bac1d1; font-size:13px; user-select:text; }
