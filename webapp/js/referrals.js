@@ -17,20 +17,8 @@ window.renderReferrals=function(content){
   root.querySelectorAll("[data-pf]").forEach(b=>b.disabled=false);
   function paint(data){
     find("[data-ready]").textContent=format(data.ready);
-    for(const key of ["waiting","earned","total","funded"]){
-      find("[data-"+key+"]").textContent=key==="waiting"||key==="earned"?format(data[key])+" ⭐":data[key];
-    }
-    find("[data-next]").textContent=data.next?"Ближайшая награда · "+new Date(data.next).toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
-    const max=Math.max(1,...data.days.map(d=>d.count));
-    find(".ref-chart").replaceChildren(...data.days.map(d=>{
-      const day=document.createElement("div");
-      const bar=document.createElement("i");
-      bar.style.height=(3+48*d.count/max)+"px";
-      const label=document.createElement("small");
-      label.textContent=d.date.slice(8)+"."+d.date.slice(5,7);
-      day.append(String(d.count),bar,label);
-      return day;
-    }));
+    find("[data-total]").textContent=data.total;
+    find("[data-earned]").textContent=format(data.earned);
     claim.disabled=!data.ready;
   }
   async function load(collect=false){
@@ -42,7 +30,7 @@ window.renderReferrals=function(content){
         const result=await wallet.request({action:"friends"});
         if(!active())return;
         if(!Number.isFinite(result.claimed))throw Error();
-        message.textContent=result.claimed?"Получено "+format(result.claimed)+" ⭐":"Доступных наград нет";
+        message.textContent=result.claimed?(result.carry?"Остаток учтён для следующей выплаты":"Переведено на баланс"):"Доступных наград нет";
         await wallet.sync();
       }
       const data=await wallet.request({action:"referrals"});

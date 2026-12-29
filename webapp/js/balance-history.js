@@ -22,7 +22,7 @@
       const image=new Image();
       image.alt="";
       const icon=e.category==="out"?({paid:"success",pending:"pending",processing:"pending",cancelled:"error",rejected:"error"}[e.status]||"wallet"):art;
-      image.src="assets/icons/shadrop-3d/"+icon+".png";
+      image.src=({star:"assets/icons/telegram-star.png?history",gram:"assets/icons/gramm.png",gift:"catalog_export/Gift_5170250947678437525/base.webp"})[icon]||"assets/icons/shadrop-3d/"+icon+".png";
       row.querySelector("i").replaceChildren(image);
     }
     if(game){

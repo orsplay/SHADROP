@@ -20,9 +20,9 @@
       <div class="wallet-operation">
       <div class="wc-method-title"></div>
       <div class="wc-methods">
-        <button type="button" data-method="GRAM"><img src="assets/icons/shadrop-3d/gram.png" alt="">GRAM</button>
-        <button type="button" data-method="XTR"><img src="assets/icons/shadrop-3d/star.png" alt="">Stars</button>
-        <button type="button" data-method="gift"><img src="assets/icons/shadrop-3d/gift.png" alt="">Подарок</button>
+        <button type="button" data-method="GRAM"><img src="assets/icons/gramm.png" alt="">GRAM</button>
+        <button type="button" data-method="XTR"><img src="assets/icons/telegram-star.png" alt="">Stars</button>
+        <button type="button" data-method="gift"><img src="catalog_export/Gift_5170250947678437525/base.webp" alt="">Подарок</button>
       </div>
       <div class="wc-amount">
         <div class="wc-amount-head"><label for="wc-input">Сумма</label>
@@ -34,7 +34,7 @@
       ${deposit.template}
       ${withdrawal.template}
       <div class="ton-link" hidden>
-        <img src="assets/icons/shadrop-3d/gram.png" alt="">
+        <img src="assets/icons/gramm.png" alt="">
         <div><strong>Кошелёк TON</strong><small>Не подключён</small></div>
         <button type="button">Подключить</button>
       </div>

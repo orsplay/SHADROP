@@ -1,36 +1,22 @@
 <section class="ref-page">
   <article class="ref-intro">
     <img class="ref-people" src="assets/icons/shadrop-3d/friends.png" alt="">
-    <img class="ref-spark" src="assets/icons/shadrop-3d/star.png" alt="">
-    <h3>Приглашай<br> <em>друзей</em></h3>
-    <p>Получай <b>1%</b> от первого пополнения каждого друга, до <b>5 ⭐</b>.</p>
+    <img class="ref-spark" src="assets/icons/telegram-star.png?ref" alt="">
+    <div class="ref-rate">10%</div>
+    <p>с каждого пополнения<br>твоих друзей</p>
     <div class="ref-link">
       <input readonly aria-label="Твоя ссылка" placeholder="Загрузка ссылки…">
-      <button data-pf="copy" aria-label="Скопировать ссылку" disabled><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="12" height="12" rx="3"/><path d="M9 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1"/></svg></button>
+      <button data-pf="copy" aria-label="Скопировать ссылку" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="9" width="12" height="12" rx="3"/><path d="M9 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1"/></svg></button>
     </div>
     <button class="ref-primary" data-pf="share" disabled>Пригласить друга</button>
     <output class="ref-copy" role="status"></output>
   </article>
   <article class="ref-funds">
-    <div class="ref-head">Можно забрать <button data-refresh>Обновить</button></div>
-    <strong><span data-ready>—</span> <img src="assets/icons/shadrop-3d/star.png" alt="звёзд"></strong>
-    <div>В ожидании <b data-waiting>—</b></div>
-    <div>Всего получено <b data-earned>—</b></div>
-    <small data-next></small>
+    <div class="ref-head">Реферальный баланс<button data-refresh aria-label="Обновить"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v6h-6M20 11a8 8 0 1 0-1.6 6"/></svg></button></div>
+    <strong><span data-ready>—</span><img src="assets/icons/telegram-star.png?ref" alt="звёзд"></strong>
+    <div class="ref-row">Приглашено<b data-total>—</b></div>
+    <div class="ref-row">Получено<b><span data-earned>—</span><img src="assets/icons/telegram-star.png?ref" alt="звёзд"></b></div>
     <button class="ref-primary" data-claim disabled>Забрать</button>
     <output role="status" data-message></output>
-  </article>
-  <article class="ref-stats">
-    <div class="ref-counts"><div>Приглашено<b data-total>—</b></div><div>Пополнили баланс<b data-funded>—</b></div></div>
-    <div class="ref-head">Новые друзья <small>7 дней · UTC</small></div>
-    <div class="ref-chart"></div>
-  </article>
-  <article class="ref-info">
-    <h3>Как это работает</h3>
-    <ol>
-      <li>Друг впервые открывает SHADROP в Telegram по твоей ссылке.</li>
-      <li>Первое пополнение через Stars или GRAM определяет награду. Например, за 200 ⭐ ты получишь 2 ⭐.</li>
-      <li>Если за 30 дней не было возврата, нажми «Забрать». Дробный остаток сохранится для следующих начислений.</li>
-    </ol>
   </article>
 </section>

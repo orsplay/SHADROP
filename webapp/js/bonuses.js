@@ -5,7 +5,7 @@
   const extras=[
     ["Рейкбэк","0,1% от суммы игр","TON_Holder","rakeback","За завершённые кейсы и апгрейды начисляем 0,1% от суммы игры, до 5 ⭐ за сутки по UTC. Накопленное можно забрать в любое время."],
     ["Кешбэк","2% за неделю","cashback","cashback","Учитываем расходы на игры за прошлую неделю за вычетом стоимости всех призов. Возвращаем 2% от разницы, до 20 ⭐. Забери один раз до следующего понедельника, 00:00 UTC."],
-    ["Друзья","1% за пополнение","friends","friends","Друг должен впервые открыть SHADROP по твоей ссылке в Telegram. Через 30 дней после первого пополнения Stars или GRAM без возврата тебе будет доступен 1% от суммы, до 5 ⭐ за друга."],
+    ["Друзья","10% с пополнений","friends","friends","10% с каждого пополнения друга."],
     ["Стейкинг","0,1% за 7 дней","The_Original","stake_start","Размести от 100 до 1 000 внутренних звёзд на 7 дней. До окончания срока их нельзя потратить или снять. Сумма и бонус 0,1% вернутся автоматически, без продления."]
   ];
   const steps=ShadropLevels.rewardSteps();
@@ -140,7 +140,7 @@
     invite:"icons/shadrop-3d/friends.png",profile:"bonuses/task-plane.svg",wallet:"icons/shadrop-3d/wallet.png",
     upgrade:"icons/shadrop-3d/upgrade.png",cases:"icons/games/cases.png",
     anime:"icons/Cases/Anime.webp",ice:"icons/Cases/Ice.webp",
-    premium:"bonuses/task-crown.svg",vip:"bonuses/task-crown.svg",nft:"icons/shadrop-3d/gift.png"
+    premium:"bonuses/task-crown.svg",vip:"bonuses/task-crown.svg",nft:"bonuses/Daily_Gift.webp"
   };
   function taskTitle(id,title,goal){
     if(id==="gram")return "Пополни на "+goal/100+" GRAM";
