@@ -358,9 +358,8 @@
       submit.textContent=invoicing?"Обрабатываю…":"Пополнить";
       return;
     }
-    submit.disabled=true;
-    submit.textContent=out?"Вывести":"Пополнить";
-    if(isGift()&&gift)status.textContent="Выбран подарок «"+gift.name+"»";
+    submit.disabled=!(out&&isGift()&&gift&&wallet.getRules()?.starsTerms)||invoicing;
+    submit.textContent=out?(invoicing?"Обрабатываю…":"Вывести"):"Пополнить";
   }
   function drawForm(reset=true){
     window.ShadropStories?.stop();
@@ -468,10 +467,44 @@
   dismiss.onclick=()=>input.blur();
   input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();input.blur();}};
   input.oninput=()=>{status.textContent="";preview();};
+  document.addEventListener("profile:inventory",()=>queueMicrotask(()=>{
+    if(!out||!isGift())return;
+    gift=withdrawal.available().find(g=>g.id===gift?.id)||null;
+    withdrawal.render(find(".wc-withdrawal"),g=>{gift=g;preview();},gift?.id);
+    preview();
+  }));
+  async function withdrawGift(){
+    const inventory=gift.id,user=wallet.getUser()?.telegram_id,terms=wallet.getRules()?.starsTerms;
+    const current=()=>out&&isGift()&&user===wallet.getUser()?.telegram_id&&gift?.id===inventory&&form.isConnected&&!form.closest("[hidden]");
+    if(!user||!terms||!await withdrawal.confirm(gift,user)||!current())return;
+    invoicing=true;
+    preview();
+    try{
+      const {url}=await wallet.request({action:"nft_invoice",inventory,terms,confirmInTelegram:true});
+      if(!current())return;
+      if(new URL(url).origin!=="https://t.me")throw Error();
+      if(tg?.initData&&tg.openInvoice){
+        tg.openInvoice(url,async state=>{
+          if(state==="paid"||state==="pending"){
+            for(const delay of [0,1500,3000,6000]){
+              if(delay)await new Promise(resolve=>setTimeout(resolve,delay));
+              if(user!==wallet.getUser()?.telegram_id)break;
+              await wallet.sync();
+              if(!withdrawal.available().some(g=>g.id===inventory))break;
+            }
+          }else if(current())status.textContent=state==="cancelled"?"Оплата отменена":"Не удалось оплатить вывод";
+        });
+      }else location.assign(url);
+    }catch{
+      if(current())status.textContent="Не удалось открыть счёт. Проверьте инвентарь и историю.";
+      wallet.sync();
+    }finally{invoicing=false;preview();}
+  }
   form.onsubmit=async e=>{
     e.preventDefault();
     status.textContent="";
     preview();
+    if(e.submitter===submit&&!submit.disabled&&out&&isGift())return withdrawGift();
     if(e.submitter===submit&&!submit.disabled&&out&&method==="GRAM")return withdrawGram();
     if(e.submitter===submit&&!submit.disabled&&gramRate())return sendGram();
     if(e.submitter!==submit||submit.disabled||!starsTerms())return;

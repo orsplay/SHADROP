@@ -3,7 +3,7 @@
     task_reward:"Задание", rakeback:"Рейкбэк", cashback:"Кешбэк", friends:"Бонус за друзей", stake_start:"Размещение звёзд", stake_return:"Возврат стейкинга с бонусом",
     admin_credit:"Начисление", level_reward:"Ежедневный бонус", level_up:"Награда за уровни", promo:"Промокод", sale:"Продажа подарка",
     gram_in:"Пополнение · GRAM", stars_refund:"Возврат · Stars", stars_in:"Пополнение · Stars", gift_in:"Внесён подарок", nft_in:"Внесён NFT",
-    gram_out:"Вывод · GRAM", stars_out:"Вывод · Stars", gift_out:"Вывод подарка", nft_out:"Вывод NFT"
+    gram_out:"Вывод · GRAM", stars_out:"Вывод · Stars", gift_out:"Вывод подарка", nft_out:"Вывод подарка"
   };
   const statuses = {pending:"Ожидает", processing:"В работе", paid:"Выполнено", rejected:"Отклонено", cancelled:"Отменено"};
   const date = new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
@@ -38,7 +38,7 @@
       amount.lastChild.textContent = "Итог игры";
     } else {
       detail.textContent = [e.title,statuses[e.status]].filter(Boolean).join(" · ");
-      amount.append(money(Math.abs(e.thirds)/3,pending || gift ? "" : positive ? "+" : "−"));
+      amount.append(e.kind==="nft_out" ? "1 шт." : money(Math.abs(e.thirds)/3,pending || gift ? "" : positive ? "+" : "−"));
     }
     row.querySelector("time").textContent = date.format(new Date(e.created_at));
     return row;
