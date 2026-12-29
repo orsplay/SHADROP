@@ -2,7 +2,7 @@
 #casePageContainer{width:100%;min-width:0}
 .shadrop-case-page,.shadrop-case-page *{box-sizing:border-box}
 .shadrop-case-page{
-  width:100%;margin:auto;padding:0 0 124px;color:white;text-align:center;
+  width:100%;margin:auto;padding:0;color:white;text-align:center;
   font:600 14px Onest,sans-serif;--gold:#ffcd00;
 }
 .shadrop-case-page button{cursor:pointer;border:none;color:white;font:inherit}

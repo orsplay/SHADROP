@@ -302,6 +302,9 @@ sd-redo { filter:brightness(1.32) saturate(1.22) contrast(1.04) drop-shadow(0 0 
   width:32px; height:32px; border-radius:11px; font:500 26px/1 Onest,sans-serif;
 }
 .pf-subpage { padding-bottom:28px; }
+@media not all and (min-width:860px) and (pointer:fine){
+  .player-profile,.pf-subpage{padding-bottom:0}
+}
 .pf-subpage header { display:flex; align-items:center; gap:12px; margin:4px 0 22px; }
 .pf-subpage h2 { font-size:19px; }
 .pf-subpage h3 { margin:25px 0 12px; font:700 14px var(--heading); }

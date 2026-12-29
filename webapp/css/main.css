@@ -44,7 +44,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
 
-  padding: 0 12px 126px;
+  padding: 0 12px calc(96px + env(safe-area-inset-bottom, 0px));
   padding-top: calc(var(--header-height, 170px) + 16px);
 }
 
@@ -1759,7 +1759,7 @@ dialog.sd-documents{--gap:max(16px,var(--telegram-space,0px),calc(var(--tg-safe-
   gap:12px 16px;
   width:min(376px,calc(100% - 24px));
   margin:auto;
-  padding:20px 0 calc(120px + env(safe-area-inset-bottom));
+  padding:20px 0 calc(96px + env(safe-area-inset-bottom,0px));
   border-top:1px solid #252a35;
   color:#969fb2;
   font:500 13px/1.5 Onest,sans-serif;

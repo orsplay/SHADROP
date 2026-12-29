@@ -3,9 +3,6 @@
 .bn-page h2,.bn-page p{margin:0}
 .bn-page p,.bn-page small{color:#adb5ca}
 .bn-page h2{font:750 17px/1.22 Unbounded,sans-serif}
-@media not all and (min-width:860px) and (pointer:fine){
- html:not(.web-browser) .screen:has(#bonusesPageContainer:not([hidden])){padding-bottom:calc(98px + env(safe-area-inset-bottom,0px))}
-}
 .bn-page button{border:0;border-radius:32px;min-height:44px;background:var(--yellow);color:#101117;padding:0 20px;font:600 12px "Science Gothic",sans-serif;text-transform:uppercase;cursor:pointer;transition:filter .2s,transform .2s}
 .bn-page button:active{transform:scale(.97)}
 .bn-page button:disabled{background:#303644;color:#bec6d6;cursor:default}

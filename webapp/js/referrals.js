@@ -3,7 +3,7 @@ window.renderReferrals=function(content){
   const root=content.querySelector(".ref-page");
   const find=s=>root.querySelector(s);
   const user=wallet.getUser();
-  const claim=find("[data-claim]"),refresh=find("[data-refresh]"),more=find("[data-more]");
+  const claim=find("[data-claim]"),more=find("[data-more]");
   const list=find(".ref-list ul"),empty=find("[data-empty]");
   const currency=window.ShadropCurrency;
   const date=new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",year:"numeric"});
@@ -13,17 +13,18 @@ window.renderReferrals=function(content){
     find("input").placeholder="Войди через Telegram";
     empty.textContent="Войди, чтобы увидеть друзей";
     claim.textContent="Войти";
-    refresh.onclick=claim.onclick=()=>document.querySelector(".sd-enter")?.click();
+    claim.onclick=()=>document.querySelector(".sd-enter")?.click();
     claim.disabled=false;
     return;
   }
   find("input").value=wallet.inviteLink();
   find("input").onclick=e=>e.target.select();
   root.querySelectorAll("[data-pf]").forEach(b=>b.disabled=false);
-  let total=0;
+  let total=0,loading=false,available=false;
   function paint(data,append,auto){
     if(!Array.isArray(data.members))throw Error();
     total=data.total;
+    available=data.ready>0;
     find("[data-ready]").replaceChildren(currency.money(data.ready/3000));
     find("[data-total]").textContent=find("[data-count]").textContent=total;
     find("[data-earned]").replaceChildren(currency.money(data.earned/3000));
@@ -44,15 +45,17 @@ window.renderReferrals=function(content){
     more.hidden=list.childElementCount>=total;
   }
   async function load(action){
-    if(refresh.disabled||!active())return;
+    if(loading||!active()||(action==="claim"&&!available))return;
     const collect=action==="claim",append=action==="more",auto=action==="auto";
-    refresh.disabled=claim.disabled=more.disabled=true;
+    loading=more.disabled=true;
+    if(collect)claim.disabled=true;
     let notice="";
     try{
       if(collect){
         const result=await wallet.request({action:"friends"});
         if(!active())return;
         if(!Number.isFinite(result.claimed))throw Error();
+        available=false;
         find("[data-ready]").replaceChildren(currency.money(0));
         notice=!result.claimed?"Пока нечего забирать":result.paid
           ?"Зачислено "+currency.label(result.paid/3)+(result.carry?". Остаток сохранён.":"")
@@ -67,15 +70,17 @@ window.renderReferrals=function(content){
         paint(first,false);
         notice="Список друзей обновился";
       }else paint(data,append,auto&&total===data.total);
-      if(notice||action==="refresh")notify(notice||"Баланс обновлён");
+      if(notice)notify(notice);
     }catch{
       if(!active()||auto)return;
       if(!list.childElementCount)empty.textContent="Не удалось загрузить список";
-      notify(collect?"Проверь историю и обнови баланс":"Не удалось обновить данные");
-    }finally{refresh.disabled=claim.disabled=more.disabled=false;}
+      notify(collect?"Проверь историю и обнови баланс":"Не удалось загрузить данные. Повторим автоматически.");
+    }finally{
+      loading=more.disabled=false;
+      claim.disabled=!available;
+    }
   }
   claim.onclick=()=>load("claim");
-  refresh.onclick=()=>load("refresh");
   more.onclick=()=>load("more");
   load();
   const timer=setInterval(()=>{
