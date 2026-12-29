@@ -30,7 +30,8 @@
 
   const colors = ["#c2d2e8","#58baff","#ffd34d","#c28aff","#ff6482","#43e8ad","#ff9045","#8ff4ff","#f0a3ff"];
   const tier = n => frames.findLastIndex(([start]) => start<=n);
-  const daily=[1,2,3,4,5,6,7,8,10];
+  const economy=()=>window.ShadropBalance?.getRules().economy;
+  const daily=()=>economy()?.daily||[1,2,3,4,5,6,7,8,10];
   const shapes=[
     "30,10 70,10 90,30 90,70 70,90 30,90 10,70 10,30",
     "50,9 90,25 85,68 50,91 15,68 10,25",
@@ -140,11 +141,11 @@
         card.style.setProperty("--rank",colors[i]);
         const end=(frames[i+1]?.[0]||1000)-1;
         card.querySelector("small").textContent="Ур. "+n+"–"+end;
-        ShadropWallet.bind(card.querySelector("strong"),daily[i],"+");
+        ShadropWallet.bind(card.querySelector("strong"),daily()[i],"+");
         card.dataset.index=i;
         card.querySelector(".lv-action").textContent=i<current?"Пройдено":"Закрыто";
-        card.setAttribute("aria-label",name+" · уровни "+n+"–"+end+" · "+ShadropWallet.label(daily[i]));
-        card.querySelector(".lv-detail").onclick=()=>popup(name,["Уровни "+n+"–"+end+" · ",window.ShadropProfileData.price(daily[i])," в день\nРамка и значок «"+name+"»\n\n",(i===current?"Твой текущий ранг":i<current?"Ранг пройден":["До открытия ещё ",window.ShadropProfileData.price(threshold(n)-spent)," оборота"])].flat(),n);
+        card.setAttribute("aria-label",name+" · уровни "+n+"–"+end+" · "+ShadropWallet.label(daily()[i]));
+        card.querySelector(".lv-detail").onclick=()=>popup(name,["Уровни "+n+"–"+end+" · ",window.ShadropProfileData.price(daily()[i])," в день\nРамка и значок «"+name+"»\n\n",(i===current?"Твой текущий ранг":i<current?"Ранг пройден":["До открытия ещё ",window.ShadropProfileData.price(threshold(n)-spent)," оборота"])].flat(),n);
         const action=card.querySelector(".lv-action");
         action.onclick=i===current ? ()=>claim(page) : card.querySelector(".lv-detail").onclick;
         grid.append(card);
@@ -249,11 +250,10 @@
   document.addEventListener("upgrade:completed", awardXP);
   document.addEventListener("case:completed", awardXP);
 
-  const prize=n=>Math.round(daily[tier(n)]/2);
+  const starts=[2,7,20,50,100];
+  const prize=n=>(economy()?.levels||[1,2,3,4,5])[Math.max(0,starts.findLastIndex(start=>n>=start))];
   function rewardSteps(){
-    return frames.map(([start])=>Math.max(2,start))
-      .filter(n=>n===2||prize(n)!==prize(n-1))
-      .map(start=>({start,stars:prize(start)}));
+    return starts.map(start=>({start,stars:prize(start)}));
   }
   function goals(){
     return Array.from({length:Math.min(3,cap-level)},(_,i)=>{
@@ -269,7 +269,7 @@
 
     let available=0;
     for(let n=claimedLevel+1;n<=level;n++)available+=prize(n);
-    return {level,rank:frames[tier(level)][2],stars:daily[tier(level)],seconds:remaining(),
+    return {level,rank:frames[tier(level)][2],stars:daily()[tier(level)],seconds:remaining(),
       available,next:level<cap?prize(level+1):0,progress:xp/goal,left:goal-xp};
   }
   window.ShadropLevels = {render,paint,bonusInfo,rewardSteps,goals,styleBadge};

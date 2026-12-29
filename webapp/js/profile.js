@@ -188,6 +188,9 @@
     profile.dataset.initialized = "true";
     function updateInvite(){
       const link=ShadropBalance.inviteLink();
+      const rate=(ShadropBalance.getRules().economy?.ref??10).toLocaleString("ru-RU")+"%";
+      profile.querySelector(".pf-invite p b").textContent=rate;
+      profile.querySelectorAll("[data-ref-rate]").forEach(el=>el.textContent=rate);
       profile.querySelector("[data-invite-url]").textContent=link.replace("https://","")||"Войди через Telegram";
       profile.querySelectorAll(".pf-invite [data-pf=copy],.pf-invite [data-pf=share]").forEach(b=>b.disabled=!link);
     }

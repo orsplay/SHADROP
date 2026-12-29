@@ -23,7 +23,9 @@
     ["Друзья","10% с пополнений","friends","friends","10% с каждого пополнения друга."],
     ["Стейкинг","3% в сутки","The_Original","stake_start",""]
   ];
-  const steps=ShadropLevels.rewardSteps();
+  const defaults={rake:0.1,dayCap:5,cash:2,weekCap:20,stake:3,base:100,step:100,minimum:10,ref:10};
+  const policy=()=>programs?.terms||wallet.getRules().economy||defaults;
+  const percent=n=>n.toLocaleString("ru-RU")+"%";
   const amount=units=>(units/3000).toLocaleString("ru-RU",{maximumFractionDigits:3})+" ⭐";
   let programs,owner,loading=false,lastRefresh=0;
   function invite(){
@@ -35,10 +37,12 @@
   }
   function showAmounts(){
     const user=wallet.getUser();
+    const c=policy();
+    const descriptions=[percent(c.rake)+" от суммы игр",percent(c.cash)+" от потерь",percent(c.ref)+" с пополнений",programs?.locked?"0,1% за 7 дней":percent(c.stake)+" в сутки"];
     find(".bn-extras").querySelectorAll("article").forEach((el,i)=>{
       const key=extras[i][3];
       const b=el.querySelector("button");
-      if(key==="stake_start")el.querySelector("p").textContent=programs?.locked?"0,1% за 7 дней":"3% в сутки";
+      el.querySelector("p").textContent=descriptions[i];
       if(user&&programs?.[key]){
         b.replaceChildren(window.ShadropCurrency.money(programs[key]/3000));
       }else b.textContent=!user?"Войти":key==="stake_start"&&programs?.locked?"Мой вклад":"Открыть";
@@ -46,7 +50,7 @@
   }
   function showProgram(i){
     if(!wallet.getUser())return document.querySelector(".sd-enter")?.click();
-    const [title,,,key,terms]=extras[i],box=find(".bn-dialog");
+    const [title,,,key]=extras[i],box=find(".bn-dialog");
     if(key==="friends"){
       programs=null;
       return setActive(document.querySelector('.nav-item[data-page="profile"]'),"referrals");
@@ -58,13 +62,6 @@
     box.querySelector(".bn-help").setAttribute("aria-expanded","false");
     box.querySelector("h2").textContent=title;
     box.querySelector("img").src=find(".bn-extras").querySelectorAll("article>img")[i].src;
-    box.querySelector(".bn-info").textContent=terms;
-    if(key==="stake_start")box.querySelector(".bn-info").innerHTML=`
-      <b>Баланс</b>Сумма в резерве. Сними её в любой момент, чтобы вернуть на единый баланс.
-      <b>Подарок</b>Цена фиксируется при размещении. Сначала сними подарок, чтобы продать, улучшить или вывести его.
-      <b>Общий лимит</b>100 ₽ и ещё 1 ₽ за каждые 100 ₽ оборота за последние 7 дней. Учитываем платные кейсы и апгрейды с запуска стейкинга. Если лимит снизится, доход в его пределах распределится пропорционально.
-      <b>Доход</b>3% за каждые полные 24 часа отдельно для суммы и подарка. Расчёт ведётся в звёздах, рублёвый эквивалент дохода меняется с курсом. Забирай от 10&nbsp;₽ по текущему курсу. За неполные сутки дохода нет.`;
-    currencyIcons(box.querySelector(".bn-info"));
     box.dataset.source="balance";
     delete box.dataset.gift;
     box.querySelector("output").textContent="";
@@ -81,12 +78,12 @@
     const used=Object.values(plan.positions).reduce((n,p)=>n+p.value,0);
     const free=Math.max(0,plan.limit-used);
     box.querySelector(".bn-caption").textContent="Доход за сутки";
-    box.querySelector(".bn-amount").textContent="3%";
+    box.querySelector(".bn-amount").textContent=percent(position?.rate??policy().stake);
     panel.querySelector(".bn-quota b").textContent=rub(free)+" из "+rub(plan.limit);
     panel.querySelector(".bn-income b").textContent=fx?rub(Math.floor(plan.income*fx/10)/100):amount(plan.income);
     const collect=panel.querySelector(".bn-income button");
     collect.disabled=loading||!plan.canClaim;
-    collect.textContent=plan.canClaim?"Забрать":"От 10 ₽";
+    collect.textContent=plan.canClaim?"Забрать":"От "+policy().minimum+" ₽";
     const placed=panel.querySelector(".bn-placed");
     placed.hidden=!position;
     if(position){
@@ -151,6 +148,14 @@
     if(!box.open)return;
     const key=extras[box.dataset.index][3],stake=key==="stake_start";
     const submit=box.querySelector('[type="submit"]'),input=box.querySelector("input");
+    const c=policy();
+    box.querySelector(".bn-info").textContent=extras[box.dataset.index][4].replace("2% разницы",percent(c.cash)+" разницы");
+    if(key==="stake_start")box.querySelector(".bn-info").innerHTML=`
+      <b>Баланс</b>Сумма в резерве. Сними её в любой момент, чтобы вернуть на единый баланс.
+      <b>Подарок</b>Цена фиксируется при размещении. Сначала сними подарок, чтобы продать, улучшить или вывести его.
+      <b>Общий лимит</b>${c.base} ₽ и ещё 1 ₽ за каждые ${c.step} ₽ оборота за последние 7 дней. Учитываем платные кейсы и апгрейды с запуска стейкинга. Если лимит снизится, доход в его пределах распределится пропорционально.
+      <b>Доход</b>${percent(c.stake)} для новых размещений за каждые полные 24 часа отдельно для суммы и подарка. Расчёт ведётся в звёздах, рублёвый эквивалент дохода меняется с курсом. Забирай от ${c.minimum}&nbsp;₽ по текущему курсу. За неполные сутки дохода нет.`;
+    currencyIcons(box.querySelector(".bn-info"));
     const ready=!!programs&&!loading;
     const daily=stake&&programs?.staking&&!programs.locked;
     box.querySelector(".bn-staking").hidden=!daily;
@@ -177,9 +182,9 @@
       if(stake)value.textContent=(programs.locked||Math.floor(programs.funds/3))+" ⭐";
       else value.replaceChildren(window.ShadropCurrency.money(programs[key]/3000));
     }
-    const rows=cashback?[["Ставка","2%"],["Лимит за неделю","20 ⭐"],["Забрать до",deadline]]:
+    const rows=cashback?[["Ставка",percent(c.cash)],["Лимит за неделю",c.weekCap+" ⭐"],["Забрать до",deadline]]:
       stake?[["Доход за 7 дней","0,1%"],["Возврат",new Date(programs?.unlock).toLocaleString("ru-RU")]]:
-      [["Ставка","0,1%"],["Лимит в сутки","5 ⭐"],["Сброс лимита",reset.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})]];
+      [["Ставка",percent(c.rake)],["Лимит в сутки",c.dayCap+" ⭐"],["Сброс лимита",reset.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})]];
     const details=box.querySelector("dl");
     details.replaceChildren();
     for(const [name,text] of rows){
@@ -205,6 +210,7 @@
       cmd.source=box.dataset.source;
       cmd.mode=mode||(programs.staking.positions[cmd.source]?"remove":"add");
       if(cmd.mode==="add"){
+        cmd.agreedRate=policy().stake;
         cmd.quote=programs.staking.quote;
         if(cmd.source==="balance")cmd.kopecks=Math.round(Number(box.querySelector("input").value)*100);
         else{
@@ -223,7 +229,7 @@
       const data=await wallet.request(cmd);
       if(wallet.getUser()?.id!==id)return;
       if(!data.key)throw Error();
-      programs=data.staking?data:{...data,staking:programs?.staking};
+      programs=data.staking?data:{...data,staking:programs?.staking,terms:programs?.terms};
       if(action!=="programs"){
         if(cmd.mode){
           box.querySelector("input").value="";
@@ -330,8 +336,12 @@
       "До уровня "+(level+1)+" ещё "+Math.ceil(left).toLocaleString("ru-RU")+" опыта":"Максимальный уровень";
     find(".bn-track .bn-unit").hidden=!next;
     find(".bn-track b span").textContent=next?"+"+next:"";
+    const steps=ShadropLevels.rewardSteps();
     const current=user?steps.findLastIndex(step=>step.start<=level):-1;
-    find(".bn-steps").querySelectorAll("li").forEach((el,i)=>el.classList.toggle("is-rank",i===current));
+    find(".bn-steps").querySelectorAll("li").forEach((el,i)=>{
+      el.classList.toggle("is-rank",i===current);
+      el.querySelector("b").firstChild.data="+"+steps[i].stars;
+    });
     const day=find(".bn-day button"), claim=find(".bn-claim"),promo=find("form button");
     const paused=wallet.getRules().daily===false;
     day.disabled=pending||!!user&&(paused||seconds>0);
@@ -510,6 +520,7 @@
   window.showBonuses=page=>{
     root=page;
     if(!page.firstElementChild){
+      const steps=ShadropLevels.rewardSteps();
       page.className="bn-page";
       page.innerHTML=`<header class="bn-stage">
           <h1><img src="assets/bonuses/title.svg" alt="Бонусы"></h1>

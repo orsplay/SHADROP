@@ -3,6 +3,7 @@ window.renderReferrals=function(content){
   const root=content.querySelector(".ref-page");
   const find=s=>root.querySelector(s);
   const user=wallet.getUser();
+  root.querySelectorAll("[data-ref-rate]").forEach(el=>el.textContent=(wallet.getRules?.().economy?.ref??10).toLocaleString("ru-RU")+"%");
   const claim=find("[data-claim]"),more=find("[data-more]");
   const list=find(".ref-list ul"),empty=find("[data-empty]");
   const currency=window.ShadropCurrency;
