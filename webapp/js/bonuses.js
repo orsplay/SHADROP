@@ -23,12 +23,16 @@
       const key=extras[i][3];
       const b=el.querySelector("button");
       b.textContent=!user?"Войти":!programs?"Открыть":key==="stake_start"?(programs.locked?"Срок":"Открыть"):
-        programs[key]?amount(programs[key]).replace("⭐","★"):key==="friends"?"Позвать":"Условия";
+        programs[key]?amount(programs[key]).replace("⭐","★"):key==="friends"?"Открыть":"Условия";
     });
   }
   function showProgram(i){
     if(!wallet.getUser())return document.querySelector(".sd-enter")?.click();
     const [title,,,key,terms]=extras[i],box=find(".bn-dialog");
+    if(key==="friends"){
+      programs=null;
+      return setActive(document.querySelector('.nav-item[data-page="profile"]'),"referrals");
+    }
     box.dataset.index=i;
     box.querySelector("h2").textContent=title;
     box.querySelector("p").textContent=terms;

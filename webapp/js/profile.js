@@ -202,7 +202,7 @@
     const sub = profile.querySelector(".pf-subpage");
     const content = sub.querySelector("[data-content]");
     const inventory = window.ShadropInventory.init({profile,content,dialog,body,show,paint});
-    const views = {inventory, levels:window.ShadropLevels.render, statistics:window.ShadropStatistics.render,
+    const views = {inventory, referrals:window.renderReferrals, levels:window.ShadropLevels.render, statistics:window.ShadropStatistics.render,
       "balance-history":window.ShadropHistory.render};
     let template;
     profile.showPage = (page, nextTemplate = template) => {
@@ -219,6 +219,13 @@
       }
       window.scrollTo(0,0);
     };
+    document.addEventListener("wallet:ready", () => {
+      const field=profile.querySelector("[data-invite-url]");
+      field.textContent=ShadropBalance.inviteLink().replace("https://","");
+      if(profile.dataset.page==="referrals" && content.querySelector(".ref-link input")?.value!==ShadropBalance.inviteLink()){
+        profile.showPage("referrals");
+      }
+    });
     document.addEventListener("profile:inventory", () => {
       if (profile.dataset.page === "inventory" && !profile.closest("[hidden]")) profile.showPage("inventory");
     });
@@ -227,6 +234,7 @@
       docs:()=>openShadropDocs(), terms:()=>openShadropDocs("terms"), privacy:()=>openShadropDocs("privacy"),
       fair:()=>openShadropDocs(3),
       close: () => dialog.close(),
+      referrals: () => showSelectedPage("referrals"),
       inventory: () => showSelectedPage("inventory"),
       levels: () => showSelectedPage("levels"),
       home: () => showSelectedPage("profile"),
@@ -239,7 +247,7 @@
       telegram: () => telegram(bot),
       share: () => telegram("https://t.me/share/url?url="+encodeURIComponent(ShadropBalance.inviteLink())+"&text="+encodeURIComponent("Присоединяйся к SHADROP!")),
       async copy() {
-        const note = profile.querySelector(".pf-toast");
+        const note = profile.querySelector(".ref-copy") || profile.querySelector(".pf-toast");
         try {
           await navigator.clipboard.writeText(ShadropBalance.inviteLink());
           note.textContent = "Ссылка скопирована";

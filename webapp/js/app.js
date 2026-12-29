@@ -43,7 +43,7 @@ const labels = {
   upgrade: 'Апгрейд',
   bonuses: 'Бонусы',
   statistics: 'Общая статистика', 'balance-history': 'Кошелёк',
-  inventory: 'Инвентарь', levels: 'Уровни', profile: 'Профиль'
+  referrals: 'Реферальная система', inventory: 'Инвентарь', levels: 'Уровни', profile: 'Профиль'
 };
 
 
@@ -157,7 +157,7 @@ profileButton?.addEventListener('click', () => {
 
 let profileLoaded = false;
 const profileTemplates = new Map(
-  ["inventory","statistics","balance-history","levels"].map(name => [name,document.createElement("template")])
+  ["inventory","statistics","balance-history","levels","referrals"].map(name => [name,document.createElement("template")])
 );
 let casesLoaded = false;
 let caseLoaded = false;
@@ -430,7 +430,7 @@ if (inProfile) {
 
     const loaded = await loadPage(
       profileContainer,
-      'pages/profile.html?v=24',
+      'pages/profile.html?v=25',
       'profile'
     );
 

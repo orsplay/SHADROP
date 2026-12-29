@@ -1,0 +1,44 @@
+.pf-invite .ref-open{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;padding:0 4px;color:#ffcd00;border:0;background:none;font:650 14px var(--body)}
+.ref-page{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;font:500 15px/1.4 var(--body);color:#bac1d1}
+.ref-page article{position:relative;min-width:0;background:var(--panel);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.ref-page .ref-intro{background:radial-gradient(ellipse at 86% 32%,#ffcd0038,transparent 52%),linear-gradient(115deg,#181c26,#232122);overflow:hidden;isolation:isolate}
+.ref-intro img{position:absolute;z-index:-1}
+.ref-people{width:37%;max-width:175px;right:4%;top:5%;transform:rotate(8deg)}
+.ref-spark{width:11%;max-width:50px;right:32%;top:32%;transform:rotate(-15deg)}
+.ref-page h3{margin:0;color:white;font:700 17px/1.22 var(--heading)}
+.ref-page .ref-intro h3{font-size:clamp(22px,3vw,34px);letter-spacing:-.04em}
+.ref-intro em{font-style:normal;color:var(--yellow)}
+.ref-intro p{margin:0 0 auto;width:60%;max-width:270px;color:#c5cad6}
+.ref-intro b,.ref-funds b{color:white;white-space:nowrap}
+.ref-page button{border:0;cursor:pointer;background:none;color:var(--yellow);padding:0;font:650 14px var(--body)}
+.ref-page button:disabled{opacity:.55;cursor:default}
+.ref-link{display:flex;align-items:center;border-radius:14px;background:#0d1017;padding-left:14px}
+.ref-link input{flex:1;min-width:0;padding:0;border:0;background:none;color:#b9c1d0;font:500 14px var(--body);text-overflow:ellipsis;user-select:text}
+.ref-link button{width:46px;height:46px;display:grid;place-items:center}
+.ref-page .ref-primary{background:var(--yellow);color:#10121a;height:48px;width:100%;border-radius:24px;text-transform:uppercase;font:700 13px var(--button)}
+.ref-page .ref-primary:disabled{background:#2b303d;color:#a8afbf;opacity:1}
+.ref-page output{font-size:13px;text-align:center;color:#ffda50}
+.ref-page :is(output,small):empty{display:none}
+.ref-page .ref-head,.ref-funds>div{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.ref-page .ref-head{color:white;font-weight:650;font-size:16px}
+.ref-funds strong{display:flex;gap:10px;align-items:center;color:white;font:700 32px var(--heading);margin-bottom:4px}
+.ref-funds strong img{width:35px}
+.ref-funds .ref-primary{margin-top:auto}
+.ref-page small{font:500 13px var(--body);color:#a7afc1}
+.ref-counts{display:grid;grid-template-columns:1fr 1fr;padding-bottom:16px;border-bottom:1px solid #ffffff0f;font-size:14px}
+.ref-counts b{display:block;color:white;margin-top:5px;font:700 22px var(--heading)}
+.ref-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:auto}
+.ref-chart div{display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;font-size:13px;color:white}
+.ref-chart i{display:block;width:60%;max-width:34px;background:var(--yellow);border-radius:6px}
+.ref-chart small{font-size:11px}
+.ref-info ol{display:grid;gap:16px;margin:0;padding-left:20px}
+.ref-info li{padding-left:6px}
+.ref-info li::marker{font-weight:700;color:var(--yellow)}
+@media(max-width:760px){
+ .ref-page{grid-template-columns:minmax(0,1fr);gap:12px;font-size:14px}
+ .ref-page article{padding:18px;gap:12px;border-radius:20px}
+ .ref-page .ref-intro h3{font-size:clamp(19px,5.6vw,27px)}
+ .ref-people{max-width:138px;top:8%}
+ .ref-spark{top:36%;right:min(30%,134px)}
+ .ref-counts{font-size:13px}
+}
