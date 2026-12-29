@@ -12,6 +12,7 @@
   const amount=units=>(units/3000).toLocaleString("ru-RU",{maximumFractionDigits:3})+" ⭐";
   let programs,owner,loading=false;
   function invite(){
+    if(!wallet.inviteLink())return document.querySelector(".sd-enter")?.click();
     const url="https://t.me/share/url?url="+encodeURIComponent(wallet.inviteLink())+"&text="+encodeURIComponent("Присоединяйся к SHADROP!");
     const tg=window.Telegram?.WebApp;
     if(tg?.initData&&tg.openTelegramLink)tg.openTelegramLink(url);
@@ -22,6 +23,10 @@
     find(".bn-extras").querySelectorAll("article").forEach((el,i)=>{
       const key=extras[i][3];
       const b=el.querySelector("button");
+      if(user&&key==="friends"&&programs?.friends){
+        b.replaceChildren(window.ShadropCurrency.money(programs.friends/3000));
+        return;
+      }
       b.textContent=!user?"Войти":!programs?"Открыть":key==="stake_start"?(programs.locked?"Срок":"Открыть"):
         programs[key]?amount(programs[key]).replace("⭐","★"):key==="friends"?"Открыть":"Условия";
     });

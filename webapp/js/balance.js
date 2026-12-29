@@ -150,6 +150,6 @@
             "balance:updated":{balance},"wallet:ready":{}
         }))document.dispatchEvent(new CustomEvent(name,{detail}));
     }
-    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getRules:()=>rules,openCases:cmd=>transact({...cmd,action:"case_open"}),getBalance:()=>balance,getUser:()=>user,inviteLink:()=>"https://t.me/shadrop_bot"+(user?.invite_code?"?startapp=ref_"+user.invite_code:""),upgrade,bonus:(action,code)=>transact({action,code}),claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,sync,connect,renderBalance});
+    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getRules:()=>rules,openCases:cmd=>transact({...cmd,action:"case_open"}),getBalance:()=>balance,getUser:()=>user,inviteLink:()=>user?.invite_code?"https://t.me/shadrop_bot?startapp=ref_"+user.invite_code:"",upgrade,bonus:(action,code)=>transact({action,code}),claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,sync,connect,renderBalance});
     renderBalance();
 })();

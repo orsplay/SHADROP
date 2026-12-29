@@ -186,7 +186,12 @@
   function initProfileButtons(profile) {
     if (profile.dataset.initialized) return;
     profile.dataset.initialized = "true";
-    profile.querySelector("[data-invite-url]").textContent = ShadropBalance.inviteLink().replace("https://", "");
+    function updateInvite(){
+      const link=ShadropBalance.inviteLink();
+      profile.querySelector("[data-invite-url]").textContent=link.replace("https://","")||"Войди через Telegram";
+      profile.querySelectorAll(".pf-invite [data-pf=copy],.pf-invite [data-pf=share]").forEach(b=>b.disabled=!link);
+    }
+    updateInvite();
     const dialog = profile.querySelector(".pf-modal");
     const body = dialog.querySelector("[data-body]");
     function show(title, text) {
@@ -220,8 +225,7 @@
       window.scrollTo(0,0);
     };
     document.addEventListener("wallet:ready", () => {
-      const field=profile.querySelector("[data-invite-url]");
-      field.textContent=ShadropBalance.inviteLink().replace("https://","");
+      updateInvite();
       if(profile.dataset.page==="referrals" && content.querySelector(".ref-link input")?.value!==ShadropBalance.inviteLink()){
         profile.showPage("referrals");
       }

@@ -5,7 +5,7 @@ window.renderReferrals=function(content){
   const user=wallet.getUser();
   const claim=find("[data-claim]"),refresh=find("[data-refresh]"),more=find("[data-more]");
   const list=find(".ref-list ul"),empty=find("[data-empty]");
-  const format=n=>(n/3000).toLocaleString("ru-RU",{maximumFractionDigits:3});
+  const currency=window.ShadropCurrency;
   const date=new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",year:"numeric"});
   const active=()=>root.isConnected&&!root.closest("[hidden]")&&user?.id===wallet.getUser()?.id;
   const notify=msg=>root.closest(".player-profile").notify(msg);
@@ -20,14 +20,14 @@ window.renderReferrals=function(content){
   find("input").value=wallet.inviteLink();
   find("input").onclick=e=>e.target.select();
   root.querySelectorAll("[data-pf]").forEach(b=>b.disabled=false);
-  let ready=0,total=0;
-  function paint(data,append){
+  let total=0;
+  function paint(data,append,auto){
     if(!Array.isArray(data.members))throw Error();
-    ready=data.ready;
     total=data.total;
-    find("[data-ready]").textContent=format(ready);
+    find("[data-ready]").replaceChildren(currency.money(data.ready/3000));
     find("[data-total]").textContent=find("[data-count]").textContent=total;
-    find("[data-earned]").textContent=format(data.earned);
+    find("[data-earned]").replaceChildren(currency.money(data.earned/3000));
+    if(auto&&list.childElementCount>data.members.length)return;
     if(!append)list.replaceChildren();
     for(const friend of data.members){
       const row=document.createElement("li"),name=document.createElement("b"),initial=document.createElement("i"),time=document.createElement("time");
@@ -45,7 +45,7 @@ window.renderReferrals=function(content){
   }
   async function load(action){
     if(refresh.disabled||!active())return;
-    const collect=action==="claim",append=action==="more";
+    const collect=action==="claim",append=action==="more",auto=action==="auto";
     refresh.disabled=claim.disabled=more.disabled=true;
     let notice="";
     try{
@@ -53,8 +53,10 @@ window.renderReferrals=function(content){
         const result=await wallet.request({action:"friends"});
         if(!active())return;
         if(!Number.isFinite(result.claimed))throw Error();
-        ready=0;
-        notice=result.claimed?(result.carry?"Награда получена. Дробный остаток сохранён.":"Награда на основном балансе"):"Пока нечего забирать";
+        find("[data-ready]").replaceChildren(currency.money(0));
+        notice=!result.claimed?"Пока нечего забирать":result.paid
+          ?"Зачислено "+currency.label(result.paid/3)+(result.carry?". Остаток сохранён.":"")
+          :"Дробный остаток сохранён до следующей выплаты";
         await wallet.sync();
       }
       const data=await wallet.request({action:"referrals",offset:append?list.childElementCount:0});
@@ -64,16 +66,20 @@ window.renderReferrals=function(content){
         if(!active())return;
         paint(first,false);
         notice="Список друзей обновился";
-      }else paint(data,append);
+      }else paint(data,append,auto&&total===data.total);
       if(notice||action==="refresh")notify(notice||"Баланс обновлён");
     }catch{
-      if(!active())return;
+      if(!active()||auto)return;
       if(!list.childElementCount)empty.textContent="Не удалось загрузить список";
       notify(collect?"Проверь историю и обнови баланс":"Не удалось обновить данные");
     }finally{refresh.disabled=claim.disabled=more.disabled=false;}
   }
-  claim.onclick=()=>ready?load("claim"):notify("Пока нечего забирать");
+  claim.onclick=()=>load("claim");
   refresh.onclick=()=>load("refresh");
   more.onclick=()=>load("more");
   load();
+  const timer=setInterval(()=>{
+    if(!active())clearInterval(timer);
+    else if(!document.hidden)load("auto");
+  },30000);
 };
