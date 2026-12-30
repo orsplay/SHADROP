@@ -53,6 +53,7 @@ window.initShadropCases = function () {
     title.textContent = group.name.toUpperCase();
     const grid = document.createElement("div");
     grid.className = "cases-grid";
+    grid.dataset.theme = group.id;
     for (const id of group.cases) {
       const box = window.SHADROP_CASES[id];
       const card = page.querySelector("template").content.firstElementChild.cloneNode(true);

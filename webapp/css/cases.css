@@ -265,53 +265,39 @@
 
   overflow: hidden;
 
-  background: linear-gradient(
-    to bottom,
-    #1B1F2A 0%,
-    #151820 55%,
-    #0D1017 100%
-  );
 }
 
-
-/* ===== КВАДРАТНАЯ СЕТКА ===== */
-
+.cases-grid {
+  background:linear-gradient(transparent 65%,#0d1017),var(--sky);
+}
 .cases-grid::before {
-  content: "";
-
-  position: absolute;
-  inset: 0;
-
-  z-index: -1;
-
-  background-image:
-    linear-gradient(
-      #ffffff09 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      #ffffff09 1px,
-      transparent 1px
-    );
-
-  background-size: 20px 20px;
-
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 50%,
-    transparent 100%
-  );
-
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 50%,
-    transparent 100%
-  );
-
-  pointer-events: none;
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:var(--pattern) center top repeat;
+  mask-image:linear-gradient(#000 60%,transparent);
+  pointer-events:none;
+}
+.cases-grid[data-theme="winter"] {
+  --sky:radial-gradient(ellipse 75% 40% at 20% 0%,#1d646c80,transparent),
+    linear-gradient(118deg,#111a31 5%,#18415a 25%,#206569 31%,#18304b 37%,#222c52 61%,#133553 75%,#111827);
+  --pattern:url("../assets/icons/Cases/winter-bg.svg");
+}
+.cases-grid[data-theme="sweet"] {
+  --sky:radial-gradient(ellipse at 65% 0%,#722f5955,transparent 65%),
+    repeating-linear-gradient(130deg,#301a30 0 23px,#361d35 23px 46px,#301a30 46px 52px,#401e36 52px 56px);
+  --pattern:url("../assets/icons/Cases/sweet-bg.svg");
+}
+.cases-grid[data-theme="space"] {
+  --sky:radial-gradient(ellipse 58% 42% at 15% 23%,#2441a67d,transparent),
+    radial-gradient(ellipse 68% 46% at 88% 55%,#7d278c73,transparent),
+    linear-gradient(154deg,#0d1126 25%,#312257 44%,#101226 61%);
+  --pattern:url("../assets/icons/Cases/space-bg.svg");
+}
+.cases-grid[data-theme="telegram"] {
+  --sky:radial-gradient(ellipse at 50% 0%,#154775,transparent 78%),#0e2037;
+  --pattern:url("../assets/icons/Cases/telegram-bg.svg");
 }
 
 
