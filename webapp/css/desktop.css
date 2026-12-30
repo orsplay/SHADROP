@@ -26,7 +26,6 @@
   .sd-game:enabled:hover .sd-game-art,.cases-page .case-card:hover .case-card__image { scale:1.04; }
   .sd-game-art,.cases-page .case-card__image { transition:scale .18s ease; }
 
-  .cases-page .cases-grid { grid-template-columns:repeat(4,minmax(0,1fr)); margin-inline:0; width:100%; gap:24px; padding:24px 12px; }
   .cases-page .case-card__image { height:clamp(145px,16vw,206px); max-width:220px; object-fit:contain; }
   .cases-page .cases-toolbar { gap:10px; }
   .cases-page .cases-filters { flex:none; gap:8px; }

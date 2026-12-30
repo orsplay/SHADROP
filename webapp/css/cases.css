@@ -223,82 +223,75 @@
 ======================================== */
 
 .cases-category-title {
-  margin: 2px 0 0;
-
-  color: #ffffff;
-
-  font-family: "Unbounded", sans-serif;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-
-  text-align: center;
+  position:relative;
+  z-index:1;
+  align-self:center;
+  margin:20px 0 -1.02em;
+  font:900 clamp(24px,4vw,48px)/1.15 var(--heading);
+  letter-spacing:-.04em;
+  color:#fff;
+  text-shadow:0 2px 0 #b5cbe6,0 4px 0 #607698,0 6px 0 #253455,0 9px 14px #050918cc;
+  -webkit-text-stroke:1px #263656;
+  paint-order:stroke fill;
+  pointer-events:none;
 }
 
-
-/* ========================================
-   ОБЩИЙ ФОН КАТАЛОГА
-======================================== */
-
-.cases-grid {
-  position: relative;
-
-  isolation: isolate;
-
-  display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  gap: 10px;
-
-  width: calc(100% + 24px);
-
-  min-width: 0;
-  min-height: 260px;
-
-  margin-left: -12px;
-
-  padding: 20px 12px 36px;
-
-  border-radius: 22px 22px 0 0;
-
-  overflow: hidden;
-
-}
-
-.cases-grid {
-  background:linear-gradient(transparent 65%,#0d1017),var(--sky);
+.cases-page .cases-grid {
+  --horizon:clamp(90px,22vw,138px);
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px 8px;
+  min-width:0;
+  padding:var(--horizon) 8px 24px;
+  border-radius:22px;
+  overflow:hidden;
+  background:linear-gradient(180deg,var(--tint),#101722 300px,#10141e);
 }
 .cases-grid::before {
   content:"";
   position:absolute;
-  inset:0;
+  inset:0 0 auto;
+  height:calc(var(--horizon) + 145px);
   z-index:-1;
-  background:var(--pattern) center top repeat;
-  mask-image:linear-gradient(#000 60%,transparent);
+  background:var(--scene) center 45% / cover no-repeat;
+  mask-image:linear-gradient(#000 12%,#000e 34%,#0005 67%,transparent 99%);
   pointer-events:none;
 }
 .cases-grid[data-theme="winter"] {
-  --sky:radial-gradient(ellipse 75% 40% at 20% 0%,#1d646c80,transparent),
-    linear-gradient(118deg,#111a31 5%,#18415a 25%,#206569 31%,#18304b 37%,#222c52 61%,#133553 75%,#111827);
-  --pattern:url("../assets/icons/Cases/winter-bg.svg");
+  --scene:url("../assets/icons/Cases/winter-bg.webp");
+  --tint:#123459;
 }
 .cases-grid[data-theme="sweet"] {
-  --sky:radial-gradient(ellipse at 65% 0%,#722f5955,transparent 65%),
-    repeating-linear-gradient(130deg,#301a30 0 23px,#361d35 23px 46px,#301a30 46px 52px,#401e36 52px 56px);
-  --pattern:url("../assets/icons/Cases/sweet-bg.svg");
+  --scene:url("../assets/icons/Cases/sweet-bg.webp");
+  --tint:#57213c;
 }
 .cases-grid[data-theme="space"] {
-  --sky:radial-gradient(ellipse 58% 42% at 15% 23%,#2441a67d,transparent),
-    radial-gradient(ellipse 68% 46% at 88% 55%,#7d278c73,transparent),
-    linear-gradient(154deg,#0d1126 25%,#312257 44%,#101226 61%);
-  --pattern:url("../assets/icons/Cases/space-bg.svg");
+  --scene:url("../assets/icons/Cases/space-bg.webp");
+  --tint:#261255;
 }
 .cases-grid[data-theme="telegram"] {
-  --sky:radial-gradient(ellipse at 50% 0%,#154775,transparent 78%),#0e2037;
-  --pattern:url("../assets/icons/Cases/telegram-bg.svg");
+  --scene:url("../assets/icons/Cases/telegram-bg.webp");
+  --tint:#0f4070;
 }
+@media (min-width:860px) and (pointer:fine) {
+  .cases-page .cases-grid {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    padding:var(--horizon) 18px 28px;
+  }
+  .cases-grid::before { height:calc(var(--horizon) + 210px); }
+  .cases-page .cases-grid:has(> :nth-child(6)) {
+    grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+}
+@media (max-width:600px) {
+  .cases-page .cases-grid { margin-inline:-6px; }
+  .cases-grid::before { height:calc(var(--horizon) + 95px); background-position:center 42%; }
+}
+
+
 
 
 /* ========================================
@@ -486,9 +479,7 @@
     font-size: 12px;
   }
 
-  .cases-category-title {
-    font-size: 14px;
-  }
+
 
   .cases-page .cases-tool {
     flex-basis: 30px;
