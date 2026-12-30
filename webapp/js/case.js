@@ -66,7 +66,7 @@
     const find=s=>root.querySelector(s);
     const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
-    const rewards=config.rewards.map(r=>({...r,tone:tones[[50,100,585,1306,8388,41250].indexOf(r.value)]}));
+    const rewards=config.rewards.map(r=>({...r,tone:tones[[100,500,1300,8000,40000].filter(min=>r.value>=min).length]}));
     let count=1;
     const view={refresh};
     current=view;
@@ -78,7 +78,7 @@
       result.close();
       status.textContent="";
       stage.className="cx-stage";
-      stage.replaceChildren(art(config.image));
+      stage.replaceChildren(config.cover ? window.shadropCaseArt(config) : art(config.image));
     }
     function refresh(){
       const price=config.price*count;

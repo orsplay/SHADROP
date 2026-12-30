@@ -485,6 +485,7 @@
       const row=b.closest("article"),route=row.dataset.route;
       if(!row.dataset.stage)return loadTasks();
       if(b.classList.contains("ready")||route==="profile")return loadTasks(row);
+      if(route==="cases" && ["ice","anime"].includes(row.dataset.task))return window.openShadropCase(row.dataset.task);
       if(route==="invite")invite();
       else if(route==="wallet")window.ShadropWallet.open(true);
       else document.querySelector('.nav-item[data-page="'+route+'"]')?.click();

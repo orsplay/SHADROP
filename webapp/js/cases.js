@@ -1,189 +1,76 @@
-/* ========================================
-   SHADROP — КАТАЛОГ КЕЙСОВ
-======================================== */
+window.shadropCaseArt = function (box, lazy = false) {
+  const art = document.createElement("span");
+  art.className = "case-art";
+  art.setAttribute("aria-hidden", "true");
+  art.style.setProperty("--glow", box.color);
+  const add = src => {
+    const img = new Image();
+    img.alt = "";
+    if (lazy) img.loading = "lazy";
+    img.src = src;
+    art.append(img);
+  };
+  add(box.image.replace(".webp", "-shell.webp"));
+  for (const code of box.cover) add(box.rewards.find(r => r.code === code).image);
+  return art;
+};
+
 
 window.initShadropCases = function () {
-
-  const container = document.getElementById(
-    "casesPageContainer"
-  );
-
-  if (!container) return;
-
-  const page = container.querySelector(".cases-page");
-
-  if (!page) return;
-
-  if (page.dataset.initialized === "true") return;
-
-  page.dataset.initialized = "true";
-
-
-  /* ===== ЭЛЕМЕНТЫ ===== */
-
-  const filters = page.querySelectorAll(
-    ".cases-filter"
-  );
-
-  const cards = Array.from(
-    page.querySelectorAll(".case-card")
-  );
-
-  for(const card of cards){
-    const config=window.SHADROP_CASES[card.dataset.case];
-    card.querySelector(".case-card__price").replaceChildren(ShadropCurrency.money(config.price));
-  }
-  const grid = page.querySelector(".cases-grid");
-
-  const title = page.querySelector(
-    "#casesCategoryTitle"
-  );
-
-  const sortButton = page.querySelector(
-    "#casesSort"
-  );
-
-  const empty = page.querySelector(".cases-empty");
-
-
-  /* ===== НАЗВАНИЯ КАТЕГОРИЙ ===== */
-
-  const titles = {
-    all: "ВСЕ КЕЙСЫ",
-    free: "БЕСПЛАТНЫЕ КЕЙСЫ",
-    movies: "ФИЛЬМЫ",
-    "50-50": "50/50",
-    telegram: "TELEGRAM"
-  };
-
-
-  /* ===== СОСТОЯНИЕ ===== */
-
-  let selectedCategory = "all";
-  let reversed = false;
-
-
-  /* ===== ФИЛЬТРАЦИЯ ===== */
-
-  function selectCategory(category) {
-
-    selectedCategory = category;
-
-    let visibleCount = 0;
-
-
-    /* Активная кнопка */
-
-    filters.forEach((button) => {
-
-      const active =
-        button.dataset.filter === category;
-
-      button.classList.toggle(
-        "is-active",
-        active
-      );
-
-      button.setAttribute(
-        "aria-pressed",
-        String(active)
-      );
-
-    });
-
-
-    /* Заголовок категории */
-
-    if (title) {
-
-      title.textContent =
-        titles[category] || "КЕЙСЫ";
-
-    }
-
-
-    /* Отображение карточек */
-
-    cards.forEach((card) => {
-
-      const visible =
-        category === "all" ||
-        card.dataset.category === category;
-
-      card.hidden = !visible;
-
-      if (visible) {
-        visibleCount++;
-      }
-
-    });
-
-
-    /* Пустая категория */
-
-    if (empty) {
-      empty.hidden = visibleCount !== 0;
-    }
-
-  }
-
-
-  /* ===== НАЖАТИЯ НА КАТЕГОРИИ ===== */
-
-  filters.forEach((button) => {
-
-    button.addEventListener("click", () => {
-
-      selectCategory(button.dataset.filter);
-
-    });
-
+  const page = document.querySelector("#casesPageContainer .cases-page");
+  if (!page || page.dataset.initialized) return;
+  const filters = page.querySelector(".cases-filters");
+  const sort = page.querySelector("#casesSort");
+  const all = page.querySelector('[data-filter="all"]');
+  const sections = [];
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle("in-view", entry.isIntersecting);
   });
 
-
-  /* ===== СОРТИРОВКА ===== */
-
-  if (sortButton && grid) {
-
-    sortButton.addEventListener("click", () => {
-
-      reversed = !reversed;
-
-      const sortedCards = [...cards];
-
-      if (reversed) {
-        sortedCards.reverse();
-      }
-
-      sortedCards.forEach((card) => {
-
-        grid.appendChild(card);
-
-      });
-
-      if (empty) {
-        grid.appendChild(empty);
-      }
-
-      sortButton.classList.toggle(
-        "is-active",
-        reversed
-      );
-
-      sortButton.setAttribute(
-        "aria-pressed",
-        String(reversed)
-      );
-
-      selectCategory(selectedCategory);
-
-    });
-
+  function select(id) {
+    for (const button of page.querySelectorAll(".cases-filter")) {
+      const active = button.dataset.filter === id;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+    for (const {title, grid, group} of sections) {
+      title.hidden = grid.hidden = id !== "all" && group.id !== id;
+    }
   }
 
+  all.onclick = () => select("all");
+  for (const group of window.SHADROP_CASE_COLLECTIONS) {
+    const filter = document.createElement("button");
+    filter.type = "button";
+    filter.className = "cases-filter";
+    filter.dataset.filter = group.id;
+    filter.textContent = group.name;
+    filter.onclick = () => select(group.id);
+    filters.append(filter);
 
-  /* ===== НАЧАЛЬНАЯ КАТЕГОРИЯ ===== */
+    const title = document.createElement("h2");
+    title.className = "cases-category-title";
+    title.textContent = group.name.toUpperCase();
+    const grid = document.createElement("div");
+    grid.className = "cases-grid";
+    for (const id of group.cases) {
+      const box = window.SHADROP_CASES[id];
+      const card = page.querySelector("template").content.firstElementChild.cloneNode(true);
+      card.dataset.case = id;
+      card.querySelector(".case-card__image").append(window.shadropCaseArt(box, true));
+      card.querySelector(".case-card__name").textContent = box.name.toUpperCase();
+      card.querySelector(".case-card__price").append(ShadropCurrency.money(box.price));
+      grid.append(card);
+      visibility.observe(card);
+    }
+    sections.push({title, grid, group});
+    page.append(title, grid);
+  }
 
-  selectCategory("all");
-
+  sort.onclick = () => {
+    sort.setAttribute("aria-pressed", String(sort.classList.toggle("is-active")));
+    for (const {grid} of sections) grid.replaceChildren(...Array.from(grid.children).reverse());
+  };
+  select("all");
+  page.dataset.initialized = "true";
 };
