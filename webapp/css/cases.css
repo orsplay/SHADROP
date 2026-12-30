@@ -227,12 +227,18 @@
   z-index:1;
   align-self:center;
   margin:20px 0 -1.02em;
-  font:900 clamp(24px,4vw,48px)/1.15 var(--heading);
-  letter-spacing:-.04em;
+  font:900 clamp(28px,4.4vw,56px)/1.24 var(--heading);
+  letter-spacing:-.035em;
+  padding-inline:.12em;
+  transform:skewX(-6deg);
   color:#fff;
-  text-shadow:0 2px 0 #b5cbe6,0 4px 0 #607698,0 6px 0 #253455,0 9px 14px #050918cc;
-  -webkit-text-stroke:1px #263656;
-  paint-order:stroke fill;
+  background:linear-gradient(#fff 25%,var(--shine) 65%,#fff 86%);
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  -webkit-text-stroke:.025em #ffffffc9;
+  filter:drop-shadow(0 1px 0 var(--shine)) drop-shadow(0 .045em 0 var(--edge))
+    drop-shadow(0 .055em 0 var(--edge)) drop-shadow(0 .045em 0 #101632)
+    drop-shadow(0 .12em .12em #050918af);
   pointer-events:none;
 }
 
@@ -259,19 +265,31 @@
   mask-image:linear-gradient(#000 12%,#000e 34%,#0005 67%,transparent 99%);
   pointer-events:none;
 }
+.cases-category-title:has(+ [data-theme="winter"]),
 .cases-grid[data-theme="winter"] {
+  --shine:#9aeaff;
+  --edge:#197fba;
   --scene:url("../assets/icons/Cases/winter-bg.webp");
   --tint:#123459;
 }
+.cases-category-title:has(+ [data-theme="sweet"]),
 .cases-grid[data-theme="sweet"] {
+  --shine:#ffc8eb;
+  --edge:#bc3476;
   --scene:url("../assets/icons/Cases/sweet-bg.webp");
   --tint:#57213c;
 }
+.cases-category-title:has(+ [data-theme="space"]),
 .cases-grid[data-theme="space"] {
+  --shine:#dec2ff;
+  --edge:#7043bc;
   --scene:url("../assets/icons/Cases/space-bg.webp");
   --tint:#261255;
 }
+.cases-category-title:has(+ [data-theme="telegram"]),
 .cases-grid[data-theme="telegram"] {
+  --shine:#a0dfff;
+  --edge:#1269c4;
   --scene:url("../assets/icons/Cases/telegram-bg.webp");
   --tint:#0f4070;
 }
@@ -378,9 +396,10 @@
   color: #ffffff;
 
   font-family: "Unbounded", sans-serif;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: clamp(11px,1vw,14px);
+  font-weight: 800;
   line-height: 1.4;
+  text-shadow: 0 1px var(--edge), 0 2px var(--edge), 0 4px 5px #000b;
 
   text-align: center;
 }
@@ -398,8 +417,9 @@
   gap: 5px;
 
   width: max-content;
-  min-width: 108px;
-  min-height: 37px;
+  min-width: min(120px,100%);
+  max-width: 100%;
+  min-height: 42px;
 
   margin-top: 2px;
 
@@ -413,7 +433,7 @@
   color: #ffffff;
 
   font-family: "Science Gothic", sans-serif;
-  font-size: 9px;
+  font-size: clamp(15px,1.3vw,18px);
   font-weight: 700;
 
   white-space: nowrap;
@@ -428,9 +448,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.case-card__price img {
-  width: 17px;
-  height: 17px;
+.cases-page .case-card__price .pf-star {
+  width: 1.22em;
+  height: 1.22em;
 
   object-fit: contain;
 }
@@ -506,11 +526,11 @@
 
   .cases-page .case-card__price {
     min-width: 95px;
-    min-height: 33px;
+    min-height: 39px;
 
     padding: 0 10px;
 
-    font-size: 8px;
+    font-size: 14px;
   }
 
 }
