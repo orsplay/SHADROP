@@ -105,6 +105,7 @@ window.addEventListener('resize', () => {
 });
 
 window.addEventListener('load', () => {
+  if (currentPage !== 'games') return;
   const target=new URLSearchParams(location.search).get("notice");
   if(tg?.initData && ["inventory","balance-history","bonuses"].includes(target)){
     const tab=target==="bonuses"?"bonuses":"profile";
@@ -278,6 +279,7 @@ async function loadPage(container, path, key) {
     pageRequests[key] = (async () => {
 
       const response = await fetch(path, {
+        signal: AbortSignal.timeout(10000),
         cache: 'no-store'
       });
 
@@ -328,7 +330,40 @@ window.openGiftUpgrade = gift => {
   document.querySelector('.nav-item[data-page="upgrade"]').click();
 };
 
+let navigationId = 0;
 async function showSelectedPage(page) {
+  const id = ++navigationId;
+  const loader = document.getElementById("sd-page-load");
+  // A cached page can finish before the next paint.
+  const frame = requestAnimationFrame(() => {
+    if (id === navigationId) loader.classList.remove("done");
+  });
+  const finish = () => {
+    cancelAnimationFrame(frame);
+    if (id === navigationId) loader.classList.add("done");
+  };
+  let limit;
+  try {
+    await renderSelectedPage(page);
+    if (id !== navigationId) return;
+    limit = setTimeout(finish, 5000);
+    const pending = [...screen.querySelectorAll(":scope > :not([hidden], .topbar, #sharedWins) img[src]")].filter(img => {
+      if (img.complete) return false;
+      const rect = img.getBoundingClientRect();
+      return rect.width && rect.bottom >= 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
+    });
+    await Promise.allSettled(pending.map(img => {
+      img.fetchPriority = "high";
+      img.loading = "eager";
+      return img.decode();
+    }));
+  } finally {
+    clearTimeout(limit);
+    finish();
+  }
+}
+
+async function renderSelectedPage(page) {
   if (page !== "upgrade") pendingGift = null;
   if (!screen) return;
 

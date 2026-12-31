@@ -616,6 +616,13 @@
   aspect-ratio:1;
   pointer-events:none;
 }
+.case-card.in-view .case-art.assembling, .cases-found .case-art.assembling {
+  background:var(--case-preview) center / contain no-repeat;
+}
+.case-art.assembling img, .case-art.assembling::after { visibility:hidden; }
+@media (prefers-reduced-motion:no-preference) {
+  .case-art.assembling img:not(:first-child) { animation-play-state:paused; }
+}
 .case-card__image:has(.case-art) {
   display:grid;
   place-items:center;

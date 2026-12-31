@@ -3,10 +3,21 @@ window.shadropCaseArt = function (box, lazy = false) {
   art.className = "case-art";
   art.setAttribute("aria-hidden", "true");
   art.style.setProperty("--glow", box.color);
+  let remaining = box.cover.length + 1;
+  if (lazy) {
+    art.classList.add("assembling");
+    art.style.setProperty("--case-preview", 'url("' + new URL(box.image, document.baseURI).href + '")');
+  }
   const add = src => {
     const img = new Image();
     img.alt = "";
-    if (lazy) img.loading = "lazy";
+    if (lazy) {
+      img.loading = "lazy";
+      // Keep the complete preview if any layer fails.
+      img.onload = () => {
+        if (!--remaining) art.classList.remove("assembling");
+      };
+    }
     img.src = src;
     art.append(img);
   };

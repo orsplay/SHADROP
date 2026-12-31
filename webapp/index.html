@@ -45,7 +45,7 @@
 
   <script>
 
-    const version = "1.4.17.94";
+    const version = "1.4.17.95";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=rf5-${version}-native2">
@@ -105,12 +105,14 @@
 
 <script type="module" src="js/live.js?v=6"></script>
   <style>
-    #sd-start{position:fixed;inset:0;z-index:2147483647;display:grid;place-content:center;justify-items:center;gap:18px;background:#0d1017;color:white;font:800 clamp(21px,5.6vw,30px)/1 "Science Gothic",sans-serif;letter-spacing:-.05em;transition:opacity .28s}
-    #sd-start span{color:#ffcd00}
-    #sd-start::after{content:"";width:120px;height:3px;border-radius:4px;background:linear-gradient(90deg,#272b35 30%,#ffcd00 50%,#272b35 70%) 100% 0/300% 100%;animation:sd-sweep 1.15s ease-in-out infinite alternate}
+    .sd-loader{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:#0d1017;color:white;font:800 clamp(21px,5.6vw,30px)/1 "Science Gothic",sans-serif;letter-spacing:-.05em;touch-action:none}
+    #sd-start{z-index:2147483647}
+    .sd-loader span{color:#ffcd00}
+    .sd-loader::after{content:"";width:140px;height:4px;border-radius:4px;background:linear-gradient(90deg,#272b35 30%,#ffcd00 50%,#272b35 70%) 100% 0/300% 100%;animation:sd-sweep 1.15s ease-in-out infinite alternate}
     @keyframes sd-sweep{to{background-position:0 0}}
-    #sd-start.done{opacity:0;pointer-events:none}
-    @media(prefers-reduced-motion:reduce){#sd-start{transition:none}#sd-start::after{animation:none;background:#ffcd00}}
+    .sd-loader.done{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+    .sd-loader.done::after{animation-play-state:paused}
+    @media(prefers-reduced-motion:reduce){.sd-loader.done{transition:none}.sd-loader::after{animation:none;background:#ffcd00}}
   </style>
   <style>
     #sd-region-source{display:none}
@@ -147,7 +149,8 @@
 
 
 <body>
-  <div id="sd-start" role="status" aria-label="Загрузка SHADROP"><div>SHA<span>DROP</span></div></div>
+  <div id="sd-page-load" class="sd-loader done" role="status" aria-label="Загрузка раздела"><div>SHA<span>DROP</span></div></div>
+  <div id="sd-start" class="sd-loader" role="status" aria-label="Загрузка SHADROP"><div>SHA<span>DROP</span></div></div>
   <a id="sd-region-source" href="https://db-ip.com/" target="_blank" rel="noopener noreferrer">Источник данных о стране · DB-IP</a>
 
   <main class="screen" id="screen" aria-label="Игры">
@@ -228,7 +231,7 @@
 
       <img
         class="sd-banner-art"
-        data-banner-src="assets/icons/light/banners/banner-1.webp"
+        src="assets/icons/light/banners/banner-1.webp"
         alt=""
         draggable="false"
         onerror="this.hidden=true"
@@ -258,7 +261,7 @@
 
   <img
     class="sd-banner-art"
-    data-banner-src="assets/icons/light/banners/banner-2.webp"
+    src="assets/icons/light/banners/banner-2.webp"
     alt=""
     draggable="false"
     onerror="this.hidden=true"
@@ -483,8 +486,7 @@
   }
   const startupLimit = setTimeout(finishStartup, 8000);
   window.addEventListener("DOMContentLoaded", async () => {
-    document.querySelectorAll("[data-banner-src]").forEach(img => img.src = img.dataset.bannerSrc);
-    const art = document.querySelectorAll(".sd-banner-art, .sd-game-art, #bottomNav img, .topbar img");
+    const art = document.querySelectorAll(".sd-banner-art, .sd-game-art, #bottomNav img, .topbar img, #sharedWins img");
     await Promise.allSettled(Array.from(art, img => img.decode()));
     clearTimeout(startupLimit);
     finishStartup();
