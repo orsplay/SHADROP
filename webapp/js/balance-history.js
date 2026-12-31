@@ -25,14 +25,15 @@
       image.src=({star:"assets/icons/telegram-star.png?history",gram:"assets/icons/gramm.png",gift:"catalog_export/Gift_5170250947678437525/base.webp"})[icon]||"assets/icons/shadrop-3d/"+icon+".png";
       row.querySelector("i").replaceChildren(image);
     }
+    const box = window.SHADROP_CASES?.[e.kind] || window.SHADROP_CASES?.[e.kind+"v2"];
     if(game){
       const image = new Image();
       image.alt = "";
-      image.src = upgrade ? "assets/icons/light/games/upgrade.webp" : window.SHADROP_CASES?.[e.kind]?.image || "assets/icons/light/games/cases.webp";
+      image.src = upgrade ? "assets/icons/light/games/upgrade.webp" : box?.image || "assets/icons/light/games/cases.webp";
       row.querySelector("i").replaceChildren(image);
     }
     row.querySelector("b").textContent = game
-      ? upgrade ? "Апгрейд" : "Кейс · " + (window.SHADROP_CASES?.[e.kind]?.name || e.kind)
+      ? upgrade ? "Апгрейд" : "Кейс · " + (box?.name || e.kind)
       : names[e.kind] || (e.category === "out" ? "Вывод" : e.category === "in" ? "Пополнение" : "Операция");
     const detail = row.querySelector("small");
     const amount = row.querySelector("strong");

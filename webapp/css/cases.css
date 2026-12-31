@@ -300,6 +300,7 @@
     padding:var(--horizon) 18px 28px;
   }
   .cases-grid::before { height:calc(var(--horizon) + 210px); }
+  .cases-page .cases-grid:has(> :nth-child(5)) { grid-template-columns:repeat(5,minmax(0,1fr)); }
   .cases-page .cases-grid:has(> :nth-child(6)) {
     grid-template-columns:repeat(6,minmax(0,1fr));
   }
@@ -592,12 +593,13 @@
   .case-card:not(.in-view) .case-art img,
   .case-card:not(.in-view) .case-art::after { animation:none; }
   .case-art img:not(:first-child) {
-    animation:case-lift .58s cubic-bezier(.2,.8,.25,1.22) var(--delay) backwards;
-  }
-  .case-art img:nth-child(2) {
     animation:case-lift .58s cubic-bezier(.2,.8,.25,1.22) var(--delay) backwards,
-      case-float 3.2s ease-in-out .7s infinite alternate;
+      case-float var(--period,3.2s) ease-in-out calc(.58s + var(--delay)) infinite alternate;
   }
+  .case-art img:nth-child(3) { --period:2.1s; --drift:-5%; }
+  .case-art img:nth-child(4) { --period:2.7s; --drift:5%; }
+  .case-art img:nth-child(5) { --period:1.9s; --drift:3%; }
+  .case-art img:nth-child(6) { --period:2.35s; --drift:-3%; }
   .case-card:nth-child(even) .case-art img:nth-child(2) { animation-duration:.58s,2.4s; }
   .case-art::after { animation:case-sparks 2.4s ease-in-out infinite alternate; }
   .charging>.case-art { animation:cx-charge .5s ease-out both; }
@@ -610,7 +612,7 @@
   from { opacity:0; translate:calc(44% - var(--x)) 70%; scale:.25; }
   40% { opacity:1; }
 }
-@keyframes case-float { to { translate:0 -9%; rotate:-3deg; } }
+@keyframes case-float { to { translate:var(--drift,0%) -9%; rotate:calc(var(--tilt) - 5deg); } }
 @keyframes case-sparks { to { opacity:.4; translate:0 -4%; } }
 
 

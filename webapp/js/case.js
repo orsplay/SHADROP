@@ -66,7 +66,7 @@
     const find=s=>root.querySelector(s);
     const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
-    const rewards=config.rewards.map(r=>({...r,tone:tones[[100,500,1300,8000,40000].filter(min=>r.value>=min).length]}));
+    const rewards=config.rewards.map(r=>({...r,tone:tones[[100,650,1600,3500,8000].filter(min=>r.value>=min).length]}));
     let count=1;
     const view={refresh};
     current=view;
