@@ -115,7 +115,7 @@ window.initShadropCases = function () {
     logo.alt = group.name;
     logo.loading = "lazy";
     logo.onerror = () => { title.textContent = group.name.toUpperCase(); };
-    logo.src = `assets/icons/Cases/${group.id}-title.webp`;
+    logo.src = `assets/icons/Cases/${group.id}-title.webp?v=2`;
     title.append(logo);
     const filter = button(group.name, () => jump(title));
     filter.className = "cases-filter";
@@ -128,7 +128,7 @@ window.initShadropCases = function () {
     scene.alt = "";
     scene.loading = "lazy";
     scene.className = "cases-scene";
-    scene.src = `assets/icons/Cases/${group.id}-bg.webp?v=3`;
+    scene.src = `assets/icons/Cases/${group.id}-bg.webp?v=4`;
     grid.append(scene);
     for (const id of group.cases) {
       const box = window.SHADROP_CASES[id];

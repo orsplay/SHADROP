@@ -246,15 +246,18 @@
   overflow:hidden;
   background:linear-gradient(180deg,var(--tint),#101722 300px,#10141e);
 }
-.cases-scene {
+.cases-scene,
+.cases-grid[data-theme="wild"]::after {
   position:absolute;
   inset:0 0 auto;
   width:100%;
   aspect-ratio:4;
-  object-fit:cover;
   z-index:-1;
-  mask-image:linear-gradient(#000 26%,#000d 48%,#0005 76%,transparent);
   pointer-events:none;
+}
+.cases-scene {
+  object-fit:cover;
+  mask-image:linear-gradient(#000 26%,#000d 48%,#0005 76%,transparent);
 }
 .cases-grid[data-theme="duo"] {
   --edge:#5059d7;--tint:#233064;
@@ -285,6 +288,16 @@
 }
 .cases-grid[data-theme="wild"] {
   --edge:#3e9a29;--tint:#163e35;
+}
+.cases-grid[data-theme="wild"]::after {
+  content:"";
+  background:
+    url("../catalog_export/Jack-in-the-Box/models/Cat_House.webp") left 5% top 19% / auto 46%,
+    url("../catalog_export/Toy_Bear/models/Panda.webp") left 21% top 42% / auto 38%,
+    url("../catalog_export/Pool_Float/models/Toucan.webp") right 21% top 38% / auto 46%,
+    url("../catalog_export/Spring_Basket/models/Meme_Snake.webp") right 5% top 17% / auto 51%;
+  background-repeat:no-repeat;
+  filter:drop-shadow(0 3px 4px #041e2da6);
 }
 .cases-grid[data-theme="myths"] {
   --edge:#bc7918;--tint:#50443b;
@@ -326,7 +339,7 @@
 }
 @media (max-width:600px) {
   .cases-page .cases-grid { margin-inline:-6px; }
-  .cases-scene { aspect-ratio:3.4; min-height:98px; }
+  .cases-scene, .cases-grid[data-theme="wild"]::after { aspect-ratio:3.4; min-height:98px; }
 }
 
 
