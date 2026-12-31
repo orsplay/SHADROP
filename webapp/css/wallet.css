@@ -54,7 +54,6 @@
 @media(max-height:740px){.wc[open]{max-height:97dvh}.wc .wc-total{padding:10px 14px}.wc-methods button{padding:7px}.wc-method-title,.wc .wc-amount label{margin:10px 0 6px}}
 
 
-.wc-field:focus-within{border-color:#b6c3db;box-shadow:0 0 0 2px #b6c3db14}
 .wc-field input:focus{outline:none}
 
 

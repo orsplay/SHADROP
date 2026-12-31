@@ -19,7 +19,9 @@
   const bind=(el,n,prefix="")=>{
     el.dataset.money=n;
     el.dataset.prefix=prefix;
-    el.textContent=prefix+value(n);
+    el.textContent=prefix+(el.hasAttribute("data-precise")
+      ? convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3})
+      : value(n));
     return el;
   };
   function updateIcons(root=document){

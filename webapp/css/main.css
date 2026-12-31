@@ -1704,7 +1704,6 @@ body :is(
   #bottomNav .nav-item:not(.is-active) { color: #b7bac2; }
   #bottomNav .nav-item:not(.is-active):hover { color: white; background: #ffffff0a; }
   #bottomNav .nav-item:not(.is-active):hover .nav-icon:not(.telegram-user-photo) { opacity: 1; }
-  #bottomNav .nav-item:focus-visible { outline: 2px solid white; outline-offset: -3px; }
 }
 
 /* Keep pointer focus quiet and keyboard navigation visible. */
@@ -1717,8 +1716,8 @@ body :is(
 }
 :is(input, textarea, [contenteditable]):focus { caret-color:currentColor; }
 :where(button, a, [tabindex], [role="button"], select):focus-visible {
-  outline:2px solid #b6c3db;
-  outline-offset:-2px;
+  outline:none;
+  filter:brightness(1.25);
 }
 
 * { -webkit-tap-highlight-color:transparent; }

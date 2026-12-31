@@ -31,6 +31,10 @@
     img.draggable=false;
     return img;
   }
+  function balanceAmount(el,value){
+    el.dataset.precise="";
+    return window.ShadropCurrency.bind(el,value);
+  }
   function details(reward,box){
     const dialog=node("dialog","cx-details");
     const close=node("button","","×");
@@ -40,7 +44,9 @@
     dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
     const title=reward.collection||reward.name;
     dialog.setAttribute("aria-label",title);
-    dialog.append(close,art(reward.image),node("h2","",title));
+    const image=art(reward.stars?window.ShadropCurrency.icon():reward.image);
+    if(reward.stars)image.dataset.unit=window.ShadropCurrency.code;
+    dialog.append(close,image,node("h2","",title));
     const line=(label,value)=>{
       const row=node("div","cx-detail",label);
       row.append(typeof value==="string"?node("b","",value):value);
@@ -51,7 +57,8 @@
     rarity.style.color=reward.tier.color;
     line("Редкость SHADROP",rarity);
     if(reward.permille!=null)line("Доля модели",(reward.permille/10).toLocaleString("ru-RU")+"%");
-    line("Стоимость",money(reward.value));
+    if(reward.stars)line("Сумма",balanceAmount(node("b",""),reward.value));
+    else line("Стоимость",money(reward.value));
     line(box.id==="friendsbox"?"Шанс при выборе приза":"Шанс выпадения",
       (reward.weight/1000).toLocaleString("ru-RU",{maximumFractionDigits:4})+"%");
     document.body.append(dialog);
@@ -143,6 +150,11 @@
       ...reward,price:reward.value,type:reward.collection?"nft":"regular",rarity:reward.tier.key,rarity_color:reward.tier.color
     });
     el.classList.add("cx-card");
+    if(reward.stars){
+      el.querySelector(".upgrade-item-image").dataset.unit=window.ShadropCurrency.code;
+      el.querySelector(".upgrade-item-price img")?.remove();
+      balanceAmount(el.querySelector(".upgrade-item-price b"),reward.value);
+    }
     if(box){
       el.tabIndex=0;
       el.setAttribute("role","button");
@@ -175,6 +187,7 @@
     const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
     const rewards=config.rewards.map(r=>({...r,
+      ...(r.stars?{name:"На баланс",image:window.ShadropCurrency.icon()}:{}),
       ...(id==="friendsbox"&&r.collection==="Vice Cream"?{name:"Любая модель",anyModel:true,permille:null}:{}),
       tier:window.ShadropGifts.getRarityInfo(r.value,r.collection?"nft":"regular")}));
     let count=1;
@@ -271,7 +284,9 @@
         stage.classList.add("landed");
         if(winners[0].stars){
           status.textContent="Зачислено на баланс";
-          status.append(" ",money(winners[0].value));
+          const amount=money(winners[0].value);
+          balanceAmount(amount.querySelector("[data-money]"),winners[0].value);
+          status.append(" ",amount);
           return;
         }
         view.ids=data.prizes.map(p=>p.gift_id);

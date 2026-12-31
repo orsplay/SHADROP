@@ -29,7 +29,7 @@
 .bn-promo form{display:grid;gap:8px;width:48%;max-width:226px;margin-top:8px}
 .bn-day button{width:48%;max-width:226px}
 .bn-page input{width:100%;min-width:0;box-sizing:border-box;background:#ffffff03;color:white;border:1px solid #ffffff33;border-radius:26px;padding:0 16px;font:500 16px Onest,sans-serif;height:44px}
-.bn-page input:focus{outline:2px solid #b6c3db}
+.bn-page input:focus{outline:none}
 .bn-page progress{width:100%;height:7px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#323746;accent-color:var(--yellow)}
 .bn-page progress::-webkit-progress-bar{background:#323746}
 .bn-page progress::-webkit-progress-value{background:var(--yellow);border-radius:8px}
