@@ -152,7 +152,7 @@
       if(current!==view||root.closest("[hidden]")){clearInterval(view.timer);return}
       if(document.hidden||view.busy)return;
       if(state?.nextAt){
-        if(Date.parse(state.nextAt)<=Date.now())load();
+        if(Date.parse(state.nextAt)<=Date.now()||(!friends&&++tick%30===0))load();
         else refresh();
       }else if(++tick%15===0&&friends&&state?.revealed&&!state.available)load();
     },1000);
@@ -187,21 +187,17 @@
     row.setAttribute("aria-hidden","true");
     row.style.setProperty("--prize",winner.tier.color);
     row.dataset.rarity=winner.tier.key;
-    const slots=Array.from({length:center+start+1},(_,i)=>{
-      if(i===center)return winner;
-      let sample=Math.random()*100000;
-      return rewards.find(r=>(sample-=r.weight)<0)||rewards.at(-1);
-    });
-    // Space repeats out using only the sampled neighbours. Never move the winner.
-    for(const step of [-1,1]){
-      for(let i=center+step;slots[i];i+=step){
-        if(slots[i]!==slots[i-step])continue;
-        let j=i+step;
-        while(slots[j]===slots[i])j+=step;
-        if(slots[j])[slots[i],slots[j]]=[slots[j],slots[i]];
+    // Cycle through a shuffled preview of the contents. Only the server determines the result.
+    let pool=[];
+    for(let i=0;i<=center+start;i++){
+      let reward=winner;
+      if(i!==center){
+        if(!pool.length||i===start)pool=rewards.slice();
+        const index=Math.floor(Math.random()*pool.length);
+        reward=pool[index];
+        pool[index]=pool.at(-1);
+        pool.pop();
       }
-    }
-    for(const [i,reward] of slots.entries()){
       const tile=card(reward);
       if(reward.collection&&reward.permille===null)tile.querySelector(".upgrade-item-name").textContent=reward.collection;
       tile.querySelector(".upgrade-item-image").loading="eager";
@@ -232,6 +228,7 @@
     }
     if(!active())return;
     stage.className="cx-stage rolling";
+    stage.dataset.preview="Состав кейса · Шансы указаны в карточках";
     stage.classList.toggle("many",rows.length>1);
     stage.classList.toggle("compact",rows.length>3);
     stage.replaceChildren(...rows);
@@ -382,19 +379,14 @@
         sessionStorage.removeItem(key);
         if(current!==view||root.closest("[hidden]"))return;
         const winners=data.prizes.map(p=>rewards.find(r=>r.code===p.code));
-        if(id==="friendsbox"){
-          reset();
-          status.textContent=winners[0].collection+" в инвентаре";
-        }else{
+        if(id!=="friendsbox"){
           await spin(stage,rewards,winners,view);
           if(current!==view||root.closest("[hidden]"))return;
-          if(winners[0].stars){
-            status.textContent="Зачислено на баланс";
-            const amount=money(winners[0].value);
-            balanceAmount(amount.querySelector("[data-money]"),winners[0].value);
-            status.append(" ",amount);
-            return;
-          }
+        }
+        reset();
+        if(winners[0].stars){
+          window.ShadropInventory.giftDialog(document.body,winners[0]);
+          return;
         }
         view.ids=data.prizes.map(p=>p.gift_id);
         syncItems();
@@ -403,6 +395,7 @@
           else result.showModal();
         }
       }catch(error){
+        if(current===view&&stage.classList.contains("rolling"))reset();
         if(current===view)stage.classList.remove("charging");
         if(current===view && error.message==="funds")shortage(wallet.getBalance(),config.price*count);
         else if(current===view)status.textContent="Не удалось получить результат. Повторите запрос.";

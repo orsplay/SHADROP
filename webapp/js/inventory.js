@@ -44,7 +44,7 @@
     const modal=document.createElement("dialog");
     modal.className="gift-decision";
     modal.classList.add("gift-win");
-    modal.dataset.rarity=gift.rarity||window.ShadropGifts.getRarity(gift.price);
+    modal.dataset.rarity=gift.tier?.key||gift.rarity||window.ShadropGifts.getRarity(gift.price);
     modal.innerHTML=`
       <button class="gd-close" type="button" aria-label="Закрыть">${closeIcon}</button>
       <img alt=""><h2></h2><p></p><div role="alert"></div>
@@ -53,18 +53,31 @@
     const [close,alt,sell]=modal.querySelectorAll("button");
     const title="Вы выиграли!";
     modal.setAttribute("aria-label",title);
-    modal.querySelector("img").src=gift.image;
+    const image=modal.querySelector("img");
+    image.src=gift.stars?window.ShadropCurrency.icon():gift.image;
     modal.querySelector("h2").textContent=title;
-    modal.querySelector("p").textContent=[gift.collection,gift.name].filter(Boolean).join(" · ");
-    alt.textContent="Улучшить";
-    sell.textContent="Продать за "+window.ShadropWallet.label(gift.price);
-    const rules=window.ShadropBalance.getRules();
-    sell.disabled=rules.sale===false;
-    alt.disabled=rules.upgrade===false||rules.gift_upgrade===false;
     close.onclick=()=>modal.close();
-    alt.onclick=()=>{modal.close();upgrade(gift)};
     modal.onclose=()=>modal.remove();
-    sell.onclick=()=>sellGift(modal,gift,modal.querySelector('[role=alert]'));
+    if(gift.stars){
+      image.dataset.unit=window.ShadropCurrency.code;
+      image.alt=window.ShadropCurrency.name;
+      const amount=document.createElement("b");
+      amount.dataset.precise="";
+      window.ShadropCurrency.bind(amount,gift.value,"+");
+      modal.querySelector("p").append(amount," на баланс");
+      sell.textContent="Отлично";
+      sell.onclick=close.onclick;
+      alt.remove();
+    }else{
+      modal.querySelector("p").textContent=[gift.collection,gift.name].filter(Boolean).join(" · ");
+      alt.textContent="Улучшить";
+      sell.textContent="Продать за "+window.ShadropWallet.label(gift.price);
+      const rules=window.ShadropBalance.getRules();
+      sell.disabled=rules.sale===false;
+      alt.disabled=rules.upgrade===false||rules.gift_upgrade===false;
+      alt.onclick=()=>{modal.close();upgrade(gift)};
+      sell.onclick=()=>sellGift(modal,gift,modal.querySelector('[role=alert]'));
+    }
     parent.append(modal);
     modal.showModal();
   }

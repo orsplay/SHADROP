@@ -165,6 +165,7 @@ let upgradeLoaded = false;
 
 let currentPage = 'games';
 let selectedCaseId = null;
+let catalogScroll = 0;
 
 // Храним запросы, чтобы не загружать
 // одну и ту же страницу несколько раз.
@@ -334,6 +335,8 @@ async function showSelectedPage(page) {
   if (currentPage === "upgrade" && page !== "upgrade") {
     document.querySelector(".upgrade-page")?.dispatchEvent(new Event("upgrade:leave"));
   }
+  const fromCase = currentPage === 'case';
+  if (page === 'case') catalogScroll = currentPage === 'cases' ? window.scrollY : 0;
   currentPage = page;
   const pinWins = ['cases','case','upgrade'].includes(page);
   if (pinWins && sharedWins.parentElement !== screen) {
@@ -480,6 +483,7 @@ if (inProfile) {
     if (currentPage !== 'cases') return;
 
     window.initShadropCases?.();
+    if (fromCase) window.scrollTo(0, catalogScroll);
 
     return;
   }
@@ -540,6 +544,7 @@ if (inProfile) {
     );
 
     window.renderShadropCase(selectedCaseId);
+    window.scrollTo(0, 0);
 
     return;
   }

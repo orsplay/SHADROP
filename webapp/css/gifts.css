@@ -422,7 +422,7 @@
 /* Exotic gifts share the same spectrum in the catalog, reels and prize view. */
 :root {
   --exotic-band:linear-gradient(100deg,#ff87bb,#ffbf77,#ffeb86,#73ffc8,#59d8ff,#ba96ff,#ff87bb);
-  --exotic-halo:radial-gradient(ellipse 80% 75% at 50% 35%,#191d2860 0%,transparent 32%,#191d28 89%),
+  --exotic-halo:radial-gradient(ellipse 72% 68% at 50% 34%,#191d2880 0%,#191d2845 28%,#191d28 92%),
     conic-gradient(from 25deg at 50% 34%,#933467,#ac5437,#8b7037,#207e65,#166296,#653a97,#933467);
 }
 :is(.upgrade-page,.pf-grid) .upgrade-item[data-rarity="exotic"],

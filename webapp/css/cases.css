@@ -102,8 +102,8 @@
   border: 1px solid #ffffff05;
   border-radius: 50%;
 
-  background: #191C24;
-  color: #ffffff;
+  background: #222732;
+  color: #ccd3de;
 
   cursor: pointer;
 
@@ -121,7 +121,7 @@
   transform: scale(0.94);
 }
 
-.cases-page .cases-tool.is-active {
+.cases-page .cases-tool[aria-expanded="true"] {
   background: #FFCD00;
   color: #0D1017;
 }
@@ -148,21 +148,11 @@
 
   -webkit-overflow-scrolling: touch;
 
-  padding-right: 15px;
-
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 90%,
-    transparent 100%
-  );
-
-  mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 90%,
-    transparent 100%
-  );
+  padding-right: 2px;
+  --fade: linear-gradient(90deg, transparent, #000 var(--fade-left,0px),
+    #000 calc(100% - var(--fade-right,0px)), transparent);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 
 .cases-filters::-webkit-scrollbar {
@@ -206,7 +196,7 @@
 
 /* ===== АКТИВНАЯ КАТЕГОРИЯ ===== */
 
-.cases-filters .cases-filter.is-active {
+.cases-filters .cases-filter[aria-current] {
   background: #FFCD00;
   border-color: #FFCD00;
 
@@ -293,7 +283,12 @@
   --scene:url("../assets/icons/Cases/telegram-bg.webp");
   --tint:#0f4070;
 }
+.cases-page .cases-grid.is-filtered {
+  display:flex;flex-wrap:wrap;justify-content:center;
+}
+.cases-grid.is-filtered .case-card {flex:0 0 calc(50% - 4px)}
 @media (min-width:860px) and (pointer:fine) {
+  .cases-grid.is-filtered .case-card {flex-basis:min(240px,calc(25% - 9px))}
   .cases-page .cases-grid {
     grid-template-columns:repeat(4,minmax(0,1fr));
     gap:12px;
@@ -635,3 +630,110 @@
 .cases-page [data-theme="free"] .case-card__name {text-shadow:none;font:700 14px Onest,sans-serif}
 .cases-page [data-theme="free"] .case-card__price {min-height:30px;min-width:0;font:700 12px Onest,sans-serif;color:#111;background:#ffcd00;padding:0 14px}
 [data-case="friendsbox"] .case-art img:first-child, [data-box="friendsbox"] .case-art img:first-child {filter:hue-rotate(-110deg) saturate(.82)}
+
+/* Каталог и выбор цены */
+.cases-toolbar {
+  position:sticky;top:calc(var(--header-height,84px) + 4px);z-index:5;
+  margin:-6px 0;padding:6px 0;
+  background:var(--app-background);
+  box-shadow:0 0 0 5px var(--app-background);
+}
+.cases-category-title {scroll-margin-top:calc(var(--header-height,84px) + 68px)}
+.cases-page .cases-toolbar .cases-filters {min-width:0;max-width:100%;flex:1}
+.cases-page .cases-clear,.cases-prices button span {
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap;
+}
+.cases-clear img,.cases-bands img,.cases-found .pf-star {height:16px;width:16px;object-fit:contain}
+.cases-clear {
+  min-height:33px;padding:0 10px;background:#282719;color:var(--yellow);
+  border:none;border-radius:20px;cursor:pointer;font:700 12px var(--body);
+}
+.cases-clear span {display:inline-flex;align-items:center;gap:3px}
+.cases-page .cases-picker {
+  position:fixed;inset:0;margin:auto;width:min(460px,94vw);max-width:100%;
+  max-height:80dvh;padding:20px;background:#161a24;border:none;border-radius:24px;
+  color:#fff;font:500 14px/1.35 var(--body);overscroll-behavior:contain;
+}
+.cases-picker[open] {display:flex;flex-direction:column}
+.cases-picker::backdrop {background:#060912ba;backdrop-filter:blur(10px)}
+html:has(.cases-picker[open]) {overflow:hidden}
+.cases-picker h2 {margin:0 38px 16px 0;font:700 16px/1.4 var(--heading)}
+.cases-picker h3 {margin:18px 0 10px;color:#b1bbcf;font:650 13px var(--body)}
+.cases-picker button:not(.sd-dismiss) {
+  color:inherit;background:#232936;border:0;border-radius:14px;
+  font:650 14px var(--body);cursor:pointer;padding:12px;
+}
+.cases-picker button:active {scale:.98}
+.cases-picker button:disabled {opacity:.4;cursor:default}
+.cases-search {display:flex;flex-direction:column;min-height:0;height:min(570px,62dvh)}
+.cases-search label {
+  display:flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;
+  border-radius:14px;background:#0d1017;color:#9da9c0;
+}
+.cases-search label:focus-within {box-shadow:inset 0 0 0 1px #ffcd0080}
+.cases-search svg {width:20px;flex-shrink:0}
+.cases-search input {
+  flex:1;min-width:0;outline:0;border:none;background:none;color:white;
+  font:500 16px var(--body);padding:0;
+}
+.cases-search input::placeholder {color:#9da9c0}
+.cases-matches {overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.cases-matches p {text-align:center;color:#adb3c3;padding:24px}
+.cases-topics {display:flex;flex-wrap:wrap;gap:6px}
+.cases-picker .cases-topics button {border-radius:24px;padding:9px 14px;font-size:13px}
+.cases-gifts,.cases-order {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.cases-gifts {grid-template-columns:repeat(3,minmax(0,1fr))}
+.cases-picker .cases-gifts button {
+  display:flex;align-items:center;flex-direction:column;gap:4px;min-width:0;
+  font-size:12px;padding:10px 4px;overflow-wrap:anywhere;background:#1f2532;
+}
+.cases-gifts img {width:min(17vw,72px);aspect-ratio:1;object-fit:contain;margin-bottom:4px}
+.cases-gifts small {margin-top:auto;color:#aab5c9;font:500 11px var(--body)}
+.cases-picker button.cases-return {margin:16px 0 12px;color:var(--yellow);padding:8px 13px}
+.cases-found {display:grid;gap:6px}
+.cases-picker .cases-found button {
+  display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;
+  text-align:left;padding:8px 14px 8px 8px;font-size:13px;
+}
+.cases-found .case-art {width:52px}
+.cases-found .sd-number {display:flex;align-items:center;gap:4px}
+.cases-order {padding:4px;background:#0d1017;border-radius:22px;gap:4px}
+.cases-picker .cases-order button {
+  display:flex;gap:7px;align-items:center;justify-content:center;min-height:36px;
+  padding:0 6px;border-radius:20px;background:none;color:#a6aec1;font-size:13px;
+}
+.cases-order svg {width:16px;height:16px}
+.cases-order button[aria-pressed="true"] {background:#2b3240;color:#fff}
+.cases-order button[aria-pressed="true"] svg {color:var(--yellow)}
+.cases-bands {display:grid;grid-template-columns:max-content minmax(0,1fr) 25px 20px;column-gap:12px}
+.cases-picker .cases-bands button {
+  display:grid;grid-template-columns:subgrid;grid-column:1/-1;align-items:center;
+  text-align:left;padding:0 2px;min-height:43px;background:none;border-radius:0;font:600 14px var(--body);
+}
+.cases-picker .cases-bands button+button {border-top:1px solid #ffffff0a}
+.cases-bands i {height:5px;border-radius:4px;background:#292f3e;overflow:hidden}
+.cases-bands i:before {display:block;content:"";height:100%;width:var(--share);background:#68758e;border-radius:inherit}
+.cases-bands small {font-size:13px;color:#aab5c9;text-align:right;font-variant-numeric:tabular-nums}
+.cases-bands button[aria-pressed="true"] :is(small,span) {color:var(--yellow)}
+.cases-bands button[aria-pressed="true"] i:before {background:var(--yellow)}
+.cases-bands button[aria-pressed="true"]::after {
+  content:"";justify-self:center;width:6px;height:11px;transform:translateY(-2px) rotate(45deg);
+  border:solid var(--yellow);border-width:0 2px 2px 0;
+}
+@supports not (grid-template-columns:subgrid) {
+  .cases-picker .cases-bands button {grid-template-columns:minmax(120px,auto) 1fr 25px 20px;gap:10px}
+}
+.cases-picker button.cases-apply {width:100%;margin-top:18px;background:var(--yellow);color:#10131a;font:650 13px "Science Gothic",sans-serif;border-radius:24px;min-height:46px}
+@media (hover:hover) {
+  .cases-picker button:hover:enabled {filter:brightness(1.2)}
+}
+@media (max-width:600px) {
+  .cases-page .cases-picker {
+    margin:auto auto 0;width:100%;max-height:calc(100dvh - var(--header-height,84px));
+    padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:24px 24px 0 0;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .cases-picker[open] {animation:cases-in .2s ease-out}
+  @keyframes cases-in {from {opacity:0;transform:translateY(15px)}}
+}
