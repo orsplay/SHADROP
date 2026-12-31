@@ -217,7 +217,7 @@
 /* Общая лента на главной, в кейсах и апгрейде */
 #sharedWins {
   --tile-height:54px;
-  --tile-width:clamp(148px,43vw,174px);
+  --tile-width:clamp(138px,39vw,160px);
   display:grid;gap:5px;min-width:0;width:100%;
 }
 .screen > #sharedWins {margin-top:-4px;padding-bottom:6px}
@@ -269,10 +269,10 @@
   font-size:12px;color:#cad2ea;
 }
 .sd-live-card small:has(img) {
-  font:750 17px/1.2 Onest,sans-serif;letter-spacing:-.03em;color:#fff;
+  font:750 17px/1.2 Onest,sans-serif;letter-spacing:-.03em;color:#42ed79;
 }
 .sd-live-card small[data-wide] {font-size:13px;letter-spacing:-.04em}
-.sd-live-card small:has(img)::before {content:"+";color:#5bf0b1;margin-right:-2px}
+.sd-live-card small:has(img)::before {content:"+";margin-right:-2px}
 .sd-live-card small img {flex:none;width:17px;height:17px;object-fit:contain}
 .sd-live-prize {
   grid-area:1/3/3/4;position:relative;display:grid;place-items:center;
