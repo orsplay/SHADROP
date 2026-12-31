@@ -10,7 +10,9 @@ window.shadropCaseArt = function (box, lazy = false) {
     img.src = src;
     art.append(img);
   };
-  add(box.image.replace(".webp", "-shell.webp"));
+  add(box.shell || box.image.replace(".webp", "-shell.webp"));
+  if (box.hue) art.firstElementChild.style.filter = "hue-rotate(" + box.hue + "deg)";
+  if (box.cover.length === 2) art.classList.add("duel");
   for (const code of box.cover) add(box.rewards.find(r => r.code === code).image);
   return art;
 };
@@ -310,6 +312,13 @@ window.initShadropCases = function () {
     Trophy:"кубок", Diamond:"алмаз", Heart:"сердце", Rocket:"ракета", "Telegram Pin":"значок телеграм",
     Rose:"роза", "Diamond Ring":"кольцо"
   };
+  const searchNames = {
+    blocks:"майнкрафт", arena:"мортал комбат mk", strike:"кс кс2 cs2 cs 2 counter strike",
+    vicecity:"гта вайс сити", ancients:"дота дота 2", nightcity:"киберпанк",
+    matrix:"matrix", titanic:"titanic", stellar:"interstellar", dune:"dune",
+    thrones:"game of thrones", chemistry:"breaking bad", squid:"squid game",
+    signals:"stranger things", voyage:"ван пис one piece", shinobi:"naruto"
+  };
   const normalized = s => s.toLowerCase().replaceAll("ё","е").trim();
   const plural = new Intl.PluralRules("ru");
   const caseCount = n => n + " " + ({one:"кейс",few:"кейса",many:"кейсов"})[plural.select(n)];
@@ -330,7 +339,7 @@ window.initShadropCases = function () {
     }
     if (themes.childElementCount) matches.append(element("h3","Разделы"), themes);
     if (query) {
-      const list = boxes.filter(box => found(box.name));
+      const list = boxes.filter(box => found(box.name) || found(searchNames[box.id] || ""));
       if (list.length) {
         matches.append(element("h3","Кейсы"));
         showCases(list);

@@ -45,7 +45,7 @@
 
   <script>
 
-    const version = "1.4.17.87";
+    const version = "1.4.17.88";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=rf5-${version}-native2">
@@ -68,6 +68,7 @@
       <script defer fetchpriority="high" src="js/case-config.js?v=${version}-covers1"><\/script>
       <script defer fetchpriority="high" src="js/case-collections.js?v=${version}-covers1"><\/script>
       <script defer fetchpriority="high" src="js/free-cases.js?v=${version}-covers1"><\/script>
+      <script defer fetchpriority="high" src="js/case-themes.js?v=${version}-covers1"><\/script>
       <script defer fetchpriority="high" src="js/app.js?v=eco1-rf5-rf4-rf3-rb2-ref1-sd3d1-market1-${version}-native2"><\/script>
       <script defer src="js/referrals.js?v=eco1-rf5-rf4-rf3-rb2-1"><\/script>
       <script defer fetchpriority="high" src="js/profile.js?v=eco1-rf4-rf3-ref1-avatar2-${version}"><\/script>
@@ -488,6 +489,7 @@
     clearTimeout(startupLimit);
     finishStartup();
     for (const item of Object.values(window.SHADROP_CASES || {})) {
+      if (item.shell) continue;
       const cover = new Image();
       cover.fetchPriority = "low";
       cover.src = item.image;

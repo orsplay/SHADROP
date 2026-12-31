@@ -255,6 +255,66 @@
   mask-image:linear-gradient(#000 12%,#000e 34%,#0005 67%,transparent 99%);
   pointer-events:none;
 }
+.cases-category-title:has(+ [data-theme="duo"]),
+.cases-grid[data-theme="duo"] {
+  --shine:#94e8ff;--edge:#5059d7;--tint:#233064;
+  --scene:url("../assets/icons/Cases/duo-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="films"]),
+.cases-grid[data-theme="films"] {
+  --shine:#ffda82;--edge:#b75414;--tint:#5e1b1e;
+  --scene:url("../assets/icons/Cases/films-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="shows"]),
+.cases-grid[data-theme="shows"] {
+  --shine:#d9adff;--edge:#7843cf;--tint:#312055;
+  --scene:url("../assets/icons/Cases/shows-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="play"]),
+.cases-grid[data-theme="play"] {
+  --shine:#5bf6ff;--edge:#1571ed;--tint:#103857;
+  --scene:url("../assets/icons/Cases/play-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="love"]),
+.cases-grid[data-theme="love"] {
+  --shine:#ffc9e6;--edge:#e93478;--tint:#601937;
+  --scene:url("../assets/icons/Cases/love-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="anime"]),
+.cases-grid[data-theme="anime"] {
+  --shine:#ffd7e0;--edge:#dd4444;--tint:#451d38;
+  --scene:url("../assets/icons/Cases/anime-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="spooky"]),
+.cases-grid[data-theme="spooky"] {
+  --shine:#a9ff78;--edge:#238849;--tint:#163f39;
+  --scene:url("../assets/icons/Cases/spooky-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="beats"]),
+.cases-grid[data-theme="beats"] {
+  --shine:#ff92e2;--edge:#a629ac;--tint:#40194e;
+  --scene:url("../assets/icons/Cases/beats-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="garage"]),
+.cases-grid[data-theme="garage"] {
+  --shine:#ffad51;--edge:#b3340f;--tint:#382035;
+  --scene:url("../assets/icons/Cases/garage-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="wild"]),
+.cases-grid[data-theme="wild"] {
+  --shine:#c9ff75;--edge:#3e9a29;--tint:#163e35;
+  --scene:url("../assets/icons/Cases/wild-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="myths"]),
+.cases-grid[data-theme="myths"] {
+  --shine:#fff29c;--edge:#bc7918;--tint:#50443b;
+  --scene:url("../assets/icons/Cases/myths-bg.webp");
+}
+.cases-category-title:has(+ [data-theme="elite"]),
+.cases-grid[data-theme="elite"] {
+  --shine:#ffdd7d;--edge:#ae620e;--tint:#493517;
+  --scene:url("../assets/icons/Cases/elite-bg.webp");
+}
 .cases-category-title:has(+ [data-theme="winter"]),
 .cases-grid[data-theme="winter"] {
   --shine:#9aeaff;
@@ -813,4 +873,11 @@ html:has(.cases-picker[open]) {overflow:hidden}
     .cases-picker[open] {animation:cases-in .34s cubic-bezier(.2,.8,.2,1)}
     @keyframes cases-in {from {opacity:0;transform:var(--entry)}}
   }
+}
+
+.case-art.duel img:nth-child(2) {--size:43%;--x:9%;--y:16%;--tilt:-12deg}
+.case-art.duel img:nth-child(3) {--size:43%;--x:49%;--y:16%;--tilt:12deg}
+.cases-page .case-card__name {text-wrap:balance;margin-block:auto 0;overflow-wrap:anywhere}
+@media (min-width:860px) and (pointer:fine) {
+  .cases-page .cases-grid[data-theme="duo"]:not(.is-filtered) {grid-template-columns:repeat(4,minmax(0,1fr))}
 }

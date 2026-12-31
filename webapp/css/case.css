@@ -221,3 +221,9 @@
  .cx-collection .cx-offer>img {animation:cx-gift-float 2.8s ease-in-out infinite alternate}
  @keyframes cx-gift-float {to{transform:translateY(-5px) rotate(4deg)}}
 }
+
+.cx-grid.pf-grid:has(> :nth-child(2):last-child) {
+  grid-template-columns:repeat(2,minmax(0,175px));
+  justify-content:center;
+}
+.shadrop-case-page header h1 {text-wrap:balance;overflow-wrap:anywhere}
