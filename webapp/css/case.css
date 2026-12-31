@@ -44,10 +44,6 @@
 }
 .cx-reel.pf-grid{width:100%;display:block;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8% 92%,transparent)}
 .cx-track{display:flex;width:var(--size);margin-left:50%;transform:translateX(-2250%)}
-.cx-grid.pf-grid{gap:9px}
-.cx-grid .cx-card{padding:12px 4px 10px}
-.cx-grid.pf-grid .cx-card .upgrade-item-rarity{display:none}
-.cx-grid .cx-card .upgrade-item-image{height:clamp(58px,17vw,94px)}
 
 .cx-reel.pf-grid{padding:10px 0}
 .cx-track .cx-card{
@@ -103,7 +99,7 @@
 .cx-result b{margin-right:auto}
 .cx-result>span:last-child{font-size:24px;color:var(--gold)}
 @media(min-width:780px){
-  .cx-grid.pf-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
+  .cx-grid.pf-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
   .shadrop-case-page header h1{font-size:26px}
   .shadrop-case-page h2:not(.sd-live-heading){font-size:18px}
   .cx-count button{flex-basis:10%;height:42px;font-size:17px}
@@ -134,7 +130,7 @@
 .cx-share button {flex:1;height:44px;border:0;border-radius:24px;color:#10131a;background:#ffcd00;font:600 13px "Science Gothic",sans-serif}
 .cx-share .cx-copy {display:grid;place-items:center;flex:0 0 44px;background:#303748;color:white}
 
-.cx-grid .cx-card[role=button] {cursor:pointer}
+.cx-grid .cx-card:is(:hover,:focus-visible) {filter:brightness(1.15)}
 .cx-grid .cx-card:focus-visible {outline:2px solid #b6c3db}
 .cx-details {position:fixed;inset:0;margin:auto;padding:20px;width:min(350px,92vw);max-height:85dvh;border:0;background:#191d28;border-radius:22px;color:white;font:500 14px Onest,sans-serif;text-align:center}
 .cx-details::backdrop {background:#03060ccd}
