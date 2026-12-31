@@ -39,6 +39,7 @@ window.initShadropCases = function () {
       if (user.id !== wallet.getUser()?.id) return;
       const minutes = Math.ceil((Date.parse(data.nextAt) - Date.now()) / 60000);
       label.textContent = minutes > 0 ? "Через " + (minutes >= 60 ? Math.floor(minutes/60)+" ч " : "") + minutes%60+" мин"
+        : friends && !data.revealed ? "Открыть"
         : data.available ? (friends ? "Забрать" : "Открыть")
         : friends ? (data.friends ? data.friends+" из 5" : "Подарок ждёт") : "Недоступен";
     } catch { label.textContent = "Подробнее"; }

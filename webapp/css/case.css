@@ -112,16 +112,15 @@
 .cx-free:has(.cx-bars){position:relative;padding:14px 16px 16px;border-radius:20px;text-align:left;background:#191d28}
 .cx-free p {margin:10px 0}
 .cx-offer,.cx-progress,.cx-share,.cx-detail {display:flex;align-items:center;gap:8px}
-.cx-offer img {width:52px;height:52px;object-fit:contain}
 .cx-offer strong {display:block;color:white;font-size:16px}
 .cx-offer .sd-number,.cx-progress b,.cx-detail b {color:white}
 .cx-progress,.cx-detail {justify-content:space-between;margin:14px 0 7px}
-.cx-progress {margin-right:88px;justify-content:flex-start;font-size:13px}
+.cx-progress {margin:0 88px 10px 0;justify-content:flex-start;font-size:13px}
 .cx-bars {display:block;width:100%;height:5px;border:none;appearance:none;background:#343a49;border-radius:8px;overflow:hidden}
 .cx-bars::-webkit-progress-bar {background:#343a49}
 .cx-bars::-webkit-progress-value {background:#ffcd00;border-radius:8px}
 .cx-bars::-moz-progress-bar {background:#ffcd00;border-radius:8px}
-.cx-rules summary {position:absolute;right:16px;top:24px;padding:4px 0;list-style:none;cursor:pointer;font-size:13px}
+.cx-rules summary {position:absolute;right:16px;top:10px;padding:4px 0;list-style:none;cursor:pointer;font-size:13px}
 .cx-rules summary::-webkit-details-marker {display:none}
 .cx-rules summary:after {content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .cx-rules[open] summary:after {transform:rotate(225deg);margin-bottom:0}
@@ -140,3 +139,35 @@
 .cx-details h2 {font:700 18px Unbounded,sans-serif}
 .cx-detail {color:#b4bdce}
 .cx-detail b {text-align:right}
+
+/* Приз за друзей */
+.cx-stage.cx-collection {
+  max-width:440px;margin:auto;min-height:0;box-shadow:none;background:none;
+}
+.cx-stage.cx-collection::before,.cx-stage.cx-collection::after {display:none}
+.cx-collection .cx-offer {
+  width:100%;display:grid;grid-template-columns:37% 1fr;grid-template-rows:auto auto auto;
+  gap:3px 0;padding:19px 0;text-align:left;color:#191715;
+  background:radial-gradient(circle at 18% 44%,#fff5b8,transparent 35%),linear-gradient(112deg,#ffd149,#ffce14 60%,#ffb932);
+  mask:radial-gradient(circle at 37% 0,transparent 7px,black 8px) top/100% 51% no-repeat,
+       radial-gradient(circle at 37% 100%,transparent 7px,black 8px) bottom/100% 51% no-repeat;
+}
+.cx-collection .cx-offer::after {
+  content:"";position:absolute;inset:12px auto 12px 37%;border-left:2px dashed #68380040;
+}
+.cx-offer>img {
+  grid-row:1/4;justify-self:center;width:78%;height:auto;max-width:118px;
+  filter:drop-shadow(0 6px 5px #7f460744);
+}
+.cx-offer>strong,.cx-offer>small,.cx-offer>.sd-number {margin-left:9%}
+.cx-collection .cx-offer strong {font:750 clamp(15px,4vw,19px) Unbounded,sans-serif;color:inherit;align-self:end}
+.cx-collection .cx-offer small {font:500 13px Onest,sans-serif}
+.cx-collection .cx-offer .sd-number {font-size:16px;color:inherit;align-self:start}
+.cx-offer .pf-star {filter:drop-shadow(0 1px 2px #8f4300a1)}
+.cx-free[hidden]{display:none}
+.cx-free-intro{font:500 13px/1.5 Onest,sans-serif;color:#b1bbcb;margin:12px auto 0}
+@media(prefers-reduced-motion:no-preference){
+ .cx-collection .cx-offer>img {animation:cx-ticket-float 2.8s ease-in-out infinite alternate}
+ @keyframes cx-ticket-float {to{transform:translateY(-5px) rotate(4deg)}}
+ .cx-stage.cx-spin .cx-track{animation-duration:2.5s}
+}

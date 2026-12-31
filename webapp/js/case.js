@@ -69,8 +69,10 @@
     const panel=root.querySelector(".cx-free");
     const friends=box.id==="friendsbox";
     let state,loading=false;
+    const intro=node("p","cx-free-intro","Открой кейс и пригласи 5 друзей, чтобы забрать NFT.");
+    if(friends)panel.before(intro);
     const hint=node("p","");
-    const reward=node("div","cx-offer");
+    const stage=root.querySelector(".cx-stage");
     const progress=node("div","cx-progress");
     const bars=node("progress","cx-bars");
     bars.max=5;
@@ -94,43 +96,63 @@
       catch{window.prompt("Ссылка для друзей",wallet.inviteLink())}
       setTimeout(()=>copy.innerHTML=icon,1800);
     };
-    if(friends)panel.append(reward,progress,bars,rules,buttons);
+    if(friends)panel.append(progress,bars,rules,buttons);
     else panel.append(hint);
     const draw=()=>{
       const wait=Math.max(0,Date.parse(state?.nextAt)-Date.now())||0;
       const offer=box.rewards.find(r=>r.code===state?.offer);
-      reward.replaceChildren();
-      if(offer){
-        const text=node("div","");
-        text.append(node("strong","",offer.anyModel?offer.collection:offer.collection+" · "+offer.name),money(offer.value));
-        reward.append(art(offer.image),text);
+      panel.hidden=friends&&(!state?.revealed||!offer||!!wait);
+      intro.hidden=!panel.hidden||!!wait;
+      if(friends&&!panel.hidden&&stage.dataset.offer!==offer.collection){
+        const reward=node("div","cx-offer");
+        reward.append(art(offer.image),node("strong","",offer.collection),
+          node("small","","Любая модель"),money(offer.value));
+        stage.dataset.offer=offer.collection;
+        stage.className="cx-stage cx-collection";
+        stage.replaceChildren(reward);
       }
       bars.value=state?.friends||0;
       bars.setAttribute("aria-label","Засчитано друзей");
       progress.replaceChildren("Друзья",node("b","",bars.value+" / 5"));
       buttons.hidden=!wallet.inviteLink()||!!wait||!!state?.available;
       hint.textContent=friends?"Пригласи 5 новых друзей по ссылке. Нужен уровень Telegram 2+ и Premium или публичный NFT при входе. Друг засчитается после открытия бесплатного кейса. Новая пятёрка — через 24 часа после получения приза.":"Одно бесплатное открытие каждые 24 часа.";
-      if(offer?.anyModel)hint.textContent+=" При выводе бот отправит любую модель Vice Cream.";
+      if(friends)hint.textContent+=" При выводе ты получишь любую модель из указанной коллекции.";
     };
-    async function load(){
+    async function load(reveal=false){
       if(loading||!wallet.getUser()||current!==view||root.closest("[hidden]"))return;
       loading=true;
       try{
-        const data=await wallet.request({action:"free_status",slug:box.id});
+        const data=await wallet.request({action:"free_status",slug:box.id,reveal});
+        if(reveal&&current===view&&data.revealed){
+          const winner=box.rewards.find(r=>r.code===data.offer);
+          if(!winner)throw Error("offer");
+          stage.className="cx-stage rolling cx-spin";
+          stage.replaceChildren(reel(box.rewards,winner));
+          await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
+        }
         if(current===view&&!view.busy){state=data;draw()}
-      }catch{if(current===view&&!state)hint.textContent="Не удалось проверить доступность."}
+      }catch{
+        if(current===view&&(reveal||!state)){
+          (friends?intro:hint).textContent="Не удалось проверить доступность. Попробуй ещё раз.";
+        }
+      }
       finally{loading=false;if(current===view)refresh()}
     }
     view.freeButton=(button)=>{
       const wait=Math.ceil((Date.parse(state?.nextAt)-Date.now())/1000);
-      button.hidden=friends&&!buttons.hidden&&!!state;
-      button.disabled=!!wallet.getUser()&&(view.busy||(!state&&loading)||!!state&&!state.available);
-      button.textContent=view.busy?"Открываем…":!wallet.getUser()?"Войти":wait>0?
+      const showCase=friends&&state&&!state.revealed&&!state.nextAt;
+      button.hidden=friends&&!panel.hidden&&!buttons.hidden;
+      button.disabled=!!wallet.getUser()&&(view.busy||(!state&&loading)||(showCase?loading:!!state&&!state.available));
+      button.textContent=view.busy||(showCase&&loading)?"Открываем…":!wallet.getUser()?"Войти":wait>0?
         "Через "+[Math.floor(wait/3600),Math.floor(wait/60)%60,wait%60].map(n=>String(n).padStart(2,"0")).join(":"):
-        !state?(loading?"Проверяем…":"Проверить"):friends?"Забрать подарок":"Открыть бесплатно";
+        !state?(loading?"Проверяем…":"Проверить"):friends&&!showCase?"Забрать подарок":"Открыть бесплатно";
     };
     view.accept=data=>{state=data;draw()};
-    view.retry=()=>{if(!state){load();return true}return false};
+    view.retry=()=>{
+      if(!state){load();return true}
+      if(friends&&!state.revealed&&!state.nextAt){load(true);refresh();return true}
+      return false;
+    };
     let tick=0;
     view.timer=setInterval(()=>{
       if(current!==view||root.closest("[hidden]")){clearInterval(view.timer);return}
@@ -138,9 +160,9 @@
       if(state?.nextAt){
         if(Date.parse(state.nextAt)<=Date.now())load();
         else refresh();
-      }else if(++tick%15===0&&friends&&!state?.available)load();
+      }else if(++tick%15===0&&friends&&state?.revealed&&!state.available)load();
     },1000);
-    view.load=load;
+    view.load=()=>load();
     draw();load();
   }
 
@@ -188,7 +210,6 @@
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
     const rewards=config.rewards.map(r=>({...r,
       ...(r.stars?{name:"На баланс",image:window.ShadropCurrency.icon()}:{}),
-      ...(id==="friendsbox"&&r.collection==="Vice Cream"?{name:"Любая модель",anyModel:true,permille:null}:{}),
       tier:window.ShadropGifts.getRarityInfo(r.value,r.stars?"balance":r.collection?"nft":"regular")}));
     let count=1;
     const view={refresh};
@@ -196,19 +217,25 @@
     current=view;
     let panel=find(".cx-free");
     if(!panel){panel=node("div","cx-free");controls.before(panel)}
+    root.querySelector(".cx-free-intro")?.remove();
+    panel.hidden=false;
     panel.replaceChildren();
     open.hidden=false;
     controls.hidden=find(".cx-total").hidden=!!config.free;
     root.style.setProperty("--accent",config.color);
     find("h1").textContent=config.name;
     find(".cx-back").onclick=()=>window.closeShadropCase();
-    const listed=rewards.filter(r=>!r.anyModel);
-    const ice=rewards.filter(r=>r.anyModel);
-    if(ice.length)listed.unshift({...ice[0],weight:ice.reduce((n,r)=>n+r.weight,0)});
+    const listed=[];
+    for(const reward of rewards){
+      const same=id==="friendsbox"&&listed.find(r=>r.collection===reward.collection);
+      if(same)same.weight+=reward.weight;
+      else listed.push({...reward});
+    }
     find(".cx-grid").replaceChildren(...listed.reverse().map(r=>card(r,config)));
     function reset(){
       result.close();
       status.textContent="";
+      delete stage.dataset.offer;
       stage.className="cx-stage";
       stage.replaceChildren(config.cover ? window.shadropCaseArt(config) : art(config.image));
     }
@@ -264,34 +291,40 @@
       sessionStorage.setItem(key,request);
       opening=true;view.busy=true;
       view.ids=null;
-      reset();refresh();
+      if(id!=="friendsbox")reset();
+      refresh();
       stage.classList.add("charging");
       try{
         const data=config.free?await wallet.openFreeCase({slug:id,request}):await wallet.openCases({slug:id,quantity:count,cost:config.price*count*3,request});
         if(config.free){
           if(current===view)view.accept(data);
-          if(!data.prizes){sessionStorage.removeItem(key);if(current===view)reset();return}
+          if(!data.prizes){sessionStorage.removeItem(key);if(current===view)stage.classList.remove("charging");return}
         }
         if(!data.prizes)throw Error("state");
         sessionStorage.removeItem(key);
         if(current!==view||root.closest("[hidden]"))return;
         const winners=data.prizes.map(p=>rewards.find(r=>r.code===p.code));
-        stage.className="cx-stage rolling";
-        stage.classList.toggle("many",count>1);
-        stage.replaceChildren(...winners.map(r=>reel(rewards,r)));
-        await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
-        if(current!==view)return;
-        stage.classList.add("landed");
-        if(winners[0].stars){
-          status.textContent="Зачислено на баланс";
-          const amount=money(winners[0].value);
-          balanceAmount(amount.querySelector("[data-money]"),winners[0].value);
-          status.append(" ",amount);
-          return;
+        if(id==="friendsbox"){
+          reset();
+          status.textContent=winners[0].collection+" в инвентаре";
+        }else{
+          stage.className="cx-stage rolling";
+          stage.classList.toggle("many",count>1);
+          stage.replaceChildren(...winners.map(r=>reel(rewards,r)));
+          await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
+          if(current!==view)return;
+          stage.classList.add("landed");
+          if(winners[0].stars){
+            status.textContent="Зачислено на баланс";
+            const amount=money(winners[0].value);
+            balanceAmount(amount.querySelector("[data-money]"),winners[0].value);
+            status.append(" ",amount);
+            return;
+          }
         }
         view.ids=data.prizes.map(p=>p.gift_id);
         syncItems();
-        if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+        if(id!=="friendsbox"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
           await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
         }
         if(current===view&&!root.closest("[hidden]")&&!document.querySelector("dialog[open]")&&find(".cx-result")){
