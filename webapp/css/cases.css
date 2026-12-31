@@ -321,6 +321,18 @@
   --edge:#1269c4;
   --tint:#0f4070;
 }
+.cases-grid[data-theme="sports"] {
+  --edge:#255dcb;--tint:#112f48;
+}
+.cases-grid[data-theme="food"] {
+  --edge:#d84117;--tint:#592237;
+}
+.cases-grid[data-theme="travel"] {
+  --edge:#049495;--tint:#0f4968;
+}
+.cases-grid[data-theme="magic"] {
+  --edge:#8e39c5;--tint:#30215a;
+}
 .cases-page .cases-grid.is-filtered {
   display:flex;flex-wrap:wrap;justify-content:center;
 }
@@ -332,9 +344,16 @@
     gap:12px;
     padding:var(--horizon) 18px 28px;
   }
-  .cases-page .cases-grid:has(> :nth-child(5 of .case-card)) { grid-template-columns:repeat(5,minmax(0,1fr)); }
-  .cases-page .cases-grid:has(> :nth-child(6 of .case-card)) {
+  .cases-page .cases-grid:has(> :nth-child(5 of .case-card):last-child) { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .cases-page .cases-grid:has(> :nth-child(6 of .case-card):last-child) {
     grid-template-columns:repeat(6,minmax(0,1fr));
+  }
+}
+@media (max-width:859px), (pointer:coarse) {
+  .cases-grid:not(.is-filtered) > .case-card:last-child:nth-child(odd of .case-card) {
+    grid-column:1 / -1;
+    justify-self:center;
+    width:calc(50% - 4px);
   }
 }
 @media (max-width:600px) {
@@ -852,6 +871,3 @@ html:has(.cases-picker[open]) {overflow:hidden}
 .case-art.duel img:nth-child(2) {--size:43%;--x:9%;--y:16%;--tilt:-12deg}
 .case-art.duel img:nth-child(3) {--size:43%;--x:49%;--y:16%;--tilt:12deg}
 .cases-page .case-card__name {text-wrap:balance;margin-block:auto 0;overflow-wrap:anywhere}
-@media (min-width:860px) and (pointer:fine) {
-  .cases-page .cases-grid[data-theme="duo"]:not(.is-filtered) {grid-template-columns:repeat(4,minmax(0,1fr))}
-}
