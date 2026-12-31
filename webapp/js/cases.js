@@ -109,8 +109,14 @@ window.initShadropCases = function () {
   }
 
   for (const group of window.SHADROP_CASE_COLLECTIONS) {
-    const title = element("h2", group.name.toUpperCase());
+    const title = element("h2");
     title.className = "cases-category-title";
+    const logo = new Image();
+    logo.alt = group.name;
+    logo.loading = "lazy";
+    logo.onerror = () => { title.textContent = group.name.toUpperCase(); };
+    logo.src = `assets/icons/Cases/${group.id}-title.webp`;
+    title.append(logo);
     const filter = button(group.name, () => jump(title));
     filter.className = "cases-filter";
     filter.dataset.filter = group.id;
@@ -118,6 +124,12 @@ window.initShadropCases = function () {
     const grid = element("div");
     grid.className = "cases-grid";
     grid.dataset.theme = group.id;
+    const scene = new Image();
+    scene.alt = "";
+    scene.loading = "lazy";
+    scene.className = "cases-scene";
+    scene.src = `assets/icons/Cases/${group.id}-bg.webp?v=2`;
+    grid.append(scene);
     for (const id of group.cases) {
       const box = window.SHADROP_CASES[id];
       boxes.push(box);
@@ -268,7 +280,7 @@ window.initShadropCases = function () {
     selected = range;
     descending = reverse;
     for (const {title, grid, filter} of sections) {
-      const cards = [...grid.children];
+      const cards = [...grid.querySelectorAll(".case-card")];
       const box = card => window.SHADROP_CASES[card.dataset.case];
       for (const card of cards) card.hidden = !inPriceRange(box(card),range);
       title.hidden = grid.hidden = filter.hidden = cards.every(card => card.hidden);
