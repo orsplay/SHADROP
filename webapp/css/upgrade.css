@@ -2143,7 +2143,7 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
  background:#222630; border-radius:16px; padding:10px 12px; color:white; font:650 13px Onest;
 }
 .stake-entry span { margin-right:auto }
-.stake-entry small { display:block; margin-top:3px; color:#ffcd00; font-size:12px }
+.stake-entry span button { display:block; padding:3px 0 0; border:0; background:none; color:#ffcd00; font:inherit; font-size:12px }
 .stake-entry img { width:22px; height:22px }
 .upgrade-page .stake-entry input {
  min-width:0; width:24%; padding:11px 8px; text-align:right; border:0; border-radius:11px;

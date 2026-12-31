@@ -1015,6 +1015,7 @@
       activeSheet = sheet;
 
       sheet.showModal();
+      sheet.dispatchEvent(new Event('upgrade:open'));
 
       sheet.querySelector(".upgrade-sheet-close")
         ?.focus({ preventScroll: true });
