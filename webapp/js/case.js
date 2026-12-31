@@ -32,14 +32,122 @@
     img.draggable=false;
     return img;
   }
-  function card(reward,odds=false){
+  function details(reward,box){
+    const dialog=node("dialog","cx-details");
+    const close=node("button","","×");
+    close.setAttribute("aria-label","Закрыть");
+    close.onclick=()=>dialog.close();
+    dialog.onclose=()=>dialog.remove();
+    dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+    const title=reward.collection||reward.name;
+    dialog.setAttribute("aria-label",title);
+    dialog.append(close,art(reward.image),node("h2","",title));
+    const line=(label,value)=>{
+      const row=node("div","cx-detail",label);
+      row.append(typeof value==="string"?node("b","",value):value);
+      dialog.append(row);
+    };
+    if(reward.collection)line("Модель",reward.name);
+    const rarity=window.ShadropGifts?.getRarityInfo(reward.value,reward.collection?"nft":"regular");
+    line("Редкость SHADROP",rarity?.name||"Обычная");
+    if(reward.permille!=null)line("Доля модели",(reward.permille/10).toLocaleString("ru-RU")+"%");
+    line("Стоимость",money(reward.value));
+    line(box.id==="friendsbox"?"Шанс при выборе приза":"Шанс выпадения",
+      (reward.weight/1000).toLocaleString("ru-RU",{maximumFractionDigits:4})+"%");
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
+  function freePanel(box,root,view,wallet,refresh){
+    const panel=root.querySelector(".cx-free");
+    const friends=box.id==="friendsbox";
+    let state,loading=false;
+    const hint=node("p","");
+    const reward=node("div","cx-offer");
+    const progress=node("div","cx-progress");
+    const bars=node("progress","cx-bars");
+    bars.max=5;
+    const rules=node("details","cx-rules");
+    rules.append(node("summary","","Условия"),hint);
+    const buttons=node("div","cx-share");
+    const invite=node("button","","Позвать друзей"),copy=node("button","cx-copy");
+    copy.title="Скопировать ссылку";
+    copy.setAttribute("aria-label",copy.title);
+    const icon='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a3 3 0 0 0-3-2H6a3 3 0 0 0-3 3v6a3 3 0 0 0 2 3"/></svg>';
+    copy.innerHTML=icon;
+    buttons.append(invite,copy);
+    invite.onclick=()=>{
+      const url="https://t.me/share/url?url="+encodeURIComponent(wallet.inviteLink())+"&text="+encodeURIComponent("Открой бесплатный кейс SHADROP!");
+      const tg=window.Telegram?.WebApp;
+      if(tg?.initData)tg.openTelegramLink(url);
+      else window.open(url,"_blank","noopener,noreferrer");
+    };
+    copy.onclick=async()=>{
+      try{await navigator.clipboard.writeText(wallet.inviteLink());copy.textContent="✓"}
+      catch{window.prompt("Ссылка для друзей",wallet.inviteLink())}
+      setTimeout(()=>copy.innerHTML=icon,1800);
+    };
+    if(friends)panel.append(reward,progress,bars,rules,buttons);
+    else panel.append(hint);
+    const draw=()=>{
+      const wait=Math.max(0,Date.parse(state?.nextAt)-Date.now())||0;
+      const offer=box.rewards.find(r=>r.code===state?.offer);
+      reward.replaceChildren();
+      if(offer){
+        const text=node("div","");
+        text.append(node("strong","",offer.anyModel?offer.collection:offer.collection+" · "+offer.name),money(offer.value));
+        reward.append(art(offer.image),text);
+      }
+      bars.value=state?.friends||0;
+      bars.setAttribute("aria-label","Засчитано друзей");
+      progress.replaceChildren("Друзья",node("b","",bars.value+" / 5"));
+      buttons.hidden=!wallet.inviteLink()||!!wait||!!state?.available;
+      hint.textContent=friends?"Пригласи 5 новых друзей по ссылке. Нужен уровень Telegram 2+ и Premium или публичный NFT при входе. Друг засчитается после открытия бесплатного кейса. Новая пятёрка — через 24 часа после получения приза.":"Одно бесплатное открытие каждые 24 часа.";
+      if(offer?.anyModel)hint.textContent+=" При выводе бот отправит любую модель Vice Cream.";
+    };
+    async function load(){
+      if(loading||!wallet.getUser()||current!==view||root.closest("[hidden]"))return;
+      loading=true;
+      try{
+        const data=await wallet.request({action:"free_status",slug:box.id});
+        if(current===view&&!view.busy){state=data;draw()}
+      }catch{if(current===view&&!state)hint.textContent="Не удалось проверить доступность."}
+      finally{loading=false;if(current===view)refresh()}
+    }
+    view.freeButton=(button)=>{
+      const wait=Math.ceil((Date.parse(state?.nextAt)-Date.now())/1000);
+      button.hidden=friends&&!buttons.hidden&&!!state;
+      button.disabled=!!wallet.getUser()&&(view.busy||(!state&&loading)||!!state&&!state.available);
+      button.textContent=view.busy?"Открываем…":!wallet.getUser()?"Войти":wait>0?
+        "Через "+[Math.floor(wait/3600),Math.floor(wait/60)%60,wait%60].map(n=>String(n).padStart(2,"0")).join(":"):
+        !state?(loading?"Проверяем…":"Проверить"):friends?"Забрать подарок":"Открыть бесплатно";
+    };
+    view.accept=data=>{state=data;draw()};
+    view.retry=()=>{if(!state){load();return true}return false};
+    let tick=0;
+    view.timer=setInterval(()=>{
+      if(current!==view||root.closest("[hidden]")){clearInterval(view.timer);return}
+      if(document.hidden||view.busy)return;
+      if(state?.nextAt){
+        if(Date.parse(state.nextAt)<=Date.now())load();
+        else refresh();
+      }else if(++tick%15===0&&friends&&!state?.available)load();
+    },1000);
+    view.load=load;
+    draw();load();
+  }
+
+
+  function card(reward,box){
     const el=window.ShadropGiftsUI.createGiftCard({
       ...reward,price:reward.value,type:reward.collection?"nft":"regular",rarity_color:reward.tone
     });
     el.classList.add("cx-card");
-    if(odds){
-      const chance=node("span","cx-odds",(reward.weight/1000).toLocaleString("ru-RU",{maximumFractionDigits:3})+"%");
-      el.append(chance);
+    if(box){
+      el.tabIndex=0;
+      el.setAttribute("role","button");
+      el.onclick=()=>details(reward,box);
+      el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}};
     }
     el.title=[reward.collection,reward.name].filter(Boolean).join(" · ");
     return el;
@@ -66,14 +174,25 @@
     const find=s=>root.querySelector(s);
     const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
-    const rewards=config.rewards.map(r=>({...r,tone:tones[[100,650,1600,3500,8000].filter(min=>r.value>=min).length]}));
+    const rewards=config.rewards.map(r=>({...r,
+      ...(id==="friendsbox"&&r.collection==="Vice Cream"?{name:"Любая модель",anyModel:true,permille:null}:{}),
+      tone:tones[[100,650,1600,3500,8000].filter(min=>r.value>=min).length]}));
     let count=1;
     const view={refresh};
+    clearInterval(current?.timer);
     current=view;
+    let panel=find(".cx-free");
+    if(!panel){panel=node("div","cx-free");controls.before(panel)}
+    panel.replaceChildren();
+    open.hidden=false;
+    controls.hidden=find(".cx-total").hidden=!!config.free;
     root.style.setProperty("--accent",config.color);
     find("h1").textContent=config.name;
     find(".cx-back").onclick=()=>window.closeShadropCase();
-    find(".cx-grid").replaceChildren(...rewards.slice().reverse().map(r=>card(r,true)));
+    const listed=rewards.filter(r=>!r.anyModel);
+    const ice=rewards.filter(r=>r.anyModel);
+    if(ice.length)listed.unshift({...ice[0],weight:ice.reduce((n,r)=>n+r.weight,0)});
+    find(".cx-grid").replaceChildren(...listed.reverse().map(r=>card(r,config)));
     function reset(){
       result.close();
       status.textContent="";
@@ -81,6 +200,7 @@
       stage.replaceChildren(config.cover ? window.shadropCaseArt(config) : art(config.image));
     }
     function refresh(){
+      if(config.free){view.freeButton(open);return}
       const price=config.price*count;
       find(".cx-total").replaceChildren(money(price));
       open.disabled=opening;
@@ -91,7 +211,8 @@
       }
     }
     controls.replaceChildren();
-    for(let i=1;i<=10;i++){
+    if(config.free)freePanel({...config,rewards},root,view,wallet,refresh);
+    else for(let i=1;i<=10;i++){
       const b=node("button","",i);
       b.onclick=()=>{count=i;reset();refresh()};
       controls.append(b);
@@ -119,6 +240,7 @@
     view.sync=syncItems;
     open.onclick=async()=>{
       if(opening||!wallet.getUser())return;
+      if(view.retry?.())return;
       const key="case:"+wallet.getUser().id+":"+id+":"+count;
       const retry=sessionStorage.getItem(key);
       if(!retry&&wallet.getBalance()<config.price*count){
@@ -127,12 +249,16 @@
       }
       const request=retry||crypto.randomUUID();
       sessionStorage.setItem(key,request);
-      opening=true;
+      opening=true;view.busy=true;
       view.ids=null;
       reset();refresh();
       stage.classList.add("charging");
       try{
-        const data=await wallet.openCases({slug:id,quantity:count,cost:config.price*count*3,request});
+        const data=config.free?await wallet.openFreeCase({slug:id,request}):await wallet.openCases({slug:id,quantity:count,cost:config.price*count*3,request});
+        if(config.free){
+          if(current===view)view.accept(data);
+          if(!data.prizes){sessionStorage.removeItem(key);if(current===view)reset();return}
+        }
         if(!data.prizes)throw Error("state");
         sessionStorage.removeItem(key);
         if(current!==view||root.closest("[hidden]"))return;
@@ -143,6 +269,11 @@
         await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
         if(current!==view)return;
         stage.classList.add("landed");
+        if(winners[0].stars){
+          status.textContent="Зачислено на баланс";
+          status.append(" ",money(winners[0].value));
+          return;
+        }
         view.ids=data.prizes.map(p=>p.gift_id);
         syncItems();
         if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
@@ -157,12 +288,12 @@
         if(current===view && error.message==="funds")shortage(wallet.getBalance(),config.price*count);
         else if(current===view)status.textContent="Не удалось получить результат. Повторите запрос.";
       }finally{
-        opening=false;
+        opening=false;view.busy=false;
         current.refresh();
       }
     };
     controls.scrollLeft=0;
     reset();refresh();
   };
-  document.addEventListener("wallet:ready",()=>{current?.refresh();current?.sync()});
+  document.addEventListener("wallet:ready",()=>{current?.refresh();current?.sync();if(!current?.busy)current?.load?.()});
 })();

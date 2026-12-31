@@ -616,3 +616,39 @@
 @keyframes case-sparks { to { opacity:.4; translate:0 -4%; } }
 
 
+
+.cases-category-title:has(+ [data-theme="free"]) {
+  display:flex;align-items:center;gap:16px;margin:10px 0 0;
+  font-size:clamp(18px,3vw,24px);transform:none;filter:none;background:none;
+  -webkit-text-stroke:0;-webkit-text-fill-color:currentColor;
+}
+.cases-category-title:has(+ [data-theme="free"])::before,
+.cases-category-title:has(+ [data-theme="free"])::after {
+  content:"";width:8px;height:8px;background:#ffcd00;border-radius:2px;rotate:45deg;
+}
+.cases-page .cases-grid[data-theme="free"] {
+  grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:530px;align-self:center;
+  padding:4px;gap:12px;margin:0 auto;background:none;overflow:visible;
+}
+.cases-grid[data-theme="free"]::before,.cases-grid[data-theme="free"]::after {display:none}
+.cases-page [data-theme="free"] .case-card__image {
+  width:100%;max-width:none;height:auto;aspect-ratio:1;container-type:normal;
+  padding:5px;background:#161a27;border-radius:20px;box-shadow:0 6px 12px #0003;
+}
+.cases-page [data-theme="free"] .case-card__image .case-art {
+  width:100%;border-radius:16px;overflow:hidden;
+  background:radial-gradient(circle at 54% 54%,#799cd7,transparent 52%),linear-gradient(140deg,#1d3155,#292f49 60%,#435887);
+}
+.cases-page [data-case="friendsbox"] .case-card__image .case-art {
+  background:radial-gradient(circle at 50% 50%,#c493ed,transparent 58%),linear-gradient(140deg,#494065,#2b214a 60%,#524070);
+}
+[data-theme="free"] .case-art img:first-child {display:none}
+[data-theme="free"] .case-art img:not(:first-child) {filter:drop-shadow(0 3px 3px #090e2199)}
+[data-theme="free"] .case-art img:nth-child(2) {--size:52%;--x:24%;--y:25%;--tilt:-6deg;filter:drop-shadow(0 0 5px #fff9) drop-shadow(0 4px 6px #10162c88)}
+[data-theme="free"] .case-art img:nth-child(3) {--x:5%;--y:8%;--tilt:-14deg}
+[data-theme="free"] .case-art img:nth-child(4) {--x:66%;--y:6%;--tilt:13deg}
+[data-theme="free"] .case-art img:nth-child(5) {--x:6%;--y:66%;--size:28%}
+[data-theme="free"] .case-art img:nth-child(6) {--x:66%;--y:65%;--size:28%}
+.cases-page [data-theme="free"] .case-card__name {text-shadow:none;font:700 14px Onest,sans-serif}
+.cases-page [data-theme="free"] .case-card__price {min-height:30px;min-width:0;font:700 12px Onest,sans-serif;color:#111;background:#ffcd00;padding:0 14px}
+

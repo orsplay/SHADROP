@@ -11,7 +11,9 @@ window.shadropCaseArt = function (box, lazy = false) {
     art.append(img);
   };
   add(box.image.replace(".webp", "-shell.webp"));
-  for (const code of box.cover) add(box.rewards.find(r => r.code === code).image);
+  const cover = lazy && box.id === "dailybox"
+    ? [6,5,9,7,8].map(i => box.rewards[i].code) : box.cover;
+  for (const code of cover) add(box.rewards.find(r => r.code === code).image);
   return art;
 };
 
@@ -23,8 +25,32 @@ window.initShadropCases = function () {
   const sort = page.querySelector("#casesSort");
   const all = page.querySelector('[data-filter="all"]');
   const sections = [];
+  async function availability(card) {
+    const slug = card.dataset.case;
+    if (!window.SHADROP_CASES[slug]?.free) return;
+    const label = card.querySelector(".case-card__price");
+    const friends = slug === "friendsbox";
+    const wallet = window.ShadropBalance;
+    const user = wallet?.getUser();
+    if (!user) {
+      label.textContent = friends ? "За 5 друзей" : "Бесплатно";
+      return;
+    }
+    try {
+      const data = await wallet.request({action:"free_status", slug});
+      if (user.id !== wallet.getUser()?.id) return;
+      const minutes = Math.ceil((Date.parse(data.nextAt) - Date.now()) / 60000);
+      label.textContent = minutes > 0 ? "Через " + (minutes >= 60 ? Math.floor(minutes/60)+" ч " : "") + minutes%60+" мин"
+        : data.available ? (friends ? "Забрать" : "Открыть")
+        : friends ? (data.friends ? data.friends+" из 5" : "Подарок ждёт") : "Недоступен";
+    } catch { label.textContent = "Подробнее"; }
+  }
+  document.addEventListener("wallet:ready", () => page.querySelectorAll('[data-theme="free"] .in-view').forEach(availability));
   const visibility = new IntersectionObserver(entries => {
-    for (const entry of entries) entry.target.classList.toggle("in-view", entry.isIntersecting);
+    for (const entry of entries) {
+      entry.target.classList.toggle("in-view", entry.isIntersecting);
+      if (entry.isIntersecting) availability(entry.target);
+    }
   });
 
   function select(id) {
@@ -59,8 +85,8 @@ window.initShadropCases = function () {
       const card = page.querySelector("template").content.firstElementChild.cloneNode(true);
       card.dataset.case = id;
       card.querySelector(".case-card__image").append(window.shadropCaseArt(box, true));
-      card.querySelector(".case-card__name").textContent = box.name.toUpperCase();
-      card.querySelector(".case-card__price").append(ShadropCurrency.money(box.price));
+      card.querySelector(".case-card__name").textContent = box.free ? box.name : box.name.toUpperCase();
+      card.querySelector(".case-card__price").append(box.free ? (id === "friendsbox" ? "За 5 друзей" : "Бесплатно") : ShadropCurrency.money(box.price));
       grid.append(card);
       visibility.observe(card);
     }

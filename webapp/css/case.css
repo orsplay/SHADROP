@@ -53,10 +53,7 @@
 }
 .cx-grid.pf-grid .cx-card .upgrade-item-rarity{display:none}
 .cx-grid .cx-card .upgrade-item-image{height:clamp(58px,17vw,94px)}
-.cx-grid .cx-odds{
-  position:absolute;top:8px;left:8px;padding:3px 6px;border-radius:7px;
-  color:#edf1fa;background:#0d1017b8;font:700 11px/1.2 Onest,sans-serif;font-variant-numeric:tabular-nums;
-}
+
 .cx-reel.pf-grid{padding:10px 0}
 .cx-track .cx-card{
   flex:0 0 90%;margin:0 5%;height:calc(var(--size) * 1.08);padding:9px 5px 7px;
@@ -116,6 +113,40 @@
   .shadrop-case-page h2:not(.sd-live-heading){font-size:18px}
   .cx-count button{flex-basis:10%;height:42px;font-size:17px}
   .shadrop-case-page .cx-open{height:49px;font-size:16px}
-  .cx-grid .cx-odds{font-size:12px}
+
   .cx-count button:hover,.cx-result:hover{background:#292f40}
 }
+.cx-free:empty,.cx-share[hidden],.cx-count[hidden],.cx-total[hidden],.cx-offer:empty,.cx-open[hidden] {display:none}
+.cx-free {max-width:440px;margin:12px auto;color:#b1bbcb;font:500 14px/1.45 Onest,sans-serif}
+.cx-free:has(.cx-bars){position:relative;padding:14px 16px 16px;border-radius:20px;text-align:left;background:#191d28}
+.cx-free p {margin:10px 0}
+.cx-offer,.cx-progress,.cx-share,.cx-detail {display:flex;align-items:center;gap:8px}
+.cx-offer img {width:52px;height:52px;object-fit:contain}
+.cx-offer strong {display:block;color:white;font-size:16px}
+.cx-offer .sd-number,.cx-progress b,.cx-detail b {color:white}
+.cx-progress,.cx-detail {justify-content:space-between;margin:14px 0 7px}
+.cx-progress {margin-right:88px;justify-content:flex-start;font-size:13px}
+.cx-bars {display:block;width:100%;height:5px;border:none;appearance:none;background:#343a49;border-radius:8px;overflow:hidden}
+.cx-bars::-webkit-progress-bar {background:#343a49}
+.cx-bars::-webkit-progress-value {background:#ffcd00;border-radius:8px}
+.cx-bars::-moz-progress-bar {background:#ffcd00;border-radius:8px}
+.cx-rules summary {position:absolute;right:16px;top:24px;padding:4px 0;list-style:none;cursor:pointer;font-size:13px}
+.cx-rules summary::-webkit-details-marker {display:none}
+.cx-rules summary:after {content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.cx-rules[open] summary:after {transform:rotate(225deg);margin-bottom:0}
+.cx-rules p {font-size:13px}
+.cx-share {margin-top:16px}
+.cx-share button {flex:1;height:44px;border:0;border-radius:24px;color:#10131a;background:#ffcd00;font:600 13px "Science Gothic",sans-serif}
+.cx-share .cx-copy {display:grid;place-items:center;flex:0 0 44px;background:#303748;color:white}
+
+.cx-grid .cx-card[role=button] {cursor:pointer;padding-top:12px}
+.cx-grid .cx-card:focus-visible {outline:2px solid #ffcd00}
+.cx-details {position:fixed;inset:0;margin:auto;padding:20px;width:min(350px,92vw);max-height:85dvh;border:0;background:#191d28;border-radius:22px;color:white;font:500 14px Onest,sans-serif;text-align:center}
+.cx-details::backdrop {background:#03060ccd}
+.cx-details>button {position:absolute;right:13px;top:13px;width:32px;height:32px;background:#303748;color:white;border:0;border-radius:50%;font-size:21px}
+.cx-details img:first-of-type:not(.pf-star) {width:106px;height:106px;object-fit:contain}
+.cx-details .sd-number {display:inline-flex;align-items:center;gap:5px;color:white}
+.cx-details .sd-number img {width:18px;height:18px}
+.cx-details h2 {font:700 18px Unbounded,sans-serif}
+.cx-detail {color:#b4bdce}
+.cx-detail b {text-align:right}
