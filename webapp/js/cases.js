@@ -111,13 +111,16 @@ window.initShadropCases = function () {
   for (const group of window.SHADROP_CASE_COLLECTIONS) {
     const title = element("h2");
     title.className = "cases-category-title";
-    const logo = new Image();
-    logo.alt = group.name;
-    logo.loading = "lazy";
-    logo.onerror = () => { title.textContent = group.name.toUpperCase(); };
-    logo.src = `assets/icons/Cases/${group.id}-title.webp?v=2`;
-    title.append(logo);
-    const filter = button(group.name, () => jump(title));
+    const filter = button("", () => jump(title));
+    for (const target of [title, filter]) {
+      const logo = new Image();
+      logo.alt = group.name;
+      logo.loading = "lazy";
+      logo.draggable = false;
+      logo.onerror = () => { target.textContent = target === title ? group.name.toUpperCase() : group.name; };
+      logo.src = `assets/icons/Cases/${group.id}-title.webp?v=2`;
+      target.append(logo);
+    }
     filter.className = "cases-filter";
     filter.dataset.filter = group.id;
     filters.append(filter);

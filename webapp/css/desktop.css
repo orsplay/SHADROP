@@ -29,7 +29,7 @@
   .cases-page .case-card__image { height:clamp(145px,16vw,206px); max-width:220px; object-fit:contain; }
   .cases-page .cases-toolbar { gap:10px; }
   .cases-page .cases-filters { flex:none; gap:8px; }
-  .cases-page .cases-filters .cases-filter { font-size:12px; padding-inline:18px; }
+  .cases-page .cases-filters .cases-filter { font-size:12px; padding-inline:12px; }
   #casePageContainer { overflow-x:clip; }
   #casePageContainer .shadrop-case-rewards__grid { grid-template-columns:repeat(auto-fit,minmax(142px,1fr)); }
   #casePageContainer :is(.shadrop-open-button,.shadrop-case-controls) { max-width:460px; margin-inline:auto; }

@@ -194,6 +194,20 @@
 }
 
 
+.cases-filter img {
+  display:block;
+  height:70%;
+  width:auto;
+  aspect-ratio:4;
+  object-fit:contain;
+  pointer-events:none;
+  filter:drop-shadow(0 1px 2px #050716ad);
+}
+
+.cases-filter[data-filter="food"] img { aspect-ratio:2; }
+.cases-filter:is([data-filter="films"],[data-filter="duo"],[data-filter="winter"]) img { aspect-ratio:3; }
+.cases-filter[data-filter="travel"] img { aspect-ratio:4.7; }
+
 /* ===== АКТИВНАЯ КАТЕГОРИЯ ===== */
 
 .cases-filters .cases-filter[aria-current] {
