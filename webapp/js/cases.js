@@ -90,9 +90,10 @@ window.initShadropCases = function () {
   }
   filters.addEventListener("scroll", fadeEdges, {passive:true});
   new ResizeObserver(fadeEdges).observe(filters);
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
   function jump(title) {
-    title.scrollIntoView({block:"start", behavior:"instant"});
-    highlight(title);
+    title.scrollIntoView({block:"start", behavior:reduceMotion.matches ? "instant" : "smooth"});
+    followScroll();
   }
   function highlight(title) {
     const tab = sections.find(s => s.title === title)?.filter;

@@ -782,6 +782,35 @@ html:has(.cases-picker[open]) {overflow:hidden}
   }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .cases-picker[open] {animation:cases-in .2s ease-out}
-  @keyframes cases-in {from {opacity:0;transform:translateY(15px)}}
+  .cases-filters {scroll-behavior:smooth}
+  .cases-picker :is(.cases-bands,.cases-order) button {
+    transition:background-color .18s,color .18s,scale .14s;
+  }
+  .cases-picker {
+    --entry:translateY(16px) scale(.96);
+    opacity:0;transform:var(--entry);
+    transition:opacity .17s ease,transform .2s ease-in,
+      display .2s allow-discrete,overlay .2s allow-discrete;
+  }
+  .cases-picker[open] {
+    opacity:1;transform:none;
+    transition-duration:.2s,.34s,.34s,.34s;
+    transition-timing-function:cubic-bezier(.2,.8,.2,1);
+  }
+  .cases-picker::backdrop {
+    opacity:0;
+    transition:opacity .2s ease,display .2s allow-discrete,overlay .2s allow-discrete;
+  }
+  .cases-picker[open]::backdrop {opacity:1}
+  @starting-style {
+    .cases-picker[open] {opacity:0;transform:var(--entry)}
+    .cases-picker[open]::backdrop {opacity:0}
+  }
+  @media (max-width:600px) {
+    .cases-picker {--entry:translateY(100%)}
+  }
+  @supports not (transition-behavior:allow-discrete) {
+    .cases-picker[open] {animation:cases-in .34s cubic-bezier(.2,.8,.2,1)}
+    @keyframes cases-in {from {opacity:0;transform:var(--entry)}}
+  }
 }
