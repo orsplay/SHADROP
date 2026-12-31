@@ -128,7 +128,7 @@ window.initShadropCases = function () {
     scene.alt = "";
     scene.loading = "lazy";
     scene.className = "cases-scene";
-    scene.src = `assets/icons/Cases/${group.id}-bg.webp?v=2`;
+    scene.src = `assets/icons/Cases/${group.id}-bg.webp?v=3`;
     grid.append(scene);
     for (const id of group.cases) {
       const box = window.SHADROP_CASES[id];
