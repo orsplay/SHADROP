@@ -427,7 +427,7 @@
 }
 :is(.upgrade-page,.pf-grid) .upgrade-item[data-rarity="exotic"],
 .sd-gift-card[data-rarity="exotic"],.inv-art[data-rarity="exotic"],
-.sd-live .sd-live-card[data-rarity="exotic"],.upgrade-page .upgrade-pick[data-rarity="exotic"] {
+.upgrade-page .upgrade-pick[data-rarity="exotic"] {
   background:var(--exotic-halo);
 }
 :is(.upgrade-item,.sd-gift-card)[data-rarity="exotic"] :is(.upgrade-item-rarity,.sd-gift-rarity) {

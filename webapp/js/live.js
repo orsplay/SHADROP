@@ -6,68 +6,132 @@ const wins=new Map()
 const table='shadrop_live_wins'
 const giftsByImage=new Map()
 for(const box of Object.values(window.SHADROP_CASES||{})){
- for(const reward of box.rewards)giftsByImage.set(new URL(reward.image,document.baseURI).href,{price:reward.value})
+ for(const reward of box.rewards)giftsByImage.set(new URL(reward.image,document.baseURI).href,{price:reward.value,collection:reward.collection,name:reward.name})
 }
 let loadingGifts=false
 function loadGifts(){
  if(loadingGifts||!window.ShadropGifts||![...wins.values()].some(win=>win.image))return
  loadingGifts=true
  window.ShadropGifts.load().then(gifts=>{
-  for(const gift of gifts)if(gift.image)giftsByImage.set(gift.image.split('?')[0],gift)
+  for(const gift of gifts){
+   if(!gift.image)continue
+   const url=gift.image.split('?')[0]
+   if(gift.price!=null||!giftsByImage.has(url))giftsByImage.set(url,gift)
+  }
   draw()
  }).catch(()=>{loadingGifts=false})
 }
+const shared=document.getElementById('sharedWins')
+const feed=shared.querySelector('.sd-live')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+
+function edges(){
+ const left=feed.scrollLeft
+ const right=feed.scrollWidth-feed.clientWidth-left
+ feed.style.setProperty('--left',Math.min(24,Math.max(0,left))+'px')
+ feed.style.setProperty('--right',Math.min(36,Math.max(0,right))+'px')
+}
+// Touch and trackpad use the browser's native scrolling.
+let dragX
+feed.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='mouse'||e.button!==0)return
+ feed.setPointerCapture(e.pointerId)
+ dragX=e.clientX
+})
+feed.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'||!feed.hasPointerCapture(e.pointerId))return
+ feed.scrollLeft+=dragX-e.clientX
+ dragX=e.clientX
+})
+feed.addEventListener('scroll',edges,{passive:true})
+new ResizeObserver(edges).observe(feed)
+
+const giftLights={
+ 'Gift Box':'#ff922f','Birthday Cake':'#ff699f','Teddy Bear':'#ffa733',
+ Heart:'#ff547a',Rose:'#fa485e',Champagne:'#66cd7e',Bouquet:'#eb73f6',
+ Rocket:'#fc844a',Trophy:'#ffbd36',Diamond:'#29afff','Diamond Ring':'#a791ff'
+}
 function updateCard(item,win){
  const caption=item.querySelector('small')
- const gift=win.image&&giftsByImage.get(item.lastElementChild.src.split('?')[0])
- if(gift?.rarity)item.dataset.rarity=gift.rarity
- if(gift?.rarity_color)item.style.setProperty('--win-color',gift.rarity_color)
+ const art=item.querySelector('.sd-live-prize img')
+ const gift=win.image&&giftsByImage.get(art.src.split('?')[0])
  const amount=win.amount_thirds!=null?win.amount_thirds/3:gift?.price
+ if(gift){
+  const rarity=window.ShadropGifts?.getRarityInfo(gift.price)
+  if(rarity){
+   item.dataset.rarity=rarity.key
+   item.style.setProperty('--win-color',(!gift.collection&&giftLights[gift.name])||rarity.color)
+  }
+  if(gift.name)art.alt=[gift.collection,gift.name].filter(Boolean).join(' · ')
+  if(amount==null&&gift.collection)caption.textContent=gift.collection
+ }
  const c=window.ShadropCurrency
- if(!c||!Number.isFinite(amount)||caption.dataset.currency===c.code)return
- caption.dataset.currency=c.code
+ if(!c||!Number.isFinite(amount)||Number(caption.dataset.amount)===amount&&caption.dataset.unit===c.code)return
+ caption.dataset.amount=amount
+ caption.dataset.unit=c.code
+ const value=document.createElement('span')
+ if(c.convert(amount)<.1)value.dataset.precise=''
+ c.bind(value,amount)
+ caption.toggleAttribute("data-wide",value.textContent.length>=7)
  const icon=new Image()
  icon.src=c.icon()
- icon.alt=c.units[c.code][0]
- caption.replaceChildren('+'+c.funds(amount),icon)
+ icon.dataset.unit=c.code
+ icon.alt=c.name
+ caption.replaceChildren(value,icon)
 }
 function card(win){
  const item=document.createElement('article')
  item.className='sd-live-card'
  item.dataset.win=win.id
- item.innerHTML='<span class="sd-avatar"></span><div><b></b><small></small></div><img alt="">'
+ item.toggleAttribute('data-balance',!win.image)
+ item.innerHTML='<span class="sd-avatar"></span><b></b><small></small><span class="sd-live-prize"><img alt=""><i aria-hidden="true"></i></span>'
  const avatar=item.firstElementChild
- avatar.textContent=Array.from(win.player_name)[0].toUpperCase()
+ const name=win.player_name?.trim()||'Игрок'
+ avatar.setAttribute('aria-hidden','true')
+ avatar.textContent=Array.from(name)[0].toUpperCase()
  if(win.avatar){
   const img=new Image()
   img.alt='';img.referrerPolicy='no-referrer'
   img.onload=()=>avatar.replaceChildren(img)
   img.src=win.avatar
  }
- item.querySelector('b').textContent=win.player_name
- const art=item.lastElementChild
- art.src=win.image||'assets/icons/light/games/upgrade.webp'
+ item.querySelector('b').textContent=name
+ item.querySelector('small').textContent=win.image?'Подарок':'Апгрейд'
+ const art=item.querySelector('.sd-live-prize img')
  art.alt=win.image?'Подарок':'Апгрейд'
+ art.onerror=()=>{art.onerror=null;art.src='assets/icons/shadrop-3d/gift.png'}
+ art.src=win.image||'assets/icons/shadrop-3d/upgrade.png'
  updateCard(item,win)
  return item
 }
 function draw(){
  loadGifts()
- for(const feed of document.querySelectorAll('.sd-live')){
-  for(const node of feed.children)if(!wins.has(Number(node.dataset.win)))node.remove()
-  let cursor=feed.firstElementChild
-  for(const win of wins.values()){
-   if(Number(cursor?.dataset.win)===win.id){
-    updateCard(cursor,win)
-    cursor=cursor.nextElementSibling
-   }else{
-    const node=card(win)
-    feed.insertBefore(node,cursor)
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-     node.animate([{opacity:0,transform:'translateX(-10px)'},{opacity:1,transform:'none'}],{duration:280})
+ const first=feed.firstElementChild
+ const scroll=feed.scrollLeft
+ const before=first?.offsetLeft
+ for(const node of [...feed.children])if(!wins.has(Number(node.dataset.win)))node.remove()
+ let cursor=feed.firstElementChild
+ for(const win of wins.values()){
+  if(Number(cursor?.dataset.win)===win.id){
+   updateCard(cursor,win)
+   cursor=cursor.nextElementSibling
+  }else feed.insertBefore(card(win),cursor)
+ }
+ // Keep older wins in place when someone is reading back.
+ if(first?.isConnected && first!==feed.firstElementChild && feed.clientWidth){
+  const shift=first.offsetLeft-before
+  if(scroll>1)feed.scrollLeft=scroll+shift
+  else if(!reduced.matches){
+   const fresh=feed.firstElementChild
+   fresh.querySelector(".sd-live-prize img").animate([{transform:"scale(.6) rotate(-12deg)"},{transform:"scale(1.1) rotate(4deg)",offset:.65},{transform:"none"}],{duration:480,easing:"ease-out"})
+   for(const node of feed.children){
+    if(node.offsetLeft-fresh.offsetLeft>feed.clientWidth+shift)break
+    node.animate([{transform:'translateX(-'+shift+'px)'},{transform:'none'}],
+     {duration:420,easing:'cubic-bezier(.2,.8,.25,1)'})
    }
   }
  }
+ edges()
 }
 function merge(rows){
  const all=[...wins.values(),...rows].sort((a,b)=>b.id-a.id)
@@ -78,15 +142,13 @@ function merge(rows){
 async function refresh(){
  if(document.hidden)return
  const {data}=await client.from(table).select('*').order('id',{ascending:false}).limit(20)
+ feed.dataset.empty=data?'Пока нет побед':'Лента временно недоступна'
  if(data)merge(data)
 }
 let connected=false
 client.channel('shadrop-wins').on('postgres_changes',{event:'INSERT',schema:'public',table},({new:win})=>merge([win]))
- .subscribe(status=>{connected=status==='SUBSCRIBED';if(connected)refresh()})
+ .subscribe(status=>{connected=status==='SUBSCRIBED';shared.toggleAttribute('data-connected',connected);if(connected)refresh()})
 refresh()
 setInterval(()=>{if(!document.hidden){draw();if(!connected)refresh()}},15000)
 document.addEventListener('visibilitychange',refresh)
 document.addEventListener('currency:changed',draw)
-new MutationObserver(records=>{
- if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches('.sd-live')||n.querySelector('.sd-live')))))draw()
-}).observe(document.body,{childList:true,subtree:true})
