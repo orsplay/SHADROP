@@ -20,6 +20,7 @@ function loadGifts(){
 function updateCard(item,win){
  const caption=item.querySelector('small')
  const gift=win.image&&giftsByImage.get(item.lastElementChild.src.split('?')[0])
+ if(gift?.rarity)item.dataset.rarity=gift.rarity
  if(gift?.rarity_color)item.style.setProperty('--win-color',gift.rarity_color)
  const amount=win.amount_thirds!=null?win.amount_thirds/3:gift?.price
  const c=window.ShadropCurrency

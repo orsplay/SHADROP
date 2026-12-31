@@ -44,6 +44,7 @@
     const modal=document.createElement("dialog");
     modal.className="gift-decision";
     modal.classList.add("gift-win");
+    modal.dataset.rarity=gift.rarity||window.ShadropGifts.getRarity(gift.price);
     modal.innerHTML=`
       <button class="gd-close" type="button" aria-label="Закрыть">${closeIcon}</button>
       <img alt=""><h2></h2><p></p><div role="alert"></div>
@@ -140,6 +141,7 @@
           <p role="status"></p>
         </div>`;
       body.querySelector("img").src = gift.image;
+      body.querySelector(".inv-art").dataset.rarity=gift.rarity||window.ShadropGifts.getRarity(gift.price);
       const tint = gift.rarity_color || gift.rarityColor;
       if (tint && CSS.supports("color",tint)) body.querySelector(".inv-art").style.setProperty("--tint",tint);
       body.querySelector("h3").textContent = gift.name;

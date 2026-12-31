@@ -417,6 +417,7 @@
           const button = document.createElement("button");
           button.type = "button";
           button.className = "upgrade-pick";
+          button.dataset.rarity = gift.rarity || "unknown";
           button.title = gift.name + " · " + unit.label(gift.price);
           button.setAttribute("aria-label", button.title);
           const image = new Image();

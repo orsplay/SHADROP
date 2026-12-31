@@ -37,6 +37,7 @@
   }
   function details(reward,box){
     const dialog=node("dialog","cx-details");
+    dialog.dataset.rarity=reward.tier.key;
     const close=node("button","sd-dismiss");
     close.setAttribute("aria-label","Закрыть");
     close.onclick=()=>dialog.close();
@@ -54,7 +55,8 @@
     };
     if(reward.collection)line("Модель",reward.name);
     const rarity=node("b","",reward.tier.name);
-    rarity.style.color=reward.tier.color;
+    if(reward.tier.key==="exotic")rarity.classList.add("cx-exotic-label");
+    else rarity.style.color=reward.tier.color;
     line("Редкость SHADROP",rarity);
     if(reward.permille!=null)line("Доля модели",(reward.permille/10).toLocaleString("ru-RU")+"%");
     if(reward.stars)line("Сумма",balanceAmount(node("b",""),reward.value));
@@ -71,13 +73,10 @@
     let state,loading=false;
     const intro=node("p","cx-free-intro","Открой кейс и пригласи 5 друзей, чтобы забрать NFT.");
     if(friends)panel.before(intro);
-    const hint=node("p","");
     const stage=root.querySelector(".cx-stage");
     const progress=node("div","cx-progress");
     const bars=node("progress","cx-bars");
     bars.max=5;
-    const rules=node("details","cx-rules");
-    rules.append(node("summary","","Условия"),hint);
     const buttons=node("div","cx-share");
     const invite=node("button","","Позвать друзей"),copy=node("button","cx-copy");
     copy.title="Скопировать ссылку";
@@ -96,8 +95,8 @@
       catch{window.prompt("Ссылка для друзей",wallet.inviteLink())}
       setTimeout(()=>copy.innerHTML=icon,1800);
     };
-    if(friends)panel.append(progress,bars,rules,buttons);
-    else panel.append(hint);
+    if(friends)panel.append(progress,bars,buttons);
+    else panel.append(node("p","","Одно бесплатное открытие каждые 24 часа."));
     const draw=()=>{
       const wait=Math.max(0,Date.parse(state?.nextAt)-Date.now())||0;
       const offer=box.rewards.find(r=>r.code===state?.offer);
@@ -115,26 +114,23 @@
       bars.setAttribute("aria-label","Засчитано друзей");
       progress.replaceChildren("Друзья",node("b","",bars.value+" / 5"));
       buttons.hidden=!wallet.inviteLink()||!!wait||!!state?.available;
-      hint.textContent=friends?"Пригласи 5 новых друзей по ссылке. Нужен уровень Telegram 2+ и Premium или публичный NFT при входе. Друг засчитается после открытия бесплатного кейса. Новая пятёрка — через 24 часа после получения приза.":"Одно бесплатное открытие каждые 24 часа.";
-      if(friends)hint.textContent+=" При выводе ты получишь любую модель из указанной коллекции.";
     };
     async function load(reveal=false){
       if(loading||!wallet.getUser()||current!==view||root.closest("[hidden]"))return;
       loading=true;
+      if(reveal)charge(stage,view);
       try{
         const data=await wallet.request({action:"free_status",slug:box.id,reveal});
         if(reveal&&current===view&&data.revealed){
           const winner=box.rewards.find(r=>r.code===data.offer);
           if(!winner)throw Error("offer");
-          stage.className="cx-stage rolling cx-spin";
-          stage.replaceChildren(reel(box.rewards,winner));
-          await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
+          await spin(stage,box.rewards,[winner],view);
         }
         if(current===view&&!view.busy){state=data;draw()}
       }catch{
         if(current===view&&reveal)state=null;
       }
-      finally{loading=false;if(current===view)refresh()}
+      finally{loading=false;if(current===view){stage.classList.remove("charging");refresh()}}
     }
     view.freeButton=(button)=>{
       const wait=Math.ceil((Date.parse(state?.nextAt)-Date.now())/1000);
@@ -184,19 +180,105 @@
     el.title=[reward.collection,reward.name].filter(Boolean).join(" · ");
     return el;
   }
+  // One slot is exactly one track width. The server supplies the winning slot's contents.
+  const center=27, start=8;
   function reel(rewards,winner){
     const row=node("div","cx-reel pf-grid"),track=node("div","cx-track");
     row.setAttribute("aria-hidden","true");
-    for(let i=0;i<29;i++){
-      // Decorative neighbours only. The middle slot is settled by the server.
+    row.style.setProperty("--prize",winner.tier.color);
+    row.dataset.rarity=winner.tier.key;
+    const slots=Array.from({length:center+start+1},(_,i)=>{
+      if(i===center)return winner;
       let sample=Math.random()*100000;
-      const reward=i===22?winner:rewards.find(r=>(sample-=r.weight)<0);
+      return rewards.find(r=>(sample-=r.weight)<0)||rewards.at(-1);
+    });
+    // Space repeats out using only the sampled neighbours. Never move the winner.
+    for(const step of [-1,1]){
+      for(let i=center+step;slots[i];i+=step){
+        if(slots[i]!==slots[i-step])continue;
+        let j=i+step;
+        while(slots[j]===slots[i])j+=step;
+        if(slots[j])[slots[i],slots[j]]=[slots[j],slots[i]];
+      }
+    }
+    for(const [i,reward] of slots.entries()){
       const tile=card(reward);
-      if(i===22)tile.classList.add("cx-prize");
+      if(reward.collection&&reward.permille===null)tile.querySelector(".upgrade-item-name").textContent=reward.collection;
+      tile.querySelector(".upgrade-item-image").loading="eager";
+      if(i===center)tile.classList.add("cx-prize");
       track.append(tile);
     }
+    track.style.setProperty("--hit",center*100+"%");
     row.append(track);
     return row;
+  }
+
+  // Integrate a short acceleration and a long coast to a stop, with no reversal.
+  function rollDistance(t){
+    const ramp=.12,coast=(1-ramp)/3.3;
+    const distance=t<ramp?t*t/(2*ramp):ramp/2+coast*(1-((1-t)/(1-ramp))**3.3);
+    return distance/(ramp/2+coast);
+  }
+
+  async function spin(stage,rewards,winners,view){
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    const rows=winners.map(w=>reel(rewards,w));
+    const tracks=rows.map(row=>row.firstChild);
+    const active=()=>current===view&&!stage.closest("[hidden]");
+    // Let the lid animation finish and warm the real prize images before scrolling.
+    if(!reduced.matches){
+      const ready=tracks.map(track=>track.querySelector(".cx-prize img").decode());
+      await Promise.race([Promise.allSettled([...ready,view.charge]),new Promise(done=>setTimeout(done,750))]);
+    }
+    if(!active())return;
+    stage.className="cx-stage rolling";
+    stage.classList.toggle("many",rows.length>1);
+    stage.classList.toggle("compact",rows.length>3);
+    stage.replaceChildren(...rows);
+    const duration=rows.length>1?3550:4100;
+    const began=performance.now();
+    const previous=tracks.map(()=>start);
+    await new Promise(done=>{
+      function frame(now){
+        if(!active())return done();
+        let rolling=false;
+        tracks.forEach((track,i)=>{
+          if(rows[i].classList.contains("landed"))return;
+          const time=(now-began-i*105)/duration;
+          const t=reduced.matches||document.hidden?1:Math.min(1,Math.max(0,time));
+          const pos=start+(center-start)*rollDistance(t);
+          track.style.transform="translate3d("+(-100*(pos+.5))+"%,0,0)";
+          // Only the two cards crossing the pointer need to change size.
+          const left=Math.floor(pos);
+          if(previous[i]!==left){
+            for(const j of [previous[i],previous[i]+1]){
+              if(track.children[j])track.children[j].style.removeProperty("transform");
+            }
+            previous[i]=left;
+          }
+          for(const j of [left,left+1]){
+            const focus=(1+Math.cos(Math.PI*(pos-j)))/2;
+            track.children[j].style.transform="scale("+(.83+.16*focus)+")";
+          }
+          if(t<1)rolling=true;
+          else rows[i].classList.add("landed");
+        });
+        if(rolling)requestAnimationFrame(frame);
+        else done();
+      }
+      frame(began);
+    });
+    if(!active()||reduced.matches||document.hidden)return;
+    await Promise.allSettled(rows.map(row=>row.querySelector(".cx-prize").getAnimations().find(a=>a.animationName==="cx-reveal")?.finished));
+  }
+
+  function charge(stage,view){
+    const top=document.querySelector(".topbar")?.getBoundingClientRect().bottom||0;
+    if(stage.getBoundingClientRect().top<top){
+      stage.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"});
+    }
+    stage.classList.add("charging");
+    view.charge=stage.querySelector(".case-art")?.getAnimations().find(a=>a.animationName==="cx-charge")?.finished.catch(()=>{});
   }
 
   window.renderShadropCase=id=>{
@@ -204,6 +286,9 @@
     if(!config)return;
     const root=document.querySelector("#casePageContainer .shadrop-case-page");
     root.dataset.box=id;
+    const guide=root.querySelector(".cx-rules");
+    guide.hidden=id!=="friendsbox";
+    guide.open=!guide.hidden;
     const find=s=>root.querySelector(s);
     const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
@@ -286,7 +371,7 @@
       view.ids=null;
       if(id!=="friendsbox")reset();
       refresh();
-      stage.classList.add("charging");
+      if(id!=="friendsbox")charge(stage,view);
       try{
         const data=config.free?await wallet.openFreeCase({slug:id,request}):await wallet.openCases({slug:id,quantity:count,cost:config.price*count*3,request});
         if(config.free){
@@ -301,12 +386,8 @@
           reset();
           status.textContent=winners[0].collection+" в инвентаре";
         }else{
-          stage.className="cx-stage rolling";
-          stage.classList.toggle("many",count>1);
-          stage.replaceChildren(...winners.map(r=>reel(rewards,r)));
-          await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
-          if(current!==view)return;
-          stage.classList.add("landed");
+          await spin(stage,rewards,winners,view);
+          if(current!==view||root.closest("[hidden]"))return;
           if(winners[0].stars){
             status.textContent="Зачислено на баланс";
             const amount=money(winners[0].value);
@@ -317,9 +398,6 @@
         }
         view.ids=data.prizes.map(p=>p.gift_id);
         syncItems();
-        if(id!=="friendsbox"&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
-          await Promise.allSettled(stage.getAnimations({subtree:true}).map(a=>a.finished));
-        }
         if(current===view&&!root.closest("[hidden]")&&!document.querySelector("dialog[open]")&&find(".cx-result")){
           if(count===1)find(".cx-result").click();
           else result.showModal();
