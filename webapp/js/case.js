@@ -189,7 +189,7 @@
     const rewards=config.rewards.map(r=>({...r,
       ...(r.stars?{name:"На баланс",image:window.ShadropCurrency.icon()}:{}),
       ...(id==="friendsbox"&&r.collection==="Vice Cream"?{name:"Любая модель",anyModel:true,permille:null}:{}),
-      tier:window.ShadropGifts.getRarityInfo(r.value,r.collection?"nft":"regular")}));
+      tier:window.ShadropGifts.getRarityInfo(r.value,r.stars?"balance":r.collection?"nft":"regular")}));
     let count=1;
     const view={refresh};
     clearInterval(current?.timer);

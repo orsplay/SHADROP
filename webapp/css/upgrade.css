@@ -1335,13 +1335,6 @@
 }
 
 
-/* Обычные подарки — Common */
-
-:is(.upgrade-page, .pf-grid) .upgrade-item[data-type="regular"] {
-    --rarity-color: #9299A8 !important;
-}
-
-
 /* Убираем старые слои свечения */
 
 :is(.upgrade-page, .pf-grid) .upgrade-item::before,

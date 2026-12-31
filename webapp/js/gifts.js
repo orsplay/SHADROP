@@ -88,6 +88,7 @@
 
     function getRarity(price, type = "nft") {
 
+        if (type === "balance") return "common";
         if (type === "base") return "none";
 
         if (
