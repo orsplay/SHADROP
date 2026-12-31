@@ -16,11 +16,16 @@
   const icon=(c=code)=>"assets/icons/"+files[c];
   const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
   const raw=n=>n===null?null:Number((Number(n)*100/units[code][2]).toFixed(7));
+  function precisePrice(n,format){
+    const rounded=format==="catalog" && (code==="RUB" || code==="XTR");
+    const digits=rounded?0:format==="case" && code==="RUB"?2:3;
+    return (n*units[code][2]/100).toLocaleString("ru-RU",{maximumFractionDigits:digits});
+  }
   const bind=(el,n,prefix="")=>{
     el.dataset.money=n;
     el.dataset.prefix=prefix;
     el.textContent=prefix+(el.hasAttribute("data-precise")
-      ? (n*units[code][2]/100).toLocaleString("ru-RU",{maximumFractionDigits:el.dataset.precise==="case" && code==="RUB"?2:3})
+      ? precisePrice(n,el.dataset.precise)
       : value(n));
     return el;
   };
@@ -36,10 +41,10 @@
     document.querySelectorAll("[data-money]").forEach(el=>bind(el,+el.dataset.money,el.dataset.prefix));
     updateIcons();
   }
-  function money(n,prefix="",precise=false){
+  function money(n,prefix="",format){
     const node=document.createElement("span");
     node.className="sd-number";
-    if(precise===true)node.dataset.precise="case";
+    if(format)node.dataset.precise=format;
     bind(node,n,prefix);
     const img=new Image();
     img.src=icon(); img.dataset.unit=code; img.className="pf-star"; img.alt=units[code][0];
@@ -121,7 +126,7 @@
     }
   }
 
-  const api={tonMicro,number,funds:value,units,money,bind,value,label,icon,convert,raw,updateIcons,mount,display,
+  const api={tonMicro,number,funds:value,units,money,precisePrice,bind,value,label,icon,convert,raw,updateIcons,mount,display,
     template:`    <section data-list><div class="wc-options"></div>
       <button class="wc-primary" data-fund>Пополнить баланс</button>
     </section>

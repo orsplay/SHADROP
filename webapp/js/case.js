@@ -229,7 +229,6 @@
     }
     if(!active())return;
     stage.className="cx-stage rolling";
-    stage.dataset.preview="Состав кейса · Шансы указаны в карточках";
     stage.classList.toggle("many",rows.length>1);
     stage.classList.toggle("compact",rows.length>3);
     stage.replaceChildren(...rows);
@@ -321,7 +320,7 @@
       if (config.price == null) {
         total.textContent="Нет актуального курса";
       } else {
-        total.replaceChildren(window.ShadropCurrency.money(config.price*count,"",!!config.rub));
+        total.replaceChildren(window.ShadropCurrency.money(config.price*count,"",config.rub?"case":undefined));
       }
       open.disabled=opening||config.price==null;
       open.textContent=opening?"Открываем…":config.price==null?"Ждём курс":"Открыть кейс";

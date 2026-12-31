@@ -122,7 +122,7 @@ window.initShadropCases = function () {
   function priceTag(box) {
     if (box.free) return "Бесплатно";
     if (box.price == null) return "Нет курса";
-    return ShadropCurrency.money(box.price,"",!!box.rub);
+    return ShadropCurrency.money(box.price,"",box.rub?"catalog":undefined);
   }
 
   for (const group of window.SHADROP_CASE_COLLECTIONS) {
@@ -213,7 +213,9 @@ window.initShadropCases = function () {
   const handles = [...rail.querySelectorAll("input")];
   const previews = prices.querySelectorAll(".cases-bounds strong");
   const reset = prices.querySelector(".cases-reset");
-  const amount = n => ShadropCurrency.convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3});
+  const amount = n => boxes.some(box => box.rub && box.price === n)
+    ? ShadropCurrency.precisePrice(n,"catalog")
+    : ShadropCurrency.convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3});
   const inPriceRange = (box,[low,high]) => box.price == null ? !low && high === last : steps[low] <= box.price && box.price <= steps[high];
 
   function priceText(text) {
