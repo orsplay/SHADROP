@@ -30,25 +30,31 @@ window.initShadropCases = function () {
     const friends = slug === "friendsbox";
     const wallet = window.ShadropBalance;
     const user = wallet?.getUser();
+    clearTimeout(card.countdown);
     if (!user) {
-      label.textContent = friends ? "За 5 друзей" : "Бесплатно";
+      label.textContent = "Бесплатно";
       return;
     }
     try {
       const data = await wallet.request({action:"free_status", slug});
       if (user.id !== wallet.getUser()?.id) return;
-      const minutes = Math.ceil((Date.parse(data.nextAt) - Date.now()) / 60000);
-      label.textContent = minutes > 0 ? "Через " + (minutes >= 60 ? Math.floor(minutes/60)+" ч " : "") + minutes%60+" мин"
-        : friends && !data.revealed ? "Открыть"
-        : data.available ? (friends ? "Забрать" : "Открыть")
-        : friends ? (data.friends ? data.friends+" из 5" : "Подарок ждёт") : "Недоступен";
-    } catch { label.textContent = "Подробнее"; }
+      const until = Date.parse(data.nextAt);
+      const tick = () => {
+        const minutes = Math.ceil((until-Date.now())/60000);
+        label.textContent = minutes > 0 ? "Через " + (minutes >= 60 ? Math.floor(minutes/60)+" ч " : "") + minutes%60+" мин"
+          : friends && data.revealed ? "Подробнее" : "Бесплатно";
+        if(minutes>0 && card.classList.contains("in-view"))card.countdown=setTimeout(tick,60000);
+      };
+      clearTimeout(card.countdown);
+      tick();
+    } catch { /* Сохраняем последний подтверждённый статус. */ }
   }
   document.addEventListener("wallet:ready", () => page.querySelectorAll('[data-theme="free"] .in-view').forEach(availability));
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
       entry.target.classList.toggle("in-view", entry.isIntersecting);
       if (entry.isIntersecting) availability(entry.target);
+      else clearTimeout(entry.target.countdown);
     }
   });
 
@@ -85,7 +91,7 @@ window.initShadropCases = function () {
       card.dataset.case = id;
       card.querySelector(".case-card__image").append(window.shadropCaseArt(box, true));
       card.querySelector(".case-card__name").textContent = box.free ? box.name : box.name.toUpperCase();
-      card.querySelector(".case-card__price").append(box.free ? (id === "friendsbox" ? "За 5 друзей" : "Бесплатно") : ShadropCurrency.money(box.price));
+      card.querySelector(".case-card__price").append(box.free ? "Бесплатно" : ShadropCurrency.money(box.price));
       grid.append(card);
       visibility.observe(card);
     }

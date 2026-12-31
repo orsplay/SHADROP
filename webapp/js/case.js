@@ -37,7 +37,7 @@
   }
   function details(reward,box){
     const dialog=node("dialog","cx-details");
-    const close=node("button","","×");
+    const close=node("button","sd-dismiss");
     close.setAttribute("aria-label","Закрыть");
     close.onclick=()=>dialog.close();
     dialog.onclose=()=>dialog.remove();
@@ -132,9 +132,7 @@
         }
         if(current===view&&!view.busy){state=data;draw()}
       }catch{
-        if(current===view&&(reveal||!state)){
-          (friends?intro:hint).textContent="Не удалось проверить доступность. Попробуй ещё раз.";
-        }
+        if(current===view&&reveal)state=null;
       }
       finally{loading=false;if(current===view)refresh()}
     }
@@ -145,7 +143,7 @@
       button.disabled=!!wallet.getUser()&&(view.busy||(!state&&loading)||(showCase?loading:!!state&&!state.available));
       button.textContent=view.busy||(showCase&&loading)?"Открываем…":!wallet.getUser()?"Войти":wait>0?
         "Через "+[Math.floor(wait/3600),Math.floor(wait/60)%60,wait%60].map(n=>String(n).padStart(2,"0")).join(":"):
-        !state?(loading?"Проверяем…":"Проверить"):friends&&!showCase?"Забрать подарок":"Открыть бесплатно";
+        !state?(loading?"Проверяем…":"Повторить"):friends&&!showCase?"Забрать подарок":"Открыть бесплатно";
     };
     view.accept=data=>{state=data;draw()};
     view.retry=()=>{
@@ -205,6 +203,7 @@
     const config=window.SHADROP_CASES[id];
     if(!config)return;
     const root=document.querySelector("#casePageContainer .shadrop-case-page");
+    root.dataset.box=id;
     const find=s=>root.querySelector(s);
     const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
@@ -225,13 +224,7 @@
     root.style.setProperty("--accent",config.color);
     find("h1").textContent=config.name;
     find(".cx-back").onclick=()=>window.closeShadropCase();
-    const listed=[];
-    for(const reward of rewards){
-      const same=id==="friendsbox"&&listed.find(r=>r.collection===reward.collection);
-      if(same)same.weight+=reward.weight;
-      else listed.push({...reward});
-    }
-    find(".cx-grid").replaceChildren(...listed.reverse().map(r=>card(r,config)));
+    find(".cx-grid").replaceChildren(...rewards.slice().reverse().map(r=>card(r,config)));
     function reset(){
       result.close();
       status.textContent="";

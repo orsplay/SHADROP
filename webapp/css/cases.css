@@ -634,4 +634,4 @@
 .cases-page [data-theme="free"] .case-card__image .case-art {width:100%}
 .cases-page [data-theme="free"] .case-card__name {text-shadow:none;font:700 14px Onest,sans-serif}
 .cases-page [data-theme="free"] .case-card__price {min-height:30px;min-width:0;font:700 12px Onest,sans-serif;color:#111;background:#ffcd00;padding:0 14px}
-
+[data-case="friendsbox"] .case-art img:first-child, [data-box="friendsbox"] .case-art img:first-child {filter:hue-rotate(-110deg) saturate(.82)}
