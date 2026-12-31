@@ -83,6 +83,19 @@
         finally{pending=false}
     }
     document.addEventListener("visibilitychange",sync);
+    function announceWin(cmd,active=()=>true){
+      // Wait until the result (or the gift dialog) has had a frame to paint.
+      requestAnimationFrame(()=>requestAnimationFrame(async()=>{
+        if(!active())return;
+        for(let attempt=0;attempt<3;attempt++){
+          try{await request(cmd);return}
+          catch(error){
+            if(error.status===401||attempt===2)return;
+            await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));
+          }
+        }
+      }));
+    }
     async function upgrade(cmd,animate){
         if(settling)throw Error("busy");
         settling=true;
@@ -150,6 +163,6 @@
             "balance:updated":{balance},"wallet:ready":{}
         }))document.dispatchEvent(new CustomEvent(name,{detail}));
     }
-    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getRules:()=>rules,openFreeCase:cmd=>transact({...cmd,action:"free_open"}),openCases:cmd=>transact({...cmd,action:"case_open"}),getBalance:()=>balance,getUser:()=>user,inviteLink:()=>user?.invite_code?"https://t.me/shadrop_bot?startapp=ref_"+user.invite_code:"",upgrade,bonus:(action,code)=>transact({action,code}),claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,sync,connect,renderBalance});
+    window.ShadropBalance=Object.freeze({STAR_RATE,tonToStars,starsToTon,getRules:()=>rules,openFreeCase:cmd=>transact({...cmd,action:"free_open"}),openCases:cmd=>transact({...cmd,action:"case_open"}),getBalance:()=>balance,getUser:()=>user,inviteLink:()=>user?.invite_code?"https://t.me/shadrop_bot?startapp=ref_"+user.invite_code:"",upgrade,bonus:(action,code)=>transact({action,code}),claim:()=>transact({action:"daily"}),sell:inventory=>transact({action:"sell",inventory}),request,sync,connect,renderBalance,announceWin});
     renderBalance();
 })();

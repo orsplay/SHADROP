@@ -438,19 +438,6 @@
       }
     }
 
-    function announce(request,current){
-      // Wait until the result (or the gift dialog) has had a frame to paint.
-      requestAnimationFrame(()=>requestAnimationFrame(async()=>{
-        if(current!==session)return;
-        for(let attempt=0;attempt<3;attempt++){
-          try{await wallet.request({action:"reveal_win",request});return}
-          catch(error){
-            if(error.status===401||attempt===2)return;
-            await new Promise(resolve=>setTimeout(resolve,1000*(attempt+1)));
-          }
-        }
-      }));
-    }
     function reveal(won) {
       const result = won ? "win" : "loss";
       wheel.dataset.result = summary.dataset.result = result;
@@ -663,7 +650,7 @@
         update();
 
         reveal(won);
-        if(won&&!params.gift)announce(request,current);
+        if(won&&!params.gift)wallet.announceWin({action:"reveal_win",request},()=>current===session);
         if(won&&params.gift){
           const itemId="upgrade:"+wallet.getUser().id+":"+request;
           const item=data.items.find(g=>g.gift_id===itemId);
@@ -674,7 +661,7 @@
             if(current!==session)return;
             spinning=false;
             window.ShadropInventory.giftDialog(page,item,gift=>select(0,gift));
-            announce(request,current);
+            wallet.announceWin({action:"reveal_win",request},()=>current===session);
           }
         }
         });

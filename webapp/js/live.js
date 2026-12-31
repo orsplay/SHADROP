@@ -96,11 +96,14 @@ function card(win){
   img.src=win.avatar
  }
  item.querySelector('b').textContent=name
- item.querySelector('small').textContent=win.image?'Подарок':'Апгрейд'
+ const isCase=!win.image&&win.game==='case'
+ const box=isCase&&window.SHADROP_CASES?.[win.case_slug]
+ const label=win.image?'Подарок':isCase?box?.name||'Кейс':'Апгрейд'
+ item.querySelector('small').textContent=label
  const art=item.querySelector('.sd-live-prize img')
- art.alt=win.image?'Подарок':'Апгрейд'
+ art.alt=label
  art.onerror=()=>{art.onerror=null;art.src='assets/icons/shadrop-3d/gift.png'}
- art.src=win.image||'assets/icons/shadrop-3d/upgrade.png'
+ art.src=win.image||(isCase?box?.image||'assets/icons/shadrop-3d/gift.png':'assets/icons/shadrop-3d/upgrade.png')
  updateCard(item,win)
  return item
 }

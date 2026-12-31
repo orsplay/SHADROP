@@ -373,6 +373,7 @@
       const request=retry||crypto.randomUUID();
       sessionStorage.setItem(key,request);
       opening=true;view.busy=true;
+      let settled=false;
       view.prizes=null;
       if(id!=="friendsbox")reset();
       refresh();
@@ -383,7 +384,8 @@
           if(current===view)view.accept(data);
           if(!data.prizes){sessionStorage.removeItem(key);if(current===view)stage.classList.remove("charging");return}
         }
-        if(!data.prizes)throw Error("state");
+        if(!data.prizes?.length)throw Error("state");
+        settled=true;
         sessionStorage.removeItem(key);
         if(current!==view||root.closest("[hidden]"))return;
         const winners=data.prizes.map(p=>rewards.find(r=>r.code===p.code));
@@ -413,6 +415,7 @@
         else if(current===view)status.textContent="Не удалось получить результат. Повторите запрос.";
       }finally{
         opening=false;view.busy=false;
+        if(settled)wallet.announceWin({action:"reveal_case",request,slug:id});
         current.refresh();
       }
     };
