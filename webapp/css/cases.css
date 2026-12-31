@@ -344,10 +344,15 @@
     gap:12px;
     padding:var(--horizon) 18px 28px;
   }
-  .cases-page .cases-grid:has(> :nth-child(5 of .case-card):last-child) { grid-template-columns:repeat(5,minmax(0,1fr)); }
-  .cases-page .cases-grid:has(> :nth-child(6 of .case-card):last-child) {
-    grid-template-columns:repeat(6,minmax(0,1fr));
+  .cases-page .cases-grid:not([data-theme="free"]) {
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
   }
+  .cases-page .cases-grid:has(> :is(:nth-child(11 of .case-card), :nth-child(12 of .case-card)):last-child) {
+    --case-width:calc((100% - 60px) / 6);
+  }
+  .cases-grid:not(.is-filtered) > .case-card { flex:0 0 var(--case-width,calc((100% - 48px) / 5)); }
 }
 @media (max-width:859px), (pointer:coarse) {
   .cases-grid:not(.is-filtered) > .case-card:last-child:nth-child(odd of .case-card) {

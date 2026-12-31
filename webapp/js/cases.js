@@ -329,7 +329,10 @@ window.initShadropCases = function () {
     vicecity:"гта вайс сити", ancients:"дота дота 2", nightcity:"киберпанк",
     matrix:"matrix", titanic:"titanic", stellar:"interstellar", dune:"dune",
     thrones:"game of thrones", chemistry:"breaking bad", squid:"squid game",
-    signals:"stranger things", voyage:"ван пис one piece", shinobi:"naruto"
+    signals:"stranger things", voyage:"ван пис one piece", shinobi:"naruto",
+    needforspeed:"нфс nfs нид фор спид", stardust:"старфилд", raid:"escape from tarkov eft",
+    addams:"wednesday уэнсдей венсдей", blinders:"peaky blinders", wolfhunt:"witcher", darktime:"dark",
+    jurassic:"jurassic park", rewind:"back to the future", secretagent:"джеймс бонд james bond", kpop:"к-поп кпоп kpop"
   };
   const normalized = s => s.toLowerCase().replaceAll("ё","е").trim();
   const plural = new Intl.PluralRules("ru");
