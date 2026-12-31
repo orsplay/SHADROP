@@ -482,6 +482,7 @@ if (inProfile) {
 
     if (currentPage !== 'cases') return;
 
+    updateHeaderSpacing();
     window.initShadropCases?.();
     if (fromCase) window.scrollTo(0, catalogScroll);
 
@@ -682,6 +683,11 @@ window.addEventListener(
   'resize',
   updateHeaderSpacing
 );
+
+// Telegram can move the fixed header without changing its dimensions.
+for (const event of ['safeAreaChanged','contentSafeAreaChanged','fullscreenChanged']) {
+  tg?.onEvent?.(event, updateHeaderSpacing);
+}
 
 if (window.ResizeObserver) {
 

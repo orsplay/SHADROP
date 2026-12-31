@@ -14,12 +14,12 @@
   <div class="cases-toolbar">
     <button class="cases-tool" type="button" id="casesMenu" aria-label="Найти кейс или подарок" aria-haspopup="dialog" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-        <path d="M4 6h16M4 12h16M4 18h10"/>
+        <circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.5 4.5"/>
       </svg>
     </button>
     <button class="cases-tool" type="button" id="casesSort" aria-label="Цена и порядок" aria-haspopup="dialog" aria-expanded="false">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M8 4v16m-3-3 3 3 3-3M16 20V4m-3 3 3-3 3 3"/>
+        <path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
       </svg>
     </button>
     <nav class="cases-filters" aria-label="Разделы кейсов"></nav>
@@ -39,14 +39,27 @@
       <div class="cases-matches"></div>
     </div>
     <div class="cases-prices" hidden>
-
+      <div class="cases-bounds">
+        <div><small>От</small><strong></strong></div>
+        <div><small>До</small><strong></strong></div>
+      </div>
+      <div class="cases-range">
+        <div class="cases-rail"></div>
+        <input type="range" min="0" aria-label="Минимальная цена">
+        <input type="range" min="0" aria-label="Максимальная цена">
+      </div>
+      <div class="cases-bands" role="group" aria-label="Быстрый выбор цены"></div>
+      <h3>Сначала</h3>
       <div class="cases-order" role="group" aria-label="Порядок по цене">
         <button type="button"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h4M3 10h6M3 15h9M15 12V3m-3 3 3-3 3 3"/></svg>Дешевле</button>
         <button type="button"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M3 10h6M3 15h4M15 8v9m-3-3 3 3 3-3"/></svg>Дороже</button>
       </div>
-      <h3>Цена кейса</h3>
-      <div class="cases-bands"></div>
-      <button type="button" class="cases-apply"></button>
+      <div class="cases-price-actions">
+        <button type="button" class="cases-reset" aria-label="Сбросить фильтры">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+        </button>
+        <button type="button" class="cases-apply"></button>
+      </div>
     </div>
   </dialog>
   <template>

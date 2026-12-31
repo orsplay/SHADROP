@@ -139,7 +139,9 @@ window.initShadropCases = function () {
   const toolbar = page.querySelector(".cases-toolbar");
   function followScroll() {
     if (page.closest("[hidden]")) return;
-    const edge = toolbar.getBoundingClientRect().bottom + 40;
+    const rect = toolbar.getBoundingClientRect();
+    const edge = rect.bottom + 40;
+    page.classList.toggle("is-pinned",rect.top <= parseFloat(getComputedStyle(toolbar).top) + 1);
     const visible = sections.filter(s => !s.title.hidden);
     const bottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const active = bottom ? visible.at(-1) : visible.findLast(s => s.title.getBoundingClientRect().top <= edge);
@@ -155,7 +157,7 @@ window.initShadropCases = function () {
   };
   function openPicker(searching) {
     (searching ? menu : sort).setAttribute("aria-expanded","true");
-    picker.querySelector("h2").textContent = searching ? "Поиск" : "Фильтры";
+    picker.querySelector("h2").textContent = searching ? "Поиск" : "Цена кейса";
     search.hidden = !searching;
     prices.hidden = searching;
     picker.showModal();
@@ -168,53 +170,106 @@ window.initShadropCases = function () {
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) picker.close();
   };
 
-  // Use the same price buckets as the catalog, displaying their bounds in the selected unit.
-  const ranges = [[0,Infinity],[0,1],[1,100],[100,500],[500,1000],[1000,Infinity]];
-  const inRange = (box,i) => box.price >= ranges[i][0] && box.price < ranges[i][1];
-  let band = 0, descending = false, draftBand, draftOrder;
-  function rangeLabel(i) {
-    if (i < 2) return element("span",i ? "Бесплатно" : "Все цены");
-    const [low,high] = ranges[i];
-    const label = element("span");
-    const amount = n => ShadropCurrency.convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3});
-    label.append(i === 2 ? "До " + amount(high) : i === 5 ? "От " + amount(low) : amount(low) + " – " + amount(high));
+  // Snap both handles to prices that exist in the catalog.
+  const sorted = [...boxes].sort((a,b) => a.price - b.price);
+  const steps = [...new Set(sorted.map(box => box.price))];
+  const last = steps.length - 1;
+  const presets = [[0,0],[1,99],[100,499],[500,999],[1000,Infinity]];
+  const rail = prices.querySelector(".cases-range");
+  const handles = [...rail.querySelectorAll("input")];
+  const previews = prices.querySelectorAll(".cases-bounds strong");
+  const reset = prices.querySelector(".cases-reset");
+  const amount = n => ShadropCurrency.convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3});
+  const full = [0,last];
+  let selected = full, draft, descending = false, draftOrder;
+  const inPriceRange = (box,[low,high]) => steps[low] <= box.price && box.price <= steps[high];
+
+  function priceText(text) {
+    const label = element("span",text);
     const icon = new Image();
     icon.src = ShadropCurrency.icon();
     icon.alt = ShadropCurrency.name;
     label.append(icon);
     return label;
   }
-  function renderPrices() {
-    [...order.children].forEach((btn,i) => btn.setAttribute("aria-pressed", String(!!i === draftOrder)));
-    [...bands.children].forEach((option,i) => {
-      option.setAttribute("aria-pressed", String(i === draftBand));
-      option.firstChild.replaceWith(rangeLabel(i));
-    });
-    apply.textContent = "Показать " + caseCount(counts[draftBand]);
+  function presetLabel(i) {
+    if (i === 0) return "Бесплатно";
+    if (i === 1) return priceText("До " + amount(presets[i+1][0]));
+    if (i === presets.length - 1) return priceText("От " + amount(presets[i][0]));
+    return priceText(amount(presets[i][0]) + " – " + amount(presets[i+1][0]));
   }
-  const counts = ranges.map((_,i) => boxes.filter(box => inRange(box,i)).length);
-  counts.forEach((count,i) => {
-    const option = button("", () => { draftBand = i; renderPrices(); });
-    option.disabled = !count;
-    const bar = element("i");
-    bar.style.setProperty("--share", count / boxes.length * 100 + "%");
-    option.append(rangeLabel(i),bar,element("small",String(count)));
-    bands.append(option);
+  const shortcuts = presets.map(([min,max],i) => {
+    const low = steps.findIndex(n => n >= min);
+    const high = steps.findLastIndex(n => n <= max);
+    const btn = button("", () => {
+      draft = [low,high];
+      renderPrices();
+    });
+    btn.hidden = low < 0 || low > high;
+    bands.append(btn);
+    return {btn, low, high, i};
   });
+  function renderPrices() {
+    const list = sorted.filter(box => inPriceRange(box,draft));
+    handles.forEach((handle,i) => {
+      const box = i ? list.at(-1) : list[0];
+      handle.value = draft[i];
+      handle.setAttribute("aria-valuetext",amount(box.price) + " " + ShadropCurrency.name);
+      const preview = previews[i];
+      if (preview.dataset.case !== box.id) {
+        preview.dataset.case = box.id;
+        preview.parentElement.querySelector(".case-art")?.remove();
+        preview.parentElement.prepend(window.shadropCaseArt(box));
+      }
+      preview.replaceChildren(priceText(amount(box.price)));
+    });
+    rail.style.setProperty("--low",draft[0] / (last || 1));
+    rail.style.setProperty("--high",1 - draft[1] / (last || 1));
+    for (const {btn,low,high} of shortcuts) {
+      btn.setAttribute("aria-pressed",String(draft[0] === low && draft[1] === high));
+    }
+    [...order.children].forEach((btn,i) => btn.setAttribute("aria-pressed",String(!!i === draftOrder)));
+    apply.textContent = "Показать " + caseCount(list.length);
+    reset.disabled = !draft[0] && draft[1] === last && !draftOrder;
+  }
+  function moveHandle(i,n) {
+    draft[i] = i ? Math.max(draft[0],n) : Math.min(draft[1],n);
+    renderPrices();
+  }
+  handles.forEach((handle,i) => {
+    handle.max = last;
+    handle.oninput = () => moveHandle(i,handle.valueAsNumber);
+  });
+  // Taps between the two native thumbs move the closer one.
+  rail.onpointerdown = e => {
+    if (handles.includes(e.target) || !e.isPrimary || e.button !== 0) return;
+    const rect = rail.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const width = rect.width - 48;
+    const i = x > 24 + width * (draft[0] + draft[1]) / (2 * (last || 1)) ? 1 : 0;
+    const pos = (x - 12 - i * 24) / width;
+    moveHandle(i,Math.round(Math.max(0,Math.min(1,pos)) * last));
+  };
   function updatePrice() {
-    clear.hidden = !band;
-    if (band) clear.replaceChildren(rangeLabel(band), " ×");
+    const [a,b] = selected;
+    clear.hidden = !a && b === last;
+    if (!clear.hidden) {
+      const lo = amount(steps[a]), hi = amount(steps[b]);
+      const text = a === b ? lo : !a ? "До " + hi : b === last ? "От " + lo : lo + " – " + hi;
+      clear.replaceChildren(!b ? "Бесплатно" : priceText(text)," ×");
+    }
+    for (const {btn,i} of shortcuts) btn.replaceChildren(presetLabel(i));
     if (picker.open && !prices.hidden) renderPrices();
   }
-  function setPrice(i, reverse) {
-    band = i;
+  function setPrice(range, reverse) {
+    selected = range;
     descending = reverse;
     for (const {title, grid, filter} of sections) {
       const cards = [...grid.children];
       const box = card => window.SHADROP_CASES[card.dataset.case];
-      for (const card of cards) card.hidden = !inRange(box(card),band);
+      for (const card of cards) card.hidden = !inPriceRange(box(card),range);
       title.hidden = grid.hidden = filter.hidden = cards.every(card => card.hidden);
-      grid.classList.toggle("is-filtered", band > 1);
+      grid.classList.toggle("is-filtered", grid.dataset.theme !== "free" && (!!range[0] || range[1] !== last));
       grid.append(...cards.sort((a,b) => (box(a).price - box(b).price) * (descending ? -1 : 1)));
     }
     updatePrice();
@@ -222,14 +277,16 @@ window.initShadropCases = function () {
     jump(sections.find(s => !s.title.hidden).title);
   }
   sort.onclick = () => {
-    draftBand = band;
+    draft = [...selected];
     draftOrder = descending;
+    updatePrice();
     renderPrices();
     openPicker(false);
   };
+  reset.onclick = () => { draft = [...full]; draftOrder = false; renderPrices(); };
   [...order.children].forEach((btn,i) => btn.onclick = () => { draftOrder = !!i; renderPrices(); });
-  apply.onclick = () => { picker.close(); setPrice(draftBand, draftOrder); };
-  clear.onclick = () => setPrice(0,descending);
+  apply.onclick = () => { picker.close(); setPrice(draft, draftOrder); };
+  clear.onclick = () => setPrice(full,descending);
   document.addEventListener("currency:changed", updatePrice);
   document.addEventListener("rates:updated", updatePrice);
 
@@ -266,7 +323,7 @@ window.initShadropCases = function () {
     for (const {group,title} of sections) {
       if (found(group.name) || (group.id === "telegram" && found("телеграм"))) themes.append(button(group.name, () => {
         picker.close();
-        if (title.hidden) setPrice(0, descending);
+        if (title.hidden) setPrice(full, descending);
         jump(title);
       }));
     }
