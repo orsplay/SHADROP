@@ -61,8 +61,9 @@
     if(reward.permille!=null)line("Доля модели",(reward.permille/10).toLocaleString("ru-RU")+"%");
     if(reward.stars)line("Сумма",balanceAmount(node("b",""),reward.value));
     else line("Стоимость",money(reward.value));
+    const weight = box.rub ? box.rewards.find(r=>r.code===reward.code).weight / 30 : reward.weight;
     line(box.id==="friendsbox"?"Шанс при выборе приза":"Шанс выпадения",
-      (reward.weight/1000).toLocaleString("ru-RU",{maximumFractionDigits:4})+"%");
+      weight ? (weight/1000).toLocaleString("ru-RU",{maximumFractionDigits:6})+"%" : "Нет курса");
     document.body.append(dialog);
     dialog.showModal();
   }
@@ -293,7 +294,7 @@
       ...(r.stars?{name:"На баланс",image:window.ShadropCurrency.icon()}:{}),
       tier:window.ShadropGifts.getRarityInfo(r.value,r.stars?"balance":r.collection?"nft":"regular")}));
     let count=1;
-    const view={refresh};
+    const view={refresh,config};
     clearInterval(current?.timer);
     current=view;
     let panel=find(".cx-free");
@@ -316,10 +317,14 @@
     }
     function refresh(){
       if(config.free){view.freeButton(open);return}
-      const price=config.price*count;
-      find(".cx-total").replaceChildren(money(price));
-      open.disabled=opening;
-      open.textContent=opening?"Открываем…":"Открыть кейс";
+      const total=find(".cx-total");
+      if (config.price == null) {
+        total.textContent="Нет актуального курса";
+      } else {
+        total.replaceChildren(window.ShadropCurrency.money(config.price*count,"",!!config.rub));
+      }
+      open.disabled=opening||config.price==null;
+      open.textContent=opening?"Открываем…":config.price==null?"Ждём курс":"Открыть кейс";
       for(const b of controls.children){
         b.disabled=opening;
         b.setAttribute("aria-pressed",String(+b.textContent===count));
@@ -338,7 +343,9 @@
       list.replaceChildren();
       for(const item of items){
         const b=node("button","cx-result");
-        b.append(art(item.image),node("b","",item.name),money(item.price),node("span","","›"));
+        const icon=art(item.stars?window.ShadropCurrency.icon():item.image);
+        if(item.stars)icon.dataset.unit=window.ShadropCurrency.code;
+        b.append(icon,node("b","",item.name),money(item.stars?item.value:item.price),node("span","","›"));
         b.onclick=()=>window.ShadropInventory.giftDialog(document.body,item,gift=>{
           result.close();
           window.openGiftUpgrade(gift);
@@ -346,31 +353,33 @@
         list.append(b);
       }
       if(!items.length)result.close();
-      result.querySelector("h2").textContent=items.length===1?"Ваш подарок":"Ваши подарки · "+items.length;
+      result.querySelector("h2").textContent=items.some(i=>i.stars)?"Выигрыши · "+items.length:items.length===1?"Ваш подарок":"Ваши подарки · "+items.length;
     }
     function syncItems(){
-      const ids=view.ids;
-      if(ids)showResults(ids.map(gid=>window.ShadropProfileData.state.items.find(g=>g.gift_id===gid)).filter(Boolean));
+      if(view.prizes)showResults(view.prizes.map(p=>p.stars
+        ? rewards.find(r=>r.code===p.code)
+        : window.ShadropProfileData.state.items.find(g=>g.gift_id===p.gift_id)).filter(Boolean));
     }
     view.sync=syncItems;
     open.onclick=async()=>{
-      if(opening||!wallet.getUser())return;
+      if(opening||!wallet.getUser()||config.price==null)return;
       if(view.retry?.())return;
       const key="case:"+wallet.getUser().id+":"+id+":"+count;
       const retry=sessionStorage.getItem(key);
-      if(!retry&&wallet.getBalance()<config.price*count){
+      const cost=Math.round(config.price*3)*count;
+      if(!retry&&Math.round(wallet.getBalance()*3)<cost){
         shortage(wallet.getBalance(),config.price*count);
         return;
       }
       const request=retry||crypto.randomUUID();
       sessionStorage.setItem(key,request);
       opening=true;view.busy=true;
-      view.ids=null;
+      view.prizes=null;
       if(id!=="friendsbox")reset();
       refresh();
       if(id!=="friendsbox")charge(stage,view);
       try{
-        const data=config.free?await wallet.openFreeCase({slug:id,request}):await wallet.openCases({slug:id,quantity:count,cost:config.price*count*3,request});
+        const data=config.free?await wallet.openFreeCase({slug:id,request}):await wallet.openCases({slug:id,quantity:count,cost,request});
         if(config.free){
           if(current===view)view.accept(data);
           if(!data.prizes){sessionStorage.removeItem(key);if(current===view)stage.classList.remove("charging");return}
@@ -384,11 +393,11 @@
           if(current!==view||root.closest("[hidden]"))return;
         }
         reset();
-        if(winners[0].stars){
+        if(winners.length===1&&winners[0].stars){
           window.ShadropInventory.giftDialog(document.body,winners[0]);
           return;
         }
-        view.ids=data.prizes.map(p=>p.gift_id);
+        view.prizes=data.prizes;
         syncItems();
         if(current===view&&!root.closest("[hidden]")&&!document.querySelector("dialog[open]")&&find(".cx-result")){
           if(count===1)find(".cx-result").click();
@@ -397,7 +406,11 @@
       }catch(error){
         if(current===view&&stage.classList.contains("rolling"))reset();
         if(current===view)stage.classList.remove("charging");
-        if(current===view && error.message==="funds")shortage(wallet.getBalance(),config.price*count);
+        if(config.rub && error.message==="catalog"){
+          sessionStorage.removeItem(key);
+          document.dispatchEvent(new Event("rates:refresh"));
+          if(current===view)status.textContent="Курс изменился. Проверьте стоимость перед открытием.";
+        } else if(current===view && error.message==="funds")shortage(wallet.getBalance(),config.price*count);
         else if(current===view)status.textContent="Не удалось получить результат. Повторите запрос.";
       }finally{
         opening=false;view.busy=false;
@@ -407,5 +420,10 @@
     controls.scrollLeft=0;
     reset();refresh();
   };
+  document.addEventListener("cases:quoted",()=>{
+    if(!current?.config.rub)return;
+    document.querySelector("dialog.cx-details[open]")?.close();
+    if(!current.busy)current.refresh();
+  });
   document.addEventListener("wallet:ready",()=>{current?.refresh();current?.sync();if(!current?.busy)current?.load?.()});
 })();

@@ -273,6 +273,9 @@
   object-fit:cover;
   mask-image:linear-gradient(#000 26%,#000d 48%,#0005 76%,transparent);
 }
+.cases-grid[data-theme="change"] {
+  --edge:#24bc94;--tint:#11454a;
+}
 .cases-grid[data-theme="duo"] {
   --edge:#5059d7;--tint:#233064;
 }

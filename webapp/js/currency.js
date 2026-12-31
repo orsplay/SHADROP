@@ -20,7 +20,7 @@
     el.dataset.money=n;
     el.dataset.prefix=prefix;
     el.textContent=prefix+(el.hasAttribute("data-precise")
-      ? convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3})
+      ? (n*units[code][2]/100).toLocaleString("ru-RU",{maximumFractionDigits:el.dataset.precise==="case" && code==="RUB"?2:3})
       : value(n));
     return el;
   };
@@ -36,9 +36,10 @@
     document.querySelectorAll("[data-money]").forEach(el=>bind(el,+el.dataset.money,el.dataset.prefix));
     updateIcons();
   }
-  function money(n,prefix=""){
+  function money(n,prefix="",precise=false){
     const node=document.createElement("span");
     node.className="sd-number";
+    if(precise===true)node.dataset.precise="case";
     bind(node,n,prefix);
     const img=new Image();
     img.src=icon(); img.dataset.unit=code; img.className="pf-star"; img.alt=units[code][0];
@@ -68,20 +69,21 @@
     if(loading||document.hidden)return;
     loading=true;
     const start=Date.now();
-    let prices=null;
+    let prices=null,changeCases=null;
     try{
       const response=await fetch("https://reofdidwevzyzxnemwuh.supabase.co/functions/v1/shadrop-player?rates=1",{
         cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(8000)
       });
       if(!response.ok)throw Error();
-      const {tonMicro,rub,ttl,starMicro}=await response.json();
+      const {tonMicro,rub,ttl,starMicro,changeCases:quotes}=await response.json();
       if(starMicro!==15000)throw Error();
+      if(Number.isFinite(rub)&&rub>0)changeCases=quotes;
       prices={tonMicro:Number.isSafeInteger(tonMicro)&&tonMicro>0?tonMicro:null,
         expires:start+Math.min(ttl,300000),rub:Number.isFinite(rub)&&rub>0?rub:null};
     }catch{ /* Unavailable currencies stay disabled until a fresh response arrives. */ }
     finally{loading=false;}
     changeCurrency(render,prices);
-    document.dispatchEvent(new Event("rates:updated"));
+    document.dispatchEvent(new CustomEvent("rates:updated",{detail:{changeCases}}));
   }
   function mount(modal,render){
     const find=selector=>modal.querySelector(selector);

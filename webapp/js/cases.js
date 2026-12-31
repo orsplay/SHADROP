@@ -119,6 +119,12 @@ window.initShadropCases = function () {
     }
   }
 
+  function priceTag(box) {
+    if (box.free) return "Бесплатно";
+    if (box.price == null) return "Нет курса";
+    return ShadropCurrency.money(box.price,"",!!box.rub);
+  }
+
   for (const group of window.SHADROP_CASE_COLLECTIONS) {
     const title = element("h2");
     title.className = "cases-category-title";
@@ -148,7 +154,7 @@ window.initShadropCases = function () {
       const box = window.SHADROP_CASES[id];
       boxes.push(box);
       for (const reward of box.rewards) {
-        if (reward.stars || !reward.weight) continue;
+        if (reward.stars || (!reward.weight && !box.rub)) continue;
         const name = reward.collection || reward.name;
         if (!gifts.has(name)) gifts.set(name, {name, image:reward.image, boxes:new Set()});
         gifts.get(name).boxes.add(box);
@@ -157,7 +163,7 @@ window.initShadropCases = function () {
       card.dataset.case = id;
       card.querySelector(".case-card__image").append(window.shadropCaseArt(box, true));
       card.querySelector(".case-card__name").textContent = box.free ? box.name : box.name.toUpperCase();
-      card.querySelector(".case-card__price").append(box.free ? "Бесплатно" : ShadropCurrency.money(box.price));
+      card.querySelector(".case-card__price").append(priceTag(box));
       grid.append(card);
       visibility.observe(card);
     }
@@ -200,18 +206,15 @@ window.initShadropCases = function () {
   };
 
   // Snap both handles to prices that exist in the catalog.
-  const sorted = [...boxes].sort((a,b) => a.price - b.price);
-  const steps = [...new Set(sorted.map(box => box.price))];
-  const last = steps.length - 1;
+  const sorted = boxes.slice();
+  let steps = [], last, full, selected, draft, descending = false, draftOrder;
   const presets = [[0,0],[1,99],[100,499],[500,999],[1000,Infinity]];
   const rail = prices.querySelector(".cases-range");
   const handles = [...rail.querySelectorAll("input")];
   const previews = prices.querySelectorAll(".cases-bounds strong");
   const reset = prices.querySelector(".cases-reset");
   const amount = n => ShadropCurrency.convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3});
-  const full = [0,last];
-  let selected = full, draft, descending = false, draftOrder;
-  const inPriceRange = (box,[low,high]) => steps[low] <= box.price && box.price <= steps[high];
+  const inPriceRange = (box,[low,high]) => box.price == null ? !low && high === last : steps[low] <= box.price && box.price <= steps[high];
 
   function priceText(text) {
     const label = element("span",text);
@@ -228,18 +231,38 @@ window.initShadropCases = function () {
     return priceText(amount(presets[i][0]) + " – " + amount(presets[i+1][0]));
   }
   const shortcuts = presets.map(([min,max],i) => {
-    const low = steps.findIndex(n => n >= min);
-    const high = steps.findLastIndex(n => n <= max);
-    const btn = button("", () => {
-      draft = [low,high];
+    const item = {i,min,max};
+    item.btn = button("", () => {
+      draft = [item.low,item.high];
       renderPrices();
     });
-    btn.hidden = low < 0 || low > high;
-    bands.append(btn);
-    return {btn, low, high, i};
+    bands.append(item.btn);
+    return item;
   });
+  function indexPrices() {
+    const old = steps;
+    sorted.sort((a,b) => a.price - b.price);
+    steps = [...new Set(sorted.map(box => box.price).filter(n => n != null))];
+    last = steps.length - 1;
+    full = [0,last];
+    const remap = range => {
+      if (!range) return full;
+      const lo = steps.findIndex(n => n >= old[range[0]]);
+      const hi = steps.findLastIndex(n => n <= old[range[1]]);
+      return lo < 0 || hi < lo ? full : [lo,hi];
+    };
+    selected = remap(selected);
+    draft = remap(draft);
+    for (const handle of handles) handle.max = last;
+    for (const item of shortcuts) {
+      item.low = steps.findIndex(n => n >= item.min);
+      item.high = steps.findLastIndex(n => n <= item.max);
+      item.btn.hidden = item.low < 0 || item.low > item.high;
+    }
+  }
+  indexPrices();
   function renderPrices() {
-    const list = sorted.filter(box => inPriceRange(box,draft));
+    const list = sorted.filter(box => box.price != null && inPriceRange(box,draft));
     handles.forEach((handle,i) => {
       const box = i ? list.at(-1) : list[0];
       handle.value = draft[i];
@@ -266,7 +289,6 @@ window.initShadropCases = function () {
     renderPrices();
   }
   handles.forEach((handle,i) => {
-    handle.max = last;
     handle.oninput = () => moveHandle(i,handle.valueAsNumber);
   });
   // Taps between the two native thumbs move the closer one.
@@ -290,7 +312,7 @@ window.initShadropCases = function () {
     for (const {btn,i} of shortcuts) btn.replaceChildren(presetLabel(i));
     if (picker.open && !prices.hidden) renderPrices();
   }
-  function setPrice(range, reverse) {
+  function setPrice(range, reverse, navigate = true) {
     selected = range;
     descending = reverse;
     for (const {title, grid, filter} of sections) {
@@ -299,11 +321,11 @@ window.initShadropCases = function () {
       for (const card of cards) card.hidden = !inPriceRange(box(card),range);
       title.hidden = grid.hidden = filter.hidden = cards.every(card => card.hidden);
       grid.classList.toggle("is-filtered", grid.dataset.theme !== "free" && (!!range[0] || range[1] !== last));
-      grid.append(...cards.sort((a,b) => (box(a).price - box(b).price) * (descending ? -1 : 1)));
+      if (navigate) grid.append(...cards.sort((a,b) => (box(a).price - box(b).price) * (descending ? -1 : 1)));
     }
     updatePrice();
     fadeEdges();
-    jump(sections.find(s => !s.title.hidden).title);
+    if (navigate) jump(sections.find(s => !s.title.hidden).title);
   }
   sort.onclick = () => {
     draft = [...selected];
@@ -318,6 +340,15 @@ window.initShadropCases = function () {
   clear.onclick = () => setPrice(full,descending);
   document.addEventListener("currency:changed", updatePrice);
   document.addEventListener("rates:updated", updatePrice);
+  document.addEventListener("cases:quoted", () => {
+    indexPrices();
+    for (const card of page.querySelectorAll('[data-theme="change"] .case-card')) {
+      card.querySelector(".case-card__price").replaceChildren(priceTag(window.SHADROP_CASES[card.dataset.case]));
+    }
+    setPrice(selected,descending,false);
+    if (picker.open && !search.hidden) findCases();
+    followScroll();
+  });
 
   function showCases(list) {
     const rows = element("div");
@@ -328,7 +359,7 @@ window.initShadropCases = function () {
         window.openShadropCase(box.id);
       });
       row.append(window.shadropCaseArt(box, true), element("b",box.name),
-        box.free ? "Бесплатно" : ShadropCurrency.money(box.price));
+        priceTag(box));
       rows.append(row);
     }
     matches.append(rows);

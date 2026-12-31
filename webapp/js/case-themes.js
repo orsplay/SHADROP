@@ -3712,6 +3712,7 @@
     {"code":"nft_5832279504491381684_5355183967337230350","name":"Anonymous","collection":"Resistance Dog","image":"catalog_export/Resistance_Dog/models/Anonymous.webp","value":55000,"permille":9}
   ];
   const sections = [
+    {"id":"change","name":"На халяву","cases":["change10","change25","change45","change70","change99"]},
     {"id":"duo","name":"50/50","cases":["rosecake","launchgift","ringbloom","icecandle","flamestar","popbunny","cookieberry","basketbloom","witchpot","shroombroom","tierecord","cauldron","hatshoes","petalcharm","orbrose","lovegenie","rabbithelm","charmring","heartband","skullwatch"]},
     {"id":"sports","name":"Спорт","cases":["matchday","fastlane","chess","racket","waves","flexgym","octagon","derby","podium"]},
     {"id":"food","name":"Еда","cases":["snack","picnic","ramen","sushi","fruits","chili","brew","bakery","feast"]},
@@ -3731,6 +3732,12 @@
   ];
   // Retired pair metadata stays available for order history. Only sections list playable cases.
   const cases = [
+    // Ruble cases get their price in thirds and 3,000,000 ticket weights from shadrop_rates.
+    {"id":"change10","name":"Монетка","shell":"vault","hue":159,"color":"#4efbc2","rub":10,"cover":[240,1411,2700,3102,683],"drops":[[2,0],[55,0],[0,0],[16,0],[1,0],[17,0],[56,0],[682,0],[4,0],[57,0],[95,0],[2183,0],[683,0],[240,0],[277,0],[2700,0],[208,0],[348,0],[349,0],[350,0],[786,0],[1010,0],[1362,0],[1761,0],[1938,0],[2159,0],[2290,0],[2291,0],[2292,0],[2352,0],[2514,0],[2515,0],[2516,0],[2517,0],[2518,0],[2800,0],[2985,0],[3128,0],[3674,0],[2610,0],[2293,0],[212,0],[353,0],[354,0],[2294,0],[3198,0],[3232,0],[3410,0],[2519,0],[3338,0],[2520,0],[691,0],[2187,0],[3102,0],[1411,0],[267,0]]},
+    {"id":"change25","name":"Карусель","shell":"bunny","hue":345,"color":"#ff679f","rub":25,"cover":[3267,2396,3153,2471,3463],"drops":[[2,0],[55,0],[0,0],[16,0],[1,0],[17,0],[56,0],[682,0],[4,0],[57,0],[95,0],[1610,0],[1060,0],[3288,0],[3086,0],[3463,0],[892,0],[1910,0],[1062,0],[3267,0],[2438,0],[2489,0],[3188,0],[3504,0],[136,0],[525,0],[1064,0],[1066,0],[1067,0],[1360,0],[1911,0],[1937,0],[2330,0],[2469,0],[3090,0],[3189,0],[3190,0],[3191,0],[3505,0],[3506,0],[3507,0],[3508,0],[3509,0],[3562,0],[2962,0],[2471,0],[1070,0],[3292,0],[653,0],[249,0],[356,0],[2396,0],[663,0],[1611,0],[3153,0],[3201,0]]},
+    {"id":"change45","name":"Счастливчик","shell":"magic","hue":208,"color":"#76ff61","rub":45,"cover":[2856,1743,2860,2618,3225],"drops":[[2,0],[55,0],[0,0],[16,0],[1,0],[17,0],[56,0],[682,0],[4,0],[57,0],[95,0],[2377,0],[3225,0],[459,0],[2853,0],[2379,0],[3226,0],[170,0],[426,0],[464,0],[722,0],[1328,0],[1358,0],[1442,0],[1912,0],[1913,0],[1914,0],[1915,0],[2075,0],[2157,0],[2160,0],[2387,0],[2415,0],[2443,0],[2461,0],[2654,0],[2656,0],[2657,0],[2658,0],[2659,0],[2661,0],[2751,0],[2755,0],[2854,0],[3578,0],[3579,0],[3580,0],[3585,0],[2856,0],[1633,0],[2858,0],[2860,0],[2864,0],[2618,0],[1743,0],[3667,0]]},
+    {"id":"change70","name":"Американские горки","shell":"play","hue":35,"color":"#f578ff","rub":70,"cover":[2101,1131,148,283,2167],"drops":[[2,0],[55,0],[0,0],[16,0],[1,0],[17,0],[56,0],[682,0],[4,0],[57,0],[95,0],[486,0],[276,0],[488,0],[2101,0],[1131,0],[283,0],[490,0],[98,0],[281,0],[282,0],[489,0],[491,0],[493,0],[621,0],[622,0],[623,0],[1011,0],[1130,0],[1183,0],[2319,0],[284,0],[624,0],[3607,0],[286,0],[8,0],[2335,0],[2448,0],[3022,0],[2167,0],[2258,0],[1239,0],[289,0],[290,0],[1132,0],[1133,0],[658,0],[148,0],[291,0],[627,0],[625,0],[626,0],[1240,0],[1241,0],[2114,0],[498,0]]},
+    {"id":"change99","name":"Денежный дождь","shell":"elite","hue":9,"color":"#ffcc42","rub":99,"cover":[273,2297,3029,91,3616],"drops":[[2,0],[55,0],[0,0],[16,0],[1,0],[17,0],[56,0],[682,0],[4,0],[57,0],[95,0],[1148,0],[1150,0],[1152,0],[1555,0],[2185,0],[2576,0],[790,0],[352,0],[2186,0],[2578,0],[1397,0],[1556,0],[563,0],[2295,0],[2297,0],[357,0],[1154,0],[1155,0],[1579,0],[1939,0],[2222,0],[2296,0],[2580,0],[215,0],[1156,0],[1941,0],[358,0],[359,0],[795,0],[1557,0],[1103,0],[1669,0],[500,0],[930,0],[1157,0],[219,0],[1563,0],[2303,0],[2304,0],[808,0],[91,0],[1946,0],[3029,0],[273,0],[3616,0]]},
     {"id":"rosecake","name":"Торт или роза","price":39,"hue":0,"color":"#ff6074","shell":"duo","cover":[1,0],"drops":[[0,50000],[1,50000]]},
     {"id":"warmheart","name":"Мишка или печенье","price":275,"hue":39,"color":"#ffae56","shell":"duo","cover":[2,3],"drops":[[2,50000],[3,50000]]},
     {"id":"blades","name":"Алмаз или меч","price":475,"hue":166,"color":"#8ed8ff","shell":"duo","cover":[4,5],"drops":[[4,50000],[5,50000]]},
@@ -3947,4 +3954,30 @@
     };
   }
   window.SHADROP_CASE_COLLECTIONS.splice(1,0,...sections);
+
+  const change = sections.find(group => group.id === "change").cases.map(id => window.SHADROP_CASES[id]);
+  for (const box of change) {
+    box.price = null;
+    box.rewards.unshift(...[1,2,3,5,10].map(value => ({
+      code:"stars_"+value, value, stars:true, name:"На баланс", image:"assets/icons/telegram-star.png", weight:0
+    })));
+  }
+  if (typeof document !== "undefined") document.addEventListener("rates:updated", event => {
+    let changed = false;
+    for (const box of change) {
+      const quote = event.detail?.changeCases?.[box.id];
+      const weights = quote?.weights;
+      const valid = Number.isSafeInteger(quote?.thirds) && quote.thirds > 0 &&
+        Array.isArray(weights) && weights.length === box.rewards.length &&
+        weights.every(w => Number.isSafeInteger(w) && w > 0) &&
+        weights.reduce((s,w) => s+w,0) === 3000000 &&
+        weights.reduce((s,w,i) => s+w*box.rewards[i].value,0) === 980000*quote.thirds;
+      const price = valid ? quote.thirds/3 : null;
+      if (price === box.price) continue;
+      box.price = price;
+      box.rewards.forEach((reward,i) => { reward.weight = valid ? weights[i] : 0; });
+      changed = true;
+    }
+    if (changed) document.dispatchEvent(new Event("cases:quoted"));
+  });
 }
