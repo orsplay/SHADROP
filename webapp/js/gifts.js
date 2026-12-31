@@ -31,10 +31,16 @@
             min: 0,
             max: 99
         },
+        uncommon: {
+            name: "Коммон",
+            color: "#54BFFF",
+            min: 100,
+            max: 649
+        },
         rare: {
             name: "Редкая",
-            color: "#429BFF",
-            min: 100,
+            color: "#42DA8A",
+            min: 650,
             max: 900
         },
         epic: {
@@ -45,19 +51,19 @@
         },
         mythic: {
             name: "Мифическая",
-            color: "#FF4FC3",
+            color: "#FF4141",
             min: 2801,
             max: 5000
         },
         legendary: {
             name: "Легендарная",
-            color: "#FF4141",
+            color: "#FFCD00",
             min: 5001,
             max: 9000
         },
         exotic: {
             name: "Экзотическая",
-            color: "#FFCD00",
+            color: "#2BEBD4",
             min: 9001,
             max: Infinity
         },
@@ -82,7 +88,6 @@
 
     function getRarity(price, type = "nft") {
 
-        if (type === "regular") return "common";
         if (type === "base") return "none";
 
         if (
@@ -94,6 +99,7 @@
         }
 
         if (price <= 99) return "common";
+        if (price < 650) return "uncommon";
         if (price <= 900) return "rare";
         if (price <= 2800) return "epic";
         if (price <= 5000) return "mythic";
@@ -423,11 +429,12 @@
             none: 0,
             unknown: 0,
             common: 1,
-            rare: 2,
-            epic: 3,
-            mythic: 4,
-            legendary: 5,
-            exotic: 6
+            uncommon: 2,
+            rare: 3,
+            epic: 4,
+            mythic: 5,
+            legendary: 6,
+            exotic: 7
         };
 
         switch (sort) {

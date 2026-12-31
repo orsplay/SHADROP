@@ -5,11 +5,12 @@
 
 :root {
     --gift-common: #9299A8;
-    --gift-rare: #429BFF;
+    --gift-uncommon: #54BFFF;
+    --gift-rare: #42DA8A;
     --gift-epic: #A855F7;
-    --gift-mythic: #FF4FC3;
-    --gift-legendary: #FF4141;
-    --gift-exotic: #FFCD00;
+    --gift-mythic: #FF4141;
+    --gift-legendary: #FFCD00;
+    --gift-exotic: #2BEBD4;
     --gift-unknown: #9299A8;
 }
 
@@ -18,6 +19,10 @@
 
 .sd-gift-card[data-rarity="common"] {
     --gift-color: var(--gift-common);
+}
+
+.sd-gift-card[data-rarity="uncommon"] {
+    --gift-color: var(--gift-uncommon);
 }
 
 .sd-gift-card[data-rarity="rare"] {

@@ -1715,9 +1715,9 @@ body :is(
 :is(button, a, [tabindex], [role="button"]):focus:not(:focus-visible) {
   outline:none;
 }
-:is(input, textarea, [contenteditable]):focus { caret-color:#ffcd00; }
+:is(input, textarea, [contenteditable]):focus { caret-color:currentColor; }
 :where(button, a, [tabindex], [role="button"], select):focus-visible {
-  outline:2px solid #ffcd00;
+  outline:2px solid #b6c3db;
   outline-offset:-2px;
 }
 
@@ -1737,7 +1737,7 @@ body [contenteditable]:not([contenteditable="false"]) * {
   -webkit-user-select:text;
   user-select:text;
 }
-::selection { background:#ffcd0040; color:inherit; }
+::selection { background:#91a6cb55; color:inherit; }
 
 .web-browser { --telegram-space: 0px; }
 html.web-browser, html.web-browser body, html.web-browser .screen:has(> #upgradePageContainer:not([hidden])) {

@@ -209,8 +209,12 @@
     --rarity-color: #9299A8;
 }
 
+.upgrade-page [data-rarity="uncommon"] {
+    --rarity-color: #54BFFF;
+}
+
 .upgrade-page [data-rarity="rare"] {
-    --rarity-color: #429BFF;
+    --rarity-color: #42DA8A;
 }
 
 .upgrade-page [data-rarity="epic"] {
@@ -218,15 +222,15 @@
 }
 
 .upgrade-page [data-rarity="mythic"] {
-    --rarity-color: #FF4FC3;
-}
-
-.upgrade-page [data-rarity="legendary"] {
     --rarity-color: #FF4141;
 }
 
-.upgrade-page [data-rarity="exotic"] {
+.upgrade-page [data-rarity="legendary"] {
     --rarity-color: #FFCD00;
+}
+
+.upgrade-page [data-rarity="exotic"] {
+    --rarity-color: #2BEBD4;
 }
 
 .upgrade-page [data-rarity="unknown"] {
@@ -2077,7 +2081,7 @@
     border:none; border-radius:13px; padding:12px; color:white; background:#252936;
 }
 .stake-form [data-stake-close] { padding:0; font-size:22px; }
-.stake-form input { width:100%; font:700 22px var(--button); outline-color:#ffcd00; }
+.stake-form input { width:100%; font:700 22px var(--button); outline-color:#b6c3db; }
 .stake-options { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
 .stake-form [data-credit], .stake-wallet b { color:var(--yellow); }
 .stake-form p { font-size:12px; line-height:1.45; color:#b8bfcc; margin:0; }

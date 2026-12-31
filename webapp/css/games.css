@@ -554,7 +554,7 @@
   .sd-game:enabled, .sd-game:enabled::before { transition: none; }
   .sd-game:enabled:is(:active, .is-pressed) { transform: none; }
 }
-.sd-game:focus-visible { outline: 2px solid var(--yellow); }
+.sd-game:focus-visible { outline: 2px solid #b6c3db; }
 
 /* ========================================
    ЧИСЛОВЫЕ ЗНАЧЕНИЯ

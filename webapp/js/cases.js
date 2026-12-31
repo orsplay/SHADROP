@@ -11,9 +11,7 @@ window.shadropCaseArt = function (box, lazy = false) {
     art.append(img);
   };
   add(box.image.replace(".webp", "-shell.webp"));
-  const cover = lazy && box.id === "dailybox"
-    ? [6,5,9,7,8].map(i => box.rewards[i].code) : box.cover;
-  for (const code of cover) add(box.rewards.find(r => r.code === code).image);
+  for (const code of box.cover) add(box.rewards.find(r => r.code === code).image);
   return art;
 };
 

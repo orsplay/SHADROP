@@ -1,5 +1,4 @@
 (() => {
-  const tones=["#95a2b9","#43dfaa","#439aff","#ab77ff","#ff6199","#ffbd3d"];
   let current, opening=false;
   const money=n=>window.ShadropCurrency.money(n);
   function shortage(balance, cost){
@@ -48,8 +47,9 @@
       dialog.append(row);
     };
     if(reward.collection)line("Модель",reward.name);
-    const rarity=window.ShadropGifts?.getRarityInfo(reward.value,reward.collection?"nft":"regular");
-    line("Редкость SHADROP",rarity?.name||"Обычная");
+    const rarity=node("b","",reward.tier.name);
+    rarity.style.color=reward.tier.color;
+    line("Редкость SHADROP",rarity);
     if(reward.permille!=null)line("Доля модели",(reward.permille/10).toLocaleString("ru-RU")+"%");
     line("Стоимость",money(reward.value));
     line(box.id==="friendsbox"?"Шанс при выборе приза":"Шанс выпадения",
@@ -140,7 +140,7 @@
 
   function card(reward,box){
     const el=window.ShadropGiftsUI.createGiftCard({
-      ...reward,price:reward.value,type:reward.collection?"nft":"regular",rarity_color:reward.tone
+      ...reward,price:reward.value,type:reward.collection?"nft":"regular",rarity:reward.tier.key,rarity_color:reward.tier.color
     });
     el.classList.add("cx-card");
     if(box){
@@ -176,7 +176,7 @@
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
     const rewards=config.rewards.map(r=>({...r,
       ...(id==="friendsbox"&&r.collection==="Vice Cream"?{name:"Любая модель",anyModel:true,permille:null}:{}),
-      tone:tones[[100,650,1600,3500,8000].filter(min=>r.value>=min).length]}));
+      tier:window.ShadropGifts.getRarityInfo(r.value,r.collection?"nft":"regular")}));
     let count=1;
     const view={refresh};
     clearInterval(current?.timer);
