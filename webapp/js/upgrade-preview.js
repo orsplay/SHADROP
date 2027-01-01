@@ -149,7 +149,7 @@
     const maxButton=find(".up-max"), giftMode=find(".up-gifts");
     const steps=stakeBar.querySelectorAll(".up-step");
     for(const step of steps)step.onclick=()=>changeStake((units(cashStake())+Number(step.dataset.step))/3);
-    const cashStake=()=>gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0;
+    const cashStake=()=>gifts[0]?.type==="balance"?gifts[0].price:0;
     function paintStake(reset=false){
       const amount=cashStake();
       slider.max=units(available());
@@ -177,11 +177,7 @@
     }
     function changeStake(amount){
       if(spinning||!Number.isFinite(amount)||amount<0||amount>available())return;
-      const source=gifts[0];
-      const ids=source?.ids||[source?.id];
-      const items=source&&source.type!=="balance"?window.ShadropProfileData.state.items.filter(g=>ids.includes(g.id)):[];
-      if(items.length&&items.length!==ids.length)return;
-      selectItems(items,amount);
+      if(amount||cashStake())selectItems([],amount);
     }
     slider.oninput=()=>{
       const raw=Number(slider.value)/3;
@@ -330,7 +326,7 @@
               if(ids.has(gift.id))ids.delete(gift.id);
               else if(ids.size<100)ids.add(gift.id);
               const list=window.ShadropProfileData.state.items.filter(g=>ids.has(g.id));
-              selectItems(list,cashStake());
+              selectItems(list);
             });
             tile.dataset.itemId=gift.id;
             owned.append(tile);
@@ -375,15 +371,23 @@
       if(active&&active.type!=="balance")for(const id of active.ids||[active.id])selected.add(id);
       const current=()=>window.ShadropProfileData.state.items.filter(g=>selected.has(g.id));
       function sync(){
-        const list=current();
         const amount=validateAmount(field,choose);
-        const total=list.reduce((sum,g)=>sum+g.price,amount);
+        if(amount>0&&selected.size){
+          selected.clear();
+          for(const node of panel.querySelectorAll("[data-owned]"))node.setAttribute("aria-pressed","false");
+        }
+        const total=selected.size?current().reduce((sum,g)=>sum+g.price,0):amount;
         choose.disabled=!(total>0);
       }
       for(const gift of items){
         const card=window.ShadropInventory.card(gift,()=>{
           if(selected.has(gift.id))selected.delete(gift.id);
-          else if(selected.size<100)selected.add(gift.id);
+          else if(selected.size<100){
+            selected.add(gift.id);
+            writeStake(0);
+            slider.value=0;
+            track(0);
+          }
           card.setAttribute("aria-pressed",selected.has(gift.id));
           sync();
         });
@@ -403,17 +407,16 @@
       sync();
     }
 
-    function selectItems(list,extra=0){
+    function selectItems(list,amount=0){
         if(!list.length){
-          if(extra)return select(0,{type:"balance",name:unit.name,price:extra,rarity_color:"#ffcd00",image:unit.icon()});
+          if(amount)return select(0,{type:"balance",name:unit.name,price:amount,rarity_color:"#ffcd00",image:unit.icon()});
           gifts.fill(null);activeMultiplier=null;cards.forEach(displayGift);update();return;
         }
-        if(list.length===1 && !extra)return select(0,list[0]);
-        const price=exact(list.reduce((sum,g)=>sum+g.price,extra));
-        if(list.length===1)return select(0,{...list[0],extra,price,name:list[0].name+" + "+inputAmount(extra)});
+        if(list.length===1)return select(0,list[0]);
+        const price=exact(list.reduce((sum,g)=>sum+g.price,0));
         const n=list.length;
         const word={one:"подарок",few:"подарка",many:"подарков"}[new Intl.PluralRules("ru").select(n)];
-        select(0,{...list[0],extra,price,ids:list.map(g=>g.id),stickers:list.slice(0,3),
+        select(0,{...list[0],price,ids:list.map(g=>g.id),stickers:list.slice(0,3),
           collection:"",name:n+" "+word});
     }
     inventory.addEventListener("upgrade:open",drawInventory);
@@ -442,7 +445,7 @@
     }
     find(".stake-open").addEventListener("click", openStake);
     function setReward(price, preset = null) {
-      if (!gifts[0] || gifts[0].ids || spinning || !Number.isSafeInteger(units(price)) ||
+      if (!gifts[0] || spinning || !Number.isSafeInteger(units(price)) ||
           price <= gifts[0].price || price > maxReward()) return;
       price=exact(price);
       if(price<=gifts[0].price)return;
@@ -453,17 +456,12 @@
       if(!gifts[0]||spinning)return;
       if(browser.open)browser.close();
       if(starMode())return editReward();
-      setReward(Math.min(maxReward(),gifts[0].price*2),2);
+      const price=firstCashPrice(gifts[0]);
+      setReward(price,price/gifts[0].price);
     };
     giftMode.onclick=()=>{
       if(!gifts[0]||spinning)return;
-      if(starMode()){
-        gifts[1]=null;
-        activeMultiplier=null;
-        displayGift(cards[1],1);
-        update();
-        return;
-      }
+      if(starMode())return pickMinimum();
       if(!desktop.matches)open(1);
       else find(".upgrade-desk section:last-child").scrollIntoView({block:"nearest",behavior:reduceMotion.matches?"instant":"smooth"});
     };
@@ -516,19 +514,19 @@
         picks.replaceChildren();
         const choices = cash ? [] : catalog.filter(g => g.image && g.price > source.price && g.price<=maxReward());
         const pool = new Set();
-        const quickCash=!source.ids;
-        const factors = cash ? [1.2,2,3,4,5,8,10,12,16,20,25,30] : [1.2,2,4,8,16,28,3,5,10,20,25,30];
+        const minimum=choices.reduce((best,g)=>!best||g.price<best.price?g:best,null);
+        const factors = cash ? [1.2,2,3,4,5,8,10,12,16,20,25,30] : [1.2,1,2,4,8,16,28,3,5,10,20,25];
         for (const x of factors) {
           const desired = x * source.price;
           let gift;
-          const money=cash||(quickCash&&x===1.2);
+          const money=cash||x===1.2;
           if(money){
-            const price=Math.max((units(source.price)+1)/3,exact(desired));
+            const price=x===1.2?firstCashPrice(source):exact(desired);
             if(price<=source.price || price>maxReward() || pool.has(price))continue;
             if(cash)pool.add(price);
             gift={name:unit.name,price,image:unit.icon()};
           }else{
-            gift = (pool.size === 5 && target && !pool.has(target) && choices.includes(target)) ? target : choices.reduce((best, g) => {
+            gift = x===1 ? minimum : (pool.size === 5 && target && !pool.has(target) && choices.includes(target)) ? target : choices.reduce((best, g) => {
               if (pool.has(g)) return best;
               return !best || Math.abs(g.price - desired) < Math.abs(best.price - desired) ? g : best;
             }, null);
@@ -557,7 +555,7 @@
             button.append(image);
             button.onclick=()=>select(1,gift);
           }
-          button.append("×"+short(ratio));
+          button.append(factorLabel(ratio));
           button.style.setProperty("--rarity-color", money?"#ffcd00":giftColor(gift));
           button.gift = gift;
           picks.append(button);
@@ -577,7 +575,7 @@
           button.onclick=()=>giftMode.click();
           picks.prepend(button);
         }else{
-          const giftsOnly=Array.from(picks.children).slice(quickCash?1:0);
+          const giftsOnly=Array.from(picks.children).slice(1);
           picks.append(...giftsOnly.sort((a,b)=>a.gift.price-b.gift.price));
         }
       }
@@ -693,7 +691,7 @@
       const ratio = valid ? target.price / source.price : 2;
       const inStars = starMode();
       const limit = inStars ? Math.min(maxReward()/source.price,Math.max(30,ratio)) : 30;
-      stars.disabled = !source || spinning || !!source.ids;
+      stars.disabled = !source || spinning;
       stars.setAttribute("aria-pressed", String(Boolean(inStars)));
       // More travel for small multipliers, then whole steps above ×2.
       range.min = 1;
@@ -701,12 +699,12 @@
       range.step = 1;
       if(inStars || document.activeElement!==range)range.value=ratio<=2?(ratio-1)*10:ratio+8;
       if(inStars)factor.replaceChildren(inputAmount(target.price), createStar());
-      else factor.textContent = "×" + short(ratio);
+      else factor.textContent = factorLabel(ratio);
       const span = range.max - range.min;
       const progress = span ? (range.value - range.min) / span : 1;
       range.style.setProperty("--range-progress", progress * 100 + "%");
       range.setAttribute("aria-label", inStars ? "Выигрыш · "+unit.name : "Подобрать цель по множителю");
-      range.setAttribute("aria-valuetext", inStars ? unit.label(target.price) : "×" + short(ratio));
+      range.setAttribute("aria-valuetext", inStars ? unit.label(target.price) : factorLabel(ratio));
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
 
       cards[0].disabled = spinning;
@@ -727,30 +725,37 @@
       const rules=wallet.getRules();
       const limited=rules.upgrade===false||(source&&((source.type!=="balance"&&rules.gift_upgrade===false)||
         source.price<(rules.stake_min??0)||source.price>(rules.stake_max??Infinity)));
-      submit.disabled=spinning||(desktop.matches&&sum.getAttribute("aria-invalid")==="true")||(source?.extra||0)>available()||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
+      submit.disabled=spinning||(desktop.matches&&sum.getAttribute("aria-invalid")==="true")||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
       submit.textContent=spinning?"УЛУЧШАЕМ…":insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
     }
 
     function select(i, gift, preset = null) {
       if (spinning || (i === 1 && !gifts[0])) return;
       if (i === 1 && (gift.price <= gifts[0].price || gift.price>maxReward())) return;
-      const wasCash=starMode();
-      if (i === 0 && gifts[1] && (units(gifts[1].price)>units(gift.price)*100 || gifts[1].price <= gift.price || (gift.ids && starMode()))) {
-        gifts[1] = null;
-        displayGift(cards[1], 1);
-      }
-      const cashMode=i===0&&gift.type==="balance"&&wasCash;
-      const multiplier=wasCash&&activeMultiplier||2;
       activeMultiplier = preset;
       gifts[i] = gift;
-      if(cashMode){
-        const price=Math.min(maxReward(),exact(gift.price*multiplier));
-        if(price>gift.price){
-          displayGift(cards[0],0);
-          return setReward(price,multiplier);
-        }
-      }
       displayGift(cards[i], i);
+      if(i===0)return pickMinimum();
+      update();
+    }
+
+    function factorLabel(ratio){
+      return ratio>1 && ratio<1.05 ? "×1+" : "×"+short(ratio);
+    }
+
+    function firstCashPrice(source){
+      return Math.max((units(source.price)+1)/3,exact(source.price*1.2));
+    }
+
+    function pickMinimum(){
+      const base=gifts[0].price, limit=maxReward();
+      let minimum=null;
+      for(const gift of catalog){
+        if(gift.image && gift.price>base && gift.price<=limit && (!minimum||gift.price<minimum.price))minimum=gift;
+      }
+      activeMultiplier=null;
+      gifts[1]=minimum;
+      displayGift(cards[1],1);
       update();
     }
 
@@ -807,7 +812,7 @@
       syncSubmit();
       if(submit.disabled)return;
       const [source,target]=gifts;
-      const params={inventory:source.type==="balance"?null:source.ids||source.id,stake:units(source.price),extra:units(source.extra||0),target:units(target.price),
+      const params={inventory:source.type==="balance"?null:source.ids||source.id,stake:units(source.price),extra:0,target:units(target.price),
         gift:starMode()?null:String(target.id)};
       const key=JSON.stringify(params);
       const request=retry?.key===key?retry.request:crypto.randomUUID();
@@ -934,10 +939,8 @@
     return {
       setCatalog(items) {
         catalog = items.filter(g => g.image && g.price > 0);
-        if(!spinning && gifts[1]?.type==="nft" && !catalog.some(g=>g.id===gifts[1].id && g.price===gifts[1].price)){
-          gifts[1]=null;
-          displayGift(cards[1],1);
-          update();
+        if(!spinning && gifts[0] && (!gifts[1] || (gifts[1].type==="nft" && !catalog.some(g=>g.id===gifts[1].id && g.price===gifts[1].price)))){
+          pickMinimum();
         }
         desk?.paint();
         lastBase = undefined;
