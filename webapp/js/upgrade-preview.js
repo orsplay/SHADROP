@@ -191,7 +191,7 @@
       track(amount);
       if(inventory.open)syncDraft();
     };
-    slider.onchange=()=>!inventory.open&&changeStake(Number(slider.value)/3);
+    slider.onchange=()=>desktop.matches&&changeStake(Number(slider.value)/3);
     maxButton.onclick=()=>{
       if(!inventory.open)return changeStake(available());
       slider.value=slider.max;
@@ -205,7 +205,7 @@
       if(inventory.open)syncDraft();
       else syncSubmit();
     };
-    sum.onchange=()=>!inventory.open&&changeStake(extra(sum));
+    sum.onchange=()=>desktop.matches&&changeStake(extra(sum));
     sum.onkeydown=e=>{
       if(e.key!=="Enter"||e.isComposing)return;
       e.preventDefault();

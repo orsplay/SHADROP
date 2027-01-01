@@ -1301,6 +1301,45 @@
     on(viewport, "resize", scheduleLayout);
     on(viewport, "scroll", scheduleLayout);
     on(page, "upgrade:leave", () => { keyboardBase = null; });
+    page.querySelectorAll(".upgrade-sheet").forEach(sheet => {
+      let pointer, startY, slide;
+      on(sheet, "pointerdown", e => {
+        if (!e.isPrimary || e.button !== 0 || slide || e.target.closest("button")) return;
+        const grip = e.target.closest(".upgrade-sheet-handle, .upgrade-sheet-header");
+        if (!grip) return;
+        e.preventDefault();
+        pointer = e.pointerId;
+        startY = e.clientY;
+        grip.setPointerCapture(pointer);
+      });
+      on(sheet, "pointermove", e => {
+        if (pointer === e.pointerId) sheet.style.translate = "0 " + Math.max(0, e.clientY - startY) + "px";
+      });
+      function release(e) {
+        if (pointer !== e.pointerId) return;
+        pointer = null;
+        const close = e.type === "pointerup" && e.clientY - startY > 54;
+        const from = sheet.style.translate;
+        sheet.style.translate = "";
+        if (!from || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          if (close) sheet.close();
+          return;
+        }
+        slide = sheet.animate([{translate:from}, {translate:close ? "0 100%" : "0 0"}],
+          {duration:170, easing:"ease-out"});
+        slide.onfinish = () => {
+          slide = null;
+          if (close) sheet.close();
+        };
+      }
+      for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) on(sheet, event, release);
+      on(sheet, "close", () => {
+        pointer = null;
+        slide?.cancel();
+        slide = null;
+        sheet.style.translate = "";
+      });
+    });
     page.querySelectorAll("dialog").forEach(dialog => {
       for (const eventName of ["pointerdown", "focusin"]) {
         on(dialog, eventName, event => {

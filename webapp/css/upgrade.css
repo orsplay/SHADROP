@@ -535,8 +535,8 @@
     width: min(100%, 470px);
     max-width: 100%;
 
-    height: min(82vh, 680px);
-    height: min(82dvh, 680px);
+    height: min(74vh, 620px);
+    height: min(74dvh, 620px);
     max-height: 100%;
 
     padding: 8px 14px calc(
@@ -581,7 +581,20 @@
     }
 }
 
+.upgrade-sheet-handle, .upgrade-sheet-header {
+    touch-action:none;
+    user-select:none;
+    cursor:grab;
+}
 .upgrade-sheet-handle {
+    flex:none;
+    height:21px;
+    margin:-8px -14px -9px;
+    display:grid;
+    place-items:center;
+}
+.upgrade-sheet-handle::before {
+    content:"";
     width: 36px;
     height: 4px;
     flex-shrink: 0;
@@ -2121,8 +2134,9 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
     max-height:var(--dialog-space, calc(100dvh - 112px));
 }
 .upgrade-page .upgrade-sheet[open] {
-    height:min(82dvh, 680px, var(--dialog-space, 100dvh));
-    top:calc(var(--dialog-top, 0px) + var(--dialog-space, 100dvh) - min(82dvh, 680px, var(--dialog-space, 100dvh)) + 8px);
+    --sheet-height:min(74dvh, 620px, var(--dialog-space, 100dvh));
+    height:var(--sheet-height);
+    top:calc(var(--dialog-top, 0px) + var(--dialog-space, 100dvh) - var(--sheet-height) + 8px);
     bottom:auto;
 }
 @media (max-height:600px) {
