@@ -411,7 +411,7 @@ window.initShadropCases = function () {
   }
   const aliases = {
     "Teddy Bear":"мишка медведь", "Gift Box":"подарок коробка", "Birthday Cake":"торт", Champagne:"шампанское",
-    Trophy:"кубок", Diamond:"алмаз", Heart:"сердце", Rocket:"ракета", "Telegram Pin":"значок телеграм",
+    Trophy:"кубок", Diamond:"алмаз", Heart:"сердце", Rocket:"ракета",
     Rose:"роза", "Diamond Ring":"кольцо"
   };
   const searchNames = {
