@@ -403,7 +403,7 @@
 }
 @media (max-width:600px) {
   .screen:has(> #casesPageContainer:not([hidden])) {max-width:100%}
-  .cases-page .cases-grid {margin-inline:-12px;border-radius:0}
+  .cases-page .cases-grid {margin-inline:-12px}
   .cases-scene, .cases-grid[data-theme="wild"]::after { aspect-ratio:3.4; min-height:98px; }
 }
 
