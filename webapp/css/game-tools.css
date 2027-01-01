@@ -29,7 +29,7 @@ button.game-setting{display:flex;align-items:center;justify-content:space-betwee
 .game-setting[aria-pressed=true]::after{background:radial-gradient(circle at 25px,#101319 7px,transparent 8px) #ffcd00}
 @media(max-width:365px){.game-tools button[data-game-tool]{width:32px;height:32px}.game-tools{gap:2px}.cx-bar{gap:5px}.cx-bar .cx-count button{font-size:12px}.upgrade-page .upgrade-brand .topbar-logo{font-size:14px}}
 @media(min-width:800px){.game-tools button[data-game-tool]{width:40px;height:40px}.game-tools{gap:7px}.upgrade-page .upgrade-brand{min-height:40px}.game-tools button[data-game-tool]:hover{color:#fff;background:#303544}}
-.game-tools button[data-game-tool]:is([aria-pressed=true],[aria-expanded=true],:active){background:#ffcd00;color:#11141b}
+.game-tools button[data-game-tool]:not([data-game-tool=sound]):is([aria-pressed=true],[aria-expanded=true],:active){background:#ffcd00;color:#11141b}
 .game-help .game-history-link,.game-help .game-round{cursor:pointer;width:100%;border:0;border-radius:16px;background:#282f40;color:#fff;font:700 14px Onest,sans-serif;padding:13px;margin-top:10px}
 .game-history-link::after{content:" ›";color:#ffcd00}
 .game-help .game-round{display:grid;grid-template-columns:1fr auto;text-align:left;gap:6px 10px;background:#10131b}

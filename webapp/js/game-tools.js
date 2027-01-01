@@ -150,7 +150,6 @@
   const paths={
     fast:"M13 2 4 14h7l-1 8 10-13h-8z",
     sound:"M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12",
-    muted:"M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5",
     fair:"M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5z M8.5 12l2.4 2.4 4.8-5",
     info:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5m0-9v.4",
     close:"M6 6l12 12M6 18 18 6"
@@ -167,7 +166,7 @@
       const k=b.dataset.gameTool;
       if(k in settings)b.setAttribute("aria-pressed",settings[k]);
       if(b.classList.contains("game-setting"))continue;
-      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k==="sound"&&!settings.sound?"muted":k]+'"/></svg>';
+      b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
     }
   }
   function toggle(k){
