@@ -250,40 +250,7 @@
   }
   function setupPrograms(){
     const box=find(".bn-dialog");
-    const grip=box.querySelector(".bn-grip");
-    let pointer,startY,slide;
-    grip.onpointerdown=e=>{
-      if(!e.isPrimary||e.button!==0||slide)return;
-      pointer=e.pointerId;
-      startY=e.clientY;
-      grip.setPointerCapture(pointer);
-    };
-    grip.onpointermove=e=>{
-      if(pointer===e.pointerId)box.style.transform="translateY("+Math.max(0,e.clientY-startY)+"px)";
-    };
-    grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=e=>{
-      if(pointer!==e.pointerId)return;
-      pointer=null;
-      const close=e.type==="pointerup"&&e.clientY-startY>54;
-      const from=box.style.transform;
-      box.style.transform="";
-      if(!from||matchMedia("(prefers-reduced-motion: reduce)").matches){
-        if(close)box.close();
-        return;
-      }
-      const end=close?innerHeight-box.getBoundingClientRect().top:0;
-      slide=box.animate([{transform:from},{transform:"translateY("+end+"px)"}],{duration:170,easing:"ease-out"});
-      slide.onfinish=()=>{
-        slide=null;
-        if(close)box.close();
-      };
-    };
-    box.addEventListener("close",()=>{
-      pointer=null;
-      slide?.cancel();
-      slide=null;
-      box.style.transform="";
-    });
+    GameTools.bindGrip(box);
     box.querySelector(".bn-close").onclick=()=>box.close();
     const help=box.querySelector(".bn-help"),info=box.querySelector(".bn-info");
     help.onclick=()=>{

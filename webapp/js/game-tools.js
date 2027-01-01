@@ -23,6 +23,30 @@
       }else navigator.vibrate?.(kind==="win"?[18,42,18]:kind==="tick"?6:14);
     }catch{}
   }
+  // A soft impact followed by overlapping metallic coin transients.
+  function winSound(){
+    const bus=audio.createGain();
+    bus.connect(audio.destination);
+    const start=audio.currentTime;
+    bus.gain.setValueAtTime(.32,start);
+    bus.gain.exponentialRampToValueAtTime(.001,start+1.05);
+    function ring(offset,hz,end,level,decay){
+      const t=start+offset,osc=audio.createOscillator(),gain=audio.createGain();
+      osc.frequency.setValueAtTime(hz,t);
+      osc.frequency.exponentialRampToValueAtTime(end,t+Math.min(.08,decay));
+      gain.gain.setValueAtTime(0,t);
+      gain.gain.linearRampToValueAtTime(level,t+.003);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+decay);
+      osc.connect(gain).connect(bus);
+      osc.start(t);osc.stop(t+decay);
+    }
+    ring(0,245,78,.62,.22);
+    for(const [at,hz] of [[0,940],[.066,1590],[.12,1260],[.18,2050],[.223,1850],[.29,2410]]){
+      ring(at,hz,hz*.995,.43,.48);
+      ring(at,hz*2.39,hz*2.37,.13,.18);
+      ring(at,hz*3.1,hz*3.08,.06,.052);
+    }
+  }
   function cue(kind){
     if(document.hidden)return;
     const now=performance.now();
@@ -33,7 +57,8 @@
     if(kind!=="tick"||now-lastTap>135){tap(kind);lastTap=now}
     if(!settings.sound||audio?.state!=="running")return;
     try{
-      const [from,to,time]=({tick:[1150,600,.028],start:[430,780,.09],win:[520,1240,.24],stop:[350,190,.14]})[kind];
+      if(kind==="win")return winSound();
+      const [from,to,time]=({tick:[1150,600,.028],start:[430,780,.09],stop:[350,190,.14]})[kind];
       const t=audio.currentTime,osc=audio.createOscillator(),gain=audio.createGain();
       osc.frequency.setValueAtTime(from,t);
       osc.frequency.exponentialRampToValueAtTime(to,t+time);
@@ -154,12 +179,72 @@
     const b=add(el,"button",labels[k]);
     b.className="game-setting";b.type="button";b.dataset.gameTool=k;b.onclick=()=>toggle(k);
   }
+  function bindGrip(box){
+    const grip=box.querySelector(".bn-grip");
+    let pointer,startY,slide;
+    grip.onpointerdown=e=>{
+      if(!e.isPrimary||e.button!==0||slide)return;
+      pointer=e.pointerId;
+      startY=e.clientY;
+      grip.setPointerCapture(pointer);
+    };
+    grip.onpointermove=e=>{
+      if(pointer===e.pointerId)box.style.transform="translateY("+Math.max(0,e.clientY-startY)+"px)";
+    };
+    grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=e=>{
+      if(pointer!==e.pointerId)return;
+      pointer=null;
+      const close=e.type==="pointerup"&&e.clientY-startY>54;
+      const from=box.style.transform;
+      box.style.transform="";
+      if(!from||matchMedia("(prefers-reduced-motion: reduce)").matches){
+        if(close)box.close();
+        return;
+      }
+      const end=close?innerHeight-box.getBoundingClientRect().top:0;
+      slide=box.animate([{transform:from},{transform:"translateY("+end+"px)"}],{duration:170,easing:"ease-out"});
+      slide.onfinish=()=>{
+        slide=null;
+        if(close)box.close();
+      };
+    };
+    box.addEventListener("close",()=>{
+      pointer=null;
+      slide?.cancel();
+      slide=null;
+      box.style.transform="";
+    });
+  }
+  function copyField(parent,label,value){
+    const row=add(parent,"div");row.className="game-code";
+    const code=add(row,"code",value);
+    const copy=add(row,"button");
+    copy.type="button";copy.setAttribute("aria-label","Скопировать · "+label);
+    copy.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="4"/><path d="M5 16a3 3 0 0 1-2-3V6a3 3 0 0 1 3-3h7a3 3 0 0 1 3 2"/></svg>';
+    const msg=add(row,"small");msg.role="status";
+    let timer;
+    copy.onclick=async()=>{
+      clearTimeout(timer);
+      try{
+        await navigator.clipboard.writeText(value);
+        msg.textContent="Скопировано";
+      }catch{
+        const selection=getSelection();
+        selection.selectAllChildren(code);
+        msg.textContent="Текст выделен. Скопируй его вручную.";
+      }
+      timer=setTimeout(()=>msg.textContent="",2200);
+    };
+  }
   function show(k,box){
     const d=add(document.body,"dialog");
-    d.className="game-help";d.setAttribute("aria-label",labels[k]);
-    const head=add(d,"div");
-    add(head,"strong",labels[k]);
-    const close=add(head,"button","×");
+    d.className="bn-dialog game-help";d.setAttribute("aria-label",labels[k]);
+    add(d,"div").className="bn-grip";
+    bindGrip(d);
+    const title=add(d,"h2",labels[k]);title.tabIndex=-1;title.autofocus=true;
+    const close=add(d,"button");
+    close.className="bn-close";
+    close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths.close+'"/></svg>';
     close.setAttribute("aria-label","Закрыть");
     close.onclick=()=>d.close();
     d.onclose=()=>d.remove();
@@ -173,12 +258,26 @@
         ["Хочу получить","Сначала выбран ближайший подарок дороже ставки. Чтобы выбрать деньги, нажми «На» со значком валюты в ленте."],
         ["Шанс","Стоимость ставки ÷ стоимость цели × 97,5 %. При проигрыше ставка сгорает. Молния ускоряет только анимацию."]
       ]){add(d,"b",title);add(d,"p",desc)}
-      setting(d,"sound");setting(d,"vibrate");paint();
     }else{
-      add(d,"p","До запуска сервер фиксирует сид. После розыгрыша можно сверить его хеш и пересчитать результат здесь.");
-      add(d,"b","Хеш следующего раунда");
-      const next=add(d,"code",account()?"Загружаем…":"Войди в аккаунт");
-      if(account())prepare(box).then(hash=>next.textContent=hash).catch(()=>next.textContent="Не удалось загрузить хеш");
+      const help=add(d,"button","?");
+      help.className="bn-help";help.setAttribute("aria-label","Как это работает");
+      const info=add(d,"section");
+      info.hidden=true;info.id="game-fair-info";
+      help.setAttribute("aria-controls",info.id);help.setAttribute("aria-expanded","false");
+      help.onclick=()=>{
+        info.hidden=!info.hidden;
+        help.setAttribute("aria-expanded",String(!info.hidden));
+      };
+      add(info,"strong","Как это работает");
+      add(info,"p","1. Скопируй хеш до запуска. Это отпечаток секретного числа сервера.");
+      add(info,"p","2. При запуске приложение добавит твоё случайное число. Вместе они определят результат.");
+      add(info,"p","3. После игры нажми «Проверить раунд». Приложение сверит хеш и заново рассчитает результат.");
+      const next=add(d,"section");
+      add(next,"strong","Хеш следующего раунда");
+      const hint=add(next,"p",account()?"Загружаем…":"Войди в аккаунт");
+      if(account())prepare(box).then(hash=>{
+        hint.remove();copyField(next,"Хеш следующего раунда",hash);
+      }).catch(()=>hint.textContent="Не удалось загрузить хеш");
       let r;
       try{r=JSON.parse(get(storeKey(box)))}catch{}
       add(d,"b","Последний раунд на устройстве");
@@ -199,13 +298,12 @@
         };
         const details=add(d,"details");add(details,"summary","Данные раунда");
         for(const [label,value] of [["Хеш до запуска",r.commitment],["Сид сервера",r.serverSeed],["Твой сид",r.request],["Режим",r.scope]]){
-          add(details,"b",label);add(details,"code",value);
+          add(details,"b",label);copyField(details,label,value);
         }
         add(details,"p","SHA-256 от байтов сида. HMAC-SHA-256 с тем же ключом от строки режим:твой_сид:номер:попытка. Нумерация с 1, попытки с 0.");
         add(details,"p",r.table?"Первые 32 бита по модулю суммы весов. Неполный последний диапазон отбрасывается.":"Первые 48 бит делятся на 2⁴⁸. Выигрыш, если доля меньше шанса. Суммы в третях звезды.");
-        add(details,"code",JSON.stringify(r));
+        copyField(details,"Данные раунда",JSON.stringify(r));
       }
-      setting(d,"vibrate");paint();
     }
     d.showModal();
   }
@@ -219,7 +317,7 @@
     }
     paint();
   }
-  window.GameTools={settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
+  window.GameTools={bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
     if(!el||el.querySelector(".game-setting"))return;
     setting(el,"sound");setting(el,"vibrate");paint();
   }};
