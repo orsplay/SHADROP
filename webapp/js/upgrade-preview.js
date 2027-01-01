@@ -550,7 +550,7 @@
             button.title="На баланс · "+inputAmount(gift.price)+" "+unit.name;
             button.setAttribute("aria-label",button.title);
             const amount=document.createElement("span");
-            amount.append(cash?inputAmount(gift.price):"На баланс",image);
+            amount.append(cash?inputAmount(gift.price):"На",image);
             button.append(amount);
             button.onclick=()=>setReward(gift.price,ratio);
           }else{
@@ -562,13 +562,25 @@
           button.gift = gift;
           picks.append(button);
         }
-        if(!cash){
+        if(cash){
+          const button=document.createElement("button");
+          button.type="button";
+          button.className="upgrade-pick cash-pick";
+          const label=document.createElement("span");
+          button.title="На подарок";
+          button.setAttribute("aria-label",button.title);
+          label.append("На",giftMode.querySelector("svg").cloneNode(true));
+          button.append(label);
+          button.onclick=()=>giftMode.click();
+          picks.prepend(button);
+        }else{
           const giftsOnly=Array.from(picks.children).slice(quickCash?1:0);
           picks.append(...giftsOnly.sort((a,b)=>a.gift.price-b.gift.price));
         }
       }
       for (const button of picks.children) {
         button.disabled = spinning;
+        if(!button.gift)continue;
         const chosen=cash ? units(button.gift.price)===units(target.price) : button.gift===target;
         if(chosen && button.getAttribute("aria-pressed")!=="true"){
           requestAnimationFrame(()=>{
