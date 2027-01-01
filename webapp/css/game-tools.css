@@ -30,3 +30,4 @@ button.game-setting{display:flex;align-items:center;justify-content:space-betwee
 .game-setting[aria-pressed=true]::after{background:radial-gradient(circle at 25px,#101319 7px,transparent 8px) #ffcd00}
 @media(max-width:365px){.game-tools button[data-game-tool]{width:32px;height:32px}.game-tools{gap:2px}.cx-bar{gap:5px}.cx-bar .cx-count button{font-size:12px}.upgrade-page .upgrade-brand .topbar-logo{font-size:14px}}
 @media(min-width:800px){.game-tools button[data-game-tool]{width:40px;height:40px}.game-tools{gap:7px}.upgrade-page .upgrade-brand{min-height:40px}.game-tools button[data-game-tool]:hover{color:#fff;background:#303544}}
+.game-tools button[data-game-tool=fast][aria-pressed=true]{background:#ffcd00;color:#11141b}
