@@ -1,5 +1,5 @@
 @media (min-width:860px) and (pointer:fine) {
-  .screen:has(> .sd-home:not([hidden]), > :is(#casesPageContainer,#casePageContainer,#upgradePageContainer,#profilePageContainer,#bonusesPageContainer):not([hidden])) {
+  .screen:has(> .sd-home:not([hidden]), > :is(#rocketPageContainer,#casesPageContainer,#casePageContainer,#upgradePageContainer,#profilePageContainer,#bonusesPageContainer):not([hidden])) {
     width:calc(100% - 16px); max-width:1280px;
     padding: calc(var(--header-height,84px) + 26px) 0 48px;
   }

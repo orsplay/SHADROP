@@ -45,7 +45,7 @@
 
   <script>
 
-    const version = "1.4.17.133";
+    const version = "1.4.17.134";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=rf5-${version}-native2">
@@ -58,7 +58,8 @@
       <link rel="stylesheet" href="css/balance-history.css?v=rf3-${version}-caps-back">
       <link rel="stylesheet" href="css/cases.css?v=${version}">
       <link rel="stylesheet" href="css/case.css?v=rf5-${version}-reel5">
-      <link rel="stylesheet" href="css/games.css?v=${version}-live3">
+      <link rel="stylesheet" href="css/rocket.css?v=${version}">
+    <link rel="stylesheet" href="css/games.css?v=${version}-live3">
       <link rel="stylesheet" href="css/gifts.css?v=${version}">
       <link rel="stylesheet" href="css/upgrade.css?v=${version}-pc11">
       <link rel="stylesheet" href="css/auth.css?v=gate8-${version}">
@@ -71,7 +72,8 @@
       <script defer fetchpriority="high" src="js/case-themes.js?v=${version}-covers1"><\/script>
       <link rel="stylesheet" href="css/game-tools.css?v=${version}">
       <script defer src="js/game-tools.js?v=${version}"><\/script>
-      <script defer fetchpriority="high" src="js/app.js?v=eco1-rf5-rf4-rf3-rb2-ref1-sd3d1-market1-${version}-native2"><\/script>
+      <script defer fetchpriority="high" src="js/rocket.js?v=${version}"><\/script>
+      <script defer src="js/app.js?v=eco1-rf5-rf4-rf3-rb2-ref1-sd3d1-market1-${version}-native2"><\/script>
       <script defer src="js/referrals.js?v=eco1-rf5-rf4-rf3-rb2-1"><\/script>
       <script defer fetchpriority="high" src="js/profile.js?v=eco1-rf4-rf3-ref1-avatar2-${version}"><\/script>
       <script defer fetchpriority="high" src="js/inventory.js?v=${version}-pc11"><\/script>
@@ -91,7 +93,7 @@
       <link rel="stylesheet" href="css/currency.css?v=${version}">
       <link rel="stylesheet" href="css/deposit.css?v=${version}">
       <link rel="stylesheet" href="css/withdraw.css?v=${version}">
-      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=15">
+      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=16">
       <script defer fetchpriority="high" src="js/rates.js?v=rb2-sd3d1-${version}"><\/script>
       <script defer fetchpriority="high" src="js/currency.js?v=${version}"><\/script>
       <script defer fetchpriority="high" src="js/deposit.js?v=${version}"><\/script>
@@ -320,10 +322,10 @@
           КЕЙСЫ
         </button>
 
-        <button type="button" class="sd-game sd-game--rocket" disabled>
-          <span class="sd-game-badge">Скоро</span>
+        <button type="button" class="sd-game sd-game--rocket" data-rocket>
+          <span class="sd-game-badge">Демо</span>
           <img class="sd-game-art" fetchpriority="low" src="assets/icons/light/games/rocket.webp" alt="">
-          РАКЕТА
+          РОКЕТА
         </button>
 
         <button type="button" class="sd-game sd-game--slots" disabled>
@@ -334,6 +336,10 @@
       </div>
       <script>
         document.querySelector('.sd-games').addEventListener('click', function (event) {
+          if (event.target.closest('[data-rocket]')) {
+            setActive(document.querySelector('.nav-item[data-page="games"]'), 'rocket');
+            return;
+          }
           const card = event.target.closest('[data-game-page]');
           if (card) document.querySelector('.nav-item[data-page="' + card.dataset.gamePage + '"]')?.click();
         });

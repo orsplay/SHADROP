@@ -38,6 +38,7 @@ const navIndicator = document.getElementById('navIndicator');
 
 const labels = {
   games: 'Игры',
+  rocket: 'Рокета',
   cases: 'Кейсы',
   case: 'Кейс',
   upgrade: 'Апгрейд',
@@ -445,6 +446,8 @@ async function renderSelectedPage(page) {
 
   /* ===== ПОКАЗЫВАЕМ НУЖНЫЙ КОНТЕЙНЕР ===== */
 
+  const rocket=getPageContainer("rocketPageContainer");
+  rocket.hidden=page!=="rocket";
   const bonuses=getPageContainer("bonusesPageContainer");
   bonuses.hidden=page!=="bonuses";
   if(!bonuses.hidden)window.showBonuses(bonuses);
@@ -463,6 +466,15 @@ async function renderSelectedPage(page) {
   /* ========================================
      ПРОФИЛЬ
   ======================================== */
+
+if (page === 'rocket') {
+  if (!await loadPage(rocket, 'pages/rocket.html?v='+version, 'rocket') || currentPage !== 'rocket') return;
+  if (rocket.resume) rocket.resume();
+  else rocket.resume = window.initRocket(rocket);
+  updateHeaderSpacing();
+  window.scrollTo(0,0);
+  return;
+}
 
 if (inProfile) {
 
