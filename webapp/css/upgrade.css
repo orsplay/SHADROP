@@ -1925,6 +1925,10 @@
     border:1px solid #ffffff0f; background:linear-gradient(#242836,#171a23); color:white;
     font:600 10px var(--button); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .upgrade-pick img { display:block; width:100%; height:34px; object-fit:contain; }
+#upgradePageContainer .cash-picks {display:flex}
+#upgradePageContainer .cash-picks .upgrade-pick {min-width:max-content;padding-inline:7px}
+.cash-picks .upgrade-pick span {display:flex;align-items:center;justify-content:center;gap:3px;margin-bottom:3px;font:750 13px Onest,sans-serif}
+#upgradePageContainer .cash-picks .upgrade-pick img {width:15px;height:15px}
 .upgrade-pick[aria-pressed=true] {
     border-color:var(--rarity-color);
     background:color-mix(in srgb,var(--rarity-color) 24%,#151720);

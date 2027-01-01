@@ -481,20 +481,32 @@
     }
 
     function syncPicks(source, target) {
-      if(!source||starMode()){lastBase=undefined;picks.replaceChildren();return}
-      if (lastBase !== source || (target && ![...picks.children].some(b => b.gift === target))) {
+      if(!source){lastBase=undefined;picks.replaceChildren();return}
+      const cash=starMode();
+      if (lastBase !== source || cash !== picks.classList.contains("cash-picks") ||
+          (!cash && target && ![...picks.children].some(b => b.gift === target))) {
         lastBase = source;
+        picks.classList.toggle("cash-picks",cash);
         picks.replaceChildren();
-        const choices = catalog.filter(g => g.image && g.price > (source?.price || 0) && (!source||g.price<=maxReward()));
+        const choices = cash ? [] : catalog.filter(g => g.image && g.price > source.price && g.price<=maxReward());
         const pool = new Set();
-        for (const x of [1.5, 2, 4, 8, 16, 28, 3, 5, 10, 20, 25, 30]) {
-          const desired = x * (source?.price || 10);
-          const gift = (pool.size === 5 && target && !pool.has(target) && choices.includes(target)) ? target : choices.reduce((best, g) => {
-            if (pool.has(g)) return best;
-            return !best || Math.abs(g.price - desired) < Math.abs(best.price - desired) ? g : best;
-          }, null);
-          if (!gift) break;
-          pool.add(gift);
+        const factors = cash ? [1.5,2,3,4,5,8,10,12,16,20,25,30] : [1.5,2,4,8,16,28,3,5,10,20,25,30];
+        for (const x of factors) {
+          const desired = x * source.price;
+          let gift;
+          if(cash){
+            const price=exact(desired);
+            if(price<=source.price || price>maxReward() || pool.has(price))continue;
+            pool.add(price);
+            gift={name:unit.name,price,image:unit.icon()};
+          }else{
+            gift = (pool.size === 5 && target && !pool.has(target) && choices.includes(target)) ? target : choices.reduce((best, g) => {
+              if (pool.has(g)) return best;
+              return !best || Math.abs(g.price - desired) < Math.abs(best.price - desired) ? g : best;
+            }, null);
+            if (!gift) break;
+            pool.add(gift);
+          }
           const button = document.createElement("button");
           button.type = "button";
           button.className = "upgrade-pick";
@@ -504,18 +516,25 @@
           const image = new Image();
           image.alt = "";
           image.src = gift.image;
-          const ratio = source ? gift.price / source.price : 0;
-          button.append(image, source ? "×" + formatPrice(ratio) : unit.value(gift.price));
-          if (!source) button.append(createStar());
-          button.addEventListener("click", () => select(source ? 1 : 0, gift));
-          button.style.setProperty("--rarity-color", giftColor(gift));
+          const ratio = gift.price / source.price;
+          if(cash){
+            const amount=document.createElement("span");
+            amount.append(inputAmount(gift.price),image);
+            button.append(amount);
+            button.onclick=()=>setReward(gift.price,ratio);
+          }else{
+            button.append(image);
+            button.onclick=()=>select(1,gift);
+          }
+          button.append("×"+formatPrice(ratio));
+          button.style.setProperty("--rarity-color", cash?"#ffcd00":giftColor(gift));
           button.gift = gift;
           picks.append(button);
         }
       }
       for (const button of picks.children) {
         button.disabled = spinning;
-        button.setAttribute("aria-pressed", String(button.gift === target));
+        button.setAttribute("aria-pressed", String(cash ? units(button.gift.price)===units(target.price) : button.gift === target));
       }
     }
 
@@ -601,7 +620,7 @@
         wheel.style.setProperty("--prize-color", target ? giftColor(target) : "#ffcd00");
       }
       paintStake();
-      picks.hidden=!source||starMode();
+      picks.hidden=!source;
       giftMode.disabled=!source||spinning;
       giftMode.setAttribute("aria-pressed",String(!!source&&!starMode()));
       summary.hidden = !source || !target;
