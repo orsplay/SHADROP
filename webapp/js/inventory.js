@@ -87,6 +87,49 @@
       const menu = content.querySelector(".inv-sort[open]");
       if (menu && !menu.contains(event.target)) menu.open = false;
     });
+    const canSell=g=>g.id!=null && g.price>0 && !g.locked && !g.staked && !g.withdraw_pending;
+    function confirmSale(){
+      const wallet=window.ShadropBalance;
+      const owner=wallet.getUser()?.telegram_id;
+      const batch=state.items.filter(canSell).map(({id,price})=>({id,price}));
+      if(!owner||!batch.length||wallet.getRules().sale===false)return;
+      show("Продать всё?","");
+      body.innerHTML=`<div class="inv-sale-total"></div>
+        <p role="status">Сумма поступит на баланс. Отменить продажу нельзя.</p>
+        <div class="pf-actions inv-sale-actions"><button>Продать всё</button><button>Отмена</button></div>`;
+      body.querySelector(".inv-sale-total").append(giftCount(batch.length),price(batch.reduce((n,g)=>n+g.price,0)));
+      const [confirm,cancel]=body.querySelectorAll("button");
+      const status=body.querySelector('[role="status"]');
+      const close=dialog.querySelector('[data-pf="close"]');
+      cancel.onclick=()=>dialog.close();
+      confirm.onclick=async()=>{
+        if(dialog.hasAttribute("data-selling"))return;
+        dialog.dataset.selling="";
+        confirm.disabled=cancel.disabled=close.disabled=true;
+        const prevent=e=>e.preventDefault();
+        dialog.addEventListener("cancel",prevent);
+        let sold=0, failed=false;
+        try{
+          for(const gift of batch){
+            if(!dialog.open || wallet.getUser()?.telegram_id!==owner || wallet.getRules().sale===false)break;
+            if(!state.items.some(g=>g.id===gift.id && g.price===gift.price && canSell(g)))continue;
+            status.textContent="Продаём подарки · "+sold+" из "+batch.length;
+            const result=await wallet.sell(gift.id);
+            if(result.sold)sold++;
+          }
+        }catch{
+          failed=true;
+          await wallet.sync().catch(()=>{});
+        }finally{
+          delete dialog.dataset.selling;
+          dialog.removeEventListener("cancel",prevent);
+          close.disabled=false;
+          if(profile.dataset.page==="inventory")profile.showPage("inventory");
+          const report="Продано "+sold+" из "+batch.length;
+          profile.notify(failed?report+". Проверьте остаток в инвентаре.":report);
+        }
+      };
+    }
     function inventory() {
       const body = content;
       let query = "", order = "default";
@@ -119,6 +162,8 @@
       sort.onkeydown = e => {
         if (e.key === "Escape") { sort.open = false; sort.querySelector("summary").focus(); }
       };
+      const sellAll=body.querySelector(".inv-sell-all");
+      sellAll.onclick=confirmSale;
       const more = body.querySelector(".inv-more");
       const list = body.querySelector(".pf-grid");
       input.value = query;
@@ -126,6 +171,7 @@
       let limit = 30;
       function render() {
         const text = query.trim().toLowerCase();
+        sellAll.hidden=!!text || window.ShadropBalance.getRules().sale===false || !state.items.some(canSell);
         for (const btn of sort.querySelectorAll("[data-sort]")) btn.setAttribute("aria-pressed",btn.dataset.sort === order);
         sort.classList.toggle("filtered", order !== "default");
         const items = state.items.filter(g =>

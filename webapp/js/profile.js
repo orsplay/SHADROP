@@ -234,7 +234,7 @@
       }
     });
     document.addEventListener("profile:inventory", () => {
-      if (profile.dataset.page === "inventory" && !profile.closest("[hidden]")) profile.showPage("inventory");
+      if (!dialog.hasAttribute("data-selling") && profile.dataset.page === "inventory" && !profile.closest("[hidden]")) profile.showPage("inventory");
     });
     let toastTimer;
     const toast=profile.querySelector(".pf-toast");

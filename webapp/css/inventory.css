@@ -91,3 +91,14 @@ dialog.gift-decision .gd-close:focus-visible, .pf-modal header [data-pf="close"]
 
 .upgrade-item[role=button]:focus,button:is([aria-label^="Закрыть"],[data-close],[class*="close"],[data-pf="close"],[data-stake-close],.upgrade-reset):focus { outline:none; }
 .upgrade-item[role=button]:focus-visible,button:is([aria-label^="Закрыть"],[data-close],[class*="close"],[data-pf="close"],[data-stake-close],.upgrade-reset):focus-visible { filter:brightness(1.25); }
+
+.player-profile .inv-sell-all {
+  flex:none; padding:9px 14px; border:0; border-radius:20px;
+  background:#ffcd00; color:#11141a; font:750 13px Onest,sans-serif;
+}
+.inv-summary>span {min-width:0;overflow-wrap:anywhere}
+.inv-sale-total {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0}
+.inv-sale-total .sd-number {display:inline-flex;align-items:center;gap:4px;font:750 18px Onest,sans-serif}
+.inv-sale-total img {width:19px;height:19px}
+.inv-sale-actions button {flex:1}
+.inv-sale-actions button:disabled {opacity:.6}
