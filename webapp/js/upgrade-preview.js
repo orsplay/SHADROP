@@ -261,16 +261,12 @@
       plus.disabled=desktop.matches;
       if(!desktop.matches){
         inventory.querySelector(".stake-open").after(stakeBar);
-        browser.querySelector(".upgrade-sheet-header").after(stars);
         desk?.remove();
         desk=null;
         return;
       }
       if(desk)return;
       find(".upgrade-filters").before(stakeBar);
-      giftMode.before(stars);
-      stars.hidden=false;
-      stars.lastChild.textContent="На баланс";
       const root=document.createElement("div");
       root.className="upgrade-desk";
       cards.forEach((card,i)=>{card.inert=true;if(!gifts[i])displayGift(card,i)});
@@ -725,8 +721,6 @@
       if (spinning || (i === 1 && !gifts[0])) return;
       side = i;
       title.textContent = i ? "Хочу получить" : "Мой подарок";
-      stars.hidden=!desktop.matches&&(!i||!!gifts[0]?.ids);
-      stars.lastChild.textContent=desktop.matches?"На баланс":starMode()?"Изменить сумму на баланс":"На баланс ×2";
       browser.showModal();
       showCatalog(i === 1 ? gifts[0].price : 0);
     }

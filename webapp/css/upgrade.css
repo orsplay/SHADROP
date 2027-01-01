@@ -409,7 +409,7 @@
     background: var(--yellow);
 }
 
-.upgrade-page .upgrade-submit {
+.upgrade-page :is(.upgrade-submit,.choose-stake) {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -427,7 +427,7 @@
     font-weight: 600;
 }
 
-.upgrade-page .upgrade-submit:disabled,
+.upgrade-page :is(.upgrade-submit,.choose-stake):disabled,
 .upgrade-page .upgrade-multiplier:disabled,
 .upgrade-page .upgrade-range:disabled {
     opacity: .5;
@@ -498,18 +498,18 @@
     background: linear-gradient(to right, var(--yellow) var(--range-progress, 25%), #343946 var(--range-progress, 25%)) center/100% 7px no-repeat;
 }
 
-.upgrade-submit:enabled {
+:is(.upgrade-submit,.choose-stake):enabled {
     box-shadow: 0 3px 18px #ffcd0033;
     transition: transform .16s ease;
 }
 
-.upgrade-submit:enabled:active { transform: scale(.98); }
+:is(.upgrade-submit,.choose-stake):enabled:active { transform: scale(.98); }
 
 @media (prefers-reduced-motion: reduce) {
     .upgrade-wheel-progress,
     .upgrade-page .upgrade-select-card,
     .upgrade-select-card::before,
-    .upgrade-submit:enabled {
+    :is(.upgrade-submit,.choose-stake):enabled {
         transition: none;
         animation: none;
     }
@@ -1940,10 +1940,6 @@
 .upgrade-page[data-fit="short"] .upgrade-picks { min-height:44px; }
 .upgrade-page[data-fit="short"] .upgrade-pick { height:44px; }
 .upgrade-page[data-fit="short"] .upgrade-pick img { height:26px; }
-@media(max-height:630px) {
-    .upgrade-page[data-fit="short"] .upgrade-picks { display:none; }
-
-}
 @media(max-width:360px) {
     .upgrade-page .upgrade-selection .upgrade-card-description,.upgrade-card-description b { font-size:10px; }
     .upgrade-page .upgrade-filters { gap:3px; }
@@ -2135,8 +2131,7 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
     .stake-form button, .stake-form input { padding-block:8px; }
 }
 
-.upgrade-sheet .choose-stake{flex:none;padding:14px 10px;margin:10px 0 0;width:100%;border:0;border-radius:16px;background:#ffcd00;color:#11141a;font:700 12px Unbounded;text-transform:uppercase}
-.choose-stake:disabled{background:#282c37;color:#a3aab9}
+.upgrade-page .choose-stake { margin:10px 0 0; text-transform:uppercase; }
 .upgrade-page :is([data-owned],[data-item-id],[data-target-id])[aria-pressed=true] {
     position:relative; outline:2px solid #ffcd00; outline-offset:-2px;
 }
@@ -2175,8 +2170,8 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .up-stake>div {min-width:72px}
 .up-stake .up-max {display:block;border:0;background:none;color:#ffcd00;padding:2px 0;font:600 11px Onest,sans-serif;cursor:pointer}
 .up-stake .up-slider {min-width:40px;flex:1;height:28px;appearance:none;background:linear-gradient(to right,#ffcd00 var(--fill),#353b4d var(--fill)) center/100% 5px no-repeat;cursor:pointer;margin:0}
-.up-slider::-webkit-slider-thumb {appearance:none;width:17px;height:17px;border-radius:50%;background:#ffcd00;border:3px solid #fff3b4;box-shadow:0 2px 7px #0006}
-.up-slider::-moz-range-thumb {background:#ffcd00;border:3px solid #fff3b4;border-radius:50%}
+.up-slider::-webkit-slider-thumb {appearance:none;width:21px;height:21px;border-radius:50%;background:#ffcd00;border:0;box-shadow:0 2px 7px #0006}
+.up-slider::-moz-range-thumb {width:21px;height:21px;background:#ffcd00;border:0;border-radius:50%}
 .up-field {display:flex;align-items:center;gap:5px;width:30%;min-width:84px;max-width:132px;background:#292f40;padding:0 8px;height:36px;border-radius:11px}
 .up-field img {width:18px;height:18px}
 .up-field input {font:700 16px Onest,sans-serif;background:none;border:0;padding:0;outline:none;color:white;text-align:right;width:100%;min-width:0}
@@ -2213,13 +2208,20 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 @media not all and (min-width:860px) and (pointer:fine) {
     .upgrade-page .upgrade-brand { margin:4px 0; }
     .upgrade-page[data-fit] { gap:6px; }
-    .upgrade-sheet .up-stake label, .upgrade-sheet .choose-stake { font-family:Onest,sans-serif!important; }
     .upgrade-page .up-goal { display:none; }
-    .upgrade-sheet .up-stake { flex:none; margin-bottom:12px; padding:10px; gap:9px; background:#222633; }
-    .upgrade-sheet .upgrade-stars:not([hidden]) {
-        display:flex; flex:none; width:100%; align-items:center; justify-content:center;
-        height:42px; margin-bottom:12px; border:0; border-radius:14px;
-        gap:7px; color:#ffcd00; background:#ffcd001a; font:700 14px Onest,sans-serif;
+    /* Reserve the same row for quick targets before a stake is chosen. */
+    #upgradePageContainer .upgrade-page .upgrade-picks[hidden] {
+        display:flex!important; visibility:hidden; pointer-events:none; order:3;
     }
+    .upgrade-sheet .up-stake {
+        flex:none; display:grid; grid-template-columns:1fr minmax(100px,38%);
+        gap:5px 12px; margin-bottom:4px; padding:13px 15px 7px;
+        background:#222633; border-radius:18px; font-size:15px;
+    }
+    .upgrade-sheet .up-max {font-size:12px;padding-top:4px}
+    .upgrade-sheet .up-field {grid-area:1/2;width:100%;max-width:none;height:42px;padding:0 12px;background:#151923}
+    .upgrade-sheet .up-field input {font-size:18px}
+    .upgrade-sheet .up-slider {grid-area:2/1/3/-1;width:100%;height:32px;background-size:100% 6px}
+    .upgrade-sheet .up-step {display:none}
     .upgrade-page .upgrade-wheel { margin-block:5px; }
 }
