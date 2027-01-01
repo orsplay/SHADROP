@@ -462,6 +462,7 @@
         activeMultiplier=null;
         displayGift(cards[1],1);
         update();
+        return;
       }
       if(!desktop.matches)open(1);
       else find(".upgrade-desk section:last-child").scrollIntoView({block:"nearest",behavior:reduceMotion.matches?"instant":"smooth"});
@@ -497,11 +498,19 @@
       return color && color !== "transparent" ? color : "#9299A8";
     }
 
+    picks.addEventListener("wheel",event=>{
+      if(event.ctrlKey||event.shiftKey||event.deltaX||!event.deltaY)return;
+      const before=picks.scrollLeft;
+      picks.scrollLeft+=event.deltaY*(event.deltaMode===1?16:1);
+      if(before!==picks.scrollLeft)event.preventDefault();
+    },{passive:false});
+
     function syncPicks(source, target) {
       if(!source){lastBase=undefined;picks.replaceChildren();return}
       const cash=starMode();
       if (lastBase !== source || cash !== picks.classList.contains("cash-picks") ||
           (!cash && target && ![...picks.children].some(b => b.gift === target))) {
+        if(lastBase !== source || cash !== picks.classList.contains("cash-picks"))picks.scrollLeft=0;
         lastBase = source;
         picks.classList.toggle("cash-picks",cash);
         picks.replaceChildren();
@@ -541,7 +550,7 @@
             button.title="На баланс · "+inputAmount(gift.price)+" "+unit.name;
             button.setAttribute("aria-label",button.title);
             const amount=document.createElement("span");
-            amount.append(inputAmount(gift.price),image);
+            amount.append(cash?inputAmount(gift.price):"На баланс",image);
             button.append(amount);
             button.onclick=()=>setReward(gift.price,ratio);
           }else{
@@ -553,10 +562,23 @@
           button.gift = gift;
           picks.append(button);
         }
+        if(!cash){
+          const giftsOnly=Array.from(picks.children).slice(quickCash?1:0);
+          picks.append(...giftsOnly.sort((a,b)=>a.gift.price-b.gift.price));
+        }
       }
       for (const button of picks.children) {
         button.disabled = spinning;
-        button.setAttribute("aria-pressed", String(cash ? units(button.gift.price)===units(target.price) : button.gift === target));
+        const chosen=cash ? units(button.gift.price)===units(target.price) : button.gift===target;
+        if(chosen && button.getAttribute("aria-pressed")!=="true"){
+          requestAnimationFrame(()=>{
+            if(!button.isConnected||button.getAttribute("aria-pressed")!=="true")return;
+            const strip=picks.getBoundingClientRect(), item=button.getBoundingClientRect();
+            const delta=Math.min(0,item.left-strip.left)||Math.max(0,item.right-strip.right);
+            if(delta)picks.scrollBy({left:delta,behavior:reduceMotion.matches?"instant":"smooth"});
+          });
+        }
+        button.setAttribute("aria-pressed",String(chosen));
       }
     }
 
@@ -702,7 +724,7 @@
         gifts[1] = null;
         displayGift(cards[1], 1);
       }
-      const cashMode=i===0&&gift.type==="balance"&&(!gifts[0]||wasCash);
+      const cashMode=i===0&&gift.type==="balance"&&wasCash;
       const multiplier=wasCash&&activeMultiplier||2;
       activeMultiplier = preset;
       gifts[i] = gift;

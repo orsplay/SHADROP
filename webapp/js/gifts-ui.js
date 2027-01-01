@@ -1716,7 +1716,8 @@
            ========================================= */
 
         const preview = window.initUpgradePreview(page, dialog, minimum => {
-            if (sourcePrice !== minimum) {
+            const changed = sourcePrice !== minimum;
+            if (changed) {
                 sourcePrice = minimum;
                 selectedCollection = "all";
                 search.value = "";
@@ -1726,7 +1727,7 @@
                 renderCollections();
             }
             if (!ready) loadCatalog();
-            else render();
+            else if (changed) render();
         }, ratio => ratio.toLocaleString("ru-RU", {maximumFractionDigits: 2}), createStar);
 
         loadCatalog();
