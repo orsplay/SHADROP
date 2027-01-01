@@ -111,7 +111,7 @@
     pending.delete(account()+":"+mode(box));
     cue(data.won===false?"stop":"win");
     try{
-      const record={...seed,serverSeed:data.serverSeed,scope:box?.id||"upgrade"};
+      const record={played:Date.now(),...seed,serverSeed:data.serverSeed,scope:box?.id||"upgrade"};
       if(box){
         record.table=box.rewards.map(r=>[r.code,Math.round(r.weight*(box.free?10:1))]);
         record.results=data.prizes?.map(p=>p.code)||[data.offer];
@@ -155,7 +155,7 @@
     info:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v5m0-9v.4",
     close:"M6 6l12 12M6 18 18 6"
   };
-  const labels={fast:"Быстрая прокрутка",fair:"Честная игра",sound:"Звук",vibrate:"Вибрация",info:"Как играть"};
+  const labels={guide:"Как это работает",history:"Мои раунды",round:"Проверка раунда",fast:"Быстрая прокрутка",fair:"Честная игра",sound:"Звук",vibrate:"Вибрация",info:"Как играть"};
   function add(parent,tag,text){
     const el=document.createElement(tag);
     if(text!=null)el.textContent=text;
@@ -236,7 +236,77 @@
       timer=setTimeout(()=>msg.textContent="",2200);
     };
   }
-  function show(k,box){
+  function outcome(r){
+    const box=window.SHADROP_CASES?.[r.scope];
+    return r.results?r.results.map(code=>{
+      const gift=box?.rewards.find(g=>g.code===code);
+      return gift?.stars?window.ShadropWallet.label(gift.value):gift?.name||code;
+    }).join(" · "):(r.won?"Выигрыш":"Проигрыш")+" · шанс "+(97.5*r.stake/r.target).toLocaleString("ru-RU",{maximumFractionDigits:2})+"%";
+  }
+  function proof(d,r){
+    add(d,"p",outcome(r));
+    const check=add(d,"button","Проверить раунд");check.className="game-verify";
+    const status=add(d,"p");status.role="status";
+    check.onclick=async()=>{
+      try{
+        const rolls=await verify(r);
+        status.textContent=rolls?"Хеш и результат совпали":"Хеш или результат не совпадает";
+      }catch{status.textContent="Проверка недоступна на этом устройстве"}
+    };
+    const details=add(d,"details");add(details,"summary","Данные раунда");
+    for(const [label,value] of [["Хеш до запуска",r.commitment],["Сид сервера",r.serverSeed],["Твой сид",r.request],["Режим",r.scope]]){
+      add(details,"b",label);copyField(details,label,value);
+    }
+    add(details,"p","SHA-256 от байтов сида. HMAC-SHA-256 с тем же ключом от строки режим:твой_сид:номер:попытка. Нумерация с 1, попытки с 0.");
+    add(details,"p",r.table?"Первые 32 бита по модулю суммы весов. Неполный последний диапазон отбрасывается.":"Первые 48 бит делятся на 2⁴⁸. Выигрыш, если доля меньше шанса. Суммы в третях звезды.");
+    copyField(details,"Данные раунда",JSON.stringify(r));
+  }
+  function roundName(r){
+    return r.scope==="upgrade"?"Апгрейд":window.SHADROP_CASES?.[r.scope]?.name||r.scope;
+  }
+  function history(d){
+    const user=account();
+    const list=add(d,"div");list.className="game-rounds";
+    const draw=(parent,r)=>{
+      const b=add(parent,"button");
+      b.className="game-round";
+      add(b,"strong",roundName(r));
+      add(b,"small",r.played?new Date(r.played).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}):"На устройстве");
+      add(b,"span",outcome(r));
+      b.onclick=()=>show("round",null,r);
+    };
+    const more=add(d,"button","Показать ещё");more.className="game-history-link";
+    let before;
+    more.onclick=async()=>{
+      more.disabled=true;more.textContent="Загружаем…";
+      try{
+        const {games}=await window.ShadropBalance.request({action:"game_history",before});
+        if(!d.isConnected||account()!==user)return;
+        if(!Array.isArray(games))throw Error();
+        for(const r of games.slice(0,10)){
+          draw(list,r);
+          before=r.id;
+        }
+        if(!before)add(list,"p","Здесь появятся новые раунды из кейсов и апгрейда.");
+        more.hidden=games.length<=10;
+        more.textContent="Показать ещё";
+      }catch{more.textContent="Повторить загрузку"}
+      finally{more.disabled=false}
+    };
+    if(!user){more.remove();add(list,"p","Войди в аккаунт");return}
+    more.click();
+    const saved=add(d,"details");
+    add(saved,"summary","На этом устройстве");
+    for(const box of [null,...Object.values(window.SHADROP_CASES||{})]){
+      try{
+        const r=JSON.parse(get(storeKey(box)));
+        if(r?.serverSeed)draw(saved,r);
+      }catch{}
+    }
+    if(!saved.querySelector("button"))saved.remove();
+  }
+  function show(k,box,record){
+
     const d=add(document.body,"dialog");
     d.className="bn-dialog game-help";d.setAttribute("aria-label",labels[k]);
     add(d,"div").className="bn-grip";
@@ -252,7 +322,19 @@
       const rect=d.getBoundingClientRect();
       if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close();
     };
-    if(k==="info"){
+    if(k==="guide"){
+      const info=add(d,"section");
+      add(info,"p","1. Скопируй хеш до запуска. Это отпечаток секретного числа сервера.");
+      add(info,"p","2. При запуске приложение добавит твоё случайное число. Вместе они определят результат.");
+      add(info,"p","3. После игры нажми «Проверить раунд». Приложение сверит хеш и заново рассчитает результат.");
+      add(d,"p","В «Моих раундах» выбери игру по названию и времени. Сравни хеш с сохранённым до запуска.");
+    }else if(k==="history"){
+      history(d);
+    }else if(k==="round"){
+      add(d,"strong",roundName(record));
+      if(record.played)add(d,"p",new Date(record.played).toLocaleString("ru-RU"));
+      proof(d,record);
+    }else if(k==="info"){
       for(const [title,desc] of [
         ["Мой подарок","Выбери один или несколько подарков либо сумму с баланса. Совместить их нельзя."],
         ["Хочу получить","Сначала выбран ближайший подарок дороже ставки. Чтобы выбрать деньги, нажми «На» со значком валюты в ленте."],
@@ -261,17 +343,8 @@
     }else{
       const help=add(d,"button","?");
       help.className="bn-help";help.setAttribute("aria-label","Как это работает");
-      const info=add(d,"section");
-      info.hidden=true;info.id="game-fair-info";
-      help.setAttribute("aria-controls",info.id);help.setAttribute("aria-expanded","false");
-      help.onclick=()=>{
-        info.hidden=!info.hidden;
-        help.setAttribute("aria-expanded",String(!info.hidden));
-      };
-      add(info,"strong","Как это работает");
-      add(info,"p","1. Скопируй хеш до запуска. Это отпечаток секретного числа сервера.");
-      add(info,"p","2. При запуске приложение добавит твоё случайное число. Вместе они определят результат.");
-      add(info,"p","3. После игры нажми «Проверить раунд». Приложение сверит хеш и заново рассчитает результат.");
+      help.setAttribute("aria-haspopup","dialog");
+      help.onclick=()=>show("guide");
       const next=add(d,"section");
       add(next,"strong","Хеш следующего раунда");
       const hint=add(next,"p",account()?"Загружаем…":"Войди в аккаунт");
@@ -280,32 +353,16 @@
       }).catch(()=>hint.textContent="Не удалось загрузить хеш");
       let r;
       try{r=JSON.parse(get(storeKey(box)))}catch{}
-      add(d,"b","Последний раунд на устройстве");
-      if(!r?.serverSeed)add(d,"p",r?"Для этого результата сид недоступен.":"Здесь появятся данные после розыгрыша.");
-      else{
-        const outcome=box?r.results.map(code=>{
-          const gift=box.rewards.find(g=>g.code===code);
-          return gift?.stars?window.ShadropWallet.label(gift.value):gift?.name||code;
-        }).join(" · "):(r.won?"Выигрыш":"Проигрыш")+" · шанс "+(97.5*r.stake/r.target).toLocaleString("ru-RU",{maximumFractionDigits:2})+"%";
-        add(d,"p",outcome);
-        const check=add(d,"button","Проверить раунд");check.className="game-verify";
-        const status=add(d,"p");status.role="status";
-        check.onclick=async()=>{
-          try{
-            const rolls=await verify(r);
-            status.textContent=rolls?"Хеш и результат совпали":"Хеш или результат не совпадает";
-          }catch{status.textContent="Проверка недоступна на этом устройстве"}
-        };
-        const details=add(d,"details");add(details,"summary","Данные раунда");
-        for(const [label,value] of [["Хеш до запуска",r.commitment],["Сид сервера",r.serverSeed],["Твой сид",r.request],["Режим",r.scope]]){
-          add(details,"b",label);copyField(details,label,value);
-        }
-        add(details,"p","SHA-256 от байтов сида. HMAC-SHA-256 с тем же ключом от строки режим:твой_сид:номер:попытка. Нумерация с 1, попытки с 0.");
-        add(details,"p",r.table?"Первые 32 бита по модулю суммы весов. Неполный последний диапазон отбрасывается.":"Первые 48 бит делятся на 2⁴⁸. Выигрыш, если доля меньше шанса. Суммы в третях звезды.");
-        copyField(details,"Данные раунда",JSON.stringify(r));
+      if(r?.serverSeed){
+        add(d,"b","Последний раунд на устройстве");
+        proof(d,r);
       }
+      const history=add(d,"button","Мои раунды");
+      history.className="game-history-link";
+      history.onclick=()=>show("history");
     }
     d.showModal();
+    return d;
   }
   function mount(el,box){
     el.querySelector(".game-tools")?.remove();
@@ -313,7 +370,15 @@
     for(const k of box?["fast","fair","sound"]:["fast","sound","info","fair"]){
       const b=add(row,"button");b.type="button";b.dataset.gameTool=k;
       b.setAttribute("aria-label",labels[k]);b.title=labels[k];
-      b.onclick=()=>k in settings?toggle(k):show(k,box);
+      if(k in settings)b.onclick=()=>toggle(k);
+      else{
+        b.setAttribute("aria-haspopup","dialog");
+        b.onclick=()=>{
+          const panel=show(k,box);
+          b.setAttribute("aria-expanded","true");
+          panel.addEventListener("close",()=>b.setAttribute("aria-expanded","false"),{once:true});
+        };
+      }
     }
     paint();
   }

@@ -1,7 +1,6 @@
 .game-tools{display:flex;align-items:center;gap:4px}
 .game-tools button[data-game-tool]{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:#11141b;color:#858995;cursor:pointer;transition:background .16s,color .16s,transform .15s}
 .game-tools svg,.game-help svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.game-tools button[data-game-tool][aria-pressed=true]{background:#41495a;color:#fff}
 .game-tools button:active{transform:scale(.92)}
 .game-tools button:focus-visible,.game-help button:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #aab4ca}
 .upgrade-page .upgrade-brand{position:relative;min-height:36px}
@@ -30,4 +29,11 @@ button.game-setting{display:flex;align-items:center;justify-content:space-betwee
 .game-setting[aria-pressed=true]::after{background:radial-gradient(circle at 25px,#101319 7px,transparent 8px) #ffcd00}
 @media(max-width:365px){.game-tools button[data-game-tool]{width:32px;height:32px}.game-tools{gap:2px}.cx-bar{gap:5px}.cx-bar .cx-count button{font-size:12px}.upgrade-page .upgrade-brand .topbar-logo{font-size:14px}}
 @media(min-width:800px){.game-tools button[data-game-tool]{width:40px;height:40px}.game-tools{gap:7px}.upgrade-page .upgrade-brand{min-height:40px}.game-tools button[data-game-tool]:hover{color:#fff;background:#303544}}
-.game-tools button[data-game-tool=fast][aria-pressed=true]{background:#ffcd00;color:#11141b}
+.game-tools button[data-game-tool]:is([aria-pressed=true],[aria-expanded=true],:active){background:#ffcd00;color:#11141b}
+.game-help .game-history-link,.game-help .game-round{cursor:pointer;width:100%;border:0;border-radius:16px;background:#282f40;color:#fff;font:700 14px Onest,sans-serif;padding:13px;margin-top:10px}
+.game-history-link::after{content:" ›";color:#ffcd00}
+.game-help .game-round{display:grid;grid-template-columns:1fr auto;text-align:left;gap:6px 10px;background:#10131b}
+.game-round small{font-weight:500;color:#adb5ca}
+.game-round span{grid-column:1/-1;color:#ffcd00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.game-help .game-round:hover{background:#242b3a}
+.game-help .game-history-link[hidden]{display:none}
