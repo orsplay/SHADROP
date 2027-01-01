@@ -374,6 +374,7 @@ async function renderSelectedPage(page) {
   const fromCase = currentPage === 'case';
   if (page === 'case') catalogScroll = currentPage === 'cases' ? window.scrollY : 0;
   currentPage = page;
+  document.dispatchEvent(new CustomEvent("game:page",{detail:page}));
   const pinWins = ['cases','case','upgrade'].includes(page);
   if (pinWins && sharedWins.parentElement !== screen) {
     screen.querySelector('.topbar').after(sharedWins);

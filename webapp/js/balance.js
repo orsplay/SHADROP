@@ -53,6 +53,33 @@
         });
     }
     let settling=false,generation=0,session, previous, pending=false, timer;
+    const badges=document.querySelectorAll(".sd-game[data-game-page]");
+    let room="games",lastUpdate=0,reportTimer;
+    function paintOnline(counts){
+        for(const card of badges){
+            const n=counts?.[card.dataset.gamePage];
+            card.querySelector(".sd-game-badge").textContent=Number.isSafeInteger(n)&&n>=0?String(n):"—";
+        }
+    }
+    function reportRoom(){
+        clearTimeout(reportTimer);
+        if(!session||document.hidden)return;
+        const current=room;
+        reportTimer=setTimeout(async()=>{
+            const id=++lastUpdate;
+            try{
+                const data=await request({action:"game_online",room:current});
+                if(id===lastUpdate&&current===room&&room==="games")paintOnline(data.online);
+            }catch{if(id===lastUpdate&&room==="games")paintOnline()}
+        },180);
+    }
+    document.addEventListener("game:page",({detail:page})=>{
+        const next=page==="case"?"cases":["cases","upgrade","games"].includes(page)?page:"away";
+        if(next===room)return;
+        room=next;
+        if(room==="games")paintOnline();
+        reportRoom();
+    });
     async function connect(web){
         const init_data = window.Telegram?.WebApp?.initData;
         if(!init_data&&!web)throw Error("Открой приложение через Telegram.");
@@ -67,6 +94,7 @@
             if(photo)document.dispatchEvent(new CustomEvent("telegram:photo",{detail:photo}));
         }catch{/* Telegram may omit the profile photo. */}
         session=data.session;
+        reportRoom();
         apply(data);
         clearInterval(timer);
         timer=setInterval(sync,30000);
@@ -76,7 +104,9 @@
         pending=true;
         const current=generation;
         try{
-            const data=await request({action:"state"});
+            const currentRoom=room,id=++lastUpdate;
+            const data=await request({action:"state",room:currentRoom==="away"?undefined:currentRoom});
+            if(id===lastUpdate&&room==="games"&&currentRoom===room)paintOnline(data.online);
             if(current===generation)apply(data);
         }
         catch(error){if(error.status===401){session=null;if(sessionStorage.getItem("sd.web")){sessionStorage.removeItem("sd.web");location.reload()}}}
