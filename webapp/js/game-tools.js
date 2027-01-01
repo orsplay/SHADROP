@@ -116,6 +116,7 @@
         record.table=box.rewards.map(r=>[r.code,Math.round(r.weight*(box.free?10:1))]);
         record.results=data.prizes?.map(p=>p.code)||[data.offer];
       }else Object.assign(record,{stake:params.stake,target:params.target,won:data.won});
+      if(record.serverSeed)checkRound(record);
       save(storeKey(box),JSON.stringify(record));
     }catch{}
   }
@@ -243,24 +244,31 @@
       return gift?.stars?window.ShadropWallet.label(gift.value):gift?.name||code;
     }).join(" · "):(r.won?"Выигрыш":"Проигрыш")+" · шанс "+(97.5*r.stake/r.target).toLocaleString("ru-RU",{maximumFractionDigits:2})+"%";
   }
+  const checking=new Map();
+  function checkRound(r){
+    const user=account();
+    const key=[user,r.scope,r.request,r.commitment].join(":");
+    if(checking.has(key))return checking.get(key);
+    const task=(async()=>{
+      try{
+        if(!await verify(r))return "Хеш или результат не совпадает";
+        if(r.verified)return true;
+        if(!user||account()!==user)return "Проверка недоступна";
+        const reply=await window.ShadropBalance.request({action:"game_check",request:r.request,commitment:r.commitment});
+        if(reply.verified)return true;
+        return reply.missing?"Раунд не найден в профиле":"Сервер не подтвердил результат";
+      }catch{return "Не удалось проверить раунд. При следующем открытии проверка повторится."}
+    })().finally(()=>checking.delete(key));
+    checking.set(key,task);
+    return task;
+  }
   function proof(d,r,mark){
     add(d,"p",outcome(r));
-    const check=add(d,"button","Проверить раунд");check.className="game-verify";
-    const status=add(d,"p");status.role="status";
-    check.onclick=async()=>{
-      check.disabled=true;
-      try{
-        const rolls=await verify(r);
-        status.textContent=rolls?"Хеш и результат совпали":"Хеш или результат не совпадает";
-        if(!rolls)return;
-        try{
-          const reply=await window.ShadropBalance.request({action:"game_check",request:r.request,commitment:r.commitment});
-          if(reply.verified)mark();
-          else status.textContent=reply.missing?"Раунд не найден в профиле":"Сервер не подтвердил результат";
-        }catch{status.textContent="На устройстве всё совпало. Повтори проверку, чтобы сохранить статус."}
-      }catch{status.textContent="Проверка недоступна на этом устройстве"}
-      finally{check.disabled=false}
-    };
+    const status=add(d,"p","Проверяем раунд…");status.role="status";
+    checkRound(r).then(result=>{
+      status.textContent=result===true?"Хеш и результат совпали":result;
+      if(result===true)mark();
+    });
     const details=add(d,"details");add(details,"summary","Данные раунда");
     for(const [label,value] of [["Хеш до запуска",r.commitment],["Сид сервера",r.serverSeed],["Твой сид",r.request],["Режим",r.scope]]){
       add(details,"b",label);copyField(details,label,value);
@@ -275,6 +283,7 @@
   function history(d){
     const user=account();
     const list=add(d,"div");list.className="game-rounds";
+    let queue=Promise.resolve();
     const draw=(parent,r)=>{
       const b=add(parent,"button");
       b.className="game-round";
@@ -289,7 +298,14 @@
         badge.classList.toggle("checked",!!r.verified);
       };
       paintStatus();
-      b.onclick=()=>show("round",null,r,()=>{r.verified=true;paintStatus()});
+      const mark=()=>{r.verified=true;paintStatus()};
+      b.onclick=()=>show("round",null,r,mark);
+      if(!r.verified)queue=queue.then(async()=>{
+        if(!d.open||r.verified||account()!==user)return;
+        badge.textContent="Проверяем…";
+        if(await checkRound(r)===true)mark();
+        else paintStatus();
+      });
     };
     const more=add(d,"button","Показать ещё");more.className="game-history-link";
     let before;
@@ -353,7 +369,7 @@
       info.hidden=true;
       add(info,"p","1. Скопируй хеш до запуска. Это отпечаток секретного числа сервера.");
       add(info,"p","2. При запуске приложение добавит твоё случайное число. Вместе они определят результат.");
-      add(info,"p","3. В «Моих раундах» выбери игру и нажми «Проверить раунд». Приложение сверит хеш и заново рассчитает результат.");
+      add(info,"p","3. После игры приложение автоматически сверит хеш и пересчитает результат. Статус появится в «Моих раундах».");
       add(info,"p","Сравни хеш с сохранённым до запуска.");
       const content=add(d,"div");
       help.onclick=()=>{
@@ -363,7 +379,7 @@
         title.textContent=info.hidden?labels.fair:labels.guide;
       };
       const next=add(content,"section");
-      add(next,"strong","Хеш следующего раунда");
+      add(next,"strong",box?"Хеш следующего раунда":"Хеш следующего апгрейда");
       const hint=add(next,"p",account()?"Загружаем…":"Войди в аккаунт");
       if(account())prepare(box).then(hash=>{
         hint.remove();copyField(next,"Хеш следующего раунда",hash);
@@ -393,7 +409,7 @@
     }
     paint();
   }
-  window.GameTools={bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
+  window.GameTools={openFair:()=>show("fair"),bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
     if(!el||el.querySelector(".game-setting"))return;
     setting(el,"sound");setting(el,"vibrate");paint();
   }};

@@ -23,13 +23,12 @@
 .game-help p{margin:6px 0;color:#b8c0ce}
 .game-help code{display:block;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;font:12px/1.5 monospace;max-height:140px;overflow:auto;color:#c3cada}
 .game-help summary{cursor:pointer;color:#ffcd00;margin-top:12px}
-.game-help .game-verify{width:100%;margin:8px 0;padding:13px;border-radius:22px;border:none;background:#ffcd00;color:#101117;font:700 13px Unbounded,sans-serif;cursor:pointer}
 button.game-setting{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#202632;color:white;border:0;border-radius:16px;padding:12px 14px;width:100%;margin-top:10px;font:700 14px Onest,sans-serif;cursor:pointer}
 .game-setting::after{content:"";width:36px;height:21px;border-radius:15px;background:radial-gradient(circle at 11px,#fff 7px,transparent 8px) #444b5b}
 .game-setting[aria-pressed=true]::after{background:radial-gradient(circle at 25px,#101319 7px,transparent 8px) #ffcd00}
 @media(max-width:365px){.game-tools button[data-game-tool]{width:32px;height:32px}.game-tools{gap:2px}.cx-bar{gap:5px}.cx-bar .cx-count button{font-size:12px}.upgrade-page .upgrade-brand .topbar-logo{font-size:14px}}
 @media(min-width:800px){.game-tools button[data-game-tool]{width:40px;height:40px}.game-tools{gap:7px}.upgrade-page .upgrade-brand{min-height:40px}.game-tools button[data-game-tool]:hover{color:#fff;background:#303544}}
-.game-tools button[data-game-tool]:is([aria-pressed=true],[aria-expanded=true],:active){background:#ffcd00;color:#11141b}
+.game-tools button[data-game-tool]:not([data-game-tool=sound]):is([aria-pressed=true],[aria-expanded=true],:active){background:#ffcd00;color:#11141b}
 .game-help .game-history-link,.game-help .game-round{cursor:pointer;width:100%;border:0;border-radius:16px;background:#282f40;color:#fff;font:700 14px Onest,sans-serif;padding:13px;margin-top:10px}
 .game-history-link::after{content:" ›";color:#ffcd00}
 .game-help .game-round{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;text-align:left;gap:4px 9px;padding:12px 10px;background:#10131b}
@@ -38,7 +37,6 @@ button.game-setting{display:flex;align-items:center;justify-content:space-betwee
 .game-round small{grid-column:2;font:500 12px Onest,sans-serif;color:#adb5ca}
 .game-round span{grid-row:1/3;grid-column:3;color:#adb5ca;font:650 12px Onest,sans-serif}
 .game-round span.checked{color:#49db99}
-.game-help .game-verify:disabled{opacity:.6}
 .game-help .game-round:active{background:#242b3a}
 .game-help .game-round:hover,.game-help .game-round:focus-visible{outline:none;box-shadow:none;background:#242b3a}
 .game-help .game-history-link[hidden]{display:none}

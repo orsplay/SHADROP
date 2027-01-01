@@ -246,7 +246,7 @@
     };
     const actions = {
       docs:()=>openShadropDocs(), terms:()=>openShadropDocs("terms"), privacy:()=>openShadropDocs("privacy"),
-      fair:()=>openShadropDocs(3),
+      fair:()=>GameTools.openFair(),
       close: () => dialog.close(),
       referrals: () => showSelectedPage("referrals"),
       inventory: () => showSelectedPage("inventory"),
