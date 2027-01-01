@@ -14,7 +14,7 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false) {
   const ease=x=>clamp(x)**2*(3-2*clamp(x));
   const w=c.canvas.width*600/c.canvas.height;
   const resting=time<0, t=reduced?0:Math.max(time,0);
-  const boost=ease(t/1.05), speed=boost*(.18+.82*ease(t/20));
+  const boost=reduced&&!resting?1:ease(t/1.05), speed=boost*(.18+.82*ease(t/20));
   const phase=t*2.7+.072*t*t;
   const surge=sin(phase)*.72+.28*sin(phase*1.77);
   c.save();
@@ -28,24 +28,24 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false) {
       const x=w-(w+220)*offset+110;
       const y=rand(i+91)*750-95+(offset-.5)*140;
       const size=depth*depth*(12+speed*203);
-      const clearText=1-.92*(1-ease((Math.abs(x+size/2-w/2)-90)/130))*(1-ease((y-150)/65));
+      const clearText=1-.92*(1-ease((Math.abs(x+size/2-w*.23)-w*.16)/(w*.1)))*(1-ease((Math.abs(y-230)-90)/80));
       c.globalAlpha=clamp(t*5)*depth*(.18+.54*speed)*clearText;
       c.lineWidth=1+depth*2;c.strokeStyle=["#ff87ff","#97caff","#fff","#78faff"][i%4];
       c.beginPath();c.moveTo(x,y);c.lineTo(x+size,y-size*.17);c.stroke();
     }
     c.globalAlpha=1;
   }
-  const start=Math.max(210,w*.28);
-  const x=start+(w*.59-start)*boost-18*sin(PI*clamp(t/.3))
-    +speed*(w*.055*sin(phase*.56)+3*sin(47*t));
-  const y=372-43*boost-42*ease(t/.58)*(1-boost)
-    -speed*(47*surge+3*sin(41*t));
+  const start=Math.max(210,w*.28), parked=Math.min(1.05,w/720);
+  const scale=(parked+(Math.min(1.46,w/764)-parked)*boost)*(1+.026*speed*sin(phase*.56));
+  const x=start+(w*.71-start)*boost-13*sin(PI*clamp(t/.3))
+    +speed*(w*.014*sin(phase*.56)+2*sin(47*t));
+  const y=372-118*boost-42*ease(t/.58)*(1-boost)
+    -speed*(32*surge+2*sin(41*t));
   c.translate(x,y);
   if(burst<.09){
     c.save();
     const pitch=-.34*sin(PI*clamp(t/1.1))-.06*boost-speed*(.19*cos(phase)+.055*sin(phase*1.77));
     c.rotate(pitch);
-    const scale=Math.min(1.05,w/720)*(1-.13*boost+.07*speed*sin(phase*.56));
     c.scale(scale,scale);
     c.drawImage(ship,-204,-136,408,272);
     if(t>.18&&paw.naturalWidth){
@@ -152,7 +152,6 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false) {
   c.restore();
 }
 
-// Local practice only. No account, payment or inventory API.
 window.initRocket = function(root) {
   const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
   const wallet=window.ShadropBalance,currency=window.ShadropCurrency;
@@ -215,10 +214,37 @@ window.initRocket = function(root) {
     }
     d.showModal();
   }
+  function myRounds(d){
+    add(d,"b","Мои раунды");
+    const recent=add(d,"div");recent.className="rk-recent";
+    const more=add(d,"button");more.className="rk-more";
+    let before;
+    async function loadPage(){
+      more.disabled=true;more.textContent="Загружаем…";
+      try{
+        const {history}=await wallet.request({action:"rocket",mode:"history",before});
+        if(!d.open)return;
+        const rows=history.filter(r=>r.mine===true);
+        for(const r of rows.slice(0,24)){
+          const button=add(recent,"button","№"+r.id);
+          add(button,"b",multi(r.x));
+          button.onclick=()=>proof(r);
+          before=r.id;
+        }
+        if(!recent.childElementCount)add(d,"p","Здесь появятся завершённые раунды с твоими ставками.");
+        if(rows.length<=24)more.remove();
+        else more.textContent="Показать ещё";
+      }catch{more.textContent="Повторить загрузку"}
+      finally{more.disabled=false}
+    }
+    more.onclick=loadPage;
+    loadPage();
+  }
   function proof(record){
+    if(record&&record.mine!==true)return;
     const d=sheet("Честная игра");
-    if(!state)add(d,"p","Войди, чтобы посмотреть данные раунда.");
-    const rounds=record?[record]:state?[state,state.next].filter(Boolean):[];
+    if(!state)add(d,"p","Войди, чтобы посмотреть свои раунды.");
+    const rounds=record?[record]:[state,state?.next].filter(r=>r?.mine&&r.mine.result!=="cancel"&&!r.finish);
     for(const r of rounds){
       const box=add(d,"section");
       const title=add(box,"b",(r===state?.next?"Следующий раунд №":"Раунд №")+(r.id||r.rid));
@@ -236,14 +262,14 @@ window.initRocket = function(root) {
     }
     const details=add(d,"details");
     add(details,"summary","Как проверить раунд");
-    add(details,"p","Скопируй хеш до старта. После взрыва нажми на множитель. Сравним хеш сида с сохранённым и пересчитаем результат.");
+    add(details,"p","Скопируй хеш до старта. После полёта выбери свой раунд. Сравним хеш сида с сохранённым и пересчитаем результат.");
     add(details,"p","Первые 8 знаков сида читаем как шестнадцатеричное число и делим на 2³². Затем 98 делим на единицу минус полученную долю и округляем вверх. Это сотые доли множителя. Ниже ×1 — мгновенный взрыв, выше ×100 — автовывод.");
-    if(!record&&state?.history.length){
-      add(d,"b","Последние раунды");
-      const recent=add(d,"div");recent.className="rk-recent";
-      for(const r of state.history)add(recent,"button",multi(r.x)).onclick=()=>proof(r);
-    }
     d.showModal();
+    if(record){
+      const back=add(d,"button","К моим раундам");back.className="rk-more";
+      back.onclick=()=>proof();
+    }
+    else if(state)myRounds(d);
   }
   function inventory(){
     const list=$("[data-gifts]");
@@ -334,6 +360,7 @@ window.initRocket = function(root) {
     }
     const cancel=b&&!b.result;
     action.disabled=busy||(!guest&&(offline||!(live||cancel||(!locked&&valid))));
+    action.classList.toggle("rk-stake",!guest&&!live&&!b&&!!state&&!offline);
     if(live&&!busy&&!offline)cashLabel(currentX());
     else action.textContent=guest?"Войти":busy?"Подтверждаем…":offline?"Нет связи":!state?"Подключение…":
       b?.result==="cancel"?"Ставка отменена":cancel?"Убрать ставку":
@@ -385,8 +412,13 @@ window.initRocket = function(root) {
       history.replaceChildren();lastHistory=data.history[0]?.id;
       for(const r of data.history){
         const el=document.createElement("button");
-        el.textContent=multi(r.x);el.className=r.x>=500?"high":r.x>=200?"mid":"";
-        el.onclick=()=>proof(r);history.append(el);
+        el.textContent=multi(r.x);el.className=r.x===100?"instant":r.x>=200?"mid":"";
+        el.disabled=r.mine!==true;
+        if(!el.disabled){
+          el.setAttribute("aria-label","Проверить раунд №"+r.id+" · "+multi(r.x));
+          el.onclick=()=>proof(r);
+        }
+        history.append(el);
       }
       history.scrollLeft=0;
     }
@@ -413,7 +445,31 @@ window.initRocket = function(root) {
       }
     }
   }
-  let last=0;
+  const output=$(".rk-readout strong");
+  const sign=add(output,"span"),digitsText=document.createTextNode("");
+  output.append(digitsText);
+  let last=0,pulseStep="";
+  function updateReadout(title,x){
+    const isX=title.startsWith("×");
+    const digits=isX?String(Math.floor(x/100)).length:0;
+    if(output.dataset.digits!==String(digits)){
+      output.dataset.digits=digits;
+      sign.textContent=isX?"×":"";
+    }
+    const value=isX?title.slice(1):title;
+    if(digitsText.data!==value)digitsText.data=value;
+    const step=phase==="fly"?Math.floor(x/(x<1000?100:500)):"";
+    const key=phase+step;
+    if(key===pulseStep)return;
+    pulseStep=key;
+    output.classList.toggle("rk-green",phase==="fly"?x>=200:phase==="crash"&&state.history[0].capped);
+    if(reduced||offline||!output.animate||(!step&&phase!=="crash"))return;
+    output.animate([
+      {transform:"translateY(0) scale(1)"},
+      {transform:"translateY(-3px) scale(1.05)",offset:.34,textShadow:"0 0 18px currentColor"},
+      {transform:"translateY(0) scale(1)"}
+    ],{duration:340,easing:"ease-out"});
+  }
   function tick(now){
     if(!active)return;
     frame=requestAnimationFrame(tick);
@@ -425,8 +481,7 @@ window.initRocket = function(root) {
     const time=state?clock():0;
     const x=state?currentX():0;
     const title=!state||offline?"—":wait?(Math.ceil((state.start-time)/100)/10).toFixed(1).replace(".",",")+" с":multi(dead?state.history[0].x:x);
-    const output=$(".rk-readout strong");
-    if(output.textContent!==title)output.textContent=title;
+    updateReadout(title,dead?state.history[0].x:x);
     $(".rk-time").style.transform="scaleX("+(wait?Math.max(0,(state.start-time)/10000):0)+")";
     if(flyingBet()&&!busy&&!offline){
       cashLabel(x);
@@ -443,6 +498,7 @@ window.initRocket = function(root) {
     }
     const t=state?((state.finish||time)-state.start)/1000:-1;
     if(t<0&&idle)return;
+    field.classList.toggle("rk-launch",!reduced&&!dead&&t>=0&&t<.7);
     rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced);
     idle=t<0;
   }
@@ -485,7 +541,7 @@ window.initRocket = function(root) {
   all(".rk-presets button").forEach(el=>el.onclick=()=>{setAmount(fromInput(+el.textContent));warning="";paint()});
   auto.onchange=target.oninput=()=>{warning="";paint()};
   all("[data-mode]").forEach((el,i)=>el.onclick=()=>{useGift=i===1;warning="";paint()});
-  $("[data-proof]").onclick=()=>proof(state?.finish?state.history[0]:null);
+  $("[data-proof]").onclick=()=>proof();
   $("[data-help]").onclick=guide;
   $("[data-back]").onclick=()=>document.querySelector('.nav-item[data-page="games"]').click();
   for(const name of ["currency:changed","rates:updated","balance:updated"])document.addEventListener(name,()=>{
