@@ -66,7 +66,7 @@
   #upgradePageContainer .upgrade-pick { flex:1 0 62px; height:100%; font-size:12px; }
   #upgradePageContainer .upgrade-pick img:first-child { height:43px; }
   #upgradePageContainer .upgrade-selection .upgrade-card-description { justify-self:center; text-align:center; }
-  #upgradePageContainer .upgrade-filters { grid-area:4/3; width:min(100%,230px); justify-self:center; margin:0; min-width:0; display:flex; flex-wrap:wrap; height:auto; }
+  #upgradePageContainer .upgrade-filters { grid-area:4/3; width:100%; justify-self:center; margin:0; min-width:0; display:flex; flex-wrap:wrap; height:auto; }
   #upgradePageContainer .upgrade-filters .upgrade-range { flex-basis:100%; order:5; }
   #upgradePageContainer .upgrade-page .upgrade-multiplier { height:30px; flex:1; font-size:12px; }
   #upgradePageContainer .upgrade-page > .upgrade-filters[hidden] { visibility:visible; pointer-events:none; opacity:.5; }

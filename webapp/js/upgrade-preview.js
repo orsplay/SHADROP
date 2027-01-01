@@ -31,7 +31,7 @@
     let lastBase;
     let lastTarget;
     const prompt = find(".upgrade-prompt");
-    const filters = find(".upgrade-filters");
+
 
     const stars = find(".upgrade-stars");
     let session = 0;
@@ -160,6 +160,60 @@
         value>unit.convert(available())?"Недостаточно средств":"Мин. "+inputAmount(1/3)+" "+unit.name;
       return n;
     }
+    const stakeBar=find(".up-stake"), slider=find(".up-slider"), sum=find("#up-sum");
+    const maxButton=find(".up-max"), giftMode=find(".up-gifts");
+    const steps=stakeBar.querySelectorAll(".up-step");
+    for(const step of steps)step.onclick=()=>changeStake((units(cashStake())+Number(step.dataset.step))/3);
+    const cashStake=()=>gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0;
+    function paintStake(){
+      const amount=cashStake();
+      slider.max=units(available());
+      slider.value=units(amount);
+      slider.disabled=spinning||!available();
+      maxButton.disabled=slider.disabled;
+      steps[0].disabled=spinning||amount<=0;
+      steps[1].disabled=spinning||amount>=available();
+      sum.disabled=spinning||!wallet.getUser();
+      maxButton.textContent="Макс. "+inputAmount(available());
+      stakeBar.querySelector("img").src=unit.icon();
+      stars.querySelector("img").src=unit.icon();
+      sum.value=amount?inputAmount(amount):"";
+      sum.removeAttribute("aria-invalid");
+      track(amount);
+    }
+    function track(amount){
+      slider.style.setProperty("--fill",100*Number(slider.value)/(Number(slider.max)||1)+"%");
+      slider.setAttribute("aria-valuetext",unit.label(amount));
+    }
+    function changeStake(amount){
+      if(spinning||!Number.isFinite(amount)||amount<0||amount>available())return;
+      const source=gifts[0];
+      const ids=source?.ids||[source?.id];
+      const items=source&&source.type!=="balance"?window.ShadropProfileData.state.items.filter(g=>ids.includes(g.id)):[];
+      if(items.length&&items.length!==ids.length)return;
+      selectItems(items,amount);
+    }
+    slider.oninput=()=>{
+      const amount=Number(slider.value)/3;
+      sum.value=inputAmount(amount);
+      track(amount);
+    };
+    slider.onchange=()=>changeStake(Number(slider.value)/3);
+    maxButton.onclick=()=>changeStake(available());
+    sum.oninput=()=>{
+      const value=extra(sum);
+      sum.setAttribute("aria-invalid",String(!Number.isFinite(value)));
+      if(Number.isFinite(value)){slider.value=units(value);track(value)}
+      syncSubmit();
+    };
+    sum.onchange=()=>changeStake(extra(sum));
+    sum.onkeydown=e=>{if(e.key==="Enter")sum.blur()};
+    page.addEventListener("click",event=>{
+      if(event.target.closest(".up-cases")){
+        inventory.close();
+        document.querySelector('.nav-item[data-page="cases"]').click();
+      }
+    });
     const mobileRow=amountRow();
     inventory.querySelector(".stake-open").after(mobileRow);
     const choose=document.createElement("button");
@@ -225,26 +279,9 @@
       page.append(root);
       const [owned,targets]=root.querySelectorAll(".pf-grid"),more=root.querySelector(".desk-more");
       const lifetime=new AbortController();
-      const balance=amountRow(),field=balance.querySelector("input");
-      const done=document.createElement("button");
-      done.className="stake-done";
-      done.textContent="Готово";
-      done.type="button";
-      function applyAmount(){
-        const amount=extra(field);
-        if(!Number.isFinite(amount)){field.setAttribute("aria-invalid","true");field.focus();return}
-        const source=gifts[0];
-        const ids=source?.ids||[source?.id];
-        const items=window.ShadropProfileData.state.items.filter(g=>ids.includes(g.id));
-        selectItems(items,amount);
-        field.blur();
-      }
-      field.oninput=()=>{validateAmount(field,done);syncSubmit()};
-      field.onkeydown=e=>{if(e.key==="Enter")applyAmount()};
-      done.onclick=applyAmount;
       const filters=[...root.children].map((section,i)=>{
         const scroll=section.querySelector(".desk-scroll");
-        if(!i){scroll.before(balance);scroll.after(done)}
+
         for(const node of inventory.querySelectorAll(".upgrade-search,.upgrade-filter-row,[data-upgrade-dropdown]")){
           scroll.before(node.cloneNode(true));
         }
@@ -259,7 +296,7 @@
         },i?"asc":"default",lifetime.signal);
       });
 
-      let lastBaseGift,lastItems,lastCatalog,lastSource,lastUnit,limit=24;
+      let lastItems,lastCatalog,lastSource,lastUnit,limit=24;
       function drawTargets(){
         const matches=filters[1](catalog.filter(g=>g.price>(gifts[0]?.price||0)&&(!gifts[0]||g.price<=maxReward())));
         targets.replaceChildren();
@@ -275,15 +312,7 @@
         const items=window.ShadropProfileData.state.items;
         const source=gifts[0],currency=unit.name;
         root.inert=spinning;
-        const amount=inputAmount(available());
-        if(balance.dataset.currency!==currency||balance.dataset.displayAmount!==amount){
-          balance.dataset.currency=currency;
-          balance.dataset.displayAmount=amount;
-          syncAmount(balance,currency!==lastUnit);
-          validateAmount(field,done);
-          root.querySelectorAll(".upgrade-price-input img").forEach(img=>img.src=unit.icon());
-        }
-        if(lastBaseGift!==source){lastBaseGift=source;syncAmount(balance,true);validateAmount(field,done)}
+        if(currency!==lastUnit)root.querySelectorAll(".upgrade-price-input img").forEach(img=>img.src=unit.icon());
         if(lastItems!==items||currency!==lastUnit){
           lastItems=items;
           owned.replaceChildren();
@@ -295,26 +324,29 @@
               if(ids.has(gift.id))ids.delete(gift.id);
               else if(ids.size<100)ids.add(gift.id);
               const list=window.ShadropProfileData.state.items.filter(g=>ids.has(g.id));
-              const amount=extra(field);
-              if(Number.isFinite(amount))selectItems(list,amount);
-              else applyAmount();
+              selectItems(list,cashStake());
             });
             tile.dataset.itemId=gift.id;
             owned.append(tile);
           }
-          if(!owned.childElementCount)owned.textContent=items.length?"Нет подходящих подарков":"В инвентаре пока пусто. Можно поставить с баланса.";
+          if(!items.length){
+            const empty=inventory.querySelector(".upgrade-inventory-empty").cloneNode(true);
+            empty.hidden=false;
+            owned.append(empty);
+          }else if(!owned.childElementCount)owned.textContent="Нет подходящих подарков";
+          owned.closest("section").classList.toggle("up-empty",!items.length);
         }
         if(lastCatalog!==catalog||lastSource!==source?.price||currency!==lastUnit){
           lastCatalog=catalog;lastSource=source?.price;lastUnit=currency;limit=24;
           drawTargets();
         }
         const ids=new Set((source?.ids||[source?.id]).map(String));
-        for(const tile of owned.children)tile.setAttribute("aria-pressed",String(ids.has(tile.dataset.itemId)));
+        for(const tile of owned.querySelectorAll("[data-item-id]"))tile.setAttribute("aria-pressed",String(ids.has(tile.dataset.itemId)));
         targets.inert=!source&&!document.documentElement.classList.contains("web-guest");
         for(const tile of targets.children)tile.setAttribute("aria-pressed",String(tile.dataset.targetId===String(gifts[1]?.id)));
       }
       more.onclick=()=>{limit+=24;drawTargets();paint()};
-      desk={paint,pending:()=>extra(field)!==(gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0),remove:()=>{lifetime.abort();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
+      desk={paint,remove:()=>{lifetime.abort();root.remove();cards.forEach((card,i)=>{card.inert=false;if(!gifts[i])displayGift(card,i)})}};
       paint();
     }
     desktop.addEventListener("change",setupDesktop);
@@ -328,6 +360,7 @@
       const panel=find('[data-upgrade-panel="inventory"]');
       panel.querySelectorAll("[data-owned]").forEach(node=>node.remove());
       panel.querySelector(".upgrade-inventory-empty").hidden=items.length>0;
+      inventory.classList.toggle("up-empty",!items.length);
       syncAmount(mobileRow,true);
       const field=mobileRow.querySelector("input");
       field.oninput=sync;
@@ -372,7 +405,7 @@
         }
         if(list.length===1 && !extra)return select(0,list[0]);
         const price=exact(list.reduce((sum,g)=>sum+g.price,extra));
-        if(list.length===1)return select(0,{...list[0],extra,price,name:list[0].name+" + "+unit.value(extra)});
+        if(list.length===1)return select(0,{...list[0],extra,price,name:list[0].name+" + "+inputAmount(extra)});
         const n=list.length;
         const word={one:"подарок",few:"подарка",many:"подарков"}[new Intl.PluralRules("ru").select(n)];
         select(0,{...list[0],extra,price,ids:list.map(g=>g.id),stickers:list.slice(0,3),
@@ -405,11 +438,22 @@
       select(1, {type:"stars", name:unit.name, price, rarity_color:"#ffcd00",
         image:unit.icon()}, preset);
     }
-    stars.addEventListener("click", () => {
-      if (!gifts[0] || spinning) return;
-      if (starMode()) return open(1);
-      setReward(Math.min(maxReward(), gifts[1]?.price || gifts[0].price * 2));
-    });
+    stars.onclick=()=>{
+      if(!gifts[0]||spinning)return;
+      if(starMode())return editReward();
+      setReward(Math.min(maxReward(),gifts[0].price*2),2);
+    };
+    giftMode.onclick=()=>{
+      if(!gifts[0]||spinning)return;
+      if(starMode()){
+        gifts[1]=null;
+        activeMultiplier=null;
+        displayGift(cards[1],1);
+        update();
+      }
+      if(!desktop.matches)open(1);
+      else find(".upgrade-desk section:last-child").scrollIntoView({block:"nearest",behavior:reduceMotion.matches?"instant":"smooth"});
+    };
     rewardDialog.querySelector("[data-stake-close]").onclick = () => rewardDialog.close();
     find("[data-show-gifts]").onclick = () => { rewardDialog.close(); open(1); };
     rewardDialog.querySelector("form").onsubmit = event => {
@@ -442,7 +486,8 @@
     }
 
     function syncPicks(source, target) {
-      if (lastBase !== source || (target && !starMode() && ![...picks.children].some(b => b.gift === target))) {
+      if(!source||starMode()){lastBase=undefined;picks.replaceChildren();return}
+      if (lastBase !== source || (target && ![...picks.children].some(b => b.gift === target))) {
         lastBase = source;
         picks.replaceChildren();
         const choices = catalog.filter(g => g.image && g.price > (source?.price || 0) && (!source||g.price<=maxReward()));
@@ -529,7 +574,7 @@
           icon.append(image);
         });
         const price = document.createElement("b");
-        price.append(unit.value(gift.price), createStar());
+        price.append(gift.extra || ["balance","stars"].includes(gift.type)?inputAmount(gift.price):unit.value(gift.price), createStar());
         const name = document.createElement("span");
         name.textContent = gift.name;
         description.replaceChildren(name, price);
@@ -560,10 +605,13 @@
         prize.alt = target?.name || "";
         wheel.style.setProperty("--prize-color", target ? giftColor(target) : "#ffcd00");
       }
-      filters.hidden = !source;
+      paintStake();
+      picks.hidden=!source||starMode();
+      giftMode.disabled=!source||spinning;
+      giftMode.setAttribute("aria-pressed",String(!!source&&!starMode()));
       summary.hidden = !source || !target;
       prompt.hidden = Boolean(source && target);
-      const hint=source?"Выберите цель":"Выберите подарок";
+      const hint=source?"Выберите цель":"Подарок или баланс";
       plus.setAttribute("aria-label",hint);
       prompt.querySelector("span").textContent=hint;
       prize.hidden = !target;
@@ -572,14 +620,14 @@
       const ratio = valid ? target.price / source.price : 2;
       const inStars = starMode();
       const limit = inStars ? Math.min(maxReward(), Math.max(source.price * 30, target.price)) : 30;
-      stars.disabled = spinning || !!source?.ids;
+      stars.disabled = !source || spinning || !!source.ids;
       stars.setAttribute("aria-pressed", String(Boolean(inStars)));
-      range.min = inStars ? source.price + 1 : 1.1;
-      range.max = inStars ? Math.max(1, limit) : 30;
+      range.min = inStars ? units(source.price)+1 : 1.1;
+      range.max = inStars ? units(limit) : 30;
       range.step = inStars ? 1 : 0.1;
       if (inStars) {
-        range.value = target.price;
-        factor.replaceChildren(unit.value(target.price), createStar());
+        range.value = units(target.price);
+        factor.replaceChildren(inputAmount(target.price), createStar());
       } else {
         factor.textContent = "×" + formatPrice(ratio);
         if (document.activeElement !== range) range.value = ratio;
@@ -588,18 +636,18 @@
       const progress = span ? (range.value - range.min) / span : 1;
       range.style.setProperty("--range-progress", progress * 100 + "%");
       range.setAttribute("aria-label", inStars ? "Выигрыш · "+unit.name : "Подобрать цель по множителю");
-      range.setAttribute("aria-valuetext", inStars ? unit.label(+range.value) : "×" + range.value);
+      range.setAttribute("aria-valuetext", inStars ? unit.label(+range.value/3) : "×" + range.value);
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
 
       cards[0].disabled = spinning;
       cards[1].disabled = spinning || (!source && !document.documentElement.classList.contains("web-guest"));
       controls.forEach(button => {
-        const active = Number(button.dataset.multiplier) === activeMultiplier;
+        const active = Number(button.dataset.multiplier) === activeMultiplier && (!inStars || units(target.price)===units(source.price)*activeMultiplier);
         button.disabled = !source || spinning;
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-pressed", String(active));
       });
-      range.disabled = !source || spinning || (inStars && limit < 1);
+      range.disabled = !source || spinning;
       syncSubmit();
     }
     function syncSubmit(){
@@ -609,19 +657,29 @@
       const rules=wallet.getRules();
       const limited=rules.upgrade===false||(source&&((source.type!=="balance"&&rules.gift_upgrade===false)||
         source.price<(rules.stake_min??0)||source.price>(rules.stake_max??Infinity)));
-      submit.disabled=spinning||desk?.pending()||(source?.extra||0)>available()||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
+      submit.disabled=spinning||sum.getAttribute("aria-invalid")==="true"||(source?.extra||0)>available()||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
       submit.textContent=spinning?"УЛУЧШАЕМ…":insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
     }
 
     function select(i, gift, preset = null) {
       if (spinning || (i === 1 && !gifts[0])) return;
       if (i === 1 && (gift.price <= gifts[0].price || gift.price>maxReward())) return;
+      const wasCash=starMode();
       if (i === 0 && gifts[1] && (units(gifts[1].price)>units(gift.price)*100 || gifts[1].price <= gift.price || (gift.ids && starMode()))) {
         gifts[1] = null;
         displayGift(cards[1], 1);
       }
+      const cashMode=i===0&&gift.type==="balance"&&(!gifts[0]||wasCash);
+      const multiplier=wasCash&&activeMultiplier||2;
       activeMultiplier = preset;
       gifts[i] = gift;
+      if(cashMode){
+        const price=Math.min(maxReward(),exact(gift.price*multiplier));
+        if(price>gift.price){
+          displayGift(cards[0],0);
+          return setReward(price,multiplier);
+        }
+      }
       displayGift(cards[i], i);
       update();
     }
@@ -636,11 +694,14 @@
 
     cards[1].addEventListener("click", () => {
       if (!starMode()) return open(1);
-      rewardInput.min = unit.convert(gifts[0].price + 1);
+      editReward();
+    });
+    function editReward(){
+      rewardInput.min = unit.convert((units(gifts[0].price)+1)/3);
       rewardInput.max = unit.convert(maxReward());
       rewardInput.value = unit.convert(gifts[1].price);
       rewardDialog.showModal();
-    });
+    }
 
     function autoPick(multiplier, preset) {
       if (!gifts[0] || spinning) return;
@@ -664,7 +725,7 @@
       else autoPick(multiplier, multiplier);
     }));
     range.addEventListener("input", () => {
-      if (starMode()) setReward(Number(range.value));
+      if (starMode()) setReward(Number(range.value)/3);
       else autoPick(Number(range.value), null);
     });
 
@@ -713,6 +774,11 @@
             cards.forEach(displayGift);
             sourceTitle.textContent=giftTitle;
             activeMultiplier=null;
+            paintStake();
+            stars.disabled=giftMode.disabled=true;
+            stars.setAttribute("aria-pressed","false");
+            giftMode.setAttribute("aria-pressed","false");
+            picks.hidden=true;
             cards[1].disabled=range.disabled=true;
             controls.forEach(button=>button.disabled=true);
             submit.disabled=true;
@@ -763,7 +829,7 @@
       refreshEntry(detail.oldCode!==unit.code?detail.previousRate:null);
       desk?.paint();
       if(gifts[0]){
-        rewardInput.min=unit.convert(gifts[0].price+1);
+        rewardInput.min=unit.convert((units(gifts[0].price)+1)/3);
         rewardInput.max=unit.convert(maxReward());
       }
       [stakeInput,rewardInput].forEach((field,i)=>{
@@ -773,18 +839,21 @@
         gift.name=unit.name; gift.image=unit.icon();
       }
       cards.forEach(displayGift);
+      paintStake();
       refreshWallet();
       lastBase=undefined;
       syncPicks(...gifts);
       if(starMode()){
         prize.src=unit.icon();
-        factor.replaceChildren(unit.value(gifts[1].price),createStar());
-        range.setAttribute("aria-valuetext",unit.label(+range.value));
+        factor.replaceChildren(inputAmount(gifts[1].price),createStar());
+        range.setAttribute("aria-valuetext",unit.label(+range.value/3));
       }
     });
+    document.addEventListener("wallet:ready",paintStake);
     document.addEventListener("balance:updated",()=>{
       refreshWallet();
       refreshEntry();
+      paintStake();
       if(!spinning && gifts[0] && !wheel.dataset.result)update();
       else if(!spinning)syncSubmit();
     });

@@ -2171,3 +2171,46 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .upgrade-page .upgrade-add:has(img + img) img {
   position:absolute; width:68%; height:85%; filter:drop-shadow(0 2px 3px #0006);
 }
+
+/* Ставка и цель */
+.upgrade-page .up-stake {
+ display:flex;align-items:center;gap:12px;min-width:0;width:100%;padding:8px 12px;
+ border-radius:17px;background:#191d28;color:#fff;font:700 13px/1.3 Onest,sans-serif;
+}
+.up-stake>div {min-width:72px}
+.up-stake .up-max {display:block;border:0;background:none;color:#ffcd00;padding:2px 0;font:600 11px Onest,sans-serif;cursor:pointer}
+.up-stake .up-slider {min-width:40px;flex:1;height:28px;appearance:none;background:linear-gradient(to right,#ffcd00 var(--fill),#353b4d var(--fill)) center/100% 5px no-repeat;cursor:pointer;margin:0}
+.up-slider::-webkit-slider-thumb {appearance:none;width:17px;height:17px;border-radius:50%;background:#ffcd00;border:3px solid #fff3b4;box-shadow:0 2px 7px #0006}
+.up-slider::-moz-range-thumb {background:#ffcd00;border:3px solid #fff3b4;border-radius:50%}
+.up-field {display:flex;align-items:center;gap:5px;width:30%;min-width:84px;max-width:132px;background:#292f40;padding:0 8px;height:36px;border-radius:11px}
+.up-field img {width:18px;height:18px}
+.up-field input {font:700 16px Onest,sans-serif;background:none;border:0;padding:0;outline:none;color:white;text-align:right;width:100%;min-width:0}
+.up-field:focus-within {box-shadow:0 0 0 1px #ffcd00}
+.up-field input[aria-invalid=true] {color:#ff7373}
+#upgradePageContainer .upgrade-filters {display:flex;flex-wrap:wrap;gap:5px;height:auto;min-width:0;width:100%}
+.up-goal {flex:0 0 100%;display:flex;gap:4px;background:#171b26;padding:4px;border-radius:14px}
+.upgrade-page .up-goal button {flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;height:32px;padding:0 5px;cursor:pointer;font:700 13px Onest,sans-serif;color:#c1c7d7;background:none;opacity:1}
+.upgrade-page .up-goal button[aria-pressed=true] {background:#ffcd0021;color:#ffcd00}
+.up-goal button:disabled {cursor:default}
+.up-goal img {width:16px;height:16px}
+.up-goal button,.up-stake button,.up-cases {font-family:Onest,sans-serif!important}
+.upgrade-page .upgrade-filters .upgrade-factor {white-space:nowrap;max-width:88px}
+#upgradePageContainer .upgrade-picks[hidden],.up-empty>.upgrade-search,.up-empty>.upgrade-filter-row {display:none!important}
+.upgrade-inventory-empty sd-redo {width:110px;height:110px}
+.upgrade-page .upgrade-inventory-empty h3 {font:700 16px Onest,sans-serif;color:white;margin:4px 0 0}
+.upgrade-page .upgrade-inventory-empty p {font:500 13px Onest,sans-serif;color:#aab2c6;margin:0}
+.upgrade-page .upgrade-inventory-empty .up-cases {border:0;border-radius:22px;background:#ffcd00;color:#14151b;font:800 14px Onest,sans-serif;padding:11px 26px;cursor:pointer;margin-top:8px}
+@media(min-width:860px) and (pointer:fine){
+ #upgradePageContainer .up-stake {grid-area:4/1;align-self:center;gap:7px;max-width:380px;justify-self:center}
+ #upgradePageContainer .upgrade-filters {max-width:340px}
+ #upgradePageContainer .upgrade-filters .upgrade-multiplier {flex:1 1 34px}
+ #upgradePageContainer .upgrade-desk .upgrade-inventory-empty {min-height:290px}
+}
+.up-step {display:none}
+.up-empty .upgrade-sheet-body:has(.upgrade-inventory-empty:not([hidden])) {display:grid;align-content:center}
+.upgrade-page .stake-entry,.upgrade-page .upgrade-desk h2 {font-family:Onest,sans-serif}
+@media(min-width:1000px) and (pointer:fine){
+ .up-stake .up-step {display:block;flex:none;width:25px;height:25px;border:0;padding:0;border-radius:9px;color:white;background:#2b3040;cursor:pointer;font-size:16px}
+ .up-stake .up-step:disabled {opacity:.45}
+ .up-stake .up-step:enabled:hover {color:#ffcd00}
+}
