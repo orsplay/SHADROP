@@ -67,7 +67,14 @@
       return Number((nearest*rate/100).toFixed(3))===value ? nearest : Math.floor(raw*3)/3;
     }
     const readAmount=field=>amountInStars(field.valueAsNumber,unit.units[unit.code][2]);
-    const inputAmount=n=>unit.convert(n).toLocaleString("ru-RU",{maximumFractionDigits:3,useGrouping:false});
+    const short=n=>n.toLocaleString("ru-RU",{maximumFractionDigits:1,useGrouping:false});
+    const inputAmount=n=>n>0&&unit.convert(n)<0.1?"<0,1":short(unit.convert(n));
+    // Keep the selected thirds independent of the rounded display text.
+    let draft=null;
+    function writeStake(n){
+      draft=n;
+      sum.value=n?inputAmount(n):"";
+    }
     const all=document.createElement("button");
     all.type="button";
     all.textContent="Всё";
@@ -117,6 +124,7 @@
       return !text?0:/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)?Number(text):NaN;
     }
     function extra(input){
+      if(input===sum && draft!==null)return draft<=available()?draft:NaN;
       const value=decimal(input);
       if(value===0)return 0;
       const max=unit.convert(available());
@@ -154,8 +162,12 @@
       maxButton.textContent="Макс. "+inputAmount(available());
       stakeBar.querySelector("img").src=unit.icon();
       stars.querySelector("img").src=unit.icon();
-      if(inventory.open && reset!==true)return;
-      sum.value=amount?inputAmount(amount):"";
+      if(inventory.open && reset!==true){
+        if(draft!==null)slider.value=units(draft);
+        track(extra(sum)||0);
+        return;
+      }
+      writeStake(amount);
       sum.removeAttribute("aria-invalid");
       track(amount);
     }
@@ -172,8 +184,10 @@
       selectItems(items,amount);
     }
     slider.oninput=()=>{
-      const amount=Number(slider.value)/3;
-      sum.value=inputAmount(amount);
+      const raw=Number(slider.value)/3;
+      const amount=available()<1||raw===available()?raw:Math.min(available(),Math.round(raw));
+      slider.value=units(amount);
+      writeStake(amount);
       track(amount);
       if(inventory.open)syncDraft();
     };
@@ -184,6 +198,7 @@
       slider.oninput();
     };
     sum.oninput=()=>{
+      draft=null;
       const value=extra(sum);
       sum.setAttribute("aria-invalid",String(!Number.isFinite(value)));
       if(Number.isFinite(value)){slider.value=units(value);track(value)}
@@ -410,12 +425,18 @@
     function refreshEntry(previousRate){
       if(!inventory.open)return;
       const field=sum;
+      if(draft!==null){
+        writeStake(draft);
+        slider.max=units(available());
+        syncDraft();
+        return;
+      }
       if(previousRate && field.value){
         const value=amountInStars(decimal(field),previousRate);
-        if(Number.isFinite(value)&&value>0)field.value=inputAmount(value);
+        if(Number.isFinite(value)&&value>0)writeStake(value);
       }
       slider.max=units(available());
-      field.dispatchEvent(new Event("input"));
+      syncDraft();
     }
     function openStake() {
       if (inventory.open) inventory.close();
@@ -490,14 +511,16 @@
         picks.replaceChildren();
         const choices = cash ? [] : catalog.filter(g => g.image && g.price > source.price && g.price<=maxReward());
         const pool = new Set();
-        const factors = cash ? [1.5,2,3,4,5,8,10,12,16,20,25,30] : [1.5,2,4,8,16,28,3,5,10,20,25,30];
+        const quickCash=!source.ids;
+        const factors = cash ? [1.2,2,3,4,5,8,10,12,16,20,25,30] : [1.2,2,4,8,16,28,3,5,10,20,25,30];
         for (const x of factors) {
           const desired = x * source.price;
           let gift;
-          if(cash){
-            const price=exact(desired);
+          const money=cash||(quickCash&&x===1.2);
+          if(money){
+            const price=Math.max((units(source.price)+1)/3,exact(desired));
             if(price<=source.price || price>maxReward() || pool.has(price))continue;
-            pool.add(price);
+            if(cash)pool.add(price);
             gift={name:unit.name,price,image:unit.icon()};
           }else{
             gift = (pool.size === 5 && target && !pool.has(target) && choices.includes(target)) ? target : choices.reduce((best, g) => {
@@ -517,7 +540,10 @@
           image.alt = "";
           image.src = gift.image;
           const ratio = gift.price / source.price;
-          if(cash){
+          if(money){
+            button.classList.add("cash-pick");
+            button.title="На баланс · "+inputAmount(gift.price)+" "+unit.name;
+            button.setAttribute("aria-label",button.title);
             const amount=document.createElement("span");
             amount.append(inputAmount(gift.price),image);
             button.append(amount);
@@ -526,8 +552,8 @@
             button.append(image);
             button.onclick=()=>select(1,gift);
           }
-          button.append("×"+formatPrice(ratio));
-          button.style.setProperty("--rarity-color", cash?"#ffcd00":giftColor(gift));
+          button.append("×"+short(ratio));
+          button.style.setProperty("--rarity-color", money?"#ffcd00":giftColor(gift));
           button.gift = gift;
           picks.append(button);
         }
@@ -588,7 +614,7 @@
           icon.append(image);
         });
         const price = document.createElement("b");
-        price.append(gift.extra || ["balance","stars"].includes(gift.type)?inputAmount(gift.price):unit.value(gift.price), createStar());
+        price.append(inputAmount(gift.price), createStar());
         const name = document.createElement("span");
         name.textContent = gift.name;
         description.replaceChildren(name, price);
@@ -606,9 +632,9 @@
       sourceTitle.textContent = source?.type === "balance" ? "С БАЛАНСА" : giftTitle;
       const valid = source && target && target.price > source.price && target.price<=maxReward();
       probability = valid ? RTP * source.price / target.price : 0;
-      const value = probability * 100;
+      const value = Number((probability * 100).toFixed(8));
       percent.textContent = !valid ? "—" : value < .01 ? "<0,01%" :
-        value > 99.99 ? ">99,99%" : value.toLocaleString("ru-RU", {maximumFractionDigits: 2}) + "%";
+        value > 99.99 ? ">99,99%" : value.toLocaleString("ru-RU", {maximumFractionDigits: 1}) + "%";
       label.textContent = source && target && !valid ? "НУЖНА ЦЕЛЬ ДОРОЖЕ" : "ШАНС";
       delete wheel.dataset.result;
       delete summary.dataset.result;
@@ -633,24 +659,21 @@
       syncPicks(source, target);
       const ratio = valid ? target.price / source.price : 2;
       const inStars = starMode();
-      const limit = inStars ? Math.min(maxReward(), Math.max(source.price * 30, target.price)) : 30;
+      const limit = inStars ? Math.min(maxReward()/source.price,Math.max(30,ratio)) : 30;
       stars.disabled = !source || spinning || !!source.ids;
       stars.setAttribute("aria-pressed", String(Boolean(inStars)));
-      range.min = inStars ? units(source.price)+1 : 1.1;
-      range.max = inStars ? units(limit) : 30;
-      range.step = inStars ? 1 : 0.1;
-      if (inStars) {
-        range.value = units(target.price);
-        factor.replaceChildren(inputAmount(target.price), createStar());
-      } else {
-        factor.textContent = "×" + formatPrice(ratio);
-        if (document.activeElement !== range) range.value = ratio;
-      }
+      // More travel for small multipliers, then whole steps above ×2.
+      range.min = 1;
+      range.max = Math.ceil(limit)+8;
+      range.step = 1;
+      if(inStars || document.activeElement!==range)range.value=ratio<=2?(ratio-1)*10:ratio+8;
+      if(inStars)factor.replaceChildren(inputAmount(target.price), createStar());
+      else factor.textContent = "×" + short(ratio);
       const span = range.max - range.min;
       const progress = span ? (range.value - range.min) / span : 1;
       range.style.setProperty("--range-progress", progress * 100 + "%");
       range.setAttribute("aria-label", inStars ? "Выигрыш · "+unit.name : "Подобрать цель по множителю");
-      range.setAttribute("aria-valuetext", inStars ? unit.label(+range.value/3) : "×" + range.value);
+      range.setAttribute("aria-valuetext", inStars ? unit.label(target.price) : "×" + short(ratio));
       arc.style.setProperty("--half-sector", probability * 180 + "deg");
 
       cards[0].disabled = spinning;
@@ -715,7 +738,8 @@
     function editReward(){
       rewardInput.min = unit.convert((units(gifts[0].price)+1)/3);
       rewardInput.max = unit.convert(maxReward());
-      rewardInput.value = unit.convert(gifts[1].price);
+      rewardInput.value = "";
+      rewardInput.placeholder = inputAmount(gifts[1].price);
       rewardDialog.showModal();
     }
 
@@ -731,7 +755,7 @@
       gifts[1] = best;
       activeMultiplier = best ? preset : null;
       displayGift(cards[1], 1);
-      range.value = multiplier;
+      range.value = multiplier<=2?(multiplier-1)*10:multiplier+8;
       update();
       if (!best) submit.textContent = "НЕТ ЦЕЛИ ДОРОЖЕ";
     }
@@ -741,8 +765,10 @@
       else autoPick(multiplier, multiplier);
     }));
     range.addEventListener("input", () => {
-      if (starMode()) setReward(Number(range.value)/3);
-      else autoPick(Number(range.value), null);
+      const position=Number(range.value);
+      const x=position<=10?1+position/10:position-8;
+      if (starMode())setReward(Math.min(maxReward(),Math.max((units(gifts[0].price)+1)/3,exact(gifts[0].price*x))),x);
+      else autoPick(x,null);
     });
 
     let retry;
@@ -862,7 +888,7 @@
       if(starMode()){
         prize.src=unit.icon();
         factor.replaceChildren(inputAmount(gifts[1].price),createStar());
-        range.setAttribute("aria-valuetext",unit.label(+range.value/3));
+        range.setAttribute("aria-valuetext",unit.label(gifts[1].price));
       }
     });
     document.addEventListener("wallet:ready",paintStake);
