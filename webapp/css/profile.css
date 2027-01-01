@@ -123,15 +123,6 @@
   text-overflow: ellipsis;
 }
 
-.player-id {
-  font-family: var(--body);
-  font-size: 12px;
-  font-weight: 500;
-
-  color: var(--muted);
-}
-
-
 .player-avatar {
   --frame: #a7b5cf;
   position:relative;

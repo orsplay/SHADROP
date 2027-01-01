@@ -38,7 +38,7 @@ const navIndicator = document.getElementById('navIndicator');
 
 const labels = {
   games: 'Игры',
-  rocket: 'Рокета',
+  rocket: 'Ракета',
   cases: 'Кейсы',
   case: 'Кейс',
   upgrade: 'Апгрейд',
@@ -482,7 +482,7 @@ if (inProfile) {
 
     const loaded = await loadPage(
       profileContainer,
-      'pages/profile.html?v=27',
+      'pages/profile.html?v=28',
       'profile'
     );
 

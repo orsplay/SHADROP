@@ -299,7 +299,7 @@ window.initRocket = function(root) {
     if(queued&&!queued.result){
       const user=wallet.getUser();
       const me=players.find(p=>p.me);
-      players.unshift({me:true,queued:true,name:me?.name||(user?.username?"@"+user.username:user?.first_name||"Вы"),
+      players.unshift({me:true,queued:true,name:me?.name||user?.first_name?.trim()||"Игрок",
         avatar:me?.avatar,stake:queued.thirds,gift:queued.gift,image:queued.image});
     }
     for(const p of players){
@@ -328,7 +328,20 @@ window.initRocket = function(root) {
       if(p.queued){
         outcome.append("Резерв");
       }else if(p.paid){
-        row.classList.add("rk-paid");outcome.append(multi(p.paid));add(outcome,"small","Забрал");
+        if(p.credit==null){
+          outcome.append(multi(p.paid));add(outcome,"small","Расчёт");
+          continue;
+        }
+        row.classList.add("rk-paid");
+        const payout=add(outcome,"span");payout.className="rk-payout";
+        if(p.gift){
+          if(p.image){
+            const prize=add(payout,"img");prize.src=p.image;prize.alt=p.gift;
+          }else payout.append("Подарок");
+          if(p.credit)payout.append("+");
+        }
+        if(!p.gift||p.credit)payout.append(money(p.credit));
+        add(outcome,"small","Забрал · "+multi(p.paid));
       }else if(p.result==="lost"){
         row.classList.add("rk-lost");outcome.append("Проиграл");
       }else if(phase==="fly")liveRows.push(outcome);
@@ -368,7 +381,7 @@ window.initRocket = function(root) {
     status.textContent=warning;
     field.classList.toggle("crash",phase==="crash");
     field.classList.toggle("flying",phase==="fly");
-    $(".rk-readout small").textContent=offline&&!guest?"Нет связи":waiting?"До старта":phase==="fly"?"Множитель":phase==="crash"?(state.history[0]?.capped?"Предел":"Взрыв"):"РОКЕТА";
+    $(".rk-readout small").textContent=offline&&!guest?"Нет связи":waiting?"До старта":phase==="fly"?"Множитель":phase==="crash"?(state.history[0]?.capped?"Предел":"Взрыв"):"РАКЕТА";
     showPlayers();
   }
   function cashLabel(x){

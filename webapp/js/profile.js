@@ -290,10 +290,6 @@
       "#playerName"
     );
 
-    const idElement = profile.querySelector(
-      "#playerId"
-    );
-
     const avatarElement = profile.querySelector(
       "#playerAvatar"
     );
@@ -305,43 +301,16 @@
 
     /* ===== ИМЯ ===== */
 
-    const name = user
-      ? [user.first_name, user.last_name]
-          .filter(Boolean)
-          .join(" ")
-          .trim()
-      : "Игрок";
+    const name = user?.first_name?.trim() || "Игрок";
 
-
-    if (nameElement) {
-
-      nameElement.textContent =
-        name || "Игрок";
-
-    }
-
-
-    /* ===== USERNAME ===== */
-
-    if (idElement) {
-
-      idElement.textContent = user?.username
-        ? `@${user.username}`
-        : user?.id
-          ? `ID: ${user.id}`
-          : "Telegram";
-
-    }
+    if (nameElement) nameElement.textContent = name;
 
 
     /* ===== АВАТАР ===== */
 
     if (initialElement) {
 
-      initialElement.textContent =
-        (name || "И")
-          .charAt(0)
-          .toUpperCase();
+      initialElement.textContent = Array.from(name)[0].toUpperCase();
 
     }
 
