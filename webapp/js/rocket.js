@@ -167,7 +167,7 @@ window.initRocket = function(root) {
   const money=units=>currency.money(units/3,"","exact");
   const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
   const hash=async seed=>hex(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(seed))));
-  const funds=()=>Math.round(wallet.getBalance()*3);
+  const funds=()=>state?.funds??Math.round(wallet.getBalance()*3);
   const fromInput=n=>Math.floor(currency.raw(n)*3+1e-6);
   let state,received=0,active=false,busy=false,offline=false,serial=0,timer,frame,idle=false;
   let gifts=[],useGift=false,selected=null,thirds=30,phase="",lastHistory,warning="",needItems=true;
@@ -203,7 +203,7 @@ window.initRocket = function(root) {
   function guide(){
     const d=sheet("Как играть");
     for(const [name,desc] of [
-      ["До старта","За 10 секунд поставь сумму или один подарок. Лимит от 1 до 1 000 звёзд. После отмены повторить ставку на тот же раунд нельзя."],
+      ["До старта","За 10 секунд поставь сумму или один подарок. Лимит от 1 до 1 000 звёзд. До взлёта ставку можно отменить и поставить заново."],
       ["В полёте","Нажми «Забрать» до взрыва. Сервер учитывает время обработки запроса. При совпадении с точкой взрыва ставка проигрывает."],
       ["Следующий раунд","Во время полёта можно заранее поставить на следующий. Сумма или подарок резервируются сразу. Ставка сохранится после выхода, до взлёта её можно убрать."],
       ["Автовывод","Работает и с закрытым приложением. Если ракета проходит ×100, сервер забирает выигрыш автоматически."],
@@ -244,7 +244,7 @@ window.initRocket = function(root) {
     if(record&&record.mine!==true)return;
     const d=sheet("Честная игра");
     if(!state)add(d,"p","Войди, чтобы посмотреть свои раунды.");
-    const rounds=record?[record]:[state,state?.next].filter(r=>r?.mine&&r.mine.result!=="cancel"&&!r.finish);
+    const rounds=record?[record]:[state,state?.next].filter(r=>r?.mine&&!r.finish);
     for(const r of rounds){
       const box=add(d,"section");
       const title=add(box,"b",(r===state?.next?"Следующий раунд №":"Раунд №")+(r.id||r.rid));
@@ -274,7 +274,7 @@ window.initRocket = function(root) {
   function inventory(){
     const list=$("[data-gifts]");
     list.replaceChildren();
-    if(!gift())selected=null;
+    // The same gift becomes selectable again as soon as the server returns it.
     for(const g of gifts){
       const el=document.createElement("button"),img=new Image();
       img.src=g.image;img.alt=g.name;img.loading="lazy";
@@ -314,22 +314,24 @@ window.initRocket = function(root) {
         img.onload=()=>avatar.replaceChildren(img);
         img.src=photo;
       }
-      const name=add(row,"span",p.name);
-      name.className="rk-name";
-      if(p.me)add(name,"small","Вы");
-      const wager=add(row,"span");wager.className="rk-wager";
+      const info=add(row,"div");
+      const identity=add(info,"div");identity.className="rk-identity";
+      add(identity,"b",p.name).className="rk-name";
+      if(p.me)add(identity,"small","Вы");
+      const wager=add(info,"div");wager.className="rk-wager";
       if(p.gift){
         if(p.image){
           const img=add(wager,"img");img.src=p.image;img.alt="";img.referrerPolicy="no-referrer";
         }
         add(wager,"span",p.gift);
       }else wager.append(money(p.stake));
-      const outcome=add(row,"span");outcome.className="rk-outcome";
-      if(p.queued){
-        outcome.append("Резерв");
-      }else if(p.paid){
+      const lost=p.result==="lost";
+      const factor=add(wager,"span",multi(p.paid||(lost?state.history[0]?.x:0)||100));
+      factor.className="rk-factor";
+      const outcome=add(row,"div");outcome.className="rk-outcome";
+      if(p.paid){
         if(p.credit==null){
-          outcome.append(multi(p.paid));add(outcome,"small","Расчёт");
+          outcome.append("Расчёт…");
           continue;
         }
         row.classList.add("rk-paid");
@@ -341,11 +343,17 @@ window.initRocket = function(root) {
           if(p.credit)payout.append("+");
         }
         if(!p.gift||p.credit)payout.append(money(p.credit));
-        add(outcome,"small","Забрал · "+multi(p.paid));
-      }else if(p.result==="lost"){
-        row.classList.add("rk-lost");outcome.append("Проиграл");
-      }else if(phase==="fly")liveRows.push(outcome);
-      else outcome.append(phase==="wait"?"Ждёт":"Расчёт");
+        add(outcome,"small","Забрал");
+      }else if(lost){
+        row.classList.add("rk-lost");
+        outcome.append(money(0));add(outcome,"small","Проиграл");
+      }else{
+        const total=money(p.stake);
+        outcome.append(total);
+        if(p.queued)add(outcome,"small","Резерв");
+        else if(phase==="fly")liveRows.push({factor,value:total.firstElementChild,stake:p.stake,thirds:p.stake});
+        else if(phase==="crash")add(outcome,"small","Расчёт");
+      }
     }
     list.replaceChildren(rows);
     if(!players.length)list.textContent="Ставок пока нет";
@@ -358,7 +366,7 @@ window.initRocket = function(root) {
     const packed=!!b||live;
     $(".rk-panel").classList.toggle("rk-compact",packed);
     $("[data-options]").hidden=packed;
-    $("[data-funds]").replaceChildren(guest?"—":currency.money(wallet.getBalance(),"","exact"));
+    $("[data-funds]").replaceChildren(guest?"—":money(funds()));
     $(".rk-amount img").src=currency.icon();
     $("[data-cash]").hidden=useGift;
     $("[data-gifts]").hidden=!useGift;
@@ -376,7 +384,7 @@ window.initRocket = function(root) {
     action.classList.toggle("rk-stake",!guest&&!live&&(!b||cancel)&&!!state&&!offline);
     if(live&&!busy&&!offline)cashLabel(currentX());
     else action.textContent=guest?"Войти":busy?"Подтверждаем…":offline?"Нет связи":!state?"Подключение…":
-      b?.result==="cancel"?"Ставка отменена":cancel?"Убрать ставку":
+      cancel?"Убрать ставку":
       waiting?"Сделать ставку":"На следующий раунд";
     status.textContent=warning;
     field.classList.toggle("crash",phase==="crash");
@@ -405,6 +413,14 @@ window.initRocket = function(root) {
   function accept(data){
     const prev=state;
     if(offline)warning="";
+    for(const round of [data,data.next]){
+      if(!round)continue;
+      round.attempt=round.mine?.attempt??1;
+      if(round.mine?.result==="cancel"){
+        round.attempt++;
+        round.mine=null;
+      }
+    }
     state=data;received=performance.now();offline=false;
     if(data.next&&!commits.has(data.next.rid))commits.set(data.next.rid,data.next.commitment);
     if(data.now<data.start&&!commits.has(data.rid)){
@@ -419,7 +435,7 @@ window.initRocket = function(root) {
     if(data.mine?.result!==prev?.mine?.result||!!data.mine!==!!prev?.mine||
        data.next?.mine?.result!==prev?.next?.mine?.result||!!data.next?.mine!==!!prev?.next?.mine){
       wallet.sync();needItems=true;
-      if(data.mine?.paid&&data.mine.result!=="cancel"&&prev?.rid===data.rid)GameTools.cue("win");
+      if(data.mine?.paid&&prev?.rid===data.rid)GameTools.cue("win");
     }
     if(lastHistory!==data.history[0]?.id){
       history.replaceChildren();lastHistory=data.history[0]?.id;
@@ -436,7 +452,7 @@ window.initRocket = function(root) {
       history.scrollLeft=0;
     }
     updatePhase();
-    if(data.error)warning=({late:"Ставки уже закрыты",gift:"Подарок недоступен",funds:"Не хватает средств",limit:"Проверь сумму и множитель",already:"Одна ставка за раунд"})[data.error]||"Ставка не принята";
+    if(data.error)warning=({late:"Ставки уже закрыты",gift:"Подарок недоступен",funds:"Не хватает средств",limit:"Проверь сумму и множитель",already:"Ставка уже принята",stale:"Ставка изменилась. Проверь её ещё раз"})[data.error]||"Ставка не принята";
   }
   async function poll(mode="state",params={}){
     if(!active||busy||document.hidden)return;
@@ -502,7 +518,14 @@ window.initRocket = function(root) {
     if(phase==="fly"&&!offline&&liveRows.length&&lastX!==x){
       lastX=x;
       const str=multi(x);
-      for(const row of liveRows)row.textContent=str;
+      for(const row of liveRows){
+        row.factor.textContent=str;
+        const value=Math.floor(row.stake*x/100);
+        if(value!==row.thirds){
+          row.thirds=value;
+          currency.bind(row.value,value/3);
+        }
+      }
     }
     if(!ship.naturalWidth)return;
     if(offline){
@@ -516,9 +539,9 @@ window.initRocket = function(root) {
     idle=t<0;
   }
   function intent(){
-    if(flyingBet())return "cash:"+state.rid;
+    if(flyingBet())return "cash:"+state.rid+":"+state.attempt;
     const dest=booking();
-    return dest?(dest.mine?"cancel:":"bet:")+dest.rid:"";
+    return dest?(dest.mine?"cancel:":"bet:")+dest.rid+":"+dest.attempt:"";
   }
   let pressed;
   action.onpointerdown=()=>{pressed=intent()};
@@ -527,13 +550,13 @@ window.initRocket = function(root) {
     if(!wallet.getUser()){document.querySelector(".sd-enter")?.click();return}
     if(!state||offline||busy||action.disabled)return;
     if(e.detail&&pressed&&pressed!==intent())return;
-    if(flyingBet())return poll("cash");
+    if(flyingBet())return poll("cash",{attempt:state.attempt});
     const dest=booking();
     if(!dest)return;
-    if(dest.mine)return poll("cancel",{round:dest.rid});
+    if(dest.mine)return poll("cancel",{round:dest.rid,attempt:dest.attempt});
     const x=auto.checked?num(target):100;
     if(!(x>=1.01&&x<=100&&Math.round(x*100)/100===x)){warning="Автовывод от ×1,01 до ×100";paint();return}
-    const params={round:dest.rid,thirds:stake(),auto:Math.round(x*100),gift:useGift?selected:null};
+    const params={round:dest.rid,attempt:dest.attempt,thirds:stake(),auto:Math.round(x*100),gift:useGift?selected:null};
     if(!useGift)return poll("bet",params);
     const d=sheet("Подтверди ставку");
     d.dataset.confirm=String(dest.rid);
@@ -544,7 +567,7 @@ window.initRocket = function(root) {
     ok.className="rk-confirm";
     ok.onclick=()=>{
       d.close();
-      if(booking()?.rid===dest.rid&&!booking().mine&&!offline)poll("bet",params);
+      if(booking()?.rid===dest.rid&&booking().attempt===dest.attempt&&!booking().mine&&!offline)poll("bet",params);
     };
     d.showModal();
   };
