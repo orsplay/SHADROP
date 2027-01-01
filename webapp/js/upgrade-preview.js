@@ -36,6 +36,7 @@
     const stars = find(".upgrade-stars");
     let session = 0;
     const wallet = window.ShadropBalance;
+    GameTools.mount(find(".upgrade-brand"));
     const stakeDialog = find(".stake-dialog:not([data-reward-dialog])");
     const rewardDialog = find("[data-reward-dialog]");
     const rewardInput = find("#reward-value");
@@ -233,10 +234,12 @@
     }
     async function land(position){
       pointer.style.transformOrigin="50% "+(pointer.offsetHeight+1-wheel.clientHeight/2)+"px";
-      const distance=3*360+((position*360-angle)%360+360)%360;
+      const fast=GameTools.settings.fast;
+      const distance=(fast?1:3)*360+((position*360-angle)%360+360)%360;
       motion=pointer.animate({transform:[transform(angle),transform(angle+distance)]},
-        {duration:reduceMotion.matches?0:3000,easing:"cubic-bezier(.12,.65,.25,1)",fill:"both"});
+        {duration:reduceMotion.matches?0:fast?800:3000,easing:"cubic-bezier(.12,.65,.25,1)",fill:"both"});
       const current=motion;
+      if(!reduceMotion.matches)GameTools.follow(current,t=>distance*t/30,()=>motion===current);
       await current.finished.catch(()=>{});
       if(motion===current){angle=position*360;stopSpin()}
     }
@@ -732,6 +735,7 @@
     function select(i, gift, preset = null) {
       if (spinning || (i === 1 && !gifts[0])) return;
       if (i === 1 && (gift.price <= gifts[0].price || gift.price>maxReward())) return;
+      GameTools.tap("tick");
       activeMultiplier = preset;
       gifts[i] = gift;
       displayGift(cards[i], i);
@@ -820,7 +824,10 @@
       spinning=true;
       update();
       try{
-        await wallet.upgrade({...params,request},async(data)=>{
+        const seed=await GameTools.begin(null,request);
+        if(current!==session)return;
+        GameTools.cue("start");
+        await wallet.upgrade({...params,...seed},async(data)=>{
         const {won,position}=data;
         if(current!==session)return;
         retry=null;
@@ -829,6 +836,7 @@
         spinning=false;
         update();
 
+        GameTools.finish(null,seed,data,params);
         reveal(won);
         if(won&&!params.gift)wallet.announceWin({action:"reveal_win",request},()=>current===session);
         if(won&&params.gift){
@@ -837,7 +845,7 @@
           if(item){
             spinning=true;
             submit.disabled=true;
-            if(!reduceMotion.matches)await new Promise(resolve=>setTimeout(resolve,950));
+            if(!reduceMotion.matches)await new Promise(resolve=>setTimeout(resolve,GameTools.settings.fast?220:950));
             if(current!==session)return;
             spinning=false;
             window.ShadropInventory.giftDialog(page,item,gift=>select(0,gift));

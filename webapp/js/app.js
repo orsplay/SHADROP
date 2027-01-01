@@ -85,7 +85,7 @@ function setActive(button, page = button?.dataset.page) {
   moveIndicator(button);
   showSelectedPage(page);
 
-  tg?.HapticFeedback?.selectionChanged?.();
+  GameTools.tap("tick");
 }
 
 navItems.forEach((button) => {
@@ -208,7 +208,7 @@ window.openShadropCase = function (caseId) {
 
   showSelectedPage('case');
 
-  tg?.HapticFeedback?.selectionChanged?.();
+  GameTools.tap("tick");
 };
 
 
@@ -490,6 +490,7 @@ if (inProfile) {
     }
   }
   window.renderShadropProfile?.(page, template);
+  GameTools.profile(document.querySelector(".player-profile .pf-home"));
 
   return;
 }

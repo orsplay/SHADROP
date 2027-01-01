@@ -121,13 +121,17 @@
     async function load(reveal=false){
       if(loading||!wallet.getUser()||current!==view||root.closest("[hidden]"))return;
       loading=true;
-      if(reveal)charge(stage,view);
+      if(reveal){GameTools.enable();charge(stage,view)}
       try{
-        const data=await wallet.request({action:"free_status",slug:box.id,reveal});
+        const seed=reveal?await GameTools.begin(box,crypto.randomUUID()):null;
+        if(current!==view||root.closest("[hidden]"))return;
+        if(reveal)GameTools.cue("start");
+        const data=await wallet.request({action:"free_status",slug:box.id,reveal,...seed});
         if(reveal&&current===view&&data.revealed){
           const winner=box.rewards.find(r=>r.code===data.offer);
           if(!winner)throw Error("offer");
           await spin(stage,box.rewards,[winner],view);
+          if(current===view)GameTools.finish(box,seed,data);
         }
         if(current===view&&!view.busy){state=data;draw()}
       }catch{
@@ -247,7 +251,8 @@
     stage.classList.toggle("many",rows.length>1);
     stage.classList.toggle("compact",rows.length>3);
     stage.replaceChildren(...rows);
-    const duration=rows.length>1?3550:4100;
+    const fast=GameTools.settings.fast;
+    const duration=fast?780:rows.length>1?3550:4100;
     if(rows.length>1){
       // Move one composited layer per reel instead of resizing cards on every frame.
       rows.forEach(row=>row.append(node("div","cx-dim")));
@@ -256,8 +261,9 @@
         return {transform:"translate3d("+(-100*(pos+.5))+"%,0,0)"};
       });
       const animations=tracks.map((track,i)=>track.animate(frames,{
-        duration,delay:i*105,fill:"both"
+        duration,delay:i*(fast?30:105),fill:"both"
       }));
+      if(!reduced.matches)GameTools.follow(animations[0],t=>(center-start)*rollDistance(t),active);
       const finish=()=>animations.forEach(a=>a.finish());
       document.addEventListener("visibilitychange",finish,{once:true});
       if(reduced.matches||document.hidden)finish();
@@ -280,6 +286,7 @@
           track.style.transform="translate3d("+(-100*(pos+.5))+"%,0,0)";
           const left=Math.floor(pos);
           if(previous!==left){
+            if(t<1)GameTools.cue("tick");
             for(const j of [previous,previous+1])track.children[j].style.removeProperty("transform");
             previous=left;
           }
@@ -322,10 +329,17 @@
       tier:window.ShadropGifts.getRarityInfo(r.value,r.stars?"balance":r.collection?"nft":"regular")}));
     let count=1;
     const view={refresh,config};
+    let bar=find(".cx-bar");
+    if(!bar){
+      bar=node("div","cx-bar");
+      controls.before(bar);
+      bar.append(controls);
+    }
+    GameTools.mount(bar,config);
     clearInterval(current?.timer);
     current=view;
     let panel=find(".cx-free");
-    if(!panel){panel=node("div","cx-free");controls.before(panel)}
+    if(!panel){panel=node("div","cx-free");bar.before(panel)}
     panel.hidden=false;
     panel.replaceChildren();
     open.hidden=false;
@@ -389,6 +403,7 @@
     view.sync=syncItems;
     open.onclick=async()=>{
       if(opening||!wallet.getUser()||config.price==null)return;
+      GameTools.enable();
       if(view.retry?.())return;
       const key="case:"+wallet.getUser().id+":"+id+":"+count;
       const retry=sessionStorage.getItem(key);
@@ -406,7 +421,10 @@
       refresh();
       if(id!=="friendsbox")charge(stage,view);
       try{
-        const data=config.free?await wallet.openFreeCase({slug:id,request}):await wallet.openCases({slug:id,quantity:count,cost,request});
+        const seed=id==="friendsbox"?{request}:await GameTools.begin(config,request);
+        if(current!==view||root.closest("[hidden]")){stage.classList.remove("charging");return}
+        GameTools.cue("start");
+        const data=config.free?await wallet.openFreeCase({slug:id,...seed}):await wallet.openCases({slug:id,quantity:count,cost,...seed});
         if(config.free){
           if(current===view&&!data.prizes)view.accept(data);
           if(!data.prizes){sessionStorage.removeItem(key);if(current===view)stage.classList.remove("charging");return}
@@ -418,6 +436,7 @@
         const winners=data.prizes.map(p=>rewards.find(r=>r.code===p.code));
         if(id!=="friendsbox"){
           await spin(stage,rewards,winners,view);
+          if(current===view)GameTools.finish({...config,rewards},seed,data);
           if(current!==view||root.closest("[hidden]"))return;
         }
         // The stake is already paid. Only the server can release this saved roll.
@@ -452,6 +471,9 @@
           sessionStorage.removeItem(key);
           document.dispatchEvent(new Event("rates:refresh"));
           if(current===view)status.textContent="Курс изменился. Проверьте стоимость перед открытием.";
+        } else if(error.message==="catalog"){
+          sessionStorage.removeItem(key);
+          if(current===view)status.textContent="Данные раунда изменились. Повторите открытие.";
         } else if(current===view && error.message==="funds")shortage(wallet.getBalance(),config.price*count);
         else if(current===view)status.textContent="Не удалось получить результат. Повторите запрос.";
       }finally{
