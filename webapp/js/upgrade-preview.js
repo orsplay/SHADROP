@@ -569,7 +569,10 @@
           const label=document.createElement("span");
           button.title="На подарок";
           button.setAttribute("aria-label",button.title);
-          label.append("На",giftMode.querySelector("svg").cloneNode(true));
+          const icon=new Image();
+          icon.alt="";
+          icon.src="catalog_export/Gift_5170250947678437525/base.webp";
+          label.append("На",icon);
           button.append(label);
           button.onclick=()=>giftMode.click();
           picks.prepend(button);
