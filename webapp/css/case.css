@@ -33,8 +33,8 @@
   filter:drop-shadow(0 7px 5px #03061070) drop-shadow(0 -3px 12px color-mix(in srgb,var(--accent) 42%,transparent));
 }
 .cx-stage.rolling{
-  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;
-  gap:4px;padding:8px 0;background:#10141e;
+  grid-template-columns:minmax(0,1fr);align-items:stretch;
+  gap:0;padding:0;background:#10141e;
 }
 .cx-stage.many{--size:clamp(92px,25vw,128px)}
 .cx-stage.compact{--size:clamp(66px,18vw,88px)}
@@ -44,8 +44,8 @@
   .cx-stage.compact .cx-reel:last-child:nth-child(odd){grid-column:1/-1;width:50%;justify-self:center}
 }
 .cx-reel.pf-grid{
-  display:block;position:relative;width:100%;overflow:hidden;
-  padding:22px 0;isolation:isolate;
+  display:flex;flex-direction:column;justify-content:center;position:relative;width:100%;overflow:hidden;
+  padding:16px 0;isolation:isolate;
   background:radial-gradient(ellipse 32% 78% at center,color-mix(in srgb,var(--accent) 18%,transparent),transparent);
   mask-image:linear-gradient(90deg,transparent,#000 13% 87%,transparent);
 }
@@ -76,7 +76,7 @@
 .many .cx-reel{contain:layout paint}
 .many .cx-track .cx-card{transform:scale(.9);box-shadow:none}
 .many .cx-reel.landed .cx-prize{--reveal-start:.9;transform:scale(.99)}
-.compact .cx-reel{padding:12px 0}
+.compact .cx-reel{padding:10px 0}
 .compact .cx-reel::before,.compact .cx-reel::after{width:12px;height:6px}
 .compact .cx-track .cx-card .upgrade-item-info .upgrade-item-name{display:none}
 .compact .cx-track .cx-card{border-radius:11px;padding:6px 3px 4px}
