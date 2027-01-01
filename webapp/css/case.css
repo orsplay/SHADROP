@@ -185,14 +185,6 @@
 
 /* NFT-кейс */
 .cx-free[hidden]{display:none}
-.cx-free-intro{font:500 13px/1.5 Onest,sans-serif;color:#b1bbcb;margin:12px auto 0}
-[data-box="friendsbox"] .cx-stage:not(.rolling) {
-  background:radial-gradient(ellipse 52% 108% at 50% 25%,#174945,transparent 83%),#141e26;
-}
-[data-box="friendsbox"] .cx-stage:not(.rolling):not(.cx-collection)::before {
-  background:repeating-linear-gradient(120deg,transparent 0 25px,#b6fffb0c 26px,transparent 27px 48px);
-  mask-image:linear-gradient(black,transparent);
-}
 .cx-stage.cx-collection {
   max-width:440px;margin:auto;min-height:0;box-shadow:none;border-radius:22px 22px 0 0;
 }

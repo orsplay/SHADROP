@@ -1,3 +1,13 @@
+const shellHeights = {
+  friendsbox:97, vault:90, bunny:87, change45:97, play:85, elite:94, duo:86, launchgift:98,
+  ringbloom:98, hatshoes:97, lovegenie:97, rabbithelm:97, heartband:97, sports:86, launch:86,
+  resist:98, podium:97, food:87, anime:93, spooky:86, cookie:87, travel:89, founder:89, myths:86,
+  dubai:98, magic:90, clover:97, sorcery:95, potter:98, films:90, wild:86, garage:86, eclipse:86,
+  signals:98, frost:87, portalrun:97, strike:96, crush:98, heartbeat:97, love:93, wedding:98,
+  order:87, webtrap:97, nightmare:95, beats:90, pitstop:92, birdsongs:96, bearcamp:97, venom:98,
+  santa:87, fir:89, bells:97, snowglobe:98, candy:93, cherry:90, shard:90, bot:89, og:89
+};
+
 window.shadropCaseArt = function (box, lazy = false) {
   const art = document.createElement("span");
   art.className = "case-art";
@@ -21,7 +31,11 @@ window.shadropCaseArt = function (box, lazy = false) {
     img.src = src;
     art.append(img);
   };
-  add(box.shell || box.image.replace(".webp", "-shell.webp"));
+  const shell = box.shell || box.image.replace(".webp", "-shell.webp");
+  add(shell);
+  // Visible height as % of the square WebP, excluding transparent padding.
+  const height = shellHeights[shell.split("/").pop().replace("-shell.webp","")];
+  if (height) art.style.setProperty("--fit", 88 / height);
   if (box.hue) art.firstElementChild.style.filter = "hue-rotate(" + box.hue + "deg)";
   if (box.cover.length === 2) art.classList.add("duel");
   for (const code of box.cover) add(box.rewards.find(r => r.code === code).image);
@@ -125,16 +139,28 @@ window.initShadropCases = function () {
     return ShadropCurrency.money(box.price,"",box.rub?"catalog":undefined);
   }
 
+  const desktop = matchMedia("(min-width:860px) and (pointer:fine)");
+  function showSection({cards,more,group}) {
+    const limit = desktop.matches ? 5 : 4;
+    const expanded = more.getAttribute("aria-expanded") === "true";
+    more.hidden = cards.length <= limit;
+    more.textContent = expanded ? (desktop.matches ? "Свернуть" : "Скрыть") : (desktop.matches ? "Показать все " : "Все ") + cards.length;
+    more.setAttribute("aria-label", more.textContent + " · " + group.name);
+    cards.forEach((card,i) => card.hidden = !expanded && i >= limit);
+  }
+  desktop.addEventListener("change", () => sections.forEach(showSection));
+
   for (const group of window.SHADROP_CASE_COLLECTIONS) {
-    const title = element("h2");
+    const title = element("div");
+    const heading = element("h2");
     title.className = "cases-category-title";
     const filter = button("", () => jump(title));
-    for (const target of [title, filter]) {
+    for (const target of [heading, filter]) {
       const logo = new Image();
       logo.alt = group.name;
       logo.loading = "lazy";
       logo.draggable = false;
-      logo.onerror = () => { target.textContent = target === title ? group.name.toUpperCase() : group.name; };
+      logo.onerror = () => { target.textContent = target === heading ? group.name.toUpperCase() : group.name; };
       logo.src = `assets/icons/Cases/${group.id}-title.webp?v=2`;
       target.append(logo);
     }
@@ -167,7 +193,19 @@ window.initShadropCases = function () {
       grid.append(card);
       visibility.observe(card);
     }
-    sections.push({title, grid, group, filter});
+    grid.id = "cases-" + group.id;
+    const more = button("", () => {
+      more.setAttribute("aria-expanded", String(more.getAttribute("aria-expanded") !== "true"));
+      showSection(section);
+      followScroll();
+    });
+    more.className = "cases-more";
+    more.setAttribute("aria-controls", grid.id);
+    more.setAttribute("aria-expanded", "false");
+    title.append(heading, more);
+    const section = {title, grid, group, filter, more, cards:[...grid.querySelectorAll(".case-card")]};
+    sections.push(section);
+    showSection(section);
     page.append(title, grid);
   }
 
@@ -317,13 +355,18 @@ window.initShadropCases = function () {
   function setPrice(range, reverse, navigate = true) {
     selected = range;
     descending = reverse;
-    for (const {title, grid, filter} of sections) {
+    for (const section of sections) {
+      const {title, grid, filter, more} = section;
       const cards = [...grid.querySelectorAll(".case-card")];
       const box = card => window.SHADROP_CASES[card.dataset.case];
+      if (navigate) {
+        grid.append(...cards.sort((a,b) => (box(a).price - box(b).price) * (descending ? -1 : 1)));
+        more.setAttribute("aria-expanded", "false");
+      }
       for (const card of cards) card.hidden = !inPriceRange(box(card),range);
-      title.hidden = grid.hidden = filter.hidden = cards.every(card => card.hidden);
-      grid.classList.toggle("is-filtered", grid.dataset.theme !== "free" && (!!range[0] || range[1] !== last));
-      if (navigate) grid.append(...cards.sort((a,b) => (box(a).price - box(b).price) * (descending ? -1 : 1)));
+      section.cards = cards.filter(card => !card.hidden);
+      title.hidden = grid.hidden = filter.hidden = !section.cards.length;
+      showSection(section);
     }
     updatePrice();
     fadeEdges();

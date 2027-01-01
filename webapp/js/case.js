@@ -72,8 +72,7 @@
     const panel=root.querySelector(".cx-free");
     const friends=box.id==="friendsbox";
     let state,loading=false;
-    const intro=node("p","cx-free-intro","Открой кейс и пригласи 5 друзей, чтобы забрать NFT.");
-    if(friends)panel.before(intro);
+    const guide=root.querySelector(".cx-rules");
     const stage=root.querySelector(".cx-stage");
     const progress=node("div","cx-progress");
     const bars=node("progress","cx-bars");
@@ -102,7 +101,10 @@
       const wait=Math.max(0,Date.parse(state?.nextAt)-Date.now())||0;
       const offer=box.rewards.find(r=>r.code===state?.offer);
       panel.hidden=friends&&(!state?.revealed||!offer||!!wait);
-      intro.hidden=!panel.hidden||!!wait;
+      if(friends){
+        if(guide.hidden&&!panel.hidden)guide.open=true;
+        guide.hidden=panel.hidden;
+      }
       if(friends&&!panel.hidden&&stage.dataset.offer!==offer.collection){
         const reward=node("div","cx-offer");
         reward.append(art(offer.image),node("strong","",offer.collection),
@@ -284,8 +286,7 @@
     const root=document.querySelector("#casePageContainer .shadrop-case-page");
     root.dataset.box=id;
     const guide=root.querySelector(".cx-rules");
-    guide.hidden=id!=="friendsbox";
-    guide.open=!guide.hidden;
+    guide.hidden=true;
     const find=s=>root.querySelector(s);
     const stage=find(".cx-stage"),controls=find(".cx-count"),open=find(".cx-open");
     const result=find(".cx-results"),status=find(".cx-status"),wallet=window.ShadropBalance;
@@ -298,7 +299,6 @@
     current=view;
     let panel=find(".cx-free");
     if(!panel){panel=node("div","cx-free");controls.before(panel)}
-    root.querySelector(".cx-free-intro")?.remove();
     panel.hidden=false;
     panel.replaceChildren();
     open.hidden=false;
@@ -373,7 +373,7 @@
       const request=retry||crypto.randomUUID();
       sessionStorage.setItem(key,request);
       opening=true;view.busy=true;
-      let settled=false;
+      let drawn;
       view.prizes=null;
       if(id!=="friendsbox")reset();
       refresh();
@@ -381,11 +381,11 @@
       try{
         const data=config.free?await wallet.openFreeCase({slug:id,request}):await wallet.openCases({slug:id,quantity:count,cost,request});
         if(config.free){
-          if(current===view)view.accept(data);
+          if(current===view&&!data.prizes)view.accept(data);
           if(!data.prizes){sessionStorage.removeItem(key);if(current===view)stage.classList.remove("charging");return}
         }
         if(!data.prizes?.length)throw Error("state");
-        settled=true;
+        drawn=data;
         sessionStorage.removeItem(key);
         if(current!==view||root.closest("[hidden]"))return;
         const winners=data.prizes.map(p=>rewards.find(r=>r.code===p.code));
@@ -393,6 +393,15 @@
           await spin(stage,rewards,winners,view);
           if(current!==view||root.closest("[hidden]"))return;
         }
+        // The stake is already paid. Only the server can release this saved roll.
+        try{
+          await wallet.revealCase({request,slug:id});
+        }catch(error){
+          if(error.status===401)throw error;
+          await wallet.revealCase({request,slug:id});
+        }
+        if(current!==view||root.closest("[hidden]"))return;
+        if(config.free)view.accept(data);
         reset();
         if(winners.length===1&&winners[0].stars){
           window.ShadropInventory.giftDialog(document.body,winners[0]);
@@ -407,7 +416,12 @@
       }catch(error){
         if(current===view&&stage.classList.contains("rolling"))reset();
         if(current===view)stage.classList.remove("charging");
-        if(config.rub && error.message==="catalog"){
+        if(drawn){
+          if(current===view){
+            status.textContent="Выигрыш сохранён. Зачислим его автоматически.";
+            if(config.free)view.accept(drawn);
+          }
+        }else if(config.rub && error.message==="catalog"){
           sessionStorage.removeItem(key);
           document.dispatchEvent(new Event("rates:refresh"));
           if(current===view)status.textContent="Курс изменился. Проверьте стоимость перед открытием.";
@@ -415,7 +429,6 @@
         else if(current===view)status.textContent="Не удалось получить результат. Повторите запрос.";
       }finally{
         opening=false;view.busy=false;
-        if(settled)wallet.announceWin({action:"reveal_case",request,slug:id});
         current.refresh();
       }
     };
