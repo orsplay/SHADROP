@@ -1706,17 +1706,14 @@ body :is(
   #bottomNav .nav-item:not(.is-active):hover .nav-icon:not(.telegram-user-photo) { opacity: 1; }
 }
 
-/* Keep pointer focus quiet and keyboard navigation visible. */
-:where(button, input, select, textarea, a, [tabindex], [role="button"], [contenteditable]) {
-  -webkit-tap-highlight-color:transparent;
-}
-:is(input, textarea, select, [contenteditable]):focus,
-:is(button, a, [tabindex], [role="button"]):focus:not(:focus-visible) {
-  outline:none;
+/* Suppress native focus rings, including on modal and scroll containers. */
+:where(:focus) { outline:none; }
+:where(:focus-visible:not(dialog, [role="dialog"], [role="alertdialog"])) {
+  outline:2px solid #ffcd00;
+  outline-offset:2px;
 }
 :is(input, textarea, [contenteditable]):focus { caret-color:currentColor; }
 :where(button, a, [tabindex], [role="button"], select):focus-visible {
-  outline:none;
   filter:brightness(1.25);
 }
 
