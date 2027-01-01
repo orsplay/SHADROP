@@ -160,12 +160,12 @@ window.initRocket = function(root) {
   ship.src="assets/icons/games/redo-rocket.png";
   paw.src="assets/icons/games/rocket-plush.png";
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const field=$(".rk-space"),history=$(".rk-history"),action=$(".rk-action"),dialog=$("dialog");
+  const field=$(".rk-space"),history=$(".rk-history"),action=$(".rk-action");
   const amount=$(".rk-amount input"),auto=$("[data-auto]"),target=$(".rk-x input"),status=$("[role=status]");
   const num=el=>Number(el.value.trim().replace(",","."));
   const text=n=>String(n).replace(".",",");
   const multi=n=>"×"+(n/100).toFixed(2).replace(".",",");
-  const label=units=>currency.precisePrice(units/3)+(currency.code==="XTR"?" ★":" "+currency.units[currency.code][1]);
+  const money=units=>currency.money(units/3,"","exact");
   const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
   const hash=async seed=>hex(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(seed))));
   const funds=()=>Math.round(wallet.getBalance()*3);
@@ -188,26 +188,62 @@ window.initRocket = function(root) {
     canvas.height=Math.round(canvas.clientHeight*density);
     idle=false;
   }).observe(canvas);
-  function popup(title,body){
-    $("dialog h2").textContent=title;
-    $("[data-body]").replaceChildren(body);
-    if(!dialog.open)dialog.showModal();
+  let dialog;
+  function sheet(title){
+    dialog?.close();
+    dialog=GameTools.sheet(title);
+    dialog.classList.add("rk-sheet");
+    return dialog;
   }
-  function proof(r){
-    const box=document.createElement("div");
-    popup("Проверка раунда",box);
-    function line(tag,txt){const el=document.createElement(tag);el.textContent=txt;box.append(el);return el}
-    const result=line("p","Раунд №"+r.id);
-    line("b","Хеш SHA-256");line("code",r.commitment);
-    if(!r.seed){line("p","После взрыва выбери этот раунд в ленте множителей.");return}
-    line("b","Сид");line("code",r.seed);
-    line("p","Первые 8 знаков сида читаем как число в системе счисления с основанием 16 и делим на 2³². Затем 98 делим на единицу минус полученную долю и округляем вверх. Это сотые доли множителя. Ниже ×1 — мгновенный взрыв, выше ×100 — автовывод.");
-    const raw=Math.ceil(98*4294967296/(4294967296-parseInt(r.seed.slice(0,8),16)));
-    const prior=commits.get(r.id);
-    hash(r.seed).then(h=>{
-      const ok=h===r.commitment&&(!prior||prior===h)&&Math.max(100,Math.min(10000,raw))===r.x&&r.capped===(raw>10000);
-      result.textContent+=" · "+multi(r.x)+" · "+(ok?(prior?"Проверен":"Расчёт совпал, хеш до старта не получен"):"Данные не совпали");
-    }).catch(()=>result.textContent+=" · Проверка недоступна");
+  function add(parent,tag,content){
+    const el=document.createElement(tag);
+    if(content!=null)el.append(content);
+    parent.append(el);
+    return el;
+  }
+  function guide(){
+    const d=sheet("Как играть");
+    for(const [name,desc] of [
+      ["До старта","За 10 секунд поставь сумму или один подарок. Лимит от 1 до 1 000 звёзд. После отмены повторить ставку на тот же раунд нельзя."],
+      ["В полёте","Нажми «Забрать» до взрыва. Сервер учитывает время обработки запроса. При совпадении с точкой взрыва ставка проигрывает."],
+      ["Следующий раунд","Во время полёта можно заранее поставить на следующий. Сумма или подарок резервируются сразу. Ставка сохранится после выхода, до взлёта её можно убрать."],
+      ["Автовывод","Работает и с закрытым приложением. Если ракета проходит ×100, сервер забирает выигрыш автоматически."],
+      ["Выигрыш","За подарок возвращаем сам подарок и разницу на баланс. Зачисляем третями звезды, остаток переносим на следующую выплату. Теоретический RTP 98%."]
+    ]){
+      const section=add(d,"section");
+      add(section,"b",name);add(section,"p",desc);
+    }
+    d.showModal();
+  }
+  function proof(record){
+    const d=sheet("Честная игра");
+    if(!state)add(d,"p","Войди, чтобы посмотреть данные раунда.");
+    const rounds=record?[record]:state?[state,state.next].filter(Boolean):[];
+    for(const r of rounds){
+      const box=add(d,"section");
+      const title=add(box,"b",(r===state?.next?"Следующий раунд №":"Раунд №")+(r.id||r.rid));
+      add(box,"p","Хеш SHA-256");
+      GameTools.copyField(box,"Хеш",r.commitment);
+      if(!r.seed)continue;
+      add(box,"p","Сид");
+      GameTools.copyField(box,"Сид",r.seed);
+      const raw=Math.ceil(98*4294967296/(4294967296-parseInt(r.seed.slice(0,8),16)));
+      const prior=commits.get(r.id);
+      hash(r.seed).then(h=>{
+        const ok=h===r.commitment&&(!prior||prior===h)&&Math.max(100,Math.min(10000,raw))===r.x&&r.capped===(raw>10000);
+        title.append(" · "+multi(r.x)+" · "+(ok?(prior?"Проверен":"Расчёт совпал, хеш до старта не получен"):"Данные не совпали"));
+      }).catch(()=>title.append(" · Проверка недоступна"));
+    }
+    const details=add(d,"details");
+    add(details,"summary","Как проверить раунд");
+    add(details,"p","Скопируй хеш до старта. После взрыва нажми на множитель. Сравним хеш сида с сохранённым и пересчитаем результат.");
+    add(details,"p","Первые 8 знаков сида читаем как шестнадцатеричное число и делим на 2³². Затем 98 делим на единицу минус полученную долю и округляем вверх. Это сотые доли множителя. Ниже ×1 — мгновенный взрыв, выше ×100 — автовывод.");
+    if(!record&&state?.history.length){
+      add(d,"b","Последние раунды");
+      const recent=add(d,"div");recent.className="rk-recent";
+      for(const r of state.history)add(recent,"button",multi(r.x)).onclick=()=>proof(r);
+    }
+    d.showModal();
   }
   function inventory(){
     const list=$("[data-gifts]");
@@ -221,30 +257,74 @@ window.initRocket = function(root) {
       el.onclick=()=>{selected=g.id;warning="";paint()};
       list.append(el);
     }
-    if(!gifts.length)list.textContent="Нет доступных подарков от 1 до 1 000 ★";
+    if(!gifts.length)list.textContent="Нет доступных подарков";
   }
+  let lastPlayers="",liveRows=[],lastX=0;
   function showPlayers(){
+    if(!state)return;
     const list=$("[data-entry]");
-    list.replaceChildren();
-    for(const p of state.players){
-      const row=document.createElement("div");
-      for(const value of [p.me?"Вы":p.name,label(p.stake),p.paid?multi(p.paid):p.result==="lost"?"Взрыв":"—"]){
-        const el=document.createElement("span");el.textContent=value;row.append(el);
-      }
-      if(p.paid)row.className="rk-paid";
-      list.append(row);
+    const queued=state.next?.mine;
+    const key=JSON.stringify([state.rid,phase,currency.code,currency.convert(100),state.players,queued]);
+    if(key===lastPlayers)return;
+    lastPlayers=key;liveRows=[];lastX=0;
+    const rows=document.createDocumentFragment();
+    const pinned=add(rows,"div");pinned.className="rk-pinned";
+    const players=state.players.slice();
+    if(queued&&!queued.result){
+      const user=wallet.getUser();
+      const me=players.find(p=>p.me);
+      players.unshift({me:true,queued:true,name:me?.name||(user?.username?"@"+user.username:user?.first_name||"Вы"),
+        avatar:me?.avatar,stake:queued.thirds,gift:queued.gift,image:queued.image});
     }
-    if(!state.players.length)list.textContent="Ставок пока нет";
+    for(const p of players){
+      const row=add(p.me?pinned:rows,"div");row.className="rk-player";
+      row.classList.toggle("rk-me",p.me);
+      const avatar=add(row,"span",Array.from(p.name.replace(/^@/,""))[0]?.toUpperCase()||"И");
+      avatar.className="rk-avatar";
+      const photo=p.me?wallet.getUser()?.photo_url||p.avatar:p.avatar;
+      if(photo){
+        const img=new Image();
+        img.alt="";img.referrerPolicy="no-referrer";
+        img.onload=()=>avatar.replaceChildren(img);
+        img.src=photo;
+      }
+      const name=add(row,"span",p.name);
+      name.className="rk-name";
+      if(p.me)add(name,"small","Вы");
+      const wager=add(row,"span");wager.className="rk-wager";
+      if(p.gift){
+        if(p.image){
+          const img=add(wager,"img");img.src=p.image;img.alt="";img.referrerPolicy="no-referrer";
+        }
+        add(wager,"span",p.gift);
+      }else wager.append(money(p.stake));
+      const outcome=add(row,"span");outcome.className="rk-outcome";
+      if(p.queued){
+        outcome.append("Резерв");
+      }else if(p.paid){
+        row.classList.add("rk-paid");outcome.append(multi(p.paid));add(outcome,"small","Забрал");
+      }else if(p.result==="lost"){
+        row.classList.add("rk-lost");outcome.append("Проиграл");
+      }else if(phase==="fly")liveRows.push(outcome);
+      else outcome.append(phase==="wait"?"Ждёт":"Расчёт");
+    }
+    list.replaceChildren(rows);
+    if(!players.length)list.textContent="Ставок пока нет";
   }
+  const booking=()=>phase==="wait"?state:state?.next;
+  const flyingBet=()=>phase==="fly"&&state?.mine&&!state.mine.result;
   function paint(){
-    const b=state?.mine, waiting=phase==="wait", live=phase==="fly", guest=!wallet.getUser();
-    const locked=!!b||busy||!waiting||offline||guest;
+    const round=booking(), b=round?.mine, live=flyingBet(), guest=!wallet.getUser();
+    const waiting=phase==="wait",locked=!!b||live||busy||!round||offline||guest;
+    const packed=!!b||live;
+    $(".rk-panel").classList.toggle("rk-compact",packed);
+    $("[data-options]").hidden=packed;
     $("[data-funds]").replaceChildren(guest?"—":currency.money(wallet.getBalance(),"","exact"));
     $(".rk-amount img").src=currency.icon();
     $("[data-cash]").hidden=useGift;
     $("[data-gifts]").hidden=!useGift;
     all("[data-mode]").forEach((el,i)=>el.setAttribute("aria-pressed",i===Number(useGift)));
-    all(".rk-panel button:not(.rk-action),.rk-panel input").forEach(el=>el.disabled=locked);
+    all("[data-options] button,[data-options] input").forEach(el=>el.disabled=locked);
     all("[data-gifts] button").forEach((el,i)=>el.setAttribute("aria-pressed",gifts[i].id===selected));
     target.disabled=locked||!auto.checked;
     const valid=stake()>=3&&stake()<=3000&&(useGift||stake()<=funds());
@@ -252,47 +332,52 @@ window.initRocket = function(root) {
       const units=fromInput(+el.textContent);
       el.disabled=locked||units<3||units>3000||units>funds();
     }
-    const canBet=waiting&&!b&&valid;
-    const cancel=waiting&&b&&!b.result;
-    const cash=live&&b&&!b.result;
-    action.disabled=busy||(!guest&&(offline||!(canBet||cancel||cash)));
-    action.textContent=guest?"Войти":busy?"Подтверждаем…":offline?"Нет связи":!state?"Подключение…":
-      b?.result==="cancel"?"Ставка отменена":b?.paid?"Забрано "+multi(b.paid):b?.result==="lost"?"Ставка не сыграла":
-      cancel?"Отменить ставку":cash?"Забрать":waiting?"Сделать ставку":"Следующий раунд";
-    status.textContent=warning||(guest?"Войди, чтобы играть":offline?"Восстанавливаем соединение":!state?"":b?.result==="cancel"?"Ставка возвращена":
-      b?.paid?(b.gift?"Подарок возвращён · +":"На баланс +")+label(b.credit):b?.result==="lost"?"Раунд завершён":
-      b?(b.gift||label(b.thirds))+" · Автовывод "+multi(b.auto):
-      !waiting?"Ставки откроются в следующем раунде":!valid?(useGift?"Выбери подарок":stake()>funds()?"Недостаточно средств":"Ставка от 1 до 1 000 ★"):
-      (useGift?gift().name+" · ":"Спишется ")+label(stake())+(currency.code==="XTR"?"":" · "+(stake()/3).toLocaleString("ru-RU",{maximumFractionDigits:3})+" ★"));
+    const cancel=b&&!b.result;
+    action.disabled=busy||(!guest&&(offline||!(live||cancel||(!locked&&valid))));
+    if(live&&!busy&&!offline)cashLabel(currentX());
+    else action.textContent=guest?"Войти":busy?"Подтверждаем…":offline?"Нет связи":!state?"Подключение…":
+      b?.result==="cancel"?"Ставка отменена":cancel?"Убрать ставку":
+      waiting?"Сделать ставку":"На следующий раунд";
+    status.textContent=warning;
     field.classList.toggle("crash",phase==="crash");
-    field.classList.toggle("flying",live);
-    $(".rk-readout small").textContent=offline?"Нет связи":waiting?"До старта":live?"Множитель":phase==="crash"?(state.history[0]?.capped?"Предел":"Взрыв"):"РОКЕТА";
+    field.classList.toggle("flying",phase==="fly");
+    $(".rk-readout small").textContent=offline&&!guest?"Нет связи":waiting?"До старта":phase==="fly"?"Множитель":phase==="crash"?(state.history[0]?.capped?"Предел":"Взрыв"):"РОКЕТА";
+    showPlayers();
+  }
+  function cashLabel(x){
+    const value=Math.floor(state.mine.thirds*Math.min(x,state.mine.auto)/100);
+    const key=value+"-"+currency.code;
+    if(action.firstElementChild?.dataset.cash===key)return;
+    const sum=money(value);sum.dataset.cash=key;
+    action.replaceChildren("Забрать ",sum);
   }
   function updatePhase(){
     const next=!state?"":state.finish?"crash":clock()<state.start?"wait":"fly";
     if(phase===next)return;
     if(next==="fly"&&phase==="wait"){
-      if(dialog.open&&dialog.dataset.confirm)dialog.close();
       GameTools.cue("start");
     }
     if(next==="crash"&&phase==="fly"&&!state.history[0]?.capped)GameTools.cue("stop");
-    phase=next;warning="";paint();
+    phase=next;warning="";
+    if(dialog?.open&&dialog.dataset.confirm&&Number(dialog.dataset.confirm)!==booking()?.rid)dialog.close();
+    paint();
   }
   function accept(data){
     const prev=state;
     if(offline)warning="";
     state=data;received=performance.now();offline=false;
+    if(data.next&&!commits.has(data.next.rid))commits.set(data.next.rid,data.next.commitment);
     if(data.now<data.start&&!commits.has(data.rid)){
       commits.set(data.rid,data.commitment);
-      if(commits.size>25)commits.delete(commits.keys().next().value);
     }
+    while(commits.size>25)commits.delete(commits.keys().next().value);
     if(prev?.rid!==data.rid){
       warning="";
       if(prev)needItems=true;
-      if(dialog.open&&dialog.dataset.confirm)dialog.close();
     }
     if(data.gifts){gifts=data.gifts;inventory();needItems=false}
-    if(data.mine?.result!==prev?.mine?.result||!!data.mine!==!!prev?.mine){
+    if(data.mine?.result!==prev?.mine?.result||!!data.mine!==!!prev?.mine||
+       data.next?.mine?.result!==prev?.next?.mine?.result||!!data.next?.mine!==!!prev?.next?.mine){
       wallet.sync();needItems=true;
       if(data.mine?.paid&&data.mine.result!=="cancel"&&prev?.rid===data.rid)GameTools.cue("win");
     }
@@ -305,7 +390,7 @@ window.initRocket = function(root) {
       }
       history.scrollLeft=0;
     }
-    showPlayers();updatePhase();
+    updatePhase();
     if(data.error)warning=({late:"Ставки уже закрыты",gift:"Подарок недоступен",funds:"Не хватает средств",limit:"Проверь сумму и множитель",already:"Одна ставка за раунд"})[data.error]||"Ставка не принята";
   }
   async function poll(mode="state",params={}){
@@ -343,9 +428,13 @@ window.initRocket = function(root) {
     const output=$(".rk-readout strong");
     if(output.textContent!==title)output.textContent=title;
     $(".rk-time").style.transform="scaleX("+(wait?Math.max(0,(state.start-time)/10000):0)+")";
-    if(phase==="fly"&&state.mine&&!state.mine.result&&!busy&&!offline){
-      const str="Забрать "+label(Math.floor(state.mine.thirds*Math.min(x,state.mine.auto)/100));
-      if(action.textContent!==str)action.textContent=str;
+    if(flyingBet()&&!busy&&!offline){
+      cashLabel(x);
+    }
+    if(phase==="fly"&&!offline&&liveRows.length&&lastX!==x){
+      lastX=x;
+      const str=multi(x);
+      for(const row of liveRows)row.textContent=str;
     }
     if(!ship.naturalWidth)return;
     if(offline){
@@ -357,21 +446,38 @@ window.initRocket = function(root) {
     rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced);
     idle=t<0;
   }
-  action.onclick=()=>{
+  function intent(){
+    if(flyingBet())return "cash:"+state.rid;
+    const dest=booking();
+    return dest?(dest.mine?"cancel:":"bet:")+dest.rid:"";
+  }
+  let pressed;
+  action.onpointerdown=()=>{pressed=intent()};
+  action.onclick=e=>{
     GameTools.enable();
     if(!wallet.getUser()){document.querySelector(".sd-enter")?.click();return}
-    if(!state||offline||busy)return;
-    if(state.mine)return poll(phase==="wait"?"cancel":"cash");
-    if(phase!=="wait")return;
+    if(!state||offline||busy||action.disabled)return;
+    if(e.detail&&pressed&&pressed!==intent())return;
+    if(flyingBet())return poll("cash");
+    const dest=booking();
+    if(!dest)return;
+    if(dest.mine)return poll("cancel",{round:dest.rid});
     const x=auto.checked?num(target):100;
     if(!(x>=1.01&&x<=100&&Math.round(x*100)/100===x)){warning="Автовывод от ×1,01 до ×100";paint();return}
-    const params={thirds:stake(),auto:Math.round(x*100),gift:useGift?selected:null};
+    const params={round:dest.rid,thirds:stake(),auto:Math.round(x*100),gift:useGift?selected:null};
     if(!useGift)return poll("bet",params);
-    const rid=state.rid,box=document.createElement("div"),ok=document.createElement("button");
-    box.textContent=gift().name+" · "+label(params.thirds)+". При проигрыше подарок сгорит. При выводе вернём подарок и начислим разницу.";
-    ok.textContent="Поставить подарок";
-    ok.onclick=()=>{dialog.close();if(state.rid===rid&&phase==="wait")poll("bet",params)};
-    box.append(document.createElement("br"),ok);popup("Подтверди ставку",box);dialog.dataset.confirm="1";
+    const d=sheet("Подтверди ставку");
+    d.dataset.confirm=String(dest.rid);
+    const box=add(d,"section");
+    add(box,"b",gift().name+" · ").append(money(params.thirds));
+    add(box,"p","При проигрыше подарок сгорит. При выводе вернём подарок и начислим разницу.");
+    const ok=add(d,"button",dest===state?"Поставить подарок":"На следующий раунд");
+    ok.className="rk-confirm";
+    ok.onclick=()=>{
+      d.close();
+      if(booking()?.rid===dest.rid&&!booking().mine&&!offline)poll("bet",params);
+    };
+    d.showModal();
   };
   amount.oninput=()=>{thirds=fromInput(num(amount))||0;warning="";paint()};
   amount.onblur=()=>{amount.value=text(currency.convert(thirds/3))};
@@ -379,10 +485,8 @@ window.initRocket = function(root) {
   all(".rk-presets button").forEach(el=>el.onclick=()=>{setAmount(fromInput(+el.textContent));warning="";paint()});
   auto.onchange=target.oninput=()=>{warning="";paint()};
   all("[data-mode]").forEach((el,i)=>el.onclick=()=>{useGift=i===1;warning="";paint()});
-  $("[data-proof]").onclick=()=>state?proof(state.finish?state.history[0]:{id:state.rid,commitment:state.commitment}):popup("Проверка раунда","Подключись к раунду для проверки.");
-  $("[data-help]").onclick=()=>popup("Как играть","10 секунд на одну ставку от 1 до 1 000 ★. До взлёта её можно отменить без повторной ставки. После взлёта забери выигрыш до взрыва. Учитывается момент обработки на сервере, возможна задержка связи. При равенстве с точкой взрыва ставка проигрывает. Автовывод работает и после выхода. Если ракета проходит ×100, сервер забирает выигрыш автоматически. За подарок вернут сам подарок и разницу. Баланс пополняется третями звезды, остаток переносится на следующую выплату. Теоретический RTP 98%. Нажми на множитель для проверки.");
-  $("dialog button").onclick=()=>dialog.close();
-  dialog.onclose=()=>delete dialog.dataset.confirm;
+  $("[data-proof]").onclick=()=>proof(state?.finish?state.history[0]:null);
+  $("[data-help]").onclick=guide;
   $("[data-back]").onclick=()=>document.querySelector('.nav-item[data-page="games"]').click();
   for(const name of ["currency:changed","rates:updated","balance:updated"])document.addEventListener(name,()=>{
     if(!active)return;
@@ -398,7 +502,7 @@ window.initRocket = function(root) {
   document.addEventListener("visibilitychange",()=>{if(active&&!document.hidden)poll()});
   document.addEventListener("game:page",e=>{
     if(e.detail==="rocket")return;
-    active=false;clearTimeout(timer);cancelAnimationFrame(frame);dialog.close();
+    active=false;clearTimeout(timer);cancelAnimationFrame(frame);dialog?.close();
   });
   open();
   return open;

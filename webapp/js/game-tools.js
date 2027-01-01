@@ -333,12 +333,12 @@
     if(!user){more.remove();add(list,"p","Войди в аккаунт");return}
     more.click();
   }
-  function show(k,box,record,mark){
+  function sheet(label){
     const d=add(document.body,"dialog");
-    d.className="bn-dialog game-help";d.setAttribute("aria-label",labels[k]);
+    d.className="bn-dialog game-help";d.setAttribute("aria-label",label);
     add(d,"div").className="bn-grip";
     bindGrip(d);
-    const title=add(d,"h2",labels[k]);title.tabIndex=-1;title.autofocus=true;
+    const title=add(d,"h2",label);title.tabIndex=-1;title.autofocus=true;
     const close=add(d,"button");
     close.className="bn-close";
     close.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths.close+'"/></svg>';
@@ -349,6 +349,10 @@
       const rect=d.getBoundingClientRect();
       if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)d.close();
     };
+    return d;
+  }
+  function show(k,box,record,mark){
+    const d=sheet(labels[k]),title=d.querySelector("h2");
     if(k==="history"){
       history(d);
     }else if(k==="round"){
@@ -409,7 +413,7 @@
     }
     paint();
   }
-  window.GameTools={openFair:()=>show("fair"),bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
+  window.GameTools={sheet,copyField,openFair:()=>show("fair"),bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
     if(!el||el.querySelector(".game-setting"))return;
     setting(el,"sound");setting(el,"vibrate");paint();
   }};

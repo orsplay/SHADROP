@@ -1,7 +1,7 @@
 <section class="rk">
-  <header><button data-back aria-label="К играм">‹</button><h1>РОКЕТА</h1>
+  <header><button data-back aria-label="К играм"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1>РОКЕТА</h1>
     <button data-proof aria-label="Проверка раундов"><svg viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 12l3 3 5-6"/></svg></button>
-    <button data-help aria-label="Как играть">?</button>
+    <button data-help aria-label="Как играть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 8a4.5 4.5 0 1 1 7.3 3.5C13.1 12.8 12 13 12 15M12 19h.01"/></svg></button>
   </header>
   <div class="rk-layout">
     <div class="rk-space">
@@ -12,18 +12,19 @@
       <div class="rk-time"></div>
     </div>
     <div class="rk-panel">
-      <div class="rk-between"><span>Баланс</span><b data-funds></b></div>
-      <div class="rk-tabs"><button data-mode="funds">Баланс</button><button data-mode="gift">Подарки</button></div>
-      <div data-cash>
-        <div class="rk-amount"><button data-step="-1">−</button><label><img alt="" data-unit><input aria-label="Сумма" inputmode="decimal" maxlength="12"></label><button data-step="1">+</button></div>
-        <div class="rk-presets"><button>10</button><button>50</button><button>100</button><button>500</button><button>1000</button></div>
+      <div data-options>
+        <div class="rk-between"><span>Баланс</span><b data-funds></b></div>
+        <div class="rk-tabs"><button data-mode="funds">Баланс</button><button data-mode="gift">Подарки</button></div>
+        <div data-cash>
+          <div class="rk-amount"><button data-step="-1" aria-label="Уменьшить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><label><img alt="" data-unit><input aria-label="Сумма" inputmode="decimal" maxlength="12"></label><button data-step="1" aria-label="Увеличить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
+          <div class="rk-presets"><button>10</button><button>50</button><button>100</button><button>500</button><button>1000</button></div>
+        </div>
+        <div data-gifts></div>
+        <div class="rk-between"><label><input type="checkbox" data-auto> Автовывод</label><label class="rk-x">× <input aria-label="Множитель автовывода" inputmode="decimal" value="2" maxlength="6"></label></div>
       </div>
-      <div data-gifts></div>
-      <div class="rk-between"><label><input type="checkbox" data-auto> Автовывод</label><label class="rk-x">× <input aria-label="Множитель автовывода" inputmode="decimal" value="2" maxlength="6"></label></div>
       <button class="rk-action"></button>
       <div role="status"></div>
     </div>
   </div>
   <section class="rk-players"><div class="rk-between"><b>Игроки</b></div><div data-entry></div></section>
-  <dialog><header><h2></h2><button aria-label="Закрыть">×</button></header><div data-body></div></dialog>
 </section>
