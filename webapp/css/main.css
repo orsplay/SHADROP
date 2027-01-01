@@ -1730,7 +1730,7 @@ body, body * {
   -webkit-user-select:none;
   user-select:none;
 }
-body :is(input,textarea,[contenteditable]:not([contenteditable="false"])),
+body :is(input:not([type="range"]),textarea,[contenteditable]:not([contenteditable="false"])),
 body [contenteditable]:not([contenteditable="false"]) * {
   -webkit-touch-callout:default;
   -webkit-user-select:text;

@@ -54,6 +54,8 @@
 .upgrade-page {
     --yellow: #FFCD00;
     --panel: #161922;
+    --control-surface: #232834;
+    --control-muted: #a9b1c3;
     --heading: "Unbounded", sans-serif;
     --button: "Science Gothic", sans-serif;
     --body: "Onest", sans-serif;
@@ -495,8 +497,12 @@
 }
 
 .upgrade-range {
-    background: linear-gradient(to right, var(--yellow) var(--range-progress, 25%), #343946 var(--range-progress, 25%)) center/100% 7px no-repeat;
+    background:none;
+    --track:linear-gradient(to right, var(--yellow) var(--range-progress, 25%), #343946 var(--range-progress, 25%));
 }
+.upgrade-range::-webkit-slider-runnable-track {height:7px;border-radius:999px;background:var(--track)}
+.upgrade-range::-webkit-slider-thumb {margin-top:-7px}
+.upgrade-range::-moz-range-track {height:7px;border-radius:999px;background:var(--track)}
 
 :is(.upgrade-submit,.choose-stake):enabled {
     box-shadow: 0 3px 18px #ffcd0033;
@@ -627,7 +633,7 @@
     flex-shrink: 0;
     border: 0;
     border-radius: 12px;
-    background: #242832;
+    background: var(--control-surface);
     color: #C4C7D0;
 }
 
@@ -660,14 +666,14 @@
     padding: 0 11px;
     border: none;
     border-radius: 12px;
-    background: #222630;
+    background: var(--control-surface);
 }
 
 .upgrade-search svg {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    color: #858995;
+    color: var(--control-muted);
 }
 
 .upgrade-page .upgrade-search input {
@@ -681,7 +687,7 @@
 }
 
 .upgrade-search input::placeholder {
-    color: #858995;
+    color: var(--control-muted);
 }
 
 .upgrade-page .upgrade-sheet input,
@@ -742,7 +748,7 @@
     border: none;
     border-radius: 999px;
 
-    background: #222630;
+    background: var(--control-surface);
     color: #FFFFFF;
 
     font: 600 12px var(--button);
@@ -792,7 +798,7 @@
     padding: 0;
     border: none;
     border-radius: 50%;
-    background: #222630;
+    background: var(--control-surface);
     color: #C4C7D0;
     box-shadow: none;
 }
@@ -2074,7 +2080,7 @@
 .stake-form button, .stake-form input {
     border:none; border-radius:13px; padding:12px; color:white; background:#252936;
 }
-.stake-form [data-stake-close] { padding:0; font-size:22px; }
+.stake-form [data-stake-close] { padding:0; font-size:22px; background:var(--control-surface); }
 .stake-form input { width:100%; font:700 22px var(--button); outline:none; }
 .stake-options { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
 .stake-form [data-credit], .stake-wallet b { color:var(--yellow); }
@@ -2229,10 +2235,10 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
     }
     .upgrade-sheet .up-stake {
         flex:none; gap:10px; padding:11px 12px;
-        background:#222633; border-radius:17px; font-size:14px;
+        background:var(--control-surface); border-radius:17px; font-size:14px;
     }
     .upgrade-sheet .up-max {font-size:12px;padding-top:3px}
-    .upgrade-sheet .up-field {width:31%;height:42px;padding:0 10px;background:#151923}
+    .upgrade-sheet .up-field {width:31%;height:42px;padding:0 10px;background:var(--panel)}
     .upgrade-sheet .up-slider {
         height:36px; background:none;
         --track:linear-gradient(to right,#ffcd00 var(--fill),#353b4d var(--fill));
