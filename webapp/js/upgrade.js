@@ -1238,7 +1238,7 @@
         page.getBoundingClientRect().height - wheelHeight;
 
       const size = Math.max(
-        82,
+        mobile ? 172 : 82,
         Math.min(334, page.clientWidth, (fit === "short" ? layoutHeight : available) - otherHeight)
       );
 

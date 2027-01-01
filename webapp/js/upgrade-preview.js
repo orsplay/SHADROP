@@ -111,29 +111,6 @@
         ? "Недостаточно средств" : "Выбрать сумму";
     }
     refreshWallet();
-    function amountRow(){
-      const row=document.createElement("div");
-      row.className="stake-entry";
-      row.innerHTML='<span>Добавить с баланса<button type="button"></button></span><img alt=""><input aria-label="Сумма с баланса" type="text" placeholder="0" inputmode="decimal" enterkeyhint="done" autocomplete="off">';
-      const field=row.querySelector("input");
-      row.querySelector("button").onclick=()=>{
-        field.value=inputAmount(available());
-        field.dispatchEvent(new Event("input"));
-      };
-      return row;
-    }
-    function syncAmount(row,reset){
-      const input=row.querySelector("input");
-      const max=row.querySelector("button");
-      max.textContent="Макс. "+inputAmount(available());
-      max.disabled=available()<=0;
-      row.querySelector("img").src=unit.icon();
-      if(reset){
-        input.removeAttribute("aria-invalid");
-        const source=gifts[0],value=source?.type==="balance"?source.price:source?.extra;
-        input.value=value?inputAmount(value):"";
-      }
-    }
     // Decimal keyboards in Telegram can insert either separator.
     function decimal(input){
       const text=input.value.trim().replace(",",".");
@@ -165,7 +142,7 @@
     const steps=stakeBar.querySelectorAll(".up-step");
     for(const step of steps)step.onclick=()=>changeStake((units(cashStake())+Number(step.dataset.step))/3);
     const cashStake=()=>gifts[0]?.type==="balance"?gifts[0].price:gifts[0]?.extra||0;
-    function paintStake(){
+    function paintStake(reset=false){
       const amount=cashStake();
       slider.max=units(available());
       slider.value=units(amount);
@@ -177,6 +154,7 @@
       maxButton.textContent="Макс. "+inputAmount(available());
       stakeBar.querySelector("img").src=unit.icon();
       stars.querySelector("img").src=unit.icon();
+      if(inventory.open && reset!==true)return;
       sum.value=amount?inputAmount(amount):"";
       sum.removeAttribute("aria-invalid");
       track(amount);
@@ -197,25 +175,36 @@
       const amount=Number(slider.value)/3;
       sum.value=inputAmount(amount);
       track(amount);
+      if(inventory.open)syncDraft();
     };
-    slider.onchange=()=>changeStake(Number(slider.value)/3);
-    maxButton.onclick=()=>changeStake(available());
+    slider.onchange=()=>!inventory.open&&changeStake(Number(slider.value)/3);
+    maxButton.onclick=()=>{
+      if(!inventory.open)return changeStake(available());
+      slider.value=slider.max;
+      slider.oninput();
+    };
     sum.oninput=()=>{
       const value=extra(sum);
       sum.setAttribute("aria-invalid",String(!Number.isFinite(value)));
       if(Number.isFinite(value)){slider.value=units(value);track(value)}
-      syncSubmit();
+      if(inventory.open)syncDraft();
+      else syncSubmit();
     };
-    sum.onchange=()=>changeStake(extra(sum));
-    sum.onkeydown=e=>{if(e.key==="Enter")sum.blur()};
+    sum.onchange=()=>!inventory.open&&changeStake(extra(sum));
+    sum.onkeydown=e=>{
+      if(e.key!=="Enter"||e.isComposing)return;
+      e.preventDefault();
+      if(inventory.open)choose.click();
+      else sum.blur();
+    };
     page.addEventListener("click",event=>{
       if(event.target.closest(".up-cases")){
         inventory.close();
         document.querySelector('.nav-item[data-page="cases"]').click();
       }
     });
-    const mobileRow=amountRow();
-    inventory.querySelector(".stake-open").after(mobileRow);
+    let syncDraft;
+    inventory.addEventListener("close",()=>paintStake());
     const choose=document.createElement("button");
     choose.type="button";
     choose.textContent="Готово";
@@ -256,11 +245,17 @@
     function setupDesktop(){
       plus.disabled=desktop.matches;
       if(!desktop.matches){
+        inventory.querySelector(".stake-open").after(stakeBar);
+        browser.querySelector(".upgrade-sheet-header").after(stars);
         desk?.remove();
         desk=null;
         return;
       }
       if(desk)return;
+      find(".upgrade-filters").before(stakeBar);
+      giftMode.before(stars);
+      stars.hidden=false;
+      stars.lastChild.textContent="На баланс";
       const root=document.createElement("div");
       root.className="upgrade-desk";
       cards.forEach((card,i)=>{card.inert=true;if(!gifts[i])displayGift(card,i)});
@@ -361,10 +356,9 @@
       panel.querySelectorAll("[data-owned]").forEach(node=>node.remove());
       panel.querySelector(".upgrade-inventory-empty").hidden=items.length>0;
       inventory.classList.toggle("up-empty",!items.length);
-      syncAmount(mobileRow,true);
-      const field=mobileRow.querySelector("input");
-      field.oninput=sync;
-      field.onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();choose.click()}};
+      paintStake(true);
+      const field=sum;
+      syncDraft=sync;
       selected.clear();
       const active=gifts[0];
       if(active&&active.type!=="balance")for(const id of active.ids||[active.id])selected.add(id);
@@ -415,12 +409,12 @@
     if(inventory.open)drawInventory();
     function refreshEntry(previousRate){
       if(!inventory.open)return;
-      const field=mobileRow.querySelector("input");
+      const field=sum;
       if(previousRate && field.value){
         const value=amountInStars(decimal(field),previousRate);
         if(Number.isFinite(value)&&value>0)field.value=inputAmount(value);
       }
-      syncAmount(mobileRow,false);
+      slider.max=units(available());
       field.dispatchEvent(new Event("input"));
     }
     function openStake() {
@@ -440,6 +434,7 @@
     }
     stars.onclick=()=>{
       if(!gifts[0]||spinning)return;
+      if(browser.open)browser.close();
       if(starMode())return editReward();
       setReward(Math.min(maxReward(),gifts[0].price*2),2);
     };
@@ -657,7 +652,7 @@
       const rules=wallet.getRules();
       const limited=rules.upgrade===false||(source&&((source.type!=="balance"&&rules.gift_upgrade===false)||
         source.price<(rules.stake_min??0)||source.price>(rules.stake_max??Infinity)));
-      submit.disabled=spinning||sum.getAttribute("aria-invalid")==="true"||(source?.extra||0)>available()||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
+      submit.disabled=spinning||(desktop.matches&&sum.getAttribute("aria-invalid")==="true")||(source?.extra||0)>available()||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
       submit.textContent=spinning?"УЛУЧШАЕМ…":insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
     }
 
@@ -688,12 +683,14 @@
       if (spinning || (i === 1 && !gifts[0])) return;
       side = i;
       title.textContent = i ? "Хочу получить" : "Мой подарок";
+      stars.hidden=!desktop.matches&&(!i||!!gifts[0]?.ids);
+      stars.lastChild.textContent=desktop.matches?"На баланс":starMode()?"Изменить сумму на баланс":"На баланс ×2";
       browser.showModal();
       showCatalog(i === 1 ? gifts[0].price : 0);
     }
 
     cards[1].addEventListener("click", () => {
-      if (!starMode()) return open(1);
+      if (!desktop.matches || !starMode()) return open(1);
       editReward();
     });
     function editReward(){
