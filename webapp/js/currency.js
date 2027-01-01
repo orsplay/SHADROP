@@ -17,9 +17,10 @@
   const convert=n=>Number((Number(n)*units[code][2]/100).toFixed(3));
   const raw=n=>n===null?null:Number((Number(n)*100/units[code][2]).toFixed(7));
   function precisePrice(n,format){
-    const rounded=format==="catalog" && (code==="RUB" || code==="XTR");
-    const digits=rounded?0:format==="case" && code==="RUB"?2:3;
-    return (n*units[code][2]/100).toLocaleString("ru-RU",{maximumFractionDigits:digits});
+    const price=n*units[code][2]/100;
+    const digits=format==="case"||format==="catalog" ? (code==="GRAM"||code==="USD"?2:0) : 3;
+    if(price>0 && price<0.5*10**-digits)return digits===0?"<1":digits===2?"<0,01":"<0,001";
+    return price.toLocaleString("ru-RU",{maximumFractionDigits:digits});
   }
   const bind=(el,n,prefix="")=>{
     el.dataset.money=n;

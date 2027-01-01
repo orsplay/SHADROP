@@ -1,6 +1,6 @@
 (() => {
   let current, opening=false;
-  const money=n=>window.ShadropCurrency.money(n);
+  const money=n=>window.ShadropCurrency.money(n,"","case");
   function shortage(balance, cost){
     const box=document.createElement("dialog");
     box.className="sd-short";
@@ -32,7 +32,7 @@
     return img;
   }
   function balanceAmount(el,value){
-    el.dataset.precise="";
+    el.dataset.precise="case";
     return window.ShadropCurrency.bind(el,value);
   }
   function details(reward,box){
@@ -172,8 +172,8 @@
     if(reward.stars){
       el.querySelector(".upgrade-item-image").dataset.unit=window.ShadropCurrency.code;
       el.querySelector(".upgrade-item-price img")?.remove();
-      balanceAmount(el.querySelector(".upgrade-item-price b"),reward.value);
     }
+    balanceAmount(el.querySelector(".upgrade-item-price b"),reward.value);
     if(box){
       el.tabIndex=0;
       el.setAttribute("role","button");
@@ -185,7 +185,7 @@
   }
   // One slot is exactly one track width. The server supplies the winning slot's contents.
   const center=27, start=8;
-  function reel(rewards,winner){
+  function reel(rewards,winner,templates,compact){
     const row=node("div","cx-reel pf-grid"),track=node("div","cx-track");
     row.setAttribute("aria-hidden","true");
     row.style.setProperty("--prize",winner.tier.color);
@@ -201,9 +201,21 @@
         pool[index]=pool.at(-1);
         pool.pop();
       }
-      const tile=card(reward);
-      if(reward.collection&&reward.permille===null)tile.querySelector(".upgrade-item-name").textContent=reward.collection;
-      tile.querySelector(".upgrade-item-image").loading="eager";
+      let template=templates.get(reward);
+      if(!template){
+        template=card(reward);
+        if(compact){
+          // Compact reels only show artwork and price, without inventory metadata.
+          const image=template.querySelector(".upgrade-item-image");
+          const price=template.querySelector(".upgrade-item-price");
+          template.replaceChildren(image,price);
+        }else if(reward.collection&&reward.permille===null){
+          template.querySelector(".upgrade-item-name").textContent=reward.collection;
+        }
+        template.querySelector(".upgrade-item-image").loading="eager";
+        templates.set(reward,template);
+      }
+      const tile=template.cloneNode(true);
       if(i===center)tile.classList.add("cx-prize");
       track.append(tile);
     }
@@ -221,12 +233,13 @@
 
   async function spin(stage,rewards,winners,view){
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
-    const rows=winners.map(w=>reel(rewards,w));
+    const templates=new Map();
+    const rows=winners.map(w=>reel(rewards,w,templates,winners.length>3));
     const tracks=rows.map(row=>row.firstChild);
     const active=()=>current===view&&!stage.closest("[hidden]");
     // Let the lid animation finish and warm the real prize images before scrolling.
     if(!reduced.matches){
-      const ready=tracks.map(track=>track.querySelector(".cx-prize img").decode());
+      const ready=Array.from(templates.values(),tile=>tile.querySelector(".upgrade-item-image").decode());
       await Promise.race([Promise.allSettled([...ready,view.charge]),new Promise(done=>setTimeout(done,750))]);
     }
     if(!active())return;
@@ -235,38 +248,52 @@
     stage.classList.toggle("compact",rows.length>3);
     stage.replaceChildren(...rows);
     const duration=rows.length>1?3550:4100;
-    const began=performance.now();
-    const previous=tracks.map(()=>start);
-    await new Promise(done=>{
-      function frame(now){
-        if(!active())return done();
-        let rolling=false;
-        tracks.forEach((track,i)=>{
-          if(rows[i].classList.contains("landed"))return;
-          const time=(now-began-i*105)/duration;
-          const t=reduced.matches||document.hidden?1:Math.min(1,Math.max(0,time));
+    if(rows.length>1){
+      // Move one composited layer per reel instead of resizing cards on every frame.
+      rows.forEach(row=>row.append(node("div","cx-dim")));
+      const frames=Array.from({length:91},(_,i)=>{
+        const pos=start+(center-start)*rollDistance(i/90);
+        return {transform:"translate3d("+(-100*(pos+.5))+"%,0,0)"};
+      });
+      const animations=tracks.map((track,i)=>track.animate(frames,{
+        duration,delay:i*105,fill:"both"
+      }));
+      const finish=()=>animations.forEach(a=>a.finish());
+      document.addEventListener("visibilitychange",finish,{once:true});
+      if(reduced.matches||document.hidden)finish();
+      try{
+        await Promise.all(animations.map(async (motion,i)=>{
+          await motion.finished;
+          rows[i].classList.add("landed");
+        }));
+      }finally{
+        document.removeEventListener("visibilitychange",finish);
+      }
+    }else{
+      const track=tracks[0],began=performance.now();
+      let previous=start;
+      await new Promise(done=>{
+        function frame(now){
+          if(!active())return done();
+          const t=reduced.matches||document.hidden?1:Math.min(1,Math.max(0,(now-began)/duration));
           const pos=start+(center-start)*rollDistance(t);
           track.style.transform="translate3d("+(-100*(pos+.5))+"%,0,0)";
-          // Only the two cards crossing the pointer need to change size.
           const left=Math.floor(pos);
-          if(previous[i]!==left){
-            for(const j of [previous[i],previous[i]+1]){
-              if(track.children[j])track.children[j].style.removeProperty("transform");
-            }
-            previous[i]=left;
+          if(previous!==left){
+            for(const j of [previous,previous+1])track.children[j].style.removeProperty("transform");
+            previous=left;
           }
           for(const j of [left,left+1]){
             const focus=(1+Math.cos(Math.PI*(pos-j)))/2;
             track.children[j].style.transform="scale("+(.83+.16*focus)+")";
           }
-          if(t<1)rolling=true;
-          else rows[i].classList.add("landed");
-        });
-        if(rolling)requestAnimationFrame(frame);
-        else done();
-      }
-      frame(began);
-    });
+          if(t<1)return requestAnimationFrame(frame);
+          rows[0].classList.add("landed");
+          done();
+        }
+        frame(began);
+      });
+    }
     if(!active()||reduced.matches||document.hidden)return;
     await Promise.allSettled(rows.map(row=>row.querySelector(".cx-prize").getAnimations().find(a=>a.animationName==="cx-reveal")?.finished));
   }
@@ -320,7 +347,7 @@
       if (config.price == null) {
         total.textContent="Нет актуального курса";
       } else {
-        total.replaceChildren(window.ShadropCurrency.money(config.price*count,"",config.rub?"case":undefined));
+        total.replaceChildren(money(config.price*count));
       }
       open.disabled=opening||config.price==null;
       open.textContent=opening?"Открываем…":config.price==null?"Ждём курс":"Открыть кейс";
@@ -331,7 +358,7 @@
     }
     controls.replaceChildren();
     if(config.free)freePanel({...config,rewards},root,view,wallet,refresh);
-    else for(let i=1;i<=10;i++){
+    else for(let i=1;i<=5;i++){
       const b=node("button","",i);
       b.onclick=()=>{count=i;reset();refresh()};
       controls.append(b);
@@ -348,7 +375,7 @@
         b.onclick=()=>window.ShadropInventory.giftDialog(document.body,item,gift=>{
           result.close();
           window.openGiftUpgrade(gift);
-        });
+        },"case");
         list.append(b);
       }
       if(!items.length)result.close();
@@ -404,7 +431,7 @@
         if(config.free)view.accept(data);
         reset();
         if(winners.length===1&&winners[0].stars){
-          window.ShadropInventory.giftDialog(document.body,winners[0]);
+          window.ShadropInventory.giftDialog(document.body,winners[0],null,"case");
           return;
         }
         view.prizes=data.prizes;

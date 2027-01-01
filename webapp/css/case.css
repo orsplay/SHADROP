@@ -38,8 +38,6 @@
 }
 .cx-stage.many{--size:clamp(92px,25vw,128px)}
 .cx-stage.compact{--size:clamp(66px,18vw,88px)}
-.cx-stage.compact:has(.cx-reel:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}
-.cx-stage.compact:has(.cx-reel:nth-child(6)) .cx-reel:last-child:nth-child(odd){grid-column:1/-1;width:50%;justify-self:center}
 .cx-stage {scroll-margin-top:calc(var(--header-height,100px) + 10px)}
 @media(min-width:780px){
   .cx-stage.compact{grid-template-columns:repeat(2,minmax(0,1fr));--size:100px}
@@ -58,7 +56,7 @@
 .cx-reel::before{top:4px;transform:translateX(-50%)}
 .cx-reel::after{bottom:4px;transform:translateX(-50%) rotate(180deg)}
 .cx-track{position:relative;display:flex;width:var(--size);margin-left:50%}
-.cx-reel:not(.landed) .cx-track{will-change:transform}
+.cx-reel:not(.landed) .cx-track,.many .cx-track{will-change:transform}
 .cx-reel .cx-track .cx-card{
   flex:0 0 100%;margin:0;height:calc(var(--size)*1.06);
   padding:9px 5px 7px;justify-content:center;transform:scale(.83);
@@ -75,11 +73,22 @@
   max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .cx-track .cx-card .upgrade-item-price{font:700 clamp(10px,2.6vw,13px)/1.2 Onest,sans-serif}
+.many .cx-reel{contain:layout paint}
+.many .cx-track .cx-card{transform:scale(.9);box-shadow:none}
+.many .cx-reel.landed .cx-prize{transform:scale(.99)}
 .compact .cx-reel{padding:12px 0}
 .compact .cx-reel::before,.compact .cx-reel::after{width:12px;height:6px}
 .compact .cx-track .cx-card .upgrade-item-info .upgrade-item-name{display:none}
 .compact .cx-track .cx-card{border-radius:11px;padding:6px 3px 4px}
-.landed .cx-card:not(.cx-prize){opacity:.36}
+.cx-stage:not(.many) .landed .cx-card:not(.cx-prize){opacity:.36}
+.cx-dim{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,#0d1017aa, #0d1017aa calc(50% - var(--size)*.58),
+    transparent calc(50% - var(--size)*.48),transparent calc(50% + var(--size)*.48),
+    #0d1017aa calc(50% + var(--size)*.58));
+  transition:opacity .22s;
+}
+.landed .cx-dim{opacity:1}
 .cx-reel.landed .cx-track .cx-prize{box-shadow:0 0 16px color-mix(in srgb,var(--prize) 24%,transparent)}
 .cx-reel.landed::before,.cx-reel.landed::after{background:var(--prize)}
 @media(prefers-reduced-motion:no-preference){
@@ -92,7 +101,7 @@
  }
  .charging .case-art::before{animation:cx-light .52s ease-out both}
  .cx-reel{animation:cx-arrive .3s ease-out}
- .cx-reel.landed .cx-track::after{
+ .cx-stage:not(.many) .cx-reel.landed .cx-track::after{
    content:"";position:absolute;inset:0 auto 0 var(--hit);border-radius:16px;width:100%;pointer-events:none;
    background:linear-gradient(110deg,transparent 35%,#ffffff25,transparent 65%) 120% 0/300% 100% no-repeat;
    animation:cx-sheen .56s ease-out both;
@@ -140,7 +149,7 @@
   .cx-grid.pf-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}
   .shadrop-case-page header h1{font-size:26px}
   .shadrop-case-page h2:not(.sd-live-heading){font-size:18px}
-  .cx-count button{flex-basis:10%;height:42px;font-size:17px}
+  .cx-count button{height:42px;font-size:17px}
   .shadrop-case-page .cx-open{height:49px;font-size:16px}
 
   .cx-count button:hover,.cx-result:hover{background:#292f40}

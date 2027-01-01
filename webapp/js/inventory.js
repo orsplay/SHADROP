@@ -40,7 +40,7 @@
     }
   }
 
-  function giftDialog(parent,gift,upgrade){
+  function giftDialog(parent,gift,upgrade,format=""){
     const modal=document.createElement("dialog");
     modal.className="gift-decision";
     modal.classList.add("gift-win");
@@ -62,7 +62,7 @@
       image.dataset.unit=window.ShadropCurrency.code;
       image.alt=window.ShadropCurrency.name;
       const amount=document.createElement("b");
-      amount.dataset.precise="";
+      amount.dataset.precise=format;
       window.ShadropCurrency.bind(amount,gift.value,"+");
       modal.querySelector("p").append(amount," на баланс");
       sell.textContent="Отлично";
@@ -71,7 +71,8 @@
     }else{
       modal.querySelector("p").textContent=[gift.collection,gift.name].filter(Boolean).join(" · ");
       alt.textContent="Улучшить";
-      sell.textContent="Продать за "+window.ShadropWallet.label(gift.price);
+      if(format==="case")sell.append("Продать за ",window.ShadropCurrency.money(gift.price,"",format));
+      else sell.textContent="Продать за "+window.ShadropWallet.label(gift.price);
       const rules=window.ShadropBalance.getRules();
       sell.disabled=rules.sale===false;
       alt.disabled=rules.upgrade===false||rules.gift_upgrade===false;
