@@ -133,7 +133,7 @@
 
 
   const bot = "https://t.me/shadrop_bot";
-  const state = { items: [], achievements: 0, games: 0, wins: 0, best: 0, bestMultiplier: 0, turnover: 0 };
+  const state = { items: [], availableItems: [], achievements: 0, games: 0, wins: 0, best: 0, bestMultiplier: 0, turnover: 0 };
   const amount = n => n.toLocaleString("ru-RU");
 
   function price(value) { return window.ShadropWallet.money(value); }
@@ -179,6 +179,7 @@
     if (!Array.isArray(event.detail?.items)) return;
     if(event.detail.stats)Object.assign(state,event.detail.stats);
     state.items = event.detail.items.filter(g => g && Number.isFinite(g.price) && g.price >= 0);
+    state.availableItems=state.items.filter(g=>!g.staked);
     paint();
   });
   document.addEventListener("balance:updated", () => paint());

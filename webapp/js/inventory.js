@@ -8,9 +8,15 @@
 
   function inventoryCard(gift, onSelect) {
     const card = window.ShadropGiftsUI.createGiftCard(gift);
+    if(gift.staked){
+      const badge=document.createElement("span");
+      badge.className="inv-staked";
+      badge.textContent="В стейкинге";
+      card.append(badge);
+    }
     card.tabIndex = 0;
     card.setAttribute("role","button");
-    card.setAttribute("aria-label",gift.name + ", " + window.ShadropWallet.label(gift.price));
+    card.setAttribute("aria-label",gift.name + ", " + window.ShadropWallet.label(gift.price)+(gift.staked?", в стейкинге":""));
 
     card.addEventListener("keydown", e => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.click(); }
@@ -208,6 +214,16 @@
       body.querySelector("span").textContent = gift.collection || "";
       const [sell,withdraw]=body.querySelectorAll(".pf-actions button");
       const status=body.querySelector('[role="status"]');
+      if(gift.staked){
+        status.textContent="Подарок в стейкинге. Чтобы использовать его, открой «Бонусы» → «Стейкинг» и сними подарок.";
+        sell.remove();
+        withdraw.textContent="Перейти в бонусы";
+        withdraw.onclick=()=>{
+          dialog.close();
+          document.querySelector('.nav-item[data-page="bonuses"]').click();
+        };
+        return;
+      }
       withdraw.disabled=true;
       sell.append(price(gift.price));
       sell.disabled=gift.price<=0||window.ShadropBalance.getRules().sale===false;

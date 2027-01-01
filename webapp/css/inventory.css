@@ -103,3 +103,4 @@ dialog.gift-decision .gd-close:focus-visible, .pf-modal header [data-pf="close"]
 .player-profile .inv-sell-all, .player-profile .inv-sale-actions button {font-family:var(--button);font-weight:600}
 .inv-sale-actions button {flex:1}
 .inv-sale-actions button:disabled {opacity:.6}
+.pf-grid .inv-staked{position:absolute;z-index:2;top:6px;left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:20px;padding:3px 7px;background:#121923ed;color:#ffda46;font:750 clamp(9px,2.7vw,12px)/1.25 Onest,sans-serif;pointer-events:none}

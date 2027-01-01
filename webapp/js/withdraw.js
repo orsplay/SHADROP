@@ -3,7 +3,7 @@ window.ShadropWithdrawal={
 
   template:'<section class="wc-withdrawal" hidden><div class="wc-out-help">Выберите подарок. Вывод — 25 Telegram Stars.</div><div class="wc-gifts pf-grid"></div></section>',
   available(){
-    return ShadropProfileData.state.items.filter(g=>g.id!=null);
+    return ShadropProfileData.state.availableItems.filter(g=>g.id!=null);
   },
   confirm(g,user){
     const dialog=document.createElement("dialog");

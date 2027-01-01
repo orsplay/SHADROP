@@ -293,7 +293,7 @@
         if(i){
           section.querySelectorAll('[data-sort-value="default"],[data-sort-value="rarity"]').forEach(el=>el.remove());
         }
-        const list=()=>i?catalog:window.ShadropProfileData.state.items;
+        const list=()=>i?catalog:window.ShadropProfileData.state.availableItems;
         return page.bindDesktopFilters(section,list,()=>{
           if(i)lastCatalog=null;else lastItems=null;
           scroll.scrollTop=0;
@@ -314,7 +314,7 @@
         more.hidden=matches.length<=limit;
       }
       function paint(){
-        const items=window.ShadropProfileData.state.items;
+        const items=window.ShadropProfileData.state.availableItems;
         const source=gifts[0],currency=unit.name;
         root.inert=spinning;
         if(currency!==lastUnit)root.querySelectorAll(".upgrade-price-input img").forEach(img=>img.src=unit.icon());
@@ -328,7 +328,7 @@
               const ids=new Set(!current||current.type==="balance"?[]:current.ids||[current.id]);
               if(ids.has(gift.id))ids.delete(gift.id);
               else if(ids.size<100)ids.add(gift.id);
-              const list=window.ShadropProfileData.state.items.filter(g=>ids.has(g.id));
+              const list=window.ShadropProfileData.state.availableItems.filter(g=>ids.has(g.id));
               selectItems(list);
             });
             tile.dataset.itemId=gift.id;
@@ -355,13 +355,21 @@
       paint();
     }
     desktop.addEventListener("change",setupDesktop);
-    document.addEventListener("profile:inventory",()=>{if(desk)queueMicrotask(()=>desk?.paint())});
+    document.addEventListener("profile:inventory",()=>{
+      const source=gifts[0];
+      if(!spinning&&source&&source.type!=="balance"){
+        const ids=source.ids||[source.id];
+        if(window.ShadropProfileData.state.items.some(g=>g.staked&&ids.includes(g.id)))selectItems([]);
+      }
+      if(inventory.open&&window.ShadropProfileData.state.items.some(g=>g.staked&&inventory.querySelector('[data-owned="'+g.id+'"]')))drawInventory();
+      if(desk)queueMicrotask(()=>desk?.paint());
+    });
     setupDesktop();
 
     function drawInventory(){
       if(!inventory.open)return;
       refreshWallet();
-      const items=window.ShadropProfileData.state.items;
+      const items=window.ShadropProfileData.state.availableItems;
       const panel=find('[data-upgrade-panel="inventory"]');
       panel.querySelectorAll("[data-owned]").forEach(node=>node.remove());
       panel.querySelector(".upgrade-inventory-empty").hidden=items.length>0;
@@ -372,7 +380,7 @@
       selected.clear();
       const active=gifts[0];
       if(active&&active.type!=="balance")for(const id of active.ids||[active.id])selected.add(id);
-      const current=()=>window.ShadropProfileData.state.items.filter(g=>selected.has(g.id));
+      const current=()=>window.ShadropProfileData.state.availableItems.filter(g=>selected.has(g.id));
       function sync(){
         const amount=validateAmount(field,choose);
         if(amount>0&&selected.size){
@@ -728,7 +736,7 @@
       const rules=wallet.getRules();
       const limited=rules.upgrade===false||(source&&((source.type!=="balance"&&rules.gift_upgrade===false)||
         source.price<(rules.stake_min??0)||source.price>(rules.stake_max??Infinity)));
-      submit.disabled=spinning||(desktop.matches&&sum.getAttribute("aria-invalid")==="true")||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.items.some(item=>item.id===id)));
+      submit.disabled=spinning||(desktop.matches&&sum.getAttribute("aria-invalid")==="true")||!valid||limited||(source.type==="balance"?insufficient():!(source.ids||[source.id]).every(id=>window.ShadropProfileData.state.availableItems.some(item=>item.id===id)));
       submit.textContent=spinning?"УЛУЧШАЕМ…":insufficient()?"НЕДОСТАТОЧНО СРЕДСТВ":"УЛУЧШИТЬ";
     }
 
@@ -903,7 +911,7 @@
     }
     page.addEventListener("upgrade:leave", leaveUpgrade);
     page.addEventListener("upgrade:gift", e=>{
-      if(window.ShadropProfileData.state.items.includes(e.detail))select(0,e.detail);
+      if(window.ShadropProfileData.state.availableItems.includes(e.detail))select(0,e.detail);
     });
     window.addEventListener("pagehide", leaveUpgrade);
 
