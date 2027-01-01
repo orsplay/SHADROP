@@ -2214,12 +2214,18 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
         display:flex!important; visibility:hidden; pointer-events:none; order:3;
     }
     .upgrade-sheet .up-stake {
-        flex:none; gap:10px; margin-bottom:4px; padding:11px 12px;
+        flex:none; gap:10px; padding:11px 12px;
         background:#222633; border-radius:17px; font-size:14px;
     }
     .upgrade-sheet .up-max {font-size:12px;padding-top:3px}
     .upgrade-sheet .up-field {width:31%;height:42px;padding:0 10px;background:#151923}
-    .upgrade-sheet .up-slider {height:36px;background-size:100% 6px}
+    .upgrade-sheet .up-slider {
+        height:36px; background:none;
+        --track:linear-gradient(to right,#ffcd00 var(--fill),#353b4d var(--fill));
+    }
+    .upgrade-sheet .up-slider::-webkit-slider-runnable-track {height:6px;border-radius:999px;background:var(--track)}
+    .upgrade-sheet .up-slider::-webkit-slider-thumb {margin-top:-7.5px}
+    .upgrade-sheet .up-slider::-moz-range-track {height:6px;border-radius:999px;background:var(--track)}
     .upgrade-sheet .up-step {display:none}
     .upgrade-page .upgrade-wheel { margin-block:5px; }
 }
