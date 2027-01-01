@@ -66,7 +66,6 @@ dialog.sd-help,dialog.sd-help:focus,dialog.sd-help:focus-visible{outline:none;bo
 .sd-help article button,.sd-help article img{display:block;margin-top:8px;max-width:100%;border-radius:10px}
 
 .sd-help textarea:focus,.sd-help input:focus{outline:none;caret-color:currentColor;-webkit-tap-highlight-color:transparent}
-.sd-help textarea::selection,.sd-help input::selection{background:#91a6cb55;color:white}
 .sd-help .sd-preview button{position:absolute;top:-7px;right:-7px;display:grid;place-items:center;width:25px;height:25px;padding:0;border-radius:50%;border:2px solid #0d1017;background:#343947;color:white;font:600 19px/1 Onest,sans-serif}
 .sd-preview button::before{content:"";position:absolute;inset:-8px}
 

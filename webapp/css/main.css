@@ -1736,7 +1736,9 @@ body [contenteditable]:not([contenteditable="false"]) * {
   -webkit-user-select:text;
   user-select:text;
 }
-::selection { background:#91a6cb55; color:inherit; }
+::selection { background:transparent; color:inherit; }
+:is(input,textarea,[contenteditable="true"])::selection { background:#ffcd0040; color:inherit; }
+:root { accent-color:#ffcd00; }
 
 .web-browser { --telegram-space: 0px; }
 html.web-browser, html.web-browser body, html.web-browser .screen:has(> #upgradePageContainer:not([hidden])) {

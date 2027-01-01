@@ -75,7 +75,7 @@
 .cx-track .cx-card .upgrade-item-price{font:700 clamp(10px,2.6vw,13px)/1.2 Onest,sans-serif}
 .many .cx-reel{contain:layout paint}
 .many .cx-track .cx-card{transform:scale(.9);box-shadow:none}
-.many .cx-reel.landed .cx-prize{transform:scale(.99)}
+.many .cx-reel.landed .cx-prize{--reveal-start:.9;transform:scale(.99)}
 .compact .cx-reel{padding:12px 0}
 .compact .cx-reel::before,.compact .cx-reel::after{width:12px;height:6px}
 .compact .cx-track .cx-card .upgrade-item-info .upgrade-item-name{display:none}
@@ -107,7 +107,7 @@
    animation:cx-sheen .56s ease-out both;
  }
  @keyframes cx-sheen{from{background-position:110% 0}to{background-position:-10% 0}}
- .landed .cx-prize{animation:cx-reveal .68s ease-out both}
+ .landed .cx-prize{animation:cx-reveal .68s ease-in-out both}
  .landed .cx-prize .upgrade-item-image{animation:cx-pop .58s cubic-bezier(.16,.76,.32,1)}
  @keyframes cx-charge{
    0%{transform:translateY(0)}
@@ -118,12 +118,11 @@
  @keyframes cx-light{from{opacity:.5}to{opacity:1;transform:scale(1.65)}}
  @keyframes cx-arrive{from{opacity:0;transform:scale(.95)}}
  @keyframes cx-reveal{
-   0%{transform:scale(.99)}
-   30%{transform:scale(1.055);filter:brightness(1.15)}
-   62%{transform:scale(.976)}
+   0%{transform:scale(var(--reveal-start,.99))}
+   40%{transform:scale(1.025)}
    100%{transform:scale(.99)}
  }
- @keyframes cx-pop{35%{transform:translateY(-4%) scale(1.12)}}
+ @keyframes cx-pop{35%{transform:translateY(-2%) scale(1.06)}}
 }
 .shadrop-case-page .sd-number{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .shadrop-case-page .pf-star,.case-card__price .pf-star{width:1em;height:1em;object-fit:contain}
