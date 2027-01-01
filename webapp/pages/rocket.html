@@ -12,19 +12,43 @@
       <div class="rk-time"></div>
     </div>
     <div class="rk-panel">
-      <div data-options>
-        <div class="rk-between"><span>Баланс</span><b data-funds></b></div>
-        <div class="rk-tabs"><button data-mode="funds">Баланс</button><button data-mode="gift">Подарки</button></div>
-        <div data-cash>
-          <div class="rk-amount"><button data-step="-1" aria-label="Уменьшить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><label><img alt="" data-unit><input aria-label="Сумма" inputmode="decimal" maxlength="12"></label><button data-step="1" aria-label="Увеличить"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div>
-          <div class="rk-presets"><button>10</button><button>50</button><button>100</button><button>500</button><button>1000</button></div>
-        </div>
-        <div data-gifts></div>
-        <div class="rk-between"><label><input type="checkbox" data-auto> Автовывод</label><label class="rk-x">× <input aria-label="Множитель автовывода" inputmode="decimal" value="2" maxlength="6"></label></div>
+      <div class="rk-picker" data-options>
+        <button data-open="funds" aria-label="С баланса" aria-haspopup="dialog"><img data-unit alt=""></button>
+        <button data-open="gift" aria-label="Подарки" aria-haspopup="dialog"><img src="catalog_export/Gift_5170250947678437525/base.webp" alt=""></button>
+        <button data-open="choice" aria-haspopup="dialog"><span>Введите сумму</span><small></small></button>
       </div>
       <button class="rk-action"></button>
+      <div class="rk-presets" data-options aria-label="Быстрый выбор суммы"></div>
       <div role="status"></div>
     </div>
+    <template data-editor>
+      <div class="rk-editor">
+        <div class="rk-tabs">
+          <button data-mode="funds">Баланс</button>
+          <button data-mode="gift">Подарки</button>
+        </div>
+        <div data-cash>
+          <div class="rk-available"><span>Доступно <span data-funds></span></span><button data-max>Макс.</button></div>
+          <label class="wc-field">
+            <input aria-label="Сумма ставки" inputmode="numeric" enterkeyhint="done" placeholder="0" autocomplete="off" maxlength="12">
+            <img class="wc-token" data-unit alt="">
+          </label>
+          <div class="rk-presets"></div>
+        </div>
+        <div data-gifts></div>
+        <div class="rk-auto">
+          <label><input type="checkbox" data-auto>Автовывод</label>
+          <div class="rk-x">
+            <button data-step="-1" aria-label="Уменьшить множитель">−</button>
+            <input enterkeyhint="done" aria-label="Множитель автовывода" inputmode="decimal" autocomplete="off" value="2" maxlength="6">
+            <button data-step="1" aria-label="Увеличить множитель">+</button>
+          </div>
+        </div>
+        <input class="rk-slider" type="range" min="0" max="200" value="30" aria-label="Автовывод на множителе">
+        <div role="status"></div>
+        <button class="rk-confirm"></button>
+      </div>
+    </template>
   </div>
   <section class="rk-players"><h2>ИГРОКИ</h2><div data-entry></div></section>
 </section>

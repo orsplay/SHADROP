@@ -160,17 +160,26 @@ window.initRocket = function(root) {
   paw.src="assets/icons/games/rocket-plush.png";
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const field=$(".rk-space"),history=$(".rk-history"),action=$(".rk-action");
-  const amount=$(".rk-amount input"),auto=$("[data-auto]"),target=$(".rk-x input"),status=$("[role=status]");
+  const editor=$("template[data-editor]").content.firstElementChild,edit=sel=>editor.querySelector(sel);
+  const amount=edit(".wc-field input"),auto=edit("[data-auto]"),target=edit(".rk-x input"),slider=edit(".rk-slider");
+  const submit=edit(".rk-confirm"),status=$("[role=status]"),quick=[];
   const num=el=>Number(el.value.trim().replace(",","."));
   const text=n=>String(n).replace(".",",");
   const multi=n=>"×"+(n/100).toFixed(2).replace(".",",");
-  const money=units=>currency.money(units/3,"","exact");
+  const stars=()=>currency.code==="XTR";
+  const money=units=>currency.money(units/3,"",stars()?"case":undefined);
+  const amountLabel=()=>stars()?currency.precisePrice(thirds/3,"case"):currency.value(thirds/3);
+  const spendable=units=>stars()?units-units%3:units;
+  function syncAmount(){
+    thirds=spendable(thirds);
+    amount.value=thirds?amountLabel().replace(/\s/g,""):"";
+  }
   const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
   const hash=async seed=>hex(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(seed))));
   const funds=()=>state?.funds??Math.round(wallet.getBalance()*3);
   const fromInput=n=>Math.floor(currency.raw(n)*3+1e-6);
   let state,received=0,active=false,busy=false,offline=false,serial=0,timer,frame,idle=false;
-  let gifts=[],useGift=false,selected=null,thirds=30,phase="",lastHistory,warning="",needItems=true;
+  let gifts=[],useGift=false,selected=null,thirds=0,phase="",lastHistory,warning="",needItems=true;
   const commits=new Map();
   const clock=()=>state.now+performance.now()-received;
   const currentX=()=>Math.min(10000,Math.floor(100*Math.exp((clock()-state.start)/9000)));
@@ -178,7 +187,7 @@ window.initRocket = function(root) {
   const stake=()=>useGift?(gift()?.price||0)*3:thirds;
   function setAmount(n){
     thirds=Number.isFinite(n)?Math.max(0,Math.min(3000,n)):0;
-    amount.value=text(currency.convert(thirds/3));
+    syncAmount();
   }
   new ResizeObserver(()=>{
     if(!canvas.clientHeight)return;
@@ -272,18 +281,18 @@ window.initRocket = function(root) {
     else if(state)myRounds(d);
   }
   function inventory(){
-    const list=$("[data-gifts]");
+    const list=edit("[data-gifts]");
     list.replaceChildren();
     // The same gift becomes selectable again as soon as the server returns it.
     for(const g of gifts){
       const el=document.createElement("button"),img=new Image();
       img.src=g.image;img.alt=g.name;img.loading="lazy";
-      el.append(img,currency.money(g.price,"","exact"));el.title=g.name;
+      el.append(img,money(g.price*3));el.title=g.name;
       el.setAttribute("aria-pressed",selected===g.id);
       el.onclick=()=>{selected=g.id;warning="";paint()};
       list.append(el);
     }
-    if(!gifts.length)list.textContent="Нет доступных подарков";
+    if(!gifts.length)add(list,"span","Нет доступных подарков").dataset.empty="";
   }
   let lastPlayers="",liveRows=[],lastX=0;
   function showPlayers(){
@@ -338,7 +347,8 @@ window.initRocket = function(root) {
         const payout=add(outcome,"span");payout.className="rk-payout";
         if(p.gift){
           if(p.image){
-            const prize=add(payout,"img");prize.src=p.image;prize.alt=p.gift;
+            outcome.classList.add("rk-with-gift");
+            const prize=add(outcome,"img");prize.src=p.image;prize.alt=p.gift;prize.referrerPolicy="no-referrer";
           }else payout.append("Подарок");
           if(p.credit)payout.append("+");
         }
@@ -360,27 +370,86 @@ window.initRocket = function(root) {
   }
   const booking=()=>phase==="wait"?state:state?.next;
   const flyingBet=()=>phase==="fly"&&state?.mine&&!state.mine.result;
+  const validAmount=()=>stars()?/^\d+$/.test(amount.value):/^\d*(?:[.,]\d?)?$/.test(amount.value);
+  function stakeIssue(){
+    if(useGift&&!gift())return "Выберите подарок";
+    if(!useGift&&!thirds&&!amount.value)return "Введите сумму";
+    if(!useGift&&!thirds&&!validAmount())return stars()?"Введите целое число звёзд":"Только один знак после запятой";
+    if(stake()<3||stake()>3000)return "Ставка от "+currency.label(1)+" до "+currency.label(1000);
+    if(!useGift&&thirds>funds())return "Недостаточно средств";
+    const x=num(target);
+    if(auto.checked&&!(x>=1.01&&x<=100&&Math.round(x*100)/100===x))return "Автовывод от ×1,01 до ×100";
+    return "";
+  }
+  function showEditor(mode){
+    useGift=mode==="gift";
+    const d=sheet(useGift?"Выберите подарок":"Введите сумму");
+    d.classList.add("rk-bet-dialog");
+    d.dataset.stake=intent();
+    d.append(editor);
+    d.showModal();
+    paint();
+  }
+  function paintPicker(locked,packed){
+    all("[data-options]").forEach(el=>el.hidden=packed);
+    if(dialog?.open&&dialog.dataset.stake&&dialog.dataset.stake!==intent())dialog.close();
+    if(packed)return;
+    const mode=useGift?"gift":"funds";
+    const choice=$('[data-open="choice"]'),item=gift();
+    const label=useGift?item?.name:thirds?amountLabel():"";
+    choice.classList.toggle("rk-empty",!label);
+    choice.firstElementChild.textContent=label||(useGift?"Выберите подарок":"Введите сумму");
+    choice.lastElementChild.textContent=auto.checked?"Автовывод "+text(num(target)||"—"):"";
+    const icon=$('[data-open="funds"] img');
+    if(icon.dataset.unit!==currency.code){icon.src=currency.icon();icon.dataset.unit=currency.code}
+    for(const button of all("[data-open]")){
+      button.disabled=locked;
+      if(button!==choice)button.setAttribute("aria-pressed",button.dataset.open===mode);
+    }
+    for(const button of quick){
+      const units=Number(button.dataset.thirds);
+      button.disabled=locked||units>funds();
+      button.setAttribute("aria-pressed",!useGift&&units===thirds);
+    }
+    if(!dialog?.open||!dialog.contains(editor))return;
+    const title=useGift?"Выберите подарок":"Введите сумму";
+    dialog.querySelector("h2").textContent=title;
+    dialog.setAttribute("aria-label",title);
+    editor.querySelectorAll("[data-mode]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.mode===mode));
+    edit('[data-mode="funds"]').textContent=currency.name;
+    edit("[data-cash]").hidden=useGift;
+    edit("[data-gifts]").hidden=!useGift;
+    editor.querySelectorAll("[data-gifts] button").forEach((el,i)=>el.setAttribute("aria-pressed",gifts[i].id===selected));
+    edit("[data-funds]").replaceChildren(money(spendable(funds())));
+    edit("[data-max]").disabled=locked||funds()<3;
+    const token=edit(".wc-token");
+    if(token.dataset.unit!==currency.code){token.src=currency.icon();token.dataset.unit=currency.code}
+    const inputMode=stars()?"numeric":"decimal";
+    if(amount.inputMode!==inputMode)amount.inputMode=inputMode;
+    target.disabled=!auto.checked;
+    editor.querySelectorAll("[data-step]").forEach(el=>el.disabled=!auto.checked);
+    slider.hidden=!auto.checked;
+    if(auto.checked){
+      const x=Math.min(100,Math.max(1.01,num(target)||1.01));
+      slider.value=Math.log10(x)*100;
+      slider.style.setProperty("--progress",slider.value/2+"%");
+      slider.setAttribute("aria-valuetext","×"+text(x));
+    }
+    const error=stakeIssue();
+    const empty=useGift?!gift():!amount.value;
+    edit('[role="status"]').textContent=empty?"":error;
+    submit.disabled=locked||!!error;
+    submit.textContent=phase==="wait"?"Сделать ставку":"На следующий раунд";
+  }
+
   function paint(){
     const round=booking(), b=round?.mine, live=flyingBet(), guest=!wallet.getUser();
     const waiting=phase==="wait",locked=!!b||live||busy||!round||offline||guest;
     const packed=!!b||live;
     $(".rk-panel").classList.toggle("rk-compact",packed);
-    $("[data-options]").hidden=packed;
-    $("[data-funds]").replaceChildren(guest?"—":money(funds()));
-    $(".rk-amount img").src=currency.icon();
-    $("[data-cash]").hidden=useGift;
-    $("[data-gifts]").hidden=!useGift;
-    all("[data-mode]").forEach((el,i)=>el.setAttribute("aria-pressed",i===Number(useGift)));
-    all("[data-options] button,[data-options] input").forEach(el=>el.disabled=locked);
-    all("[data-gifts] button").forEach((el,i)=>el.setAttribute("aria-pressed",gifts[i].id===selected));
-    target.disabled=locked||!auto.checked;
-    const valid=stake()>=3&&stake()<=3000&&(useGift||stake()<=funds());
-    for(const el of all(".rk-presets button")){
-      const units=fromInput(+el.textContent);
-      el.disabled=locked||units<3||units>3000||units>funds();
-    }
+    paintPicker(locked,packed);
     const cancel=b&&!b.result;
-    action.disabled=busy||(!guest&&(offline||!(live||cancel||(!locked&&valid))));
+    action.disabled=busy||(!guest&&(offline||!(live||cancel||!locked)));
     action.classList.toggle("rk-stake",!guest&&!live&&(!b||cancel)&&!!state&&!offline);
     if(live&&!busy&&!offline)cashLabel(currentX());
     else action.textContent=guest?"Войти":busy?"Подтверждаем…":offline?"Нет связи":!state?"Подключение…":
@@ -544,18 +613,20 @@ window.initRocket = function(root) {
     return dest?(dest.mine?"cancel:":"bet:")+dest.rid+":"+dest.attempt:"";
   }
   let pressed;
-  action.onpointerdown=()=>{pressed=intent()};
-  action.onclick=e=>{
+  action.onpointerdown=submit.onpointerdown=()=>{pressed=intent()};
+  action.onclick=submit.onclick=e=>{
     GameTools.enable();
     if(!wallet.getUser()){document.querySelector(".sd-enter")?.click();return}
     if(!state||offline||busy||action.disabled)return;
     if(e.detail&&pressed&&pressed!==intent())return;
+    if(e.currentTarget===submit&&(!dialog?.open||dialog.dataset.stake!==intent()||submit.disabled))return;
     if(flyingBet())return poll("cash",{attempt:state.attempt});
     const dest=booking();
     if(!dest)return;
     if(dest.mine)return poll("cancel",{round:dest.rid,attempt:dest.attempt});
+    if(stakeIssue())return showEditor(useGift?"gift":"funds");
+    if(e.currentTarget===submit)dialog.close();
     const x=auto.checked?num(target):100;
-    if(!(x>=1.01&&x<=100&&Math.round(x*100)/100===x)){warning="Автовывод от ×1,01 до ×100";paint();return}
     const params={round:dest.rid,attempt:dest.attempt,thirds:stake(),auto:Math.round(x*100),gift:useGift?selected:null};
     if(!useGift)return poll("bet",params);
     const d=sheet("Подтверди ставку");
@@ -571,24 +642,59 @@ window.initRocket = function(root) {
     };
     d.showModal();
   };
-  amount.oninput=()=>{thirds=fromInput(num(amount))||0;warning="";paint()};
-  amount.onblur=()=>{amount.value=text(currency.convert(thirds/3))};
-  all("[data-step]").forEach(el=>el.onclick=()=>{setAmount(thirds+Math.sign(+el.dataset.step)*Math.max(1,Math.round(currency.raw(1)*3)));warning="";paint()});
-  all(".rk-presets button").forEach(el=>el.onclick=()=>{setAmount(fromInput(+el.textContent));warning="";paint()});
+  amount.oninput=()=>{
+    const n=validAmount()?num(amount):0;
+    thirds=Number.isFinite(n)&&n>0?fromInput(n):0;
+    warning="";paint();
+  };
+  amount.onfocus=()=>amount.select();
+  amount.onkeydown=target.onkeydown=e=>{
+    if(e.key==="Enter"){e.preventDefault();e.currentTarget.blur()}
+  };
+  amount.onblur=()=>{if(thirds>0&&thirds<=3000)setAmount(thirds)};
+  edit("[data-max]").onclick=()=>{setAmount(Math.min(3000,funds()));paint()};
+  for(const picker of [$(".rk-presets"),edit(".rk-presets")]){
+    for(const n of [10,50,100,500]){
+      const button=add(picker,"button");
+      button.dataset.thirds=n*3;
+      button.onclick=()=>{useGift=false;setAmount(n*3);warning="";paint()};
+      quick.push(button);
+    }
+  }
+  function presetPrices(){
+    for(const button of quick)button.replaceChildren(money(+button.dataset.thirds));
+  }
   auto.onchange=target.oninput=()=>{warning="";paint()};
-  all("[data-mode]").forEach((el,i)=>el.onclick=()=>{useGift=i===1;warning="";paint()});
+  slider.oninput=()=>{
+    // Equal space for ×1–10 and ×10–100. The field also accepts hundredths.
+    const x=10**(+slider.value/100);
+    target.value=text(Math.max(1.01,Math.round(x*10)/10));paint();
+  };
+  editor.querySelectorAll("[data-step]").forEach(el=>el.onclick=()=>{
+    const n=Math.round((num(target)||2)*100)+10*Number(el.dataset.step);
+    target.value=text(Math.max(101,Math.min(10000,n))/100);paint();
+  });
+  editor.querySelectorAll("[data-mode]").forEach(el=>el.onclick=()=>{
+    useGift=el.dataset.mode==="gift";warning="";paint();
+  });
+  for(const button of all("[data-open]"))button.onclick=()=>{
+    const which=button.dataset.open;
+    showEditor(which==="choice"?(useGift?"gift":"funds"):which);
+  };
+
   $("[data-proof]").onclick=()=>proof();
   $("[data-help]").onclick=guide;
   $("[data-back]").onclick=()=>document.querySelector('.nav-item[data-page="games"]').click();
   for(const name of ["currency:changed","rates:updated","balance:updated"])document.addEventListener(name,()=>{
     if(!active)return;
-    if(document.activeElement!==amount)amount.value=text(currency.convert(thirds/3));
-    if(name!=="balance:updated")inventory();
+    if(name==="currency:changed"||document.activeElement!==amount)syncAmount();
+    if(name!=="balance:updated"){inventory();presetPrices()}
     paint();
   });
   function open(){
     active=true;needItems=true;offline=true;
-    amount.value=text(currency.convert(thirds/3));
+    presetPrices();
+    syncAmount();
     paint();poll();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);
   }
   document.addEventListener("visibilitychange",()=>{if(active&&!document.hidden)poll()});
