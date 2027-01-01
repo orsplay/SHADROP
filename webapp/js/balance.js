@@ -58,7 +58,9 @@
     function paintOnline(counts){
         for(const card of badges){
             const n=counts?.[card.dataset.gamePage];
-            card.querySelector(".sd-game-badge").textContent=Number.isSafeInteger(n)&&n>=0?String(n):"—";
+            const badge=card.querySelector(".sd-game-badge");
+            badge.hidden=!Number.isSafeInteger(n)||n<0;
+            badge.textContent=badge.hidden?"":String(n);
         }
     }
     function reportRoom(){
