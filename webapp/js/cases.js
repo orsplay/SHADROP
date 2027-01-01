@@ -61,9 +61,25 @@ window.initShadropCases = function () {
   const sections = [];
   const boxes = [];
   const gifts = new Map();
+  // Build layered art just before it scrolls into view. Card sizes are fixed in CSS.
+  function fillCard(card){
+    const slot=card.querySelector(".case-card__image");
+    if(slot.firstChild)return;
+    const box=window.SHADROP_CASES[card.dataset.case];
+    slot.append(window.shadropCaseArt(box,true));
+    card.querySelector(".case-card__price").replaceChildren(priceTag(box));
+  }
+  const nearby=new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      nearby.unobserve(entry.target);
+      fillCard(entry.target);
+    }
+  },{rootMargin:"550px 0px"});
+  const statuses=new Map();
   async function availability(card) {
     const slug = card.dataset.case;
     if (!window.SHADROP_CASES[slug]?.free) return;
+    fillCard(card);
     const label = card.querySelector(".case-card__price");
     const friends = slug === "friendsbox";
     const wallet = window.ShadropBalance;
@@ -73,8 +89,14 @@ window.initShadropCases = function () {
       label.textContent = "Бесплатно";
       return;
     }
+    let cached=statuses.get(slug);
     try {
-      const data = await wallet.request({action:"free_status", slug});
+      if(!cached||cached.user!==user.id||performance.now()-cached.time>10000){
+        cached={user:user.id,time:performance.now(),data:wallet.request({action:"free_status",slug})};
+        statuses.set(slug,cached);
+      }
+      const data=await cached.data;
+      if(statuses.get(slug)!==cached)return;
       if (user.id !== wallet.getUser()?.id) return;
       const until = Date.parse(data.nextAt);
       const tick = () => {
@@ -85,9 +107,13 @@ window.initShadropCases = function () {
       };
       clearTimeout(card.countdown);
       tick();
-    } catch { /* Сохраняем последний подтверждённый статус. */ }
+    } catch { if(statuses.get(slug)===cached)statuses.delete(slug); }
   }
-  document.addEventListener("wallet:ready", () => page.querySelectorAll('[data-theme="free"] .in-view').forEach(availability));
+  document.addEventListener("cases:free-open",()=>statuses.clear());
+  document.addEventListener("wallet:ready",()=>{
+    statuses.clear();
+    page.querySelectorAll('[data-theme="free"] .in-view').forEach(availability);
+  });
   const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
       entry.target.classList.toggle("in-view", entry.isIntersecting);
@@ -187,9 +213,9 @@ window.initShadropCases = function () {
       }
       const card = page.querySelector("template").content.firstElementChild.cloneNode(true);
       card.dataset.case = id;
-      card.querySelector(".case-card__image").append(window.shadropCaseArt(box, true));
+      if(sections.length<2 && grid.childElementCount<=(desktop.matches?5:4))fillCard(card);
+      else nearby.observe(card);
       card.querySelector(".case-card__name").textContent = box.free ? box.name : box.name.toUpperCase();
-      card.querySelector(".case-card__price").append(priceTag(box));
       grid.append(card);
       visibility.observe(card);
     }
@@ -214,17 +240,26 @@ window.initShadropCases = function () {
     if (page.closest("[hidden]")) return;
     const rect = toolbar.getBoundingClientRect();
     const edge = rect.bottom + 40;
-    page.classList.toggle("is-pinned",rect.top <= parseFloat(getComputedStyle(toolbar).top) + 1);
+    const pinned=rect.top <= parseFloat(getComputedStyle(toolbar).top)+1;
     const visible = sections.filter(s => !s.title.hidden);
     const bottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-    const active = bottom ? visible.at(-1) : visible.findLast(s => s.title.getBoundingClientRect().top <= edge);
-    highlight((active || visible[0])?.title);
+    // Titles follow document order. Only measure the few needed for the active tab.
+    let lo=0,hi=visible.length;
+    while(lo<hi){
+      const mid=(lo+hi)>>1;
+      if(visible[mid].title.getBoundingClientRect().top<=edge)lo=mid+1;
+      else hi=mid;
+    }
+    page.classList.toggle("is-pinned",pinned);
+    highlight(visible[bottom?visible.length-1:Math.max(0,lo-1)]?.title);
   }
   window.addEventListener("scroll", followScroll, {passive:true});
   window.addEventListener("resize", followScroll);
   followScroll();
 
   picker.onclose = () => {
+    searchArt.disconnect();
+    matches.replaceChildren();
     menu.setAttribute("aria-expanded","false");
     sort.setAttribute("aria-expanded","false");
   };
@@ -393,6 +428,13 @@ window.initShadropCases = function () {
     followScroll();
   });
 
+  const searchArt=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(!isIntersecting||!target.isConnected)continue;
+      searchArt.unobserve(target);
+      target.replaceWith(window.shadropCaseArt(window.SHADROP_CASES[target.dataset.preview],true));
+    }
+  },{root:matches,rootMargin:"180px 0px"});
   function showCases(list) {
     const rows = element("div");
     rows.className = "cases-found";
@@ -401,7 +443,11 @@ window.initShadropCases = function () {
         picker.close();
         window.openShadropCase(box.id);
       });
-      row.append(window.shadropCaseArt(box, true), element("b",box.name),
+      const slot=element("span");
+      slot.style.aspectRatio="1";
+      slot.dataset.preview=box.id;
+      searchArt.observe(slot);
+      row.append(slot, element("b",box.name),
         priceTag(box));
       rows.append(row);
     }
@@ -429,6 +475,7 @@ window.initShadropCases = function () {
   function findCases() {
     const query = normalized(input.value);
     const found = text => normalized(text).includes(query);
+    searchArt.disconnect();
     matches.replaceChildren();
     matches.scrollTop = 0;
     const themes = element("div");
@@ -452,11 +499,12 @@ window.initShadropCases = function () {
     grid.className = "cases-gifts";
     for (const gift of popular) {
       const byName = found(gift.name) || found(aliases[gift.name] || "");
-      const list = [...gift.boxes].filter(box => byName || box.rewards.some(r => r.collection === gift.name && found(r.name)));
+      const list = byName ? [...gift.boxes] : [...gift.boxes].filter(box => box.rewards.some(r => r.collection === gift.name && found(r.name)));
       if (!list.length) continue;
       const tile = button("", () => {
         const back = button("‹  " + gift.name, findCases);
         back.className = "cases-return";
+        searchArt.disconnect();
         matches.replaceChildren(back);
         matches.scrollTop = 0;
         showCases(list);

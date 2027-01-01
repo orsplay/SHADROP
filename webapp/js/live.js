@@ -10,7 +10,7 @@ for(const box of Object.values(window.SHADROP_CASES||{})){
 }
 let loadingGifts=false
 function loadGifts(){
- if(loadingGifts||!window.ShadropGifts||![...wins.values()].some(win=>win.image))return
+ if(loadingGifts||!window.ShadropGifts)return
  loadingGifts=true
  window.ShadropGifts.load().then(gifts=>{
   for(const gift of gifts){
@@ -55,6 +55,7 @@ function updateCard(item,win){
  const caption=item.querySelector('small')
  const art=item.querySelector('.sd-live-prize img')
  const gift=win.image&&giftsByImage.get(art.src.split('?')[0])
+ if(win.image&&!gift)loadGifts()
  const amount=win.amount_thirds!=null?win.amount_thirds/3:gift?.price
  if(gift){
   const rarity=window.ShadropGifts?.getRarityInfo(gift.price)
@@ -107,8 +108,7 @@ function card(win){
  updateCard(item,win)
  return item
 }
-function draw(){
- loadGifts()
+function draw(freshOnly=false){
  const first=feed.firstElementChild
  const scroll=feed.scrollLeft
  const before=first?.offsetLeft
@@ -116,7 +116,7 @@ function draw(){
  let cursor=feed.firstElementChild
  for(const win of wins.values()){
   if(Number(cursor?.dataset.win)===win.id){
-   updateCard(cursor,win)
+   if(!freshOnly)updateCard(cursor,win)
    cursor=cursor.nextElementSibling
   }else feed.insertBefore(card(win),cursor)
  }
@@ -140,18 +140,22 @@ function merge(rows){
  const all=[...wins.values(),...rows].sort((a,b)=>b.id-a.id)
  wins.clear()
  for(const win of all){wins.set(win.id,win);if(wins.size===20)break}
- draw()
+ draw(rows.length===1)
 }
+let refreshing=false
 async function refresh(){
- if(document.hidden)return
- const {data}=await client.from(table).select('*').order('id',{ascending:false}).limit(20)
- feed.dataset.empty=data?'Пока нет побед':'Лента временно недоступна'
- if(data)merge(data)
+ if(document.hidden||refreshing)return
+ refreshing=true
+ try{
+  const {data}=await client.from(table).select('*').order('id',{ascending:false}).limit(20)
+  feed.dataset.empty=data?'Пока нет побед':'Лента временно недоступна'
+  if(data)merge(data)
+ }finally{refreshing=false}
 }
 let connected=false
 client.channel('shadrop-wins').on('postgres_changes',{event:'INSERT',schema:'public',table},({new:win})=>merge([win]))
  .subscribe(status=>{connected=status==='SUBSCRIBED';shared.toggleAttribute('data-connected',connected);if(connected)refresh()})
 refresh()
-setInterval(()=>{if(!document.hidden){draw();if(!connected)refresh()}},15000)
+setInterval(()=>{if(!connected)refresh()},15000)
 document.addEventListener('visibilitychange',refresh)
-document.addEventListener('currency:changed',draw)
+document.addEventListener('currency:changed',()=>draw())

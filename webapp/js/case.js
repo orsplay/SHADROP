@@ -188,8 +188,7 @@
     return el;
   }
   // One slot is exactly one track width. The server supplies the winning slot's contents.
-  const center=27, start=8;
-  function reel(rewards,winner,templates,compact){
+  function reel(rewards,winner,templates,compact,start,center){
     const row=node("div","cx-reel pf-grid"),track=node("div","cx-track");
     row.setAttribute("aria-hidden","true");
     row.style.setProperty("--prize",winner.tier.color);
@@ -238,7 +237,11 @@
   async function spin(stage,rewards,winners,view){
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     const templates=new Map();
-    const rows=winners.map(w=>reel(rewards,w,templates,winners.length>3));
+    // Keep 19 moving slots and only enough padding to cover the viewport.
+    const compact=winners.length>3;
+    const start=Math.min(8,1+Math.ceil(stage.clientWidth/(2*(compact?66:92))));
+    const center=start+19;
+    const rows=winners.map(w=>reel(rewards,w,templates,compact,start,center));
     const tracks=rows.map(row=>row.firstChild);
     const active=()=>current===view&&!stage.closest("[hidden]");
     // Let the lid animation finish and warm the real prize images before scrolling.

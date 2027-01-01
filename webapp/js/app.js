@@ -182,6 +182,7 @@ window.openShadropCase = function (caseId) {
   if (!caseId) return;
 
   selectedCaseId = caseId;
+  if(window.SHADROP_CASES?.[caseId]?.free)document.dispatchEvent(new Event("cases:free-open"));
 
   // В нижнем меню оставляем активной
   // вкладку "Кейсы".
@@ -280,7 +281,7 @@ async function loadPage(container, path, key) {
 
       const response = await fetch(path, {
         signal: AbortSignal.timeout(10000),
-        cache: 'no-store'
+        cache: ["cases","case","upgrade"].includes(key) ? "default" : "no-store"
       });
 
       if (!response.ok) {
@@ -506,7 +507,7 @@ if (inProfile) {
 
       const loaded = await loadPage(
         casesContainer,
-        `pages/cases.html?v=${Date.now()}`,
+        `pages/cases.html?v=${version}`,
         'cases'
       );
 
@@ -536,7 +537,7 @@ if (inProfile) {
 
       const loaded = await loadPage(
         caseContainer,
-        `pages/case.html?v=${Date.now()}`,
+        `pages/case.html?v=${version}`,
         'case'
       );
 
@@ -597,7 +598,7 @@ if (inProfile) {
 
       const loaded = await loadPage(
         upgradeContainer,
-        `pages/upgrade.html?v=${Date.now()}`,
+        `pages/upgrade.html?v=${version}`,
         'upgrade'
       );
 

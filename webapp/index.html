@@ -45,7 +45,7 @@
 
   <script>
 
-    const version = "1.4.17.130";
+    const version = "1.4.17.131";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=rf5-${version}-native2">
@@ -105,7 +105,7 @@
 
   </script>
 
-<script type="module" src="js/live.js?v=7"></script>
+<script type="module" src="js/live.js?v=8"></script>
   <style>
     .sd-loader{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:#0d1017;color:white;font:800 clamp(21px,5.6vw,30px)/1 "Science Gothic",sans-serif;letter-spacing:-.05em;touch-action:none}
     #sd-start{z-index:2147483647}
@@ -492,12 +492,6 @@
     await Promise.allSettled(Array.from(art, img => img.decode()));
     clearTimeout(startupLimit);
     finishStartup();
-    for (const item of Object.values(window.SHADROP_CASES || {})) {
-      if (item.shell) continue;
-      const cover = new Image();
-      cover.fetchPriority = "low";
-      cover.src = item.image;
-    }
   });
 </script>
 </body>
