@@ -373,7 +373,7 @@ window.initRocket = function(root) {
     }
     const cancel=b&&!b.result;
     action.disabled=busy||(!guest&&(offline||!(live||cancel||(!locked&&valid))));
-    action.classList.toggle("rk-stake",!guest&&!live&&!b&&!!state&&!offline);
+    action.classList.toggle("rk-stake",!guest&&!live&&(!b||cancel)&&!!state&&!offline);
     if(live&&!busy&&!offline)cashLabel(currentX());
     else action.textContent=guest?"Войти":busy?"Подтверждаем…":offline?"Нет связи":!state?"Подключение…":
       b?.result==="cancel"?"Ставка отменена":cancel?"Убрать ставку":
