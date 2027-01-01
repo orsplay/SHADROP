@@ -2214,14 +2214,12 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
         display:flex!important; visibility:hidden; pointer-events:none; order:3;
     }
     .upgrade-sheet .up-stake {
-        flex:none; display:grid; grid-template-columns:1fr minmax(100px,38%);
-        gap:5px 12px; margin-bottom:4px; padding:13px 15px 7px;
-        background:#222633; border-radius:18px; font-size:15px;
+        flex:none; gap:10px; margin-bottom:4px; padding:11px 12px;
+        background:#222633; border-radius:17px; font-size:14px;
     }
-    .upgrade-sheet .up-max {font-size:12px;padding-top:4px}
-    .upgrade-sheet .up-field {grid-area:1/2;width:100%;max-width:none;height:42px;padding:0 12px;background:#151923}
-    .upgrade-sheet .up-field input {font-size:18px}
-    .upgrade-sheet .up-slider {grid-area:2/1/3/-1;width:100%;height:32px;background-size:100% 6px}
+    .upgrade-sheet .up-max {font-size:12px;padding-top:3px}
+    .upgrade-sheet .up-field {width:31%;height:42px;padding:0 10px;background:#151923}
+    .upgrade-sheet .up-slider {height:36px;background-size:100% 6px}
     .upgrade-sheet .up-step {display:none}
     .upgrade-page .upgrade-wheel { margin-block:5px; }
 }
