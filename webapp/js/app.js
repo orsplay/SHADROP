@@ -56,6 +56,42 @@ document.querySelector('#bannerTrack .sd-banner-slide:nth-child(2) button')?.add
   document.querySelector('.nav-item[data-page="bonuses"]').click();
 });
 
+const homeLogo = document.querySelector(".topbar > .topbar-logo");
+homeLogo.onclick = event => {
+  event.preventDefault();
+  if (desktopMode.matches) navItems[0].click();
+};
+const desktopLinks = document.querySelector(".desk-links");
+const desktopPages = document.querySelectorAll("[data-desk-page]");
+for (const button of desktopPages) {
+  button.onclick = () => {
+    const page = button.dataset.deskPage;
+    if (page === "rocket") setActive(navItems[0], page);
+    else nav.querySelector('[data-page="' + page + '"]').click();
+  };
+}
+desktopLinks.querySelector("[data-desk-fair]").onclick = () => GameTools.openFair();
+desktopLinks.querySelector("[data-desk-support]").onclick = () => document.querySelector(".sd-footer-help").click();
+desktopLinks.querySelector("a").onclick = event => {
+  if (tg?.initData && tg.openTelegramLink) {
+    event.preventDefault();
+    tg.openTelegramLink(event.currentTarget.href);
+  }
+};
+const desktopMode = matchMedia("(min-width:860px) and (pointer:fine)");
+function syncDesktopTools() {
+  const host = desktopLinks.querySelector(".desk-sound");
+  if (desktopMode.matches) {
+    homeLogo.href = "./";
+    GameTools.mount(host, null, ["sound"]);
+  } else {
+    homeLogo.removeAttribute("href");
+    host.replaceChildren();
+  }
+}
+desktopMode.addEventListener("change", syncDesktopTools);
+syncDesktopTools();
+
 function moveIndicator(activeButton) {
   if (!nav || !navIndicator || !activeButton) return;
 
@@ -390,6 +426,11 @@ async function renderSelectedPage(page) {
   const fromCase = currentPage === 'case';
   if (page === 'case') catalogScroll = currentPage === 'cases' ? window.scrollY : 0;
   currentPage = page;
+  const selected = page === "case" ? "cases" : profileTemplates.has(page) ? "profile" : page;
+  for (const link of desktopPages) {
+    if (link.dataset.deskPage === selected) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
   document.dispatchEvent(new CustomEvent("game:page",{detail:page}));
   const pinWins = ['cases','case','upgrade'].includes(page);
   if (pinWins && sharedWins.parentElement !== screen) {

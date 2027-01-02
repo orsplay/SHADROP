@@ -1,9 +1,102 @@
 @media (min-width:860px) and (pointer:fine) {
   .screen:has(> .sd-home:not([hidden]), > :is(#rocketPageContainer,#casesPageContainer,#casePageContainer,#upgradePageContainer,#profilePageContainer,#bonusesPageContainer):not([hidden])) {
     width:calc(100% - 16px); max-width:1280px;
-    padding: calc(var(--header-height,84px) + 26px) 0 48px;
+    padding: calc(var(--header-height,128px) + 10px) 0 48px;
   }
-  .screen .topbar { background:rgba(21,24,32,.78); backdrop-filter:blur(24px) saturate(140%); }
+  /* Desktop header. The app reads its full height for sticky filters and games. */
+  #bottomNav { display:none; }
+  .screen .topbar {
+    top:0; width:calc(100% - 16px); max-width:1280px; height:128px;
+    padding:0 0 60px; gap:20px; border:0; border-radius:0;
+    background:transparent; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+  }
+  .screen .topbar::before {
+    content:""; position:absolute; z-index:-1; inset:0 calc(50% - 50vw);
+    background:#0d1017f5; backdrop-filter:blur(20px);
+  }
+  .screen .topbar > .topbar-logo { font-size:clamp(18px,1.7vw,22px); letter-spacing:-1px; text-decoration:none; }
+  .desk-links, .desk-links :is(button,a), .desk-nav button {
+    display:flex; align-items:center; justify-content:center;
+  }
+  .desk-links {
+    flex:1; min-width:0; gap:18px; padding-left:20px; position:relative;
+  }
+  .desk-links::before {
+    content:""; position:absolute; left:0; width:1px; height:22px; background:#282c37;
+  }
+  .desk-links :is(button,a), .desk-nav button {
+    gap:8px; padding:0; border:0; background:none; color:#b0b6c6;
+    cursor:pointer; transition:background-color .18s,color .18s;
+  }
+  .desk-links :is(button,a) { height:36px; font:600 14px Onest,sans-serif!important; white-space:nowrap; }
+  .desk-links svg, .desk-nav svg { width:19px; height:19px; flex:none; }
+  .desk-links svg:not([fill]), .desk-nav svg { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .desk-links a, .desk-sound button[data-game-tool] {
+    width:36px; height:36px; background:#1b1f29; border-radius:12px; color:#b0b6c6;
+  }
+  .desk-links a { margin-left:auto; }
+  .desk-sound { margin-left:-10px; }
+  .desk-links :is(a,button):hover { color:white; }
+  .desk-links a:hover { background:#234969; color:#84d6ff; }
+  .topbar .sd-enter, .topbar .deposit-button {
+    height:38px; width:auto; padding:0 18px; border-radius:12px;
+    background:#ffcd00; color:#101217; font-size:13px; font-weight:var(--primary-action-weight);
+    text-transform:none; white-space:nowrap; cursor:pointer;
+  }
+  .topbar :is(.sd-enter,.deposit-button):hover { background:#ffdb45; }
+  .topbar .topbar-actions { gap:14px; max-width:42%; }
+  .topbar .balance-panel { min-width:0; height:38px; background:none; border:none; padding:0; }
+  .topbar .balance-chip { flex:0 1 auto; min-width:0; background:#1b1f29; border-radius:12px; height:100%; padding:0 13px; gap:7px; cursor:pointer; }
+  .topbar .balance-chip:hover { background:#272c39; }
+  .topbar .balance-chip::before { order:1; margin-left:4px; }
+  .topbar .balance-chip__amount { flex:0 1 auto; min-width:0; font-size:14px; overflow:hidden; text-overflow:ellipsis; }
+  .topbar .balance-chip__coin { flex:none; width:19px; height:19px; }
+  .topbar .deposit-button { flex:none; gap:8px; padding:0 14px; }
+  .topbar .deposit-button::after { content:"Пополнить"; }
+  .topbar .plus-icon { width:12px; height:12px; }
+  .topbar .plus-icon::before { width:12px; }
+  .topbar .plus-icon::after { height:12px; }
+  .topbar .profile-button { width:38px; height:38px; min-width:38px; cursor:pointer; }
+  .desk-nav {
+    position:absolute; inset:auto 0 8px; display:grid;
+    grid-template-columns:.82fr repeat(4,1fr) .82fr; height:52px; gap:7px;
+  }
+  .desk-nav button {
+    position:relative; isolation:isolate; overflow:hidden; border-radius:14px;
+    background-color:#171b24; color:#edf0f7; font:600 clamp(12px,1.1vw,14px) "Science Gothic",sans-serif;
+  }
+  .desk-nav svg { color:#949caf; }
+  .desk-nav [data-desk-page="cases"] { --art:url("../assets/icons/light/games/cases.webp"); --glow:#f78b32; }
+  .desk-nav [data-desk-page="upgrade"] { --art:url("../assets/icons/light/games/upgrade.webp"); --glow:#39e5bc; }
+  .desk-nav [data-desk-page="rocket"] { --art:url("../assets/icons/games/redo-rocket.webp"); --glow:#b35bff; }
+  .desk-nav [data-desk-page="bonuses"] { --art:url("../assets/icons/shadrop-3d/gift.png"); --glow:#ffbd33; }
+  .desk-nav :where(button:not(:has(svg)))::before {
+    content:""; width:clamp(48px,5vw,68px); height:100%; flex:none; margin-left:-10px;
+    background:var(--art) no-repeat center / contain;
+  }
+  .desk-nav [data-desk-page="bonuses"]::before { background-size:auto 84%; }
+  .desk-nav [data-desk-page="cases"]::before { background-size:auto 96%; }
+  .desk-nav button::after {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:radial-gradient(ellipse 66% 160% at 25% 100%,var(--glow,transparent),transparent);
+    opacity:.2; transition:opacity .2s;
+  }
+  .desk-nav button:hover { background-color:#222733; color:#fff; }
+  .desk-nav button:hover::after { opacity:.32; }
+  .desk-nav button[aria-current] {
+    background-color:#30291a; color:#ffda46; box-shadow:inset 0 -3px #ffcd00;
+  }
+  .desk-nav button[aria-current]::after { opacity:.1; }
+  .desk-nav button[aria-current] svg { color:inherit; }
+  @media (max-width:1050px) {
+    .screen .topbar { gap:12px; }
+    .desk-links { gap:10px; padding-left:12px; }
+    .desk-links :is(button,a) { font-size:12px!important; gap:5px; }
+    .desk-sound { margin-left:-4px; }
+    .topbar .topbar-actions { gap:8px; max-width:330px; }
+    .desk-nav { gap:5px; }
+    .desk-nav button { gap:4px; }
+  }
   .screen .sd-heading { font-size: 19px; }
   .screen .sd-live-heading { font-size: 14px; }
   .screen .sd-live { max-width:100%; min-width:0; margin-inline:0; }

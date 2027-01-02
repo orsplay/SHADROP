@@ -45,7 +45,7 @@
 
   <script>
 
-    const version = "1.4.17.163";
+    const version = "1.4.17.164";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=rf5-${version}-native2">
@@ -93,7 +93,7 @@
       <link rel="stylesheet" href="css/currency.css?v=${version}">
       <link rel="stylesheet" href="css/deposit.css?v=${version}">
       <link rel="stylesheet" href="css/withdraw.css?v=${version}">
-      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=17">
+      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=18">
       <script defer fetchpriority="high" src="js/rates.js?v=rb2-sd3d1-${version}"><\/script>
       <script defer fetchpriority="high" src="js/currency.js?v=${version}"><\/script>
       <script defer fetchpriority="high" src="js/deposit.js?v=${version}"><\/script>
@@ -164,9 +164,39 @@
 
     <header class="topbar">
 
-      <div class="topbar-logo">
+      <a class="topbar-logo">
         <span>SHA</span><span>DROP</span>
+      </a>
+
+      <div class="desk-links">
+        <button type="button" data-desk-fair>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5Q3.5 18 12 22q8.5-4 8.5-11V6Z M8.5 12l2.4 2.4 4.8-5"/></svg>
+          Честная игра
+        </button>
+        <button type="button" data-desk-support>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-5"/><rect x="3" y="11" width="4.5" height="7" rx="2"/><rect x="16.5" y="11" width="4.5" height="7" rx="2"/></svg>
+          Поддержка
+        </button>
+        <a href="https://t.me/shadrop_news" target="_blank" rel="noopener noreferrer" aria-label="Канал SHADROP в Telegram" title="Канал SHADROP">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M2.8 10.6 20.5 3.7q2.2-.8 1.7 1.8l-3 14.2q-.4 1.9-2 1L11 16.2q-1-.8 0-1.8l6.5-6.1q.6-.7-.3-.3l-9.2 5.8q-.7.4-1.5.1l-4-1.3q-2.1-.7.3-2Z"/></svg>
+        </a>
+        <div class="desk-sound"></div>
       </div>
+
+      <nav class="desk-nav" aria-label="Основное меню">
+        <button type="button" data-desk-page="games" aria-current="page">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          Все игры
+        </button>
+        <button type="button" data-desk-page="cases">Кейсы</button>
+        <button type="button" data-desk-page="upgrade">Апгрейд</button>
+        <button type="button" data-desk-page="rocket">Ракета</button>
+        <button type="button" data-desk-page="bonuses">Бонусы</button>
+        <button type="button" data-desk-page="profile">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M4 21c0-7.5 16-7.5 16 0"/></svg>
+          Профиль
+        </button>
+      </nav>
 
       <div class="topbar-actions">
 
