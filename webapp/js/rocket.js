@@ -309,29 +309,6 @@ window.initRocket = function(root) {
     number.append(value);
     return number;
   }
-  async function stats(){
-    if(!wallet.getUser()){
-      document.querySelector(".sd-enter")?.click();
-      return;
-    }
-    const d=sheet("Моя статистика");
-    const note=add(d,"p","Загружаем…");
-    d.showModal();
-    try{
-      const data=await wallet.request({action:"rocket",mode:"stats"});
-      if(!d.open)return;
-      if(!Number.isFinite(data.games))throw Error();
-      note.textContent="Ракета · За всё время";
-      const grid=add(d,"div");grid.className="rk-metrics";
-      const net=metric(grid,"Общий результат",currency.money(data.net/3,data.net>0?"+":""));
-      net.className=data.net<0?"negative":data.net>0?"positive":"";
-      metric(grid,"Рекорд вывода",data.best?multi(data.best):"—");
-      metric(grid,"Завершено игр",data.games);
-      metric(grid,"Выигрышей",data.wins);
-      add(d,"p","Учитываем зачисления за вычетом ставок. Возвращённый подарок сохраняет свою стоимость. Отмены не учитываются.");
-      const link=add(d,"button","Мои раунды");link.className="rk-more";link.onclick=()=>proof();
-    }catch{note.textContent="Не удалось загрузить статистику.";const retry=add(d,"button","Повторить");retry.className="rk-more";retry.onclick=stats}
-  }
   function roundDetails(r){
     const d=sheet("Раунд №"+r.id);
     const grid=add(d,"div");grid.className="rk-metrics";
@@ -909,7 +886,6 @@ window.initRocket = function(root) {
 
   $("[data-proof]").onclick=()=>proof();
   $("[data-help]").onclick=guide;
-  $("[data-stats]").onclick=stats;
   $("[data-back]").onclick=()=>document.querySelector('.nav-item[data-page="games"]').click();
   for(const name of ["currency:changed","rates:updated","balance:updated"])document.addEventListener(name,()=>{
     if(!active)return;

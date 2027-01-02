@@ -15,6 +15,16 @@
     <button data-filter="out">Выводы</button>
     <button data-filter="games">Игры</button>
   </div>
+  <section class="history-rocket" hidden>
+    <div><img src="assets/icons/games/redo-rocket.png" alt="">Ракета <small>За всё время</small></div>
+    <dl>
+      <div><dt>Общий результат</dt><dd data-net></dd></div>
+      <div><dt>Рекорд вывода</dt><dd data-best></dd></div>
+      <div><dt>Завершено игр</dt><dd data-games></dd></div>
+      <div><dt>Выигрышей</dt><dd data-wins></dd></div>
+    </dl>
+    <button data-retry hidden>Повторить загрузку статистики</button>
+  </section>
   <div class="history-list"></div>
   <p role="status"></p>
   <button data-more hidden>Показать ещё</button>

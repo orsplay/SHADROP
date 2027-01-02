@@ -65,10 +65,38 @@
     const wallet = window.ShadropBalance;
     const panel = find(".wallet-panel");
     let filter = "all", cursor, serial = 0;
+    const rocket = find(".history-rocket");
+    let statsRequest = 0;
+    async function loadStats() {
+      const id = ++statsRequest;
+      rocket.hidden = filter !== "games";
+      if (rocket.hidden) return;
+      const retry = find("[data-retry]");
+      retry.hidden = true;
+      find(".history-rocket dl").hidden = false;
+      for (const cell of rocket.querySelectorAll("dd")) cell.textContent = "…";
+      try {
+        const data = await wallet.request({action:"rocket",mode:"stats"});
+        if (id !== statsRequest || !page.isConnected) return;
+        if (!Number.isFinite(data.games)) throw Error();
+        const net = find("[data-net]");
+        net.dataset.tone = data.net > 0 ? "plus" : data.net < 0 ? "minus" : "neutral";
+        net.replaceChildren(window.ShadropWallet.money(data.net/3,data.net>0?"+":""));
+        find("[data-best]").textContent = data.best ? "×"+String(data.best/100).replace(".",",") : "—";
+        find("[data-games]").textContent = data.games;
+        find("[data-wins]").textContent = data.wins;
+      } catch {
+        if (id !== statsRequest) return;
+        find(".history-rocket dl").hidden = true;
+        retry.hidden = false;
+      }
+    }
+    find("[data-retry]").onclick = loadStats;
     async function load(reset) {
       const id = ++serial;
       if (reset) {
         cursor = null;
+        loadStats();
         list.replaceChildren();
         for (const b of page.querySelectorAll("[data-filter]")) b.setAttribute("aria-pressed",b.dataset.filter === filter);
       }
@@ -80,7 +108,7 @@
         const batch = entries.slice(0,20);
         list.append(...batch.map(line));
         cursor = batch.at(-1);
-        note.textContent = list.childElementCount ? "" : {all:"Операций пока нет",in:"Пополнений пока нет",out:"Выводов пока нет",games:"Игр пока нет"}[filter];
+        note.textContent = list.childElementCount ? "" : {all:"Операций пока нет",in:"Пополнений пока нет",out:"Выводов пока нет",games:""}[filter];
         more.textContent = "Показать ещё";
         more.hidden = entries.length <= 20;
       } catch {

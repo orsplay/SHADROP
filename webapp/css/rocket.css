@@ -163,8 +163,6 @@
 .rk-metrics>div,.rk-archive .rk-player{background:#10141e;border-radius:16px;padding:12px}
 .rk-metrics small{font:600 13px Onest,sans-serif;color:#aab4ca}
 .rk-metrics strong{display:block;font:750 18px Onest,sans-serif;margin-top:5px;overflow-wrap:anywhere}
-.rk-metrics .positive{color:#5aecac}
-.rk-metrics .negative{color:#ff777e}
 .rk-metrics .factor{color:#ffcf00;font-family:Unbounded,sans-serif}
 .rk-sheet h3{margin:18px 0 10px;font:700 15px Unbounded,sans-serif}
 .rk-archive{display:grid;gap:6px;color:#a3adc2}

@@ -10,6 +10,17 @@
 .history-page h3{margin:24px 0 14px;font:750 16px "Science Gothic",sans-serif}
 .history-tabs{margin-bottom:14px}
 .history-tabs button{padding:9px clamp(6px,2vw,18px);font-size:clamp(11px,3vw,13px)}
+.history-rocket{background:radial-gradient(ellipse at 98% 0%,#312452,transparent 58%),#161a24;border-radius:20px;margin-bottom:12px;padding:12px 16px 16px}
+.history-rocket>div{display:flex;align-items:center;gap:8px;font:700 15px Unbounded,sans-serif}
+.history-rocket img:not(.pf-star){width:44px;height:32px;object-fit:contain}
+.history-rocket small,.history-rocket dt{font:500 12px Onest,sans-serif;color:#b1bbd0}
+.history-rocket small{margin-left:auto}
+.history-rocket dl{margin:12px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 8px}
+.history-rocket dd{font:750 17px Onest,sans-serif;margin:3px 0 0;overflow-wrap:anywhere}
+.history-rocket [data-tone=plus]{color:#59e8ad}
+.history-rocket [data-tone=minus]{color:#ff8484}
+.history-rocket [data-retry]{margin-top:12px;width:100%}
+@media(max-width:620px){.history-rocket dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .history-list{border-radius:20px;background:#161a24;padding:0 14px}
 .history-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:10px;padding:15px 0;--tone:#ffcd00;overflow-wrap:anywhere}
 .history-row+.history-row{border-top:1px solid #ffffff0d}
