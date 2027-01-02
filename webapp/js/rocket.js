@@ -289,6 +289,7 @@ window.initRocket = function(root) {
   function guide(){
     dialog?.close();
     dialog=GameTools.rules("rocket");
+    GameTools.highlight($("[data-help]"),dialog);
   }
   function metric(grid,label,value){
     const cell=add(grid,"div");
@@ -335,6 +336,7 @@ window.initRocket = function(root) {
     if(record&&record.mine!==true)return;
     dialog?.close();
     dialog=GameTools.rocketFair(record,[state,state?.next].filter(r=>r?.mine&&!r.finish));
+    GameTools.highlight($("[data-proof]"),dialog);
   }
   function inventory(items=gifts){
     const list=edit("[data-gifts]");

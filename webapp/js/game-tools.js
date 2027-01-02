@@ -575,16 +575,16 @@
       if(k in settings)b.onclick=()=>toggle(k);
       else{
         b.setAttribute("aria-haspopup","dialog");
-        b.onclick=()=>{
-          const panel=show(k,box);
-          b.setAttribute("aria-expanded","true");
-          panel.addEventListener("close",()=>b.setAttribute("aria-expanded","false"),{once:true});
-        };
+        b.onclick=()=>highlight(b,show(k,box));
       }
     }
     paint();
   }
-  window.GameTools={rules,rocketCommits,rocketFair:(record,active)=>show(record?"round":"fair",null,record,null,true,active),rocketSound,sheet,copyField,openFair:()=>show("fair"),bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
+  function highlight(button,panel){
+    button.setAttribute("aria-expanded","true");
+    panel.addEventListener("close",()=>button.setAttribute("aria-expanded","false"),{once:true});
+  }
+  window.GameTools={highlight,rules,rocketCommits,rocketFair:(record,active)=>show(record?"round":"fair",null,record,null,true,active),rocketSound,sheet,copyField,openFair:()=>show("fair"),bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
     if(!el||el.querySelector(".game-setting"))return;
     setting(el,"sound");setting(el,"vibrate");paint();
   }};
