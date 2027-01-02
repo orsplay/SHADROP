@@ -381,7 +381,7 @@ window.initRocket = function(root) {
     if(!players.length)list.textContent=state.count?"Войди, чтобы увидеть участников":"Ставок пока нет";
   }
   const booking=()=>phase==="wait"?state:state?.next;
-  const flyingBet=()=>phase==="fly"&&state?.mine&&!state.mine.result;
+  const flyingBet=()=>phase==="fly"&&!!state?.mine&&!state.mine.result;
   const validAmount=()=>stars()?/^\d+$/.test(amount.value):/^\d*(?:[.,]\d?)?$/.test(amount.value);
   function stakeIssue(){
     if(useGift&&!gift())return "Выберите подарок";
