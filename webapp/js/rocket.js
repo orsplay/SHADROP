@@ -378,7 +378,7 @@ window.initRocket = function(root) {
       }
     }
     list.replaceChildren(rows);
-    $(".rk-roster").hidden=!players.length;
+    if(!players.length&&!state.count)list.textContent="Ставок пока нет";
   }
   const booking=()=>phase==="wait"?state:state?.next;
   const flyingBet=()=>phase==="fly"&&!!state?.mine&&!state.mine.result;
