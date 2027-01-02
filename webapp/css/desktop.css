@@ -29,8 +29,9 @@
     padding:0; border:0; background:none; color:#d5d9e4;
     cursor:pointer; transition:background-color .18s,color .18s;
   }
+  .desk-links > button, .desk-nav button { font-family:var(--font-secondary) !important; }
   .desk-links > button {
-    gap:7px; height:38px; white-space:nowrap; font-size:clamp(10px,.8vw,12px); font-weight:500; text-transform:uppercase;
+    gap:7px; height:38px; white-space:nowrap; font-size:14px; font-weight:600;
   }
   .desk-links > button svg {
     fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
@@ -65,65 +66,58 @@
   .topbar .profile-button { width:36px; height:36px; min-width:36px; cursor:pointer; }
   .desk-nav {
     position:absolute; inset:auto 0 0; display:grid;
-    grid-template-columns:repeat(6,minmax(0,1fr)); height:var(--tabs-height); gap:9px;
+    grid-template-columns:repeat(6,minmax(0,1fr)); height:var(--tabs-height);
+    padding:5px; background:#161922; border-radius:18px;
+    box-shadow:inset 0 0 0 1px #ffffff0a;
   }
   .desk-nav button {
-    position:relative; isolation:isolate; overflow:hidden; border-radius:19px;
-    padding:0 4% 0 37%; color:#f6f7fb; text-transform:uppercase;
-    font:600 clamp(10px,.98vw,13px) "Science Gothic",sans-serif;
-    background:radial-gradient(ellipse 75% 180% at 9% 105%,rgb(var(--glow) / .4),transparent 90%),
-      linear-gradient(110deg,#ffffff06,transparent),#191d27;
-    box-shadow:inset 0 1px #ffffff0c;
+    position:relative; gap:clamp(6px,.8vw,11px); border-radius:13px;
+    font-size:clamp(14px,1.25vw,17px); font-weight:700; color:#cfd3dd;
   }
-  .desk-nav [data-desk-page="games"]   { --glow:173 108 255; --pos:0 100%; }
+  .desk-nav [data-desk-page="games"]   { --glow:190 130 255; --pos:0 100%; }
   .desk-nav [data-desk-page="cases"]   { --glow:255 149 35; }
   .desk-nav [data-desk-page="upgrade"] { --glow:30 232 171; }
-  .desk-nav [data-desk-page="rocket"]  { --glow:250 91 206; }
+  .desk-nav [data-desk-page="rocket"]  { --glow:250 124 211; }
   .desk-nav [data-desk-page="bonuses"] { --glow:255 91 80; --pos:0 0; }
   .desk-nav [data-desk-page="profile"] { --glow:255 205 0; --pos:100% 0; }
   .desk-nav button::before {
-    content:""; position:absolute; z-index:-1; left:-4%; top:50%;
-    width:min(43%,var(--tabs-height) * 1.28); aspect-ratio:1;
+    content:""; flex:none; width:2.5em; aspect-ratio:1;
     background:url("../assets/icons/desk-arcade.webp?v=2") var(--pos) / 200% 200% no-repeat;
   }
-  .desk-nav [data-desk-page="games"]::before { transform:translateY(-47%) rotate(-12deg); }
+  .desk-nav [data-desk-page="games"]::before { width:2.8em; }
   .desk-nav [data-desk-page="cases"]::before {
-    width:min(42%,var(--tabs-height) * 1.11); left:-1%; top:0;
-    background:url("../assets/icons/Cases/dailybox.webp") center / contain no-repeat;
+    width:2.2em; background:url("../assets/icons/Cases/dailybox.webp") center / contain no-repeat;
   }
   .desk-nav [data-desk-page="upgrade"]::before {
-    width:min(44%,var(--tabs-height) * 1.2); left:-3%; transform:translateY(-49%);
-    background:url("../assets/icons/light/games/upgrade.webp") center / contain no-repeat;
+    width:2.8em; background:url("../assets/icons/light/games/upgrade.webp") center / contain no-repeat;
   }
   .desk-nav [data-desk-page="rocket"]::before {
-    width:50%; left:-8%; aspect-ratio:3/2; transform:translateY(-46%) rotate(-10deg);
+    width:3.25em; aspect-ratio:3/2;
     background:url("../assets/icons/games/redo-rocket.webp") center / contain no-repeat;
   }
-  .desk-nav [data-desk-page="bonuses"]::before { transform:translateY(-42%) rotate(-10deg); }
-  .desk-nav [data-desk-page="profile"]::before { transform:translateY(-43%) rotate(10deg); }
-  .desk-nav button:hover { background-color:#262b37; }
+  .desk-nav button:not(:is([aria-current],:hover)) + button:not(:is([aria-current],:hover))::after {
+    content:""; position:absolute; left:0; width:1px; height:22px; background:#ffffff12;
+  }
+  .desk-nav button:hover { color:#fff; background-color:#ffffff08; }
   .desk-nav button[aria-current] {
-    color:#11131a;
-    background:radial-gradient(ellipse 66% 160% at 0% 100%,#12091355,transparent),
-      linear-gradient(112deg,transparent 10%,#ffffff45 62%,#ffffff0d),rgb(var(--glow));
-    box-shadow:inset 0 1px #ffffff42,0 4px 18px rgb(var(--glow) / .12);
+    color:#fff;
+    background:radial-gradient(ellipse 75% 180% at 20% 103%,rgb(var(--glow) / .22),transparent),rgb(var(--glow) / .09);
+    box-shadow:inset 0 0 0 1px rgb(var(--glow) / .22);
   }
   @media (prefers-reduced-motion:no-preference) {
-    .desk-nav button::before { transition:translate .24s ease; }
-    .desk-nav button:hover::before { translate:3px -3px; }
+    .desk-nav button::before { transition:transform .18s ease-out; }
+    .desk-nav button:hover::before { transform:translateY(-1px) scale(1.05); }
   }
   @media (max-width:1080px) {
     .screen .topbar { gap:14px; padding-inline:16px 10px; --bar-top:10px; --bar-height:54px; --tabs-height:54px; }
     .desk-links { gap:10px; }
     .desk-sound { margin-left:-4px; }
-    .desk-links > button { font-size:9px; gap:4px; }
+    .desk-links > button { font-size:12px; gap:4px; }
     .desk-links > button svg { width:15px; height:15px; }
     .topbar .topbar-actions { gap:6px; max-width:min(336px,100% - 510px); }
     .topbar .balance-chip { padding-inline:7px; gap:4px; }
     .topbar .balance-chip__amount { font-size:12px; }
     .topbar .deposit-button { padding-inline:9px; gap:5px; font-size:10px; }
-    .desk-nav { gap:6px; }
-    .desk-nav button { border-radius:16px; font-size:clamp(9px,1.05vw,11px); }
   }
   .desk-faq { width:min(480px,94vw); }
   .desk-faq details { background:#10131b; border-radius:14px; padding:0 16px; margin-top:8px; }
