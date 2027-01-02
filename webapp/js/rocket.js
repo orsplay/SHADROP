@@ -631,9 +631,12 @@ window.initRocket = function(root) {
     if(!useGift)return poll("bet",params);
     const d=sheet("Подтверди ставку");
     d.dataset.confirm=String(dest.rid);
-    const box=add(d,"section");
-    add(box,"b",gift().name+" · ").append(money(params.thirds));
-    add(box,"p","При проигрыше подарок сгорит. При выводе вернём подарок и начислим разницу.");
+    d.classList.add("rk-bet-dialog");
+    const item=gift(),tier=ShadropGifts.getRarityInfo(item.price);
+    const box=add(d,"div");
+    box.className="pf-grid";
+    box.append(ShadropGiftsUI.createGiftCard({...item,rarity:tier.key,rarity_color:tier.color}));
+    add(d,"p","Заберёшь ставку — вернём подарок и зачислим разницу на баланс. При проигрыше подарок сгорит.");
     const ok=add(d,"button",dest===state?"Поставить подарок":"На следующий раунд");
     ok.className="rk-confirm";
     ok.onclick=()=>{
