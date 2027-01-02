@@ -44,7 +44,9 @@
       field("Выигрыш",money(e.thirds/3));
     }
     field("Итог игры",total(e.thirds-e.cost));
-    add("h3",({rocket:"Ракета",upgrade:"Апгрейд",cases:"Кейсы"})[mode]+" · За всё время");
+    d.showModal();
+    if(mode==="rocket")return;
+    add("h3",(mode==="upgrade"?"Апгрейд":"Кейсы")+" · За всё время");
     const note=add("p","Загружаем статистику…");
     async function summary(){
       try{
@@ -54,7 +56,7 @@
         note.remove();
         field("Завершено игр",data.games);
         field(mode==="cases"?"В плюсе":"Выигрышей",data.wins);
-        field(mode==="rocket"?"Рекорд вывода":"Макс. выигрыш",data.best==null?"—":mode==="rocket"?factor(data.best):money(data.best/3));
+        field("Макс. выигрыш",data.best==null?"—":money(data.best/3));
         field("Общий результат",total(data.net));
       }catch{
         note.textContent="Не удалось загрузить статистику.";
@@ -62,7 +64,6 @@
         retry.onclick=()=>{retry.remove();note.textContent="Загружаем…";summary()};
       }
     }
-    d.showModal();
     summary();
   }
   function line(e) {

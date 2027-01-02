@@ -35,6 +35,13 @@ img:not([hidden]) + .pf-unknown { display:none; }
 .pf-metric:has(.pf-prize:not([hidden])) > span { max-width:67%; }
 
 
+.stats-rocket {grid-column:1/-1}
+.stats-rocket h3 {display:flex;align-items:center;justify-content:space-between;margin:9px 0 12px;font:700 16px Unbounded,sans-serif}
+.stats-rocket h3 small {font:550 13px Onest,sans-serif;color:#aab4ca}
+.stats-rocket [data-tone=plus] {color:#59e8ad}
+.stats-rocket [data-tone=minus] {color:#ff8484}
+.stats-rocket button {padding:12px 16px;background:#242935;color:#ffcd00;border:0;border-radius:20px;cursor:pointer}
+.stats-page .stats-rocket[hidden],.stats-rocket [hidden] {display:none}
 .stats-page { display:grid; gap:11px; }
 .stats-hero,.stats-record { display:flex; align-items:center; gap:12px; }
 .stats-hero { justify-content:space-between; padding:12px 18px; min-height:108px;
