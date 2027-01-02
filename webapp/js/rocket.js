@@ -16,7 +16,8 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = 
   const unit=playHeight/600, top=(c.canvas.height-playHeight)/unit;
   const w=c.canvas.width/unit;
   const resting=time<0, t=reduced?0:Math.max(time,0);
-  const boost=reduced&&!resting?1:ease(t/1.05), speed=boost*(.18+.82*ease(t/20));
+  const boost=reduced&&!resting?1:ease(t/1.65), speed=boost*(.18+.82*ease(t/20));
+  const sway=speed*ease((t-1.65)/1.4);
   const phase=t*2.7+.072*t*t;
   const surge=sin(phase)*.72+.28*sin(phase*1.77);
   c.save();
@@ -110,15 +111,13 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = 
   }
   const start=desktop?w*.21:Math.max(210,w*.28);
   const parked=desktop?Math.min(.94,w/1160):Math.min(1.05,w/720);
-  const scale=(parked+(Math.min(1.46,w/764)-parked)*boost)*(1+.026*speed*sin(phase*.56));
-  const x=start+(w*.71-start)*boost-13*sin(PI*clamp(t/.3))
-    +speed*(w*.014*sin(phase*.56)+2*sin(47*t));
-  const y=254+((desktop?212:118)-42*ease(t/.58))*(1-boost)
-    -speed*(32*surge+2*sin(41*t));
+  const scale=(parked+(Math.min(1.46,w/764)-parked)*boost)*(1+.026*sway*sin(phase*.56));
+  const x=start+(w*.71-start)*boost+sway*(w*.014*sin(phase*.56)+2*sin(47*t));
+  const y=254+(desktop?212:118)*(1-boost)-sway*(32*surge+2*sin(41*t));
   c.translate(x,y);
   if(burst<.09){
     c.save();
-    const pitch=-.34*sin(PI*clamp(t/1.1))-.06*boost-speed*(.19*cos(phase)+.055*sin(phase*1.77));
+    const pitch=-.36*boost*(1-boost)-.06*boost-sway*(.19*cos(phase)+.055*sin(phase*1.77));
     c.rotate(pitch);
     c.scale(scale,scale);
     c.drawImage(ship,-204,-136,408,272);
@@ -150,7 +149,7 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = 
     if(!resting){
       c.translate(-153,53);c.rotate(-.19);
       const pulse=sin(phase*15)*.055+sin(phase*23)*.04;
-      const length=(reduced?100:clamp(t*7)*(165+185*speed+105*sin(PI*clamp(t/1.1))))*(1+pulse+.11*sin(phase*3))*(1+.38*kick);
+      const length=(reduced?100:ease(t/.33)*(165+185*speed+105*sin(PI*boost)))*(1+pulse+.11*sin(phase*3))*(1+.38*kick);
       c.scale(1,.8+speed*.65+.24*kick);
       if(kick>0)light(-60,0,154*kick,"#7bfaffac");
 
@@ -753,11 +752,12 @@ window.initRocket = function(root) {
       {transform:"translateY(0) scale(1)"}
     ],{duration:340,easing:"ease-out"});
   }
-  let lastEngine=-Infinity;
+  let lastEngine=-Infinity, visualTime=-1;
   function tick(now){
     if(!active)return;
     frame=requestAnimationFrame(tick);
-    if(now-last<16)return;
+    const elapsed=(now-last)/1000;
+    if(elapsed<.016)return;
     last=now;
     if(state&&!offline&&performance.now()-received>3500){offline=true;paint()}
     if(!offline)updatePhase();
@@ -795,10 +795,14 @@ window.initRocket = function(root) {
       idle=true;return;
     }
     const t=state?((state.finish||time)-state.start)/1000:-1;
+    // Smooth small clock corrections for the artwork only. Bets still use the server clock.
+    const expected=visualTime+elapsed;
+    visualTime=t<0||dead||visualTime<0||Math.abs(t-expected)>.4
+      ? t : expected+Math.max(-elapsed*.25,Math.min(elapsed*.25,(t-expected)*elapsed*5));
     if(t<0&&idle)return;
-    field.classList.toggle("rk-launch",!reduced&&!dead&&t>=0&&t<.7);
+    field.classList.toggle("rk-launch",!reduced&&!dead&&t>=0&&visualTime<1.05);
     const kick=reduced||dead||t<0?0:now-kickAt>=480?0:Math.sin(Math.PI*(now-kickAt)/480)**2;
-    rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced,desktop.matches,playHeight,kick);
+    rocketFrame(ctx,ship,paw,visualTime,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced,desktop.matches,playHeight,kick);
     idle=t<0;
   }
   function intent(){

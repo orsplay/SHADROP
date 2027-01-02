@@ -88,6 +88,20 @@
       const surge=Math.sin(2.7*seconds+.072*seconds*seconds);
       const pitch=83+75*thrust+34*warp+surge*(4+6*thrust);
       const cutoff=620+830*thrust+740*warp+surge*230;
+      // A short glassy ping marks a multiplier without revving the engine.
+      if(shift){
+        const hz=930+220*thrust;
+        for(const [ratio,level,decay] of [[1,.083,.32],[2.43,.027,.13]]){
+          const ping=audio.createOscillator(), envelope=audio.createGain();
+          ping.frequency.setValueAtTime(hz*ratio*.76,t);
+          ping.frequency.exponentialRampToValueAtTime(hz*ratio,t+.035);
+          envelope.gain.setValueAtTime(0,t);
+          envelope.gain.linearRampToValueAtTime(level,t+.006);
+          envelope.gain.exponentialRampToValueAtTime(.0001,t+decay);
+          ping.connect(envelope).connect(audio.destination);
+          ping.start(t);ping.stop(t+decay);
+        }
+      }
       if(engine){
         const {motor,filter,gain,pan}=engine;
         if(t>=engine.hold){
@@ -96,24 +110,6 @@
           gain.gain.setTargetAtTime(.089+.017*surge+.018*warp,t,.1);
         }
         pan?.pan.setTargetAtTime(.22*Math.sin(seconds*1.6),t,.18);
-        if(shift){
-          // Briefly unload the engine, then sweep back up through the air stream.
-          engine.hold=t+.46;
-          for(const param of [motor.frequency,filter.frequency,gain.gain]){
-            const current=param.value;
-            param.cancelScheduledValues(t);
-            param.setValueAtTime(current,t);
-          }
-          motor.frequency.exponentialRampToValueAtTime(pitch*.64,t+.072);
-          motor.frequency.exponentialRampToValueAtTime(pitch*1.32,t+.28);
-          motor.frequency.exponentialRampToValueAtTime(pitch,t+.49);
-          filter.frequency.exponentialRampToValueAtTime(370,t+.065);
-          filter.frequency.exponentialRampToValueAtTime(3400+warp*900,t+.2);
-          filter.frequency.exponentialRampToValueAtTime(cutoff,t+.49);
-          gain.gain.linearRampToValueAtTime(.048,t+.06);
-          gain.gain.linearRampToValueAtTime(.21,t+.17);
-          gain.gain.exponentialRampToValueAtTime(.095,t+.49);
-        }
         return;
       }
       if(!noise){
