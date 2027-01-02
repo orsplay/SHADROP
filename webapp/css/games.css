@@ -255,6 +255,17 @@
   background:linear-gradient(112deg,#191d28 7%,color-mix(in srgb,var(--win-color) 20%,#121520));
 }
 .sd-live-card[data-balance] {--win-color:#15eab2}
+.sd-live-card[data-game="rocket"] {
+  background:
+    radial-gradient(ellipse 66% 53% at 90% 132%,#142551 87%,#554bdf 94%,#80edff 96%,#4c50ef80 99%,transparent),
+    radial-gradient(1.4px 1.4px at 14px 9px,#effaff,transparent) 0 0/47px 31px,
+    radial-gradient(1.8px 1.8px at 43px 22px,#91dfff,transparent) 0 0/66px 41px,
+    linear-gradient(115deg,#161b32 28%,#2d1c5f 70%,#17204e);
+}
+.sd-live-card[data-game="rocket"] .sd-live-prize::before {
+  background:radial-gradient(closest-side,#ae46ffad,#6436f266 60%,transparent);
+}
+.sd-live-card[data-game="rocket"] .sd-live-prize img {transform:scale(1.28)}
 .sd-live-card .sd-avatar {
   display:grid;place-items:center;width:20px;height:20px;overflow:hidden;
   border-radius:50%;font-size:11px;background:color-mix(in srgb,var(--win-color) 35%,#253148);

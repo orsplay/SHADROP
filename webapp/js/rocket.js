@@ -313,7 +313,7 @@ window.initRocket = function(root) {
     const players=state.players.slice();
     const total=state.bank??players.reduce((sum,p)=>sum+p.stake,0);
     // The round API lists at most 60 players. Totals at the limit are lower bounds.
-    const capped=players.length>=60;
+    const capped=state.count==null&&players.length>=60;
     const bank=$("[data-bank]");
     bank.toggleAttribute("data-watch",!!state.watch);
     bank.replaceChildren((state.count??players.length)+(capped?"+":"")+" · Банк "+(capped?"≥ ":""),money(total));
@@ -325,7 +325,7 @@ window.initRocket = function(root) {
     }
     for(const p of players){
       const row=add(p.me?pinned:rows,"div");row.className="rk-player";
-      row.classList.toggle("rk-me",p.me);
+      if(p.me)row.classList.add("rk-me");
       const avatar=add(row,"span",Array.from(p.name.replace(/^@/,""))[0]?.toUpperCase()||"И");
       avatar.className="rk-avatar";
       const photo=p.me?wallet.getUser()?.photo_url||p.avatar:p.avatar;
@@ -378,7 +378,7 @@ window.initRocket = function(root) {
       }
     }
     list.replaceChildren(rows);
-    if(!players.length)list.textContent=state.count?"Войди, чтобы увидеть участников":"Ставок пока нет";
+    $(".rk-roster").hidden=!players.length;
   }
   const booking=()=>phase==="wait"?state:state?.next;
   const flyingBet=()=>phase==="fly"&&!!state?.mine&&!state.mine.result;
@@ -554,7 +554,7 @@ window.initRocket = function(root) {
     if(!res.ok)throw Error("unavailable");
     const round=await res.json();
     if(round.error)throw Error(round.error);
-    return {...round,watch:true,players:[]};
+    return {...round,watch:true,players:round.players??[]};
   }
   async function poll(mode="state",params={}){
     if(!active||busy||document.hidden)return;

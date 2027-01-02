@@ -98,13 +98,16 @@ function card(win){
  }
  item.querySelector('b').textContent=name
  const isCase=!win.image&&win.game==='case'
+ const isRocket=win.game==='rocket'
+ if(isRocket)item.dataset.game='rocket'
  const box=isCase&&window.SHADROP_CASES?.[win.case_slug]
- const label=win.image?'Подарок':isCase?box?.name||'Кейс':'Апгрейд'
+ const label=win.image?'Подарок':isCase?box?.name||'Кейс':isRocket?'Ракета':'Апгрейд'
  item.querySelector('small').textContent=label
  const art=item.querySelector('.sd-live-prize img')
  art.alt=label
  art.onerror=()=>{art.onerror=null;art.src='assets/icons/shadrop-3d/gift.png'}
- art.src=win.image||(isCase?box?.image||'assets/icons/shadrop-3d/gift.png':'assets/icons/shadrop-3d/upgrade.png')
+ const gameIcon=isRocket?'assets/icons/games/redo-rocket.png':'assets/icons/shadrop-3d/upgrade.png'
+ art.src=win.image||(isCase?box?.image||'assets/icons/shadrop-3d/gift.png':gameIcon)
  updateCard(item,win)
  return item
 }
