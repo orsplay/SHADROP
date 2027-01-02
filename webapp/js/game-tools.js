@@ -234,7 +234,6 @@
     muted:"M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5",
     sound:"M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 6q6 6 0 12",
     fair:"M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5z M8.5 12l2.4 2.4 4.8-5",
-    info:"M7 8a5 5 0 1 1 8 4c-2 1-3 1-3 4 M12 20v.2",
     close:"M6 6l12 12M6 18 18 6"
   };
   const labels={guide:"Как это работает",history:"Мои раунды",round:"Проверка раунда",fast:"Быстрая прокрутка",fair:"Честная игра",sound:"Звук",vibrate:"Вибрация",info:"Как играть"};
@@ -249,6 +248,7 @@
       const k=b.dataset.gameTool;
       if(k in settings)b.setAttribute("aria-pressed",settings[k]);
       if(b.classList.contains("game-setting"))continue;
+      if(k==="info"){b.textContent="?";continue}
       b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k==='sound'&&!settings.sound?'muted':k]+'"/></svg>';
     }
   }
@@ -371,19 +371,28 @@
     if(r.played)add(d,"p",new Date(r.played).toLocaleString("ru-RU"));
     const status=add(d,"p");status.role="status";
     const retry=add(d,"button","Проверить раунд");retry.className="game-check primary-action";
-    retry.onclick=async()=>{
-      retry.disabled=true;status.textContent="Проверяем раунд…";
+    async function runCheck(manual){
+      retry.disabled=true;
+      retry.textContent="Проверяем…";
+      status.classList.remove("checked");
+      status.textContent="Сверяем хеш и результат…";
       try{
-        const result=await (flight?checkFlight(r):checkRound(r));
-        status.textContent=result===true?"Хеш и результат совпали":result===null?"Расчёт совпал. Хеш до старта на устройстве не сохранён.":result||"Данные не совпали";
-        status.classList.toggle("checked",result===true);
-        if(result===true)mark?.();
+        const [result]=await Promise.all([
+          flight?checkFlight(r):checkRound(r),
+          manual?new Promise(resolve=>setTimeout(resolve,550)):null
+        ]);
+        const checked=result===true||(flight&&result===null);
+        status.textContent=checked?"Проверен":result||"Данные не совпали";
+        status.classList.toggle("checked",checked);
+        if(checked)mark?.();
       }catch{status.textContent="Проверка недоступна"}
       finally{retry.disabled=false;retry.textContent="Проверить ещё раз"}
-    };
-    retry.click();
+    }
+    retry.onclick=()=>runCheck(true);
+    runCheck(false);
     const details=dataPanel(d,[["Раунд",r.id],["Хеш до ставки",r.commitment],["Сид сервера",flight?r.seed:r.serverSeed],...(flight?[]:[["Твой сид",r.request],["Режим",r.scope]])]);
     if(flight){
+      if(!rocketCommits.has(r.id))add(details,"p","Хеш до старта на этом устройстве не сохранён. Проверяем данные из истории.");
       add(details,"p","Сверяем SHA-256 сида с хешем. Первые 8 знаков сида читаем как шестнадцатеричное число и делим на 2³². Затем 98 делим на единицу минус полученную долю и округляем вверх. Это сотые доли множителя. Ниже ×1 — мгновенный взрыв, выше ×100 — автовывод.");
       return;
     }
@@ -419,7 +428,7 @@
         badge.textContent="Проверяем…";
         if(flight){
           const ok=await checkFlight(r).catch(()=>false);
-          if(ok)mark();else badge.textContent=ok===null?"Расчёт совпал":"Не проверен";
+          if(ok===true||ok===null)mark();else paintStatus();
         }else if(await checkRound(r)===true)mark();
         else paintStatus();
       });

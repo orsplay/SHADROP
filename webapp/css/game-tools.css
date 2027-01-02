@@ -48,5 +48,6 @@ button.game-setting{display:flex;align-items:center;justify-content:space-betwee
 .game-help details section .game-code{padding:0}
 .game-help details section .game-code+b{border-top:1px solid #252b38;padding-top:12px}
 .game-help details summary{text-align:center;padding:8px;font:650 14px Onest,sans-serif}
-.game-tools button[data-game-tool=info] svg{stroke-width:3}
 @media(max-width:400px){.cx-bar .game-tools button[data-game-tool]{width:30px;height:30px}.cx-bar .cx-count button{font-size:11px}}
+
+.game-tools button[data-game-tool=info]{background:#ffffff0d;color:#f7f8ff;font:700 16px Onest,sans-serif}
