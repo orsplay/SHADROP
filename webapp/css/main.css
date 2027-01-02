@@ -1708,12 +1708,11 @@ body :is(
 
 /* Suppress native focus rings, including on modal and scroll containers. */
 :where(:focus) { outline:none; }
-:where(:focus-visible:not(dialog, [role="dialog"], [role="alertdialog"])) {
-  outline:2px solid #ffcd00;
-  outline-offset:2px;
+@media (forced-colors:active) {
+  :focus-visible { outline:2px solid Highlight; }
 }
 :is(input, textarea, [contenteditable]):focus { caret-color:currentColor; }
-:where(button, a, [tabindex], [role="button"], select):focus-visible {
+:where(button, a, [tabindex], [role="button"], select, summary, input, textarea):focus-visible {
   filter:brightness(1.25);
 }
 

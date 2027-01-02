@@ -53,7 +53,7 @@ img:not([hidden]) + .pf-unknown { display:none; }
 .stats-hero img { width:27%; max-width:90px; }
 .stats-hero img:not([hidden]) + i { display:none; }
 .stats-record { padding:11px 14px; min-height:82px; }
-.stats-record:has(>img:not([hidden])) { background:radial-gradient(circle at 10% 50%,#ffb90030,transparent 44%),#211e1a; border-color:#ffcd0055; }
+.stats-record:has(>img:not([hidden])) { background:radial-gradient(circle at 10% 50%,#ffb90030,transparent 44%),#211e1a; border-color:transparent; }
 .stats-record>img,.stats-missing { flex:none; width:56px; height:56px; object-fit:contain; }
 .stats-missing { display:grid; place-items:center; border-radius:16px; background:#262b37; color:#bfc5d2; font:750 27px "Science Gothic",sans-serif; }
 .stats-record img:not([hidden]) + i { display:none; }

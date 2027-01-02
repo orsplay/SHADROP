@@ -190,14 +190,14 @@
 .pf-gift { background:url('../catalog_export/Toy_Bear/models/Blueberry.webp') center / contain no-repeat; }
 .pf-wallet,.pf-invite {
   position:relative; isolation:isolate; overflow:hidden; padding:14px;
-  border-color:#ffcd0070;
+  border-color:transparent;
 }
 .pf-wallet {
   display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
   gap:10px; padding:14px clamp(12px,4vw,20px);
 }
 .pf-wallet,.history-summary {
-  border-color:#ffcd0055;
+  border-color:transparent;
   background:radial-gradient(circle at 85% 50%,#cb880866,transparent 42%),linear-gradient(115deg,#392c14,#211d18);
 }
 .pf-funds { flex:999 1 auto; min-width:0; color:#9399aa; }

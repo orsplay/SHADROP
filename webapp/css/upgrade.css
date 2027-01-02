@@ -457,7 +457,6 @@
 
 .upgrade-page .upgrade-select-card:active {
     transform: scale(1.025);
-    border-color: #ffcd0066;
 }
 
 .upgrade-select-card:active::before { transform: translateY(0); }
@@ -2065,7 +2064,7 @@
     display:flex; align-items:center; gap:9px; justify-content:space-between;
 }
 .upgrade-page .stake-open {
-    flex:none; width:100%; padding:11px 14px; border:1px solid #ffcd0040;
+    flex:none; width:100%; padding:11px 14px; border:1px solid transparent;
     border-radius:15px; background:#ffcd0010; color:white; font-size:13px;
 }
 .stake-open img { width:21px; height:21px; }
@@ -2153,7 +2152,7 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 
 .upgrade-page .choose-stake { margin:10px 0 0; text-transform:uppercase; }
 :is(.upgrade-page,.rk-editor) :is([data-owned],[data-item-id],[data-target-id])[aria-pressed=true] {
-    position:relative; outline:2px solid #ffcd00; outline-offset:-2px;
+    position:relative;
 }
 :is(.upgrade-page,.rk-editor) :is([data-owned],[data-item-id],[data-target-id])[aria-pressed=true]::after {
     content:'✓'; position:absolute; top:6px; right:6px; z-index:3;
@@ -2195,7 +2194,6 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .up-field {display:flex;align-items:center;gap:5px;width:30%;min-width:84px;max-width:132px;background:#292f40;padding:0 8px;height:36px;border-radius:11px}
 .up-field img {width:18px;height:18px}
 .up-field input {font:700 16px Onest,sans-serif;background:none;border:0;padding:0;outline:none;color:white;text-align:right;width:100%;min-width:0}
-.up-field:focus-within {box-shadow:0 0 0 1px #ffcd00}
 .up-field input[aria-invalid=true] {color:#ff7373}
 #upgradePageContainer .upgrade-filters {display:flex;flex-wrap:wrap;gap:5px;height:auto;min-width:0;width:100%}
 .up-goal {flex:0 0 100%;display:flex;gap:4px;background:#171b26;padding:4px;border-radius:14px}

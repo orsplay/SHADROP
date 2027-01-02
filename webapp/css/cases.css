@@ -212,7 +212,7 @@
 
 .cases-filters .cases-filter[aria-current] {
   background: #FFCD00;
-  border-color: #FFCD00;
+  border-color: transparent;
 
   color: #0D1017;
 }
@@ -523,7 +523,7 @@
 
   padding: 0 14px;
 
-  border: 1px solid #FFCD00;
+  border: 1px solid transparent;
   border-radius: 999px;
 
   background: #151820;
@@ -778,7 +778,6 @@ html:has(.cases-picker[open]) {overflow:hidden}
   display:flex;align-items:center;gap:9px;min-height:44px;padding:0 13px;
   border-radius:14px;background:#0d1017;color:#9da9c0;
 }
-.cases-search label:focus-within {box-shadow:inset 0 0 0 1px #ffcd0080}
 .cases-search svg {width:20px;flex-shrink:0}
 .cases-search input {
   flex:1;min-width:0;outline:0;border:none;background:none;color:white;

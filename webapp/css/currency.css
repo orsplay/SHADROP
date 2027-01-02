@@ -4,7 +4,7 @@
 .wc-options i{display:grid;place-items:center;width:36px;height:36px}
 .wc-options i img{width:30px;height:30px;object-fit:contain}
 .wc-options b{text-align:right;font:550 13px Unbounded,sans-serif!important;overflow-wrap:anywhere;color:#cfd6e2}
-.wc-options [aria-pressed=true]{background:#ffcd000e;border-color:#ffcd003d}
+.wc-options [aria-pressed=true]{background:#ffcd000e;border-color:transparent}
 .wc-options [aria-pressed=true] b{color:#ffda46}
 .wc-options [aria-pressed=true] em{width:18px;height:18px;background:#ffcd00;border-radius:50%;display:grid;place-items:center}
 .wc-options [aria-pressed=true] em:after{content:"";width:8px;height:4px;border:solid #161819;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}

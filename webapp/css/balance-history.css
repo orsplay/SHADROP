@@ -42,7 +42,7 @@
 .history-page .wallet-panel .wc-method-title{margin:0 0 12px;color:white;font:700 15px Unbounded,sans-serif!important}
 .wallet-panel .wc-methods button{position:relative;padding:16px 0;gap:10px;border:none;border-radius:18px;background:#191e29}
 .wallet-panel .wc-methods img{width:42px;height:42px}
-.wallet-panel .wc-methods [aria-pressed=true]{background:radial-gradient(ellipse at 50% 25%,#ffcd0025,transparent 80%),#201f1d;box-shadow:inset 0 0 0 1px #ffcd0080;color:#ffda46}
+.wallet-panel .wc-methods [aria-pressed=true]{background:radial-gradient(ellipse at 50% 25%,#ffcd0025,transparent 80%),#201f1d;color:#ffda46}
 .wallet-panel .wc-methods [aria-pressed=true]:after{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 6px 6px;background:#ffcd00}
 .wallet-panel .wc-field{padding:18px 16px;background:#1a1f2c;border-color:transparent;border-radius:16px}
 .wallet-panel .wc-field input{font-size:26px!important}

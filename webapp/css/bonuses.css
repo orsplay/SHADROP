@@ -261,7 +261,7 @@
 .bn-dialog .bn-gifts button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 12px;border-radius:14px;margin-bottom:8px;background:#272c39;color:#fff;text-transform:none;font:600 14px Onest,sans-serif}
 .bn-gifts img{width:38px;height:38px;object-fit:contain}
 .bn-gifts b{margin-left:auto;white-space:nowrap}
-.bn-gifts button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--yellow)}
+.bn-gifts button[aria-pressed=true]{background:#41371e;color:var(--yellow)}
 
 .bn-income,.bn-placed{display:flex;justify-content:space-between;align-items:center;margin:15px 0;color:#adb5ca}
 .bn-income b,.bn-placed b{display:block;color:white;font:650 15px Unbounded,sans-serif;margin-top:3px}
