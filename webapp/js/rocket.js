@@ -615,7 +615,7 @@ window.initRocket = function(root) {
       history.replaceChildren();lastHistory=data.history[0]?.id;
       for(const r of data.history){
         const el=document.createElement("button");
-        el.textContent=multi(r.x);el.className=r.x===100?"instant":r.x>=200?"mid":"";
+        el.textContent=multi(r.x);el.className=r.x===100?"instant":r.x>=1000?"gold":r.x>=500?"violet":r.x>=200?"mid":"";
         el.toggleAttribute("data-mine",r.mine===true);
         el.setAttribute("aria-label","Раунд №"+r.id+" · "+multi(r.x));
         el.onclick=()=>roundDetails(r);

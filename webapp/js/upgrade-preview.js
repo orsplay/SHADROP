@@ -566,10 +566,7 @@
             button.append(image);
             button.onclick=()=>select(1,gift);
           }
-          const multiplier=document.createElement("b");
-          multiplier.textContent=factorLabel(ratio);
-          multiplier.style.color=ratio>=10?"#ffda48":ratio>=5?"#cf9aff":ratio>=2?"#4ce1aa":"#fff";
-          button.append(multiplier);
+          button.append(factorLabel(ratio));
           button.style.setProperty("--rarity-color", money?"#ffcd00":giftColor(gift));
           button.gift = gift;
           picks.append(button);

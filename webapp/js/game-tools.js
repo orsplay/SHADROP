@@ -394,18 +394,18 @@
   function roundName(r){
     return r.scope==="upgrade"?"Апгрейд":window.SHADROP_CASES?.[r.scope]?.name||r.scope;
   }
-  function history(d,flight){
+  function history(d){
     const user=account();
     const list=add(d,"div");list.className="game-rounds";
     let queue=Promise.resolve();
-    const draw=(parent,r)=>{
+    const draw=(parent,r,flight)=>{
       const b=add(parent,"button");
       b.className="game-round";
       const icon=add(b,"img");
       icon.alt="";icon.loading="lazy";
       icon.src=flight?"assets/icons/games/redo-rocket.png":window.SHADROP_CASES?.[r.scope]?.image||"assets/icons/light/games/upgrade.webp";
       add(b,"strong",flight?"Ракета · №"+r.id:roundName(r));
-      add(b,"small",flight?factor(r):new Date(r.played).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}));
+      add(b,"small",(flight?factor(r)+" · ":"")+new Date(r.played).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}));
       const badge=add(b,"span");
       const paintStatus=()=>{
         badge.textContent=r.verified?"Проверен":"Не проверен";
@@ -425,26 +425,39 @@
       });
     };
     const more=add(d,"button","Показать ещё");more.className="game-history-link";
-    let before;
+    // Each endpoint returns one extra record to signal another page.
+    const sources=[
+      {query:{action:"game_history"},limit:10,rows:[]},
+      {query:{action:"rocket",mode:"history"},limit:24,rows:[],flight:true}
+    ];
+    async function fill(source){
+      if(source.done||source.rows.length>=10)return;
+      const data=await window.ShadropBalance.request({...source.query,before:source.before});
+      const rows=source.flight?data.history:data.games;
+      const page=rows.slice(0,source.limit);
+      source.rows.push(...page.filter(r=>!source.flight||r.mine===true));
+      source.before=page.at(-1)?.id;
+      source.done=rows.length<=source.limit;
+    }
     more.onclick=async()=>{
       more.disabled=true;more.textContent="Загружаем…";
       try{
-        const data=await window.ShadropBalance.request(flight?{action:"rocket",mode:"history",before}:{action:"game_history",before});
-        const games=flight?data.history.filter(r=>r.mine===true):data.games;
-        const limit=flight?24:10;
+        const results=await Promise.allSettled(sources.map(fill));
         if(!d.isConnected||account()!==user)return;
-        if(!Array.isArray(games))throw Error();
-        for(const r of games.slice(0,limit)){
-          // Compare against the pre-round hash when this device still has it.
-          try{
-            const local=!flight&&JSON.parse(get(storeKey({id:r.scope})));
+        if(results.some(res=>res.status==="rejected"))throw Error();
+        for(let i=0;i<10;i++){
+          const [games,flights]=sources;
+          const source=!games.rows.length||flights.rows.length&&Date.parse(flights.rows[0].played)>Date.parse(games.rows[0].played)?flights:games;
+          const r=source.rows.shift();
+          if(!r)break;
+          if(!source.flight)try{
+            const local=JSON.parse(get(storeKey({id:r.scope})));
             if(local&&local.request===r.request)r.commitment=local.commitment;
           }catch{}
-          draw(list,r);
-          before=r.id;
+          draw(list,r,!!source.flight);
         }
-        if(!before)add(list,"p",flight?"Здесь появятся твои завершённые полёты.":"Здесь появятся новые раунды из кейсов и апгрейда.");
-        more.hidden=games.length<=limit;
+        if(!list.childElementCount)add(list,"p","Здесь появятся твои завершённые раунды.");
+        more.hidden=sources.every(source=>source.done&&!source.rows.length);
         more.textContent="Показать ещё";
       }catch{more.textContent="Повторить загрузку"}
       finally{more.disabled=false}
@@ -510,17 +523,7 @@
     if(k==="info")return rules(box?"case":"upgrade");
     const d=sheet(k==="round"?labels.fair:labels[k]);
     if(k==="history"){
-      const tabs=add(d,"div");tabs.className="game-modes";
-      const pane=add(d,"div");
-      for(const rocket of [false,true]){
-        const b=add(tabs,"button",rocket?"Ракета":"Кейсы и апгрейд");
-        b.onclick=()=>{
-          for(const tab of tabs.children)tab.setAttribute("aria-pressed",tab===b);
-          pane.replaceChildren();history(add(pane,"div"),rocket);
-        };
-        if(rocket===flight)b.click();
-        else b.setAttribute("aria-pressed","false");
-      }
+      history(d);
     }else{
       const help=add(d,"button","?");
       help.className="bn-help";help.setAttribute("aria-label",labels.guide);
@@ -549,7 +552,7 @@
       }
       if(!record||(flight&&!mark)){
         const link=add(d,"button","Мои раунды");link.className="game-history-link";
-        link.onclick=()=>show("history",null,null,null,flight);
+        link.onclick=()=>show("history");
       }
     }
     d.showModal();return d;

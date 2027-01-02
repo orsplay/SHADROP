@@ -18,6 +18,8 @@
 .rk .rk-history button:disabled{opacity:1}
 .rk-history button[data-mine]{box-shadow:inset 0 0 0 1px currentColor}
 .rk-history button.mid{background:#153536;color:#4ce1aa}
+.rk-history button.violet{background:#302047;color:#d09fff}
+.rk-history button.gold{background:#3b3219;color:#ffda48}
 .rk-history button.instant{background:#3a2030;color:#ff697e}
 .screen > #rocketPageContainer{width:100%;max-width:none}
 .rk-layout{margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr) 342px;gap:14px}
