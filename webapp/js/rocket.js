@@ -294,7 +294,7 @@ window.initRocket = function(root) {
       return {...item,type:profile?.type,collection:profile?.collection,rarity:tier.key,rarity_color:tier.color};
     });
     list.replaceChildren(...gifts.map(g=>{
-      const card=ShadropInventory.card(g,()=>{selected=g.id;warning="";paint()});
+      const card=ShadropInventory.card(g,()=>{selected=selected===g.id?null:g.id;warning="";paint()});
       card.dataset.itemId=g.id;
       card.setAttribute("aria-pressed",selected===g.id);
       return card;
