@@ -16,7 +16,9 @@
   .screen .topbar::before {
     content:""; position:absolute; pointer-events:none; z-index:-1;
     inset:var(--bar-top) 0 auto; height:var(--bar-height); border-radius:40px;
-    background:rgba(21,24,32,.78);
+    background:rgba(20,25,38,.64);
+  }
+  .screen .topbar::before, .desk-nav {
     backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%);
     box-shadow:inset 0 0 0 1px #ffffff0f;
   }
@@ -65,22 +67,21 @@
   .desk-nav {
     position:absolute; inset:auto 0 0; display:grid;
     grid-template-columns:repeat(6,minmax(0,1fr)); height:var(--tabs-height);
-    padding:5px; gap:5px; border-radius:20px; background:#151821;
-    box-shadow:inset 0 0 0 1px #ffffff0a;
+    padding:5px; gap:5px; border-radius:20px; background:rgba(16,21,34,.55);
   }
   .desk-nav button {
     position:relative; isolation:isolate; overflow:hidden; border-radius:15px;
     padding:0 4% 0 37%; color:#f6f7fb; text-transform:uppercase;
     font-size:clamp(10px,.98vw,13px); font-weight:600;
-    background:linear-gradient(110deg,#ffffff06,transparent),#191d27;
+    background:linear-gradient(108deg,rgb(var(--glow) / .24),rgb(var(--glow) / .07)),rgba(22,28,43,.54);
     box-shadow:inset 0 1px #ffffff0c;
   }
-  .desk-nav [data-desk-page="games"]   { --glow:173 108 255; --pos:0 100%; }
-  .desk-nav [data-desk-page="cases"]   { --glow:255 149 35; }
-  .desk-nav [data-desk-page="upgrade"] { --glow:30 232 171; }
-  .desk-nav [data-desk-page="rocket"]  { --glow:250 91 206; }
-  .desk-nav [data-desk-page="bonuses"] { --glow:255 91 80; --pos:0 0; }
-  .desk-nav [data-desk-page="profile"] { --glow:255 205 0; --pos:100% 0; }
+  .desk-nav [data-desk-page="games"]   { --glow:187 109 255; --pos:0 100%; }
+  .desk-nav [data-desk-page="cases"]   { --glow:255 139 55; }
+  .desk-nav [data-desk-page="upgrade"] { --glow:30 239 203; transition:none; }
+  .desk-nav [data-desk-page="rocket"]  { --glow:116 140 255; }
+  .desk-nav [data-desk-page="bonuses"] { --glow:255 91 144; --pos:0 0; }
+  .desk-nav [data-desk-page="profile"] { --glow:255 196 33; --pos:100% 0; }
   .desk-nav button::before {
     content:""; position:absolute; z-index:-1; left:-9%; top:50%; translate:0 -38%;
     width:min(47%,var(--tab-size) * 1.48); aspect-ratio:1;
@@ -104,28 +105,27 @@
   .desk-nav button::after {
     content:""; position:absolute; z-index:-2; pointer-events:none;
     left:17%; top:55%; width:90%; height:230%; translate:-50% -50%;
-    background:radial-gradient(closest-side,rgb(var(--glow) / .48),rgb(var(--glow) / .18) 48%,transparent);
-    opacity:.72; transform:scale(.85);
+    background:radial-gradient(closest-side,rgb(var(--glow) / .58),rgb(var(--glow) / .22) 50%,transparent);
+    opacity:.82; transform:scale(.98);
   }
-  .desk-nav button:hover::after { opacity:1; transform:translateX(11%) scale(1.55); }
   .desk-nav button[aria-current]::after {
     background:radial-gradient(closest-side,#fff3,transparent);
   }
   .desk-nav button[aria-current] {
     color:#11131a;
     background:radial-gradient(ellipse 66% 160% at 0% 100%,#12091355,transparent),
-      linear-gradient(112deg,transparent 10%,#ffffff35 62%,#ffffff0a),rgb(var(--glow));
+      linear-gradient(112deg,transparent 10%,#ffffff45 62%,#ffffff15),rgb(var(--glow) / .93);
     box-shadow:inset 0 1px #ffffff42,0 3px 14px rgb(var(--glow) / .08);
   }
   @media (hover:hover) and (prefers-reduced-motion:no-preference) {
     .desk-nav button::before { transition:transform .34s cubic-bezier(.22,1.4,.4,1); }
     .desk-nav [data-desk-page="games"]:hover::before { transform:translate(3px,-2px) rotate(3deg); }
     .desk-nav [data-desk-page="cases"]:hover::before { transform:translate(-3px,4px) rotate(22deg) scale(.96); }
-    .desk-nav [data-desk-page="upgrade"]:hover::before { transform:translate(-5px,3px) rotate(18deg) scale(.9); }
     .desk-nav [data-desk-page="rocket"]:hover::before { transform:translate(7px,-4px) rotate(-17deg); }
     .desk-nav [data-desk-page="bonuses"]:hover::before { transform:translate(2px,-4px) rotate(5deg); }
     .desk-nav [data-desk-page="profile"]:hover::before { transform:translate(2px,-3px) rotate(-3deg); }
 
+    .desk-nav button:not([data-desk-page="upgrade"]):hover::after { opacity:1; transform:translateX(11%) scale(1.55); }
     .desk-nav button::after { transition:transform .55s cubic-bezier(.22,.7,.25,1), opacity .42s ease; }
 
     .desk-gifts { position:absolute; inset:0; pointer-events:none; }
@@ -144,17 +144,6 @@
     .desk-gifts i:last-child {
       background-image:url("../catalog_export/Gift_5170144170496491616/base.webp");
       --x:245%; --y:calc(var(--tab-size) * .17); --turn:17deg; --delay:140ms;
-    }
-    .desk-nav [data-desk-page="upgrade"] i:first-child {
-      background-image:url("../catalog_export/Gift_5170145012310081615/base.webp");
-    }
-    .desk-nav [data-desk-page="upgrade"] i:nth-child(2) {
-      background-image:url("../catalog_export/Gift_5170521118301225164/base.webp");
-      --x:151%; --y:calc(var(--tab-size) * -.05);
-    }
-    .desk-nav [data-desk-page="upgrade"] i:last-child {
-      background-image:url("../catalog_export/Gift_5168043875654172773/base.webp");
-      --x:195%; --y:calc(var(--tab-size) * .28); --turn:9deg;
     }
     .desk-nav button:hover .desk-gifts i { animation:desk-unbox 1s ease-out var(--delay,0s); }
     @keyframes desk-unbox {
@@ -209,7 +198,10 @@
   .sd-game-art,.cases-page .case-card__image { transition:scale .18s ease; }
 
   .cases-page .case-card__image { height:clamp(145px,16vw,206px); max-width:220px; object-fit:contain; }
-  .cases-page .cases-toolbar { gap:10px; }
+  .cases-page.is-pinned::before {
+    background:linear-gradient(#0d1017ce,#0d1017a8 calc(100% - 54px),transparent);
+  }
+  .cases-page .cases-toolbar { gap:10px; background:rgba(20,25,38,.68); }
   .cases-page .cases-filters { flex:none; gap:8px; }
   .cases-page .cases-filters .cases-filter { font-size:12px; padding-inline:12px; }
   #casePageContainer { overflow-x:clip; }
