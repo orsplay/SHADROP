@@ -68,7 +68,7 @@
     if(game){
       const image = new Image();
       image.alt = "";
-      image.src = rocket ? "assets/icons/games/redo-rocket.png" : upgrade ? "assets/icons/light/games/upgrade.webp" : box?.image || "assets/icons/light/games/cases.webp";
+      image.src = rocket ? "assets/icons/games/redo-rocket.webp" : upgrade ? "assets/icons/light/games/upgrade.webp" : box?.image || "assets/icons/light/games/cases.webp";
       row.querySelector("i").replaceChildren(image);
     }
     row.querySelector("b").textContent = game

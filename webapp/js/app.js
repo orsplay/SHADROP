@@ -274,6 +274,21 @@ function getPageContainer(id) {
    ЗАГРУЗКА HTML
 ======================================== */
 
+function loadRocketPage() {
+  return loadPage(getPageContainer("rocketPageContainer"), "pages/rocket.html?v="+version, "rocket");
+}
+
+// Warm only static markup. The round clock and inventory must be fresh on entry.
+const rocketTile = document.querySelector("[data-rocket]");
+if (rocketTile && "IntersectionObserver" in window && !navigator.connection?.saveData) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadRocketPage();
+  });
+  observer.observe(rocketTile);
+}
+
 async function loadPage(container, path, key) {
   if (!container) return false;
 
@@ -282,7 +297,7 @@ async function loadPage(container, path, key) {
 
       const response = await fetch(path, {
         signal: AbortSignal.timeout(10000),
-        cache: ["cases","case","upgrade"].includes(key) ? "default" : "no-store"
+        cache: ["cases","case","upgrade","rocket"].includes(key) ? "default" : "no-store"
       });
 
       if (!response.ok) {
@@ -469,7 +484,7 @@ async function renderSelectedPage(page) {
 
 if (page === 'rocket') {
   window.GameTools?.enable();
-  if (!await loadPage(rocket, 'pages/rocket.html?v='+version, 'rocket') || currentPage !== 'rocket') return;
+  if (!await loadRocketPage() || currentPage !== 'rocket') return;
   if (rocket.resume) rocket.resume();
   else rocket.resume = window.initRocket(rocket);
   updateHeaderSpacing();

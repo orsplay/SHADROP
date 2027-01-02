@@ -230,8 +230,8 @@ window.initRocket = function(root) {
   const $=s=>root.querySelector(s), all=s=>[...root.querySelectorAll(s)];
   const wallet=window.ShadropBalance,currency=window.ShadropCurrency;
   const canvas=$("canvas"),ctx=canvas.getContext("2d"),ship=new Image(),paw=new Image();
-  ship.src="assets/icons/games/redo-rocket.png";
-  paw.src="assets/icons/games/rocket-plush.png";
+  ship.src="assets/icons/games/redo-rocket.webp";
+  paw.src="assets/icons/games/rocket-plush.webp";
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const field=$(".rk-space"),history=$(".rk-history"),action=$(".rk-action");
   const editor=$("template[data-editor]").content.firstElementChild,edit=sel=>editor.querySelector(sel);

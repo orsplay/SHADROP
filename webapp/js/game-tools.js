@@ -412,7 +412,7 @@
       b.className="game-round";
       const icon=add(b,"img");
       icon.alt="";icon.loading="lazy";
-      icon.src=flight?"assets/icons/games/redo-rocket.png":window.SHADROP_CASES?.[r.scope]?.image||"assets/icons/light/games/upgrade.webp";
+      icon.src=flight?"assets/icons/games/redo-rocket.webp":window.SHADROP_CASES?.[r.scope]?.image||"assets/icons/light/games/upgrade.webp";
       add(b,"strong",flight?"Ракета · №"+r.id:roundName(r));
       add(b,"small",(flight?factor(r)+" · ":"")+new Date(r.played).toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}));
       const badge=add(b,"span");

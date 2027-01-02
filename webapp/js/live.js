@@ -106,7 +106,7 @@ function card(win){
  const art=item.querySelector('.sd-live-prize img')
  art.alt=label
  art.onerror=()=>{art.onerror=null;art.src='assets/icons/shadrop-3d/gift.png'}
- const gameIcon=isRocket?'assets/icons/games/redo-rocket.png':'assets/icons/shadrop-3d/upgrade.png'
+ const gameIcon=isRocket?'assets/icons/games/redo-rocket.webp':'assets/icons/shadrop-3d/upgrade.png'
  art.src=win.image||(isCase?box?.image||'assets/icons/shadrop-3d/gift.png':gameIcon)
  updateCard(item,win)
  return item
