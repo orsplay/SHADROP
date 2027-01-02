@@ -69,6 +69,49 @@
       osc.start(t);osc.stop(t+time);
     }catch{}
   }
+  // A filtered air stream and turbine use the same context and mute switch as other games.
+  let engine,noise;
+  function rocketSound(mode,seconds=0){
+    if(!audio||audio.state!=="running"||!settings.sound||document.hidden)mode="off";
+    if(engine&&mode!=="fly"){
+      const old=engine;engine=null;
+      const t=audio.currentTime;
+      old.gain.gain.cancelAndHoldAtTime?.(t);
+      old.gain.gain.setTargetAtTime(0,t,.018);
+      old.wind.stop(t+.1);old.motor.stop(t+.1);
+    }
+    if(mode==="off")return;
+    try{
+      const t=audio.currentTime;
+      if(engine){
+        const power=Math.min(1,seconds/24);
+        engine.motor.frequency.setTargetAtTime(80+power*120,t,.25);
+        engine.filter.frequency.setTargetAtTime(510+power*1500,t,.25);
+        return;
+      }
+      if(!noise){
+        noise=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate);
+        const data=noise.getChannelData(0);
+        for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+      }
+      const blast=mode==="blast",wind=audio.createBufferSource(),motor=audio.createOscillator();
+      const gain=audio.createGain(),filter=audio.createBiquadFilter(),tone=audio.createGain();
+      wind.buffer=noise;wind.loop=!blast;
+      wind.connect(filter).connect(gain);motor.connect(tone).connect(gain);gain.connect(audio.destination);
+      filter.type="lowpass";filter.frequency.value=blast?2400:920;
+      tone.gain.value=blast ? .32:.13;
+      motor.frequency.value=blast?145:43;
+      motor.frequency.exponentialRampToValueAtTime(blast?34:88,t+(blast ? .36:.56));
+      gain.gain.value=0;
+      gain.gain.linearRampToValueAtTime(blast ? .48:seconds<.45 ? .27:.08,t+(blast ? .008:.085));
+      gain.gain.exponentialRampToValueAtTime(blast ? .0001:.08,t+(blast ? .86:.68));
+      wind.start();motor.start();
+      if(blast){
+        filter.frequency.exponentialRampToValueAtTime(110,t+.7);
+        motor.stop(t+.9);wind.stop(t+.9);
+      }else engine={gain,filter,wind,motor};
+    }catch{}
+  }
   function follow(animation,position,active){
     let prev=0;
     function frame(){
@@ -175,6 +218,7 @@
     settings[k]=!settings[k];save(k,settings[k]);paint();
     if(k==="vibrate")tap("start");
     if(k==="sound"&&settings.sound){enable();cue("tick")}
+    if(k==="sound"&&!settings.sound)rocketSound("off");
   }
   function setting(el,k){
     const b=add(el,"button",labels[k]);
@@ -413,7 +457,7 @@
     }
     paint();
   }
-  window.GameTools={sheet,copyField,openFair:()=>show("fair"),bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
+  window.GameTools={rocketSound,sheet,copyField,openFair:()=>show("fair"),bindGrip,settings,enable,cue,tap,follow,mount,begin,finish,profile(el){
     if(!el||el.querySelector(".game-setting"))return;
     setting(el,"sound");setting(el,"vibrate");paint();
   }};

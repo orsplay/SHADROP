@@ -468,6 +468,7 @@ async function renderSelectedPage(page) {
   ======================================== */
 
 if (page === 'rocket') {
+  window.GameTools?.enable();
   if (!await loadPage(rocket, 'pages/rocket.html?v='+version, 'rocket') || currentPage !== 'rocket') return;
   if (rocket.resume) rocket.resume();
   else rocket.resume = window.initRocket(rocket);

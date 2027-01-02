@@ -1,5 +1,5 @@
 // Logical height 600. Flight time follows the round clock (× = exp(t / 9)).
-function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = false) {
+function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = false, playHeight = c.canvas.height) {
   const {sin,cos,PI,exp}=Math, tau=2*PI;
   const rand=i=>Math.abs(sin(i*173.216)*3421.3)%1;
   const disc=(x,y,r,color)=>{
@@ -12,21 +12,94 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = 
   }
   const clamp=x=>Math.min(1,Math.max(0,x));
   const ease=x=>clamp(x)**2*(3-2*clamp(x));
-  const w=c.canvas.width*600/c.canvas.height;
+  // Paint through the mobile header while keeping the ship in the 600-unit play area.
+  const unit=playHeight/600, top=(c.canvas.height-playHeight)/unit;
+  const w=c.canvas.width/unit;
   const resting=time<0, t=reduced?0:Math.max(time,0);
   const boost=reduced&&!resting?1:ease(t/1.05), speed=boost*(.18+.82*ease(t/20));
   const phase=t*2.7+.072*t*t;
   const surge=sin(phase)*.72+.28*sin(phase*1.77);
   c.save();
-  c.setTransform(c.canvas.height/600,0,0,c.canvas.height/600,0,0);
-  c.clearRect(0,0,w,600);
+  c.setTransform(unit,0,0,unit,0,c.canvas.height-playHeight);
+  c.clearRect(0,-top,w,600+top);
   if(!resting&&!reduced&&burst<0){
+    // The scene follows the same elapsed time as the ship, including late joins.
+    const warp=ease((t-14)/9), night=ease(t/8);
+    c.save();
+    c.globalAlpha=night*.86;
+    const space=c.createLinearGradient(0,-top,0,600);
+    space.addColorStop(0,"#080f2b");space.addColorStop(.63,"#180e39");space.addColorStop(1,"#15133a00");
+    c.fillStyle=space;c.fillRect(0,-top,w,600+top);
+    light(w*(.82-.55*sin(t*.17)),150,400,"#682deb86");
+    c.globalAlpha=warp;light(w*.77,155,400,"#1568eb86");c.globalAlpha=night*.86;
+    light(w*.81,430,330,"#bf208c5c");
+    c.restore();
+
+    function planet(u,y,r,tilt,ice){
+      if(u<=0||u>=1)return;
+      c.save();
+      const x=w+r*2.1-u*(w+r*4.2);
+      c.translate(x,y+u*100);
+      c.rotate(tilt);
+      c.globalAlpha=.95*ease(u*7)*ease((1-u)*7);
+      const rim=ice?"#63eaff":"#ffc899";
+      light(0,0,r*1.52,ice?"#268cffb0":"#e34c94b0");
+      function rings(front){
+        for(const [size,width,color] of [[1.48,.055,"#fbf8ffa8"],[1.68,.22,"#cc98fc88"],[1.85,.04,rim]]){
+          c.strokeStyle=color;c.lineWidth=r*width;c.beginPath();
+          c.ellipse(0,0,r*size,r*size*.225,0,front?0:PI,front?PI:tau);c.stroke();
+        }
+      }
+      rings(false);
+      const surface=c.createLinearGradient(0,-r,0,r);
+      const colors=ice?["#c1ffff","#35b5ff","#4977eb","#3634a7","#301853"]:["#fff3ad","#ff9667","#f7538d","#913697","#53268b"];
+      colors.forEach((v,i)=>surface.addColorStop(i/4,v));
+      disc(0,0,r,surface);
+      c.save();c.clip();
+      for(let i=0;i<18;i++){
+        c.strokeStyle=i%2?"#fff1c132":"#49135733";c.lineWidth=(.018+rand(i)*.07)*r;
+        c.beginPath();c.ellipse(0,(i/9-1.42)*r,1.3*r,.39*r,0,0,PI);c.stroke();
+      }
+      const shade=c.createRadialGradient(-r*.64,-r*.76,r*.08,-r*.55,-r*.62,r*1.64);
+      shade.addColorStop(0,"#ffffff55");shade.addColorStop(.36,"#110b3200");
+      shade.addColorStop(.78,"#100c3ce0");shade.addColorStop(1,"#0b0832fa");
+      disc(0,0,r,shade);
+      c.strokeStyle=rim;c.lineWidth=r*.045;c.beginPath();c.arc(0,0,r,2.7,5.25);c.stroke();
+      c.restore();rings(true);c.restore();
+    }
+    planet((t-.45)/9,desktop?74:55,Math.min(w*.103,88),-.3,false);
+    planet((t-7)/9,365,110,.21,true);
+    planet((t-14)/7,52,80,-.43,true);
+    for(let i=0;i<7;i++){
+      const u=(t-4-i*1.4)/(1.65+rand(i));
+      if(u<0||u>1)continue;
+      c.save();
+      c.translate(w*(1.15-u*1.3),rand(i+24)*310+u*250);
+      c.rotate(-Math.atan2(250,w*1.3));c.globalAlpha=.85*sin(u*PI);
+      const trail=c.createLinearGradient(0,0,150,0);
+      trail.addColorStop(0,"#ffef9d");trail.addColorStop(.2,"#ff707c");trail.addColorStop(1,"#ff468000");
+      c.fillStyle=trail;c.beginPath();c.moveTo(0,-6);c.lineTo(156,0);c.lineTo(0,6);c.fill();
+      light(0,0,28,"#ff8159");disc(0,0,5,"#fff9c1");c.restore();
+    }
+    if(warp>0){
+      const vx=w*.82,vy=210;
+      c.globalAlpha=warp;light(vx,vy,240,"#62eaff59");
+      for(let i=0;i<74;i++){
+        const a=i*2.4,u=(rand(i)+t*(.68+rand(i+41)*.46))%1;
+        const dx=cos(a)*w,dy=sin(a)*600,d=.08+u*u;
+        c.globalAlpha=warp*sin(PI*u)*.64;
+        c.lineWidth=.6+u*3;c.strokeStyle=i%3?"#64deff":"#e593ff";
+        c.beginPath();c.moveTo(vx+dx*d,vy+dy*d);
+        c.lineTo(vx+dx*(d+.28*u),vy+dy*(d+.28*u));c.stroke();
+      }
+      c.globalAlpha=1;
+    }
     // Depth layers accelerate continuously as the multiplier grows.
     for(let i=1;i<=88;i++){
       const depth=.3+rand(i)*.7;
       const offset=(rand(i+171)+depth*(t*.35+t*t*.037))%1;
       const x=w-(w+220)*offset+110;
-      const y=rand(i+91)*750-95+(offset-.5)*140;
+      const y=rand(i+91)*(750+top)-95-top+(offset-.5)*140;
       const size=depth*depth*(12+speed*203);
       const clearText=1-.92*(1-ease((Math.abs(x+size/2-w*.23)-w*.16)/(w*.1)))*(1-ease((Math.abs(y-230)-90)/80));
       c.globalAlpha=clamp(t*5)*depth*(.18+.54*speed)*clearText;
@@ -193,11 +266,13 @@ window.initRocket = function(root) {
     thirds=Number.isFinite(n)?Math.max(0,Math.min(3000,n)):0;
     syncAmount();
   }
+  let playHeight;
   new ResizeObserver(()=>{
     if(!canvas.clientHeight)return;
     const density=Math.min(2,window.devicePixelRatio||1);
     canvas.width=Math.round(canvas.clientWidth*density);
     canvas.height=Math.round(canvas.clientHeight*density);
+    playHeight=Math.max(1,canvas.height-Math.round(parseFloat(getComputedStyle(field).paddingTop)*density));
     idle=false;
   }).observe(canvas);
   let dialog;
@@ -226,6 +301,70 @@ window.initRocket = function(root) {
       add(section,"b",name);add(section,"p",desc);
     }
     d.showModal();
+  }
+  function metric(grid,label,value){
+    const cell=add(grid,"div");
+    add(cell,"small",label);
+    const number=add(cell,"strong");
+    number.append(value);
+    return number;
+  }
+  async function stats(){
+    if(!wallet.getUser()){
+      document.querySelector(".sd-enter")?.click();
+      return;
+    }
+    const d=sheet("Моя статистика");
+    const note=add(d,"p","Загружаем…");
+    d.showModal();
+    try{
+      const data=await wallet.request({action:"rocket",mode:"stats"});
+      if(!d.open)return;
+      if(!Number.isFinite(data.games))throw Error();
+      note.textContent="Ракета · За всё время";
+      const grid=add(d,"div");grid.className="rk-metrics";
+      const net=metric(grid,"Общий результат",currency.money(data.net/3,data.net>0?"+":""));
+      net.className=data.net<0?"negative":data.net>0?"positive":"";
+      metric(grid,"Рекорд вывода",data.best?multi(data.best):"—");
+      metric(grid,"Завершено игр",data.games);
+      metric(grid,"Выигрышей",data.wins);
+      add(d,"p","Учитываем зачисления за вычетом ставок. Возвращённый подарок сохраняет свою стоимость. Отмены не учитываются.");
+      const link=add(d,"button","Мои раунды");link.className="rk-more";link.onclick=()=>proof();
+    }catch{note.textContent="Не удалось загрузить статистику.";const retry=add(d,"button","Повторить");retry.className="rk-more";retry.onclick=stats}
+  }
+  function roundDetails(r){
+    const d=sheet("Раунд №"+r.id);
+    const grid=add(d,"div");grid.className="rk-metrics";
+    metric(grid,r.capped?"Предел":"Множитель",multi(r.x)).className="factor";
+    const bank=metric(grid,"Банк","—");
+    if(r.mine){
+      const check=add(d,"button","Проверить мой раунд");check.className="rk-more";check.onclick=()=>proof(r);
+    }
+    const title=add(d,"h3","Игроки");
+    const rows=add(d,"div");rows.className="rk-archive";
+    const more=add(d,"button");more.className="rk-more";
+    async function load(){
+      more.disabled=true;more.textContent="Загружаем…";
+      try{
+        const data=await publicRound("shadrop_rocket_round",{round_id:r.id,skip_rows:rows.childElementCount});
+        if(!d.open)return;
+        if(data.error){
+          more.remove();
+          title.textContent=data.error==="expired"?"Раунд уже вышел из истории":"История временно недоступна";
+          return;
+        }
+        bank.replaceChildren(money(data.bank));
+        title.textContent="Игроки · "+data.count;
+        for(const p of data.players.slice(0,30))rows.append(playerRow(p,r.x));
+        if(!rows.childElementCount)add(d,"p",data.count?"Участники скрыты":"Ставок не было");
+        if(data.players.length>30)more.textContent="Показать ещё";
+        else more.remove();
+      }catch{more.textContent="Повторить загрузку"}
+      finally{more.disabled=false}
+    }
+    more.onclick=load;
+    d.showModal();
+    load();
   }
   function myRounds(d){
     add(d,"b","Мои раунды");
@@ -301,6 +440,61 @@ window.initRocket = function(root) {
     }));
   }
   let lastPlayers="",liveRows=[],lastX=0;
+  function playerRow(p,archiveX){
+    const row=document.createElement("div");row.className="rk-player";
+    if(p.me)row.classList.add("rk-me");
+    const avatar=add(row,"span",Array.from(p.name.replace(/^@/,""))[0]?.toUpperCase()||"И");
+    avatar.className="rk-avatar";
+    const photo=p.me?wallet.getUser()?.photo_url||p.avatar:p.avatar;
+    if(photo){
+      const img=new Image();
+      img.alt="";img.referrerPolicy="no-referrer";
+      img.onload=()=>avatar.replaceChildren(img);
+      img.src=photo;
+    }
+    const info=add(row,"div");
+    const identity=add(info,"div");identity.className="rk-identity";
+    add(identity,"b",p.name).className="rk-name";
+    if(p.me)add(identity,"small","Вы");
+    const wager=add(info,"div");wager.className="rk-wager";
+    if(p.gift){
+      if(p.image){
+        const img=add(wager,"img");img.src=p.image;img.alt="";img.referrerPolicy="no-referrer";
+      }
+      add(wager,"span",p.gift);
+    }else wager.append(money(p.stake));
+    const lost=p.result==="lost";
+    const factor=add(wager,"span",multi(p.paid||(lost?archiveX||state.history[0]?.x:0)||100));
+    factor.className="rk-factor";
+    const outcome=add(row,"div");outcome.className="rk-outcome";
+    if(p.paid){
+      if(p.credit==null){
+        outcome.append("Расчёт…");
+        return row;
+      }
+      row.classList.add("rk-paid");
+      const payout=add(outcome,"span");payout.className="rk-payout";
+      if(p.gift){
+        if(p.image){
+          outcome.classList.add("rk-with-gift");
+          const prize=add(outcome,"img");prize.src=p.image;prize.alt=p.gift;prize.referrerPolicy="no-referrer";
+        }else payout.append("Подарок");
+        if(p.credit)payout.append("+");
+      }
+      if(!p.gift||p.credit)payout.append(money(p.credit));
+      add(outcome,"small","Забрал");
+    }else if(lost){
+      row.classList.add("rk-lost");
+      outcome.append(money(0));add(outcome,"small","Проиграл");
+    }else{
+      const total=money(p.stake);
+      outcome.append(total);
+      if(p.queued)add(outcome,"small","Резерв");
+      else if(!archiveX&&phase==="fly")liveRows.push({factor,value:total.firstElementChild,stake:p.stake,thirds:p.stake});
+      else if(archiveX||phase==="crash")add(outcome,"small","Расчёт");
+    }
+    return row;
+  }
   function showPlayers(){
     if(!state)return;
     const list=$("[data-entry]");
@@ -323,60 +517,7 @@ window.initRocket = function(root) {
       players.unshift({me:true,queued:true,name:me?.name||user?.first_name?.trim()||"Игрок",
         avatar:me?.avatar,stake:queued.thirds,gift:queued.gift,image:queued.image});
     }
-    for(const p of players){
-      const row=add(p.me?pinned:rows,"div");row.className="rk-player";
-      if(p.me)row.classList.add("rk-me");
-      const avatar=add(row,"span",Array.from(p.name.replace(/^@/,""))[0]?.toUpperCase()||"И");
-      avatar.className="rk-avatar";
-      const photo=p.me?wallet.getUser()?.photo_url||p.avatar:p.avatar;
-      if(photo){
-        const img=new Image();
-        img.alt="";img.referrerPolicy="no-referrer";
-        img.onload=()=>avatar.replaceChildren(img);
-        img.src=photo;
-      }
-      const info=add(row,"div");
-      const identity=add(info,"div");identity.className="rk-identity";
-      add(identity,"b",p.name).className="rk-name";
-      if(p.me)add(identity,"small","Вы");
-      const wager=add(info,"div");wager.className="rk-wager";
-      if(p.gift){
-        if(p.image){
-          const img=add(wager,"img");img.src=p.image;img.alt="";img.referrerPolicy="no-referrer";
-        }
-        add(wager,"span",p.gift);
-      }else wager.append(money(p.stake));
-      const lost=p.result==="lost";
-      const factor=add(wager,"span",multi(p.paid||(lost?state.history[0]?.x:0)||100));
-      factor.className="rk-factor";
-      const outcome=add(row,"div");outcome.className="rk-outcome";
-      if(p.paid){
-        if(p.credit==null){
-          outcome.append("Расчёт…");
-          continue;
-        }
-        row.classList.add("rk-paid");
-        const payout=add(outcome,"span");payout.className="rk-payout";
-        if(p.gift){
-          if(p.image){
-            outcome.classList.add("rk-with-gift");
-            const prize=add(outcome,"img");prize.src=p.image;prize.alt=p.gift;prize.referrerPolicy="no-referrer";
-          }else payout.append("Подарок");
-          if(p.credit)payout.append("+");
-        }
-        if(!p.gift||p.credit)payout.append(money(p.credit));
-        add(outcome,"small","Забрал");
-      }else if(lost){
-        row.classList.add("rk-lost");
-        outcome.append(money(0));add(outcome,"small","Проиграл");
-      }else{
-        const total=money(p.stake);
-        outcome.append(total);
-        if(p.queued)add(outcome,"small","Резерв");
-        else if(phase==="fly")liveRows.push({factor,value:total.firstElementChild,stake:p.stake,thirds:p.stake});
-        else if(phase==="crash")add(outcome,"small","Расчёт");
-      }
-    }
+    for(const p of players)(p.me?pinned:rows).append(playerRow(p));
     list.replaceChildren(rows);
     if(!players.length&&!state.count)list.textContent="Ставок пока нет";
   }
@@ -482,6 +623,32 @@ window.initRocket = function(root) {
     $(".rk-readout small").textContent=offline&&!guest?"Нет связи":waiting?"До старта":phase==="fly"?"Множитель":phase==="crash"?(state.history[0]?.capped?"Предел":"Взрыв"):"РАКЕТА";
     showPlayers();
   }
+  let lastPayout;
+  function showPayout(round){
+    const b=round.mine;
+    if(lastPayout===round.rid||!active||document.hidden)return;
+    lastPayout=round.rid;
+    GameTools.cue("win");
+    const chip=[...document.querySelectorAll(".balance-chip__amount")].find(el=>el.getClientRects().length);
+    const area=field.getBoundingClientRect();
+    const x=area.left+area.width*.5,y=area.top+area.height*.7;
+    const badge=add(document.body,"div");badge.className="rk-reward";
+    badge.setAttribute("role","status");
+    if(b.gift)badge.append(b.gift);
+    if(b.credit>0)badge.append(currency.money(b.credit/3,"+"));
+    else badge.append("возвращён");
+    badge.style.left=x+"px";badge.style.top=y+"px";
+    const end=b.credit&&chip?.getBoundingClientRect();
+    const dx=end?end.left+end.width/2-x:0,dy=end?end.top+end.height/2-y:-32;
+    const stay="translate(-50%,-50%)";
+    const anim=badge.animate(reduced?[{opacity:1,offset:.75},{opacity:0}]:[
+      {transform:stay+" scale(.6)",opacity:0},
+      {transform:stay+" scale(1.05)",opacity:1,offset:.14},
+      {transform:stay,opacity:1,offset:.56,easing:"cubic-bezier(.5,0,.7,1)"},
+      {transform:stay+" translate("+dx+"px,"+dy+"px) scale(.25)",opacity:0}
+    ],{duration:1380,fill:"forwards"});
+    anim.onfinish=anim.oncancel=()=>badge.remove();
+  }
   function cashLabel(x){
     const value=Math.floor(state.mine.thirds*Math.min(x,state.mine.auto)/100);
     const key=value+"-"+currency.code;
@@ -493,9 +660,12 @@ window.initRocket = function(root) {
     const next=!state?"":state.finish?"crash":clock()<state.start?"wait":"fly";
     if(phase===next)return;
     if(next==="fly"&&phase==="wait"){
-      GameTools.cue("start");
+      GameTools.tap("start");
     }
-    if(next==="crash"&&phase==="fly"&&!state.history[0]?.capped)GameTools.cue("stop");
+    if(next==="crash"&&phase==="fly"&&!state.history[0]?.capped){
+      GameTools.tap("stop");
+      GameTools.rocketSound("blast");
+    }else if(next!=="fly")GameTools.rocketSound("off");
     phase=next;warning="";
     if(dialog?.open&&dialog.dataset.confirm&&Number(dialog.dataset.confirm)!==booking()?.rid)dialog.close();
     paint();
@@ -526,18 +696,16 @@ window.initRocket = function(root) {
     if(data.mine?.result!==prev?.mine?.result||!!data.mine!==!!prev?.mine||
        data.next?.mine?.result!==prev?.next?.mine?.result||!!data.next?.mine!==!!prev?.next?.mine){
       wallet.sync();needItems=true;
-      if(data.mine?.paid&&prev?.rid===data.rid)GameTools.cue("win");
+      if(data.mine?.paid&&prev?.rid===data.rid&&prev.mine&&!prev.mine.result)showPayout(data);
     }
     if(lastHistory!==data.history[0]?.id){
       history.replaceChildren();lastHistory=data.history[0]?.id;
       for(const r of data.history){
         const el=document.createElement("button");
         el.textContent=multi(r.x);el.className=r.x===100?"instant":r.x>=200?"mid":"";
-        el.disabled=r.mine!==true;
-        if(!el.disabled){
-          el.setAttribute("aria-label","Проверить раунд №"+r.id+" · "+multi(r.x));
-          el.onclick=()=>proof(r);
-        }
+        el.toggleAttribute("data-mine",r.mine===true);
+        el.setAttribute("aria-label","Раунд №"+r.id+" · "+multi(r.x));
+        el.onclick=()=>roundDetails(r);
         history.append(el);
       }
       history.scrollLeft=0;
@@ -545,14 +713,17 @@ window.initRocket = function(root) {
     updatePhase();
     if(data.error)warning=({late:"Ставки уже закрыты",gift:"Подарок недоступен",funds:"Не хватает средств",limit:"Проверь сумму и множитель",already:"Ставка уже принята",stale:"Ставка изменилась. Проверь её ещё раз"})[data.error]||"Ставка не принята";
   }
-  async function watchRound(){
+  async function publicRound(name,params={}){
     const {url,key}=await import(new URL("js/live-project.js",document.baseURI).href);
-    const res=await fetch(url+"/rest/v1/rpc/shadrop_rocket_watch",{
-      method:"POST",headers:{apikey:key,"Content-Type":"application/json"},body:"{}",
+    const res=await fetch(url+"/rest/v1/rpc/"+name,{
+      method:"POST",headers:{apikey:key,"Content-Type":"application/json"},body:JSON.stringify(params),
       cache:"no-store",signal:AbortSignal.timeout(6000)
     });
     if(!res.ok)throw Error("unavailable");
-    const round=await res.json();
+    return res.json();
+  }
+  async function watchRound(){
+    const round=await publicRound("shadrop_rocket_watch");
     if(round.error)throw Error(round.error);
     return {...round,watch:true,players:round.players??[]};
   }
@@ -602,6 +773,7 @@ window.initRocket = function(root) {
       {transform:"translateY(0) scale(1)"}
     ],{duration:340,easing:"ease-out"});
   }
+  let lastEngine=-Infinity;
   function tick(now){
     if(!active)return;
     frame=requestAnimationFrame(tick);
@@ -632,15 +804,20 @@ window.initRocket = function(root) {
         }
       }
     }
+    if(offline)GameTools.rocketSound("off");
+    else if(phase==="fly"&&now-lastEngine>200){
+      GameTools.rocketSound("fly",(time-state.start)/1000);
+      lastEngine=now;
+    }
     if(!ship.naturalWidth)return;
     if(offline){
-      if(!idle)rocketFrame(ctx,ship,paw,-1,-1,reduced,desktop.matches);
+      if(!idle)rocketFrame(ctx,ship,paw,-1,-1,reduced,desktop.matches,playHeight);
       idle=true;return;
     }
     const t=state?((state.finish||time)-state.start)/1000:-1;
     if(t<0&&idle)return;
     field.classList.toggle("rk-launch",!reduced&&!dead&&t>=0&&t<.7);
-    rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced,desktop.matches);
+    rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced,desktop.matches,playHeight);
     idle=t<0;
   }
   function intent(){
@@ -732,6 +909,7 @@ window.initRocket = function(root) {
 
   $("[data-proof]").onclick=()=>proof();
   $("[data-help]").onclick=guide;
+  $("[data-stats]").onclick=stats;
   $("[data-back]").onclick=()=>document.querySelector('.nav-item[data-page="games"]').click();
   for(const name of ["currency:changed","rates:updated","balance:updated"])document.addEventListener(name,()=>{
     if(!active)return;
@@ -758,9 +936,14 @@ window.initRocket = function(root) {
   document.addEventListener("wallet:ready",()=>{
     if(active&&(!state||state.watch)&&wallet.getUser())poll();
   });
-  document.addEventListener("visibilitychange",()=>{if(active&&!document.hidden)poll()});
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden)GameTools.rocketSound("off");
+    else if(active)poll();
+  });
   document.addEventListener("game:page",e=>{
     if(e.detail==="rocket")return;
+    document.querySelector(".rk-reward")?.remove();
+    GameTools.rocketSound("off");
     active=false;clearTimeout(timer);cancelAnimationFrame(frame);dialog?.close();
   });
   open();
