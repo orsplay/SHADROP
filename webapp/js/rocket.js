@@ -1,5 +1,5 @@
 // Logical height 600. Flight time follows the round clock (× = exp(t / 9)).
-function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = false, playHeight = c.canvas.height) {
+function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = false, playHeight = c.canvas.height, kick = 0) {
   const {sin,cos,PI,exp}=Math, tau=2*PI;
   const rand=i=>Math.abs(sin(i*173.216)*3421.3)%1;
   const disc=(x,y,r,color)=>{
@@ -150,8 +150,9 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = 
     if(!resting){
       c.translate(-153,53);c.rotate(-.19);
       const pulse=sin(phase*15)*.055+sin(phase*23)*.04;
-      const length=(reduced?100:clamp(t*7)*(165+185*speed+105*sin(PI*clamp(t/1.1))))*(1+pulse+.11*sin(phase*3));
-      c.scale(1,.8+speed*.65);
+      const length=(reduced?100:clamp(t*7)*(165+185*speed+105*sin(PI*clamp(t/1.1))))*(1+pulse+.11*sin(phase*3))*(1+.38*kick);
+      c.scale(1,.8+speed*.65+.24*kick);
+      if(kick>0)light(-60,0,154*kick,"#7bfaffac");
 
       light(-35,0,76,'#25bdff85');
       for(let i=1;i<=21;i++){
@@ -728,8 +729,8 @@ window.initRocket = function(root) {
   const output=$(".rk-readout strong");
   const sign=add(output,"span"),digitsText=document.createTextNode("");
   output.append(digitsText);
-  let last=0,pulseStep="";
-  function updateReadout(title,x){
+  let last=0,pulseStep=0,kickAt=-Infinity;
+  function updateReadout(title,x,now){
     const isX=title.startsWith("×");
     const digits=isX?String(Math.floor(x/100)).length:0;
     if(output.dataset.digits!==String(digits)){
@@ -738,15 +739,17 @@ window.initRocket = function(root) {
     }
     const value=isX?title.slice(1):title;
     if(digitsText.data!==value)digitsText.data=value;
-    const step=phase==="fly"?Math.floor(x/(x<1000?100:500)):"";
-    const key=phase+step;
-    if(key===pulseStep)return;
-    pulseStep=key;
+    // Whole multipliers first, then wider intervals as the rocket accelerates.
+    const interval=x<1000?100:x<3000?500:1000;
+    const step=phase==="fly"&&!offline?Math.floor(x/interval)*interval:phase==="crash"?-1:0;
+    if(step===pulseStep||(step>0&&step<pulseStep))return;
+    if(pulseStep>0&&step>pulseStep&&step<10000&&!document.hidden)kickAt=now;
+    pulseStep=step;
     output.classList.toggle("rk-green",phase==="fly"?x>=200:phase==="crash"&&state.history[0].capped);
     if(reduced||offline||!output.animate||(!step&&phase!=="crash"))return;
     output.animate([
       {transform:"translateY(0) scale(1)"},
-      {transform:"translateY(-3px) scale(1.05)",offset:.34,textShadow:"0 0 18px currentColor"},
+      {transform:"translateY(-3px) scale(1.085)",offset:.34,textShadow:"0 0 18px currentColor"},
       {transform:"translateY(0) scale(1)"}
     ],{duration:340,easing:"ease-out"});
   }
@@ -764,7 +767,7 @@ window.initRocket = function(root) {
     const left=wait?Math.max(0,state.start-time):0;
     const countdown=(Math.ceil(left/100)/10).toFixed(1).replace(".",",")+" с";
     const title=!state||offline?"—":wait?countdown:multi(dead?state.history[0].x:x);
-    updateReadout(title,dead?state.history[0].x:x);
+    updateReadout(title,dead?state.history[0].x:x,now);
     bar.style.transform="scaleX("+Math.min(1,left/10000)+")";
     if(flyingBet()&&!busy&&!offline){
       cashLabel(x);
@@ -782,8 +785,8 @@ window.initRocket = function(root) {
       }
     }
     if(offline)GameTools.rocketSound("off");
-    else if(phase==="fly"&&now-lastEngine>200){
-      GameTools.rocketSound("fly",(time-state.start)/1000);
+    else if(phase==="fly"&&(now===kickAt||now-lastEngine>100)){
+      GameTools.rocketSound("fly",(time-state.start)/1000,now===kickAt);
       lastEngine=now;
     }
     if(!ship.naturalWidth)return;
@@ -794,7 +797,8 @@ window.initRocket = function(root) {
     const t=state?((state.finish||time)-state.start)/1000:-1;
     if(t<0&&idle)return;
     field.classList.toggle("rk-launch",!reduced&&!dead&&t>=0&&t<.7);
-    rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced,desktop.matches,playHeight);
+    const kick=reduced||dead||t<0?0:now-kickAt>=480?0:Math.sin(Math.PI*(now-kickAt)/480)**2;
+    rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced,desktop.matches,playHeight,kick);
     idle=t<0;
   }
   function intent(){

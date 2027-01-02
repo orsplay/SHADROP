@@ -69,24 +69,51 @@
       osc.start(t);osc.stop(t+time);
     }catch{}
   }
-  // A filtered air stream and turbine use the same context and mute switch as other games.
+  // A single continuous engine. Pitch and air pressure follow flight time, not frame rate.
   let engine,noise;
-  function rocketSound(mode,seconds=0){
+  function rocketSound(mode,seconds=0,shift=false){
     if(!audio||audio.state!=="running"||!settings.sound||document.hidden)mode="off";
     if(engine&&mode!=="fly"){
       const old=engine;engine=null;
       const t=audio.currentTime;
-      old.gain.gain.cancelAndHoldAtTime?.(t);
-      old.gain.gain.setTargetAtTime(0,t,.018);
-      old.wind.stop(t+.1);old.motor.stop(t+.1);
+      old.gain.gain.cancelScheduledValues(t);
+      old.gain.gain.setTargetAtTime(0,t,.015);
+      old.wind.stop(t+.08);old.motor.stop(t+.08);
     }
     if(mode==="off")return;
     try{
       const t=audio.currentTime;
+      const thrust=1-Math.exp(-seconds/13);
+      const warp=Math.min(1,Math.max(0,(seconds-14)/9));
+      const surge=Math.sin(2.7*seconds+.072*seconds*seconds);
+      const pitch=83+75*thrust+34*warp+surge*(4+6*thrust);
+      const cutoff=620+830*thrust+740*warp+surge*230;
       if(engine){
-        const power=Math.min(1,seconds/24);
-        engine.motor.frequency.setTargetAtTime(80+power*120,t,.25);
-        engine.filter.frequency.setTargetAtTime(510+power*1500,t,.25);
+        const {motor,filter,gain,pan}=engine;
+        if(t>=engine.hold){
+          motor.frequency.setTargetAtTime(pitch,t,.11);
+          filter.frequency.setTargetAtTime(cutoff,t,.1);
+          gain.gain.setTargetAtTime(.089+.017*surge+.018*warp,t,.1);
+        }
+        pan?.pan.setTargetAtTime(.22*Math.sin(seconds*1.6),t,.18);
+        if(shift){
+          // Briefly unload the engine, then sweep back up through the air stream.
+          engine.hold=t+.46;
+          for(const param of [motor.frequency,filter.frequency,gain.gain]){
+            const current=param.value;
+            param.cancelScheduledValues(t);
+            param.setValueAtTime(current,t);
+          }
+          motor.frequency.exponentialRampToValueAtTime(pitch*.64,t+.072);
+          motor.frequency.exponentialRampToValueAtTime(pitch*1.32,t+.28);
+          motor.frequency.exponentialRampToValueAtTime(pitch,t+.49);
+          filter.frequency.exponentialRampToValueAtTime(370,t+.065);
+          filter.frequency.exponentialRampToValueAtTime(3400+warp*900,t+.2);
+          filter.frequency.exponentialRampToValueAtTime(cutoff,t+.49);
+          gain.gain.linearRampToValueAtTime(.048,t+.06);
+          gain.gain.linearRampToValueAtTime(.21,t+.17);
+          gain.gain.exponentialRampToValueAtTime(.095,t+.49);
+        }
         return;
       }
       if(!noise){
@@ -94,22 +121,37 @@
         const data=noise.getChannelData(0);
         for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
       }
-      const blast=mode==="blast",wind=audio.createBufferSource(),motor=audio.createOscillator();
+      const blast=mode==="blast",launch=seconds<.45;
+      const wind=audio.createBufferSource(),motor=audio.createOscillator();
       const gain=audio.createGain(),filter=audio.createBiquadFilter(),tone=audio.createGain();
+      const pan=audio.createStereoPanner?.();
       wind.buffer=noise;wind.loop=!blast;
-      wind.connect(filter).connect(gain);motor.connect(tone).connect(gain);gain.connect(audio.destination);
-      filter.type="lowpass";filter.frequency.value=blast?2400:920;
-      tone.gain.value=blast ? .32:.13;
-      motor.frequency.value=blast?145:43;
-      motor.frequency.exponentialRampToValueAtTime(blast?34:88,t+(blast ? .36:.56));
+      wind.connect(filter).connect(gain);motor.connect(tone).connect(gain);
+      if(pan)gain.connect(pan).connect(audio.destination);
+      else gain.connect(audio.destination);
+      filter.type="lowpass";filter.frequency.value=blast?2600:launch?360:cutoff;
+      motor.type=blast?"sine":"triangle";
+      tone.gain.value=blast ? .32 : .21;
+      motor.frequency.value=blast?145:launch?46:pitch;
       gain.gain.value=0;
-      gain.gain.linearRampToValueAtTime(blast ? .48:seconds<.45 ? .27:.08,t+(blast ? .008:.085));
-      gain.gain.exponentialRampToValueAtTime(blast ? .0001:.08,t+(blast ? .86:.68));
       wind.start();motor.start();
       if(blast){
+        gain.gain.linearRampToValueAtTime(.48,t+.008);
+        gain.gain.exponentialRampToValueAtTime(.0001,t+.86);
+        motor.frequency.exponentialRampToValueAtTime(34,t+.36);
         filter.frequency.exponentialRampToValueAtTime(110,t+.7);
         motor.stop(t+.9);wind.stop(t+.9);
-      }else engine={gain,filter,wind,motor};
+      }else{
+        if(launch){
+          motor.frequency.exponentialRampToValueAtTime(148,t+.48);
+          motor.frequency.exponentialRampToValueAtTime(90,t+.88);
+          filter.frequency.exponentialRampToValueAtTime(2300,t+.34);
+          filter.frequency.exponentialRampToValueAtTime(670,t+.88);
+          gain.gain.linearRampToValueAtTime(.29,t+.1);
+          gain.gain.exponentialRampToValueAtTime(.09,t+.88);
+        }else gain.gain.linearRampToValueAtTime(.09,t+.12);
+        engine={gain,filter,wind,motor,pan,hold:t+(launch ? .88 : .12)};
+      }
     }catch{}
   }
   function follow(animation,position,active){
