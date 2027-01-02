@@ -1,211 +1,161 @@
 .sp-page {
-  --gold:#ffcd00;
-  --muted:#a8afc2;
-  --gap:clamp(7px,1vw,12px);
-  --card:clamp(160px,15.2vw,200px);
-  --middle:78px;
+  --gap:clamp(7px,.8vw,10px);
+  --card:clamp(146px,12.25vw,166px);
+  --stop:44px;
   font:500 15px/1.3 var(--font-secondary);
   color:#fff;
 }
-.sp-page button,.sp-reset {
-  cursor:pointer; padding:0; border:0; background:none; color:inherit;
-  font-family:var(--font-secondary)!important; font-weight:700;
+.sp-page .sp-prize {
+  cursor:pointer;padding:0;border:0;background:none;color:inherit;
+  font-family:var(--font-secondary)!important;font-weight:700;
 }
-.sp-page button:disabled {opacity:.38; cursor:default}
-.sp-page button:focus-visible {outline:2px solid white;outline-offset:-3px}
-.sp-page svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sp-page .sp-prize:focus-visible {outline:2px solid white;outline-offset:-3px}
+.sp-page svg {width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sp-star {width:1.04em;height:1.04em;vertical-align:-.12em}
+
+/* The home slide and season page share the same winter scene. */
 .sp-hero,.sd-home .sd-banner-carousel .sp-banner {
-  isolation:isolate;position:relative;overflow:hidden;border-radius:26px;
-  background:#151532 url("../assets/icons/pass-coast.webp") right center / cover no-repeat;
-  color:#fff;font:500 15px/1.35 var(--font-secondary);
+  position:relative;isolation:isolate;overflow:hidden;border-radius:24px;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  background:#10254c url("../assets/icons/pass-ice.webp") center 55% / cover no-repeat;
+  font:600 15px/1.3 var(--font-secondary);color:white;padding:0 0 0 12%;gap:clamp(13px,1.3vw,20px);
 }
-.sp-hero {padding:clamp(22px,2.4vw,36px) 4%;min-height:clamp(360px,32vw,420px)}
-.sp-hero::before,.sp-banner::before {
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(90deg,#090f23ec,#0b102b9e 30%,transparent 58%),linear-gradient(0deg,#0d1017,transparent 28%);
+.sp-hero {height:clamp(218px,21vw,275px)}
+:is(.sp-banner,.sp-hero) .case-art {
+  position:absolute;right:19%;top:4%;height:90%;width:auto;
+  filter:drop-shadow(0 5px 5px #00374d60);
 }
-.sp-season,.sp-heading,.sp-preview,.sp-progress>div,.sp-key .sp-current,.sp-config,.sp-stop,.sp-prize small,
-.sp-unlock,.sp-tools,.sp-banner-actions,.sd-banner-nav,.sp-clock {
-  display:flex;align-items:center;
+:is(.sp-banner,.sp-hero) .case-art::before {
+  inset:79% -9% 1%;
+  background:radial-gradient(ellipse at center,#04395694,transparent 68%);
 }
-.sp-season {gap:8px;font:700 12px/1 var(--font-heading);letter-spacing:.025em}
-.sp-season img,.sp-unlock img {width:22px;height:22px}
-.sp-season span {border-left:1px solid #ffffff47;padding-left:9px;color:#ffdc5e}
-.sp-tools {position:absolute;right:2%;top:20px;gap:8px}
-.sp-clock,.sp-hero .sp-info,.sd-banner-nav {
-  background:#0e1127bf;box-shadow:inset 0 0 0 1px #ffffff18;backdrop-filter:blur(12px);
-  border-radius:14px;
+:is(.sp-banner,.sp-hero) .case-art::after {display:none}
+:is(.sp-banner,.sp-hero) .case-art img:not(:first-child) {filter:none}
+.sp-season,.sp-heading,.sp-banner-actions,.sp-clock,.sp-key>div,.sp-prize i {display:flex;align-items:center}
+.sp-season {padding:5px 12px;border-radius:20px;background:#071d30a6;color:#eff8ff;font-size:14px;letter-spacing:.01em}
+.sp-hero h1,.sp-banner h2 {margin:0;width:38%;line-height:0}
+.sp-hero h1 img,.sp-banner h2 img {display:block;width:100%;height:auto}
+.sp-clock,.sd-banner-nav {
+  border-radius:14px;background:#0b1c2bef;backdrop-filter:blur(8px)
 }
-.sp-clock {justify-content:center;min-height:46px;padding:7px 9px;color:#fff;font-weight:650;font-size:13px}
-.sp-clock span {position:relative;font-size:11px;width:42px;text-align:center;line-height:1.15;color:#d9dce6}
-.sp-clock b {display:block;font:650 15px var(--font-heading);color:white;font-variant-numeric:tabular-nums}
-.sp-clock span+span::before {content:":";position:absolute;left:-2px;top:4px;opacity:.65;font-size:14px}
-.sp-hero .sp-info {border-radius:50%;width:40px;height:40px;font:700 17px var(--font-heading)!important}
-.sp-hero h1,.sp-banner h2 {margin:12px 0;width:clamp(236px,24vw,310px);line-height:0}
-.sp-hero h1 img,.sp-banner h2 img {display:block;width:100%;height:auto;filter:drop-shadow(0 5px 8px #08102a74)}
-.sp-hero p,.sp-banner p {max-width:min(40%,380px);margin:0;color:#f3f5ff;font-size:16px;text-shadow:0 1px 5px #0e101d}
-.sp-unlock {gap:8px;color:#ffdd6d;margin-top:8px;font-weight:700}
-.sp-progress {width:min(410px,44%);margin-top:22px}
-.sd-home .sd-banner-carousel .sp-banner {
-  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 4%;
-  background-size:auto 110%;background-color:#0a1026;
-}
-.sp-banner::before {background:linear-gradient(90deg,#0a1026 26%,#0b102b9e 42%,transparent 64%)}
-.sp-banner h2 {width:clamp(157px,15vw,214px);margin:6px 0}
-.sp-banner-actions {gap:10px;margin-top:14px}
+.sp-clock {justify-content:center;min-height:44px;padding:7px 0;color:#fff;font-size:13px}
+.sp-clock span {font:500 11px/1.15 var(--font-secondary);width:50px;text-align:center;color:#c4ddf8}
+.sp-clock span+span {border-left:1px solid #ffffff26}
+.sp-clock b {display:block;color:white;font:700 17px/1.12 var(--font-secondary);font-variant-numeric:tabular-nums}
+
+.sp-banner-actions {gap:10px}
 .sd-home .sp-banner-actions .primary-action {
   white-space:nowrap;box-shadow:none;height:46px;padding:0 22px;background:#ffcd00;color:#141005;border-radius:28px;border:none;cursor:pointer;
-  font:var(--primary-action-weight) 14px var(--font-main);text-transform:uppercase;
+  font:var(--primary-action-weight) 16px var(--button);text-transform:uppercase;
 }
-.sd-banner-nav {position:absolute;top:16px;right:16px;gap:6px;border-radius:24px;padding:2px;z-index:5}
+.sd-banner-nav {display:flex;align-items:center;position:absolute;top:16px;right:16px;gap:6px;border-radius:24px;padding:2px;z-index:5}
 .sd-banner-nav[hidden] {display:none}
 .sd-home .sd-banner-nav button[data-slide-step] {display:grid;place-items:center;background:none;border:0;padding:0;box-shadow:none;color:white;width:32px;height:32px;cursor:pointer}
 .sd-banner-nav svg {width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .sd-banner-nav .sd-banner-dots {position:static;transform:none}
-.sp-progress>div {justify-content:space-between;font-size:15px;gap:8px}
-.sp-total {font:700 17px var(--font-heading)}
-.sp-level,.sp-next {font-size:14px;color:#d9dce6}
-.sp-progress .sp-track {height:9px;margin:9px 0;border-radius:9px;background:#070a1794;box-shadow:inset 0 1px 3px #09091280}
-.sp-fill {height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffac09,#ffe458);box-shadow:0 0 12px #ffcd0038}
-.sp-preview {background:#191d28;gap:9px;margin:10px 0 24px;padding:10px 14px 10px 18px;border-radius:17px}
-.sp-preview>div {display:flex;align-items:center;gap:12px;margin-right:auto}
-.sp-preview strong {font-weight:750;color:#ffe073}
-.sp-preview>div span {color:var(--muted)}
-.sp-preview button,.sp-heading button {height:36px;border-radius:11px;background:#282e3c;font-size:14px}
-.sp-preview button {padding:0 14px;white-space:nowrap}
-.sp-preview .sp-add {color:var(--gold);background:#ffcd0015}
-.sp-config {gap:8px;justify-content:center}
-.sp-heading {margin-bottom:14px;gap:7px}
-.sp-heading h2 {margin:0 6px 0 0;font:700 21px var(--font-heading)}
-.sp-count {margin-right:auto;font-size:15px;color:var(--muted);font-weight:700}
-.sp-heading button {width:36px;display:grid;place-items:center}
-.sp-left svg {transform:rotate(180deg)}
-.sp-board {display:grid;grid-template-columns:48px minmax(0,1fr);gap:var(--gap)}
-.sp-rail {position:relative;display:flex;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
-.sp-rail::-webkit-scrollbar {display:none}
-.sp-key,.sp-column {display:grid;grid-template-rows:var(--middle) repeat(2,var(--card));min-width:0;gap:var(--gap)}
-.sp-column {flex:0 0 clamp(130px,calc((100% - 7 * var(--gap)) / 8),178px);scroll-snap-align:start}
-.sp-key>div,.sp-column .sp-prize {
-  --tint:108 157 255;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  border-radius:18px;background:radial-gradient(ellipse at 50% 30%,rgb(var(--tint) / .16),transparent 74%),#181c28;
-  box-shadow:inset 0 0 0 1px rgb(var(--tint) / .13);
+
+.sp-heading {margin:10px 2px 8px;gap:10px}
+.sp-heading h2 {font:700 19px/1.3 var(--font-heading);margin:0}
+.sp-heading span {margin-left:auto;color:#a7b3c5;font-size:14px}
+.sp-total {color:white;margin-left:4px}
+.sp-board {display:grid;grid-template-columns:42px minmax(0,1fr);gap:var(--gap)}
+.sp-rail {
+  position:relative;display:flex;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#323c50 transparent;
+  cursor:grab;user-select:none;-webkit-user-select:none;padding-bottom:7px;
 }
-.sp-key>div {font:700 13px var(--font-heading);gap:11px;text-transform:uppercase;border-radius:14px}
-.sp-key>div span {writing-mode:vertical-rl;transform:rotate(180deg)}
-.sp-key>div>img {width:26px;height:26px;object-fit:contain}
-.sp-key>div:last-child {color:#361d00;background:linear-gradient(135deg,#fff1ad,#ffcd00 48%,#ff9b05)}
-.sp-key>div:last-child img {filter:brightness(.13)}
-.sp-key .sp-current {align-self:start;justify-content:center;color:#ffcd00;background:#242835;border-radius:11px;height:34px}
-.sp-prize small svg {width:13px;height:13px}
-.sp-column .sp-prize {padding:12px;justify-content:space-between;gap:6px;font-size:15px;min-width:0}
-.sp-column .sp-prize:last-child {--tint:255 186 41;background:radial-gradient(ellipse at 50% 30%,#ffc74436,transparent 74%),#251f1b}
-.sp-art {min-height:0;flex:1;width:90%;object-fit:contain;filter:drop-shadow(0 5px 7px #0004)}
-.sp-prize span {white-space:nowrap}
-.sp-prize small {border-radius:20px;width:100%;justify-content:center;gap:5px;height:30px;flex:none;color:#b9bfce;font-size:12px}
-.sp-prize:last-child small {color:#dac58f}
-.sp-column .sp-prize.sp-ready {box-shadow:inset 0 0 0 1px rgb(var(--tint)/.6)}
-.sp-prize.sp-ready small {color:#181406;background:var(--gold);font:var(--primary-action-weight) 11px var(--font-main)}
-.sp-taken small {color:#53e6a5!important}
-.sp-taken .sp-art {opacity:.58}
-.sp-stop {position:relative;flex-direction:column;gap:6px;font-size:13px;font-weight:650;color:var(--muted)}
-.sp-stop strong {display:grid;place-items:center;width:100%;height:34px;color:#bdc5d6;background:#1a1e2a;border-radius:11px;font:650 14px var(--font-heading)}
-.sp-reached .sp-stop strong {color:#1b1203;background:linear-gradient(115deg,#ffe570,#ffbe00)}
-.sp-next-stop .sp-stop strong {box-shadow:inset 0 0 0 1px #ffcd0099;color:var(--gold);background:#ffcd001a}
-.sp-stop::before {content:"";height:6px;position:absolute;left:calc(-50% - var(--gap));right:50%;bottom:3px;
-  background:linear-gradient(90deg,var(--gold) var(--progress),#292e3c var(--progress))}
-.sp-column:first-child .sp-stop::before {left:0;border-radius:4px 0 0 4px}
-.sp-stop::after {content:"";position:absolute;z-index:1;bottom:5px;width:12px;height:8px;clip-path:polygon(0 100%,50% 0,100% 100%);background:#292e3c}
-.sp-reached .sp-stop::after {background:var(--gold)}
-.sp-page .sp-all {display:block;width:auto;padding:0 16px;margin-right:6px;border-radius:22px;background:var(--gold);height:36px;color:#181507;font:var(--primary-action-weight) 12px var(--font-main)!important}
-.sp-page .sp-all[hidden] {display:none}
+.sp-rail.sp-drag {scroll-snap-type:none;cursor:grabbing}
+.sp-key,.sp-column {display:grid;gap:var(--gap);min-width:0;grid-template-rows:var(--stop) repeat(2,var(--card))}
+.sp-column {flex:0 0 clamp(122px,calc((100% - 7 * var(--gap)) / 8),162px);scroll-snap-align:start}
+.sp-key>div {flex-direction:column;justify-content:center;border-radius:14px;background:#1a293e;color:#b0dfff}
+.sp-key>div:first-child {grid-row:2}
+.sp-key span {writing-mode:vertical-rl;transform:rotate(180deg);font:700 13px var(--font-secondary)}
+.sp-key>div:last-child {grid-row:3;color:#ffda50;background:#302a1c}
+.sp-stop {position:relative;display:grid;align-items:end;justify-items:center;font-weight:700;color:#c1cada;padding-bottom:3px}
+.sp-stop::before {content:"";position:absolute;top:0;left:calc(-50% - var(--gap));right:50%;height:7px;
+  background:linear-gradient(90deg,#49baff var(--progress),#232d3c var(--progress))}
+.sp-column:first-child .sp-stop::before {left:0;border-radius:7px 0 0 7px}
+.sp-column:last-child .sp-stop::after {content:"";position:absolute;inset:0 0 auto 50%;height:7px;background:#232d3c;border-radius:0 7px 7px 0}
+.sp-column:last-child.sp-reached .sp-stop::after {background:#49baff}
+.sp-reached .sp-stop,.sp-next-stop .sp-stop {color:#fff}
+.sp-column .sp-prize {
+  --edge:#325071;position:relative;display:flex;flex-direction:column;align-items:center;
+  gap:5px;min-width:0;padding:12px 6px 10px;font-size:14px;border:1px solid var(--edge);
+  border-radius:17px;background:#142133 url("../assets/icons/pass-frost.webp") center / 100% 100%;
+}
+.sp-prize[data-lane="1"]::before {
+  content:"";position:absolute;top:-5px;width:8px;height:8px;transform:rotate(45deg);
+  background:#091625;border:solid var(--edge);border-width:1px 0 0 1px;
+}
+.sp-art {min-height:0;flex:1;width:90%;object-fit:contain}
+.sp-prize span {white-space:nowrap;line-height:1.2}
+.sp-prize small {font-size:11px;font-weight:650;border-radius:18px;padding:3px 9px;color:#c1ccdc;background:#ffffff13}
+.sp-prize i {position:absolute;right:9px;top:9px;color:#a6bad2}
+.sp-column .sp-prize:last-child {--edge:#594938;background-image:linear-gradient(#b98a3315,#bf7f1424),url("../assets/icons/pass-frost.webp")}
+.sp-prize:last-child i {color:#ebc674}
+.sp-column .sp-prize.sp-ready {--edge:#47beff}
+.sp-prize.sp-ready small {background:#239ee4;color:white}
+.sp-prize.sp-ready i {background:#4cc6ff;border-radius:50%;width:7px;height:7px;top:12px;right:12px}
+.sp-prize.sp-taken i {color:#58e6a3}
+.sp-taken .sp-art {opacity:.62}
 .sp-detail {text-align:center}
 .sp-detail h3 {margin:6px 0}
-.sp-settings label {display:block;font-weight:700}
-.sp-settings output {float:right;color:#ffd43b}
-.sp-settings input {display:block;width:100%;margin:7px 0 14px;height:26px;accent-color:#ffcd00;cursor:pointer}
-.sp-settings label:last-child input {margin-bottom:0}
-.sp-reset {display:block;width:100%;padding:12px;color:#cdd5e5}
 @media (hover:hover) {
-  .sp-page button:enabled:hover {filter:brightness(1.13)}
-  .sp-prize:hover .sp-art {transform:translateY(-2px)}
-}
-@media (prefers-reduced-motion:no-preference) {
-  .sp-fill {transition:width .24s}
-  .sp-art {transition:transform .18s ease-out}
-}
-@media (min-width:860px) and (max-width:1150px) and (pointer:fine) {
-  .sp-hero {background-size:110% auto;background-position:right top;background-color:#0d1017}
-  .sp-hero::before {background:linear-gradient(90deg,#090f23ed,transparent 58%),linear-gradient(0deg,#0d1017 0 16%,transparent 45%)}
-  .sp-hero p {max-width:47%;font-size:15px}
+  .sp-column .sp-prize:hover {--edge:#92dcff}
 }
 @media (max-width:859px), (pointer:coarse) {
-  .sp-page {--card:143px;--middle:64px;font-size:13px}
-  .sp-hero,.sd-home .sd-banner-carousel .sp-banner {padding:14px;border-radius:20px;background-size:128% auto;background-position:right top;background-color:#101525}
-  .sp-hero {min-height:0}
-  .sp-page {container-type:inline-size}
-  .sp-hero::before {background:linear-gradient(0deg,#101525 0 calc(100% - 43cqw),transparent calc(100% - 33cqw)),linear-gradient(90deg,#090f2370,transparent 58%)}
-  .sp-hero .sp-info {position:absolute;right:10px;top:10px;width:28px;height:28px;font-size:14px!important}
-  .sp-tools {position:static}
-  .sp-clock {min-height:33px;padding:4px 6px;border-radius:10px;font-size:11px}
-  .sp-clock span {width:29px;font-size:9px}
-  .sp-clock b {font-size:11px}
-  .sp-clock span+span::before {font-size:10px}
-  .sp-hero .sp-clock {position:absolute;left:13px;top:29.5cqw}
-  .sp-season {font-size:9px;gap:4px}
-  .sp-season img {width:16px;height:16px}
-  .sp-season span {padding-left:5px}
-  .sp-hero h1 {margin:2cqw 0 0;width:41%;height:calc(35cqw - 15px)}
-  .sp-hero p {max-width:none;font-size:13px}
-  .sp-unlock {font-size:12px;margin-top:5px;gap:5px}
-  .sp-unlock img {width:17px;height:17px}
-  .sp-banner::before {background:linear-gradient(0deg,#090f2399,transparent 52%),linear-gradient(90deg,#090f237d,transparent 58%)}
-  .sp-banner h2 {width:38%;margin:0}
-  .sp-banner p {display:none}
-  .sd-home .sd-banner-carousel .sp-banner {justify-content:space-between;padding:11px 14px}
-  .sp-banner-actions {margin:0;gap:6px}
-  .sd-home .sp-banner-actions .primary-action {align-self:center}
-  .sd-home .sp-banner-actions .primary-action {font-size:11px;padding:0 12px;height:34px}
-  .sd-banner-nav {top:8px;right:9px;padding:6px 9px}
+  .sp-page {--gap:7px;--stop:36px;--card:132px}
+  .sd-home .sd-banner-carousel {aspect-ratio:.86;background:#101b28}
+  .sp-hero,.sd-home .sd-banner-carousel .sp-banner {
+    --scene:65%;
+    padding:0 7% 5%;align-items:center;justify-content:flex-end;gap:12px;
+    background:#101b28;border-radius:20px;
+  }
+  .sp-hero {--scene:70%;height:auto;aspect-ratio:1.04}
+  .sp-hero::before,.sp-banner::before {
+    content:"";position:absolute;inset:0 0 auto;z-index:-1;height:var(--scene);
+    background:linear-gradient(transparent 58%,#101b2899 78%,#101b28 98%),url("../assets/icons/pass-ice.webp") 79% center / cover no-repeat;
+  }
+  :is(.sp-banner,.sp-hero) .case-art {height:calc(var(--scene) - 13%);top:4%;right:50%;transform:translateX(50%)}
+  .sp-season {position:absolute;top:10px;left:11px;font-size:11px;padding:4px 10px}
+  .sp-hero h1,.sp-banner h2 {width:86%}
+  .sp-clock {width:100%;padding:7px 0;min-height:40px;font-size:11px;border-radius:12px;background:#1e3041}
+  .sp-clock span {width:25%;font-size:10px}
+  .sp-clock b {font-size:15px}
+  .sp-banner-actions {gap:11px;width:100%;flex-direction:column}
+  .sd-home .sp-banner-actions .primary-action {position:relative;width:100%;padding:0 12px;height:46px;border-radius:16px}
+  .sp-banner-actions .primary-action::before {
+    content:"";width:48px;height:48px;position:absolute;left:-15px;top:-21px;
+    background:url("../catalog_export/Santa_Hat/models/Santa_Claus.webp") center / contain no-repeat;
+    transform:scaleX(-1) rotate(25deg);pointer-events:none;
+  }
+  .sd-home .sd-banner-carousel .sd-banner > img {height:65%;object-position:right center}
+  .sd-home .sd-banner-carousel .sd-banner::after {background:linear-gradient(transparent 38%,#101b28 65%)}
+  .sd-home .sd-banner-carousel .sd-banner-copy {justify-content:flex-end;align-items:center;text-align:center;padding:0 7% 5%}
+  .sd-home .sd-banner-carousel .sd-banner-copy button {width:100%}
+  .sd-banner-nav {top:7px;right:9px;padding:5px 8px}
   .sd-home .sd-banner-nav button[data-slide-step] {display:none}
-  .sp-progress {width:100%;margin-top:13px}
-  .sp-progress>div,.sp-level,.sp-next {font-size:12px}
-  .sp-total {font-size:13px}
-  .sp-progress .sp-track {height:7px;margin:6px 0}
-  .sp-preview {padding:8px 10px 8px 13px;border-radius:14px;gap:6px;margin:8px 0 18px}
-  .sp-preview>div {display:block;font-size:11px}
-  .sp-preview strong {display:block;font-size:13px}
-  .sp-preview button {font-size:12px;padding:0 10px}
-  .sp-config span {display:none}
-  .sp-heading h2 {font-size:17px}
-  .sp-heading {margin-bottom:10px}
-  .sp-heading button {height:32px;width:32px}
-  .sp-board {grid-template-columns:32px minmax(0,1fr)}
-  .sp-column {flex-basis:max(87px,calc((100% - 2 * var(--gap)) / 3))}
-  .sp-key>div,.sp-column .sp-prize {border-radius:14px}
-  .sp-key>div {font-size:10px;gap:7px;border-radius:10px}
-  .sp-key>div>img {width:21px;height:21px}
-  .sp-stop {font-size:11px;gap:4px}
-  .sp-stop strong,.sp-key .sp-current {height:29px;font-size:12px;border-radius:9px}
-  .sp-column .sp-prize {font-size:12px;padding:7px}
-  .sp-prize.sp-ready small {font-size:10px}
-  .sp-prize small {font-size:10px;gap:2px;height:24px}
-  .sp-page .sp-all {padding:0 10px;margin:0;height:32px;font-size:10px!important}
-  .sp-heading h2 {margin-right:0}
-  .sp-heading {gap:5px}
-  .sp-count {font-size:12px}
+  .sp-heading {margin:10px 0 8px}
+  .sp-heading h2 {font-size:16px}
+  .sp-heading span {font-size:13px}
+  .sp-board {grid-template-columns:31px minmax(0,1fr)}
+  .sp-rail {scrollbar-width:none;scroll-snap-type:x mandatory}
+  .sp-rail::-webkit-scrollbar {display:none}
+  .sp-column {flex-basis:max(88px,calc((100% - 2 * var(--gap)) / 3))}
+  .sp-key>div {border-radius:11px}
+  .sp-key span {font-size:12px}
+  .sp-stop {font-size:12px;padding-bottom:1px}
+  .sp-column .sp-prize {padding:14px 3px 8px;font-size:12px;border-radius:14px}
+  .sp-prize small {font-size:10px}
+  .sp-prize i {top:6px;right:7px}
+  .sp-prize.sp-ready i {top:8px;right:9px}
+  .sp-prize i svg {width:12px;height:12px}
 }
-@media (max-width:359px) {
-  .sp-preview button {font-size:11px;padding:0 7px}
-  .sp-heading h2 {font-size:14px}
-  .sp-page .sp-all {padding:0 7px;font-size:9px!important}
-  .sp-heading button {width:29px}
-  .sp-count {font-size:11px}
-  .sp-page {--card:148px}
-  .sp-hero h1 {width:38%;height:calc(38cqw - 15px)}
-  .sp-hero .sp-clock {top:30cqw}
+@media(max-width:359px) {
+  .sp-page {--card:137px}
+  .sp-hero,.sd-home .sd-banner-carousel .sp-banner {gap:7px}
+  .sp-banner-actions {gap:7px}
+  .sd-home .sp-banner-actions .primary-action {height:41px}
+  .sd-home .sd-banner-carousel .sd-banner-copy {gap:6px}
   .sp-column {flex-basis:calc((100% - var(--gap)) / 2)}
-  .sd-home .sd-banner-carousel .sp-banner {padding:7px 10px}
-  .sd-home .sp-banner-actions .primary-action {font-size:10px;padding:0 9px}
 }
