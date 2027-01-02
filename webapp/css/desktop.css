@@ -78,7 +78,7 @@
   }
   .desk-nav [data-desk-page="games"]   { --glow:187 109 255; --pos:0 100%; }
   .desk-nav [data-desk-page="cases"]   { --glow:255 139 55; }
-  .desk-nav [data-desk-page="upgrade"] { --glow:30 239 203; transition:none; }
+  .desk-nav [data-desk-page="upgrade"] { --glow:30 239 203; }
   .desk-nav [data-desk-page="rocket"]  { --glow:116 140 255; }
   .desk-nav [data-desk-page="bonuses"] { --glow:255 91 144; --pos:0 0; }
   .desk-nav [data-desk-page="profile"] { --glow:255 196 33; --pos:100% 0; }
@@ -121,11 +121,12 @@
     .desk-nav button::before { transition:transform .34s cubic-bezier(.22,1.4,.4,1); }
     .desk-nav [data-desk-page="games"]:hover::before { transform:translate(3px,-2px) rotate(3deg); }
     .desk-nav [data-desk-page="cases"]:hover::before { transform:translate(-3px,4px) rotate(22deg) scale(.96); }
+    .desk-nav [data-desk-page="upgrade"]:hover::before { transform:translate(-5px,3px) rotate(18deg) scale(.9); }
     .desk-nav [data-desk-page="rocket"]:hover::before { transform:translate(7px,-4px) rotate(-17deg); }
     .desk-nav [data-desk-page="bonuses"]:hover::before { transform:translate(2px,-4px) rotate(5deg); }
     .desk-nav [data-desk-page="profile"]:hover::before { transform:translate(2px,-3px) rotate(-3deg); }
 
-    .desk-nav button:not([data-desk-page="upgrade"]):hover::after { opacity:1; transform:translateX(11%) scale(1.55); }
+    .desk-nav button:hover::after { opacity:1; transform:translateX(11%) scale(1.55); }
     .desk-nav button::after { transition:transform .55s cubic-bezier(.22,.7,.25,1), opacity .42s ease; }
 
     .desk-gifts { position:absolute; inset:0; pointer-events:none; }
