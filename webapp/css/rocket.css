@@ -87,7 +87,9 @@
 .rk-bet-dialog:has([data-gifts]:not([hidden])){width:min(644px,94vw)}
 .rk-editor [data-gifts]{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 }
-.rk-editor [data-gifts] [data-empty]{grid-column:1/-1;text-align:center;padding:32px 0;color:#aab4ca}
+.rk-editor .upgrade-inventory-empty{padding:4px 0;gap:5px}
+.rk-editor .upgrade-inventory-empty .up-cases{font-weight:600}
+@media(max-height:760px){.rk-editor .upgrade-inventory-empty sd-redo{width:80px;height:80px}}
 .rk-auto,.rk-x{justify-content:space-between}
 .rk-auto>label{cursor:pointer;gap:10px;font:600 14px Onest,sans-serif}
 .rk-editor .rk-x{background:var(--inset);border-radius:14px}
@@ -167,7 +169,12 @@
 .rk-sheet .pf-grid+p{margin:14px 0 18px;font-size:14px;line-height:1.45}
 .rk-sheet .rk-more{justify-content:center;width:100%;margin-top:10px;color:#ffcd00}
 .rk-sheet details{margin-bottom:18px}
-.rk-dock,.rk-sound,.rk-readout svg,.rk-factors,.rk-editor [data-scale],.rk-heading [data-bank]{display:none}
+.rk-dock,.rk-sound,.rk-factors,.rk-editor [data-scale],.rk-heading [data-bank]{display:none}
+.rk-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rk-heading [data-bank]{align-items:center;gap:5px;color:var(--muted);font-size:13px}
+.rk-heading [data-bank][data-watch]{display:flex}
+.rk-heading .sd-number{display:inline-flex;align-items:center;gap:4px;color:#fff;font-size:12px}
+.rk-heading .pf-star{width:16px;height:16px}
 .rk-editor [data-gifts] .upgrade-item-name{white-space:normal;overflow-wrap:anywhere}
 @media(min-width:860px) and (pointer:fine){
   .rk{
@@ -181,7 +188,7 @@
   .rk-space{grid-area:1/2/4/3}
   .rk .rk-panel{grid-area:2/1;gap:14px}
   .rk-dock{display:block}
-  .rk-panel>.rk-picker,.rk-panel>.rk-presets,.rk-dock .rk-confirm,.rk-time{display:none}
+  .rk-panel>.rk-picker,.rk-panel>.rk-presets,.rk-dock .rk-confirm{display:none}
   .rk-editor{gap:13px}
   .rk-editor .rk-amount{display:flex;align-items:center;gap:6px;padding-right:8px;margin-bottom:9px;background:var(--inset);border-radius:16px}
   .rk-editor .wc-field{flex:1;min-width:0;margin:0;padding:0 12px;gap:10px;height:52px}
@@ -195,11 +202,8 @@
   .rk-editor [data-gifts]{grid-template-columns:repeat(2,minmax(0,1fr));max-height:clamp(160px,100dvh - 629px,330px);scrollbar-width:thin}
   .rk .rk-action{height:50px}
   .rk-players{grid-area:3/1;margin:2px 0 0;grid-template-rows:auto minmax(0,1fr)}
-  .rk-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
   .rk-heading h2{font-size:15px}
-  .rk-heading [data-bank]{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:13px}
-  .rk-heading .sd-number{display:inline-flex;align-items:center;gap:4px;color:#fff;font-size:12px}
-  .rk-heading .pf-star{width:16px;height:16px}
+  .rk-heading [data-bank]{display:flex}
   .rk-roster{display:flex;flex-direction:column;align-self:start;max-height:100%}
   .rk-roster [data-entry]{max-height:none;min-height:0;scrollbar-color:#353b4d transparent}
   .rk-player{padding:10px 4px;gap:8px}
@@ -216,14 +220,8 @@
   .rk-sound button[data-game-tool]{background:#ffffff0e;color:#f5f6ff}
   .rk-history{inset:17px 0 auto 62px;height:36px;gap:8px;padding:0 24px 0 4px;mask-image:linear-gradient(to left,transparent,#000 38px)}
   .rk-history button{height:34px;font-size:13px;padding:0 13px;background:#ffffff13}
-  .rk-space:not(.flying):not(.crash) .rk-readout{
-    top:39%;left:50%;right:auto;transform:translate(-50%,-50%);width:clamp(140px,22cqw,208px);
-    aspect-ratio:1;align-content:center;justify-items:center;gap:0;
-  }
-  .rk-readout svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#ffffff17;stroke-width:3;transform:rotate(-90deg)}
-  .rk-readout circle+circle{stroke:var(--gold);stroke-linecap:round}
-  .rk-space:not(.flying):not(.crash) .rk-readout svg{display:block}
-  .rk-space:not(.flying):not(.crash) .rk-readout strong{font-size:clamp(56px,9cqw,88px);letter-spacing:0}
+  .rk-space:not(.flying):not(.crash) .rk-readout{top:26%;gap:5px}
+  .rk-space:not(.flying):not(.crash) .rk-readout strong{font-size:clamp(42px,7cqw,68px)}
   .rk-readout small{font-size:16px}
   .rk-space.rk-launch .rk-readout{top:22%}
 }

@@ -163,7 +163,7 @@ window.initRocket = function(root) {
   const field=$(".rk-space"),history=$(".rk-history"),action=$(".rk-action");
   const editor=$("template[data-editor]").content.firstElementChild,edit=sel=>editor.querySelector(sel);
   const desktop=matchMedia("(min-width:860px) and (pointer:fine)");
-  const dock=$(".rk-dock"),ring=$(".rk-readout circle:last-child"),bar=$(".rk-time");
+  const dock=$(".rk-dock"),bar=$(".rk-time");
   GameTools.mount($(".rk-sound"),null,["sound"]);
   const amount=edit(".wc-field input"),auto=edit("[data-auto]"),target=edit(".rk-x input");
   const submit=edit(".rk-confirm"),status=$("[role=status]"),quick=[];
@@ -256,7 +256,7 @@ window.initRocket = function(root) {
   function proof(record){
     if(record&&record.mine!==true)return;
     const d=sheet("Честная игра");
-    if(!state)add(d,"p","Войди, чтобы посмотреть свои раунды.");
+    if(!wallet.getUser())add(d,"p","Войди, чтобы посмотреть свои раунды.");
     const rounds=record?[record]:[state,state?.next].filter(r=>r?.mine&&!r.finish);
     for(const r of rounds){
       const box=add(d,"section");
@@ -282,7 +282,7 @@ window.initRocket = function(root) {
       const back=add(d,"button","К моим раундам");back.className="rk-more";
       back.onclick=()=>proof();
     }
-    else if(state)myRounds(d);
+    else if(wallet.getUser())myRounds(d);
   }
   function inventory(items=gifts){
     const list=edit("[data-gifts]");
@@ -299,23 +299,24 @@ window.initRocket = function(root) {
       card.setAttribute("aria-pressed",selected===g.id);
       return card;
     }));
-    if(!gifts.length)add(list,"span","Нет доступных подарков").dataset.empty="";
   }
   let lastPlayers="",liveRows=[],lastX=0;
   function showPlayers(){
     if(!state)return;
     const list=$("[data-entry]");
     const queued=state.next?.mine;
-    const key=JSON.stringify([state.rid,phase,currency.code,currency.convert(100),state.players,queued]);
+    const key=JSON.stringify([state.rid,phase,currency.code,currency.convert(100),state.count,state.bank,state.players,queued]);
     if(key===lastPlayers)return;
     lastPlayers=key;liveRows=[];lastX=0;
     const rows=document.createDocumentFragment();
     const pinned=add(rows,"div");pinned.className="rk-pinned";
     const players=state.players.slice();
-    const total=players.reduce((sum,p)=>sum+p.stake,0);
+    const total=state.bank??players.reduce((sum,p)=>sum+p.stake,0);
     // The round API lists at most 60 players. Totals at the limit are lower bounds.
     const capped=players.length>=60;
-    $("[data-bank]").replaceChildren(players.length+(capped?"+":"")+" · Банк "+(capped?"≥ ":""),money(total));
+    const bank=$("[data-bank]");
+    bank.toggleAttribute("data-watch",!!state.watch);
+    bank.replaceChildren((state.count??players.length)+(capped?"+":"")+" · Банк "+(capped?"≥ ":""),money(total));
     if(queued&&!queued.result){
       const user=wallet.getUser();
       const me=players.find(p=>p.me);
@@ -377,7 +378,7 @@ window.initRocket = function(root) {
       }
     }
     list.replaceChildren(rows);
-    if(!players.length)list.textContent="Ставок пока нет";
+    if(!players.length)list.textContent=state.count?"Войди, чтобы увидеть участников":"Ставок пока нет";
   }
   const booking=()=>phase==="wait"?state:state?.next;
   const flyingBet=()=>phase==="fly"&&state?.mine&&!state.mine.result;
@@ -409,7 +410,7 @@ window.initRocket = function(root) {
     all("[data-options]").forEach(el=>el.hidden=packed);
     if(dialog?.open&&dialog.dataset.stake&&dialog.dataset.stake!==intent())dialog.close();
     if(packed)return;
-    const mode=useGift?"gift":"funds";
+    const mode=useGift?"gift":"funds",guest=!wallet.getUser();
     const choice=$('[data-open="choice"]'),item=gift();
     const label=useGift?item?.name:thirds?amountLabel():"";
     choice.classList.toggle("rk-empty",!label);
@@ -418,7 +419,7 @@ window.initRocket = function(root) {
     const icon=$('[data-open="funds"] img');
     if(icon.dataset.unit!==currency.code){icon.src=currency.icon();icon.dataset.unit=currency.code}
     for(const button of all("[data-open]")){
-      button.disabled=locked;
+      button.disabled=locked&&!guest;
       if(button!==choice)button.setAttribute("aria-pressed",button.dataset.open===mode);
     }
     for(const button of quick){
@@ -444,7 +445,8 @@ window.initRocket = function(root) {
     editor.querySelectorAll("[data-mode]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.mode===mode));
     edit('[data-mode="funds"]').textContent=desktop.matches?"Баланс":currency.name;
     edit("[data-cash]").hidden=useGift;
-    edit("[data-gifts]").hidden=!useGift;
+    edit("[data-gifts]").hidden=!useGift||!gifts.length;
+    edit(".upgrade-inventory-empty").hidden=!useGift||!!gifts.length;
     editor.querySelectorAll("[data-gifts] [data-item-id]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.itemId===String(selected)));
     edit("[data-funds]").replaceChildren(money(spendable(funds())));
     edit("[data-max]").disabled=locked||funds()<3;
@@ -457,8 +459,8 @@ window.initRocket = function(root) {
     const error=stakeIssue();
     const empty=useGift?!gift():!amount.value;
     edit('[role="status"]').textContent=empty?"":error;
-    submit.disabled=locked||!!error;
-    submit.textContent=phase==="wait"?"Сделать ставку":"На следующий раунд";
+    submit.disabled=!guest&&(locked||!!error);
+    submit.textContent=guest?"Войти":phase==="wait"?"Сделать ставку":"На следующий раунд";
   }
 
   function paint(){
@@ -509,9 +511,10 @@ window.initRocket = function(root) {
         round.mine=null;
       }
     }
+    if(prev?.watch!==data.watch)lastHistory=null;
     state=data;received=performance.now();offline=false;
     if(data.next&&!commits.has(data.next.rid))commits.set(data.next.rid,data.next.commitment);
-    if(data.now<data.start&&!commits.has(data.rid)){
+    if(data.commitment&&data.now<data.start&&!commits.has(data.rid)){
       commits.set(data.rid,data.commitment);
     }
     while(commits.size>25)commits.delete(commits.keys().next().value);
@@ -542,15 +545,27 @@ window.initRocket = function(root) {
     updatePhase();
     if(data.error)warning=({late:"Ставки уже закрыты",gift:"Подарок недоступен",funds:"Не хватает средств",limit:"Проверь сумму и множитель",already:"Ставка уже принята",stale:"Ставка изменилась. Проверь её ещё раз"})[data.error]||"Ставка не принята";
   }
+  async function watchRound(){
+    const {url,key}=await import(new URL("js/live-project.js",document.baseURI).href);
+    const res=await fetch(url+"/rest/v1/rpc/shadrop_rocket_watch",{
+      method:"POST",headers:{apikey:key,"Content-Type":"application/json"},body:"{}",
+      cache:"no-store",signal:AbortSignal.timeout(6000)
+    });
+    if(!res.ok)throw Error("unavailable");
+    const round=await res.json();
+    if(round.error)throw Error(round.error);
+    return {...round,watch:true,players:[]};
+  }
   async function poll(mode="state",params={}){
     if(!active||busy||document.hidden)return;
     clearTimeout(timer);
     const id=++serial;
-    if(!wallet.getUser()){paint();timer=setTimeout(()=>poll(),1000);return}
+    const guest=!wallet.getUser();
+    if(guest&&mode!=="state")return;
     busy=mode!=="state";
     if(busy){warning="";paint()}
     try{
-      const data=await wallet.request({action:"rocket",mode,round:state?.rid,inventory:needItems?"yes":undefined,...params});
+      const data=guest?await watchRound():await wallet.request({action:"rocket",mode,round:state?.rid,inventory:needItems?"yes":undefined,...params});
       if(!data.rid)throw Error("unavailable");
       if(id===serial)accept(data);
     }catch(e){
@@ -598,11 +613,10 @@ window.initRocket = function(root) {
     const time=state?clock():0;
     const x=state?currentX():0;
     const left=wait?Math.max(0,state.start-time):0;
-    const countdown=desktop.matches?String(Math.ceil(left/1000)):(Math.ceil(left/100)/10).toFixed(1).replace(".",",")+" с";
+    const countdown=(Math.ceil(left/100)/10).toFixed(1).replace(".",",")+" с";
     const title=!state||offline?"—":wait?countdown:multi(dead?state.history[0].x:x);
     updateReadout(title,dead?state.history[0].x:x);
-    if(desktop.matches)ring.style.strokeDashoffset=1-Math.min(1,left/10000);
-    else bar.style.transform="scaleX("+left/10000+")";
+    bar.style.transform="scaleX("+Math.min(1,left/10000)+")";
     if(flyingBet()&&!busy&&!offline){
       cashLabel(x);
     }
@@ -638,7 +652,11 @@ window.initRocket = function(root) {
   action.onpointerdown=submit.onpointerdown=()=>{pressed=intent()};
   action.onclick=submit.onclick=e=>{
     GameTools.enable();
-    if(!wallet.getUser()){document.querySelector(".sd-enter")?.click();return}
+    if(!wallet.getUser()){
+      if(dialog?.open&&dialog.contains(editor))dialog.close();
+      document.querySelector(".sd-enter")?.click();
+      return;
+    }
     if(!state||offline||busy||action.disabled)return;
     if(e.detail&&pressed&&pressed!==intent())return;
     if(e.currentTarget===submit&&(!dialog?.open||dialog.dataset.stake!==intent()||submit.disabled))return;
@@ -676,6 +694,10 @@ window.initRocket = function(root) {
     if(e.key==="Enter"){e.preventDefault();e.currentTarget.blur()}
   };
   amount.onblur=()=>{if(thirds>0&&thirds<=3000)setAmount(thirds)};
+  edit(".up-cases").onclick=()=>{
+    if(dialog?.open&&dialog.contains(editor))dialog.close();
+    document.querySelector('.nav-item[data-page="cases"]').click();
+  };
   edit("[data-max]").onclick=()=>{setAmount(Math.min(3000,funds()));paint()};
   for(const picker of [$(".rk-presets"),edit(".rk-presets")]){
     for(const n of [10,50,100,500]){
@@ -733,6 +755,9 @@ window.initRocket = function(root) {
     syncAmount();
     paint();poll();cancelAnimationFrame(frame);frame=requestAnimationFrame(tick);
   }
+  document.addEventListener("wallet:ready",()=>{
+    if(active&&(!state||state.watch)&&wallet.getUser())poll();
+  });
   document.addEventListener("visibilitychange",()=>{if(active&&!document.hidden)poll()});
   document.addEventListener("game:page",e=>{
     if(e.detail==="rocket")return;

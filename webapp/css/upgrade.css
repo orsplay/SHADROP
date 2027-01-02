@@ -2207,9 +2207,9 @@ body:has(#upgradePageContainer:not([hidden]) .upgrade-page) {
 .upgrade-page .upgrade-filters .upgrade-factor {white-space:nowrap;max-width:88px}
 #upgradePageContainer .upgrade-picks[hidden],.up-empty>.upgrade-search,.up-empty>.upgrade-filter-row {display:none!important}
 .upgrade-inventory-empty sd-redo {width:110px;height:110px}
-.upgrade-page .upgrade-inventory-empty h3 {font:700 16px Onest,sans-serif;color:white;margin:4px 0 0}
-.upgrade-page .upgrade-inventory-empty p {font:500 13px Onest,sans-serif;color:#aab2c6;margin:0}
-.upgrade-page .upgrade-inventory-empty .up-cases {border:0;border-radius:22px;background:#ffcd00;color:#14151b;font:800 14px Onest,sans-serif;padding:11px 26px;cursor:pointer;margin-top:8px}
+:is(.upgrade-page,.rk-editor) .upgrade-inventory-empty h3 {font:700 16px Onest,sans-serif;color:white;margin:4px 0 0}
+:is(.upgrade-page,.rk-editor) .upgrade-inventory-empty p {font:500 13px Onest,sans-serif;color:#aab2c6;margin:0}
+:is(.upgrade-page,.rk-editor) .upgrade-inventory-empty .up-cases {border:0;border-radius:22px;background:#ffcd00;color:#14151b;font:800 14px Onest,sans-serif;padding:11px 26px;cursor:pointer;margin-top:8px}
 @media(min-width:860px) and (pointer:fine){
  #upgradePageContainer .up-stake {grid-area:4/1;align-self:center;gap:7px;max-width:380px;justify-self:center}
  #upgradePageContainer .upgrade-filters {max-width:340px}
