@@ -45,7 +45,7 @@
 
   <script>
 
-    const version = "1.4.17.169";
+    const version = "1.4.17.170";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=rf5-${version}-native2">
@@ -93,7 +93,7 @@
       <link rel="stylesheet" href="css/currency.css?v=${version}">
       <link rel="stylesheet" href="css/deposit.css?v=${version}">
       <link rel="stylesheet" href="css/withdraw.css?v=${version}">
-      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=22">
+      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=23">
       <script defer fetchpriority="high" src="js/rates.js?v=rb2-sd3d1-${version}"><\/script>
       <script defer fetchpriority="high" src="js/currency.js?v=${version}"><\/script>
       <script defer fetchpriority="high" src="js/deposit.js?v=${version}"><\/script>
@@ -189,8 +189,8 @@
 
       <nav class="desk-nav" aria-label="Основное меню">
         <button type="button" data-desk-page="games" aria-current="page">Все игры</button>
-        <button type="button" data-desk-page="cases">Кейсы</button>
-        <button type="button" data-desk-page="upgrade">Апгрейд</button>
+        <button type="button" data-desk-page="cases">Кейсы<span class="desk-gifts" aria-hidden="true"><i></i><i></i><i></i></span></button>
+        <button type="button" data-desk-page="upgrade">Апгрейд<span class="desk-gifts" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <button type="button" data-desk-page="rocket">Ракета</button>
         <button type="button" data-desk-page="bonuses">Бонусы</button>
         <button type="button" data-desk-page="profile">Профиль</button>

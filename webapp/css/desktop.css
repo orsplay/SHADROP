@@ -10,7 +10,7 @@
     --bar-top:16px; --bar-height:60px; --tab-size:62px; --tabs-height:calc(var(--tab-size) + 10px);
     height:calc(var(--bar-top) + var(--bar-height) + 8px + var(--tabs-height));
     padding:var(--bar-top) 14px calc(8px + var(--tabs-height)) 22px;
-    gap:clamp(16px,2.1vw,30px); border:0; border-radius:0;
+    gap:6px; border:0; border-radius:0;
     background:transparent; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
   }
   .screen .topbar::before {
@@ -24,7 +24,7 @@
   .desk-links, .desk-links :is(button,a), .desk-nav button {
     display:flex; align-items:center; justify-content:center;
   }
-  .desk-links { flex:1; min-width:0; gap:clamp(14px,1.8vw,26px); }
+  .desk-links { flex:1; min-width:0; margin-left:clamp(10px,1.65vw,24px); gap:clamp(14px,1.8vw,26px); }
   .desk-links :is(button,a), .desk-nav button {
     padding:0; border:0; background:none; color:#d5d9e4;
     cursor:pointer; transition:background-color .18s,color .18s;
@@ -42,11 +42,11 @@
     flex:none; width:34px; height:34px; background:#242936; border-radius:11px; color:#bac1cf;
   }
   .desk-links a { margin-left:auto; }
-  .desk-sound { margin-left:calc(7px - clamp(14px,1.8vw,26px)); }
+  .desk-sound { margin-left:calc(6px - clamp(14px,1.8vw,26px)); }
   .desk-links .desk-sound button[data-game-tool]:hover { color:#fff; background:#333948; }
   .desk-links a:hover { background:#234969; color:#84d6ff; }
   .topbar .sd-enter, .topbar .deposit-button {
-    height:34px; width:auto; padding:0 21px; border-radius:24px;
+    height:34px; width:auto; padding:0 17px; border-radius:24px;
     background:#ffcd00; color:#101217; font-size:11px; font-weight:var(--primary-action-weight);
     text-transform:none; white-space:nowrap; cursor:pointer;
   }
@@ -58,11 +58,9 @@
   .topbar .balance-chip::before { order:1; margin-left:4px; }
   .topbar .balance-chip__amount { flex:0 1 auto; min-width:0; font-size:14px; overflow:hidden; text-overflow:ellipsis; }
   .topbar .balance-chip__coin { flex:none; width:19px; height:19px; }
-  .topbar .deposit-button { flex:none; gap:8px; padding:0 14px; }
+  .topbar .deposit-button { flex:none; padding:0 14px; }
   .topbar .deposit-button::after { content:"Пополнить"; }
-  .topbar .plus-icon { width:12px; height:12px; }
-  .topbar .plus-icon::before { width:12px; }
-  .topbar .plus-icon::after { height:12px; }
+  .topbar .deposit-button .plus-icon { display:none; }
   .topbar .profile-button { width:36px; height:36px; min-width:36px; cursor:pointer; }
   .desk-nav {
     position:absolute; inset:auto 0 0; display:grid;
@@ -74,8 +72,7 @@
     position:relative; isolation:isolate; overflow:hidden; border-radius:15px;
     padding:0 4% 0 37%; color:#f6f7fb; text-transform:uppercase;
     font-size:clamp(10px,.98vw,13px); font-weight:600;
-    background:radial-gradient(ellipse 75% 180% at 9% 105%,rgb(var(--glow) / .34),transparent 90%),
-      linear-gradient(110deg,#ffffff06,transparent),#191d27;
+    background:linear-gradient(110deg,#ffffff06,transparent),#191d27;
     box-shadow:inset 0 1px #ffffff0c;
   }
   .desk-nav [data-desk-page="games"]   { --glow:173 108 255; --pos:0 100%; }
@@ -85,47 +82,99 @@
   .desk-nav [data-desk-page="bonuses"] { --glow:255 91 80; --pos:0 0; }
   .desk-nav [data-desk-page="profile"] { --glow:255 205 0; --pos:100% 0; }
   .desk-nav button::before {
-    content:""; position:absolute; z-index:-1; left:-3%; top:50%;
-    width:min(43%,var(--tab-size) * 1.28); aspect-ratio:1;
+    content:""; position:absolute; z-index:-1; left:-9%; top:50%; translate:0 -38%;
+    width:min(47%,var(--tab-size) * 1.48); aspect-ratio:1;
     background:url("../assets/icons/desk-arcade.webp?v=2") var(--pos) / 200% 200% no-repeat;
   }
-  .desk-nav [data-desk-page="games"]::before { transform:translateY(-47%) rotate(-12deg); }
+  .desk-nav [data-desk-page="games"]::before { translate:0 -41%; transform:rotate(-12deg); }
   .desk-nav [data-desk-page="cases"]::before {
-    width:min(42%,var(--tab-size) * 1.11); left:-1%; top:0;
+    width:min(45%,var(--tab-size) * 1.17); left:-5%; translate:0 -40%; transform:rotate(25deg);
     background:url("../assets/icons/Cases/dailybox.webp") center / contain no-repeat;
   }
   .desk-nav [data-desk-page="upgrade"]::before {
-    width:min(44%,var(--tab-size) * 1.2); left:-3%; transform:translateY(-49%);
+    width:min(50%,var(--tab-size) * 1.42); translate:0 -44%; transform:rotate(25deg);
     background:url("../assets/icons/light/games/upgrade.webp") center / contain no-repeat;
   }
   .desk-nav [data-desk-page="rocket"]::before {
-    width:50%; left:-7%; aspect-ratio:3/2; transform:translateY(-46%) rotate(-10deg);
+    width:56%; left:-12%; aspect-ratio:3/2; transform:rotate(-10deg);
     background:url("../assets/icons/games/redo-rocket.webp") center / contain no-repeat;
   }
-  .desk-nav [data-desk-page="bonuses"]::before { transform:translateY(-42%) rotate(-10deg); }
-  .desk-nav [data-desk-page="profile"]::before { transform:translateY(-43%) rotate(10deg); }
-  .desk-nav button:hover { background-color:#262b37; }
+  .desk-nav [data-desk-page="bonuses"]::before { transform:rotate(-10deg); }
+  .desk-nav [data-desk-page="profile"]::before { transform:rotate(10deg); }
+  .desk-nav button::after {
+    content:""; position:absolute; z-index:-2; pointer-events:none;
+    left:17%; top:55%; width:90%; height:230%; translate:-50% -50%;
+    background:radial-gradient(closest-side,rgb(var(--glow) / .48),rgb(var(--glow) / .18) 48%,transparent);
+    opacity:.72; transform:scale(.85);
+  }
+  .desk-nav button:hover::after { opacity:1; transform:translateX(11%) scale(1.55); }
+  .desk-nav button[aria-current]::after {
+    background:radial-gradient(closest-side,#fff3,transparent);
+  }
   .desk-nav button[aria-current] {
     color:#11131a;
     background:radial-gradient(ellipse 66% 160% at 0% 100%,#12091355,transparent),
-      linear-gradient(112deg,transparent 10%,#ffffff45 62%,#ffffff0d),rgb(var(--glow));
-    box-shadow:inset 0 1px #ffffff42,0 4px 18px rgb(var(--glow) / .12);
+      linear-gradient(112deg,transparent 10%,#ffffff35 62%,#ffffff0a),rgb(var(--glow));
+    box-shadow:inset 0 1px #ffffff42,0 3px 14px rgb(var(--glow) / .08);
   }
-  @media (prefers-reduced-motion:no-preference) {
-    .desk-nav button::before { transition:translate .24s ease; }
-    .desk-nav button:hover::before { translate:3px -3px; }
+  @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    .desk-nav button::before { transition:transform .34s cubic-bezier(.22,1.4,.4,1); }
+    .desk-nav [data-desk-page="games"]:hover::before { transform:translate(3px,-2px) rotate(3deg); }
+    .desk-nav [data-desk-page="cases"]:hover::before { transform:translate(-3px,4px) rotate(22deg) scale(.96); }
+    .desk-nav [data-desk-page="upgrade"]:hover::before { transform:translate(-5px,3px) rotate(18deg) scale(.9); }
+    .desk-nav [data-desk-page="rocket"]:hover::before { transform:translate(7px,-4px) rotate(-17deg); }
+    .desk-nav [data-desk-page="bonuses"]:hover::before { transform:translate(2px,-4px) rotate(5deg); }
+    .desk-nav [data-desk-page="profile"]:hover::before { transform:translate(2px,-3px) rotate(-3deg); }
+
+    .desk-nav button::after { transition:transform .55s cubic-bezier(.22,.7,.25,1), opacity .42s ease; }
+
+    .desk-gifts { position:absolute; inset:0; pointer-events:none; }
+    .desk-gifts i {
+      position:absolute; left:18%; top:48%; width:10%; aspect-ratio:1;
+      translate:-50% -50%; opacity:0; background:center / contain no-repeat;
+    }
+    .desk-gifts i:first-child {
+      background-image:url("../catalog_export/Gift_5170233102089322756/base.webp");
+      --x:88%; --y:calc(var(--tab-size) * -.29); --turn:-18deg;
+    }
+    .desk-gifts i:nth-child(2) {
+      background-image:url("../catalog_export/Gift_5170250947678437525/base.webp");
+      --x:185%; --y:calc(var(--tab-size) * -.16); --turn:14deg; --delay:70ms;
+    }
+    .desk-gifts i:last-child {
+      background-image:url("../catalog_export/Gift_5170144170496491616/base.webp");
+      --x:245%; --y:calc(var(--tab-size) * .17); --turn:17deg; --delay:140ms;
+    }
+    .desk-nav [data-desk-page="upgrade"] i:first-child {
+      background-image:url("../catalog_export/Gift_5170145012310081615/base.webp");
+    }
+    .desk-nav [data-desk-page="upgrade"] i:nth-child(2) {
+      background-image:url("../catalog_export/Gift_5170521118301225164/base.webp");
+      --x:151%; --y:calc(var(--tab-size) * -.05);
+    }
+    .desk-nav [data-desk-page="upgrade"] i:last-child {
+      background-image:url("../catalog_export/Gift_5168043875654172773/base.webp");
+      --x:195%; --y:calc(var(--tab-size) * .28); --turn:9deg;
+    }
+    .desk-nav button:hover .desk-gifts i { animation:desk-unbox 1s ease-out var(--delay,0s); }
+    @keyframes desk-unbox {
+      0% { opacity:0; transform:translate(0,0) rotate(0) scale(.2); }
+      16% { opacity:1; }
+      55% { opacity:1; transform:translate(var(--x),var(--y)) rotate(var(--turn)) scale(1.09); animation-timing-function:ease-in; }
+      100% { opacity:0; transform:translate(calc(var(--x) + 30%),calc(var(--y) + 48%)) rotate(calc(var(--turn) * 2)) scale(.7); }
+    }
   }
   @media (max-width:1080px) {
-    .screen .topbar { gap:14px; padding-inline:16px 10px; --bar-top:10px; --bar-height:54px; --tab-size:52px; }
+    .screen .topbar { padding-inline:16px 10px; --bar-top:10px; --bar-height:54px; --tab-size:52px; }
     .desk-nav button { font-size:clamp(9px,1.05vw,11px); }
-    .desk-links { gap:10px; }
+    .desk-links { margin-left:8px; gap:10px; }
     .desk-sound { margin-left:-4px; }
     .desk-links > button { font-size:12px; gap:4px; }
     .desk-links > button svg { width:15px; height:15px; }
     .topbar .topbar-actions { gap:6px; max-width:min(336px,100% - 510px); }
     .topbar .balance-chip { padding-inline:7px; gap:4px; }
     .topbar .balance-chip__amount { font-size:12px; }
-    .topbar .deposit-button { padding-inline:9px; gap:5px; font-size:10px; }
+    .topbar .deposit-button { padding-inline:10px; font-size:10px; }
   }
   .desk-faq { width:min(480px,94vw); }
   .desk-faq details { background:#10131b; border-radius:14px; padding:0 16px; margin-top:8px; }
