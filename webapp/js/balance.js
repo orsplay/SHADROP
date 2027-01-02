@@ -165,6 +165,7 @@
         const response = await fetch(endpoint,{
             method:"POST", cache:"no-store",redirect:"error",credentials:"omit",
             headers:{"Content-Type":"application/json"},
+            priority:payload.cmd?.action==="rocket"&&payload.cmd.mode==="cash"?"high":"auto",
             body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
         });
         if(response.status===451){window.denyRegion();throw Error('region')}

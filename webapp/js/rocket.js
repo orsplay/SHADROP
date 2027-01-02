@@ -566,10 +566,15 @@ window.initRocket = function(root) {
   }
   function cashLabel(x){
     const value=Math.floor(state.mine.thirds*Math.min(x,state.mine.auto)/100);
-    const key=value+"-"+currency.code;
-    if(action.firstElementChild?.dataset.cash===key)return;
-    const sum=money(value);sum.dataset.cash=key;
-    action.replaceChildren("Забрать ",sum);
+    // Keep the tap target alive while the payout changes under the pointer.
+    const sum=action.firstElementChild;
+    if(sum?.dataset.cash===currency.code){
+      const amount=sum.firstElementChild;
+      if(Number(amount.dataset.money)!==value/3)currency.bind(amount,value/3);
+      return;
+    }
+    const label=money(value);label.dataset.cash=currency.code;
+    action.replaceChildren("Забрать ",label);
   }
   function updatePhase(){
     const next=!state?"":state.finish?"crash":clock()<state.start?"wait":"fly";
@@ -649,17 +654,28 @@ window.initRocket = function(root) {
     const guest=!wallet.getUser();
     if(guest&&mode!=="state")return;
     busy=mode!=="state";
-    if(busy){warning="";paint()}
+    const sent=performance.now(),round=state?.rid;
     try{
-      const data=guest?await watchRound():await wallet.request({action:"rocket",mode,round:state?.rid,inventory:needItems?"yes":undefined,...params});
+      const response=guest?watchRound():wallet.request({action:"rocket",mode,round,inventory:needItems?"yes":undefined,...params});
+      if(busy){warning="";paint()}
+      const data=await response;
       if(!data.rid)throw Error("unavailable");
-      if(id===serial)accept(data);
+      if(id===serial){
+        accept(data);
+        if(mode==="cash"&&data.rid===round&&data.mine?.result==="lost"){
+          warning="К моменту обработки вывода полёт уже завершился.";
+        }
+      }
     }catch(e){
       if(id===serial){offline=true;warning=e.message==="closed"?"Режим недоступен":busy?"Проверяем статус операции…":""}
     }finally{
       if(id===serial){
         busy=false;paint();
-        if(active)timer=setTimeout(()=>poll(),offline?1800:phase==="fly"?350:850);
+        // Include transit time in the interval while a manual cashout is possible.
+        let delay=offline?1800:phase==="fly"?350:850;
+        if(!offline&&flyingBet())delay=Math.max(80,230-(performance.now()-sent));
+        if(!offline&&phase==="wait"&&state.mine)delay=Math.min(delay,Math.max(80,state.start-clock()));
+        if(active)timer=setTimeout(()=>poll(),delay);
       }
     }
   }
