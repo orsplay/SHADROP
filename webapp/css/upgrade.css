@@ -426,7 +426,7 @@
     color: #000000;
     font-family: var(--button);
     font-size: 16px;
-    font-weight: 600;
+    font-weight: var(--primary-action-weight);
 }
 
 .upgrade-page :is(.upgrade-submit,.choose-stake):disabled,
@@ -1947,6 +1947,7 @@
 #upgradePageContainer .upgrade-pick.cash-pick {min-width:max-content;padding-inline:7px}
 .upgrade-pick.cash-pick span {display:flex;align-items:center;justify-content:center;gap:3px;margin-bottom:3px;font:750 13px Onest,sans-serif}
 #upgradePageContainer .upgrade-pick.cash-pick img {width:15px;height:15px}
+.upgrade-pick > b { font:inherit; }
 .upgrade-pick[aria-pressed=true] {
     border-color:var(--rarity-color);
     background:color-mix(in srgb,var(--rarity-color) 24%,#151720);

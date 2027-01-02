@@ -40,3 +40,15 @@ button.game-setting{display:flex;align-items:center;justify-content:space-betwee
 .game-help .game-round:active{background:#242b3a}
 .game-help .game-round:hover,.game-help .game-round:focus-visible{outline:none;box-shadow:none;background:#242b3a}
 .game-help .game-history-link[hidden]{display:none}
+
+.game-help section>b:first-child{margin-top:0}
+.game-modes button{border:0;border-radius:24px;padding:12px 8px;cursor:pointer;font:700 14px Onest,sans-serif;background:transparent;color:#bec6d6}
+.game-help .game-check,.game-modes button[aria-pressed=true]{background:#ffcd00;color:#11141b}
+.game-help .game-check{cursor:pointer;border:0;border-radius:24px;padding:12px 8px;font-size:15px;width:100%;margin:12px 0 4px;min-height:46px}
+.game-help p.checked{color:#49db99}
+.game-modes{display:grid;grid-template-columns:3fr 2fr;background:#10131b;border-radius:26px;padding:4px}
+.game-help details section .game-code{padding:0}
+.game-help details section .game-code+b{border-top:1px solid #252b38;padding-top:12px}
+.game-help details summary{text-align:center;padding:8px;font:650 14px Onest,sans-serif}
+.game-tools button[data-game-tool=info] svg{stroke-width:3}
+@media(max-width:400px){.cx-bar .game-tools button[data-game-tool]{width:30px;height:30px}.cx-bar .cx-count button{font-size:11px}}

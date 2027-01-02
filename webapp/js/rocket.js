@@ -251,13 +251,11 @@ window.initRocket = function(root) {
     thirds=spendable(thirds);
     amount.value=thirds?amountLabel().replace(/\s/g,""):"";
   }
-  const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("");
-  const hash=async seed=>hex(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(seed))));
   const funds=()=>state?.funds??Math.round(wallet.getBalance()*3);
   const fromInput=n=>Math.floor(currency.raw(n)*3+1e-6);
   let state,received=0,active=false,busy=false,offline=false,serial=0,timer,frame,idle=false;
   let gifts=[],useGift=false,selected=null,thirds=0,phase="",lastHistory,warning="",needItems=true;
-  const commits=new Map();
+  const commits=GameTools.rocketCommits;
   const clock=()=>state.now+performance.now()-received;
   const currentX=()=>Math.min(10000,Math.floor(100*Math.exp((clock()-state.start)/9000)));
   const gift=()=>gifts.find(g=>g.id===selected);
@@ -289,18 +287,8 @@ window.initRocket = function(root) {
     return el;
   }
   function guide(){
-    const d=sheet("Как играть");
-    for(const [name,desc] of [
-      ["До старта","За 10 секунд поставь сумму или один подарок. Лимит от 1 до 1 000 звёзд. До взлёта ставку можно отменить и поставить заново."],
-      ["В полёте","Нажми «Забрать» до взрыва. Сервер учитывает время обработки запроса. При совпадении с точкой взрыва ставка проигрывает."],
-      ["Следующий раунд","Во время полёта можно заранее поставить на следующий. Сумма или подарок резервируются сразу. Ставка сохранится после выхода, до взлёта её можно убрать."],
-      ["Автовывод","Работает и с закрытым приложением. Если ракета проходит ×100, сервер забирает выигрыш автоматически."],
-      ["Выигрыш","За подарок возвращаем сам подарок и разницу на баланс. Зачисляем третями звезды, остаток переносим на следующую выплату. Теоретический RTP 98%."]
-    ]){
-      const section=add(d,"section");
-      add(section,"b",name);add(section,"p",desc);
-    }
-    d.showModal();
+    dialog?.close();
+    dialog=GameTools.rules("rocket");
   }
   function metric(grid,label,value){
     const cell=add(grid,"div");
@@ -343,62 +331,10 @@ window.initRocket = function(root) {
     d.showModal();
     load();
   }
-  function myRounds(d){
-    add(d,"b","Мои раунды");
-    const recent=add(d,"div");recent.className="rk-recent";
-    const more=add(d,"button");more.className="rk-more";
-    let before;
-    async function loadPage(){
-      more.disabled=true;more.textContent="Загружаем…";
-      try{
-        const {history}=await wallet.request({action:"rocket",mode:"history",before});
-        if(!d.open)return;
-        const rows=history.filter(r=>r.mine===true);
-        for(const r of rows.slice(0,24)){
-          const button=add(recent,"button","№"+r.id);
-          add(button,"b",multi(r.x));
-          button.onclick=()=>proof(r);
-          before=r.id;
-        }
-        if(!recent.childElementCount)add(d,"p","Здесь появятся завершённые раунды с твоими ставками.");
-        if(rows.length<=24)more.remove();
-        else more.textContent="Показать ещё";
-      }catch{more.textContent="Повторить загрузку"}
-      finally{more.disabled=false}
-    }
-    more.onclick=loadPage;
-    loadPage();
-  }
   function proof(record){
     if(record&&record.mine!==true)return;
-    const d=sheet("Честная игра");
-    if(!wallet.getUser())add(d,"p","Войди, чтобы посмотреть свои раунды.");
-    const rounds=record?[record]:[state,state?.next].filter(r=>r?.mine&&!r.finish);
-    for(const r of rounds){
-      const box=add(d,"section");
-      const title=add(box,"b",(r===state?.next?"Следующий раунд №":"Раунд №")+(r.id||r.rid));
-      add(box,"p","Хеш SHA-256");
-      GameTools.copyField(box,"Хеш",r.commitment);
-      if(!r.seed)continue;
-      add(box,"p","Сид");
-      GameTools.copyField(box,"Сид",r.seed);
-      const raw=Math.ceil(98*4294967296/(4294967296-parseInt(r.seed.slice(0,8),16)));
-      const prior=commits.get(r.id);
-      hash(r.seed).then(h=>{
-        const ok=h===r.commitment&&(!prior||prior===h)&&Math.max(100,Math.min(10000,raw))===r.x&&r.capped===(raw>10000);
-        title.append(" · "+multi(r.x)+" · "+(ok?(prior?"Проверен":"Расчёт совпал, хеш до старта не получен"):"Данные не совпали"));
-      }).catch(()=>title.append(" · Проверка недоступна"));
-    }
-    const details=add(d,"details");
-    add(details,"summary","Как проверить раунд");
-    add(details,"p","Скопируй хеш до старта. После полёта выбери свой раунд. Сравним хеш сида с сохранённым и пересчитаем результат.");
-    add(details,"p","Первые 8 знаков сида читаем как шестнадцатеричное число и делим на 2³². Затем 98 делим на единицу минус полученную долю и округляем вверх. Это сотые доли множителя. Ниже ×1 — мгновенный взрыв, выше ×100 — автовывод.");
-    d.showModal();
-    if(record){
-      const back=add(d,"button","К моим раундам");back.className="rk-more";
-      back.onclick=()=>proof();
-    }
-    else if(wallet.getUser())myRounds(d);
+    dialog?.close();
+    dialog=GameTools.rocketFair(record,[state,state?.next].filter(r=>r?.mine&&!r.finish));
   }
   function inventory(items=gifts){
     const list=edit("[data-gifts]");

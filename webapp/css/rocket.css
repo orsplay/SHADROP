@@ -148,7 +148,7 @@
 .rk-editor [data-auto]:checked{background:var(--gold)}
 .rk-editor [data-auto]:checked::before{background:#181b24;transform:translateX(18px)}
 .rk .rk-action{display:flex;align-items:center;justify-content:center;gap:8px;height:53px;background:var(--gold);color:#110f06;border-radius:30px}
-.rk .rk-action,.rk-sheet .rk-confirm{font:600 16px "Science Gothic",sans-serif}
+.rk .rk-action,.rk-sheet .rk-confirm{font:var(--primary-action-weight) 16px "Science Gothic",sans-serif}
 .rk .rk-action.rk-stake,.rk-sheet .rk-confirm{
   text-transform:uppercase;
   border:1px solid #e8ba00;border-radius:999px;background:#ffcd00;color:#000;
@@ -173,9 +173,7 @@
 .rk-reward{position:fixed;pointer-events:none;z-index:30;background:#102b2e;color:#73ffbd;display:flex;align-items:center;gap:7px;max-width:84vw;padding:10px 16px;border-radius:24px;box-shadow:0 6px 26px #011b2a80,0 0 28px #32edab30;font:750 17px Onest,sans-serif}
 .rk-reward .pf-star,.rk-metrics .pf-star{width:18px;height:18px;vertical-align:middle}
 .rk-reward .sd-number,.rk-metrics .sd-number{white-space:nowrap}
-.rk-recent{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:7px;margin-top:10px}
-.rk-sheet .rk-recent button,.rk-sheet .rk-more{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px;border:0;border-radius:12px;background:#232837;color:#bbc4d7;font:600 14px Onest,sans-serif;cursor:pointer}
-.rk-sheet .rk-recent button b{color:#fff;font:700 13px Unbounded,sans-serif;margin:0}
+.rk-sheet .rk-more{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px;border:0;border-radius:12px;background:#232837;color:#bbc4d7;font:600 14px Onest,sans-serif;cursor:pointer}
 .rk-sheet>.pf-grid{grid-template-columns:142px;justify-content:center}
 .rk-sheet .upgrade-item-price b{margin:0}
 .rk-sheet .pf-grid+p{margin:14px 0 18px;font-size:14px;line-height:1.45}

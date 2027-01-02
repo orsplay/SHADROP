@@ -45,26 +45,6 @@
     }
     field("Итог игры",total(e.thirds-e.cost));
     d.showModal();
-    if(mode==="rocket")return;
-    add("h3",(mode==="upgrade"?"Апгрейд":"Кейсы")+" · За всё время");
-    const note=add("p","Загружаем статистику…");
-    async function summary(){
-      try{
-        const data=await window.ShadropBalance.request({action:"wallet",filter:"games",summary:mode});
-        if(!d.open)return;
-        if(!Number.isFinite(data.games))throw Error();
-        note.remove();
-        field("Завершено игр",data.games);
-        field(mode==="cases"?"В плюсе":"Выигрышей",data.wins);
-        field("Макс. выигрыш",data.best==null?"—":money(data.best/3));
-        field("Общий результат",total(data.net));
-      }catch{
-        note.textContent="Не удалось загрузить статистику.";
-        const retry=add("button","Повторить");
-        retry.onclick=()=>{retry.remove();note.textContent="Загружаем…";summary()};
-      }
-    }
-    summary();
   }
   function line(e) {
     const row = document.createElement("article");

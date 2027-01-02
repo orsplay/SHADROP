@@ -1779,3 +1779,7 @@ dialog.sd-documents{--gap:max(16px,var(--telegram-space,0px),calc(var(--tg-safe-
   .sd-footer-about {grid-column:1/3}
   .sd-footer small {justify-self:end}
 }
+
+/* Основные жёлтые кнопки SHADROP — как «Улучшить». */
+:root { --primary-action-weight: 600; }
+button.primary-action { font-weight: var(--primary-action-weight); }
