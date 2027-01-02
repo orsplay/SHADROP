@@ -7,11 +7,69 @@
   };
   const statuses = {pending:"Ожидает", processing:"В работе", paid:"Выполнено", rejected:"Отклонено", cancelled:"Отменено"};
   const date = new Intl.DateTimeFormat("ru-RU",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+  function gameDetails(e,name) {
+    const d=GameTools.sheet(name);
+    d.classList.add("history-detail");
+    const mode=e.mode || (e.kind==="upgrade"?"upgrade":e.kind==="rocket"?"rocket":"cases");
+    const {money}=window.ShadropWallet;
+    const info=e.details||{};
+    const factor=x=>"×"+String(x/100).replace(".",",");
+    const total=n=>money(n/3,n>0?"+":"");
+    function add(tag,content) {
+      const node=document.createElement(tag);
+      if(content!=null)node.append(content);
+      d.append(node);
+      return node;
+    }
+    function field(label,value) {
+      const row=add("div");
+      row.className="history-fact";
+      const result=document.createElement("strong");
+      result.append(value);
+      row.append(label,result);
+    }
+    add("p",date.format(new Date(e.created_at)));
+    if(info.round)field("Раунд","№"+info.round);
+    if(info.quantity)field("Открыто кейсов",info.quantity);
+    field(mode==="cases"?"Стоимость":"Ставка",money(e.cost/3));
+    if(mode==="rocket"){
+      if(e.title)field("Подарок",e.title);
+      field("Результат",e.status==="lost"?"Проигрыш":info.result==="auto"?"Автовывод":"Ручной вывод");
+      if(info.paid)field("Множитель",factor(info.paid));
+      if(info.paid&&e.title)field("Возврат",e.title);
+      field("На баланс",money(info.credit/3));
+    }else{
+      if(mode==="upgrade"&&info.target)field("Цель",e.title||money(info.target/3));
+      if(mode==="cases"&&e.title)field("Призы",e.title);
+      field("Выигрыш",money(e.thirds/3));
+    }
+    field("Итог игры",total(e.thirds-e.cost));
+    add("h3",({rocket:"Ракета",upgrade:"Апгрейд",cases:"Кейсы"})[mode]+" · За всё время");
+    const note=add("p","Загружаем статистику…");
+    async function summary(){
+      try{
+        const data=await window.ShadropBalance.request({action:"wallet",filter:"games",summary:mode});
+        if(!d.open)return;
+        if(!Number.isFinite(data.games))throw Error();
+        note.remove();
+        field("Завершено игр",data.games);
+        field(mode==="cases"?"В плюсе":"Выигрышей",data.wins);
+        field(mode==="rocket"?"Рекорд вывода":"Макс. выигрыш",data.best==null?"—":mode==="rocket"?factor(data.best):money(data.best/3));
+        field("Общий результат",total(data.net));
+      }catch{
+        note.textContent="Не удалось загрузить статистику.";
+        const retry=add("button","Повторить");
+        retry.onclick=()=>{retry.remove();note.textContent="Загружаем…";summary()};
+      }
+    }
+    d.showModal();
+    summary();
+  }
   function line(e) {
     const row = document.createElement("article");
     row.className = "history-row";
     row.innerHTML = '<i aria-hidden="true"></i><div><b></b><small></small><time></time></div><strong></strong>';
-    const game = e.category === "games", upgrade = e.kind === "upgrade";
+    const game = e.category === "games", upgrade = e.kind === "upgrade", rocket = e.kind === "rocket";
     const pending = !game && e.status !== "paid";
     const gift = /^(gift|nft)_/.test(e.kind);
     const positive = game ? e.thirds > e.cost : e.thirds > 0;
@@ -29,17 +87,25 @@
     if(game){
       const image = new Image();
       image.alt = "";
-      image.src = upgrade ? "assets/icons/light/games/upgrade.webp" : box?.image || "assets/icons/light/games/cases.webp";
+      image.src = rocket ? "assets/icons/games/redo-rocket.png" : upgrade ? "assets/icons/light/games/upgrade.webp" : box?.image || "assets/icons/light/games/cases.webp";
       row.querySelector("i").replaceChildren(image);
     }
     row.querySelector("b").textContent = game
-      ? upgrade ? "Апгрейд" : "Кейс · " + (box?.name || e.kind)
+      ? rocket ? "Ракета" : upgrade ? "Апгрейд" : "Кейс · " + (box?.name || e.kind)
       : names[e.kind] || (e.category === "out" ? "Вывод" : e.category === "in" ? "Пополнение" : "Операция");
     const detail = row.querySelector("small");
     const amount = row.querySelector("strong");
     const {money} = window.ShadropWallet;
     if (game) {
-      detail.append(upgrade ? (e.status === "won" ? "Выигрыш" : "Проигрыш") : "Открытие", " · Ставка ", money(e.cost/3));
+      row.setAttribute("role","button");
+      row.setAttribute("aria-haspopup","dialog");
+      row.tabIndex=0;
+      row.onclick=()=>gameDetails(e,row.querySelector("b").textContent);
+      row.onkeydown=event=>{
+        if(event.key==="Enter"||event.key===" "){event.preventDefault();row.click()}
+      };
+      detail.append(rocket || upgrade ? (e.status === "won" ? "Выигрыш" : "Проигрыш") : "Открытие", " · Ставка ", money(e.cost/3));
+      if (rocket && e.details?.paid) detail.append(" · ×"+String(e.details.paid/100).replace(".",","));
       if (e.title && e.status !== "lost") detail.append(" · " + e.title);
       const net = e.thirds - e.cost;
       amount.append(money(Math.abs(net)/3,net > 0 ? "+" : net < 0 ? "−" : ""));
@@ -65,38 +131,10 @@
     const wallet = window.ShadropBalance;
     const panel = find(".wallet-panel");
     let filter = "all", cursor, serial = 0;
-    const rocket = find(".history-rocket");
-    let statsRequest = 0;
-    async function loadStats() {
-      const id = ++statsRequest;
-      rocket.hidden = filter !== "games";
-      if (rocket.hidden) return;
-      const retry = find("[data-retry]");
-      retry.hidden = true;
-      find(".history-rocket dl").hidden = false;
-      for (const cell of rocket.querySelectorAll("dd")) cell.textContent = "…";
-      try {
-        const data = await wallet.request({action:"rocket",mode:"stats"});
-        if (id !== statsRequest || !page.isConnected) return;
-        if (!Number.isFinite(data.games)) throw Error();
-        const net = find("[data-net]");
-        net.dataset.tone = data.net > 0 ? "plus" : data.net < 0 ? "minus" : "neutral";
-        net.replaceChildren(window.ShadropWallet.money(data.net/3,data.net>0?"+":""));
-        find("[data-best]").textContent = data.best ? "×"+String(data.best/100).replace(".",",") : "—";
-        find("[data-games]").textContent = data.games;
-        find("[data-wins]").textContent = data.wins;
-      } catch {
-        if (id !== statsRequest) return;
-        find(".history-rocket dl").hidden = true;
-        retry.hidden = false;
-      }
-    }
-    find("[data-retry]").onclick = loadStats;
     async function load(reset) {
       const id = ++serial;
       if (reset) {
         cursor = null;
-        loadStats();
         list.replaceChildren();
         for (const b of page.querySelectorAll("[data-filter]")) b.setAttribute("aria-pressed",b.dataset.filter === filter);
       }
@@ -108,7 +146,7 @@
         const batch = entries.slice(0,20);
         list.append(...batch.map(line));
         cursor = batch.at(-1);
-        note.textContent = list.childElementCount ? "" : {all:"Операций пока нет",in:"Пополнений пока нет",out:"Выводов пока нет",games:""}[filter];
+        note.textContent = list.childElementCount ? "" : {all:"Операций пока нет",in:"Пополнений пока нет",out:"Выводов пока нет",games:"Игр пока нет"}[filter];
         more.textContent = "Показать ещё";
         more.hidden = entries.length <= 20;
       } catch {
