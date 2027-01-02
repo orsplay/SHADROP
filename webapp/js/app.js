@@ -38,6 +38,7 @@ const navIndicator = document.getElementById('navIndicator');
 
 const labels = {
   games: 'Игры',
+  pass: 'Пасс',
   rocket: 'Ракета',
   cases: 'Кейсы',
   case: 'Кейс',
@@ -63,12 +64,12 @@ homeLogo.onclick = event => {
 };
 const desktopLinks = document.querySelector(".desk-links");
 const desktopPages = document.querySelectorAll("[data-desk-page]");
+function openGamePage(page) {
+  if (page === "rocket" || page === "upgrade") setActive(navItems[0], page);
+  else Array.from(navItems).find(item => item.dataset.page === page)?.click();
+}
 for (const button of desktopPages) {
-  button.onclick = () => {
-    const page = button.dataset.deskPage;
-    if (page === "rocket") setActive(navItems[0], page);
-    else nav.querySelector('[data-page="' + page + '"]').click();
-  };
+  button.onclick = () => openGamePage(button.dataset.deskPage);
 }
 desktopLinks.querySelector("[data-desk-faq]").onclick = () => {
   const panel = GameTools.sheet("Частые вопросы");
@@ -291,17 +292,7 @@ window.closeShadropCase = function () {
    ОТКРЫТИЕ АПГРЕЙДА
 ======================================== */
 
-window.openShadropUpgrade = function () {
-  const upgradeTab = document.querySelector(
-    '.nav-item[data-page="upgrade"]'
-  );
-
-  if (upgradeTab) {
-    setActive(upgradeTab);
-  } else {
-    showSelectedPage('upgrade');
-  }
-};
+window.openShadropUpgrade = () => openGamePage("upgrade");
 
 
 /* ========================================
@@ -400,7 +391,7 @@ let pendingGift = null;
 window.openGiftUpgrade = gift => {
   if(!window.ShadropProfileData.state.items.includes(gift))return;
   pendingGift = gift;
-  document.querySelector('.nav-item[data-page="upgrade"]').click();
+  window.openShadropUpgrade();
 };
 
 let navigationId = 0;
@@ -524,6 +515,8 @@ async function renderSelectedPage(page) {
 
   const rocket=getPageContainer("rocketPageContainer");
   rocket.hidden=page!=="rocket";
+  const pass=getPageContainer("passPageContainer");
+  pass.hidden=page!=="pass";
   const bonuses=getPageContainer("bonusesPageContainer");
   bonuses.hidden=page!=="bonuses";
   if(!bonuses.hidden)window.showBonuses(bonuses);
@@ -542,6 +535,12 @@ async function renderSelectedPage(page) {
   /* ========================================
      ПРОФИЛЬ
   ======================================== */
+
+if (page === 'pass') {
+  window.showPass(pass);
+  window.scrollTo(0,0);
+  return;
+}
 
 if (page === 'rocket') {
   window.GameTools?.enable();

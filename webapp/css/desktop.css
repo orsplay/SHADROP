@@ -1,5 +1,5 @@
 @media (min-width:860px) and (pointer:fine) {
-  .screen:has(> .sd-home:not([hidden]), > :is(#rocketPageContainer,#casesPageContainer,#casePageContainer,#upgradePageContainer,#profilePageContainer,#bonusesPageContainer):not([hidden])) {
+  .screen:has(> .sd-home:not([hidden]), > :is(#rocketPageContainer,#casesPageContainer,#casePageContainer,#upgradePageContainer,#profilePageContainer,#passPageContainer,#bonusesPageContainer):not([hidden])) {
     width:calc(100% - 32px); max-width:1280px;
     padding: calc(var(--header-height,156px) + 16px) 0 48px;
   }
@@ -81,7 +81,7 @@
   .desk-nav [data-desk-page="upgrade"] { --glow:30 239 203; }
   .desk-nav [data-desk-page="rocket"]  { --glow:116 140 255; }
   .desk-nav [data-desk-page="bonuses"] { --glow:255 91 144; --pos:0 0; }
-  .desk-nav [data-desk-page="profile"] { --glow:255 196 33; --pos:100% 0; }
+  .desk-nav [data-desk-page="pass"]    { --glow:255 196 33; }
   .desk-nav button::before {
     content:""; position:absolute; z-index:-1; left:-9%; top:50%; translate:0 -38%;
     width:min(47%,var(--tab-size) * 1.48); aspect-ratio:1;
@@ -101,7 +101,10 @@
     background:url("../assets/icons/games/redo-rocket.webp") center / contain no-repeat;
   }
   .desk-nav [data-desk-page="bonuses"]::before { transform:rotate(-10deg); }
-  .desk-nav [data-desk-page="profile"]::before { transform:rotate(10deg); }
+  .desk-nav [data-desk-page="pass"]::before {
+    width:46%; left:-6%; aspect-ratio:1.55; translate:0 -43%; transform:rotate(-19deg);
+    background:url("../assets/icons/pass.svg") center / contain no-repeat;
+  }
   .desk-nav button::after {
     content:""; position:absolute; z-index:-2; pointer-events:none;
     left:17%; top:55%; width:90%; height:230%; translate:-50% -50%;
@@ -124,7 +127,7 @@
     .desk-nav [data-desk-page="upgrade"]:hover::before { transform:translate(-5px,3px) rotate(18deg) scale(.9); }
     .desk-nav [data-desk-page="rocket"]:hover::before { transform:translate(7px,-4px) rotate(-17deg); }
     .desk-nav [data-desk-page="bonuses"]:hover::before { transform:translate(2px,-4px) rotate(5deg); }
-    .desk-nav [data-desk-page="profile"]:hover::before { transform:translate(2px,-3px) rotate(-3deg); }
+    .desk-nav [data-desk-page="pass"]:hover::before { transform:translate(3px,-4px) rotate(-10deg); }
 
     .desk-nav button:hover::after { opacity:1; transform:translateX(11%) scale(1.55); }
     .desk-nav button::after { transition:transform .55s cubic-bezier(.22,.7,.25,1), opacity .42s ease; }

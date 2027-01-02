@@ -455,7 +455,7 @@
       if(route==="cases" && ["ice","anime"].includes(row.dataset.task))return window.openShadropCase(row.dataset.task);
       if(route==="invite")invite();
       else if(route==="wallet")window.ShadropWallet.open(true);
-      else document.querySelector('.nav-item[data-page="'+route+'"]')?.click();
+      else openGamePage(route);
     };
   }
 
