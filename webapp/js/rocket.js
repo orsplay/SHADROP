@@ -1,5 +1,5 @@
 // Logical height 600. Flight time follows the round clock (× = exp(t / 9)).
-function rocketFrame(c, ship, paw, time, burst = -1, reduced = false) {
+function rocketFrame(c, ship, paw, time, burst = -1, reduced = false, desktop = false) {
   const {sin,cos,PI,exp}=Math, tau=2*PI;
   const rand=i=>Math.abs(sin(i*173.216)*3421.3)%1;
   const disc=(x,y,r,color)=>{
@@ -35,11 +35,12 @@ function rocketFrame(c, ship, paw, time, burst = -1, reduced = false) {
     }
     c.globalAlpha=1;
   }
-  const start=Math.max(210,w*.28), parked=Math.min(1.05,w/720);
+  const start=desktop?w*.21:Math.max(210,w*.28);
+  const parked=desktop?Math.min(.94,w/1160):Math.min(1.05,w/720);
   const scale=(parked+(Math.min(1.46,w/764)-parked)*boost)*(1+.026*speed*sin(phase*.56));
   const x=start+(w*.71-start)*boost-13*sin(PI*clamp(t/.3))
     +speed*(w*.014*sin(phase*.56)+2*sin(47*t));
-  const y=372-118*boost-42*ease(t/.58)*(1-boost)
+  const y=254+((desktop?212:118)-42*ease(t/.58))*(1-boost)
     -speed*(32*surge+2*sin(41*t));
   c.translate(x,y);
   if(burst<.09){
@@ -161,7 +162,10 @@ window.initRocket = function(root) {
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const field=$(".rk-space"),history=$(".rk-history"),action=$(".rk-action");
   const editor=$("template[data-editor]").content.firstElementChild,edit=sel=>editor.querySelector(sel);
-  const amount=edit(".wc-field input"),auto=edit("[data-auto]"),target=edit(".rk-x input"),slider=edit(".rk-slider");
+  const desktop=matchMedia("(min-width:860px) and (pointer:fine)");
+  const dock=$(".rk-dock"),ring=$(".rk-readout circle:last-child"),bar=$(".rk-time");
+  GameTools.mount($(".rk-sound"),null,["sound"]);
+  const amount=edit(".wc-field input"),auto=edit("[data-auto]"),target=edit(".rk-x input");
   const submit=edit(".rk-confirm"),status=$("[role=status]"),quick=[];
   const num=el=>Number(el.value.trim().replace(",","."));
   const text=n=>String(n).replace(".",",");
@@ -280,18 +284,21 @@ window.initRocket = function(root) {
     }
     else if(state)myRounds(d);
   }
-  function inventory(){
+  function inventory(items=gifts){
     const list=edit("[data-gifts]");
-    list.replaceChildren();
-    // The same gift becomes selectable again as soon as the server returns it.
-    for(const g of gifts){
-      const el=document.createElement("button"),img=new Image();
-      img.src=g.image;img.alt=g.name;img.loading="lazy";
-      el.append(img,money(g.price*3));el.title=g.name;
-      el.setAttribute("aria-pressed",selected===g.id);
-      el.onclick=()=>{selected=g.id;warning="";paint()};
-      list.append(el);
-    }
+    const owned=new Map(ShadropProfileData.state.availableItems.map(g=>[String(g.id),g]));
+    // Rocket determines eligibility and stake value. The profile supplies collection metadata.
+    gifts=items.map(item=>{
+      const profile=owned.get(String(item.id));
+      const tier=ShadropGifts.getRarityInfo(item.price);
+      return {...item,type:profile?.type,collection:profile?.collection,rarity:tier.key,rarity_color:tier.color};
+    });
+    list.replaceChildren(...gifts.map(g=>{
+      const card=ShadropInventory.card(g,()=>{selected=g.id;warning="";paint()});
+      card.dataset.itemId=g.id;
+      card.setAttribute("aria-pressed",selected===g.id);
+      return card;
+    }));
     if(!gifts.length)add(list,"span","Нет доступных подарков").dataset.empty="";
   }
   let lastPlayers="",liveRows=[],lastX=0;
@@ -305,6 +312,10 @@ window.initRocket = function(root) {
     const rows=document.createDocumentFragment();
     const pinned=add(rows,"div");pinned.className="rk-pinned";
     const players=state.players.slice();
+    const total=players.reduce((sum,p)=>sum+p.stake,0);
+    // The round API lists at most 60 players. Totals at the limit are lower bounds.
+    const capped=players.length>=60;
+    $("[data-bank]").replaceChildren(players.length+(capped?"+":"")+" · Банк "+(capped?"≥ ":""),money(total));
     if(queued&&!queued.result){
       const user=wallet.getUser();
       const me=players.find(p=>p.me);
@@ -383,6 +394,10 @@ window.initRocket = function(root) {
   }
   function showEditor(mode){
     useGift=mode==="gift";
+    if(desktop.matches){
+      (useGift?edit("[data-item-id]"):amount)?.focus();
+      return;
+    }
     const d=sheet(useGift?"Выберите подарок":"Введите сумму");
     d.classList.add("rk-bet-dialog");
     d.dataset.stake=intent();
@@ -411,15 +426,26 @@ window.initRocket = function(root) {
       button.disabled=locked||units>funds();
       button.setAttribute("aria-pressed",!useGift&&units===thirds);
     }
-    if(!dialog?.open||!dialog.contains(editor))return;
-    const title=useGift?"Выберите подарок":"Введите сумму";
-    dialog.querySelector("h2").textContent=title;
-    dialog.setAttribute("aria-label",title);
+    if(desktop.matches){
+      for(const button of editor.querySelectorAll("[data-scale]")){
+        const value=scaled(button);
+        button.disabled=locked||value<3||value>3000||value>funds();
+      }
+      for(const button of editor.querySelectorAll("[data-factor]")){
+        button.disabled=!auto.checked;
+        button.setAttribute("aria-pressed",auto.checked&&num(target)===Number(button.dataset.factor));
+      }
+    }else{
+      if(!dialog?.open||!dialog.contains(editor))return;
+      const title=useGift?"Выберите подарок":"Введите сумму";
+      dialog.querySelector("h2").textContent=title;
+      dialog.setAttribute("aria-label",title);
+    }
     editor.querySelectorAll("[data-mode]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.mode===mode));
-    edit('[data-mode="funds"]').textContent=currency.name;
+    edit('[data-mode="funds"]').textContent=desktop.matches?"Баланс":currency.name;
     edit("[data-cash]").hidden=useGift;
     edit("[data-gifts]").hidden=!useGift;
-    editor.querySelectorAll("[data-gifts] button").forEach((el,i)=>el.setAttribute("aria-pressed",gifts[i].id===selected));
+    editor.querySelectorAll("[data-gifts] [data-item-id]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.itemId===String(selected)));
     edit("[data-funds]").replaceChildren(money(spendable(funds())));
     edit("[data-max]").disabled=locked||funds()<3;
     const token=edit(".wc-token");
@@ -428,13 +454,6 @@ window.initRocket = function(root) {
     if(amount.inputMode!==inputMode)amount.inputMode=inputMode;
     target.disabled=!auto.checked;
     editor.querySelectorAll("[data-step]").forEach(el=>el.disabled=!auto.checked);
-    slider.hidden=!auto.checked;
-    if(auto.checked){
-      const x=Math.min(100,Math.max(1.01,num(target)||1.01));
-      slider.value=Math.log10(x)*100;
-      slider.style.setProperty("--progress",slider.value/2+"%");
-      slider.setAttribute("aria-valuetext","×"+text(x));
-    }
     const error=stakeIssue();
     const empty=useGift?!gift():!amount.value;
     edit('[role="status"]').textContent=empty?"":error;
@@ -449,7 +468,7 @@ window.initRocket = function(root) {
     $(".rk-panel").classList.toggle("rk-compact",packed);
     paintPicker(locked,packed);
     const cancel=b&&!b.result;
-    action.disabled=busy||(!guest&&(offline||!(live||cancel||!locked)));
+    action.disabled=busy||(!guest&&(offline||!(live||cancel||!locked)||(desktop.matches&&!packed&&!!stakeIssue())));
     action.classList.toggle("rk-stake",!guest&&!live&&(!b||cancel)&&!!state&&!offline);
     if(live&&!busy&&!offline)cashLabel(currentX());
     else action.textContent=guest?"Войти":busy?"Подтверждаем…":offline?"Нет связи":!state?"Подключение…":
@@ -500,7 +519,7 @@ window.initRocket = function(root) {
       warning="";
       if(prev)needItems=true;
     }
-    if(data.gifts){gifts=data.gifts;inventory();needItems=false}
+    if(data.gifts){inventory(data.gifts);needItems=false}
     if(data.mine?.result!==prev?.mine?.result||!!data.mine!==!!prev?.mine||
        data.next?.mine?.result!==prev?.next?.mine?.result||!!data.next?.mine!==!!prev?.next?.mine){
       wallet.sync();needItems=true;
@@ -578,9 +597,12 @@ window.initRocket = function(root) {
     const wait=phase==="wait",dead=phase==="crash";
     const time=state?clock():0;
     const x=state?currentX():0;
-    const title=!state||offline?"—":wait?(Math.ceil((state.start-time)/100)/10).toFixed(1).replace(".",",")+" с":multi(dead?state.history[0].x:x);
+    const left=wait?Math.max(0,state.start-time):0;
+    const countdown=desktop.matches?String(Math.ceil(left/1000)):(Math.ceil(left/100)/10).toFixed(1).replace(".",",")+" с";
+    const title=!state||offline?"—":wait?countdown:multi(dead?state.history[0].x:x);
     updateReadout(title,dead?state.history[0].x:x);
-    $(".rk-time").style.transform="scaleX("+(wait?Math.max(0,(state.start-time)/10000):0)+")";
+    if(desktop.matches)ring.style.strokeDashoffset=1-Math.min(1,left/10000);
+    else bar.style.transform="scaleX("+left/10000+")";
     if(flyingBet()&&!busy&&!offline){
       cashLabel(x);
     }
@@ -598,13 +620,13 @@ window.initRocket = function(root) {
     }
     if(!ship.naturalWidth)return;
     if(offline){
-      if(!idle)rocketFrame(ctx,ship,paw,-1);
+      if(!idle)rocketFrame(ctx,ship,paw,-1,-1,reduced,desktop.matches);
       idle=true;return;
     }
     const t=state?((state.finish||time)-state.start)/1000:-1;
     if(t<0&&idle)return;
     field.classList.toggle("rk-launch",!reduced&&!dead&&t>=0&&t<.7);
-    rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced);
+    rocketFrame(ctx,ship,paw,t,dead&&!state.history[0]?.capped?(time-state.finish)/1000:-1,reduced,desktop.matches);
     idle=t<0;
   }
   function intent(){
@@ -632,10 +654,9 @@ window.initRocket = function(root) {
     const d=sheet("Подтверди ставку");
     d.dataset.confirm=String(dest.rid);
     d.classList.add("rk-bet-dialog");
-    const item=gift(),tier=ShadropGifts.getRarityInfo(item.price);
     const box=add(d,"div");
     box.className="pf-grid";
-    box.append(ShadropGiftsUI.createGiftCard({...item,rarity:tier.key,rarity_color:tier.color}));
+    box.append(ShadropGiftsUI.createGiftCard(gift()));
     add(d,"p","Заберёшь ставку — вернём подарок и зачислим разницу на баланс. При проигрыше подарок сгорит.");
     const ok=add(d,"button",dest===state?"Поставить подарок":"На следующий раунд");
     ok.className="rk-confirm";
@@ -667,12 +688,14 @@ window.initRocket = function(root) {
   function presetPrices(){
     for(const button of quick)button.replaceChildren(money(+button.dataset.thirds));
   }
+  const scaled=button=>spendable(Math.floor(thirds*Number(button.dataset.scale)));
+  editor.querySelectorAll("[data-scale]").forEach(button=>button.onclick=()=>{
+    setAmount(scaled(button));warning="";paint();
+  });
+  editor.querySelectorAll("[data-factor]").forEach(button=>button.onclick=()=>{
+    target.value=text(button.dataset.factor);warning="";paint();
+  });
   auto.onchange=target.oninput=()=>{warning="";paint()};
-  slider.oninput=()=>{
-    // Equal space for ×1–10 and ×10–100. The field also accepts hundredths.
-    const x=10**(+slider.value/100);
-    target.value=text(Math.max(1.01,Math.round(x*10)/10));paint();
-  };
   editor.querySelectorAll("[data-step]").forEach(el=>el.onclick=()=>{
     const n=Math.round((num(target)||2)*100)+10*Number(el.dataset.step);
     target.value=text(Math.max(101,Math.min(10000,n))/100);paint();
@@ -694,6 +717,16 @@ window.initRocket = function(root) {
     if(name!=="balance:updated"){inventory();presetPrices()}
     paint();
   });
+  function placeEditor(){
+    if(desktop.matches){
+      if(dialog?.open&&dialog.contains(editor))dialog.close();
+      dock.append(editor);
+    }else if(dock.contains(editor))editor.remove();
+    idle=false;
+    if(active)paint();
+  }
+  desktop.addEventListener("change",placeEditor);
+  placeEditor();
   function open(){
     active=true;needItems=true;offline=true;
     presetPrices();

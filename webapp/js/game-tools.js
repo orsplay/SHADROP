@@ -395,10 +395,10 @@
     d.showModal();
     return d;
   }
-  function mount(el,box){
+  function mount(el,box,tools=box?["fast","fair","sound"]:["fast","sound","info","fair"]){
     el.querySelector(".game-tools")?.remove();
     const row=add(el,"div");row.className="game-tools";
-    for(const k of box?["fast","fair","sound"]:["fast","sound","info","fair"]){
+    for(const k of tools){
       const b=add(row,"button");b.type="button";b.dataset.gameTool=k;
       b.setAttribute("aria-label",labels[k]);b.title=labels[k];
       if(k in settings)b.onclick=()=>toggle(k);
