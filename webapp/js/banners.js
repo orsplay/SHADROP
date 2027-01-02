@@ -131,8 +131,15 @@
 
         });
 
+        carousel.querySelectorAll("[data-slide-step]").forEach(button => {
+            button.onclick = () => {
+                goToSlide(currentIndex + Number(button.dataset.slideStep));
+                startAutoSlide();
+            };
+        });
+
         if (slides.length === 1) {
-            dotsContainer.hidden = true;
+            dotsContainer.parentElement.hidden = true;
         }
 
 

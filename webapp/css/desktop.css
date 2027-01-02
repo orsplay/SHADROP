@@ -103,7 +103,7 @@
   .desk-nav [data-desk-page="bonuses"]::before { transform:rotate(-10deg); }
   .desk-nav [data-desk-page="pass"]::before {
     width:46%; left:-6%; aspect-ratio:1.55; translate:0 -43%; transform:rotate(-19deg);
-    background:url("../assets/icons/pass.svg") center / contain no-repeat;
+    background:url("../assets/icons/pass.svg?v=2") center / contain no-repeat;
   }
   .desk-nav button::after {
     content:""; position:absolute; z-index:-2; pointer-events:none;

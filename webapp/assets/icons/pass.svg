@@ -6,11 +6,8 @@
     <linearGradient id="rim" x2="0" y2="1">
       <stop stop-color="#fffadf"/><stop offset=".6" stop-color="#ffea63"/><stop offset="1" stop-color="#f88b03"/>
     </linearGradient>
-    <linearGradient id="crown" x2="0" y2="1">
-      <stop stop-color="#59300a"/><stop offset="1" stop-color="#361704"/>
-    </linearGradient>
     <path id="ticket" d="M22 6h196q16 0 16 15v31a20 20 0 0 0 0 40v31q0 15-16 15H22q-16 0-16-15V92a20 20 0 0 0 0-40V21Q6 6 22 6Z"/>
-    <path id="mark" d="m52 50 26 15 16-28 16 28 26-15-10 42H62Z M64 99h60v7H64Z"/>
+    <path id="mark" d="M52 51 75 67 94 32 113 67 136 51 126 104H62Z"/>
   </defs>
   <use href="#ticket" y="9" fill="#9d4902" stroke="#743704" stroke-width="5"/>
   <use href="#ticket" y="5" fill="#eb7900" stroke="#ffb600" stroke-width="4"/>
@@ -19,7 +16,7 @@
   <path d="M89 9h43L61 135H18Zm58 0h9L85 135h-9Z" fill="#fff" opacity=".23"/>
   <path d="M169 16v112" stroke="#ac590b" stroke-width="4" stroke-dasharray="8 7"/>
   <path d="M185 38v68m6-67v66m8-62v58m6-54v50" fill="none" stroke="#783706" stroke-width="3"/>
-  <use href="#mark" y="3" fill="#ffef80" stroke="#ffef80" stroke-width="6" stroke-linejoin="round"/>
-  <use href="#mark" fill="url(#crown)" stroke="#743300" stroke-width="5" stroke-linejoin="round"/>
+  <use href="#mark" y="3" fill="none" stroke="#b65c02" stroke-width="11" stroke-linejoin="round"/>
+  <use href="#mark" fill="none" stroke="#fffde4" stroke-width="10" stroke-linejoin="round"/>
   <path d="M34 14q0 14 14 15-14 1-14 15-1-14-14-15 13-1 14-15Zm111 74q0 12 12 13-12 1-12 13-1-12-12-13 11-1 12-13Z" fill="#fffce1"/>
 </svg>

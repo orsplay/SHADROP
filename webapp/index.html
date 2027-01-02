@@ -45,7 +45,7 @@
 
   <script>
 
-    const version = "1.4.17.176";
+    const version = "1.4.17.177";
 
     document.write(`
       <link rel="stylesheet" href="css/main.css?v=rf5-${version}-native2">
@@ -95,7 +95,7 @@
       <link rel="stylesheet" href="css/currency.css?v=${version}">
       <link rel="stylesheet" href="css/deposit.css?v=${version}">
       <link rel="stylesheet" href="css/withdraw.css?v=${version}">
-      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=27">
+      <link rel="stylesheet" media="(min-width:860px) and (pointer:fine)" href="css/desktop.css?v=28">
       <script defer fetchpriority="high" src="js/rates.js?v=rb2-sd3d1-${version}"><\/script>
       <script defer fetchpriority="high" src="js/currency.js?v=${version}"><\/script>
       <script defer fetchpriority="high" src="js/deposit.js?v=${version}"><\/script>
@@ -259,6 +259,16 @@
 
   <div class="sd-banner-track" id="bannerTrack">
 
+    <div class="sd-banner-slide sp-banner">
+      <div class="sp-season"><img src="assets/icons/pass-crown.svg?v=2" alt=""> SHADROP PASS <span>Сезон 01</span></div>
+      <h2><img src="assets/icons/pass-coast-title.webp" alt="Золотой берег" width="880" height="451" draggable="false"></h2>
+      <p>20 слотов наград за оборот в играх</p>
+      <div class="sp-banner-actions">
+        <button type="button" class="primary-action" data-game-page="pass">Открыть пасс</button>
+        <div class="sp-clock" role="timer" aria-label="До конца сезона"></div>
+      </div>
+    </div>
+
     <!-- ===== БАННЕР 1 ===== -->
 
     <div class="sd-banner-slide sd-banner">
@@ -280,7 +290,7 @@
           ДРОП!
         </h1>
 
-        <button type="button">
+        <button type="button" data-game-page="cases">
           ПЕРЕЙТИ
         </button>
 
@@ -310,7 +320,7 @@
       ДОСТИЖЕНИЯ
     </h1>
 
-    <button type="button">
+    <button type="button" data-game-page="bonuses">
       ПОДРОБНЕЕ
     </button>
 
@@ -321,7 +331,11 @@
 
   </div>
 
-  <div class="sd-banner-dots" id="bannerDots"></div>
+  <div class="sd-banner-nav">
+    <button type="button" data-slide-step="-1" aria-label="Предыдущий баннер"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <div class="sd-banner-dots" id="bannerDots"></div>
+    <button type="button" data-slide-step="1" aria-label="Следующий баннер"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
 
 </div>
 
@@ -364,7 +378,7 @@
         </button>
       </div>
       <script>
-        document.querySelector('.sd-games').addEventListener('click', function (event) {
+        document.querySelector('.sd-home').addEventListener('click', function (event) {
           if (event.target.closest('[data-rocket]')) {
             setActive(document.querySelector('.nav-item[data-page="games"]'), 'rocket');
             return;
@@ -461,7 +475,7 @@
 
       <img
         class="nav-icon"
-        fetchpriority="low" src="assets/icons/pass-crown.svg"
+        fetchpriority="low" src="assets/icons/pass-crown.svg?v=2"
         alt=""
       >
 

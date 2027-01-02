@@ -53,10 +53,6 @@ const labels = {
    НИЖНЯЯ НАВИГАЦИЯ
 ======================================== */
 
-document.querySelector('#bannerTrack .sd-banner-slide:nth-child(2) button')?.addEventListener('click',()=>{
-  document.querySelector('.nav-item[data-page="bonuses"]').click();
-});
-
 const homeLogo = document.querySelector(".topbar > .topbar-logo");
 homeLogo.onclick = event => {
   event.preventDefault();

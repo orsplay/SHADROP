@@ -21,13 +21,13 @@
   const max = slots.at(-1)[0];
   const day = 86400000;
   const star = '<img class="sp-star" src="assets/icons/telegram-star.png" alt="⭐">';
-  const crown = '<img src="assets/icons/pass-crown.svg" alt="">';
+  const crown = '<img src="assets/icons/pass-crown.svg?v=2" alt="">';
   const lock = '<svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
   const arrow = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>';
   const fmt = n => n.toLocaleString("ru-RU");
   const amount = n => fmt(n) + " " + star;
   const initial = () => ({turnover:1250, level:6, end:Date.now()+30*day, taken:new Set()});
-  let state, root, rail, timer;
+  let state=initial(), root, rail, timer;
   const find = sel => root.querySelector(sel);
   const completed = () => slots.filter(([goal])=>state.turnover>=goal).length;
   const expired = () => Date.now() >= state.end;
@@ -51,19 +51,40 @@
       </button>`;
     }
     rail.innerHTML=slots.map(([goal],i)=>`<div class="sp-column">
-      ${card(i,1)}
       <div class="sp-stop"><strong>${i+1}</strong><span>${amount(goal)}</span></div>
+      ${card(i,1)}
       ${card(i,2)}
     </div>`).join("");
   }
 
-  function clock() {
-    const ms=Math.max(0,state.end-Date.now());
-    find(".sp-clock").textContent=ms ? Math.floor(ms/day)+" д "+Math.floor(ms/3600000%24)+" ч "+Math.floor(ms/60000%60)+" мин" : "Сезон завершён";
+  function watchClock(display) {
+    clearInterval(timer);
+    if(!display) return;
+    if(expired()) {
+      display.textContent="Сезон завершён";
+      return;
+    }
+    display.innerHTML=["дн","ч","мин","сек"].map(unit=>`<span><b></b>${unit}</span>`).join("");
+    const fields=display.querySelectorAll("b");
+    function tick() {
+      const ms=state.end-Date.now();
+      if(ms<=0) {
+        if(display.closest(".sp-page")) paint();
+        else watchClock(display);
+        return;
+      }
+      const values=[Math.floor(ms/day),Math.floor(ms/3600000%24),Math.floor(ms/60000%60),Math.floor(ms/1000%60)];
+      fields.forEach((field,i)=>{
+        const value=String(values[i]).padStart(2,"0");
+        if(field.textContent!==value) field.textContent=value;
+      });
+    }
+    timer=setInterval(tick,1000);
+    tick();
   }
 
   function paint() {
-    clock();
+    watchClock(find(".sp-clock"));
     const count=completed(), next=slots[count]?.[0], from=count ? slots[count-1][0] : 0;
     const percent=next ? (state.turnover-from)/(next-from)*100 : 100;
     find(".sp-level").textContent="Ур. "+state.level;
@@ -72,11 +93,12 @@
       "До слота "+(count+1)+" ещё "+amount(next-state.turnover) : "Все слоты открыты";
     find(".sp-fill").style.width=percent+"%";
     find(".sp-count").textContent=count+" / "+slots.length;
-    find(".sp-gold-state").innerHTML=state.level>=7 ? "Открыто" : lock+" с 7 ур.";
+    find(".sp-gold-state").textContent=state.level>=7 ? "Обе дорожки доступны" : "Золотая дорожка с 7-го уровня";
     find(".sp-add").disabled=expired() || count===slots.length;
     Array.from(rail.children).forEach((el,i)=>{
       el.classList.toggle("sp-reached",i<count);
       el.classList.toggle("sp-next-stop",i===count && !expired());
+      el.style.setProperty("--progress", (i<count ? 100 : i===count ? percent : 0)+"%");
     });
     let pending=0;
     for(const card of cards()) {
@@ -176,18 +198,17 @@
   }
 
   function mount() {
-    state=initial();
     root.className="sp-page";
     root.innerHTML=`
       <header class="sp-hero">
-        <div class="sp-poster" aria-hidden="true">
-          <img class="sp-ticket" src="assets/icons/pass.svg" alt="">
-          <img class="sp-mascot" src="assets/bonuses/Golden_Cub.webp" alt="">
+        <div class="sp-season">${crown} SHADROP PASS <span>Сезон 01</span></div>
+        <div class="sp-tools">
+          <div class="sp-clock" role="timer" aria-label="До конца сезона"></div>
+          <button class="sp-info" aria-label="Как работает пасс">?</button>
         </div>
-        <div class="sp-season"><span>Сезон 01</span><time class="sp-clock"></time></div>
-        <button class="sp-info" aria-label="Как работает пасс">?</button>
-        <h1>SHADROP <em>PASS</em></h1>
-        <div class="sp-name">Золотой берег</div>
+        <h1><img src="assets/icons/pass-coast-title.webp" alt="Золотой берег" width="880" height="451"></h1>
+        <p>Сезон длится 30 дней. Оборот в играх открывает до ${slots.length} слотов с наградами.</p>
+        <div class="sp-unlock">${crown}<span class="sp-gold-state"></span></div>
         <div class="sp-progress">
           <div><span>Оборот за сезон</span><strong class="sp-total"></strong></div>
           <div class="sp-track"><i class="sp-fill"></i></div>
@@ -205,9 +226,9 @@
       </div>
       <div class="sp-board">
         <div class="sp-key">
-          <div><img src="assets/bonuses/Daily_Gift.webp" alt="">Для всех</div>
-          <button class="sp-current" aria-label="К текущему слоту">К слоту ${arrow}</button>
-          <div>${crown}Золото<span class="sp-gold-state"></span></div>
+          <button class="sp-current" aria-label="К текущему слоту" title="К текущему слоту">${arrow}</button>
+          <div><img src="assets/bonuses/Daily_Gift.webp" alt=""><span>Для всех</span></div>
+          <div>${crown}<span>Золото</span></div>
         </div>
         <div class="sp-rail" role="region" aria-label="Слоты сезона" tabindex="0"></div>
       </div>`;
@@ -235,18 +256,14 @@
       };
     }
     new ResizeObserver(arrows).observe(rail);
-    document.addEventListener("game:page",()=>clearInterval(timer));
   }
 
+  const bannerClock=document.querySelector(".sp-banner .sp-clock");
+  watchClock(bannerClock);
+  document.addEventListener("game:page",({detail})=>watchClock(detail==="games" ? bannerClock : null));
   window.showPass=page=>{
     root=page;
     if(!root.firstElementChild) mount();
     paint();
-    if(!expired()) timer=setInterval(()=>{
-      if(expired()) {
-        clearInterval(timer);
-        paint();
-      } else clock();
-    },30000);
   };
 })();
