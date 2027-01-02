@@ -1,52 +1,58 @@
 @media (min-width:860px) and (pointer:fine) {
   .screen:has(> .sd-home:not([hidden]), > :is(#rocketPageContainer,#casesPageContainer,#casePageContainer,#upgradePageContainer,#profilePageContainer,#bonusesPageContainer):not([hidden])) {
-    width:calc(100% - 16px); max-width:1280px;
-    padding: calc(var(--header-height,128px) + 10px) 0 48px;
+    width:calc(100% - 32px); max-width:1280px;
+    padding: calc(var(--header-height,146px) + 16px) 0 48px;
   }
   /* Desktop header. The app reads its full height for sticky filters and games. */
   #bottomNav { display:none; }
   .screen .topbar {
-    top:0; width:calc(100% - 16px); max-width:1280px; height:128px;
-    padding:0 0 60px; gap:20px; border:0; border-radius:0;
+    top:0; width:calc(100% - 32px); max-width:1280px;
+    --bar-top:16px; --bar-height:60px; --tabs-height:62px;
+    height:calc(var(--bar-top) + var(--bar-height) + 8px + var(--tabs-height));
+    padding:var(--bar-top) 14px calc(8px + var(--tabs-height)) 22px;
+    gap:clamp(16px,2.1vw,30px); border:0; border-radius:0;
     background:transparent; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
   }
   .screen .topbar::before {
-    content:""; position:absolute; z-index:-1; inset:0 calc(50% - 50vw);
-    background:#0d1017f5; backdrop-filter:blur(20px);
+    content:""; position:absolute; pointer-events:none; z-index:-1;
+    inset:var(--bar-top) 0 auto; height:var(--bar-height); border-radius:40px;
+    background:rgba(21,24,32,.78);
+    backdrop-filter:blur(24px) saturate(140%); -webkit-backdrop-filter:blur(24px) saturate(140%);
+    box-shadow:inset 0 0 0 1px #ffffff0f;
   }
   .screen .topbar > .topbar-logo { font-size:clamp(18px,1.7vw,22px); letter-spacing:-1px; text-decoration:none; }
   .desk-links, .desk-links :is(button,a), .desk-nav button {
     display:flex; align-items:center; justify-content:center;
   }
-  .desk-links {
-    flex:1; min-width:0; gap:18px; padding-left:20px; position:relative;
-  }
-  .desk-links::before {
-    content:""; position:absolute; left:0; width:1px; height:22px; background:#282c37;
-  }
+  .desk-links { flex:1; min-width:0; gap:clamp(14px,1.8vw,26px); }
   .desk-links :is(button,a), .desk-nav button {
-    gap:8px; padding:0; border:0; background:none; color:#b0b6c6;
+    padding:0; border:0; background:none; color:#d5d9e4;
     cursor:pointer; transition:background-color .18s,color .18s;
   }
-  .desk-links :is(button,a) { height:36px; font:600 14px Onest,sans-serif!important; white-space:nowrap; }
-  .desk-links svg, .desk-nav svg { width:19px; height:19px; flex:none; }
-  .desk-links svg:not([fill]), .desk-nav svg { fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
-  .desk-links a, .desk-sound button[data-game-tool] {
-    width:36px; height:36px; background:#1b1f29; border-radius:12px; color:#b0b6c6;
+  .desk-links > button {
+    gap:7px; height:38px; white-space:nowrap; font-size:clamp(10px,.8vw,12px); font-weight:500; text-transform:uppercase;
+  }
+  .desk-links > button svg {
+    fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round;
+  }
+  .desk-links > button:hover { color:#ffda4b; }
+  .desk-links svg { width:18px; height:18px; }
+  .desk-links a, .desk-links .desk-sound button[data-game-tool] {
+    flex:none; width:34px; height:34px; background:#242936; border-radius:11px; color:#bac1cf;
   }
   .desk-links a { margin-left:auto; }
-  .desk-sound { margin-left:-10px; }
-  .desk-links :is(a,button):hover { color:white; }
+  .desk-sound { margin-left:calc(7px - clamp(14px,1.8vw,26px)); }
+  .desk-links .desk-sound button[data-game-tool]:hover { color:#fff; background:#333948; }
   .desk-links a:hover { background:#234969; color:#84d6ff; }
   .topbar .sd-enter, .topbar .deposit-button {
-    height:38px; width:auto; padding:0 18px; border-radius:12px;
-    background:#ffcd00; color:#101217; font-size:13px; font-weight:var(--primary-action-weight);
+    height:34px; width:auto; padding:0 21px; border-radius:24px;
+    background:#ffcd00; color:#101217; font-size:11px; font-weight:var(--primary-action-weight);
     text-transform:none; white-space:nowrap; cursor:pointer;
   }
   .topbar :is(.sd-enter,.deposit-button):hover { background:#ffdb45; }
-  .topbar .topbar-actions { gap:14px; max-width:42%; }
+  .topbar .topbar-actions { gap:12px; max-width:38%; }
   .topbar .balance-panel { min-width:0; height:38px; background:none; border:none; padding:0; }
-  .topbar .balance-chip { flex:0 1 auto; min-width:0; background:#1b1f29; border-radius:12px; height:100%; padding:0 13px; gap:7px; cursor:pointer; }
+  .topbar .balance-chip { flex:0 1 auto; min-width:0; background:#20242e; border-radius:24px; height:34px; padding:0 13px; gap:7px; cursor:pointer; }
   .topbar .balance-chip:hover { background:#272c39; }
   .topbar .balance-chip::before { order:1; margin-left:4px; }
   .topbar .balance-chip__amount { flex:0 1 auto; min-width:0; font-size:14px; overflow:hidden; text-overflow:ellipsis; }
@@ -56,47 +62,76 @@
   .topbar .plus-icon { width:12px; height:12px; }
   .topbar .plus-icon::before { width:12px; }
   .topbar .plus-icon::after { height:12px; }
-  .topbar .profile-button { width:38px; height:38px; min-width:38px; cursor:pointer; }
+  .topbar .profile-button { width:36px; height:36px; min-width:36px; cursor:pointer; }
   .desk-nav {
-    position:absolute; inset:auto 0 8px; display:grid;
-    grid-template-columns:.82fr repeat(4,1fr) .82fr; height:52px; gap:7px;
+    position:absolute; inset:auto 0 0; display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr)); height:var(--tabs-height); gap:9px;
   }
   .desk-nav button {
-    position:relative; isolation:isolate; overflow:hidden; border-radius:14px;
-    background-color:#171b24; color:#edf0f7; font:600 clamp(12px,1.1vw,14px) "Science Gothic",sans-serif;
+    position:relative; isolation:isolate; overflow:hidden; border-radius:19px;
+    padding:0 4% 0 37%; color:#f6f7fb; text-transform:uppercase;
+    font:600 clamp(10px,.98vw,13px) "Science Gothic",sans-serif;
+    background:radial-gradient(ellipse 75% 180% at 9% 105%,rgb(var(--glow) / .4),transparent 90%),
+      linear-gradient(110deg,#ffffff06,transparent),#191d27;
+    box-shadow:inset 0 1px #ffffff0c;
   }
-  .desk-nav svg { color:#949caf; }
-  .desk-nav [data-desk-page="cases"] { --art:url("../assets/icons/light/games/cases.webp"); --glow:#f78b32; }
-  .desk-nav [data-desk-page="upgrade"] { --art:url("../assets/icons/light/games/upgrade.webp"); --glow:#39e5bc; }
-  .desk-nav [data-desk-page="rocket"] { --art:url("../assets/icons/games/redo-rocket.webp"); --glow:#b35bff; }
-  .desk-nav [data-desk-page="bonuses"] { --art:url("../assets/icons/shadrop-3d/gift.png"); --glow:#ffbd33; }
-  .desk-nav :where(button:not(:has(svg)))::before {
-    content:""; width:clamp(48px,5vw,68px); height:100%; flex:none; margin-left:-10px;
-    background:var(--art) no-repeat center / contain;
+  .desk-nav [data-desk-page="games"]   { --pos:0 0;       --glow:255 177 20; }
+  .desk-nav [data-desk-page="cases"]   { --glow:255 153 23; }
+  .desk-nav [data-desk-page="upgrade"] { --pos:100% 0;    --glow:22 215 160; }
+  .desk-nav [data-desk-page="rocket"]  { --glow:165 75 255; }
+  .desk-nav [data-desk-page="bonuses"] { --pos:50% 100%;  --glow:248 76 48; }
+  .desk-nav [data-desk-page="profile"] { --pos:100% 100%; --glow:60 126 255; }
+  .desk-nav button::before {
+    content:""; position:absolute; z-index:-1; left:-7%; top:1px;
+    width:45%; aspect-ratio:1; background:url("../assets/icons/desk-arcade.webp") var(--pos) / 300% 200% no-repeat;
   }
-  .desk-nav [data-desk-page="bonuses"]::before { background-size:auto 84%; }
-  .desk-nav [data-desk-page="cases"]::before { background-size:auto 96%; }
-  .desk-nav button::after {
-    content:""; position:absolute; inset:0; z-index:-1;
-    background:radial-gradient(ellipse 66% 160% at 25% 100%,var(--glow,transparent),transparent);
-    opacity:.2; transition:opacity .2s;
+  .desk-nav [data-desk-page="cases"]::before {
+    width:min(42%,var(--tabs-height) * 1.11); left:-1%; top:0;
+    background:url("../assets/icons/Cases/dailybox.webp") center / contain no-repeat;
   }
-  .desk-nav button:hover { background-color:#222733; color:#fff; }
-  .desk-nav button:hover::after { opacity:.32; }
+  .desk-nav [data-desk-page="upgrade"]::before { width:39%; left:-4%; top:3px; transform:rotate(-12deg); }
+  .desk-nav [data-desk-page="rocket"]::before {
+    width:50%; left:-8%; top:50%; aspect-ratio:3/2; transform:translateY(-46%) rotate(-10deg);
+    background:url("../assets/icons/games/redo-rocket.webp") center / contain no-repeat;
+  }
+  .desk-nav [data-desk-page="profile"]::before { left:-4%; top:4px; }
+  .desk-nav button:hover { background-color:#262b37; }
   .desk-nav button[aria-current] {
-    background-color:#30291a; color:#ffda46; box-shadow:inset 0 -3px #ffcd00;
+    color:#211902;
+    background:radial-gradient(ellipse 66% 160% at 0% 100%,#b56405a6,transparent),
+      linear-gradient(112deg,#ffb71c,#ffda49 60%,#ffcd00);
+    box-shadow:0 4px 18px #ffa60016;
   }
-  .desk-nav button[aria-current]::after { opacity:.1; }
-  .desk-nav button[aria-current] svg { color:inherit; }
-  @media (max-width:1050px) {
-    .screen .topbar { gap:12px; }
-    .desk-links { gap:10px; padding-left:12px; }
-    .desk-links :is(button,a) { font-size:12px!important; gap:5px; }
+  .desk-nav button[aria-current]::before {
+    filter:drop-shadow(3px 4px 6px #78430055);
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .desk-nav button::before { transition:translate .24s ease; }
+    .desk-nav button:hover::before { translate:3px -3px; }
+  }
+  @media (max-width:1080px) {
+    .screen .topbar { gap:14px; padding-inline:16px 10px; --bar-top:10px; --bar-height:54px; --tabs-height:54px; }
+    .desk-links { gap:10px; }
     .desk-sound { margin-left:-4px; }
-    .topbar .topbar-actions { gap:8px; max-width:330px; }
-    .desk-nav { gap:5px; }
-    .desk-nav button { gap:4px; }
+    .desk-links > button { font-size:9px; gap:4px; }
+    .desk-links > button svg { width:15px; height:15px; }
+    .topbar .topbar-actions { gap:6px; max-width:min(336px,100% - 510px); }
+    .topbar .balance-chip { padding-inline:7px; gap:4px; }
+    .topbar .balance-chip__amount { font-size:12px; }
+    .topbar .deposit-button { padding-inline:9px; gap:5px; font-size:10px; }
+    .desk-nav { gap:6px; }
+    .desk-nav button { border-radius:16px; font-size:clamp(9px,1.05vw,11px); }
   }
+  .desk-faq { width:min(480px,94vw); }
+  .desk-faq details { background:#10131b; border-radius:14px; padding:0 16px; margin-top:8px; }
+  .game-help.desk-faq summary {
+    display:flex; align-items:center; justify-content:space-between; text-align:left;
+    margin:0; padding:15px 0; font-size:15px; color:#f2f4fb; list-style:none;
+  }
+  .desk-faq summary::-webkit-details-marker { display:none; }
+  .desk-faq summary::after { content:"+"; color:#ffcd00; font:500 20px/1 Onest,sans-serif; }
+  .desk-faq [open] summary::after { content:"−"; }
+  .game-help.desk-faq p { margin:0; padding:0 0 16px; }
   .screen .sd-heading { font-size: 19px; }
   .screen .sd-live-heading { font-size: 14px; }
   .screen .sd-live { max-width:100%; min-width:0; margin-inline:0; }
@@ -134,7 +169,7 @@
     display:grid; grid-template-columns:minmax(0,1fr) clamp(294px,30vw,390px) minmax(0,1fr);
     gap:16px clamp(16px,3vw,48px); align-items:center;
   }
-  .screen > #sharedWins { margin-top:-14px; padding-bottom:26px; }
+  .screen > #sharedWins { margin-top:0; padding-bottom:26px; }
   .screen > #sharedWins ~ #upgradePageContainer:not([hidden]) { margin-top:-32px; }
   #upgradePageContainer .upgrade-direction { display:none; }
   #upgradePageContainer .upgrade-selection { display:contents; }
@@ -152,8 +187,8 @@
   #upgradePageContainer .upgrade-selection .upgrade-add:not(:has(img)) { width:clamp(72px,7vw,100px); height:clamp(72px,7vw,100px);
     background-size:70%;
   }
-  #upgradePageContainer .upgrade-brand { display:flex; grid-area:3/2; align-self:start; justify-self:center; margin:0; padding:0; }
-  #upgradePageContainer .upgrade-brand .topbar-logo { font-size:clamp(23px,2.1vw,30px); line-height:1.1; }
+  #upgradePageContainer .upgrade-brand { display:flex; grid-area:3/2; align-self:start; justify-self:stretch; margin:0; padding:0; container-type:inline-size; }
+  #upgradePageContainer .upgrade-brand .topbar-logo { font-size:clamp(15px,16cqw - 32px,28px); line-height:1.1; }
   #upgradePageContainer .upgrade-picks { display:flex; grid-area:6/1/7/-1; min-width:0; gap:9px; height:68px; }
   #upgradePageContainer .upgrade-filters[hidden] ~ .upgrade-picks { display:none; }
   #upgradePageContainer .upgrade-pick { flex:1 0 62px; height:100%; font-size:12px; }

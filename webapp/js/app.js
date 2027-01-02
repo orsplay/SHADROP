@@ -70,6 +70,26 @@ for (const button of desktopPages) {
     else nav.querySelector('[data-page="' + page + '"]').click();
   };
 }
+desktopLinks.querySelector("[data-desk-faq]").onclick = () => {
+  const panel = GameTools.sheet("Частые вопросы");
+  panel.classList.add("desk-faq");
+  for (const [question, answer] of [
+    ["Как войти на сайт?", "Нажми «Войти» в шапке и подтверди вход через Telegram."],
+    ["Как сменить валюту?", "Нажми на сумму в шапке и выбери валюту. Баланс общий для всех игр."],
+    ["Где найти мои подарки?", "Открой «Профиль» и перейди в инвентарь. Там можно посмотреть подарки и выбрать доступное действие."],
+    ["Как проверить результат игры?", "Открой «Честную игру» в шапке, затем «Мои раунды». Выбери раунд, чтобы сверить результат и скопировать его данные."],
+    ["Как обратиться в поддержку?", "Войди в аккаунт и нажми «Поддержка» в шапке. Если вопрос об игре, укажи её название и номер раунда."]
+  ]) {
+    const row = document.createElement("details");
+    const title = document.createElement("summary");
+    title.textContent = question;
+    const text = document.createElement("p");
+    text.textContent = answer;
+    row.append(title, text);
+    panel.append(row);
+  }
+  panel.showModal();
+};
 desktopLinks.querySelector("[data-desk-fair]").onclick = () => GameTools.openFair();
 desktopLinks.querySelector("[data-desk-support]").onclick = () => document.querySelector(".sd-footer-help").click();
 desktopLinks.querySelector("a").onclick = event => {
